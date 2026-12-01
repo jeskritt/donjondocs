@@ -17,6 +17,8 @@ def _ancestry_labels_for(style: SheetStyle) -> tuple[str, str]:
     """Return (primary, secondary) origin field labels for the given SheetStyle."""
     if style == SheetStyle.DND5E_2024:
         return ("Species", "Lineage / Subspecies")
+    if style == SheetStyle.GENEFUNK:
+        return ("Genome", "Sub-Genome / Lineage")
     return ("Ancestry / Race", "Culture / Subrace")
 
 
@@ -88,10 +90,12 @@ async def open_character_editor(
 
         name_input = ui.input(label="Name", value=initial.get("name", "")).classes("w-full").props("outlined dark")
 
+        default_ancestry = "Unmodified" if active_style[0] == SheetStyle.GENEFUNK else "Human"
+        default_bg = "Technician" if active_style[0] == SheetStyle.GENEFUNK else "Peasant"
         with ui.row().classes("w-full gap-2 mt-2"):
-            ancestry_input = ui.input(label=ancestry_label, value=initial.get("ancestry", "Human")).classes("flex-1").props("outlined dark")
+            ancestry_input = ui.input(label=ancestry_label, value=initial.get("ancestry", default_ancestry)).classes("flex-1").props("outlined dark")
             culture_input = ui.input(label=culture_label, value=initial.get("culture") or "").classes("flex-1").props("outlined dark")
-        background_input = ui.input(label="Background", value=initial.get("background", "Peasant")).classes("w-full mt-2").props("outlined dark")
+        background_input = ui.input(label="Background", value=initial.get("background", default_bg)).classes("w-full mt-2").props("outlined dark")
 
         # Ultramodern5 only: opt the character into the optional Vigor attribute
         # (7th ability score powering the DARK magic system). Hidden for other

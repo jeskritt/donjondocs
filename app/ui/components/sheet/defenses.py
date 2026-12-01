@@ -8,6 +8,12 @@ def _render_defenses(state, char_id, user, _save):
     def _section():
         top = state["vd"].get("top_bar", {})
         combat = state["vd"].get("combat", {})
+        style_flags = state["vd"].get("style_flags", {})
+        show_dr = bool(style_flags.get("show_damage_reduction", False))
+        show_extra_senses = bool(style_flags.get("show_extra_senses", False))
+        sense_options = style_flags.get("extra_sense_options") or []
+        speed_unit = style_flags.get("speed_unit", "")
+        dr_bd = state["vd"].get("dr_breakdown", {})
         cs = state["cs"]
         is_editing = [False]
 
@@ -30,16 +36,27 @@ def _render_defenses(state, char_id, user, _save):
                     + (f" + {ac_bd.get('misc', 0)} misc" if ac_bd.get('misc') else "")
                 ) if ac_bd else None
 
+                speed_display = f"{cs.speed} {speed_unit}".strip() if speed_unit else str(cs.speed)
                 rows = [
                     ("AC", str(top.get('ac', 10))),
-                    ("Initiative", str(top.get('initiative', '+0'))),
-                    ("Speed", str(cs.speed)),
-                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None'),
                 ]
+                if show_dr:
+                    rows.append(("Damage Reduction (DR)", str(dr_bd.get("total", 0))))
+                rows.extend([
+                    ("Initiative", str(top.get('initiative', '+0'))),
+                    ("Speed", speed_display),
+                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None'),
+                ])
                 for label, val in rows:
                     with ui.row().classes('w-full justify-between border-b border-gray-800 py-1'):
                         ui.label(label).classes('text-gray-400')
                         ui.label(val).classes('text-white')
+
+                if show_extra_senses:
+                    checked_senses = combat.get("extra_senses") or []
+                    with ui.column().classes('w-full gap-0 border-b border-gray-800 py-1'):
+                        ui.label("Extra Senses:").classes('text-gray-400')
+                        ui.label(', '.join(checked_senses) if checked_senses else 'None').classes('text-white text-sm pl-2')
 
                 if top.get('inspiration') is not None:
                     async def _toggle_inspiration(e):
@@ -60,6 +77,12 @@ def _render_defenses(state, char_id, user, _save):
 
                 if ac_subline:
                     ui.label(ac_subline).classes('text-gray-500 text-xs italic')
+                if show_dr and dr_bd and (dr_bd.get("base") or dr_bd.get("misc")):
+                    dr_src = f" ({dr_bd['base_source']})" if dr_bd.get("base_source") else ""
+                    dr_sub = f"DR: {dr_bd.get('base', 0)}{dr_src}" + (
+                        f" + {dr_bd.get('misc', 0)} misc" if dr_bd.get("misc") else ""
+                    )
+                    ui.label(dr_sub).classes('text-gray-500 text-xs italic')
 
             with edit_col:
                 armor_locked = bool(ac_bd.get('armor_locked'))
@@ -68,9 +91,23 @@ def _render_defenses(state, char_id, user, _save):
                     ac_base.props('readonly')
                     ui.label(f"Base locked by equipped armor: {ac_bd.get('armor_name')}").classes('text-gray-500 text-xs italic')
                 ac_misc = ui.number("AC Misc", value=cs.ac.misc, step=1).classes('w-full').props('dense')
+                dr_misc_inp = None
+                if show_dr:
+                    dr_misc_inp = ui.number("DR Misc", value=cs.dr_misc or 0, step=1).classes('w-full').props('dense')
+                    if dr_bd.get("base_source"):
+                        ui.label(f"Base DR {dr_bd.get('base', 0)} from {dr_bd['base_source']}").classes('text-gray-500 text-xs italic')
                 init_misc = ui.number("Initiative Misc", value=cs.initiative.misc, step=1).classes('w-full').props('dense')
-                speed_inp = ui.number("Speed", value=cs.speed, step=5, min=0).classes('w-full').props('dense')
+                speed_step = 1 if speed_unit == "m" else 5
+                speed_label = f"Speed ({speed_unit})" if speed_unit else "Speed"
+                speed_inp = ui.number(speed_label, value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
                 cond_inp  = ui.input("Conditions (comma-separated)", value=', '.join(cs.conditions)).classes('w-full').props('dense')
+                sense_boxes: dict[str, object] = {}
+                if show_extra_senses and sense_options:
+                    cur_senses = set(cs.extra_senses or [])
+                    ui.label("Extra Senses").classes('text-xs text-gray-400 mt-1')
+                    with ui.row().classes('w-full flex-wrap gap-x-3 gap-y-0'):
+                        for s_name in sense_options:
+                            sense_boxes[s_name] = ui.checkbox(s_name, value=(s_name in cur_senses)).props('dense')
                 res_inp = ui.input("Resistances", value=cs.resistances).classes('w-full').props('dense')
                 imm_inp = ui.input("Immunities", value=cs.immunities).classes('w-full').props('dense')
                 vul_inp = ui.input("Vulnerabilities", value=cs.vulnerabilities).classes('w-full').props('dense')
@@ -85,6 +122,10 @@ def _render_defenses(state, char_id, user, _save):
                         "immunities": (imm_inp.value or "").strip(),
                         "vulnerabilities": (vul_inp.value or "").strip(),
                     }
+                    if dr_misc_inp is not None:
+                        updates["dr_misc"] = int(dr_misc_inp.value or 0)
+                    if show_extra_senses and sense_boxes:
+                        updates["extra_senses"] = [s for s in sense_options if sense_boxes[s].value]
                     await _save(updates)
 
                 ui.button("Save", on_click=_save_defenses).props('unelevated color=primary').classes('mt-2 w-full')

@@ -1,0 +1,42 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "attributes",
+  "items": [
+    {
+      "name": "Strength",
+      "alias": "STR",
+      "description": "Measures bodily power, athletic training, and raw physical force.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dexterity",
+      "alias": "DEX",
+      "description": "Measures agility, reflexes, balance, and precision with firearms and vehicles.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Constitution",
+      "alias": "CON",
+      "description": "Measures health, stamina, endurance, and vital force.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Intelligence",
+      "alias": "INT",
+      "description": "Measures mental acuity, scientific/technical mastery, computing, and deductive reasoning.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Wisdom",
+      "alias": "WIS",
+      "description": "Measures perceptiveness, intuition, and situational awareness.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Charisma",
+      "alias": "CHA",
+      "description": "Measures confidence, eloquence, persuasion, and social presence.",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Basic Daemon AI",
+      "description": "Internal Supercomputer AI — INT/WIS/CHA 10, Computers +2, Insight +2, Calculator, Eidetic Memory.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Basic Daemon AI\n> *Internal Supercomputer AI (Bot)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +2, Insight +2\n> - **Languages** Unlimited (Universal Translator)\n> - **EMP Save Bonus** +5 (repeats save at end of each turn if disabled)\n> ___\n> ***Calculator.*** Performs mathematical calculations instantly.\n>\n> ***Eidetic Memory.*** Virtually unlimited memory capacity (100+ petabytes); records and replays sensory experiences on command.\n>\n> ***Help Action.*** Cannot use applied physical skills, but can take the Help action on non-combat Intelligence checks."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Driver 3.4",
+      "description": "Bot AI (PB +3) — INT 18 (+4), WIS 16 (+3), CHA 11 (+0); Computers +7, Drive +10, Mechanics +10",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Driver 3.4\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|18 (+4)|16 (+3)|11 (+0)|\n> ___\n> - **Skills** Computers +7, Drive +10, Mechanics +10\n> - **Languages** Any three\n> - **Proficiency Bonus** +3\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Driving Software.*** Uses Intelligence (Drive) instead of Dexterity (Drive).\n>\n> ***Tested Skill Software.*** Rolls below 10 on ability checks become 10."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Friendo",
+      "description": "Bot AI (PB +2) — INT 12 (+1), WIS 12 (+1), CHA 12 (+1); Computers +3, Deception +3, Insight +3, Social Science +3",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Friendo\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|12 (+1)|12 (+1)|12 (+1)|\n> ___\n> - **Skills** Computers +3, Deception +3, Insight +3, Social Science +3\n> - **Languages** Any three\n> - **Proficiency Bonus** +2\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Social Companion.*** Basic social/bonding AI."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Friendo Ultra",
+      "description": "Bot AI (PB +3) — INT 14 (+2), WIS 14 (+2), CHA 14 (+2); Computers +4, Deception +4, Insight +6, Persuasion +4, Social Science +6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Friendo Ultra\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Computers +4, Deception +4, Insight +6, Persuasion +4, Social Science +6\n> - **Languages** Any three\n> - **Proficiency Bonus** +3\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Social Companion.*** Advanced lifelike social AI."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Paragon 4",
+      "description": "Bot AI (PB +2) — INT 14 (+2), WIS 14 (+2), CHA 14 (+2); Computers +4, Drive +4, Insight +4, Persuasion +4, Social Science +4",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Paragon 4\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Computers +4, Drive +4, Insight +4, Persuasion +4, Social Science +4\n> - **Languages** Any six\n> - **Proficiency Bonus** +2\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Driving Software.*** Uses Intelligence (Drive) instead of Dexterity (Drive)."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Paragon 5",
+      "description": "Bot AI (PB +3) — INT 16 (+3), WIS 16 (+3), CHA 16 (+3); Computers +6, Drive +6, Insight +6, Persuasion +6, Social Science +6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Paragon 5\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|16 (+3)|16 (+3)|16 (+3)|\n> ___\n> - **Skills** Computers +6, Drive +6, Insight +6, Persuasion +6, Social Science +6\n> - **Languages** Any nine\n> - **Proficiency Bonus** +3\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Driving Software.*** Uses Intelligence (Drive) instead of Dexterity (Drive).\n>\n> ***Tested Skill Software.*** Rolls below 10 on ability checks become 10."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Paragon 6",
+      "description": "Bot AI (PB +4) — INT 18 (+4), WIS 18 (+4), CHA 18 (+4); Computers +8, Drive +8, Insight +8, Persuasion +8, Social Science +8",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Paragon 6\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Skills** Computers +8, Drive +8, Insight +8, Persuasion +8, Social Science +8\n> - **Languages** Any twelve\n> - **Proficiency Bonus** +4\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Driving Software.*** Uses Intelligence (Drive) instead of Dexterity (Drive).\n>\n> ***Tested Skill Software.*** Rolls below 10 on ability checks become 10."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Net Monkey",
+      "description": "Bot AI (PB +2) — INT 12 (+1), WIS 10 (+0), CHA 10 (+0); Computers +5, Mechanics +3",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Net Monkey\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|12 (+1)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +5, Mechanics +3\n> - **Languages** Any three\n> - **Proficiency Bonus** +2\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Cyberspace Helper.*** Assists with net navigation and software."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Net Monkey Pro",
+      "description": "Bot AI (PB +2) — INT 18 (+4), WIS 10 (+0), CHA 10 (+0); Computers +8, Mechanics +6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Net Monkey Pro\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|18 (+4)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +8, Mechanics +6\n> - **Languages** Any three\n> - **Proficiency Bonus** +2\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Cyberspace Helper.*** Advanced computer and software assistant."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Science Guy I",
+      "description": "Bot AI (PB +2) — INT 14 (+2), WIS 10 (+0), CHA 10 (+0); Computers +4, Life Science +6, Mechanics +4, Physical Science +6, Social Science +4",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Science Guy I\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|14 (+2)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +4, Life Science +6, Mechanics +4, Physical Science +6, Social Science +4\n> - **Languages** Any three\n> - **Proficiency Bonus** +2\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Research Assistant.*** Specialized in scientific and engineering knowledge."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Science Guy II",
+      "description": "Bot AI (PB +3) — INT 18 (+4), WIS 10 (+0), CHA 10 (+0); Computers +7, Life Science +10, Mechanics +10, Physical Science +10, Social Science +7",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Science Guy II\n> *Bot AI (Daemon / Vehicle AI)*\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |—|—|—|18 (+4)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +7, Life Science +10, Mechanics +10, Physical Science +10, Social Science +7\n> - **Languages** Any three\n> - **Proficiency Bonus** +3\n> ___\n> ***Bot Traits.*** Instant calculator, eidetic memory, Help action on non-combat Intelligence checks (cannot use applied physical skills).\n>\n> ***Research Assistant.*** R&D-grade scientific and engineering AI."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Deinonychus+",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 13 (natural armor), HP 13 (3d8), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Deinonychus+\n> *Medium animal*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 13 (3d8)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|17 (+3)|10 (+0)|1 (-5)|10 (+0)|7 (-2)|\n> ___\n> - **Skills** Perception +2\n> - **Senses** Passive Perception 12\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Pounce.*** Move 6+ m straight toward a target and hit with Claw: DC 13 Str save or knocked prone; bonus action Bite against prone target.\n>\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 7 (1d8 + 3) piercing damage.\n>\n> ***Claw.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 8 (1d10 + 3) slashing damage, or 12 (2d8 + 3) with Pounce."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dinocrocuta",
+      "description": "Large animal (CR 1 (200 XP)) — AC 14 (natural armor), DR 2, HP 51 (6d10+18), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Dinocrocuta\n> *Large animal*\n> ___\n> - **Armor Class** 14 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 51 (6d10+18)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|16 (+3)|2 (-4)|13 (+1)|7 (-2)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Acute Olfaction, Passive Perception 13\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Keen Smell.*** Advantage on Perception checks relying on smell.\n>\n> ***Rampage.*** When reducing a target to 0 HP with a melee attack, bonus action to move half speed and make a Bite attack.\n>\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +7 to hit, reach 1.5 m., one target. *Hit:* 12 (2d6 + 5) armor-piercing piercing damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dire-Skunk",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 11 (natural armor), DR 2, HP 15 (2d8+6), Speed 9 m., burrow 1.5 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Dire-Skunk\n> *Medium animal*\n> ___\n> - **Armor Class** 11 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 15 (2d8+6)\n> - **Speed** 9 m., burrow 1.5 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|12 (+1)|16 (+3)|2 (-4)|13 (+1)|5 (-3)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Acute Olfaction, Darkvision, Passive Perception 13\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Smell.*** Advantage on Perception checks relying on smell.\n>\n> ***Rampage.*** Bonus action half-speed move and Bite on reducing target to 0 HP.\n>\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 8 (1d10 + 3) piercing damage.\n>\n> ***Spray (1/Encounter).*** 6 m cone; DC 13 Con save vs poison or spend action retching/reeling (repeat save each turn). Covers targets in odor (advantage to track by smell, disadvantage on Charisma checks for 2 hrs scrubbing)."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Occisorsaurus Rex",
+      "description": "Huge animal (CR 8 (3,900 XP)) — AC 16 (natural armor), DR 2, HP 136 (13d12+52), Speed 15 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Occisorsaurus Rex\n> *Huge animal*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 136 (13d12+52)\n> - **Speed** 15 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |29 (+9)|14 (+2)|19 (+4)|2 (-4)|13 (+1)|9 (-1)|\n> ___\n> - **Skills** Perception +4\n> - **Senses** Acute Olfaction, Passive Perception 14\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Keen Smell.*** Advantage on Perception checks relying on smell.\n>\n> ### Actions\n> ***Multiattack.*** Makes one Bite and one Tail attack.\n>\n> ***Bite.*** *Melee Weapon Attack:* +12 to hit, reach 3 m., one target. *Hit:* 35 (4d12 + 9) piercing damage.\n>\n> ***Tail.*** *Melee Weapon Attack:* +12 to hit, reach 3 m., one target. *Hit:* 22 (3d8 + 9) piercing damage plus 6 (1d12) poison damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Quillion",
+      "description": "Large animal (CR 3 (700 XP)) — AC 15 (natural armor), DR 2, HP 52 (7d10+14), Speed 15 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Quillion\n> *Large animal*\n> ___\n> - **Armor Class** 15 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 52 (7d10+14)\n> - **Speed** 15 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|17 (+3)|15 (+2)|4 (-2)|13 (+1)|9 (-1)|\n> ___\n> - **Skills** Perception +3, Stealth +7\n> - **Senses** Acute Olfaction, Passive Perception 13\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Cloakers.*** Free action to become Invisible.\n>\n> ***Keen Smell.*** Advantage on smell-based Perception.\n>\n> ***Pounce.*** Move 6+ m and hit with Claws: DC 15 Str save or prone; bonus action Bite and Quills.\n>\n> ***Quilled.*** Reaction Quills attack against any melee attacker.\n>\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +7 to hit, reach 1.5 m., one target. *Hit:* 10 (1d10 + 5) piercing.\n>\n> ***Claws.*** *Melee Weapon Attack:* +7 to hit, reach 1.5 m., one target. *Hit:* 12 (2d6 + 5) slashing.\n>\n> ***Quills.*** *Melee Weapon Attack:* +7 to hit, reach 1.5 m., one target. *Hit:* 8 (1d6 + 5) piercing plus 5 (1d10) poison."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rad-Scorp",
+      "description": "Large animal (CR 3 (700 XP)) — AC 17 (natural armor), DR 4, HP 59 (7d10+21), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Rad-Scorp\n> *Large animal*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Damage Reduction** 4\n> - **Hit Points** 59 (7d10+21)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|13 (+1)|17 (+3)|1 (-5)|9 (-1)|3 (-4)|\n> ___\n> - **Senses** Blindsight 18 m., Passive Perception 9\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Scary Kills.*** Reducing a target to 0 HP forces creatures within 9 m to pass a DC 12 Cha save or be frightened until end of next turn.\n>\n> ### Actions\n> ***Multiattack.*** Two Claw attacks and one Sting attack.\n>\n> ***Claw.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 8 (1d8 + 4) bludgeoning and grappled (escape DC 14).\n>\n> ***Sting.*** *Melee Weapon Attack:* +6 to hit, reach 3 m., one target. *Hit:* 9 (1d10 + 4) piercing plus 11 (2d10) poison."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Ape",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 13, HP 15 (3d8+2), Speed 9 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Ape\n> *Medium animal*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 15 (3d8+2)\n> - **Speed** 9 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|14 (+2)|6 (-2)|13 (+1)|7 (-2)|\n> ___\n> - **Skills** Athletics +6, Perception +3\n> - **Senses** Passive Perception 13\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Furious Fists.*** Once per turn, on hitting with Punch, immediately make one extra Punch against the same target.\n>\n> ### Actions\n> ***Punch.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 7 (1d6 + 4) bludgeoning damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Bird of Prey",
+      "description": "Small animal (CR 1/4 (50 XP)) — AC 14, HP 9 (2d6+2), Speed 3 m., fly 21 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Bird of Prey\n> *Small animal*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 9 (2d6+2)\n> - **Speed** 3 m., fly 21 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |6 (-2)|18 (+4)|12 (+1)|2 (-4)|14 (+2)|7 (-2)|\n> ___\n> - **Skills** Perception +4\n> - **Senses** Passive Perception 14\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Sight.*** Advantage on sight-based Perception.\n>\n> ***Dive Bomb.*** Move 9+ m straight toward target: Claw attack with advantage; on hit, DC 8 Str save or prone.\n>\n> ### Actions\n> ***Claw.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 6 (1d4 + 4) piercing, or 11 (2d6 + 4) with Dive Bomb."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Boar",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 11 (natural armor), HP 15 (3d8+3), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Boar\n> *Medium animal*\n> ___\n> - **Armor Class** 11 (natural armor)\n> - **Hit Points** 15 (3d8+3)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |19 (+4)|11 (+0)|12 (+1)|3 (-4)|9 (-1)|7 (-2)|\n> ___\n> - **Senses** Passive Perception 9\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Charge.*** Move 6+ m straight and hit with Gore: +4 (1d8) slashing and DC 14 Str save or prone.\n>\n> ***Relentless (1/Encounter).*** Damage of 7 or less that would drop it to 0 HP drops it to 1 HP instead.\n>\n> ### Actions\n> ***Gore.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 11 (1d8 + 4) piercing damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Canine",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 13 (natural armor), HP 13 (2d8+4), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Canine\n> *Medium animal*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 13 (2d8+4)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|15 (+2)|14 (+2)|3 (-4)|12 (+1)|7 (-2)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Acute Olfaction, Passive Perception 13\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Hearing and Smell.*** Advantage on Perception checks relying on hearing or smell.\n>\n> ***Pack Tactics.*** Advantage on attack rolls if an unincapacitated ally is within 1.5 m of the target.\n>\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 10 (2d6 + 3) piercing; DC 13 Str save or knocked prone."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Constrictor",
+      "description": "Large animal (CR 1/4 (50 XP)) — AC 12 (natural armor), HP 14 (2d10+3), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Constrictor\n> *Large animal*\n> ___\n> - **Armor Class** 12 (natural armor)\n> - **Hit Points** 14 (2d10+3)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|15 (+2)|12 (+1)|1 (-5)|10 (+0)|3 (-4)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Blindsight 1.5 m., Passive Perception 10\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 6 (1d4 + 4) bludgeoning, 1 level of exhaustion, and grappled/restrained (escape DC 16)."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Equine",
+      "description": "Large animal (CR 1/4 (50 XP)) — AC 11, HP 15 (2d10+4), Speed 18 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Equine\n> *Large animal*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 15 (2d10+4)\n> - **Speed** 18 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|12 (+1)|14 (+2)|3 (-4)|11 (+0)|7 (-2)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***Hooves.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 9 (2d4 + 4) piercing damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Feline",
+      "description": "Medium animal (CR 1/4 (50 XP)) — AC 13, HP 13 (3d8), Speed 15 m., climb 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Feline\n> *Medium animal*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 13 (3d8)\n> - **Speed** 15 m., climb 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|17 (+3)|10 (+0)|3 (-4)|14 (+2)|7 (-2)|\n> ___\n> - **Skills** Perception +4, Stealth +7\n> - **Senses** Darkvision, Passive Perception 14\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Hearing and Sight.*** Advantage on Perception checks relying on hearing or sight.\n>\n> ***Pounce.*** Move 6+ m straight and hit with Claw: DC 13 Str save or prone; bonus action Bite.\n>\n> ### Actions\n> ***Claw.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 7 (1d8 + 3) piercing.\n>\n> ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 1.5 m., one target. *Hit:* 6 (1d6 + 3) piercing."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Recombinant Lizard",
+      "description": "Large animal (CR 1/4 (50 XP)) — AC 12 (natural armor), HP 19 (3d10+3), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "stat_block_md": "___\n> ## Recombinant Lizard\n> *Large animal*\n> ___\n> - **Armor Class** 12 (natural armor)\n> - **Hit Points** 19 (3d10+3)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |19 (+4)|12 (+1)|13 (+1)|2 (-4)|10 (+0)|5 (-3)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 1.5 m., one target. *Hit:* 11 (2d6 + 4) piercing plus 2 (1d4) poison damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

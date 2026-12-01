@@ -83,8 +83,8 @@ def _recover_hit_dice(data: dict, classes: list[dict], options: dict) -> None:
 
 def _refill_magic_resources(data: dict, kind: str, options: dict) -> None:
     _LONG_REST_TYPES = frozenset((
-        "Slots / Level", "Shadowdark", "Spell Points",
-        "PERLEVEL", "SHADOWDARK", "POINTS", "Slots", "SLOTS",
+        "Slots / Level", "Shadowdark", "Spell Points", "Hacking", "Psionics",
+        "PERLEVEL", "SHADOWDARK", "POINTS", "HACKING", "PSIONICS", "Slots", "SLOTS",
     ))
     reset_window = {"short"} if kind == "short" else {"short", "long"}
 

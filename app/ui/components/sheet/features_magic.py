@@ -71,18 +71,41 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
     resources = magic.get("resources", [])
     spells = magic.get("spells", [])
 
-    # DARK casters have no "prepared" concept — spells are always prepared and the
-    # meaningful flag is river membership (reusing `prepared`). Relabel accordingly.
+    style_flags = state["vd"].get("style_flags", {})
     has_dark = any(r['magic_type'] == MagicType.DARK.value for r in resources)
     prepared_label = "River" if has_dark else "Prepared"
 
-    # PSIONICS (Voidrunner): reword the fantasy-magic vocabulary to "Powers" so
-    # psi-only characters aren't reading "Spell". Whole-card scope, mirroring the
-    # DARK relabel above — fine because Voidrunner sheets are psionics-only.
+    # PSIONICS (Voidrunner) & HACKING (GeneFunk 2090): reword the fantasy-magic
+    # vocabulary so psi/hacker characters read native terminology.
     has_psionics = any(r['magic_type'] == MagicType.PSIONICS.value for r in resources)
-    spell_noun = "Power" if has_psionics else "Spell"
-    dc_label = "Power DC" if has_psionics else "Save DC"
-    atk_label = "Manifest Atk" if has_psionics else "Attack"
+    is_hacking = (
+        style_flags.get("spell_noun") == "Hack"
+        or any(r['magic_type'] == MagicType.HACKING.value for r in resources)
+    )
+    if is_hacking:
+        spell_noun = "Hack"
+        dc_label = "Hack Save DC"
+        atk_label = "Hack Attack"
+        resource_noun = "Hacking Resource"
+        cast_label = "Launch Time"
+        school_label = "Hack Type"
+        ritual_label = "Take Your Time"
+    elif has_psionics:
+        spell_noun = "Power"
+        dc_label = "Power DC"
+        atk_label = "Manifest Atk"
+        resource_noun = "Magic Resource"
+        cast_label = "Casting Time"
+        school_label = "School"
+        ritual_label = "Ritual"
+    else:
+        spell_noun = "Spell"
+        dc_label = "Save DC"
+        atk_label = "Attack"
+        resource_noun = "Magic Resource"
+        cast_label = "Casting Time"
+        school_label = "School"
+        ritual_label = "Ritual"
 
     # Which resource expansions are open. Bound into page `state` so they survive
     # the `_save` re-render — otherwise spending a pool with +/- collapses the card
@@ -90,7 +113,8 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
     expanded = state.setdefault("magic_expanded", set())
 
     if not resources:
-        ui.label("No magic resources yet. Add one to start tracking spells.").classes('text-gray-500 italic text-sm py-2')
+        empty_noun = "hacking" if is_hacking else "magic"
+        ui.label(f"No {empty_noun} resources yet. Add one to start tracking {spell_noun.lower()}s.").classes('text-gray-500 italic text-sm py-2')
 
     for r in resources:
         exp = ui.expansion(f"{r['name']} ({r['magic_type']})", icon='auto_awesome',
@@ -179,14 +203,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     ui.button(icon='add', on_click=lambda n=er_rname: _er_adjust(1, n)).props('flat round dense size=sm')
 
             with ui.row().classes('gap-1 mt-1'):
-                ui.button("Edit", icon='edit', on_click=lambda n=rname: _open_edit_resource(cs, _save, n)).props('flat dense color=primary')
+                ui.button("Edit", icon='edit', on_click=lambda n=rname: _open_edit_resource(cs, _save, n, is_hacking=is_hacking)).props('flat dense color=primary')
 
                 async def _rm_resource(n=rname):
                     updated = [mr for mr in cs.magic_resources if mr.name != n]
                     await _save({"magic_resources": [mr.model_dump() for mr in updated]})
                 ui.button("Remove", icon='delete', on_click=_rm_resource).props('flat dense color=negative')
 
-    ui.button("Add Magic Resource", icon='add', on_click=lambda: _open_add_resource(cs, _save, resources)).props('unelevated color=indigo').classes('mt-2')
+    ui.button(f"Add {resource_noun}", icon='add', on_click=lambda: _open_add_resource(cs, _save, resources, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
 
     if resources or spells:
         ui.separator()
@@ -204,7 +228,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                 ui.label("Filter:").classes('text-xs text-gray-500')
                 for key, label in ((("prepared", prepared_label),
                                     ("concentration", "Concentration"),
-                                    ("ritual", "Ritual"))):
+                                    ("ritual", ritual_label))):
                     def _on_change(e, k=key):
                         filt[k] = bool(e.value)
                         _spells_section.refresh()
@@ -246,7 +270,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                     dur_display = f"Conc. {dur}" if sp.get('concentration') and dur else ('Conc.' if sp.get('concentration') else dur or '—')
                                     ui.label(dur_display).classes('w-24 text-gray-400 text-xs')
                                     ui.label(sp.get('resource_name') or '—').classes('w-24 text-gray-400 text-sm')
-                                ui.button(icon='edit', on_click=lambda n=sp_name, i=orig_idx: _open_edit_spell(cs, _save, resources, n, i)).props('flat round dense color=primary')
+                                ui.button(icon='edit', on_click=lambda n=sp_name, i=orig_idx: _open_edit_spell(cs, _save, resources, n, i, spell_noun=spell_noun, is_hacking=is_hacking)).props('flat round dense color=primary')
                                 async def _rm_spell(n=sp_name):
                                     updated = [s for s in cs.spells if s.name != n]
                                     await _save({"spells": [s.model_dump() for s in updated]})
@@ -255,29 +279,30 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                             with desc_row:
                                 render_detail_pairs([
                                     ("Level", "Cantrip" if sp['level'] == 0 else str(sp['level'])),
-                                    ("School", sp.get('school')),
-                                    ("Casting Time", sp.get('casting_time')),
+                                    (school_label, sp.get('school')),
+                                    (cast_label, sp.get('casting_time')),
                                     ("Range", sp.get('spell_range')),
                                     ("Duration", sp.get('duration')),
                                     ("Concentration", "Yes" if sp.get('concentration') else "No"),
-                                    ("Ritual", "Yes" if sp.get('ritual') else "No"),
+                                    (ritual_label, "Yes" if sp.get('ritual') else "No"),
                                     ("Resource", sp.get('resource_name')),
                                     (prepared_label, "Yes" if sp.get('prepared') else "No"),
                                 ])
                                 render_plain_markdown(sp.get('description'))
                             info_row.on('click', lambda dr=desc_row: toggle_element_display(dr))
 
-            ui.button(f"Add {spell_noun}", icon='add', on_click=lambda: _open_add_spell(cs, _save, resources, user=user)).props('unelevated color=indigo').classes('mt-2')
+            ui.button(f"Add {spell_noun}", icon='add', on_click=lambda: _open_add_spell(cs, _save, resources, user=user, spell_noun=spell_noun, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
 
         _spells_section()
 
 
-def _open_add_resource(cs, _save, resources):
+def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False):
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-        ui.label("Add Magic Resource").classes('text-lg font-bold mb-2 text-white')
-        inp_name = ui.input("Name", value="Spellcasting").classes('w-full')
+        ui.label("Add Hacking Resource" if is_hacking else "Add Magic Resource").classes('text-lg font-bold mb-2 text-white')
+        inp_name = ui.input("Name", value="Hacking" if is_hacking else "Spellcasting").classes('w-full')
         inp_src  = ui.input("Source (class/feat/item)").classes('w-full')
-        inp_type = ui.select([t.value for t in MagicType], label="Magic Type", value=MagicType.PERLEVEL.value).classes('w-full')
+        default_type = MagicType.HACKING.value if is_hacking else MagicType.PERLEVEL.value
+        inp_type = ui.select([t.value for t in MagicType], label="Resource Type" if is_hacking else "Magic Type", value=default_type).classes('w-full')
         inp_attr = ui.select(["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else []) + [None], label="Attribute", value="INT").classes('w-full')
         with ui.row().classes('w-full gap-2'):
             inp_atk_misc = ui.number("Attack Misc", value=0, step=1).classes('flex-1').props('dense')
@@ -285,8 +310,9 @@ def _open_add_resource(cs, _save, resources):
         slots_container = ui.column().classes('w-full gap-0')
         slots_container.bind_visibility_from(inp_type, 'value', backward=lambda v: v != MagicType.DARK.value)
         with slots_container:
-            inp_slots = ui.input("Slots (comma-separated, e.g. 4,2)", value="").classes('w-full')
-            ui.label("SLOTS: one entry. PERLEVEL: per level. SHADOWDARK/POINTS/PSIONICS: leave blank or single.").classes('text-xs text-gray-500')
+            slots_label = "Hack Slots L1–L5 (comma-separated, e.g. 2,0,0,0,0)" if is_hacking else "Slots (comma-separated, e.g. 4,2)"
+            inp_slots = ui.input(slots_label, value="").classes('w-full')
+            ui.label("SLOTS: one entry. PERLEVEL/HACKING: per level. SHADOWDARK/POINTS/PSIONICS: leave blank or single.").classes('text-xs text-gray-500')
 
         d_vessel, d_current, d_vessel_misc, d_river_misc, d_vr_base, d_vr_misc = _dark_fields(inp_type)
 
@@ -367,7 +393,7 @@ def _open_add_resource(cs, _save, resources):
     dialog.open()
 
 
-def _open_edit_resource(cs, _save, resource_name):
+def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False):
     res_obj = next((mr for mr in cs.magic_resources if mr.name == resource_name), None)
     if not res_obj:
         return
@@ -386,7 +412,7 @@ def _open_edit_resource(cs, _save, resource_name):
     )
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-        ui.label("Edit Magic Resource").classes('text-lg font-bold mb-2 text-white')
+        ui.label("Edit Hacking Resource" if is_hacking else "Edit Magic Resource").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name", value=res_obj.name).classes('w-full')
         inp_src  = ui.input("Source (class/feat/item)", value=res_obj.source or "").classes('w-full')
         inp_type = ui.select([t.value for t in MagicType], label="Magic Type", value=res_obj.magic_type.value if hasattr(res_obj.magic_type, 'value') else res_obj.magic_type).classes('w-full')
@@ -492,7 +518,7 @@ def _open_edit_resource(cs, _save, resource_name):
     dialog.open()
 
 
-async def _open_add_spell(cs, _save, resources, user=None):
+async def _open_add_spell(cs, _save, resources, user=None, *, spell_noun: str = "Spell", is_hacking: bool = False):
     lib_rows = []
     async with service_session() as session:
         lib_rows = await list_spells(session, cs.style, owner_id=user.id if user else None)
@@ -500,7 +526,7 @@ async def _open_add_spell(cs, _save, resources, user=None):
     selected_school = {"value": ""}
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-        ui.label("Add Spell").classes('text-lg font-bold mb-2 text-white')
+        ui.label(f"Add {spell_noun}").classes('text-lg font-bold mb-2 text-white')
 
         lib_select = None
         lib_map = {}
@@ -519,14 +545,20 @@ async def _open_add_spell(cs, _save, resources, user=None):
             ).props('dense outlined dark').classes('w-full mb-2')
 
         inp_name   = ui.input("Name").classes('w-full')
-        inp_level  = ui.number("Level (0=cantrip)", value=0, min=0, max=9, step=1).classes('w-full').props('dense')
+        inp_level  = ui.number(
+            "Level (1–5)" if is_hacking else "Level (0=cantrip)",
+            value=1 if is_hacking else 0,
+            min=0,
+            max=5 if is_hacking else 9,
+            step=1,
+        ).classes('w-full').props('dense')
         inp_desc   = ui.textarea("Description").classes('w-full').props('rows=3')
-        inp_cast   = ui.input("Casting Time").classes('w-full').props('dense')
+        inp_cast   = ui.input("Launch Time" if is_hacking else "Casting Time").classes('w-full').props('dense')
         with ui.row().classes('w-full gap-2'):
             inp_range  = ui.input("Range").classes('flex-1').props('dense')
             inp_dur    = ui.input("Duration").classes('flex-1').props('dense')
         with ui.row().classes('w-full gap-4'):
-            inp_ritual = ui.checkbox("Ritual")
+            inp_ritual = ui.checkbox("Take Your Time (Software)" if is_hacking else "Ritual")
             inp_conc   = ui.checkbox("Concentration")
         resource_names = [r['name'] for r in resources]
         inp_res    = ui.select(resource_names + [None], label="Resource", value=resource_names[0] if resource_names else None).classes('w-full')
@@ -584,21 +616,27 @@ async def _open_add_spell(cs, _save, resources, user=None):
     dialog.open()
 
 
-def _open_edit_spell(cs, _save, resources, spell_name, spell_idx):
+def _open_edit_spell(cs, _save, resources, spell_name, spell_idx, *, spell_noun: str = "Spell", is_hacking: bool = False):
     spell_obj = next((s for s in cs.spells if s.name == spell_name), None)
     if not spell_obj:
         return
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-        ui.label("Edit Spell").classes('text-lg font-bold mb-2 text-white')
+        ui.label(f"Edit {spell_noun}").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name", value=spell_obj.name).classes('w-full')
-        inp_level  = ui.number("Level (0=cantrip)", value=spell_obj.level, min=0, max=9, step=1).classes('w-full').props('dense')
+        inp_level  = ui.number(
+            "Level (1–5)" if is_hacking else "Level (0=cantrip)",
+            value=spell_obj.level,
+            min=0,
+            max=5 if is_hacking else 9,
+            step=1,
+        ).classes('w-full').props('dense')
         inp_desc   = ui.textarea("Description", value=spell_obj.description or "").classes('w-full').props('rows=3')
-        inp_cast   = ui.input("Casting Time", value=spell_obj.casting_time or "").classes('w-full').props('dense')
+        inp_cast   = ui.input("Launch Time" if is_hacking else "Casting Time", value=spell_obj.casting_time or "").classes('w-full').props('dense')
         with ui.row().classes('w-full gap-2'):
             inp_range  = ui.input("Range", value=spell_obj.spell_range or "").classes('flex-1').props('dense')
             inp_dur    = ui.input("Duration", value=spell_obj.duration or "").classes('flex-1').props('dense')
         with ui.row().classes('w-full gap-4'):
-            inp_ritual = ui.checkbox("Ritual", value=spell_obj.ritual)
+            inp_ritual = ui.checkbox("Take Your Time (Software)" if is_hacking else "Ritual", value=spell_obj.ritual)
             inp_conc   = ui.checkbox("Concentration", value=spell_obj.concentration)
         resource_names = [r['name'] for r in resources]
         options = list(resource_names)

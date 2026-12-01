@@ -175,6 +175,9 @@ def default_money(style: SheetStyle) -> dict[str, int]:
     if style == SheetStyle.VOIDRUNNER:
         # Voidrunner's galaxy runs on credits ('cr'), not fantasy coinage.
         return {"cr": 0}
+    if style == SheetStyle.GENEFUNK:
+        # GeneFunk 2090 uses Satoshi ('シ'), 1/100,000,000th of a bitcoin.
+        return {"シ": 0}
     return {"CP": 0, "SP": 0, "EP": 0, "GP": 0, "PP": 0}
 
 
@@ -270,7 +273,7 @@ async def build_blank_character_data(
         "initiative": {"base": 0, "misc": 0},
         "conditions": [],
         "inspiration": False if style == SheetStyle.SHADOWDARK else True,
-        "speed": 30,
+        "speed": 9 if style == SheetStyle.GENEFUNK else 30,
         "size": "Medium",
         "proficiency": {
             "weapon": prof_aggregate["weapon"],

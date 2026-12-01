@@ -32,8 +32,8 @@ def test_dnd_2024_edition_flow_weapon_mastery_gear_mounts_and_spells(
     authed_page.goto(f"{base}/sheet/new")
     expect(authed_page.get_by_text("Select Game System")).to_be_visible()
 
-    # Keep /sheet/new compact at 6 system cards (one unified D&D 5e card).
-    expect(authed_page.locator(".q-card")).to_have_count(6)
+    # Keep /sheet/new compact at 7 system cards (one unified D&D 5e card + GeneFunk 2090).
+    expect(authed_page.locator(".q-card")).to_have_count(7)
     authed_page.locator(".q-card", has_text="Dungeons & Dragons 5e").first.click()
 
     dlg = active_dialog(authed_page)
@@ -134,9 +134,11 @@ def test_dnd_2024_edition_flow_weapon_mastery_gear_mounts_and_spells(
 
     # --- 3. 2024 Spell Library picker ---
     authed_page.get_by_role("tab", name="Character", exact=True).click()
+    expect(authed_page.locator(".q-transition--slide-left-leave-active")).to_have_count(0)
     feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
     expect(feat_card).to_be_visible()
     feat_card.get_by_role("tab", name="Magic", exact=True).click()
+    expect(feat_card.locator(".q-transition--slide-left-leave-active")).to_have_count(0)
     m_panel = feat_card.locator(".q-tab-panel", has_text="Add Magic Resource").first
     expect(m_panel).to_be_visible()
     m_panel.get_by_role("button", name="Add Magic Resource").click()

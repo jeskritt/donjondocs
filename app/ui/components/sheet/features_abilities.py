@@ -16,7 +16,13 @@ from app.ui.components.sheet.helpers import _render_ability_tracker
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
+DEFAULT_ABILITY_SOURCES = [
+    "Class", "Background", "Heritage", "Culture", "Feat", "Item", "DM Gift", "General",
+]
+
+
 def _render_abilities_tab(state, cs, features, _save):
+    source_options = list(state["vd"].get("style_flags", {}).get("ability_sources") or DEFAULT_ABILITY_SOURCES)
     if not features:
         ui.label("No abilities or features added yet.").classes('text-gray-500 italic text-sm py-2')
 
@@ -56,7 +62,7 @@ def _render_abilities_tab(state, cs, features, _save):
                                 _render_ability_tracker(cs, fname, tracker, _save)
 
                             with ui.row().classes('gap-1 mt-2'):
-                                ui.button("Edit", icon='edit', on_click=lambda n=fname: _open_edit_ability(cs, _save, n)).props('flat dense color=primary')
+                                ui.button("Edit", icon='edit', on_click=lambda n=fname: _open_edit_ability(cs, _save, n, source_options)).props('flat dense color=primary')
 
                                 async def _remove(n=fname):
                                     updated = [a for a in cs.abilities if a.name != n]
@@ -64,16 +70,17 @@ def _render_abilities_tab(state, cs, features, _save):
                                 ui.button("Remove", icon='delete', on_click=_remove).props('flat dense color=negative')
 
     def _open_add():
-        _open_add_ability(cs, _save)
+        _open_add_ability(cs, _save, source_options)
 
     ui.button("Add Ability / Feature", icon='add', on_click=_open_add).props('unelevated color=indigo').classes('mt-2')
 
 
-def _open_add_ability(cs, _save):
+def _open_add_ability(cs, _save, source_options=None):
+    opts = list(source_options or DEFAULT_ABILITY_SOURCES)
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Add Ability / Feature").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name").classes('w-full')
-        inp_source = ui.select(["Class","Background","Heritage","Culture","Feat","Item","DM Gift","General"], label="Source", value="Class").classes('w-full')
+        inp_source = ui.select(opts, label="Source", value=opts[0]).classes('w-full')
         inp_desc   = ui.textarea("Description").classes('w-full').props('rows=3')
         ui.label("Sub-features (optional)").classes('text-sm text-gray-400 mt-2')
         sub_inputs = []
@@ -124,15 +131,19 @@ def _open_add_ability(cs, _save):
     dialog.open()
 
 
-def _open_edit_ability(cs, _save, ability_name):
+def _open_edit_ability(cs, _save, ability_name, source_options=None):
     ability_obj = next((a for a in cs.abilities if a.name == ability_name), None)
     if not ability_obj:
         return
     ability_idx = next(i for i, a in enumerate(cs.abilities) if a.name == ability_name)
+    opts = list(source_options or DEFAULT_ABILITY_SOURCES)
+    cur_src = ability_obj.source or "General"
+    if cur_src not in opts:
+        opts.append(cur_src)
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Edit Ability / Feature").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name", value=ability_obj.name).classes('w-full')
-        inp_source = ui.select(["Class","Background","Heritage","Culture","Feat","Item","DM Gift","General"], label="Source", value=ability_obj.source or "General").classes('w-full')
+        inp_source = ui.select(opts, label="Source", value=cur_src).classes('w-full')
         inp_desc   = ui.textarea("Description", value=ability_obj.description).classes('w-full').props('rows=3')
         ui.label("Sub-features (optional)").classes('text-sm text-gray-400 mt-2')
         sub_inputs = []

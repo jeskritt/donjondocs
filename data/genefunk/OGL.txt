@@ -1,0 +1,14 @@
+OPEN GAME LICENSE Version 1.0a
+
+The JSON catalog files in this directory (`data/genefunk/*.json`) contain Open Game Content
+derived from GeneFunk 2090 (Core Rulebook v1.81) and GeneFunk 2090: Shadows of Korea
+by CRISPR Monkey Studios (James Armstrong) under the Open Game License v 1.0a.
+
+Section 15 COPYRIGHT NOTICE
+Open Game License v 1.0a Copyright 2000, Wizards of the Coast, LLC.
+System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.; Authors Mike Mearls,
+Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb,
+Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax
+and Dave Arneson.
+GeneFunk 2090 Copyright 2020, CRISPR Monkey Studios; Author James Armstrong.
+GeneFunk 2090: Shadows of Korea Copyright 2021, CRISPR Monkey Studios; Author James Armstrong.

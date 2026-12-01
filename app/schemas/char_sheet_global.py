@@ -60,6 +60,9 @@ class MagicType(str, enum.Enum):
           single spend-from-a-pool), but surfaced as an obvious "Psionics" choice
           and reworded to "Powers" on the sheet so psi-only characters aren't
           hunting through fantasy-magic options.
+    HACKING: GeneFunk 2090 hack slots — mechanically identical to PERLEVEL
+          (levels 1–5), but surfaced as "Hacking" and reworded to "Hacks"
+          (Hack Attack, Hack Save DC, Launch Time).
     """
     SLOTS = "Slots"
     PERLEVEL = "Slots / Level"
@@ -67,6 +70,7 @@ class MagicType(str, enum.Enum):
     SHADOWDARK = "Shadowdark"
     DARK = "Dark"
     PSIONICS = "Psionics"
+    HACKING = "Hacking"
     
 
 class SimpleAbility(BaseModel):

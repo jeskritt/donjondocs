@@ -2,7 +2,7 @@
 
 **A home for your tabletop characters, and your monsters too.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, and **Shadowrun: Anarchy 2.0** characters in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, and **Shadowrun: Anarchy 2.0** characters in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
@@ -138,7 +138,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 
 *See all 11 screenshots — including Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
-### Seven rulesets across six system cards
+### Eight rulesets across seven system cards
 
 **5e-family sheets** (multiclass-aware, live AC/save/skill/spell-DC math, HP `+/-` & slider, death saves, short/long rests, per-item equipment editing, searchable library pickers):
 - **D&D 5e (2024 & 2014)** — pick **2024 Rules (SRD 5.2)** or **2014 Rules (SRD 5.1)** right in the New Character dialog. 2024 sheets include **Weapon Mastery** tracking (`Ma` toggle column, class-scaled `Masteries X / Y` counter, Mastery badges with hover rule tooltips), `Species` labels, updated 2024 tools/gear/mounts/vehicles, and revised SRD 5.2 spells & animal stat blocks.
@@ -146,6 +146,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 - **Shadowdark RPG** — minimalist OSR layout with proficiency bonus hidden and single-currency GP tracking.
 - **Ultramodern5 (UM5)** — sci-fi/modern 5e with dollar-priced gear, optional **7th "Vigor" attribute** (auto-enabled by Vigor casters like the Magus), and Vigor-powered **DARK** magic (vessel/river/VR pool).
 - **Voidrunner** — sci-fi expansion of Level Up: A5e with psionic classes, credits (`cr`), futuristic gear/cyberware/vehicles, Strife/maneuvers, and a dedicated **Psionics** power pool.
+- **GeneFunk 2090** — biopunk/cyberpunk 5e (Core Rulebook + *Shadows of Korea* Part 5, OGL 1.0a) with `Genome` labels, 20 custom skills (`Computers`, `Drive`, `Streetwise`, sciences), Satoshi (`シ`) currency, metric movement (`9 m`), automatic **Damage Reduction (DR)** (equipped armor vs non-stacking Dermal Weave + misc), toggleable **Extra Senses**, a dedicated **Upgrades** tab (`Bioware` / `Cybernetic` / `Daemon`, `X / 8` cap with cosmetic exemption), **Hacking** slots & 165 Level 1–5 hacks, **Cadre & Mosaic Score**, plus Daemon AI, Bot, Vehicle, and Bioengineered Bestiary stat blocks.
 
 **Non-5e sheets:**
 - **Shadowrun: Anarchy 2.0** — narrative cyberpunk-fantasy d6 dice-pool system built on its own dedicated schema, builder, and dark-mode layout:
@@ -255,5 +256,5 @@ If you modify this application and offer it as a service over a network, you mus
 ### Game Data
 The game mechanics, rules, and trademarks referenced by the bundled data files (under `data/`) are the property of their respective creators and are **NOT** covered by the AGPL-3.0 license:
 - **D&D 5e (2014 & 2024)** content is provided under the Wizards of the Coast [Systems Reference Document 5.1](https://dnd.wizards.com/resources/systems-reference-document) and [System Reference Document 5.2](https://www.dndbeyond.com/srd) (CC-BY-4.0).
-- **Level Up: Advanced 5e**, **Ultramodern5**, and **Voidrunner** content is provided under their respective open gaming licenses.
+- **Level Up: Advanced 5e**, **Ultramodern5**, **Voidrunner**, and **GeneFunk 2090** (*Core Rulebook* & *Shadows of Korea*, CRISPR Monkey Studios) content is provided under the Open Game License v1.0a (`OGL.txt` in each catalog folder).
 - **Shadowdark RPG** and **Shadowrun: Anarchy 2.0** bundled data files contain only concise mechanical reference stats and blank/template layouts for personal play; all respective trademarks and game rules belong to their copyright holders.

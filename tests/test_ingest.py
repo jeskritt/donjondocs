@@ -74,6 +74,7 @@ def test_get_style_from_filename():
     assert get_style_from_filename("weapon_ultramodern.csv") == SheetStyle.UM5
     assert get_style_from_filename("weapon_voidrunner.csv") == SheetStyle.VOIDRUNNER
     assert get_style_from_filename("equipment_gear_voidrunner.csv") == SheetStyle.VOIDRUNNER
+    assert get_style_from_filename("weapons_genefunk.csv") == SheetStyle.GENEFUNK
     assert get_style_from_filename("random.csv") == SheetStyle.DND5E
 
 

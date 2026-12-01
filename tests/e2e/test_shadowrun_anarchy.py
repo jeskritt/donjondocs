@@ -20,7 +20,7 @@ def test_shadowrun_anarchy_creation_controls_and_markdown_templates(
     # Regression check: every system card's Select button must stay strictly
     # inside its own card bounds (prevents Quasar flex-wrap horizontal overflow).
     cards = authed_page.locator(".q-card")
-    expect(cards).to_have_count(6)
+    expect(cards).to_have_count(7)
     for i in range(6):
         card = cards.nth(i)
         btn = card.get_by_role("button", name="Select")

@@ -85,6 +85,13 @@ async def sheet_creator_page():
                 "#34D399",
             )
             system_card(
+                "GeneFunk 2090",
+                "Biopunk/cyberpunk 5e. Genomes, Satoshi (シ), Damage Reduction, Bioware/Cybernetic/Daemon upgrades, and Hacking.",
+                SheetStyle.GENEFUNK,
+                "biotech",
+                "#84CC16",
+            )
+            system_card(
                 "Shadowrun: Anarchy 2.0",
                 "Narrative cyberpunk-fantasy d6 dice pools. Metatypes, Shadow Amps, Essence, and Condition Monitors.",
                 SheetStyle.SHADOWRUN_ANARCHY_2,
