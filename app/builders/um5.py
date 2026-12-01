@@ -60,10 +60,10 @@ class Um5Builder(DnD2014Builder):
         if mastery_on:
             flags["weapon_mastery_default_limit"] = um5_default_weapon_mastery_limit(c)
 
-        # Context-aware Magic / Hacking tab wording:
-        # - Freediver (without Vigor/DARK) -> "Hacking" (Dive Talents & Programs)
-        # - Vigor / DARK caster (without Freediver) -> "Magic"
-        # - General classes or Freediver + DARK multiclass -> "Magic & Hacking"
+        # Uniform UM5 tab label so every UM5 sheet shares the same predictable
+        # "Magic & Hacking" tab, while Freedivers without Vigor/DARK still get
+        # native Dive Talent / Program wording inside the tab.
+        flags["magic_tab_label"] = "Magic & Hacking"
         has_freediver = any(
             (ce.name or "").strip().lower() == "freediver"
             for ce in (c.classes or [])
@@ -71,12 +71,6 @@ class Um5Builder(DnD2014Builder):
         has_dark_or_vigor = bool(c.vigor_enabled) or any(
             r.magic_type == MagicType.DARK for r in (c.magic_resources or [])
         )
-
         if has_freediver and not has_dark_or_vigor:
-            flags["magic_tab_label"] = "Hacking"
             flags["spell_noun"] = "Talent / Program"
-        elif has_dark_or_vigor and not has_freediver:
-            flags["magic_tab_label"] = "Magic"
-        else:
-            flags["magic_tab_label"] = "Magic & Hacking"
         return self

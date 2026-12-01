@@ -121,9 +121,9 @@ def test_um5_magus_vigor_lock_and_dark_magic(
         )
     ).to_be_visible()
 
-    # Magic tab: add a DARK resource -> auto-defaults Attribute to VIG, shows Vessel/River/VR.
-    feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
-    feat_card.get_by_role("tab", name="Magic", exact=True).click()
+    # Magic & Hacking tab: add a DARK resource -> auto-defaults Attribute to VIG, shows Vessel/River/VR.
+    feat_card = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
+    feat_card.get_by_role("tab", name="Magic & Hacking", exact=True).click()
     m_panel = feat_card.locator(".q-tab-panel", has_text="Add Magic Resource").first
     expect(m_panel).to_be_visible()
 
@@ -228,15 +228,17 @@ def test_um5_import_armoury_and_freediver_examples(
     top_bar2 = authed_page.locator("div.sticky").first
     expect(top_bar2.locator(".items-center", has_text="AC").get_by_text("16", exact=True)).to_be_visible()
 
-    # Freediver without Vigor/DARK renders native "Hacking" card & tab, and hides Masteries.
+    # Freediver uses the uniform UM5 "Magic & Hacking" tab with native Dive/Program controls inside,
+    # and hides Masteries when weapon_mastery_enabled=False.
     n_eq_card = sheet_card(authed_page, "Equipment")
     expect(n_eq_card.get_by_text(re.compile(r"^Masteries \d+ / \d+$"))).to_have_count(0)
 
-    feat_card = sheet_card(authed_page, "Abilities, Hacking & Features")
-    feat_card.get_by_role("tab", name="Hacking", exact=True).click()
+    feat_card = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
+    feat_card.get_by_role("tab", name="Magic & Hacking", exact=True).click()
     expect(feat_card.get_by_text("Dive Slots (Slots / Level)")).to_be_visible()
     expect(feat_card.get_by_text("Attack Blocker", exact=True)).to_be_visible()
     expect(feat_card.get_by_text("Worm (Program)", exact=True)).to_be_visible()
+    expect(feat_card.get_by_role("button", name="Add Hacking Resource")).to_be_visible()
 
     authed_page.get_by_role("tab", name="Allies & Stat Blocks", exact=True).click()
     expect(authed_page.get_by_text("Buzz-Bot").first).to_be_visible()
@@ -249,7 +251,9 @@ def test_um5_import_armoury_and_freediver_examples(
     edit_dlg.locator(".q-checkbox", has_text="Use 2024 Weapon Mastery").first.click()
     click_and_wait_refresh(authed_page, edit_dlg.get_by_role("button", name="Save"))
 
-    # Freediver + Vigor flips to the mixed "Magic & Hacking" tab, and Mastery toggle reveals Masteries 0 / 0.
+    # Toggling Vigor + Mastery ON reveals VIG in Abilities & Masteries 0 / 0 in Equipment,
+    # and switches Freediver's inner button back to Add Magic Resource while keeping Magic & Hacking tab.
     mixed_card = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
     expect(mixed_card.get_by_role("tab", name="Magic & Hacking", exact=True)).to_be_visible()
     expect(sheet_card(authed_page, "Equipment").get_by_text("Masteries 0 / 0")).to_be_visible()
+    expect(sheet_card(authed_page, "Abilities & Saves").get_by_text("VIG", exact=True).first).to_be_visible()

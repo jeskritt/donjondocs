@@ -1169,23 +1169,25 @@ def test_um5_optional_weapon_mastery_and_context_aware_magic_labels():
     gs.weapon_mastery_enabled = True
     assert get_builder(gs).build()["style_flags"]["weapon_mastery_default_limit"] == 3
 
-    # 3. Freediver only (no Vigor/DARK) -> Hacking tab + Talent / Program noun
+    # 3. Freediver only (no Vigor/DARK) -> uniform "Magic & Hacking" tab + Freediver Talent / Program noun
     fd = create_mock_character(SheetStyle.UM5)
     fd.classes = [CharacterClassEntry(name="Freediver", level=5, hit_dice="d6")]
     fd.vigor_enabled = False
     fd.weapon_mastery_enabled = True
     sf_fd = get_builder(fd).build()["style_flags"]
-    assert sf_fd["magic_tab_label"] == "Hacking"
+    assert sf_fd["magic_tab_label"] == "Magic & Hacking"
     assert sf_fd["spell_noun"] == "Talent / Program"
     assert sf_fd["weapon_mastery_default_limit"] == 0
 
-    # 4. Vigor / DARK caster (Magus) -> Magic tab
+    # 4. Vigor / DARK caster (Magus) -> uniform "Magic & Hacking" tab, default Spell noun
     mag = create_mock_character(SheetStyle.UM5)
     mag.classes = [CharacterClassEntry(name="Magus", level=5, hit_dice="d6")]
     mag.vigor_enabled = True
-    assert get_builder(mag).build()["style_flags"]["magic_tab_label"] == "Magic"
+    sf_mag = get_builder(mag).build()["style_flags"]
+    assert sf_mag["magic_tab_label"] == "Magic & Hacking"
+    assert sf_mag.get("spell_noun", "Spell") == "Spell"
 
-    # 5. Multiclass Freediver + Magus (Vigor ON) -> Magic & Hacking umbrella tab
+    # 5. Multiclass Freediver + Magus (Vigor ON) -> uniform "Magic & Hacking" tab
     multi = create_mock_character(SheetStyle.UM5)
     multi.classes = [
         CharacterClassEntry(name="Freediver", level=3, hit_dice="d6"),
