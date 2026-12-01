@@ -75,12 +75,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
     has_dark = any(r['magic_type'] == MagicType.DARK.value for r in resources)
     prepared_label = "River" if has_dark else "Prepared"
 
-    # PSIONICS (Voidrunner), HACKING (GeneFunk 2090), & EXPLOITS (Carbon 2185):
-    # reword the fantasy-magic vocabulary so sci-fi/cyberpunk sheets read natively.
+    # PSIONICS (Voidrunner), HACKING (GeneFunk 2090), EXPLOITS (Carbon 2185),
+    # & FREEDIVER TALENTS/PROGRAMS (UM5 NeuroSpasta): reword fantasy-magic labels.
     has_psionics = any(r['magic_type'] == MagicType.PSIONICS.value for r in resources)
     is_exploits = style_flags.get("spell_noun") == "Exploit"
+    is_freediver = style_flags.get("spell_noun") == "Talent / Program"
     is_hacking = (
         is_exploits
+        or is_freediver
         or style_flags.get("spell_noun") == "Hack"
         or any(r['magic_type'] == MagicType.HACKING.value for r in resources)
     )
@@ -95,6 +97,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
         resource_noun = "Hacking Resource"
         cast_label = "Action"
         school_label = "Exploit Tier"
+        ritual_label = "Ritual"
+    elif is_freediver:
+        spell_noun = "Talent / Program"
+        dc_label = "Dive Save DC"
+        atk_label = "Firewall Attack"
+        resource_noun = "Hacking Resource"
+        cast_label = "Activation"
+        school_label = "Type"
         ritual_label = "Ritual"
     elif is_hacking:
         spell_noun = "Hack"

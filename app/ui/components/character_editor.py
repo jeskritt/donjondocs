@@ -103,15 +103,20 @@ async def open_character_editor(
             culture_input = ui.input(label=culture_label, value=initial.get("culture") or "").classes("flex-1").props("outlined dark")
         background_input = ui.input(label="Background", value=initial.get("background", default_bg)).classes("w-full mt-2").props("outlined dark")
 
-        # Ultramodern5 only: opt the character into the optional Vigor attribute
-        # (7th ability score powering the DARK magic system). Hidden for other
-        # styles so their editors stay unchanged.
+        # Ultramodern5 only: opt the character into optional UM5 subsystems:
+        # - Vigor (7th ability score powering the DARK magic system)
+        # - 2024 Weapon Mastery (optional Ultramodern5-REDUX-DD2024-V1 rules)
         vigor_checkbox = None
+        mastery_checkbox = None
         if style == SheetStyle.UM5:
             vigor_checkbox = ui.checkbox(
                 "Include Vigor (Ultramodern5 magic attribute)",
                 value=bool(initial.get("vigor_enabled", False)),
             ).classes("mt-2")
+            mastery_checkbox = ui.checkbox(
+                "Use 2024 Weapon Mastery (optional)",
+                value=bool(initial.get("weapon_mastery_enabled", False)),
+            )
 
         ui.separator().classes("my-4")
         ui.label("Classes").classes("text-lg font-semibold")
@@ -252,4 +257,5 @@ async def open_character_editor(
         "background": (background_input.value or "").strip() or "Peasant",
         "classes": classes_out,
         "vigor_enabled": bool(vigor_checkbox.value) if vigor_checkbox is not None else False,
+        "weapon_mastery_enabled": bool(mastery_checkbox.value) if mastery_checkbox is not None else False,
     }

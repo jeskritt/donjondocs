@@ -377,6 +377,9 @@ class Character(BaseModel):
     # Per-character opt-in for the Vigor attribute (UM5). Off by default → no impact
     # on existing characters or non-UM5 styles. Gates display/seeding of VIG everywhere.
     vigor_enabled: bool = False
+    # Per-character opt-in for optional 2024 Weapon Mastery rules on Ultramodern5
+    # (Ultramodern5-REDUX-DD2024-V1). Off by default; D&D 2024 enables Mastery via its builder.
+    weapon_mastery_enabled: bool = False
 
     # --- Inline saves, skills, abilities, actions, and inventory (stored in character JSON blob) ---
     saving_throws: list[CharacterSavingThrowSimple] = Field(default_factory=list)

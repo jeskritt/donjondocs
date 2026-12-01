@@ -117,6 +117,7 @@ async def create_character(
     culture: str | None = None,
     background: str = "Peasant",
     vigor_enabled: bool = False,
+    weapon_mastery_enabled: bool = False,
     *,
     metatype: str = "Human",
     keywords: list[str] | None = None,
@@ -137,7 +138,9 @@ async def create_character(
         seeded_classes = await seed_classes_from_db(session, style, current_user.id, classes)
         blank_data = await build_blank_character_data(
             session, name, style, current_user, seeded_classes,
-            ancestry, culture, background, vigor_enabled=vigor_enabled,
+            ancestry, culture, background,
+            vigor_enabled=vigor_enabled,
+            weapon_mastery_enabled=weapon_mastery_enabled,
         )
     else:
         await _assert_within_character_limit(session, current_user)

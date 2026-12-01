@@ -1136,3 +1136,62 @@ def test_combat_maneuver_description_roundtrips():
     cm = get_builder(c).build()['combat_maneuvers']
     assert cm['maneuvers'][0]['description'] == "Move up to your speed, then *strike*."
 
+
+def test_um5_optional_weapon_mastery_and_context_aware_magic_labels():
+    """UM5 supports per-character optional 2024 Weapon Mastery (with UM5 class caps & Precision/Unique)
+    and context-aware Magic/Hacking tab labels across all 4 permutations."""
+    from app.schemas.char_sheet_specific import CharacterClassEntry
+    from app.ui.components.sheet.equipment import WEAPON_MASTERY_DESCRIPTIONS
+
+    assert "Precision" in WEAPON_MASTERY_DESCRIPTIONS
+    assert "Unique" in WEAPON_MASTERY_DESCRIPTIONS
+
+    # 1. General UM5 class (Grounder), Mastery OFF -> Magic & Hacking, no Mastery UI
+    g_off = create_mock_character(SheetStyle.UM5)
+    g_off.classes = [CharacterClassEntry(name="Grounder", level=5, hit_dice="d10")]
+    g_off.vigor_enabled = False
+    g_off.weapon_mastery_enabled = False
+    sf = get_builder(g_off).build()["style_flags"]
+    assert sf["show_weapon_mastery"] is False
+    assert sf["magic_tab_label"] == "Magic & Hacking"
+
+    # 2. Grounder with Mastery ON -> scaling 3/4/5/6 + Gunslinger/Sniper = 3
+    for lvl, expected in [(1, 3), (5, 4), (10, 5), (16, 6)]:
+        g_on = create_mock_character(SheetStyle.UM5)
+        g_on.classes = [CharacterClassEntry(name="Grounder", level=lvl, hit_dice="d10")]
+        g_on.weapon_mastery_enabled = True
+        sf_on = get_builder(g_on).build()["style_flags"]
+        assert sf_on["show_weapon_mastery"] is True
+        assert sf_on["weapon_mastery_default_limit"] == expected
+
+    gs = create_mock_character(SheetStyle.UM5)
+    gs.classes = [CharacterClassEntry(name="Gunslinger", level=3, hit_dice="d8")]
+    gs.weapon_mastery_enabled = True
+    assert get_builder(gs).build()["style_flags"]["weapon_mastery_default_limit"] == 3
+
+    # 3. Freediver only (no Vigor/DARK) -> Hacking tab + Talent / Program noun
+    fd = create_mock_character(SheetStyle.UM5)
+    fd.classes = [CharacterClassEntry(name="Freediver", level=5, hit_dice="d6")]
+    fd.vigor_enabled = False
+    fd.weapon_mastery_enabled = True
+    sf_fd = get_builder(fd).build()["style_flags"]
+    assert sf_fd["magic_tab_label"] == "Hacking"
+    assert sf_fd["spell_noun"] == "Talent / Program"
+    assert sf_fd["weapon_mastery_default_limit"] == 0
+
+    # 4. Vigor / DARK caster (Magus) -> Magic tab
+    mag = create_mock_character(SheetStyle.UM5)
+    mag.classes = [CharacterClassEntry(name="Magus", level=5, hit_dice="d6")]
+    mag.vigor_enabled = True
+    assert get_builder(mag).build()["style_flags"]["magic_tab_label"] == "Magic"
+
+    # 5. Multiclass Freediver + Magus (Vigor ON) -> Magic & Hacking umbrella tab
+    multi = create_mock_character(SheetStyle.UM5)
+    multi.classes = [
+        CharacterClassEntry(name="Freediver", level=3, hit_dice="d6"),
+        CharacterClassEntry(name="Magus", level=2, hit_dice="d6"),
+    ]
+    multi.vigor_enabled = True
+    assert get_builder(multi).build()["style_flags"]["magic_tab_label"] == "Magic & Hacking"
+
+

@@ -155,13 +155,21 @@ def test_um5_magus_vigor_lock_and_dark_magic(
 
     # DARK relabels the "Prepared" spell filter to "River".
     expect(feat_card.locator(".q-checkbox", has_text="River").first).to_be_visible()
+    # Magus has Mastery off by default -> no Masteries counter in Equipment.
+    expect(eq_card.get_by_text(re.compile(r"^Masteries \d+ / \d+$"))).to_have_count(0)
 
 
 def test_um5_import_armoury_and_freediver_examples(
     authed_page: Page, e2e_server: dict[str, str]
 ) -> None:
-    """Import both Level 5 UM5 example characters (Armoury Grounder & NeuroSpasta Freediver)."""
-    # 1. Import Marcus Hale (UM5 Armoury)
+    """Import both Level 5 UM5 example characters and verify all 4 UM5 permutations:
+    1. Grounder + Weapon Mastery ON -> 'Magic & Hacking' tab + 'Masteries 2 / 4' + Vex badge.
+    2. Freediver + Weapon Mastery OFF -> 'Hacking' tab + no Masteries counter.
+    3. Toggling Vigor + Weapon Mastery ON in Edit Character on Freediver -> flips tab to
+       'Magic & Hacking' (mixed/multiclass permutation) and reveals 'Masteries 0 / 0'.
+    (Permutation 4 — Magus/Vigor only + Mastery OFF — is asserted in test_um5_magus_vigor_lock_and_dark_magic.)
+    """
+    # 1. Import Marcus Hale (UM5 Armoury Grounder, weapon_mastery_enabled=True)
     authed_page.goto(f"{e2e_server['base_url']}/characters")
     expect(authed_page.get_by_text("My Characters")).to_be_visible()
     authed_page.get_by_role("button", name="Import", exact=True).click()
@@ -180,9 +188,15 @@ def test_um5_import_armoury_and_freediver_examples(
     top_bar = authed_page.locator("div.sticky").first
     expect(top_bar.locator(".items-center", has_text="AC").get_by_text("19", exact=True)).to_be_visible()
 
+    # General UM5 class (Grounder) uses the umbrella "Magic & Hacking" tab label.
+    m_feat_card = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
+    expect(m_feat_card.get_by_role("tab", name="Magic & Hacking", exact=True)).to_be_visible()
+
+    # Weapon Mastery is enabled on Marcus (L5 Grounder default cap = 4; HK433 + Glock 19 mastered = 2).
     eq_card = sheet_card(authed_page, "Equipment")
+    expect(eq_card.get_by_text("Masteries 2 / 4")).to_be_visible()
     expect(eq_card.get_by_text("Heckler & Koch HK433", exact=True)).to_be_visible()
-    expect(eq_card.get_by_text("Mastery: Vex").first).to_be_visible()
+    expect(eq_card.get_by_text("Mastery: Vex", exact=True).first).to_be_visible()
     expect(eq_card.get_by_text("(Uncommon) ZIG-9 Light Frame (Modular)", exact=True)).to_be_visible()
     # Expand the Modular Weapon row to verify the populated Markdown template renders
     eq_card.get_by_text("(Uncommon) ZIG-9 Light Frame (Modular)", exact=True).click()
@@ -195,7 +209,7 @@ def test_um5_import_armoury_and_freediver_examples(
     expect(authed_page.get_by_text("Security Floater").first).to_be_visible()
     expect(authed_page.get_by_text("Polaris RZR XP 1000").first).to_be_visible()
 
-    # 2. Import Nadia Chen (UM5 Freediver)
+    # 2. Import Nadia Chen (UM5 Freediver, weapon_mastery_enabled=False, vigor_enabled=False)
     authed_page.goto(f"{e2e_server['base_url']}/characters")
     expect(authed_page.get_by_text("My Characters")).to_be_visible()
     authed_page.get_by_role("button", name="Import", exact=True).click()
@@ -214,11 +228,28 @@ def test_um5_import_armoury_and_freediver_examples(
     top_bar2 = authed_page.locator("div.sticky").first
     expect(top_bar2.locator(".items-center", has_text="AC").get_by_text("16", exact=True)).to_be_visible()
 
-    feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
-    feat_card.get_by_role("tab", name="Magic", exact=True).click()
+    # Freediver without Vigor/DARK renders native "Hacking" card & tab, and hides Masteries.
+    n_eq_card = sheet_card(authed_page, "Equipment")
+    expect(n_eq_card.get_by_text(re.compile(r"^Masteries \d+ / \d+$"))).to_have_count(0)
+
+    feat_card = sheet_card(authed_page, "Abilities, Hacking & Features")
+    feat_card.get_by_role("tab", name="Hacking", exact=True).click()
     expect(feat_card.get_by_text("Dive Slots (Slots / Level)")).to_be_visible()
     expect(feat_card.get_by_text("Attack Blocker", exact=True)).to_be_visible()
     expect(feat_card.get_by_text("Worm (Program)", exact=True)).to_be_visible()
 
     authed_page.get_by_role("tab", name="Allies & Stat Blocks", exact=True).click()
     expect(authed_page.get_by_text("Buzz-Bot").first).to_be_visible()
+
+    # 3. Live toggle permutation: open Edit Character on Nadia, opt into Vigor + 2024 Weapon Mastery
+    authed_page.get_by_role("tab", name="Character", exact=True).click()
+    icon_button(top_bar2, "edit").first.click()
+    edit_dlg = active_dialog(authed_page)
+    edit_dlg.locator(".q-checkbox", has_text="Include Vigor").first.click()
+    edit_dlg.locator(".q-checkbox", has_text="Use 2024 Weapon Mastery").first.click()
+    click_and_wait_refresh(authed_page, edit_dlg.get_by_role("button", name="Save"))
+
+    # Freediver + Vigor flips to the mixed "Magic & Hacking" tab, and Mastery toggle reveals Masteries 0 / 0.
+    mixed_card = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
+    expect(mixed_card.get_by_role("tab", name="Magic & Hacking", exact=True)).to_be_visible()
+    expect(sheet_card(authed_page, "Equipment").get_by_text("Masteries 0 / 0")).to_be_visible()

@@ -36,16 +36,18 @@ from app.ui.components.sheet.helpers import (
 # is added on top. Hidden entirely for styles without attunement (e.g. Shadowdark).
 BASE_ATTUNEMENT_LIMIT = 3
 
-# SRD 5.2 (D&D 5e 2024) Weapon Mastery quick-reference descriptions for hover
-# tooltips and custom-weapon expanded views.
+# SRD 5.2 (D&D 5e 2024) & UM5 2024 optional Weapon Mastery quick-reference
+# descriptions for hover tooltips and weapon expanded views.
 WEAPON_MASTERY_DESCRIPTIONS: dict[str, str] = {
     "Cleave": "On a melee hit, make one extra melee attack (no ability mod to damage unless negative) against a second creature within 5 ft. of the first and within your reach (once per turn).",
     "Graze": "On a miss, deal damage equal to the ability modifier used for the attack roll (same damage type).",
     "Nick": "Make the extra Light-property attack as part of the Attack action instead of a Bonus Action (once per turn).",
+    "Precision": "UM5 2024: If this weapon forces a saving throw, increase the save DC by 2.",
     "Push": "On a hit, push a Large or smaller creature up to 10 feet straight away from you.",
     "Sap": "On a hit, the target has Disadvantage on its next attack roll before the start of your next turn.",
     "Slow": "On a hit that deals damage, reduce the target's Speed by 10 feet until the start of your next turn.",
     "Topple": "On a hit, force a Constitution save (DC 8 + attack ability mod + PB) or knock the target Prone.",
+    "Unique": "UM5 2024: Unlocks this weapon's unique tech properties (e.g. laser, plasma, magnetic, organic) and any level-based bonuses.",
     "Vex": "On a hit that deals damage, gain Advantage on your next attack roll against that creature before the end of your next turn.",
 }
 
@@ -1033,7 +1035,7 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
             inp_value  = ui.input("Cost").classes('w-full').props('dense')
             inp_notes  = ui.input("Properties").classes('w-full').props('dense')
             if show_weapon_mastery:
-                inp_mastery = ui.input("Mastery (e.g. Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)").classes('w-full').props('dense')
+                inp_mastery = ui.input("Mastery (e.g. Cleave, Graze, Nick, Precision, Push, Sap, Slow, Topple, Unique, Vex)").classes('w-full').props('dense')
         elif item_type == "armor":
             inp_type   = ui.input("Type (e.g. Light)").classes('w-full').props('dense')
             inp_ac     = ui.input("AC (e.g. 11 + Dex)").classes('w-full').props('dense')
@@ -1248,7 +1250,7 @@ def _open_edit_inventory_dialog(
             inp_notes  = ui.input("Properties", value=target.item_notes or "").classes('w-full').props('dense')
             if show_weapon_mastery:
                 inp_mastery = ui.input(
-                    "Mastery (e.g. Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)",
+                    "Mastery (e.g. Cleave, Graze, Nick, Precision, Push, Sap, Slow, Topple, Unique, Vex)",
                     value=_extract_weapon_mastery(target.item_notes, target.weapon_mastery) or "",
                 ).classes('w-full').props('dense')
         elif item_type == "armor":

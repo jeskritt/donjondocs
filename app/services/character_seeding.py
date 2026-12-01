@@ -222,6 +222,7 @@ async def build_blank_character_data(
     culture: str | None,
     background: str,
     vigor_enabled: bool = False,
+    weapon_mastery_enabled: bool = False,
 ) -> dict:
     """Construct the initial `character_data` blob for a fresh character.
 
@@ -316,6 +317,7 @@ async def build_blank_character_data(
         "exhaustion": 0,
         "strife": 0,
         "vigor_enabled": vigor_enabled,
+        "weapon_mastery_enabled": weapon_mastery_enabled,
         **score_defaults,
         "saving_throws": saving_throws,
         "skills": skills_seed,

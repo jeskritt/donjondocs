@@ -25,11 +25,12 @@ def _render_features(state, char_id, user, _save):
         maneuvers = maneuvers_data["maneuvers"] if maneuvers_data else None
         style_flags = vd.get("style_flags", {})
         magic_tab_label = style_flags.get("magic_tab_label", "Magic")
-        card_title = (
-            f"Abilities, {magic_tab_label} & Features"
-            if magic_tab_label != "Magic"
-            else "Abilities, Magic & Features"
-        )
+        if magic_tab_label == "Magic":
+            card_title = "Abilities, Magic & Features"
+        elif "&" in magic_tab_label:
+            card_title = f"Abilities, {magic_tab_label.replace(' & ', ', ')} & Features"
+        else:
+            card_title = f"Abilities, {magic_tab_label} & Features"
 
         with ui.card().classes('w-full flex-[2] min-w-[500px]'):
             with ui.row().classes('w-full items-center justify-between'):

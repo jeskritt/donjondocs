@@ -188,6 +188,7 @@ async def character_sheet_page(char_id: str):
             "culture": cs.race.culture,
             "background": cs.background,
             "vigor_enabled": cs.vigor_enabled,
+            "weapon_mastery_enabled": cs.weapon_mastery_enabled,
             "classes": [
                 {"name": ce.name, "archetype": ce.archetype, "level": ce.level}
                 for ce in cs.classes
@@ -251,6 +252,7 @@ async def character_sheet_page(char_id: str):
             "proficiency": current_prof,
             "saving_throws": saves,
             "vigor_enabled": vigor_enabled,
+            "weapon_mastery_enabled": bool(form.get("weapon_mastery_enabled", False)),
         }
 
         existing_skill_names = {sk.name for sk in cs.skills}

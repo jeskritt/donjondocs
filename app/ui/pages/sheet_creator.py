@@ -186,6 +186,7 @@ async def sheet_creator_page():
                     culture=form["culture"],
                     background=form["background"],
                     vigor_enabled=form.get("vigor_enabled", False),
+                    weapon_mastery_enabled=form.get("weapon_mastery_enabled", False),
                 )
                 notify_success(f"Created {form['name']}!")
                 ui.navigate.to(f"/character/{new_char.id}")
