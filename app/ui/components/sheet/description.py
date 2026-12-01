@@ -28,6 +28,8 @@ def _render_description(state, char_id, user, _save):
             hide_bonds = bool(details.get("bonds_suppressed"))
             hide_flaws = bool(details.get("flaws_suppressed"))
             hide_alignment = bool(details.get("alignment_suppressed"))
+            hide_deity = bool(details.get("deity_suppressed"))
+            show_cadre_mosaic = bool(details.get("show_cadre_mosaic"))
 
             with display_col:
                 rows = [
@@ -35,6 +37,11 @@ def _render_description(state, char_id, user, _save):
                     ("Size", cs.size),
                     ("XP", str(cs.experience_points or "Milestone")),
                 ]
+                if show_cadre_mosaic:
+                    rows.append(("Cadre", details.get("cadre") or "—"))
+                    m_score = details.get("mosaic_score", 1)
+                    m_life = details.get("mosaic_lifestyle", "")
+                    rows.append(("Mosaic Score", f"{m_score} ({m_life})" if m_life else str(m_score)))
                 destiny = details.get("destiny")
                 if destiny is not None:
                     rows.append(("Destiny", destiny.get("name", "")))
@@ -65,7 +72,7 @@ def _render_description(state, char_id, user, _save):
                     ("Eyes", details.get("eyes", ""), True),
                     ("Hair", details.get("hair", ""), True),
                     ("Skin", details.get("skin", ""), True),
-                    ("Deity", details.get("deity", ""), True),
+                    ("Deity", details.get("deity", ""), not hide_deity),
                     ("Alignment", details.get("alignment", ""), not hide_alignment),
                 ]
                 for label, val, visible in phys_rows:
@@ -94,6 +101,12 @@ def _render_description(state, char_id, user, _save):
                 inp_bg      = ui.input("Background", value=cs.background).classes('w-full').props('dense')
                 inp_size    = ui.select(["Tiny","Small","Medium","Large","Huge","Gargantuan"], label="Size", value=cs.size).classes('w-full')
                 inp_xp      = ui.number("XP", value=cs.experience_points or 0, step=1, min=0).classes('w-full').props('dense')
+                inp_cadre = None
+                inp_mosaic = None
+                if show_cadre_mosaic:
+                    with ui.row().classes('w-full gap-2'):
+                        inp_cadre = ui.input("Cadre", value=details.get("cadre", "")).classes('flex-[2]').props('dense')
+                        inp_mosaic = ui.number("Mosaic Score (1-10)", value=details.get("mosaic_score", 1), step=1, min=1, max=10).classes('flex-1').props('dense')
                 inp_destiny_name = None
                 inp_destiny_src = None
                 inp_destiny_feat = None
@@ -143,7 +156,7 @@ def _render_description(state, char_id, user, _save):
                     inp_eyes = ui.input("Eyes", value=details.get("eyes", "")).classes('flex-1').props('dense')
                     inp_hair = ui.input("Hair", value=details.get("hair", "")).classes('flex-1').props('dense')
                     inp_skin = ui.input("Skin", value=details.get("skin", "")).classes('flex-1').props('dense')
-                inp_deity   = ui.input("Deity", value=details.get("deity", "")).classes('w-full').props('dense')
+                inp_deity   = None if hide_deity else ui.input("Deity", value=details.get("deity", "")).classes('w-full').props('dense')
                 inp_align   = None if hide_alignment else ui.input("Alignment", value=details.get("alignment", "")).classes('w-full').props('dense')
 
                 ui.separator().classes('my-2')
@@ -171,8 +184,10 @@ def _render_description(state, char_id, user, _save):
                         "eyes": inp_eyes.value or "",
                         "hair": inp_hair.value or "",
                         "skin": inp_skin.value or "",
-                        "deity": inp_deity.value or "",
+                        "deity": (inp_deity.value or "") if inp_deity is not None else details.get("deity", ""),
                     }
+                    if inp_cadre  is not None: updates["cadre"] = (inp_cadre.value or "").strip()
+                    if inp_mosaic is not None: updates["mosaic_score"] = max(1, min(10, int(inp_mosaic.value or 1)))
                     if inp_ideals is not None: updates["ideals"] = inp_ideals.value or ""
                     if inp_bonds  is not None: updates["bonds"]  = inp_bonds.value or ""
                     if inp_flaws  is not None: updates["flaws"]  = inp_flaws.value or ""

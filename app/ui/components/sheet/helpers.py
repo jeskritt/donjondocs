@@ -142,7 +142,7 @@ def _render_slot_checkboxes(cs, resource_name: str, cur_list: list[int],
             updated.append(d)
         await _save({"magic_resources": updated})
 
-    is_perlevel = magic_type == MagicType.PERLEVEL.value
+    is_perlevel = magic_type in (MagicType.PERLEVEL.value, MagicType.HACKING.value)
 
     for i, mx in enumerate(max_list):
         if mx <= 0:

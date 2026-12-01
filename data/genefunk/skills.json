@@ -1,0 +1,146 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "skills",
+  "items": [
+    {
+      "name": "Athletics",
+      "attribute": "STR",
+      "example_uses": "Climbing, jumping, swimming, grappling, and feats of raw physical exertion.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Acrobatics",
+      "attribute": "DEX",
+      "example_uses": "Keeping footing on tricky surfaces, balancing, diving, rolling, and acrobatic stunts.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Drive",
+      "attribute": "DEX",
+      "example_uses": "High-speed driving, vehicle stunts, chases, and piloting cars, boats, helicopters, and aircraft.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sleight of Hand",
+      "attribute": "DEX",
+      "example_uses": "Manual trickery, pickpocketing, palming items, and concealing objects on your person.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Stealth",
+      "attribute": "DEX",
+      "example_uses": "Concealing yourself from enemies, sneaking past security, and moving silently.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Bureaucracy",
+      "attribute": "INT",
+      "example_uses": "Knowledge of law, corporate hierarchies, accounting, contracts, and exploiting organizational rules.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Computers",
+      "attribute": "INT",
+      "example_uses": "Operating daemons and software, coding, breaching computer security, finding IP addresses, and cyberspace literacy.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Investigation",
+      "attribute": "INT",
+      "example_uses": "Searching for clues, forensic deduction, analyzing wounds or crime scenes, and deep online research.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Life Science",
+      "attribute": "INT",
+      "example_uses": "Biology, anatomy, medicine, genetics, stabilizing dying characters, and identifying transgenic genomes.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Mechanics",
+      "attribute": "INT",
+      "example_uses": "Repairing electronics, vehicles, and robots; picking mechanical locks; disarming traps and electronic security.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Physical Science",
+      "attribute": "INT",
+      "example_uses": "Chemistry, physics, mathematics, geology, identifying compounds, and crafting explosives or toxins.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Social Science",
+      "attribute": "INT",
+      "example_uses": "History, psychology, philosophy, anthropology, cultural literacy, and diagnosing mental conditions.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Streetwise",
+      "attribute": "INT",
+      "example_uses": "Navigating the criminal underworld, locating black-market goods, and knowing local gangs and syndicates.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Insight",
+      "attribute": "WIS",
+      "example_uses": "Reading body language, detecting lies, and predicting a person's intentions.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Perception",
+      "attribute": "WIS",
+      "example_uses": "Spotting hidden threats, hearing quiet movement, and general sensory awareness.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Survival",
+      "attribute": "WIS",
+      "example_uses": "Tracking, hunting, wilderness navigation, reading weather, and avoiding natural hazards.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Deception",
+      "attribute": "CHA",
+      "example_uses": "Lying convincingly, fast-talking security, disguising intent, and running cons.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Intimidation",
+      "attribute": "CHA",
+      "example_uses": "Influencing others through overt threats, coercion, and hostile presence.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Performance",
+      "attribute": "CHA",
+      "example_uses": "Entertaining an audience through music, acting, dance, or storytelling.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Persuasion",
+      "attribute": "CHA",
+      "example_uses": "Influencing others with tact, negotiation, diplomacy, and social graces.",
+      "specialties": "-",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

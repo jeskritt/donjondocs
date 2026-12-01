@@ -397,6 +397,12 @@ class Character(BaseModel):
     # Optional explicit cap on active Weapon Masteries (D&D 5e 2024). When None,
     # DnD2024Builder derives the default cap from the character's classes/levels.
     weapon_mastery_limit: int | None = None
+    # GeneFunk 2090 fields (stored in JSON blob -> zero DB migration; ignored by other styles).
+    dr_misc: int = 0
+    upgrade_limit: int | None = None
+    extra_senses: list[str] = Field(default_factory=list)
+    cadre: str = ""
+    mosaic_score: int = 1
 
     # --- Roleplaying description (rendered on the Description card) ---
     personality: str = ""
@@ -499,6 +505,11 @@ class InventoryItem(BaseModel):
     base_ac: int | None = None
     dex_cap: int | None = None
     is_shield: bool = False
+    # GeneFunk 2090 Armor DR & Bioware/Cybernetic/Daemon Upgrade fields.
+    damage_reduction: int | None = None
+    upgrade_category: str | None = None  # "Bioware", "Cybernetic", "Daemon"
+    upgrade_brand: str | None = None
+    counts_toward_upgrades: bool = True
     weight: str | None = None
     value: str | None = None
     item_notes: str | None = None

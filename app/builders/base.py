@@ -430,6 +430,12 @@ class BaseSheetBuilder:
             'show_prof_bonus': True,
             'show_attunement': True,
             'show_weapon_mastery': False,
+            'show_upgrades': False,
+            'show_damage_reduction': False,
+            'show_extra_senses': False,
+            'magic_tab_label': 'Magic',
+            'spell_noun': 'Spell',
+            'speed_unit': '',
         }
         return self
 

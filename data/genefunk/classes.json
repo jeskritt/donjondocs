@@ -1,0 +1,78 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "classes",
+  "items": [
+    {
+      "name": "Biohacker",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence",
+      "saving_throws": "Intelligence, Dexterity",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Biotech specialist focused on buffs, debuffs, healing, melee/area biological damage, and scientific analysis. Archetypes: Cytomancer, Dr. Frankenstein, Protean Grinder (CRB); Cyberdoc (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Codehacker",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence",
+      "saving_throws": "Intelligence, Wisdom",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Cyberspace and mind-hacking specialist excelling at infiltration, information warfare, buffs, and debuffs. Archetypes: Cracker, Puppeteer, Synergist (CRB); Neo (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Crook",
+      "hit_dice": "d8",
+      "primary_ability": "Dexterity",
+      "saving_throws": "Dexterity, Intelligence",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Precision striker, infiltrator, and underworld operator with expertise and resource networks. Archetypes: Dealer, Hitman, Robber (CRB); Grifter (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Engineer",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence",
+      "saving_throws": "Constitution, Intelligence",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Hardware hacker, demolitions expert, vehicle tuner, and roboticist. Archetypes: Gadgeteer, Gearhead, Roboticist (CRB); Armor Jock (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gunfighter",
+      "hit_dice": "d10",
+      "primary_ability": "Dexterity",
+      "saving_throws": "Dexterity, Constitution",
+      "proficiencies": "Light armor, medium armor, heavy armor, shields, simple weapons, martial ranged weapons",
+      "description": "Master of modern firearms, recoil control, tactical positioning, and sustained ranged firepower. Archetypes: Gunslinger, Sniper, Soldier (CRB); Boomstick Maestro (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hardcase",
+      "hit_dice": "d12",
+      "primary_ability": "Strength, Constitution",
+      "saving_throws": "Strength, Constitution",
+      "proficiencies": "Light armor, medium armor, simple weapons",
+      "description": "Close-quarters bruiser and frontline tank capable of shrugging off punishment and dominating melee. Archetypes: Damage Sponge, Gangster, Unarmed Fighter (CRB); Bangmangi Smasher (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Samurai",
+      "hit_dice": "d10",
+      "primary_ability": "Strength or Dexterity",
+      "saving_throws": "Strength, Dexterity",
+      "proficiencies": "Light armor, medium armor, simple weapons, martial melee weapons",
+      "description": "Disciplined warrior trained in lethal melee and martial bujutsu traditions. Bujutsu Trainings: Ittōjutsu, Nitōjutsu, Kyūjutsu, Jūjutsu (CRB); Daikōdo Bujutsu (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Suit",
+      "hit_dice": "d8",
+      "primary_ability": "Charisma",
+      "saving_throws": "Wisdom, Charisma",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Corporate fixer, tactician, and social powerhouse specializing in leadership, intel, and favors. Archetypes: Commander, G-Man, Shark (CRB); Operator (Shadows of Korea).",
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

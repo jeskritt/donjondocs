@@ -23,15 +23,22 @@ def _render_features(state, char_id, user, _save):
         magic = vd.get("magic", {"resources": [], "spells": []})
         maneuvers_data = vd.get("combat_maneuvers")
         maneuvers = maneuvers_data["maneuvers"] if maneuvers_data else None
+        style_flags = vd.get("style_flags", {})
+        magic_tab_label = style_flags.get("magic_tab_label", "Magic")
+        card_title = (
+            f"Abilities, {magic_tab_label} & Features"
+            if magic_tab_label != "Magic"
+            else "Abilities, Magic & Features"
+        )
 
         with ui.card().classes('w-full flex-[2] min-w-[500px]'):
             with ui.row().classes('w-full items-center justify-between'):
-                ui.label("Abilities, Magic & Features").classes('text-xl font-bold font-serif')
+                ui.label(card_title).classes('text-xl font-bold font-serif')
             ui.separator()
 
             with ui.tabs().classes('w-full').bind_value(state, "features_tab") as outer_tabs:
                 tab_abilities = ui.tab("Abilities")
-                tab_magic = ui.tab("Magic")
+                tab_magic = ui.tab("Magic", label=magic_tab_label)
                 tab_maneuvers = ui.tab("Combat Maneuvers") if maneuvers_data is not None else None
 
             with ui.tab_panels(outer_tabs, value=state["features_tab"]).classes('w-full').bind_value(state, "features_tab").style('max-height: 400px; overflow-y: auto;'):

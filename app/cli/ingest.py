@@ -69,6 +69,8 @@ def get_style_from_filename(filename: str) -> SheetStyle:
         return SheetStyle.UM5
     elif "voidrunner" in low:
         return SheetStyle.VOIDRUNNER
+    elif "genefunk" in low:
+        return SheetStyle.GENEFUNK
     elif "sra2" in low or "anarchy" in low:
         return SheetStyle.SHADOWRUN_ANARCHY_2
     return SheetStyle.DND5E # default

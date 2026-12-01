@@ -63,13 +63,14 @@ def test_builder_factory_returns_correct_instance():
     (SheetStyle.UM5, True),
     (SheetStyle.VOIDRUNNER, True),   # inherits the 5e-family cap
     (SheetStyle.SHADOWDARK, False),  # no attunement concept
+    (SheetStyle.GENEFUNK, False),    # uses Upgrades (cap 8) instead of attunement
 ])
 def test_show_attunement_style_flag(style, expected):
     vd = get_builder(create_mock_character(style)).build()
     assert vd["style_flags"]["show_attunement"] is expected
 
 
-@pytest.mark.parametrize("style", [SheetStyle.GENEFUNK, SheetStyle.CARBON])
+@pytest.mark.parametrize("style", [SheetStyle.CARBON])
 def test_builder_factory_raises_for_unimplemented_styles(style):
     c = create_mock_character(style)
     with pytest.raises(NotImplementedError):
@@ -262,6 +263,77 @@ def test_dnd2024_builder_enables_weapon_mastery_and_2024_hints():
     assert default_weapon_mastery_limit(c24) == 2
     c24.classes = [CharacterClassEntry(name="Wizard", level=5)]
     assert default_weapon_mastery_limit(c24) == 0
+
+
+def test_genefunk_builder_dr_senses_upgrades_hacking_and_cadre():
+    from app.builders.genefunk import GeneFunkBuilder
+    from app.schemas.char_sheet_specific import InventoryItem
+
+    c = create_mock_character(SheetStyle.GENEFUNK)
+    c.cadre = "Busan Ghosts"
+    c.mosaic_score = 4
+    c.dr_misc = 1
+    c.extra_senses = ["Darkvision", "Macrovision"]
+    c.inventory = [
+        InventoryItem(
+            item_type="armor",
+            name="Durile Outfit",
+            equipped=True,
+            base_ac=13,
+            dex_cap=None,
+            damage_reduction=2,
+            item_notes="DR 2",
+        ),
+        InventoryItem(
+            item_type="upgrade",
+            name="Dermal Weave (Hexie)",
+            equipped=True,
+            upgrade_category="Cybernetic",
+            upgrade_brand="Hexie",
+            damage_reduction=4,
+        ),
+        InventoryItem(
+            item_type="upgrade",
+            name="Cosmetic Alteration",
+            equipped=True,
+            upgrade_category="Bioware",
+            counts_toward_upgrades=False,
+        ),
+    ]
+
+    builder = get_builder(c)
+    assert isinstance(builder, GeneFunkBuilder)
+    vd = builder.build()
+
+    # Non-stacking Dermal Weave DR 4 beats armor DR 2, plus dr_misc 1 = 5.
+    assert vd["dr_breakdown"]["total"] == 5
+    assert vd["dr_breakdown"]["base"] == 4
+    assert vd["dr_breakdown"]["base_source"] == "Dermal Weave (Hexie)"
+    assert vd["combat"]["dr"] == 5
+    assert vd["combat"]["extra_senses"] == ["Darkvision", "Macrovision"]
+    assert vd["details"]["cadre"] == "Busan Ghosts"
+    assert vd["details"]["mosaic_score"] == 4
+    assert vd["details"]["mosaic_lifestyle"] == "Well Off"
+    assert vd["details"]["deity_suppressed"] is True
+    assert vd["details"]["destiny"] is None
+    assert vd["combat_maneuvers"] is None
+    sf = vd["style_flags"]
+    assert sf["show_attunement"] is False
+    assert sf["show_upgrades"] is True
+    assert sf["upgrade_default_limit"] == 8
+    assert sf["show_damage_reduction"] is True
+    assert sf["show_extra_senses"] is True
+    assert sf["magic_tab_label"] == "Hacking"
+    assert sf["spell_noun"] == "Hack"
+    assert sf["speed_unit"] == "m"
+    assert "Genome" in sf["ability_sources"]
+    assert "Genetic Enhancement" in sf["ability_sources"]
+
+    # Uninstalling Dermal Weave falls back to equipped armor DR 2 + misc 1 = 3.
+    c.inventory[1].equipped = False
+    vd2 = get_builder(c).build()
+    assert vd2["dr_breakdown"]["total"] == 3
+    assert vd2["dr_breakdown"]["base_source"] == "Durile Outfit"
 
 def test_a5e_builder_retains_destiny_and_suppresses_alignments():
     c_a5e = create_mock_character(SheetStyle.A5E)

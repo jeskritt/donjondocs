@@ -8,8 +8,10 @@ markdown textarea; every write goes through the page `_save`.
 """
 
 from nicegui import ui
+import json
 import re
 
+from app.builders.genefunk import parse_dr_from_notes
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.rule_systems import SheetStyle
 from app.schemas.ally import AllyCreate
@@ -67,6 +69,36 @@ def _strip_mastery_from_notes(item_notes: str | None) -> str:
     return cleaned
 
 
+_UPGRADE_ITEM_TYPES = frozenset({"Bioware Upgrade", "Cybernetic Upgrade", "Daemon Upgrade"})
+_UPGRADE_CATEGORY_COLORS: dict[str, str] = {
+    "Bioware": "green-7",
+    "Cybernetic": "cyan-7",
+    "Daemon": "purple-7",
+}
+
+
+def _parse_upgrade_meta(row) -> dict:
+    """Parse structured metadata from a GeneFunk upgrade `GlobalItem` row."""
+    meta: dict = {}
+    raw = getattr(row, "effects", None)
+    if isinstance(raw, str) and raw.strip().startswith("{"):
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                meta = parsed
+        except json.JSONDecodeError:
+            pass
+    rtype = (getattr(row, "type", None) or "").strip()
+    inferred_cat = rtype.replace(" Upgrade", "").strip() if rtype.endswith("Upgrade") else "Cybernetic"
+    return {
+        "summary": str(meta.get("summary") or (raw if isinstance(raw, str) and not raw.strip().startswith("{") else "") or ""),
+        "category": str(meta.get("category") or inferred_cat or "Cybernetic"),
+        "brand": str(meta.get("brand") or ""),
+        "counts_toward_cap": bool(meta.get("counts_toward_cap", True)),
+        "damage_reduction": int(meta["damage_reduction"]) if meta.get("damage_reduction") is not None else None,
+    }
+
+
 def _render_equipment(state, char_id, user, _save):
 
     @ui.refreshable
@@ -74,12 +106,13 @@ def _render_equipment(state, char_id, user, _save):
         cs = state["cs"]
         inventory = cs.inventory
 
-        weapons = [i for i in inventory if i.item_type == "weapon"]
-        armors  = [i for i in inventory if i.item_type == "armor"]
-        items   = [i for i in inventory if i.item_type == "item"]
+        weapons  = [i for i in inventory if i.item_type == "weapon"]
+        armors   = [i for i in inventory if i.item_type == "armor"]
+        items    = [i for i in inventory if i.item_type == "item"]
+        upgrades = [i for i in inventory if i.item_type == "upgrade"]
 
         # Attunement is a 5e-family concept; the builder's style flag hides it for
-        # systems that don't use it (Shadowdark, and future non-attunement systems).
+        # systems that don't use it (Shadowdark, GeneFunk 2090).
         style_flags = state["vd"]["style_flags"]
         show_attunement = style_flags.get("show_attunement", True)
         attuned_count = sum(1 for i in inventory if i.attuned)
@@ -90,6 +123,13 @@ def _render_equipment(state, char_id, user, _save):
         mastery_count = sum(1 for w in weapons if w.mastery_active)
         default_mastery_max = int(style_flags.get("weapon_mastery_default_limit", 0) or 0)
         mastery_max = cs.weapon_mastery_limit if cs.weapon_mastery_limit is not None else default_mastery_max
+
+        # Bioware / Cybernetic / Daemon Upgrades tracking (GeneFunk 2090).
+        show_upgrades = bool(style_flags.get("show_upgrades", False))
+        show_dr = bool(style_flags.get("show_damage_reduction", False))
+        default_upgrade_max = int(style_flags.get("upgrade_default_limit", 8) or 8)
+        upgrade_max = cs.upgrade_limit if cs.upgrade_limit is not None else default_upgrade_max
+        upgrade_count = sum(1 for u in upgrades if u.equipped and u.counts_toward_upgrades)
 
         async def _toggle_attuned(v, name, itype):
             updated = []
@@ -109,6 +149,15 @@ def _render_equipment(state, char_id, user, _save):
                 updated.append(d)
             await _save({"inventory": updated})
 
+        async def _toggle_upgrade_installed(v, name):
+            updated = []
+            for it in cs.inventory:
+                d = it.model_dump()
+                if it.item_type == "upgrade" and it.name == name:
+                    d["equipped"] = bool(v)
+                updated.append(d)
+            await _save({"inventory": updated})
+
         with ui.card().classes('w-full'):
             with ui.row().classes('w-full items-center justify-between flex-wrap gap-2'):
                 ui.label("Equipment").classes('text-xl font-bold font-serif')
@@ -124,6 +173,17 @@ def _render_equipment(state, char_id, user, _save):
                                 icon='edit',
                                 on_click=lambda: _open_mastery_limit_dialog(cs, default_mastery_max, _save),
                             ).props('flat round dense size=sm color=amber').tooltip("Edit Weapon Mastery limit")
+                    if show_upgrades:
+                        with ui.row().classes('items-center gap-1'):
+                            ui.label(f"Upgrades {upgrade_count} / {upgrade_max}").classes(
+                                'text-sm font-semibold ' +
+                                ('text-red-400' if upgrade_count > upgrade_max
+                                 else ('text-lime-400' if upgrade_count > 0 else 'text-gray-300'))
+                            )
+                            ui.button(
+                                icon='edit',
+                                on_click=lambda: _open_upgrade_limit_dialog(cs, default_upgrade_max, _save),
+                            ).props('flat round dense size=sm color=light-green').tooltip("Edit Upgrade limit")
                     if show_attunement:
                         with ui.row().classes('items-center gap-1'):
                             ui.label(f"Attuned {attuned_count} / {attunement_max}").classes(
@@ -138,11 +198,12 @@ def _render_equipment(state, char_id, user, _save):
             with ui.tabs().classes('w-full').bind_value(state, "equipment_tab") as tabs:
                 # Keep the internal tab name "Coins" (the value bound into
                 # state["equipment_tab"]) stable; only the display label changes
-                # to "Currency" so it reads correctly for gp / $ / credits.
+                # to "Currency" so it reads correctly for gp / $ / credits / シ.
                 tab_c = ui.tab("Coins", label="Currency")
                 tab_w = ui.tab("Weapons")
                 tab_a = ui.tab("Armor")
                 tab_i = ui.tab("Items")
+                tab_u = ui.tab("Upgrades") if show_upgrades else None
 
             with ui.tab_panels(tabs, value=state["equipment_tab"]).classes('w-full').bind_value(state, "equipment_tab").style('max-height: 400px; overflow-y: auto;'):
 
@@ -318,10 +379,17 @@ def _render_equipment(state, char_id, user, _save):
                         ui.label("No armor carried.").classes('text-gray-500 italic text-sm py-1')
                     else:
                         with ui.row().classes('w-full text-xs text-gray-500 px-1 mb-1 gap-2'):
-                            for h in (["Eq"] + (["At"] if show_attunement else []) + ["Name", "AC", "Base", "Dex Cap", "Shield?", "Weight", "Qty", ""]):
+                            armor_headers = (
+                                ["Eq"]
+                                + (["At"] if show_attunement else [])
+                                + ["Name", "AC"]
+                                + (["DR"] if show_dr else [])
+                                + ["Base", "Dex Cap", "Shield?", "Weight", "Qty", ""]
+                            )
+                            for h in armor_headers:
                                 if h in ("Eq", "At"):
                                     ui.label(h).classes('w-8 text-center')
-                                elif h in ("Qty", ""):
+                                elif h in ("DR", "Qty", ""):
                                     ui.label(h).classes('w-10 text-center')
                                 else:
                                     ui.label(h).classes('flex-1')
@@ -353,13 +421,16 @@ def _render_equipment(state, char_id, user, _save):
                                                     ).classes('w-8')
                                     name_lbl = ui.label(a.name).classes('flex-1 text-white text-sm cursor-pointer')
                                     ui.label(a.armor_class or "—").classes('flex-1 text-gray-300 text-sm')
+                                    if show_dr:
+                                        a_dr = a.damage_reduction if a.damage_reduction is not None else parse_dr_from_notes(a.item_notes)
+                                        ui.label(str(a_dr)).classes('w-10 text-center text-lime-300 text-sm font-semibold')
                                     ui.label(str(a.base_ac) if a.base_ac is not None else "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label("∞" if a.dex_cap is None else str(a.dex_cap)).classes('flex-1 text-gray-400 text-sm')
                                     ui.label("Yes" if a.is_shield else "No").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(a.weight or "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(str(a.quantity)).classes('w-10 text-center text-white text-sm')
                                     ui.button(icon='edit',
-                                              on_click=lambda n=aname: _open_edit_inventory_dialog(cs, _save, _section, n, "armor", show_attunement)
+                                              on_click=lambda n=aname: _open_edit_inventory_dialog(cs, _save, _section, n, "armor", show_attunement, False, show_dr)
                                               ).props('flat round dense color=primary')
                                     async def _rm_a(n=aname):
                                         updated = [it for it in cs.inventory if it.name != n or it.item_type != "armor"]
@@ -451,8 +522,103 @@ def _render_equipment(state, char_id, user, _save):
                                   on_click=lambda: _open_custom_dialog(cs, state, user, _save, _section, "item")
                                   ).props('flat dense').classes('text-gray-400')
 
+                # --- Upgrades tab (GeneFunk 2090: Bioware / Cybernetic / Daemon) ---
+                if tab_u is not None:
+                    with ui.tab_panel(tab_u):
+                        if not upgrades:
+                            ui.label("No bioware, cybernetic, or daemon upgrades installed.").classes('text-gray-500 italic text-sm py-1')
+                        else:
+                            with ui.row().classes('w-full text-xs text-gray-500 px-1 mb-1 gap-2'):
+                                for h in ["Inst", "Name", "Type", "Brand", "Cost", ""]:
+                                    if h == "Inst":
+                                        lbl = ui.label(h).classes('w-8 text-center')
+                                        lbl.tooltip("Installed / Active")
+                                    elif h == "":
+                                        ui.label(h).classes('w-16 text-center')
+                                    else:
+                                        ui.label(h).classes('flex-1')
+                            for u in upgrades:
+                                with ui.column().classes('w-full gap-0'):
+                                    with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
+                                        uname = u.name
+                                        ui.checkbox(
+                                            value=bool(u.equipped),
+                                            on_change=lambda e, n=uname: _toggle_upgrade_installed(e.value, n),
+                                        ).props('color=light-green').classes('w-8').tooltip("Installed")
+                                        with ui.row().classes('flex-1 items-center gap-1 flex-wrap'):
+                                            name_lbl = ui.label(u.name).classes('text-white text-sm cursor-pointer')
+                                            if not u.counts_toward_upgrades:
+                                                ui.badge("Exempt", color="grey-7").props('outline').classes('text-xs').tooltip("Does not count toward upgrade cap")
+                                        cat = u.upgrade_category or "Cybernetic"
+                                        with ui.row().classes('flex-1 items-center'):
+                                            ui.badge(cat, color=_UPGRADE_CATEGORY_COLORS.get(cat, "indigo-7")).classes('text-xs')
+                                        ui.label(u.upgrade_brand or "—").classes('flex-1 text-gray-300 text-sm')
+                                        ui.label(u.value or "—").classes('flex-1 text-gray-400 text-sm')
+                                        with ui.row().classes('w-16 justify-end gap-0 no-wrap'):
+                                            ui.button(
+                                                icon='edit',
+                                                on_click=lambda n=uname: _open_edit_inventory_dialog(cs, _save, _section, n, "upgrade", show_attunement, False, show_dr),
+                                            ).props('flat round dense color=primary')
+
+                                            async def _rm_u(n=uname):
+                                                updated = [x for x in cs.inventory if x.name != n or x.item_type != "upgrade"]
+                                                await _save({"inventory": [x.model_dump() for x in updated]})
+                                            ui.button(icon='delete', on_click=_rm_u).props('flat round dense color=negative')
+                                    desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
+                                    with desc_row:
+                                        u_pairs = [
+                                            ("Category", u.upgrade_category),
+                                            ("Brand", u.upgrade_brand),
+                                            ("Cost", u.value),
+                                            ("Summary", u.item_notes),
+                                            ("DR", str(u.damage_reduction) if u.damage_reduction else None),
+                                            ("Counts Toward Cap", "Yes" if u.counts_toward_upgrades else "No (Exempt)"),
+                                        ]
+                                        render_detail_pairs(u_pairs)
+                                        render_plain_markdown(u.notes)
+                                    name_lbl.on('click', lambda dr=desc_row: toggle_element_display(dr))
+
+                        with ui.row().classes('gap-2 mt-2'):
+                            ui.button("Add Upgrade from Library", icon='library_add',
+                                      on_click=lambda: _open_picker_dialog(cs, state, char_id, user, _save, _section, "upgrade")
+                                      ).props('flat dense').classes('text-lime-400')
+                            ui.button("Add Custom Upgrade", icon='add',
+                                      on_click=lambda: _open_custom_dialog(cs, state, user, _save, _section, "upgrade")
+                                      ).props('flat dense').classes('text-gray-400')
+
     _section()
     return _section
+
+
+def _open_upgrade_limit_dialog(cs, default_limit: int, _save):
+    """Edit the per-character Upgrade cap (GeneFunk 2090; default 8)."""
+    cur_val = cs.upgrade_limit if cs.upgrade_limit is not None else default_limit
+    with ui.dialog() as dlg, ui.card().classes('w-80').style(DIALOG_CARD_STYLE):
+        ui.label("Upgrade Limit").classes('text-lg font-bold text-white mb-1')
+        ui.label(
+            f"Default limit is {default_limit}. Adjust for genomes (e.g. Upgrade Intolerant = 6) or features (e.g. Seamless Surgeon)."
+        ).classes('text-xs text-gray-400 mb-2')
+        limit_in = ui.number(
+            label="Maximum upgrades",
+            value=cur_val,
+            min=0,
+            step=1,
+        ).props('dense outlined').classes('w-full')
+        with ui.row().classes('w-full justify-between items-center mt-2'):
+            async def _reset():
+                await _save({"upgrade_limit": None})
+                dlg.close()
+
+            ui.button("Use Default", on_click=_reset).props('flat dense').style('color:#94A3B8;')
+            with ui.row().classes('gap-2'):
+                ui.button("Cancel", on_click=dlg.close).props('flat').style('color:#94A3B8;')
+
+                async def _apply():
+                    await _save({"upgrade_limit": max(0, int(limit_in.value or 0))})
+                    dlg.close()
+
+                ui.button("Save", on_click=_apply).props('unelevated color=primary')
+    dlg.open()
 
 
 def _open_mastery_limit_dialog(cs, default_limit: int, _save):
@@ -517,8 +683,15 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             rows = await list_weapons(session, style, owner_id)
         elif item_type == "armor":
             rows = await list_armor(session, style, owner_id)
+        elif item_type == "upgrade":
+            all_items = await list_items(session, style, owner_id)
+            rows = [r for r in all_items if (r.type or "") in _UPGRADE_ITEM_TYPES]
         else:
-            rows = await list_items(session, style, owner_id)
+            all_items = await list_items(session, style, owner_id)
+            if state["vd"]["style_flags"].get("show_upgrades"):
+                rows = [r for r in all_items if (r.type or "") not in _UPGRADE_ITEM_TYPES]
+            else:
+                rows = all_items
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-lg').style(DIALOG_CARD_STYLE):
         ui.label(f"Add {item_type.title()} from Library").classes('text-lg font-bold mb-2 text-white')
@@ -530,17 +703,41 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             return
 
         options = {r.name: r for r in rows}
+        cat_filter = None
+        if item_type == "upgrade":
+            cat_filter = ui.select(
+                options=["All", "Bioware", "Cybernetic", "Daemon"],
+                value="All",
+                label="Filter by Upgrade Type",
+            ).props('dense outlined dark').classes('w-full mb-2')
+
         selected = ui.select(
             options=list(options.keys()),
             label=f"Choose {item_type}",
             value=list(options.keys())[0],
             with_input=True,
         ).classes('w-full')
-        qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense')
+
+        if cat_filter is not None:
+            def _on_cat_change(_=None):
+                want = cat_filter.value
+                filtered = [
+                    r.name for r in rows
+                    if want == "All" or (r.type or "").startswith(want)
+                ]
+                selected.options = filtered
+                if filtered:
+                    selected.value = filtered[0]
+                selected.update()
+            cat_filter.on_value_change(_on_cat_change)
+
+        qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense') if item_type != "upgrade" else None
         style_flags = state["vd"]["style_flags"]
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
-        attuned_box = ui.checkbox("Attuned", value=False) if show_attunement else None
+        show_dr = bool(style_flags.get("show_damage_reduction", False))
+        attuned_box = ui.checkbox("Attuned", value=False) if (show_attunement and item_type != "upgrade") else None
+        installed_box = ui.checkbox("Installed", value=True).props('color=light-green') if item_type == "upgrade" else None
         mastery_box = (
             ui.checkbox("Weapon Mastery", value=False).props('color=amber')
             if (item_type == "weapon" and show_weapon_mastery)
@@ -602,9 +799,25 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         armor_class=r.armor_class,
                         base_ac=r.base_ac, dex_cap=r.dex_cap,
                         is_shield=bool(r.is_shield),
+                        damage_reduction=parse_dr_from_notes(r.notes) if show_dr else None,
                         weight=r.weight, value=r.value,
                         item_notes=r.notes, notes=r.description or "",
                         attuned=attuned,
+                    )
+                elif item_type == "upgrade":
+                    umeta = _parse_upgrade_meta(r)
+                    inv_item = InventoryItem(
+                        item_type="upgrade",
+                        name=r.name,
+                        quantity=1,
+                        equipped=bool(installed_box.value) if installed_box is not None else True,
+                        value=r.value,
+                        item_notes=umeta["summary"] or None,
+                        notes=r.description or "",
+                        upgrade_category=umeta["category"],
+                        upgrade_brand=umeta["brand"] or None,
+                        counts_toward_upgrades=umeta["counts_toward_cap"],
+                        damage_reduction=umeta["damage_reduction"],
                     )
                 else:
                     info = extract_item_stat_block(r)
@@ -655,11 +868,17 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label(f"Add Custom {item_type.title()}").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name*").classes('w-full')
-        qty_inp  = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense')
+        qty_inp  = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense') if item_type != "upgrade" else None
         style_flags = state["vd"]["style_flags"]
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
+        show_dr = bool(style_flags.get("show_damage_reduction", False))
         inp_mastery = None
+        inp_dr = None
+        inp_u_cat = None
+        inp_u_brand = None
+        inp_u_counts = None
+        inp_u_installed = None
 
         if item_type == "weapon":
             inp_type   = ui.input("Type (e.g. Simple Melee)").classes('w-full').props('dense')
@@ -674,10 +893,21 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
         elif item_type == "armor":
             inp_type   = ui.input("Type (e.g. Light)").classes('w-full').props('dense')
             inp_ac     = ui.input("AC (e.g. 11 + Dex)").classes('w-full').props('dense')
+            if show_dr:
+                inp_dr = ui.number("Damage Reduction (DR)", value=0, min=0, step=1).classes('w-full').props('dense')
             inp_str    = ui.input("Strength Requirement").classes('w-full').props('dense')
             inp_weight = ui.input("Weight").classes('w-full').props('dense')
             inp_value  = ui.input("Cost").classes('w-full').props('dense')
             inp_notes  = ui.input("Notes").classes('w-full').props('dense')
+        elif item_type == "upgrade":
+            inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value="Cybernetic").classes('w-full').props('dense')
+            inp_u_brand = ui.input("Brand (e.g. Vitruvian, Hexie, Apollo)").classes('w-full').props('dense')
+            inp_value  = ui.input("Cost (e.g. シ25,000)").classes('w-full').props('dense')
+            inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes('w-full').props('dense')
+            inp_effects = ui.input("Effect Summary").classes('w-full').props('dense')
+            with ui.row().classes('w-full gap-4'):
+                inp_u_installed = ui.checkbox("Installed", value=True).props('color=light-green')
+                inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=True)
         else:
             inp_type   = ui.input("Type").classes('w-full').props('dense')
             inp_weight = ui.input("Weight").classes('w-full').props('dense')
@@ -686,7 +916,7 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
 
         # Free-form markdown description, shown in the row's extended view.
         inp_desc = ui.textarea("Description (markdown)").classes('w-full').props('rows=3')
-        attuned_box = ui.checkbox("Attuned") if show_attunement else None
+        attuned_box = ui.checkbox("Attuned") if (show_attunement and item_type != "upgrade") else None
         mastery_box = (
             ui.checkbox("Weapon Mastery").props('color=amber')
             if (item_type == "weapon" and show_weapon_mastery)
@@ -733,13 +963,48 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             weight=inp_weight.value, value=inp_value.value, notes=inp_notes.value,
                         )
                         await add_custom_armor(session, user.id, cs.style, dto)
+                        dr_val = int(inp_dr.value or 0) if inp_dr is not None else None
                         inv_item = InventoryItem(
                             item_type="armor", name=name, quantity=int(qty_inp.value or 1),
                             armor_class=dto.armor_class,
                             base_ac=base_ac, dex_cap=dex_cap, is_shield=is_shield,
+                            damage_reduction=dr_val,
                             weight=dto.weight,
                             value=dto.value, item_notes=dto.notes, notes=desc,
                             is_custom=True, attuned=attuned,
+                        )
+                    elif item_type == "upgrade":
+                        u_cat = inp_u_cat.value or "Cybernetic"
+                        u_brand = (inp_u_brand.value or "").strip()
+                        u_counts = bool(inp_u_counts.value) if inp_u_counts is not None else True
+                        u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
+                        meta_payload = {
+                            "summary": (inp_effects.value or "").strip(),
+                            "category": u_cat,
+                            "brand": u_brand,
+                            "counts_toward_cap": u_counts,
+                        }
+                        if u_dr > 0:
+                            meta_payload["damage_reduction"] = u_dr
+                        dto = CustomItemInput(
+                            name=name, item_type=f"{u_cat} Upgrade",
+                            weight="—", value=inp_value.value,
+                            effects=json.dumps(meta_payload, ensure_ascii=False),
+                        )
+                        await add_custom_item(session, user.id, cs.style, dto)
+                        inv_item = InventoryItem(
+                            item_type="upgrade",
+                            name=name,
+                            quantity=1,
+                            equipped=bool(inp_u_installed.value) if inp_u_installed is not None else True,
+                            value=(inp_value.value or "").strip() or None,
+                            item_notes=(inp_effects.value or "").strip() or None,
+                            notes=desc,
+                            upgrade_category=u_cat,
+                            upgrade_brand=u_brand or None,
+                            counts_toward_upgrades=u_counts,
+                            damage_reduction=u_dr if u_dr > 0 else None,
+                            is_custom=True,
                         )
                     else:
                         dto = CustomItemInput(
@@ -772,6 +1037,7 @@ def _open_edit_inventory_dialog(
     item_type: str,
     show_attunement: bool = True,
     show_weapon_mastery: bool = False,
+    show_dr: bool = False,
 ):
     """Edit an existing inventory entry's display fields and quantity.
 
@@ -790,8 +1056,13 @@ def _open_edit_inventory_dialog(
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label(f"Edit {item_type.title()}").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name*", value=target.name).classes('w-full')
-        qty_inp  = ui.number("Quantity", value=target.quantity, step=1, min=0).classes('w-full').props('dense')
+        qty_inp  = ui.number("Quantity", value=target.quantity, step=1, min=0).classes('w-full').props('dense') if item_type != "upgrade" else None
         inp_mastery = None
+        inp_dr = None
+        inp_u_cat = None
+        inp_u_brand = None
+        inp_u_counts = None
+        inp_u_installed = None
 
         if item_type == "weapon":
             inp_dmg    = ui.input("Damage (e.g. 1d8)", value=target.damage or "").classes('w-full').props('dense')
@@ -810,9 +1081,21 @@ def _open_edit_inventory_dialog(
                                   value=("Shield" if target.is_shield else "")
                                   ).classes('w-full').props('dense')
             inp_ac     = ui.input("AC (e.g. 11 + Dex)", value=target.armor_class or "").classes('w-full').props('dense')
+            if show_dr:
+                cur_dr = target.damage_reduction if target.damage_reduction is not None else parse_dr_from_notes(target.item_notes)
+                inp_dr = ui.number("Damage Reduction (DR)", value=cur_dr, min=0, step=1).classes('w-full').props('dense')
             inp_weight = ui.input("Weight", value=target.weight or "").classes('w-full').props('dense')
             inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
             inp_notes  = ui.input("Notes", value=target.item_notes or "").classes('w-full').props('dense')
+        elif item_type == "upgrade":
+            inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value=target.upgrade_category or "Cybernetic").classes('w-full').props('dense')
+            inp_u_brand = ui.input("Brand", value=target.upgrade_brand or "").classes('w-full').props('dense')
+            inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
+            inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes('w-full').props('dense')
+            inp_notes  = ui.input("Effect Summary", value=target.item_notes or "").classes('w-full').props('dense')
+            with ui.row().classes('w-full gap-4'):
+                inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props('color=light-green')
+                inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=bool(target.counts_toward_upgrades))
         else:
             inp_weight = ui.input("Weight", value=target.weight or "").classes('w-full').props('dense')
             inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
@@ -820,7 +1103,7 @@ def _open_edit_inventory_dialog(
 
         # Free-form markdown description, shown in the row's extended view.
         inp_desc = ui.textarea("Description (markdown)", value=target.notes or "").classes('w-full').props('rows=3')
-        attuned_box = ui.checkbox("Attuned", value=bool(target.attuned)) if show_attunement else None
+        attuned_box = ui.checkbox("Attuned", value=bool(target.attuned)) if (show_attunement and item_type != "upgrade") else None
         mastery_box = (
             ui.checkbox("Weapon Mastery", value=bool(target.mastery_active)).props('color=amber')
             if (item_type == "weapon" and show_weapon_mastery)
@@ -834,7 +1117,7 @@ def _open_edit_inventory_dialog(
                 new_name = (inp_name.value or "").strip()
                 if not new_name:
                     notify_error("Name is required"); return
-                new_qty = max(0, int(qty_inp.value or 0))
+                new_qty = max(0, int(qty_inp.value or 0)) if qty_inp is not None else 1
                 new_desc = (inp_desc.value or "").strip()
                 new_attuned = bool(attuned_box.value) if attuned_box is not None else target.attuned
                 new_mastery_active = bool(mastery_box.value) if mastery_box is not None else target.mastery_active
@@ -881,10 +1164,27 @@ def _open_edit_inventory_dialog(
                         base_ac=base_ac,
                         dex_cap=dex_cap,
                         is_shield=is_shield,
+                        damage_reduction=int(inp_dr.value or 0) if inp_dr is not None else target.damage_reduction,
                         weight=(inp_weight.value or "").strip() or None,
                         value=(inp_value.value or "").strip() or None,
                         item_notes=(inp_notes.value or "").strip() or None,
                         ally_id=target.ally_id,
+                        is_custom=True,
+                    )
+                elif item_type == "upgrade":
+                    u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
+                    new_entry = InventoryItem(
+                        item_type="upgrade",
+                        name=new_name,
+                        quantity=1,
+                        equipped=bool(inp_u_installed.value) if inp_u_installed is not None else target.equipped,
+                        notes=new_desc,
+                        value=(inp_value.value or "").strip() or None,
+                        item_notes=(inp_notes.value or "").strip() or None,
+                        upgrade_category=inp_u_cat.value or "Cybernetic",
+                        upgrade_brand=(inp_u_brand.value or "").strip() or None,
+                        counts_toward_upgrades=bool(inp_u_counts.value) if inp_u_counts is not None else True,
+                        damage_reduction=u_dr if u_dr > 0 else None,
                         is_custom=True,
                     )
                 else:
