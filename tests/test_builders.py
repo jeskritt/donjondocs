@@ -1154,6 +1154,8 @@ def test_um5_optional_weapon_mastery_and_context_aware_magic_labels():
     sf = get_builder(g_off).build()["style_flags"]
     assert sf["show_weapon_mastery"] is False
     assert sf["magic_tab_label"] == "Magic & Hacking"
+    assert "Cybernetic" in sf["ability_sources"]
+    assert "Ladder" in sf["ability_sources"]
 
     # 2. Grounder with Mastery ON -> scaling 3/4/5/6 + Gunslinger/Sniper = 3
     for lvl, expected in [(1, 3), (5, 4), (10, 5), (16, 6)]:

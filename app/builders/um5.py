@@ -73,4 +73,19 @@ class Um5Builder(DnD2014Builder):
         )
         if has_freediver and not has_dark_or_vigor:
             flags["spell_noun"] = "Talent / Program"
+
+        # Include UM5-native sources (Ladder, Archetype, Cybernetic) so players
+        # can add active cybernetic abilities/trackers right from the Abilities tab.
+        flags["ability_sources"] = [
+            "Class",
+            "Archetype",
+            "Ladder",
+            "Background",
+            "Heritage",
+            "Feat",
+            "Cybernetic",
+            "Item",
+            "DM Gift",
+            "General",
+        ]
         return self
