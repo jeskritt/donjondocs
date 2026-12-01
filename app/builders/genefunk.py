@@ -110,9 +110,16 @@ def _compute_dr(character: Character) -> dict:
 class GeneFunkBuilder(DnD2014Builder):
     """GeneFunk 2090 sheet builder."""
 
+    def build_top_bar(self):
+        super().build_top_bar()
+        dr_bd = _compute_dr(self.character)
+        self.view_data["dr_breakdown"] = dr_bd
+        self.view_data["top_bar"]["dr"] = dr_bd["total"]
+        return self
+
     def build_combat_stats(self):
         super().build_combat_stats()
-        dr_bd = _compute_dr(self.character)
+        dr_bd = self.view_data.get("dr_breakdown") or _compute_dr(self.character)
         self.view_data["dr_breakdown"] = dr_bd
         self.view_data["combat"]["dr"] = dr_bd["total"]
         self.view_data["combat"]["extra_senses"] = list(self.character.extra_senses or [])

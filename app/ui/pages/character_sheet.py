@@ -278,8 +278,12 @@ async def character_sheet_page(char_id: str):
                     class_level = f"Lvl {top.get('level', 1)} {top.get('character_class', '')}"
                     ui.label(f"{top.get('race', '')} • {class_level}").classes('text-sm text-gray-400')
 
-                chips = [('HP', None), ('AC', 'ac'), ('INIT', 'initiative'), ('SPEED', 'speed')]
-                if state["vd"].get('style_flags', {}).get('show_prof_bonus', True):
+                style_flags = state["vd"].get('style_flags', {})
+                chips = [('HP', None), ('AC', 'ac')]
+                if style_flags.get('show_damage_reduction', False):
+                    chips.append(('DR', 'dr'))
+                chips.extend([('INIT', 'initiative'), ('SPEED', 'speed')])
+                if style_flags.get('show_prof_bonus', True):
                     chips.append(('PROF', 'prof_bonus'))
                 with ui.row().classes('gap-6'):
                     for label, key in chips:

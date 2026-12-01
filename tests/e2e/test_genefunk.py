@@ -207,6 +207,12 @@ def test_import_genefunk_level5_example_character(
     expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+"))
     expect(authed_page.get_by_text("Vex Takahashi").first).to_be_visible()
 
+    # Sticky top bar includes DR right after AC and before INIT.
+    top_bar = authed_page.locator("div.sticky").first
+    chip_labels = [t.strip() for t in top_bar.locator(".text-xs.text-gray-400").all_text_contents()]
+    assert chip_labels == ["HP", "AC", "DR", "INIT", "SPEED", "PROF"], chip_labels
+    expect(top_bar.locator(".items-center", has_text="DR").get_by_text("4", exact=True)).to_be_visible()
+
     # Defenses: AC 15, Dermal Weave DR 4, 9 m speed, and Extra Senses from Cyberoptics.
     def_card = sheet_card(authed_page, "Defenses")
     expect(def_card.get_by_text("DR: 4 (Dermal Weave (Hexie))")).to_be_visible()

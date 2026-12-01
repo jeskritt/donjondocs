@@ -309,6 +309,7 @@ def test_genefunk_builder_dr_senses_upgrades_hacking_and_cadre():
     assert vd["dr_breakdown"]["total"] == 5
     assert vd["dr_breakdown"]["base"] == 4
     assert vd["dr_breakdown"]["base_source"] == "Dermal Weave (Hexie)"
+    assert vd["top_bar"]["dr"] == 5
     assert vd["combat"]["dr"] == 5
     assert vd["combat"]["extra_senses"] == ["Darkvision", "Macrovision"]
     assert vd["details"]["cadre"] == "Busan Ghosts"
