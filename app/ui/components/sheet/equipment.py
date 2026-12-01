@@ -16,7 +16,7 @@ from app.builders.genefunk import parse_dr_from_notes
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.rule_systems import SheetStyle
 from app.schemas.ally import AllyCreate
-from app.schemas.char_sheet_specific import InventoryItem
+from app.schemas.char_sheet_specific import CharacterAbilityEntry, InventoryItem
 from app.schemas.char_sheet_global import CustomWeaponInput, CustomArmorInput, CustomItemInput
 from app.services.ally_service import create_ally
 from app.services.session import service_session
@@ -881,8 +881,11 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             else None
         )
 
-        # Stat-block seeding checkbox for Vehicle/Drone/Mount/Pet items.
+        # Stat-block seeding checkbox for Vehicle/Drone/Mount/Pet items, plus
+        # opt-in Abilities seeding for Cybernetic / SEED / Firewall items (UM5).
         seed_ally_box = None
+        seed_cyber_ability_box = None
+        supports_cyber_abilities = "Cybernetic" in (style_flags.get("ability_sources") or [])
         if item_type == "item":
             seed_ally_box = ui.checkbox(
                 "Also create stat block in Allies & Stat Blocks",
@@ -890,11 +893,21 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             ).classes('mt-1 text-xs text-cyan-300')
             seed_ally_box.set_visibility(False)
 
+            if supports_cyber_abilities:
+                seed_cyber_ability_box = ui.checkbox(
+                    "Also add to Abilities (Cybernetic)",
+                    value=False,
+                ).classes('mt-1 text-xs text-indigo-300')
+                seed_cyber_ability_box.set_visibility(False)
+
             def _sync_item_stat_block(_=None):
                 row = options.get(selected.value)
                 if row is None:
                     seed_ally_box.set_value(False)
                     seed_ally_box.set_visibility(False)
+                    if seed_cyber_ability_box is not None:
+                        seed_cyber_ability_box.set_value(False)
+                        seed_cyber_ability_box.set_visibility(False)
                     return
                 info = extract_item_stat_block(row)
                 ally_type = info["ally_type"]
@@ -907,6 +920,11 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                 else:
                     seed_ally_box.set_value(False)
                     seed_ally_box.set_visibility(False)
+
+                if seed_cyber_ability_box is not None:
+                    is_cyber = (getattr(row, "type", None) or "").strip().lower().startswith("cybernetic")
+                    seed_cyber_ability_box.set_value(False)
+                    seed_cyber_ability_box.set_visibility(is_cyber)
 
             selected.on_value_change(_sync_item_stat_block)
             _sync_item_stat_block()
@@ -994,7 +1012,21 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         attuned=attuned,
                     )
                 updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
-                await _save({"inventory": updated})
+                updates = {"inventory": updated}
+                if (
+                    item_type == "item"
+                    and seed_cyber_ability_box is not None
+                    and seed_cyber_ability_box.visible
+                    and seed_cyber_ability_box.value
+                ):
+                    ability_desc = (info["description"] or info["summary"] or "").strip()
+                    ability_entry = CharacterAbilityEntry(
+                        name=r.name,
+                        source="Cybernetic",
+                        description=ability_desc,
+                    )
+                    updates["abilities"] = [a.model_dump() for a in cs.abilities] + [ability_entry.model_dump()]
+                await _save(updates)
                 dialog.close()
                 refresh_fn.refresh()
 

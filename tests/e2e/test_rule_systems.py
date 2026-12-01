@@ -257,3 +257,23 @@ def test_um5_import_armoury_and_freediver_examples(
     expect(mixed_card.get_by_role("tab", name="Magic & Hacking", exact=True)).to_be_visible()
     expect(sheet_card(authed_page, "Equipment").get_by_text("Masteries 0 / 0")).to_be_visible()
     expect(sheet_card(authed_page, "Abilities & Saves").get_by_text("VIG", exact=True).first).to_be_visible()
+
+    # 4. Adding a Cybernetic/SEED from Equipment -> Items -> Add from Library with
+    # "Also add to Abilities (Cybernetic)" seeds both Equipment and Abilities -> Cybernetic.
+    n_eq = sheet_card(authed_page, "Equipment")
+    n_eq.get_by_role("tab", name="Items", exact=True).click()
+    i_panel = n_eq.locator(".q-tab-panel", has_text="SEED — Model Baal-002").first
+    expect(i_panel).to_be_visible()
+    i_panel.get_by_role("button", name="Add from Library").click()
+    lib_dlg = active_dialog(authed_page)
+    select_quasar_option(authed_page, lib_dlg, "Choose item", "SEED — Model Alpha", filterable=True)
+    cyber_box = lib_dlg.locator(".q-checkbox", has_text="Also add to Abilities (Cybernetic)").first
+    expect(cyber_box).to_be_visible()
+    cyber_box.click()
+    click_and_wait_refresh(authed_page, lib_dlg.get_by_role("button", name="Add", exact=True))
+
+    expect(sheet_card(authed_page, "Equipment").get_by_text("SEED — Model Alpha", exact=True)).to_be_visible()
+    ab_feat = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
+    ab_feat.get_by_role("tab", name="Abilities", exact=True).click()
+    ab_feat.get_by_role("tab", name="Cybernetic", exact=True).click()
+    expect(ab_feat.get_by_text("SEED — Model Alpha", exact=True)).to_be_visible()
