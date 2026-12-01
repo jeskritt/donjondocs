@@ -8,7 +8,7 @@
       "primary_ability": "Any",
       "saving_throws": "Any two",
       "proficiencies": "Light armor; all simple weapons",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Face",
@@ -16,7 +16,15 @@
       "primary_ability": "Charisma",
       "saving_throws": "Intelligence, Wisdom, Charisma",
       "proficiencies": "Light armor; all simple weapons, one-handed small arms; disguise kit, all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Freediver",
+      "hit_dice": "d6",
+      "primary_ability": "Intelligence",
+      "saving_throws": "Intelligence, Wisdom",
+      "proficiencies": "Light armor; Computer Use + 5 skills (Deception, Demolitions, Engineering, History, Insight, Investigation, Nature, Perception, Persuasion, Sciences)",
+      "reference": "UM5 NeuroSpasta"
     },
     {
       "name": "Grounder",
@@ -24,7 +32,7 @@
       "primary_ability": "Strength",
       "saving_throws": "Strength, Dexterity",
       "proficiencies": "All armor, shields; simple weapons, one-handed and two-handed small arms, heavy weapons, super heavy weapons; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Gunslinger",
@@ -32,7 +40,7 @@
       "primary_ability": "Dexterity",
       "saving_throws": "Dexterity, Wisdom",
       "proficiencies": "Light and medium armor; simple weapons, one-handed and two-handed small arms; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Heavy",
@@ -40,7 +48,7 @@
       "primary_ability": "Strength",
       "saving_throws": "Strength, Constitution",
       "proficiencies": "All armor, shields; simple weapons, one-handed and two-handed small arms, heavy weapons, super heavy weapons; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Infiltrator",
@@ -48,7 +56,7 @@
       "primary_ability": "Dexterity",
       "saving_throws": "Dexterity, Wisdom",
       "proficiencies": "Light armor; simple weapons, one-handed small arms, any two melee martial weapons; disguise kit or poisoner's kit, all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Magus",
@@ -56,7 +64,7 @@
       "primary_ability": "Vigor",
       "saving_throws": "Intelligence, Vigor",
       "proficiencies": "Simple weapons; all ground vehicles",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Marshal",
@@ -64,7 +72,7 @@
       "primary_ability": "Charisma",
       "saving_throws": "Intelligence, Charisma",
       "proficiencies": "Light armor, medium armor; simple weapons, one-handed and two-handed small arms, heavy weapons; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Martial Artist",
@@ -72,7 +80,7 @@
       "primary_ability": "Dexterity",
       "saving_throws": "Strength, Dexterity",
       "proficiencies": "Light armor; all simple melee weapons, all one-handed small arms, four martial melee weapons; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Medic",
@@ -80,7 +88,7 @@
       "primary_ability": "Intelligence",
       "saving_throws": "Intelligence, Wisdom",
       "proficiencies": "Light armor; simple weapons, one-handed small arms; poisoner's kit, all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Sniper",
@@ -88,7 +96,7 @@
       "primary_ability": "Dexterity",
       "saving_throws": "Dexterity, Wisdom",
       "proficiencies": "Light armor; simple weapons, one-handed small arms, two-handed small arms, all sniper weapons; all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Techie",
@@ -96,7 +104,7 @@
       "primary_ability": "Intelligence",
       "saving_throws": "Intelligence, Wisdom",
       "proficiencies": "Light and medium armor; simple weapons, one-handed small arms; tinker's tools, all ground vehicles and aircraft",
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     }
   ]
 }

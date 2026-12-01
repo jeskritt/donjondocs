@@ -12,9 +12,12 @@ Interactions:
 
 from __future__ import annotations
 
+from pathlib import Path
 import re
 
 from playwright.sync_api import Page, expect
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 from tests.e2e.helpers import (
     active_dialog,
@@ -152,3 +155,70 @@ def test_um5_magus_vigor_lock_and_dark_magic(
 
     # DARK relabels the "Prepared" spell filter to "River".
     expect(feat_card.locator(".q-checkbox", has_text="River").first).to_be_visible()
+
+
+def test_um5_import_armoury_and_freediver_examples(
+    authed_page: Page, e2e_server: dict[str, str]
+) -> None:
+    """Import both Level 5 UM5 example characters (Armoury Grounder & NeuroSpasta Freediver)."""
+    # 1. Import Marcus Hale (UM5 Armoury)
+    authed_page.goto(f"{e2e_server['base_url']}/characters")
+    expect(authed_page.get_by_text("My Characters")).to_be_visible()
+    authed_page.get_by_role("button", name="Import", exact=True).click()
+    imp_dlg = active_dialog(authed_page)
+    imp_dlg.locator("input[type='file']").set_input_files(
+        str(REPO_ROOT / "examples" / "Marcus Hale (UM5 Armoury).json")
+    )
+    expect(imp_dlg).to_be_hidden(timeout=10000)
+
+    table = authed_page.locator("table").first
+    expect(table.get_by_text("Marcus Hale").first).to_be_visible()
+    table.locator("tbody tr", has_text="Marcus Hale").first.click()
+    expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+"))
+    expect(authed_page.get_by_text("Marcus Hale").first).to_be_visible()
+
+    top_bar = authed_page.locator("div.sticky").first
+    expect(top_bar.locator(".items-center", has_text="AC").get_by_text("19", exact=True)).to_be_visible()
+
+    eq_card = sheet_card(authed_page, "Equipment")
+    expect(eq_card.get_by_text("Heckler & Koch HK433", exact=True)).to_be_visible()
+    expect(eq_card.get_by_text("Mastery: Vex").first).to_be_visible()
+    expect(eq_card.get_by_text("(Uncommon) ZIG-9 Light Frame (Modular)", exact=True)).to_be_visible()
+    # Expand the Modular Weapon row to verify the populated Markdown template renders
+    eq_card.get_by_text("(Uncommon) ZIG-9 Light Frame (Modular)", exact=True).click()
+    expect(eq_card.get_by_text("Modular Weapon Build").first).to_be_visible()
+
+    # Jump to linked Polaris RZR XP 1000 Vehicle Stat Block
+    eq_card.get_by_role("tab", name="Items", exact=True).click()
+    expect(eq_card.get_by_text("Polaris RZR XP 1000", exact=True)).to_be_visible()
+    eq_card.get_by_role("button", name="Stat Block").last.click()
+    expect(authed_page.get_by_text("Security Floater").first).to_be_visible()
+    expect(authed_page.get_by_text("Polaris RZR XP 1000").first).to_be_visible()
+
+    # 2. Import Nadia Chen (UM5 Freediver)
+    authed_page.goto(f"{e2e_server['base_url']}/characters")
+    expect(authed_page.get_by_text("My Characters")).to_be_visible()
+    authed_page.get_by_role("button", name="Import", exact=True).click()
+    imp_dlg2 = active_dialog(authed_page)
+    imp_dlg2.locator("input[type='file']").set_input_files(
+        str(REPO_ROOT / "examples" / "Nadia Chen (UM5 Freediver).json")
+    )
+    expect(imp_dlg2).to_be_hidden(timeout=10000)
+
+    table2 = authed_page.locator("table").first
+    expect(table2.get_by_text("Nadia Chen").first).to_be_visible()
+    table2.locator("tbody tr", has_text="Nadia Chen").first.click()
+    expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+"))
+    expect(authed_page.get_by_text("Nadia Chen").first).to_be_visible()
+
+    top_bar2 = authed_page.locator("div.sticky").first
+    expect(top_bar2.locator(".items-center", has_text="AC").get_by_text("16", exact=True)).to_be_visible()
+
+    feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
+    feat_card.get_by_role("tab", name="Magic", exact=True).click()
+    expect(feat_card.get_by_text("Dive Slots (Slots / Level)")).to_be_visible()
+    expect(feat_card.get_by_text("Attack Blocker", exact=True)).to_be_visible()
+    expect(feat_card.get_by_text("Worm (Program)", exact=True)).to_be_visible()
+
+    authed_page.get_by_role("tab", name="Allies & Stat Blocks", exact=True).click()
+    expect(authed_page.get_by_text("Buzz-Bot").first).to_be_visible()

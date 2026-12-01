@@ -84,18 +84,45 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert any(p.name == "Mastiff" for p in dnd_presets)
     assert any(p.name == "Owl" for p in dnd_presets)
 
-    # --- Ultramodern5 ---
+    # --- Ultramodern5 (REDUX 1.2 + Armoury + Desert Power + NeuroSpasta) ---
     um5_attrs = await list_attributes(db_session, SheetStyle.UM5, owner_id=test_user.id)
+    um5_classes = await list_classes(db_session, SheetStyle.UM5, owner_id=test_user.id)
+    um5_weapons = await list_weapons(db_session, SheetStyle.UM5, owner_id=test_user.id)
+    um5_armor = await list_armor(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_spells = await list_spells(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_items = await list_items(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_presets = await list_ally_presets(db_session, SheetStyle.UM5, owner)
     assert len(um5_attrs) == 7  # Includes Vigor
-    assert len(um5_spells) >= 150
+    assert len(um5_classes) == 13
+    assert any(c.name == "Freediver" for c in um5_classes)
+    assert len(um5_weapons) >= 700
+    assert any(w.name == "Heckler & Koch HK433" and "Mastery: Vex" in (w.notes or "") for w in um5_weapons)
+    mod_w = next(w for w in um5_weapons if w.name == "Modular Weapon (Custom Build)")
+    assert "### Modular Weapon Build" in (mod_w.description or "")
+    assert any(w.name == "Las Pistol" for w in um5_weapons)  # Desert Power
+    assert len(um5_armor) >= 240
+    assert any(a.name == "KDH Magnum TAC-1" and a.base_ac == 16 and a.dex_cap == 2 for a in um5_armor)
+    assert any(a.name == "Desert Suit" and a.base_ac == 12 for a in um5_armor)
+    assert any(a.name == "Kinetic Shield" and a.is_shield is True for a in um5_armor)
+    assert len(um5_spells) >= 280
+    # Confirm legacy garbled spell rows and school typo are gone
+    assert not any(s.name in {"V,S,M", "V, S", "V,S", "S, M"} for s in um5_spells)
+    assert not any((s.school or "") == "Path of Knowlegdge" for s in um5_spells)
+    assert any(s.name == "Attack Blocker" and s.school == "Dive Talent" for s in um5_spells)
+    assert any(s.name == "Worm (Program)" and "Program" in (s.school or "") for s in um5_spells)
     biofort = next(i for i in um5_items if i.name == "Biofort")
     assert "+2 bonus to Constitution" in (biofort.description or "")
     apc = next(i for i in um5_items if i.name == "APC")
     assert extract_item_stat_block(apc)["ally_type"] == "Vehicle"
+    floater = next(i for i in um5_items if i.name == "Security Floater")
+    assert extract_item_stat_block(floater)["ally_type"] == "Drone"
+    assert any(i.name == "SEED — Model Baal-002" for i in um5_items)
+    assert len(um5_presets) >= 100
+    emp = next(p for p in um5_presets if p.name == "Emperor")
+    assert "MINOTAUR BATTLE ARMOR" not in emp.body_md
     assert any(p.name == "XR-0 Bodyguard Android" for p in um5_presets)
+    assert any(p.name == "Buzz-Bot" for p in um5_presets)
+    assert any(p.name == "Conquistador" for p in um5_presets)
 
     # --- Voidrunner ---
     vr_powers = await list_spells(db_session, SheetStyle.VOIDRUNNER, owner_id=test_user.id)

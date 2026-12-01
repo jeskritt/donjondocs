@@ -1,0 +1,543 @@
+{
+  "version": 7,
+  "exported_at": "2026-12-01T14:05:00+00:00",
+  "name": "Nadia Chen",
+  "style": "Ultramodern 5e",
+  "character_data": {
+    "owner_id": "example-um5-freediver-owner",
+    "style": "Ultramodern 5e",
+    "name": "Nadia Chen",
+    "race": {
+      "ancestry": "True-Born Human",
+      "culture": "NeuroSpasta",
+      "lineage": null
+    },
+    "background": "Information Broker",
+    "destiny": {
+      "name": "",
+      "src_inspiration": "",
+      "inspiration_feat": "",
+      "fullfillment": ""
+    },
+    "prof_bonus": 3,
+    "ac": {
+      "base": 10,
+      "misc": 2
+    },
+    "initiative": {
+      "base": 0,
+      "misc": 2
+    },
+    "inspiration": true,
+    "conditions": [],
+    "speed": 30,
+    "size": "Medium",
+    "proficiency": {
+      "weapon": [
+        "simple weapons",
+        "one-handed small arms"
+      ],
+      "armor": [
+        "Light armor"
+      ],
+      "language": [
+        "English",
+        "Mandarin",
+        "Japanese"
+      ],
+      "instrument": [],
+      "tool": [
+        "Hacker's kit",
+        "External memory interfaces"
+      ],
+      "game": []
+    },
+    "experience_points": 6500,
+    "classes": [
+      {
+        "name": "Freediver",
+        "archetype": "White Hat",
+        "level": 5,
+        "hit_dice": "d6",
+        "hit_dice_current": 5,
+        "hit_dice_max": 5,
+        "saving_throw_grants": [
+          "INT",
+          "WIS"
+        ],
+        "proficiency_grants": {
+          "weapon": [
+            "simple weapons"
+          ],
+          "armor": [
+            "Light armor"
+          ]
+        }
+      }
+    ],
+    "character_class": "Freediver",
+    "level": 5,
+    "hp_current": 32,
+    "hp_max": 32,
+    "hp_temp": 0,
+    "exhaustion": 0,
+    "strife": 0,
+    "death_save_successes": 0,
+    "death_save_failures": 0,
+    "resistances": "",
+    "immunities": "",
+    "vulnerabilities": "",
+    "str_score": { "base": 8, "racial": 0, "level": 0, "misc": 0 },
+    "dex_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "int_score": { "base": 15, "racial": 1, "level": 2, "misc": 0 },
+    "wis_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "cha_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
+    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "vigor_enabled": false,
+    "saving_throws": [
+      { "attribute": "STR", "proficiency": 0, "misc": 0 },
+      { "attribute": "DEX", "proficiency": 0, "misc": 2 },
+      { "attribute": "CON", "proficiency": 0, "misc": 0 },
+      { "attribute": "INT", "proficiency": 2, "misc": 0 },
+      { "attribute": "WIS", "proficiency": 2, "misc": 0 },
+      { "attribute": "CHA", "proficiency": 0, "misc": 0 }
+    ],
+    "skills": [
+      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Animal Handling", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Arcana", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Athletics", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Computer Use", "attribute": "INT", "proficiency": 3, "misc": 0, "notes": "Expertise (Skill Program) | Passive CU 20" },
+      { "name": "Deception", "attribute": "CHA", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Demolitions", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Engineering", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Drone & SEED diagnostics" },
+      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Insight", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Intimidation", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Investigation", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Medicine", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Nature", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Perception", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Performance", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Persuasion", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Sciences", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Survival", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null }
+    ],
+    "abilities": [
+      {
+        "name": "Advanced Firewall Attack",
+        "source": "Class",
+        "description": "Proficient with firewall attacks (+8 with Model Baal-002 SEED). You can spend 30 ft. of movement to attempt a firewall attack.",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Exposed But Not Defenseless",
+        "source": "Class",
+        "description": "While wearing light armor or no armor, gain a +2 bonus to AC (included in AC misc).",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Diving Knacks (Active Security, Fast Breach, Ghost Trace)",
+        "source": "Class",
+        "description": "Use Passive Computer Use (20) instead of Passive Perception to detect enemy dives into your brain or system.",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Cyberbiotics Crash Boost (Cipher Plus Firewall)",
+        "source": "Cybernetic",
+        "description": "Bonus action: crash your Cipher Plus firewall for 1 minute to gain +3 to your next dive attack roll or saving throw DC (2/Long Rest).",
+        "sub_abilities": [],
+        "tracker": { "name": "", "current": 2, "maximum": 2, "reset_on": "long" }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Firewall Attack (GIA Dive)",
+        "attribute": "INT",
+        "proficient": true,
+        "attack_misc": 1,
+        "dc_misc": 1,
+        "show_attack_bonus": true,
+        "show_attack_dc": true,
+        "damage": "Breach Firewall / Run Dive Talent",
+        "range": "GIA (Global Info Architecture)",
+        "notes": "+8 to breach (+1 SEED bonus); Dive Talent Save DC 16 (8 + 3 PB + 4 INT + 1 SEED)"
+      },
+      {
+        "name": "Feedback Surge (Hotkey)",
+        "attribute": "INT",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 1,
+        "show_attack_bonus": false,
+        "show_attack_dc": true,
+        "damage": "1d4+4 psychic",
+        "range": "GIA",
+        "notes": "1 bonus action, Firewall Breach required; Int save DC 16"
+      },
+      {
+        "name": "Glock 19 (Concealed Backup)",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "1d6+2 piercing",
+        "range": "70/280 ft.",
+        "notes": "Light, Mag+ (15) | Mastery: Slow"
+      }
+    ],
+    "magic_resources": [
+      {
+        "name": "Dive Slots",
+        "source": "Freediver",
+        "magic_type": "Slots / Level",
+        "attribute": "INT",
+        "spell_attack_misc": 1,
+        "spell_dc_misc": 1,
+        "current": [4, 3, 2],
+        "maximum": [4, 3, 2],
+        "extra_resource": null,
+        "dark": null
+      }
+    ],
+    "spells": [
+      {
+        "name": "Attack Blocker",
+        "level": 0,
+        "school": "Dive Talent",
+        "description": "Reaction when you detect an opponent diving into your brain or system: immediately reset one of your firewalls, forcing the attacker to breach it again to sustain their dive.",
+        "casting_time": "1 reaction",
+        "duration": "Instantaneous",
+        "spell_range": "Self",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Feedback Surge",
+        "level": 0,
+        "school": "Dive Talent",
+        "description": "Loop the target's sensations back upon themselves. Target must succeed on an Intelligence save (DC 16) or take 1d4 + INT mod psychic damage.",
+        "casting_time": "1 bonus action",
+        "duration": "Instantaneous",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Phisher",
+        "level": 0,
+        "school": "Dive Talent",
+        "description": "Deploy a deceptive signal across open local nodes to implant a program or trigger an access prompt on multiple reachable targets.",
+        "casting_time": "1 action",
+        "duration": "Instantaneous",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Fascination",
+        "level": 1,
+        "school": "Dive Talent",
+        "description": "Tap a target's attachment impulse (Wisdom save DC 16; advantage in combat). On fail, Charmed up to 1 day while concentrating; regards you as a friendly acquaintance.",
+        "casting_time": "1 bonus action",
+        "duration": "Concentration, up to 1 day",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": true,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "File Search",
+        "level": 1,
+        "school": "Dive Talent",
+        "description": "Rapidly index and locate encrypted files, credentials, or memory archives inside a breached server or SEED.",
+        "casting_time": "1 action",
+        "duration": "Instantaneous",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Attention Grabber",
+        "level": 2,
+        "school": "Dive Talent",
+        "description": "Wisdom save (DC 16) or target has Disadvantage on attacks not including you, and up to 3 allies gain +1 to attack rolls against it. Special: 1/long rest, recover slot if target saves.",
+        "casting_time": "1 bonus action",
+        "duration": "Concentration, up to 5 minutes",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": true,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Autistic Manner",
+        "level": 2,
+        "school": "Dive Talent",
+        "description": "Intelligence save (DC 16) or target's wireless connection is severed for 5 minutes—cutting worldnet & SEED access so it cannot dive or be hacked.",
+        "casting_time": "1 action",
+        "duration": "5 minutes",
+        "spell_range": "GIA",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Active Defense",
+        "level": 3,
+        "school": "Dive Talent",
+        "description": "Fortify your active neural defenses and counter-hack incoming intrusions across the GIA.",
+        "casting_time": "1 bonus action",
+        "duration": "Concentration, up to 1 minute",
+        "spell_range": "Self",
+        "ritual": false,
+        "concentration": true,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Anonymous Proxy / Anonymizer (Program)",
+        "level": 1,
+        "school": "Program (Personal)",
+        "description": "Always-active routing cloak masking your true GIA location (Program Slots: 1 | CU DC: 15 | ProgDC: 12).",
+        "casting_time": "1 action",
+        "duration": "Continuous",
+        "spell_range": "Self",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      },
+      {
+        "name": "Worm (Program)",
+        "level": 1,
+        "school": "Program (Invasion)",
+        "description": "Self-executing two-instruction malware payload implanted into a breached server or cybernetic node (Program Slots: 1+ | CU DC: 15 | ProgDC: 13).",
+        "casting_time": "1 action",
+        "duration": "See text",
+        "spell_range": "GIA / Network",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Dive Slots"
+      }
+    ],
+    "combat_maneuvers": [],
+    "known_traditions": "",
+    "exertion_current": 0,
+    "exertion_max": 0,
+    "maneuvers_known": 0,
+    "max_degree": 0,
+    "maneuver_attack_misc": 0,
+    "maneuver_dc_misc": 0,
+    "inventory": [
+      {
+        "item_type": "weapon",
+        "name": "Glock 19",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Concealed backup sidearm for when firewalls aren't enough.",
+        "damage": "1d6",
+        "damage_type": "piercing",
+        "weapon_range": "70/280",
+        "weight": "1.5 lb.",
+        "value": "$500",
+        "item_notes": "TL2 Light, Mag+ (15 rounds), Mod(S/U) | Mastery: Slow",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "armor",
+        "name": "Desert Suit",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Low-profile sealed light suit (12 + DEX) that insulates against temperature extremes and gas attacks; stacks with Freediver's +2 Exposed But Not Defenseless AC.",
+        "armor_class": "12",
+        "base_ac": 12,
+        "dex_cap": null,
+        "is_shield": false,
+        "weight": "13 lb.",
+        "value": "—",
+        "item_notes": "TL4 Light | Sealed survival suit",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "SEED — Model Baal-002",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "NeuroSpasta neural SEED interface. **Max Neural Implants:** 5. **Program Memory Slots:** 10. **Dive/Firewall Bonus:** +1.",
+        "weight": "—",
+        "value": "$4,000",
+        "item_notes": "Cybernetic (SEED) | 5 Implants, 10 Programs, +1 Dive/DC",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Firewall — Cipher Plus",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Cyber-Soft Cyberbiotics firewall enhancement. Crash as a bonus action (2/Long Rest) for +3 to next dive attack or save DC.",
+        "weight": "—",
+        "value": "$1,500",
+        "item_notes": "Cybernetic (Firewall) | Crash +3 Dive/DC (2/LR)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Boosterware",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Neural reflex accelerator (UM5 Armoury) granting +2 Initiative and +2 Dexterity saving throws.",
+        "weight": "—",
+        "value": "$3,000",
+        "item_notes": "Cybernetic (Neural Implant) | +2 Init, +2 Dex saves",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Skill Program",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Neural chip granting Expertise in Computer Use (UM5 Armoury).",
+        "weight": "—",
+        "value": "$2,000",
+        "item_notes": "Cybernetic (Neural Implant) | Expertise: Computer Use",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "CyberSoft SD-528 External Memory",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Portable 24-hour memory backup & 10 inactive program storage slots (Freediver starting gear).",
+        "weight": "0.5 lb.",
+        "value": "$200",
+        "item_notes": "24h memory backup + 10 inactive program slots",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Data Screen",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Flexible roll-up digital terminal display (Freediver starting gear).",
+        "weight": "0.5 lb.",
+        "value": "$100",
+        "item_notes": "Portable terminal interface",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Handheld Assistant",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Pocket personal computer and worldnet communicator.",
+        "weight": "0.5 lb.",
+        "value": "$150",
+        "item_notes": "Pocket comms & terminal",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Thermoptic Camouflage Jacket",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "TL4 Armoury adaptive camouflage outerwear blending optical and thermal signatures.",
+        "weight": "6 lb.",
+        "value": "$5,000",
+        "item_notes": "Clothing (TL4) | Optical/thermal stealth",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Bone Conduction Headset",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Sub-vocal tactical comms leaving ears completely open to ambient sound.",
+        "weight": "0.25 lb.",
+        "value": "$300",
+        "item_notes": "Communications (TL3)",
+        "ally_id": null,
+        "is_custom": false
+      }
+    ],
+    "currency": {
+      "$": 1820
+    },
+    "attunement_bonus": 0,
+    "weapon_mastery_limit": null,
+    "personality": "Calm under pressure, speaks in clipped telemetry metaphors, and backs up her memory every midnight.",
+    "ideals": "Information wants to move freely—and firewalls only prove somebody has something to hide.",
+    "bonds": "Protects an underground civic mesh network keeping neighborhood clinics off corporate grids.",
+    "flaws": "Can't resist probing an interesting encrypted node even when the crew says leave it alone.",
+    "appearance": "Sleek matte-gray thermoptic jacket over a fitted survival suit, twin fiber-optic leads tucked behind her collar, faint cyan reflection in her pupils.",
+    "backstory": "Former white-hat penetration tester for municipal water grids who discovered systemic data-laundering inside her contractor's SEED relays. Now she dives freelance, backed by a slaved Buzz-Bot recon drone.",
+    "age": "28",
+    "gender": "Female",
+    "height": "5'6\"",
+    "weight": "126 lb",
+    "eyes": "Dark brown",
+    "hair": "Asymmetrical black bob",
+    "skin": "Light",
+    "alignment": "Chaotic Good",
+    "title": "Freediver / White-Hat Intrusion Specialist",
+    "deity": ""
+  },
+  "allies": [
+    {
+      "name": "Buzz-Bot",
+      "ally_type": "Drone",
+      "body_md": "___\n> ## Buzz-Bot\n> *Medium construct, unaligned (UM5 NeuroSpasta)*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 51 (6d8+24)\n> - **Speed** —, fly 70 ft.\n> - **Firewall Defense** 17 | **Control Bonus** +2\n> ___\n> - **Condition Immunities** exhaustion, frightened, petrified, poisoned\n> - **Senses** darkvision 120 ft., Passive Perception 11\n> - **Languages** none\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Capacity.*** Single cargo bay holding 1 cubic foot (5 lb.) of gear.\n>\n> ***Eyes in the Air.*** Streams all visual and audio telemetry to Nadia; she may roll her own Perception check through the drone.\n>\n> ***Upgradeable.*** Weapon turret fits a two-handed small arm (or 1H small arm) plus 3 spare magazines.\n>\n> ### Actions\n> ***Ranged Weapon.*** *Ranged Weapon Attack:* +4 (+6 when directed) to hit, range by weapon, one target."
+    }
+  ],
+  "notes": [
+    {
+      "title": "SEED & Firewall Architecture",
+      "body_md": "## Neural Stack\n- **SEED:** `Model Baal-002` — `2 / 5` Neural Implants used (`Boosterware`, `Skill Program`), `10` active Program Memory Slots, **`+1` Firewall Attack & Dive DC**.\n- **Active Firewall:** Baseline + `Cipher Plus` (Crash 2/LR for `+3` burst to Dive Attack or Save DC).\n- **Backup Memory:** `CyberSoft SD-528` (24-hour rolling memory backup + `10` inactive program slots)."
+    },
+    {
+      "title": "Dive Deck & Combat Math",
+      "body_md": "## Quick Reference\n- **AC 16:** Desert Suit (`12 + 2 DEX`) + Exposed But Not Defenseless (`+2`).\n- **Passive Computer Use 20:** Replaces Passive Perception for detecting incoming dives (*Active Security*).\n- **Firewall Attack `+8` / Save DC `16`** (`+11` / `DC 19` when crashing `Cipher Plus`).\n- **Drone Uplink:** `Buzz-Bot` hovers overhead for line-of-sight scouting and remote GIA relay."
+    }
+  ]
+}

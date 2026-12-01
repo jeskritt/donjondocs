@@ -3,64 +3,1064 @@
   "kind": "abilities",
   "items": [
     {
-      "name": "Emperor",
-      "description": "Large construct, neutral evil (9 (5,000 XP)) — AC 17 (natural armor), HP 157 (15d8+75), Speed 30ft., Fly 40 ft..",
+      "name": "Basic Combatant",
+      "description": "Medium human, any alignment (CR 1/2 (100 XP)) — AC 15 (armor) or 14 with minion, HP 22 (5d8) or 5 with minion, Speed 30 ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Companion",
-        "stat_block_md": "___\n> ## Emperor\n> *Large construct, neutral evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 157 (15d8+75)\n> - **Speed** 30ft., Fly 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|16 (+3)|21 (+5)|15 (+2)|16 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +10, Con +9\n> - **Skills** Acrobatics +7, Athletics +10\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing,\n> - **Condition Immunities** charmed, exhaustion, frightened,\n> - **Senses** Darkvision 200 ft., passive Perception 13\n> - **Languages** Common\n> - **Challenge** 9 (5,000 XP)\n> ___\n> and slashing from non magical weapons that aren't adamantine paralyzed, petrified, poisoned\n>\n> ### Actions\n> ***Multiattack.*** The emperor makes any other four attacks, passive Perception 13 makes any other four attacks, e a railgun attacks. 6). The emperor uses the multiattack action. though only two can be a railgun attacks. Alpha Strike (recharge 5,6). The emperor uses the Disengage, Dash, and multiattack action.\n>\n> ***Slam.*** Melee Weapon Attack: +9 to hit, reach 5 : +9 to hit, reach 5 2d8+6) bludgeoning is knocked prone. ft., one target. Hit: 14 (2d8+6) bludgeoning damage, and the target is knocked prone.\n>\n> ***Arm-Mounted Dual Railguns.*** Ranged Weapon Attack: +8 to hit, range 300/1,200 ft. Hit: 14 (2d8+6) piercing damage, and the target is pushed 10 feet. This weapon has the AP property.\n>\n> ***Shoulder-Mounted Missiles.*** Ranged Weapon Attack: +8 to hit (this attack has advantage), range 100/400 ft. (min 20 ft.)\n>\n> ***Hit:*** 26 (4d10+6) bludgeoning damage. Note: 10 capacity.\n>\n> ### Reactions\n> ***Ablative Armor (once).*** Once the emperor is reduced to half hit points (or 80), it loses its damage immunities, both ground and fly speed increase by 5 feet, and it is healed to full hit points. MINOTAUR BATTLE ARMOR"
+        "stat_block_md": "___\n> ## Basic Combatant\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 15 (armor) or 14 with minion\n> - **Hit Points** 22 (5d8) or 5 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|11 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (English usually)\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Minion.*** Combatants can be used as minions. A combatant used this way decreases its AC to 14, and its hit points to 5. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Knife.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) slashing damage.\n>\n> ***Firearm.*** Ranged Weapon Attack: +4 to hit, range 50/100 ft., one target. Hit: 5 (1d6+2) piercing damage."
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Warrior",
+      "description": "Medium human, any alignment (CR 1/2 (100 XP)) — AC 16 (armor) or 15 with minion, HP 22 (5d8) or 5 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Warrior\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 16 (armor) or 15 with minion\n> - **Hit Points** 22 (5d8) or 5 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|15 (+2)|10 (+0)|8 (-1)|8 (-1)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (English usually)\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Minion.*** Warriors can be used as minions. A warrior used this way decreases its AC to 14, and its hit points to 5. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Bat.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d6+2) bludgeoning damage.\n>\n> ***Dodgy Attack.*** Make a bat attack with advantage, but the warrior's AC decreases by 3 until the beginning of its next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Brawler",
+      "description": "Medium human, any alignment (CR 1 (200 XP)) — AC 16 (armor) or 15 with minion, HP 27 (5d8+5) or 7 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Brawler\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 16 (armor) or 15 with minion\n> - **Hit Points** 27 (5d8+5) or 7 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |15 (+2)|14 (+2)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (English usually)\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Minion.*** Brawlers can be used as minions. A brawler used this way decreases its AC to 15, and its hit points to 7. Three minions count as one normal at the listed challenge.\n>\n> ***Leverage Swing.*** The brawler does +3 extra damage against prone targets.\n>\n> ### Actions\n> ***Multiattack.*** Make 2 chain fist attacks.\n>\n> ***Chain.*** Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 11 (2d8+2) bludgeoning damage, and the target is knocked prone.\n>\n> ***Chain Fist.*** Melee Weapon Attack: +4 to hit, one target. Hit: 6 (1d8+2) bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Guy With A Gun",
+      "description": "Medium human, any alignment (CR 1 (200 XP)) — AC 15 (armor) or 14 with minion, HP 27 (5d8+5) or 7 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Guy With A Gun\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 15 (armor) or 14 with minion\n> - **Hit Points** 27 (5d8+5) or 7 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |15 (+2)|16 (+3)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (English usually)\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Minion.*** Guys with guns can be used as minions. A guy with a gun used this way decreases its AC to 15, and its hit points to 7. Three minions count as one normal at the listed challenge.\n>\n> ***Leverage Swing.*** The guy with a gun does +3 extra damage against prone targets.\n>\n> ### Actions\n> ***Multiattack.*** Make two gun attacks.\n>\n> ***Pistol Whip.*** Melee Weapon Attack: +4 to hit, one target. Hit: 4 (1d4+2) bludgeoning damage.\n>\n> ***Gun.*** Ranged Weapon Attack: +5 to hit, range 100/400 ft., one target. Hit: 5 (1d6+3) piercing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Brutal Thug",
+      "description": "Medium human, any alignment (CR 2 (450 XP)) — AC 17 (armor) or 16 with minion, HP 39 (6d8+12) or 10 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Brutal Thug\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor) or 16 with minion\n> - **Hit Points** 39 (6d8+12) or 10 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|15 (+2)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 11\n> - **Languages** One language (English usually)\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Minion.*** Brutal thugs can be used as minions. A thug used this way decreases its AC to 16, and its hit points to 10. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Rifle Butt.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6+3) bludgeoning damage\n>\n> ***Rifle.*** Ranged Weapon Attack: +5 to hit, range 100/400 ft., one target. Hit: 9 (2d6+3) piercing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Irresponsible Gun Owner",
+      "description": "Medium human, any alignment (CR 2 (450 XP)) — AC 15 (armor), HP 51 (6d8+24), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Irresponsible Gun Owner\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 15 (armor)\n> - **Hit Points** 51 (6d8+24)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|18 (+4)|10 (+0)|14 (+2)|11 (+0)|\n> ___\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Squeezing Off.*** The irresponsible gun owner has advantage on its pistol attacks. One shot is fired each roll.\n>\n> ### Actions\n> ***Pistol.*** Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/600, one target. Hit: 6 (1d6+3) piercing damage.\n>\n> ***Pistol Whip.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) bludgeoning damage, and the target is pushed 5 feet. Grenade (Recharge 5, 6). The irresponsible gun owner launches a grenade that strikes a 10-foot radius area within 60 ft. Each creature in that area must make a DC 13 Dexterity saving throw, taking 12 (4d6) fire damage on a failed save, or half as much damage on a successful one."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Knife Man",
+      "description": "Medium human, any alignment (CR 3 (700 XP)) — AC 17 (armor) or 16 with minion, HP 51 (6d8+24) or 10 minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Knife Man\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor) or 16 with minion\n> - **Hit Points** 51 (6d8+24) or 10 minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|15 (+2)|14 (+2)|12 (+1)|12 (+2)|13 (+1)|\n> ___\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Minion.*** Knife men can be used as minions. A knife man used this way decreases its AC to 16, and its hit points to 10. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack.*** The knife man makes two assorted knife attacks. If both attacks hit, the non-minion knife man makes a third attack.\n>\n> ***Assorted Knives.*** Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/80 ft., one target. Hit: 5 (1d4+3) piercing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Bell Tower Sniper",
+      "description": "Medium human, any alignment (CR 3 (700 XP)) — AC 18 (armor), HP 27 (6d8+24), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Bell Tower Sniper\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 27 (6d8+24)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|18 (+4)|10 (+0)|12 (+1)|16 (+3)|13 (+1)|\n> ___\n> - **Skills** Perception +5, Stealth +6\n> - **Senses** Passive Perception 18\n> - **Languages** One language (English usually)\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Hawkeye.*** The sniper has advantage on its sniper rifle attack if firing from cover.\n>\n> ### Actions\n> ***Combat Knife.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4+4) piercing damage.\n>\n> ***Sniper Rifle.*** Ranged Weapon Attack: +6 to hit, range 60/200 ft., one target. Hit: 9 (1d10+4) piercing damage. The sniper rifles scores a critical hit on a natural 19 or 20. On a critical hit, the target is stunned until the beginning of the sniper's next turn. This weapon has the AP property."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Qualified Soldier",
+      "description": "Medium human, any alignment (CR 4 (1,100 XP)) — AC 15 (armor) or 14 with minion, HP 56 (10d8+11) or 14 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Qualified Soldier\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 15 (armor) or 14 with minion\n> - **Hit Points** 56 (10d8+11) or 14 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|16 (+3)|12 (+1)|1 (+1)|10 (+0)|13 (+1)|\n> ___\n> - **Skills** Perception +2\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Minion.*** Qualified soldiers can be used as minions. A soldier used this way decreases its AC to 14, and its hit points it points to 14. Three minions count as one normal at the listed he listed challenge.\n>\n> ***Crouch (Non-Minion).*** The qualified soldier can spend 30 feet of movement to have advantage on its assault rifle ault rifle attacks until the end of this turn.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The qualified soldier makes two combat knife attacks or two assault rifle attacks. ks.\n>\n> ***Combat Knife.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one ach 5 ft., one target. Hit: 5 (1d6+2) piercing damage.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +5 to hit, range 200/800 ge 200/800 ft., one target. Hit: 9 (2d6+3) piercing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Stone Fist",
+      "description": "Medium human, any alignment (CR 4 (1,100 XP)) — AC 16 (armor) or 15 with minion, HP 56 (10d8+11) or 14 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Stone Fist\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 16 (armor) or 15 with minion\n> - **Hit Points** 56 (10d8+11) or 14 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|12 (+1)|1 (+1)|10 (+0)|13 (+1)|\n> ___\n> - **Skills** Perception +2\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Minion.*** Stone Fists can be used as minions. A fist used this sed this way decreases its AC to 14, and its hit points to 14. Three 14. Three minions count as one normal at the listed challenge. enge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The stone fist makes three fist attacks. Only two hits can inflict damage (the third must push the target).\n>\n> ***Stone Fist.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one ft., one target. Hit: 5 (1d6+3) bludgeoning damage OR push the target 10 ft."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Lieutenant",
+      "description": "Medium human, any alignment (CR 4 (1,100 XP)) — AC 17 (armor), HP 65 (10d8+20), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Lieutenant\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|16 (+3)|14 (+2)|16 (+3)|16 (+3)|16 (+3)|\n> ___\n> - **Saving Throws** Int +4, Wis +5\n> - **Skills** Perception +5, Persuasion +5\n> - **Senses** Passive Perception 15\n> - **Languages** One language (usually English)\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Action Point.*** As a bonus action, the lieutenant can offer an action to another ally within 60 feet. The action is lost if not used before the beginning of the lieutenant's next turn.\n>\n> ### Actions\n> ***Multiattack.*** The lieutenant makes two knife or shotgun attacks.\n>\n> ***Knife.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage, and the lieutenant can disengage from the target.\n>\n> ***Shotgun.*** Ranged Weapon Attack: +7 to hit, range 25/50 ft., one target. Hit: 8 (1d10+3) piercing damage, and if the attack is a critical hit, the target is knocked prone. The shotgun also inflicts +3 damage if fired at targets 10 feet or closer. At long range, it only inflicts half damage.\n>\n> ### Reactions\n> ***Coordinate.*** If an ally is reduced to 0 hit points, any allies within 30 feet can disengage and move up to 30 feet. Up to five allies gain an additional action on their next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Ammo Waster",
+      "description": "Medium human, any alignment (CR 5 (1,800 XP)) — AC 18 (armor) or 17 with minion, HP 65 (10d8+20) or 16 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Ammo Waster\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 65 (10d8+20) or 16 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|16 (+3)|14 (+2)|10 (+0)|11 (+0)|10 (+0)|\n> ___\n> - **Saving Throws** Dex +6\n> - **Senses** Passive Perception 10\n> - **Languages** One language (usually English)\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Minion.*** Ammo wasters can be used as minions. An ammo waster used this way decreases its AC to 17, and its hit points to 16. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The ammo waster can either make two SMG attacks OR (if he is not a minion) four SMG attacks, though all four attacks have disadvantage.\n>\n> ***Rifle Butt.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) bludgeoning damage, and target is pushed 5 feet.\n>\n> ***SMG.*** Ranged Weapon Attack: +6 to hit, range 100/400 ft., one"
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Martial Student",
+      "description": "Medium human, any alignment (CR 5 (1,800 XP)) — AC 18 (armor) or 17 with minion, HP 65 (10d8+20) or 16 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Martial Student\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 65 (10d8+20) or 16 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|18 (+4)|14 (+2)|10 (+0)|11 (+0)|10 (+0)|\n> ___\n> - **Saving Throws** Dex +10\n> - **Senses** Passive Perception 10\n> - **Languages** One language (usually English)\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Minion.*** Martial students can be used as minions. A student used this way decreases its AC to 17, and its hit points to 16. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The martial student makes three palm attacks.\n>\n> ***Palm.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 5 (1d6+4) bludgeoning damage.\n>\n> ***Dodge.*** The martial student disengages and can move 5 feet."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Machine Gun Menace",
+      "description": "Medium human, any alignment (CR 5 (1 ,800 XP)) — AC 17 (armor), HP 78 (10d8+20), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Machine Gun Menace\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 78 (10d8+20)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|16 (+3)|16 (+3)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (usually English)\n> - **Challenge** 5 (1 ,800 XP)\n> ___\n> ### Actions\n> Bring Down the Rain (Recharge 5, 6). The machine gun menace can make an area attack with its heavy machine gun. Select one 20-foot-radius within 150 feet. Each creature in that area must make a DC 15 Dexterity saving throw, taking 30 (10d6) explosive damage on a failed save, or half as much damage on a successful one.\n>\n> ***Heavy Machine Gun.*** Ranged Weapon Attack: +6 to hit, range 200/800 ft., one target. Hit: 9 (2d6+3) piercing damage.\n>\n> ***Rifle Butt.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) bludgeoning damage, and target is pushed 5 feet."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Watcher",
+      "description": "Medium human, any alignment (CR 5 (1,800 XP)) — AC 16 (armor), HP 72 (13d8+13), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Watcher\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 16 (armor)\n> - **Hit Points** 72 (13d8+13)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|12 (+1)|14 (+2)|12 (+1)|16 (+3)|\n> ___\n> - **Saving Throws** Str +7, Cha +6\n> - **Skills** Deception +6, Intimidation +6, Perception +3, Stealth +6\n> - **Senses** Passive Perception 13\n> - **Languages** One language (usually English)\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***A Looker.*** Until the watcher hits with his concealed knife, he gains a +3 bonus to AC as well as having advantage on Dexterity (Stealth) and Charisma (Intimidate) skill checks.\n>\n> ***Slip Out/Slip In.*** The watcher can use the Disengage action as a bonus action. It also has advantage on its concealed knife the first time it attacks a creature. If it hits a creature before it can attack, this hit turns into a critical hit.\n>\n> ### Actions\n> ***Multiattack.*** The watcher makes two concealed knife attacks.\n>\n> ***Concealed Knife.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 7 (1d6 +4) slashing damage, and the target takes 5 poison damage at the beginning of each of its turns until it makes a DC 15 Constitution saving throw."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Band Brother",
+      "description": "Medium human, any alignment (CR 6 (2,300 XP)) — AC 18 (armor) or 17 with minion, HP 90 (12d8+36) or 23 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Band Brother\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 90 (12d8+36) or 23 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+4)|16 (+3)|14 (+2)|10 (+0)|12 (+1)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Languages** One language (usually English)\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Minion.*** Band brothers can be used as minions. A band brother used this way decreases its AC to 17, and its hit points to 23. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The band brother makes two assault rifle attacks, and a non-minion band brother selects one band brother in line of sight to have advantage on its next attack roll.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +10 to hit, range 100/400 ft., one target. Hit: 8 (1d8+4) piercing damage.\n>\n> ***Rifle Butt.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Swordmaster",
+      "description": "Medium human, any alignment (CR 6 (2,300 XP)) — AC 21 (armor) or 20 with minion, HP 50 (12d8) or 12 with minion, Speed 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Swordmaster\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 21 (armor) or 20 with minion\n> - **Hit Points** 50 (12d8) or 12 with minion\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|18 (+4)|11 (+0)|14 (+2)|14 (+2)|10 (+0)|\n> ___\n> - **Saving Throws** Dex +8\n> - **Skills** Acrobatics +8, Athletics +7, Stealth +8\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Minion.*** Swordmasters can be used as minions. A swordmaster used this way decreases its AC to 20, and its hit points to 12. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** If wielding two swords, the swordmaster makes two attacks; if wielding one sword, the swordmaster makes one attack with advantage (select one).\n>\n> ***One-Handed Sharpened Steel.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8+3) slashing damage. If wielding this weapon two-handed, increase damage to 11.\n>\n> ***Two-Handed Sharpened Steel.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 12 (2d6+6) slashing damage.\n>\n> ### Reactions\n> ***Parry.*** If an enemy misses on a melee attack against the swordmaster, it can make a single attack as a reaction."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Flesh Fortress",
+      "description": "Medium human, any alignment (CR 6 (2 ,300 XP)) — AC 14 (armor), HP 126 (12d8+72), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Flesh Fortress\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 14 (armor)\n> - **Hit Points** 126 (12d8+72)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|22 (+6)|8 (-1)|6 (-2)|10 (+0)|\n> ___\n> - **Senses** Passive Perception 8\n> - **Languages** One language (usually English)\n> - **Challenge** 6 (2 ,300 XP)\n> ___\n> ***Hulking.*** The flesh fortress has advantage on Constitution ability checks and saving throws.\n>\n> ### Actions\n> ***Multiattack.*** The flesh fortress makes two hammer attacks. If you attack the same target twice, the second attack has advantage.\n>\n> ***Hammer.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 12 (2d8+4) bludgeoning damage.\n>\n> ***Heavy Rifle.*** Ranged Weapon Attack: +8 to hit, range 200/1000 ft., one target. Hit: 14 (2d10+4) piercing damage. This weapon has the AP property."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Proximity Threat",
+      "description": "Medium human, any alignment (CR 7 (2,900 XP)) — AC 18 (armor) or 17 with minion, HP 123 (14d8+60) or 30 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Proximity Threat\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 123 (14d8+60) or 30 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|18 (+4)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Athletics +9\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Minion.*** Proximity threats can be used as minions. A proximity threat used this way decreases its AC to 17, and its hit points to 30. Three threats count as one normal threat at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The proximity threat makes one auto-shotgun attack but has advantage on the attack.\n>\n> ***Auto-Shotgun.*** Ranged Weapon Attack: +10 to hit, range 25/100 ft., one target. Hit: 11 (2d8+3) piercing damage, and if the attack is a critical hit, the target is knocked prone. The shotgun also inflicts +3 piercing damage if fired at a target 10 feet or closer. At long range, it only inflicts half damage.\n>\n> ***Sprint Shot.*** Disengage from all enemies, move up to 10 feet, and make an auto-shotgun attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Commander",
+      "description": "Medium human, any alignment (CR 7 (2 ,900 XP)) — AC 14 (armor), HP 126 (12d8+72), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Commander\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 14 (armor)\n> - **Hit Points** 126 (12d8+72)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|17 (+3)|10 (+0)|16 (+3)|15 (+2)|\n> ___\n> - **Saving Throws** Wis +10, Cha +9\n> - **Skills** Perception +7, Intimidation +6\n> - **Senses** Passive Perception 17\n> - **Languages** One language, usually English\n> - **Challenge** 7 (2 ,900 XP)\n> ___\n> ***Tactical Genius.*** The commander acts twice every round, once at its initiative value, and again at its initiative value -10.\n>\n> ***Sleep When You're Dead.*** When an ally within 25 feet of the commander is reduced to 0 hit points or fewer, the target makes an attack action before dropping as a reaction.\n>\n> ***Empty the Clip (Recharge 6).*** When the commander hits with a machine pistol attack, he can use a bonus action to repeat the attack and continue until the commander misses or hits 4 times. (If using empty the clip with multiattack, the commander still gains the second attack).\n>\n> ### Actions\n> ***Multiattack.*** The force commander makes two machine pistol attacks.\n>\n> ***Machine Pistol.*** Ranged Weapon Attack: +10 to hit, range 50/200 ft., one target. Hit: 8 (1d8+3) piercing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Elite",
+      "description": "Medium human, any alignment (CR 8 (3,900 XP)) — AC 19 (armor) or 18 with minion, HP 104 (16d8+32) or 26 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Elite\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor) or 18 with minion\n> - **Hit Points** 104 (16d8+32) or 26 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|20 (+5)|15 (+2)|14 (+2)|16 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +9, Dex +9, Wis +6\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Minion.*** Elites can be used as minions. An elite used this way decreases its AC to 18, and its hit points to 26. Three minions count as one normal at the listed challenge.\n>\n> ***Snapshot (non-minion).*** The elite can reduce its remaining speed by 10 feet and make an additional rifle attack as part of the same attack action (for example, it can make three additional attack if it doesn't move and reduce its speed to zero).\n>\n> ### Actions\n> ***Rifle.*** Ranged Weapon Attack: +13 to hit, range 50/200 ft., one target. Hit: 10 (1d10+5) piercing damage.\n>\n> ***Rifle Butt.*** Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 8 (1d6+5) bludgeoning damage, and target is pushed 5 feet."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Pyrophiliac",
+      "description": "Medium human, any alignment (CR 8 (3,900 XP)) — AC 19 (armor), HP 78 (12d8+24), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Pyrophiliac\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|17 (+3)|12 (+1)|14 (+2)|12 (+1)|\n> ___\n> - **Saving Throws** Str +9, Dex +9, Wis +6\n> - **Damage Immunities** fire\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Smoke 'Em.*** Any target within 5 feet of the pyrophiliac when the pyrophiliac uses his flame thrower suffers 5 fire damage.\n>\n> ### Actions\n> ***Flamethrower.*** The pyrophiliac can shoot napalm in either a 20-foot cone or a narrow stream 30 feet long and 5 feet wide. Each creature in the area of effect must make a DC 14 Dexterity saving throw, taking 24 (6d8) fire damage on a failed save, or half as much damage on a successful one.\n>\n> ***Slam.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) bludgeoning damage, and target is pushed 5 feet."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Shifu",
+      "description": "Medium human, any alignment (CR 8 (3,900 XP)) — AC 19 (armor), HP 78 (12d8+24), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Shifu\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |19 (+4)|18 (+4)|17 (+3)|12 (+1)|14 (+2)|12 (+1)|\n> ___\n> - **Saving Throws** Str +8, Dex +8, Wis +6\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The shifu makes 4 slam attacks\n>\n> ***Slam.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d6+4) bludgeoning damage.\n>\n> ***Kick.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (3d8+3) bludgeoning damage, and if the same size or smaller, the target is pushed 10 feet.\n>\n> ### Bonus Actions\n> ***Flip.*** Shifu disengages from all creatures and moves up to 10 o 10 feet.\n>\n> ### Reactions\n> ***Counter.*** If an enemy moves within reach of the shifu, the shifu he shifu can make a single slam attack as a reaction."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Assassin",
+      "description": "Medium human, any alignment (CR 9 (5,000 XP)) — AC 18 (armor), HP 127 (17d8+51), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Assassin\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 127 (17d8+51)\n> - **Speed** 30 ft.\n> ___\n> - **Saving Throws** Dex +9\n> - **Skills** Stealth +9, Perception +6\n> - **Senses** Passive Perception 16\n> - **Languages** One language (usually English)\n> - **Challenge** 9 (5,000 XP)\n> ___\n> ***Natural Predator.*** Any hits the assassin makes while having aving advantage are critical hits.\n>\n> ***Pervasive Wound (Recharge 6).*** When the assassin scores ores a critical hit on a target, it inflicts a continuous injury, ry, inflicting 5 damage at the beginning of the target's turn urn until the assassin is dead, the target is reduced to zero hit ero hit points, or 1 minute has passed. A target can only suffer ffer one pervasive wound at a time.\n>\n> ### Actions\n> ***Assassin Maneuver.*** The assassin makes a blade attack with with advantage.\n>\n> ***Blade.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. target. Hit: 10 (1d10+5) slashing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Kung-Fu Guy",
+      "description": "Medium human, any alignment (CR 10 (5,900 XP)) — AC 18 (armor) or 17 with minion, HP 120 (16d8+48) or 30 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Kung-Fu Guy\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 120 (16d8+48) or 30 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|16 (+3)|15 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Saving Throws** Str +9, Dex +8\n> - **Skills** Acrobatics +8, Athletics +9\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Minion.*** The kung-fu guy can be used as a minion. A kung-fu guy used this way decreases its AC to 17, and its hit points to 30. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The kung-fu guy makes three iron fist attacks.\n>\n> ***Iron Fists.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (1d10+5) bludgeoning damage. Headstrong (Recharge 5, 6) (Non-Minion). The kung-fu guy makes five iron fist attacks."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Prodigy",
+      "description": "Medium human, any alignment (CR 8 (3,900 XP)) — AC 18 (armor) or 17 with minion, HP 171 (18d8+32) or 43 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Prodigy\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor) or 17 with minion\n> - **Hit Points** 171 (18d8+32) or 43 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|22 (+6)|20 (+5)|14 (+2)|16 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +8, Dex +8, Wis +6\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Minion.*** Prodigies can be used as minions. A prodigy this way decreases its AC to 17, and its hit points to 43. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack(non-minion).*** A prodigy makes three assault cannon attacks.\n>\n> ***Assault Cannon.*** Ranged Weapon Attack: +10 to hit, range 100/600 ft., one target. Hit: 15 (2d8+6) piercing damage.\n>\n> ***Knife.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 8 (1d6+5) slashing damage.\n>\n> ### Bonus Actions\n> ***Counter.*** If an enemy moves within reach of the shifu, the shifu can make a single slam attack as a reaction."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Land Whale",
+      "description": "Medium human, any alignment (CR 12 (8,400 XP)) — AC 13 (armor), HP 210 (20d8+120), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Land Whale\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 13 (armor)\n> - **Hit Points** 210 (20d8+120)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|16 (+3)|22 (+6)|12 (+1)|12 (+1)|10 (+0)|\n> ___\n> - **Saving Throws** Str +10, Con +10\n> - **Skills** Athletics+ 10\n> - **Senses** Passive Perception 11\n> - **Languages** One language (usually English)\n> - **Challenge** 12 (8,400 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The land whale either makes two goliath fist attacks or two autocannon attacks.\n>\n> ***Goliath Fists.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 18 (4d6+6) bludgeoning damage. Once the land whale is reduced below 99 hit points, its damage increases to 24 (6d6+6) bludgeoning damage.\n>\n> ***Autocannon.*** Ranged Weapon Attack: +7 to hit, range 300/1,200 ft., one target. Hit: 15 (1d8+11) piercing damage, and the next hit increases damage by +2 (this is cumulative until the total damage is 1d8+31 or the land whale is stunned, incapacitated, or reduced below 0 hit points. This weapon has the AP property.\n>\n> ***Sweep the Enemy (Recharge 6).*** The land whale makes an autocannon against each enemy in range that it can see."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Massive",
+      "description": "Medium human, any alignment (CR 13 (10,000 XP)) — AC 17 (armor), HP 253 (22d8+154), Speed 25 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Massive\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 253 (22d8+154)\n> - **Speed** 25 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|14 (+2)|24 (+7)|12 (+1)|10 (+0)|10 (+0)|\n> ___\n> - **Saving Throws** Con +12\n> - **Skills** Athletics +11\n> - **Damage Resistances** bludgeoning from nonmagical weapons.\n> - **Senses** passive Perception 10\n> - **Languages** One language (usually English)\n> - **Challenge** 13 (10,000 XP)\n> ___\n> ***Beast.*** The massive ignores difficult terrain and cannot be knocked prone. If the massive hits a prone target, it is a critical hit.\n>\n> ### Actions\n> ***Multiattack.*** The massive makes two meaty fist attacks. If both are against the same target and hit, the massive can make a third attack against the same target.\n>\n> ***Meaty Fist.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 19 (3d8+6) bludgeoning damage and the target is knocked prone"
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Katana Cliche",
+      "description": "Medium human, any alignment (CR 14 (11,500 XP)) — AC 20 (armor) or 19 with minion, HP 120 (16d8+48) or 30 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Katana Cliche\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 20 (armor) or 19 with minion\n> - **Hit Points** 120 (16d8+48) or 30 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|20 (+5)|16 (+3)|15 (+3)|15 (+2)|15 (+2)|\n> ___\n> - **Saving Throws** Dex +10\n> - **Skills** Perception +7\n> - **Senses** blindsight 60 ft., passive Perception 17\n> - **Languages** One language (usually English)\n> - **Challenge** 14 (11,500 XP)\n> ___\n> ***Minion.*** Katana Clichés can be used as minions. A Katana s. A Katana Cliché used this way decreases its AC to 19, and its hit 9, and its hit points to 30. Three minions count as one normal at the listed challenge.\n>\n> ***Focus Attack (Non-Minion).*** The cliché can make one of its attack rolls automatically hit (still roll), though its AC is ugh its AC is reduced by 2 until the beginning of its next turn. t turn.\n>\n> ### Actions\n> ***Multiattack.*** The katana cliché makes two katana attacks. ana attacks. Once per action, one hit is turned into a critical hit. ritical hit.\n>\n> ***Katana.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one h 5 ft., one target. Hit: 10 (1d10+5) slashing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Drug Nut",
+      "description": "Medium human, any alignment (CR 14 (11,500 XP)) — AC 16 (armor), HP 152 (16d8+80), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Drug Nut\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 16 (armor)\n> - **Hit Points** 152 (16d8+80)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|20 (+5)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Saving Throws** +5 Con\n> - **Damage Resistances** bludgeoning from nonmagical weapons magical weapons\n> - **Senses** Passive Perception 11\n> - **Languages** One language (usually English)\n> - **Challenge** 14 (11,500 XP)\n> ___\n> ***Juicer.*** The drug nut has advantage on Strength, Dexterity, h, Dexterity, and Constitution saving throws. It also has advantage on d attacks against targets it is grappling.\n>\n> ### Actions\n> ***Multiattack.*** The drug nut makes two improvised weapon attacks, three if all attacks are against a grappled target.\n>\n> ***Improvised Weapon.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d8+5) bludgeoning damage\n>\n> ***One-Handed Choke.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: Target is grappled (escape DC 18). Menacing Lift (Recharge 5,6). Melee Weapon Attack: +10 to hit against a grappled target, reach 5 ft., one target. Hit: 21 (4d8+5)."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Formidable Opponent",
+      "description": "Medium human, any alignment (CR 15 (13,000 XP)) — AC 20 (armor), HP 120 (16d8+48), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Formidable Opponent\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 20 (armor)\n> - **Hit Points** 120 (16d8+48)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|22 (+6)|16 (+3)|16 (+3)|16 (+3)|16 (+3)|\n> ___\n> - **Saving Throws** Str +11, Dex +11, Wis +8\n> - **Skills** Athletics +11, Acrobatics +11, Perception +8\n> - **Senses** Passive Perception 18\n> - **Languages** One language (usually English)\n> - **Challenge** 15 (13,000 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The formidable opponent makes two rifle attacks.\n>\n> ***Rifle Butt.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 10 (1d8+6) bludgeoning damage, the target is pushed 5-feet, and the formidable opponent can immediately make a rifle attack.\n>\n> ***Rifle.*** Ranged Weapon Attack: +12 to hit, range 50/200 ft., one target. Hit: 11 (1d10+6) piercing damage, and the target's speed is reduced by half until the beginning of the formidable opponent's next turn. FREE ACTION\n>\n> ***Head Shot (Recharge 6).*** Double all dice damage on the last customized rifle attack (this stacks if the attack already is a critical hit)."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Elder Master",
+      "description": "Medium human, any alignment (CR 15 (13,000 XP)) — AC 18 (armor), HP 120 (16d8+48), Speed 35 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Elder Master\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 120 (16d8+48)\n> - **Speed** 35 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|26 (+8)|22 (+6)|14 (+2)|18 (+4)|12 (+1)|\n> ___\n> - **Saving Throws** Str +11, Dex +13\n> - **Skills** Athletics +11, Acrobatics +13, Perception +9, Stealth +13\n> - **Damage Resistances** bludgeoning from nonmagical weapons\n> - **Senses** Passive Perception 19\n> - **Languages** One language (usually English)\n> - **Challenge** 15 (13,000 XP)\n> ___\n> ***Anticipation.*** The elder's AC increases to 21 vs. ranged attacks.\n>\n> ***Close The Gap.*** If the elder uses the Dash action, its speed increases to 40 feet.\n>\n> ### Actions\n> ***Multiattack.*** The elder master makes a kung-fu attack; if it hits, repeat the attack until missing or making six attacks. If the same target is hit three times in one action, the target is stunned until the beginning of the elder's next turn.\n>\n> ***Kung-Fu.*** Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (2d6+8) bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Pistol Packer",
+      "description": "Medium human, any alignment (CR 16 (15,000 XP)) — AC 19 (armor) or 18 with minion, HP 152 (16d8+80) or 38 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Pistol Packer\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor) or 18 with minion\n> - **Hit Points** 152 (16d8+80) or 38 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|20 (+5)|20 (+5)|10 (+0)|14 (+2)|14 (+2)|\n> ___\n> - **Saving Throws** Str +10, Con +10\n> - **Senses** Passive Perception 12\n> - **Languages** One language (usually English)\n> - **Challenge** 16 (15,000 XP)\n> ___\n> ***Minion.*** Pistol packers can be used as minions. A pistol packer used this way decreases its AC to 18, and its hit points to 38. Three minions count as one normal at the listed challenge.\n>\n> ***Ranged Response (Non-Minion).*** The pistol packer can Disengage, Dodge, Dash, or make a single hammer shot attack as a bonus action.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The pistol packer makes four hammer shot attacks; the minion pistol packer makes two.\n>\n> ***Hammer Shot.*** Ranged Weapon Attack: +11 to hit, range 40/160 ft., one target. Hit: 9 (1d8+5) piercing damage.\n>\n> ***Pistol Whip.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 8 (1d6+5) bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Merc Leader",
+      "description": "Medium human, any alignment (CR 10 (5,900 XP)) — AC 17 (armor), HP 136 (16d8+64), Speed 30ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Merc Leader\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 136 (16d8+64)\n> - **Speed** 30ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|18 (+4)|18 (+4)|17 (+3)|16 (+3)|18 (+4)|\n> ___\n> - **Saving Throws** Wis +7, Cha +8\n> - **Skills** Insight +7, Perception +7\n> - **Condition Immunities** charmed, exhaustion, frightened\n> - **Senses** passive Perception 17\n> - **Languages** Common\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Knightly Presence.*** All allied creatures in sight of the merc leader gain a +2 bonus to damage rolls and saving throws. If the merc leader is killed, all allied creatures suffer a -2 penalty to damage rolls and saving throws for five minutes.\n>\n> ***Relay Command.*** As a bonus action, one ally can take an action.\n>\n> ### Actions\n> ***Multiattack.*** The merc leader makes three pinpoint pistol attacks.\n>\n> ***Pinpoint Pistol.*** Ranged Weapon Attack: +8 to hit, range 100/400 ft. Hit: 7 (1d6+4) piercing damage. Patton Complex (Recharge 5, 6). One ally regains hit points equal to one quarter the target's original hit points. FREE ACTION\n>\n> ***Placed Loyalty.*** If the merc leader is hit by a ranged attack, one ally within 20 feet swaps his location with the merc leader and suffers the hit instead."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Big Boss",
+      "description": "Medium human, any alignment (CR 16 (15,000 XP)) — AC 19 (armor), HP 207 (18d8+126), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Big Boss\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 207 (18d8+126)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|22 (+6)|24 (+7)|18 (+4)|18 (+4)|16 (+3)|\n> ___\n> - **Saving Throws** Str +11, Dex +11, Con +12, Int +9, Wis +9,\n> - **Skills** Perception +9, Intimidation +8, Persuasion +8\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons Condition Immunity Frightened\n> - **Senses** Passive Perception 19\n> - **Languages** Three languages (including English)\n> - **Challenge** 16 (15,000 XP)\n> ___\n> ***Health Bar.*** At the start of its turn, if the big boss has not been reduced to less than 50 hit points, it regains 5 hit points.\n>\n> ***Weak Point.*** When an enemy scores a critical hit on the big boss, the big boss suffers 5 extra damage.\n>\n> ### Actions\n> ***Multiattack.*** The big boss makes three groovy gauntlet attacks or two street howitzer attacks.\n>\n> ***Groovy Gauntlet.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 14 (2d8+6) bludgeoning damage, and the target is knocked prone.\n>\n> ***Street Howitzer.*** Ranged Weapon Attack: +11 to hit, range 300/1,200 ft., up to two targets within 5 feet of each other. Hit: 22 (2d8+14) explosive damage. This weapon has the AP property.\n>\n> ***Grenade Bandolier (Recharge 6).*** The big boss can toss a grenade to within 60 feet. Each creature in a 20-radius of the impact point must make a DC 17 Dexterity saving throw, taking 35 (10d6) explosive damage on a failed save, or half as much damage on a successful one.\n>\n> ### Reactions\n> ***Action Point (Recharge 6).*** As a reaction to the end of an enemy's turn, the big boss gains a turn.\n>\n> ***Second Phase (Once).*** When the big boss is reduced to 0 hit points or lower, as a reaction, the big boss regains 190 hit points, loses access to the health bar ability, and its action point ability now recharges on a 4, 5, and 6."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Noble Guard",
+      "description": "Medium human, any alignment (CR 17 (18 ,000 XP)) — AC 19 (armor) or 18 with minion, HP 210 (20d8+126) or 52 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Noble Guard\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor) or 18 with minion\n> - **Hit Points** 210 (20d8+126) or 52 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|22 (+6)|22 (+6)|15 (+2)|18 (+4)|14 (+2)|\n> ___\n> - **Saving Throws** Str +12, Dex +12, Con +12\n> - **Skills** Athletics +12, Acrobatics +12\n> - **Senses** Passive Perception 14\n> - **Languages** One language (usually English)\n> - **Challenge** 17 (18 ,000 XP)\n> ___\n> ***Minion.*** Noble guards can be used as minions. A guard used this way decreases its AC to 18, and its hit points to 52. Three minions count as one normal at the listed challenge.\n>\n> ***Phalanx.*** Any ally of the guard within 5 feet gains a +1 bonus to AC (+1 max)\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The noble makes three rifle attacks or two bayonet attacks.\n>\n> ***Bayonet.*** Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 12 (2d8+7) slashing damage and make a rifle attack.\n>\n> ***Rifle.*** Ranged Weapon Attack: +12 to hit, range 200/1,000 ft., one target. Hit: 15 (2d8+6) piercing damage.\n>\n> ### Reactions\n> ***Training.*** The guard has advantage on its next attack roll.\n>\n> ***Focused (Recharge 5-6) (non-minion).*** The guard hits with its next attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Warmonger",
+      "description": "Medium human, any alignment (CR 18 (20 ,000 XP)) — AC 19 (armor) or 18 with minion, HP 276 (24d8+168) or 69 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Warmonger\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor) or 18 with minion\n> - **Hit Points** 276 (24d8+168) or 69 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|27 (+5)|24 (+7)|14 (+2)|14 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +13, Con +13\n> - **Damage Resistances** cold, fire; bludgeoning, piercing and slashing from nonmagical weapons Condition Immunity Frightened\n> - **Senses** Passive Perception 13\n> - **Languages** One language (usually English)\n> - **Challenge** 18 (20 ,000 XP)\n> ___\n> ***Minion.*** Warmongers can be used as minions. A warmonger used this way decreases its AC to 18, and its hit points to 52. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The warmonger makes another other three attacks.\n>\n> ***Double Shot.*** Ranged Weapon Attack: +13 to hit, range 200/1,000 ft., two targets. Hit: 14 (2d6+7) piercing damage.\n>\n> ***Aimed shot.*** Ranged Weapon Attack: +15 to hit, range 200/1,000 ft., one target. Hit: 14 (2d6+11) piercing damage.\n>\n> ***Undermount (non-minion) (Recharge 5-6).*** The warmonger launches a grenade within 100 feet. Each creature in a 20-radius of the impact point must make a DC 19 Dexterity saving throw, taking 45 (10d8) explosive damage on a failed save, or half as much damage on a successful one.\n>\n> ***Slug.*** Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 12 (2d8+7) bludgeoning damage, and the target is Hit: 12 (2d8+7) bludgeoning damage, and the target is pushed 5 feet.\n>\n> ### Bonus Actions\n> ***Strategy.*** The warmonger can move up to its speed, or it trategy. The warmonger can move up to its speed, or it regains 5 hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Penultimate Antagonist",
+      "description": "Medium human, any alignment (CR 19 (22 ,000 XP)) — AC 21 (armor) or 20 with minion, HP 294 (28d8+168) or 74 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Penultimate Antagonist\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 21 (armor) or 20 with minion\n> - **Hit Points** 294 (28d8+168) or 74 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|20 (+5)|22 (+6)|15 (+2)|16 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +15, Con +12\n> - **Damage Resistances** cold, fire; bludgeoning, piercing and slashing from nonmagical weapons Condition Immunity Frightened\n> - **Senses** Passive Perception 13\n> - **Languages** One language (usually English)\n> - **Challenge** 19 (22 ,000 XP)\n> ___\n> ***Minion.*** Penultimate antagonists can be used as minions. An antagonist used this way decreases its AC to 20, and its hit points to 74. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The antagonist makes two hammer shot attacks and two throttle hit attacks; the minion penultimate antagonist makes one each.\n>\n> ***Throttle Hit.*** Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (1d10+10) bludgeoning damage, and the target is pushed 5 feet. If the antagonist scores a critical hit, it rolls damage dice three times instead of twice, and the target is pushed 10 feet.\n>\n> ***Hammer Shot.*** Ranged Weapon Attack: +13 to hit, range 300/1,200 ft., one target. Hit: 15 (2d8+10) piercing damage, and the target takes half damage at the beginning of its next turn.\n>\n> ### Reactions\n> ***Resilient Biology (Non-Minion).*** If the antagonist is hit with a Resilient Biology (Non-Minion). If the antagonist is hit with non-critical attack, the attack misses."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Antecedent Bleeder",
+      "description": "Medium humanoid, chaotic evil (CR 5 (1,800 XP)) — AC 18 (natural armor), HP 94 (10d8+50), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Antecedent Bleeder\n> *Medium humanoid, chaotic evil*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 94 (10d8+50)\n> - **Speed** 30 ft.\n> ___\n> - **Skills** Commune +7, Detection +7, Induce +7, Intimidation +7,\n> - **Damage Resistances** cold, fire, lightning, psychic\n> - **Condition Immunities** charmed, frightened, poisoned\n> - **Senses** passive Perception 16\n> - **Languages** one language (often English)\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Dark Resistance.*** The bleeder has advantage on saving throws against spells and other magical effects.\n>\n> ***Porphyrias.*** The bleeder is vulnerable to piercing and slashing damage (suffering double damage).\n>\n> ***Dark Spellcasting.*** The bleeder has access to dark spellcasting. Vessel: 20; VR: 5; Spell Save DC 15. River Spells: drain touch, dead life, death curse, perish.\n>\n> ***Path of Death.*** When the bleeder recovers hit points, it can recover vessel instead at a rate of 1 dark:5 HP. This is a free action.\n>\n> ### Actions\n> ***Multiattack.*** The bleeder makes any other two attacks.\n>\n> ***Dark Touch.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10+4) psychic damage.\n>\n> ***Psychic Blast.*** Ranged Weapon Attack: +8 to hit, range 40/100 ft., one target. Hit: 13 (2d6+6) psychic damage, and the target is pushed 10 feet.\n>\n> ***Dark Flare (Recharge 5-6).*** The bleeder emits a psychic blast in a 40-foot cone. Each creature in that area must succeed on a DC 13 Intelligence saving throw or take 22 (4d8+4) psychic damage and be stunned for l round.\n>\n> ***Mutation.*** The bleeder's body transmutes; gain one additional feature (only one at a time)—dark touch reach increases by 5 feet; gain blindsight 60 ft.; increase speed by 5 feet; Strength increases to 24 (+6); gain climb 30 ft."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Antecedent Tenant",
+      "description": "Medium aberration, chaotic evil (CR 3 (700 XP)) — AC 16 (natural armor), HP 82 (11d8+33), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Antecedent Tenant\n> *Medium aberration, chaotic evil*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 82 (11d8+33)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|14 (+2)|16 (+3)|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Deception +4, Insight +4, Perception +4\n> - **Condition Immunities** exhaustion, frightened\n> - **Senses** passive Perception 14\n> - **Languages** 1 -4 languages (including English)\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Mutation.*** Each tenant possesses a unique mutation. Select one from the list below: Claws: Increase slam damage by +2; gains climb 30 ft. Digitigrade: The tenant has advantage on Strength (Athletics) checks when performing a jump. It can reduce a fall by 30 feet if not incapacitated. Extended Arms: Slam reach increases by 5 feet. Extra Arm: Gain an extra attack with multiattack. Extra Leg: Speed increases by 5 ft. Gills: The tenant can breathe underwater; gains swim 30 ft. Mandible: The tenant's slam turns into a bite and increases damage by 1 die. Quills: Any creature making a melee attack on the tenant suffers 2 points of damage. Scales: Increase AC to 17. Tail: The tenant has advantage with Dexterity (Acrobatics) checks, and its slam attack gains +2 bonus to damage. Third Eye: Gain blindsight 30 ft. Wings: Gain fly 30 feet.\n>\n> ### Actions\n> ***Multiattack.*** The tenant makes any other two attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8+4) bludgeoning damage.\n>\n> ***Dark Pistol.*** Ranged Weapon Attack: +6 to hit, range 40/100 ft., one target. Hit: 7 (1d6+4) piercing damage plus 3 (1d6) force damage.\n>\n> ***Fearful Display.*** Target one creature within 30 feet; it must succeed on a DC 12 Wisdom saving throw or become frightened until the end of the tenant's next turn. If the target fails the saving throw by 5 or more, it is also paralyzed for the same duration (a target that succeeds on the saving throw is immune to this effect for the next 24 hours). HDRs are limited to only a few feet, but larger ones have been known to affect several miles. The field has been seen to influence the minds of those within range and even pull \"tenants\" into the real world."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Antecedent Champion",
+      "description": "Medium—Huge humanoid, chaotic good (CR 18 (20 ,000 XP)) — AC 19 (armor) or 18 with minion, HP 276 (24d8+168) or 69 with minion, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Antecedent Champion\n> *Medium—Huge humanoid, chaotic good*\n> ___\n> - **Armor Class** 19 (armor) or 18 with minion\n> - **Hit Points** 276 (24d8+168) or 69 with minion\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|27 (+5)|24 (+7)|14 (+2)|14 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +13, Con +13\n> - **Damage Resistances** cold, fire; bludgeoning, piercing and slashing from nonmagical weapons Condition Immunity Frightened\n> - **Senses** Passive Perception 13\n> - **Languages** One language (usually English)\n> - **Challenge** 18 (20 ,000 XP)\n> ___\n> ***Minion.*** Warmongers can be used as minions. A warmonger used this way decreases its AC to 18, and its hit points to 52. Three minions count as one normal at the listed challenge.\n>\n> ### Actions\n> ***Multiattack (non-minion).*** The warmonger makes another other three attacks.\n>\n> ***Double Shot.*** Ranged Weapon Attack: +13 to hit, range 200/1,000 ft., two targets. Hit: 14 (2d6+7) piercing damage.\n>\n> ***Aimed shot.*** Ranged Weapon Attack: +15 to hit, range 200/1,000 ft., one target. Hit: 14 (2d6+11) piercing damage.\n>\n> ***Undermount (non-minion) (Recharge 5-6).*** The warmonger launches a grenade within 100 feet. Each creature in a 20-radius of the impact point must make a DC 19 ke a DC 19 Dexterity saving throw, taking 45 (10d8) explosive damage on a failed save, or half f as much damage on a successful one.\n>\n> ***Slug.*** Melee Weapon Attack: +13 to hit, reach 5 ft., ft., one target. Hit: 12 (2d8+7) bludgeoning damage, and the target is pushed 5 feet.\n>\n> ### Bonus Actions\n> ***Strategy.*** The warmonger can move up to its s speed, or it regains 5 hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Goggetoth",
+      "description": "Medium aberration, chaotic evil (CR 7 (2,900 XP)) — AC 16 (natural armor), HP 97 (13d8+39), Speed 40 ft., swim 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Goggetoth\n> *Medium aberration, chaotic evil*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 97 (13d8+39)\n> - **Speed** 40 ft., swim 40 ft.\n> ___\n> - **Saving Throws** Int +3, Wis +6, Cha +6, Vig +7\n> - **Skills** Commune +7, Deception +7, Detection +7, Induce +7, +7, Induce +7,\n> - **Damage Resistances** psychic; bludgeoning, piercing, and ercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** charmed, exhaustion, frightened\n> - **Senses** passive Perception 16\n> - **Languages** All\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Dark Resistance.*** The goggetoth has advantage on saving e on saving throws against spells and other magical effects. ects.\n>\n> ***Dark Spellcasting.*** The goggetoth has access to dark o dark spellcasting. Vessel: 23; VR: 5; Spell Save DC 15. 5. River Spells: blur, endothermic ray, shield, reprisal, shard prisal, shard thrower.\n>\n> ***Path of Protection.*** If an opponent scores a critical hit on the itical hit on the goggetoth, its vessel regains 2.\n>\n> ***Shifter.*** The goggetoth can spend a minute to polymorph into olymorph into a Small or Medium humanoid it has seen. Its statistics, s statistics, other than its size, are the same in each form. Any rm. Any equipment it is wearing or carrying isn't transformed. It ansformed. It reverts to its true form if it dies. It can return back to its urn back to its original form as an action, but this tears the goggetoth e goggetoth from its false skin. If this occurs, all creatures within 30 es within 30 feet must succeed on a DC 15 Wisdom saving throw or ving throw or become frightened for 1 minute (a target that succeeds on hat succeeds on the saving throw is immune to this effect for the next 24 or the next 24 hours).\n>\n> ### Actions\n> ***Multiattack.*** The goggetoth makes three tentacle attacks. cle attacks.\n>\n> ***Tentacle.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one 5 ft., one target. Hit: 9 (1d10+4) bludgeoning damage, and , and impose one of the following additional effects: cts: Inflict 10 (3d6) psychic damage.\n>\n> ***The target is grappled (escape DC 15).***  Recover 1 to the goggetoth's vessel  The target must succeed on a DC 15 Wisdom saving isdom saving  throw or become frightened until the end of the goggetoth's next turn. If the target fails the saving s the saving throw by 5 or more, it is also paralyzed for the same duration (a target that succeeds on the saving throw is immune to this effect for the next 24 hours). hours).\n>\n> ***The goggetoth reads the creature's mind.*** The goggetoth d. The goggetoth  has advantage on Wisdom (Insight) and Charisma (Deception, Intimidation, and Persuasion) checks against ) checks against the target for the rest of the day and can remove one an remove one secret or hidden fact about the target."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Antecedent",
+      "description": "Gargantuan aberration, always chaotic, usually evil (CR 24 (36,500 XP)) — AC 23 (natural armor), HP 594 (29d20+290), Speed 60 ft., climb 60 ft., swim 60 ft., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Antecedent\n> *Gargantuan aberration, always chaotic, usually evil*\n> ___\n> - **Armor Class** 23 (natural armor)\n> - **Hit Points** 594 (29d20+290)\n> - **Speed** 60 ft., climb 60 ft., swim 60 ft., fly 60 ft.\n> ___\n> - **Saving Throws** Str +17, Dex +7, Con +17, Int +14, Wis +14,\n> - **Skills** Commune +15, Detection +15, Induce +15, Insight +14,\n> - **Damage Resistances** acid, fire\n> - **Damage Immunities** poison, psychic; bludgeoning, piercing, and slashing from nonmagical weapons\n> - **Condition Immunities** blinded, charmed, exhaustion, frightened, poisoned\n> - **Senses** blindsight 120 ft., passive Perception 25\n> - **Languages** All\n> - **Challenge** 24 (36,500 XP)\n> ___\n> ***Impossible Form.*** Each creature within 120 feet of the antecedent and aware of it must succeed on a DC 21 Wisdom saving throw on its turn or become frightened for l minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the antecedent's Frightful Presence for 1 minute. If the target fails the saving throw by 5 or more, it is also paralyzed for the same duration.\n>\n> ***Sanity Loss.*** Each time a creature loses a saving throw to an effect imposed by the antecedent, that target also reduces its Wisdom score by 1d4. A creature reduced to 0 Wisdom is stunned until it regains at least one point of\n>\n> ***Wisdom.*** The reduction lasts until the target finishes long rest, but if a creature is reduced to 0 Wisdom, its ability score is permanently reduced by 1d4.\n>\n> ***Dark Resistance.*** The antecedent has advantage on saving throws against spells and other magical effects.\n>\n> ***Dark Spellcasting.*** The antecedent has access to dark spellcasting. Vessel: 43; VR: 9; Spell Save DC 21. River Spells: acid ball, acid spit, captivation, compulsion, disintegrate, dispel, dominate, electrovolt, mob rule, plague.\n>\n> ***Legendary Resistance (3/Day).*** If antecedent fails a saving throw, it can choose to succeed instead.\n>\n> ***Siege Monster.*** The antecedent deals double damage to objects and structures.\n>\n> ### Actions\n> ***Multiattack.*** The antecedent makes any three other attacks.\n>\n> ***Claw.*** Melee Weapon Attack: +17 to hit, reach 15 ft., one target. Hit: 21 (2d10+10) slashing damage.\n>\n> ***Tentacle.*** Melee Weapon Attack: +17 to hit, reach 20 ft., one target. Hit: 17 (2d6+10) bludgeoning damage, and the target is grappled (Escape DC 21). An antecedent can grapple up to six targets at a time.\n>\n> ***Constrict.*** Melee Weapon Attack: +17 to hit, reach 20 ft., all grappled targets. Hit: 17 (2d6+10) bludgeoning damage.\n>\n> ### Bonus Actions\n> ***Calm.*** The antecedent suppresses its impossible form until the beginning of its next turn.\n>\n> ### Legendary Actions\n> The antecedent can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. An antecedent regains spent legendary actions at the start of its turn.\n>\n> ***Attack.*** The antecedent makes one tentacle attack.\n>\n> ***Phase.*** The antecedent teleports up to 30 feet.\n>\n> ***Attack (Costs 2 Actions).*** The antecedent regains 9 to its Vessel."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Charix",
+      "description": "Small construct, neutral evil (CR 1 (200 XP)) — AC 16 (natural armor) or 15 with minion, HP 26 (4d8+8) or 6 with minion, Speed 30 ft., fly 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Charix\n> *Small construct, neutral evil*\n> ___\n> - **Armor Class** 16 (natural armor) or 15 with minion\n> - **Hit Points** 26 (4d8+8) or 6 with minion\n> - **Speed** 30 ft., fly 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|16 (+3)|14 (+2)|12 (+1)|14 (+2)|6 (-2)|\n> ___\n> - **Skills** Perception +4\n> - **Condition Immunities** charmed, exhaustion, frightened, petrified\n> - **Senses** darkvision 60 ft., passive Perception 14\n> - **Languages** None\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Minion.*** Charix can be used as minions. A charix used this way decreases its AC to 15, and its hit points to 5. Three minions count as one normal at the listed challenge.\n>\n> ***Absorption.*** An organic creature grappled and killed by the charix is absorbed. The charix must then be nearby refined minerals. If so, it is stunned next turn for one turn and becomes a kaelos. It maintains its current hit points. Its challenge rating only changes if it has full hit points.\n>\n> ***Buzzer.*** The charix has advantage with attack rolls against a creature it is grappling.\n>\n> ### Actions\n> ***Piton.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) slashing damage.\n>\n> ***Clamp.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage, and the target is grappled (escape DC 12).\n>\n> ### Bonus Actions\n> ***Spike.*** The charix makes a piton attack.\n>\n> ***Rebuild (non-minion).*** If the charix is in contact with metal or refined materials, it regenerates 3 hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Kaelos",
+      "description": "Medium construct, neutral evil (CR 4 (1,100 XP)) — AC 17 (natural armor), HP 93 (11d8+44), Speed 35 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Kaelos\n> *Medium construct, neutral evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 93 (11d8+44)\n> - **Speed** 35 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|18 (+4)|12 (+1)|14 (+2)|6 (-2)|\n> ___\n> - **Saving Throws** Str +6, Dex +5, Con +6\n> - **Skills** Athletics +6, Perception +4\n> - **Condition Immunities** charmed, exhaustion, frightened, petrified\n> - **Senses** darkvision 60 ft., passive Perception 14\n> - **Languages** None\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Absorption.*** An organic creature grappled and killed by the kaelos is absorbed. If the kaelos does this three times, it is stunned next turn for one turn and becomes a nosis. It maintains its current hit points. Its challenge rating only changes if it has full hit points.\n>\n> ***Leap.*** The kaelos' long jump is up to 40 feet, and its high jump is up to 20 feet, with or without a running start.\n>\n> ### Actions\n> ***Multiattack.*** The kaelos makes any other two attacks.\n>\n> ***Implanted Blade.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8+4) slashing damage. This attack has the AP property.\n>\n> ***Siphon Tendrils.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) necrotic damage, the kaelos recovers half the damage, and the target is grappled (escape DC 14).\n>\n> ***Assimilate (Recharge 4-6).*** Melee Weapon Attack: +6 to hit, reach 5 ft., one creature that is Grappled by the kaelos, Incapacitated, or Restrained. Hit: 10 (2d6+3) necrotic damage. The target's hit point maximum is reduced by an amount equal to the necrotic damage taken, and the kaelos regains Hit Points equal to that amount. The reduction lasts until the target finishes a Long Rest.\n>\n> ### Bonus Actions\n> ***Disruption.*** Until the beginning of the kaelos' next turn, any creature has disadvantage on attack rolls against it. An attacker is immune to this effect if it doesn't rely on sight, as with blindsight, or can see through illusions, as with truesight.\n>\n> ***Shift.*** The kaelos moves 20 feet without provoking an opportunity attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Monad",
+      "description": "Gargantuan construct, neutral evil (CR 20 (24,500 XP)) — AC 20 (natural armor), HP 289 (24d10+192), Speed 40 ft., fly 80 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Monad\n> *Gargantuan construct, neutral evil*\n> ___\n> - **Armor Class** 20 (natural armor)\n> - **Hit Points** 289 (24d10+192)\n> - **Speed** 40 ft., fly 80 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |29 (+9)|10 (+0)|26 (+8)|18 (+4)|18 (+4)|14 (+2)|\n> ___\n> - **Saving Throws** Str +15, Con +14, Wis +10\n> - **Skills** Athletics +15, Insight +10 Perception +10\n> - **Damage Immunities** cold, poison\n> - **Condition Immunities** charmed, disease, exhaustion, frightened, petrified, poison\n> - **Senses** blindsight 60 ft., darkvision 300 ft., passive Perception\n> - **Languages** Broken English\n> - **Challenge** 20 (24,500 XP)\n> ___\n> ***Blurring Lines.*** The monad employs nuclear engines rather than wings to remain aloft. It also sports several energy weapons pulling power from absorbs reactors. The monad flight and weapons cannot be disrupted\n>\n> ### Actions\n> ***Multiattack.*** The monad can use its Frightful Presence. It then makes any four other attacks.\n>\n> ***Tentacle.*** Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 17 (2d8+9) bludgeoning damage, and the target is grappled (escape DC 17).\n>\n> ***Radiation Emitter.*** Ranged Weapon Attack: +15 to hit, range 300/1,500 ft., one target. Hit: 20 (2d10+9) radiant damage. This weapon has the AP property.\n>\n> ***Drive Discharge (Recharge 6).*** The monad ejects radiation in an 80-foot cone from one of its absorbed engines. Each creature in that area must make a DC 22 Dexterity saving throw, taking 72 (16d8) radiant damage on a failed save, or half as much on a successful one.\n>\n> ***Frightful Presence.*** Each creature of the monad's choice that is within 120 feet of and aware of the unos must succeed on a DC 17 Wisdom saving throw or become frightened for l minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the monad's Frightful Presence for the next 24 hours.\n>\n> ***Swallow.*** Melee Weapon Attack: +14 to hit, reach 20 ft., one target it is grappling. Hit: 22 (3d8+9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19 Dexterity saving throw or be swallowed by the monad. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the monad, and it takes 21 (6d6) necrotic damage at the start of each of the monad's turns; the monad regains this same amount. If the monad takes 30 damage or more on a single turn from a creature inside it, the monad must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the monad. If the monad dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.\n>\n> ### Legendary Actions\n> The monad can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The monad regains spent legendary actions at the start of its turn.\n>\n> ***Reconstruction.*** The monad flies 20 feet without provoking an attack of opportunity.\n>\n> ***Regeneration.*** The monad regains 5 hit points.\n>\n> ***Attack (Costs 2 Actions).*** The monad makes either a tentacle attack or a radiation emitter attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Nosis",
+      "description": "Large construct, neutral evil (CR 9 (5,000 XP)) — AC 17 (natural armor), HP 157 (15d10+75), Speed 35 ft., fly 50 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Nosis\n> *Large construct, neutral evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 157 (15d10+75)\n> - **Speed** 35 ft., fly 50 ft\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|15 (+2)|21 (+5)|16 (+3)|16 (+3)|8 (-1)|\n> ___\n> - **Saving Throws** Str +9, Con +9, Wis +7\n> - **Skills** Athletics +9, Perception +7\n> - **Damage Immunities** poison\n> - **Condition Immunities** charmed, exhaustion, frightened, petrified, poison\n> - **Senses** darkvision 60 ft., passive Perception 17\n> - **Languages** None\n> - **Challenge** 9 (5,000 XP)\n> ___\n> ***Absorption.*** An organic creature grappled and killed by the nosis is absorbed. If the nosis does this six times, it is stunned next turn for one turn and becomes an unos. It maintains its current hit points. Its challenge rating only changes if it has full hit points.\n>\n> ***Appropriated Technology.*** The nosis possess thrusters—to gain its fly speed, it must spend an action to activate.\n>\n> ### Actions\n> ***Multiattack.*** The nosis makes any other four attacks.\n>\n> ***Piton.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 18 (2d12+5) piercing damage.\n>\n> ***Bite.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6+5) piercing damage, and the target is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the nosis can't bite another target.\n>\n> ***Swallow.*** The nosis makes one bite attack against a smaller creature it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the nosis, and it takes 10 (3d6) necrotic damage at the start of each of the nosis's turns.\n>\n> ***The nosis regains that same number of hit points.*** A creature killed is absorbed. The nosis can have only one target swallowed at a time. If the nosis dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone.\n>\n> ***Pulse.*** The nosis sends out an electromagnetic pulse, causing all technology within 30-feet of it that requires an energy cell to stop working for 1 minute or until a successful DC 15 Intelligence (Engineering) check is made."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Unos",
+      "description": "Huge construct, neutral evil (CR 13 (10,000 XP)) — AC 18 (natural armor), HP 157 (15d10+75), Speed 35 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Unos\n> *Huge construct, neutral evil*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 157 (15d10+75)\n> - **Speed** 35 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |29 (+9)|14 (+2)|20 (+5)|16 (+3)|18 (+4)|10 (+0)|\n> ___\n> - **Saving Throws** Str +14, Con +10\n> - **Skills** Athletics +14, Insight +7, Perception +7\n> - **Damage Immunities** poison\n> - **Condition Immunities** charmed, exhaustion, frightened, petrified, poison\n> - **Senses** darkvision 60 ft., passive Perception 17\n> - **Languages** Broken English\n> - **Challenge** 13 (10,000 XP)\n> ___\n> ***Bio-Construct.*** As long as it is contact with refined materials and has more than 0 hit points, the unos regains 5 hit points at the start of its turn. This can include regenerating limbs.\n>\n> ***Reconstruction.*** The unos can shift its melee weapons to inflict slashing, piercing, or bludgeoning damage, and all its weapons have the AP property. Also, the unos can shift two of its four arms to form two additional legs; if so, its speed increases to 45 feet. It can also shift two arms to be two wings, giving it fly 40 ft. Shifting limbs can be done via an action or a legendary action.\n>\n> ### Actions\n> ***Multiattack.*** The unos makes one attack from each of its four arms. This can be reduced with reconstruction.\n>\n> ***Arm Attack.*** Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 23 (4d6+9) piercing damage. This weapon has the AP property.\n>\n> ***Spine Launcher.*** Ranged Weapon Attack: +14 to hit, range 100/500 ft., two targets. Hit: 25 (3d10+9) piercing damage. This weapon has the AP property.\n>\n> ***Frightful Presence.*** Each creature of the unos's choice that is within 120 feet of and aware of the unos must succeed on a DC 16 Wisdom saving throw or become frightened for l minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the unos' Frightful Presence for the next 24 hours.\n>\n> ### Bonus Actions\n> The unos can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The unos regains spent legendary actions at the start of its turn.\n>\n> ***Reconstruction.*** The unos performs reconstruction.\n>\n> ***Regeneration.*** The unos regains 5 hit points.\n>\n> ***Attack (Costs 2 Actions).*** The unos makes either a spine attack or an arm attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Gargantuix",
+      "description": "Immense Monstrosity, unaligned (CR 40 (3,265,000 XP)) — AC 26 (natural armor), HP 1,500 (40d[20+15]+480) 0), Speed 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Gargantuix\n> *Immense Monstrosity, unaligned*\n> ___\n> - **Armor Class** 26 (natural armor)\n> - **Hit Points** 1,500 (40d[20+15]+480) 0)\n> - **Speed** 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |34 (+12)|16 (+3)|34 (+12)|10 (+0)|16 (+3)|10 (+0)|\n> ___\n> - **Saving Throws** Str +23, Con +23, Int +11, Wis +14, Cha +11\n> - **Skills** Athletics +23, Perception +14\n> - **Damage Immunities** All damage from nonmagical weapons.\n> - **Condition Immunities** charmed, exhaustion, frightened, paralyzed, poisoned\n> - **Senses** darkvision 1,000 ft., passive Perception 24\n> - **Languages** None\n> - **Challenge** 40 (3,265,000 XP)\n> ___\n> ***Legendary Resistance (3/Day).*** If Gargantuix fails a saving throw, it can choose to succeed instead.\n>\n> ***Feeder.*** If Gargantuix suffers force or radiant damage, he heals that amount instead of suffering damage. This functions even if Gargantuix is at 0 hit points.\n>\n> ***Godly Resistance.*** Gargantuix has advantage on all saving throws.\n>\n> ***Siege Monster.*** Gargantuix deals double damage to objects\n>\n> ### Actions\n> ***Multiattack.*** The Gargantuix makes three attacks, one with its bite, and two with its claws.\n>\n> ***Bite.*** Melee Weapon Attack: +23 to hit, reach 30 ft., one target. Hit: 64 (5d20+12) piercing damage. If the target is a creature, it is grappled (escape DC 26). Until this grapple ends, the target is restrained, and Gargantuix can't bite another target.\n>\n> ***Claws.*** Melee Weapon Attack: +23 to hit, reach 40 ft., one target. Hit: 44 (5d12+12) slashing damage.\n>\n> ***Tail.*** Melee Weapon Attack: +23 to hit, reach 10 ft., one target. Hit: 23 (4d8+7) bludgeoning damage, and if a creature, the target must succeed on a DC 26 Strength saving throw or be knocked prone.\n>\n> ### Legendary Actions\n> Gargantuix can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Gargantuix regains spent legendary actions at the start of its turn.\n>\n> ***Attack.*** Gargantuix makes one claw or tail attack.\n>\n> ***Rage.*** On Gargantuix's next turn, it gains one additional claw attack with multiattack (cumulative up to 3).\n>\n> ***Roar (costs 2 actions).*** The next creature suffers disadvantage on all ability checks, attacks, and saving"
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Abomination",
+      "description": "Large monstrosity, unaligned (CR 11 (7,200 XP) Challenge 11 (7,200 XP)) — AC 17 (natural armor), HP 110 (13d10+39), Speed 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Abomination\n> *Large monstrosity, unaligned*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 110 (13d10+39)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|16 (+3)|18 (+4)|16 (+3)|18 (+4)|12 (+1)|\n> ___\n> - **Skills** Athletics +11, Engineering +7, Perception +8, Stealth +8\n> - **Damage Resistances** cold, fire, poison\n> - **Damage Immunities** psychic\n> - **Condition Immunities** charmed, exhaustion, frightened, paralyzed, petrified, poisoned\n> - **Senses** darkvision 120 ft., passive Perception 18\n> - **Languages** broken English Languages broken English\n> - **Challenge** 11 (7,200 XP) Challenge 11 (7,200 XP)\n> ___\n> ***Wireless.*** The abomination can control electronics wirelessly within 100 feet as long as the device does not possess an ability score and is not weapon or armor.\n>\n> ***Refined.*** The abomination's weapons have the AP property.\n>\n> ***Multiped.*** The abomination's four legs prevent it from being knocked prone. It also ignores difficult terrain.\n>\n> ### Actions\n> ***Multiattack.*** The abomination makes any other three melee attacks.\n>\n> ***Saw.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one creature. Hit: 18 (2d10+7) slashing damage, and the target has disadvantage on attack rolls until the beginning of the abomination's next turn.\n>\n> ***Drill.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 16 (2d8+7) piercing damage, and the target's maximum Hit Points are reduced by 2 (1d4) until it finishes a long rest.\n>\n> ***Piston.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 23 (3d10+7) bludgeoning damage, and a Large or smaller target is pushed 5 feet.\n>\n> ***Nailgun.*** Ranged Weapon Attack: +11 to hit, range 100/500 ft., one target. Hit: 14 (2d6+7) piercing damage, and the target's speed is reduced by half until the abomination's next turn (on a critical hit, the target's speed is reduced to 0)."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Emperor",
+      "description": "Large construct, neutral evil (CR 9 (5,000 XP)) — AC 17 (natural armor), HP 157 (15d8+75), Speed 30ft., Fly 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Emperor\n> *Large construct, neutral evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 157 (15d8+75)\n> - **Speed** 30ft., Fly 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|16 (+3)|21 (+5)|15 (+2)|16 (+3)|12 (+1)|\n> ___\n> - **Saving Throws** Str +10, Con +9\n> - **Skills** Acrobatics +7, Athletics +10\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing, and slashing from non magical weapons that aren't adamantine\n> - **Condition Immunities** charmed, exhaustion, frightened, paralyzed, petrified, poisoned\n> - **Senses** Darkvision 200 ft., passive Perception 13\n> - **Languages** Common\n> - **Challenge** 9 (5,000 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The emperor makes any other four attacks, makes any other four attacks, though only two can be a railgun attacks. e a railgun attacks. Alpha Strike (recharge 5,6). The emperor uses the 6). The emperor uses the Disengage, Dash, and multiattack action. multiattack action.\n>\n> ***Slam.*** Melee Weapon Attack: +9 to hit, reach 5 : +9 to hit, reach 5 ft., one target. Hit: 14 (2d8+6) bludgeoning 2d8+6) bludgeoning damage, and the target is knocked prone. is knocked prone.\n>\n> ***Arm-Mounted Dual Railguns.*** Ranged Weapon Attack: +8 to hit, range 300/1,200 ft. Hit: 14 (2d8+6) piercing damage, and the target is pushed 10 feet. This weapon has the AP property.\n>\n> ***Shoulder-Mounted Missiles.*** Ranged Weapon Attack: +8 to hit (this attack has advantage), range 100/400 ft. (min 20 ft.) Hit: 26 (4d10+6) bludgeoning damage. Note: 10 capacity.\n>\n> ### Reactions\n> ***Ablative Armor (once).*** Once the emperor is reduced to half hit points (or 80), it loses its damage immunities, both ground and fly speed increase by 5 feet, and it is healed to full hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Minotaur Battle Armor",
-      "description": "Large construct/vehicle, unaligned (5 (1 ,800 XP)) — AC 13 (natural armor), HP 78 (12d8+24), Speed 40 ft..",
+      "description": "Large construct/vehicle, unaligned (CR 5 (1 ,800 XP)) — AC 13 (natural armor), HP 78 (l2d8+24), Speed 40 ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Vehicle",
-        "stat_block_md": "___\n> ## Minotaur Battle Armor\n> *Large construct/vehicle, unaligned*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|18 (+4)|17 (+3)|15 (+2)|11 (+0)|5 (-3)|\n> ___\n> - **Saving Throws** Str +9, Dex +7\n> - **Damage Resistances** lightning, poison; bludgeoning, piercing,\n> - **Condition Immunities** charmed, exhaustion, frightened,\n> - **Senses** Darkvision 120 ft., passive Perception 10\n> - **Languages** Common\n> - **Challenge** 5 (1 ,800 XP)\n> ___\n> 11(+0) 5(-3) poison; bludgeoning, piercing, weapons that aren't and slashing from non magical weapons that aren't adamantine d, exhaustion, frightened, paralyzed, petrified, poisoned\n>\n> ***Minotaur Rush.*** The minotaur cannot be targeted by Perception 10 annot be targeted by e minotaur moves, it ignores opportunity attacks. When the minotaur moves, it ignores difficult terrain. The minotaur cannot be knocked prone. cannot be knocked prone.\n>\n> ### Actions\n> ***Iron Onslaught (Recharge 6).*** The minotaur makes a slam he minotaur makes a slam attack against each enemy in reach during its movement. On a hit, the target is knocked prone. The minotaur can only attack each target once.\n>\n> ***Slam.*** Melee Weapon Attack: +9 to hit, reach 10 ft., one target. each during its movement. d prone. The minotaur can hit, reach 10 ft., one target. amage.\n>\n> ***Hit:*** 24 (4d8+6) bludgeoning damage.\n>\n> ***Shoulder-Mounted Micromissiles.*** Ranged Weapon Attack: s. Ranged Weapon Attack:\n>\n> ***Hit:*** 19 (1d10+14) piercing +7 to hit, range 300/1,200 ft., Hit: 19 (1d10+14) piercing damage. This weapon has the AP property. AP property.\n>\n> ### Reactions\n> ***Eruption.*** When the minotaur is reduced below half hit points (or 47), as a reaction, the minotaur recovers from all conditions it suffers from and makes an iron onslaught attack. SHELL"
+        "stat_block_md": "___\n> ## Minotaur Battle Armor\n> *Large construct/vehicle, unaligned*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 78 (l2d8+24)\n> - **Speed** 40 ft.\n> ___\n> - **Saving Throws** Str +9, Dex +7\n> - **Damage Resistances** lightning, poison; bludgeoning, piercing, poison; bludgeoning, piercing, and slashing from non magical weapons that aren't weapons that aren't adamantine\n> - **Condition Immunities** charmed, exhaustion, frightened, d, exhaustion, frightened, paralyzed, petrified, poisoned\n> - **Senses** Darkvision 120 ft., passive Perception 10\n> - **Languages** Common\n> - **Challenge** 5 (1 ,800 XP)\n> ___\n> ***Minotaur Rush.*** The minotaur cannot be targeted by annot be targeted by opportunity attacks. When the minotaur moves, it ignores e minotaur moves, it ignores difficult terrain. The minotaur cannot be knocked prone. cannot be knocked prone.\n>\n> ### Actions\n> ***Iron Onslaught (Recharge 6).*** The minotaur makes a slam he minotaur makes a slam attack against each enemy in reach during its movement. each during its movement. On a hit, the target is knocked prone. The minotaur can d prone. The minotaur can only attack each target once.\n>\n> ***Slam.*** Melee Weapon Attack: +9 to hit, reach 10 ft., one target. hit, reach 10 ft., one target. Hit: 24 (4d8+6) bludgeoning damage. amage.\n>\n> ***Shoulder-Mounted Micromissiles.*** Ranged Weapon Attack: s. Ranged Weapon Attack: +7 to hit, range 300/1,200 ft., Hit: 19 (1d10+14) piercing Hit: 19 (1d10+14) piercing damage. This weapon has the AP property. AP property.\n>\n> ### Reactions\n> ***Eruption.*** When the minotaur is reduced below half hit points (or 47), as a reaction, the minotaur recovers from all conditions it suffers from and makes an iron onslaught attack."
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Shell",
-      "description": "Large construct, unaligned (11 (7,200 XP)) — AC 18 (natural armor), HP 178 (17d8+55), Speed 30ft..",
+      "description": "Large construct, unaligned (CR 11 (7,200 XP)) — AC 18 (natural armor), HP 178 (17d8+55), Speed 30ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Companion",
-        "stat_block_md": "___\n> ## Shell\n> *Large construct, unaligned*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 178 (17d8+55)\n> - **Speed** 30ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |29 (+9)|17 (+3)|21 (+5)|12 (+1)|16 (+3)|8 (-1)|\n> ___\n> - **Saving Throws** Str +10, Dex +7, Wis +7\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing,\n> - **Condition Immunities** charmed, exhaustion, frightened,\n> - **Senses** darkvision 120 ft., passive Perception 13\n> - **Languages** Common\n> - **Challenge** 11 (7,200 XP)\n> ___\n> and slashing from non magical weapons that aren't adamantine paralyzed, petrified, poisoned Is That Seriously a Chainsaw? When the shell misses an enemy with either its scissor-clamp or buzz-saw by 2 or less, the target's speed is reduced to 0 until the end of the shell's next turn.\n>\n> ***Second Wind.*** If the shell is reduced below 60 hit points, it gains a +2 bonus to all saving throws and AC.\n>\n> ***Clamped Down.*** The shell has advantage against target it is grappling.\n>\n> ### Actions\n> ***Multiattack.*** The shell makes any other 3 attacks.\n>\n> ***Scissor Clamp.*** Melee Weapon Attack: +13 to hit, reach 10ft., one target. Hit: 17 (2d8+9) bludgeoning damage and the target is grappled (Escape DC 19). The shell can only grapple one target at a time.\n>\n> ***Buzz-Saw.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target. Hit: 17 (2d8+9) slashing damage. This weapon has the AP property.\n>\n> ***Slam.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target.\n>\n> ***Hit:*** 21 (3d8+9) bludgeoning damage.\n>\n> ***Hit:*** 21 (3d8+9) bludgeoning damage. JAGANNATH"
+        "stat_block_md": "___\n> ## Shell\n> *Large construct, unaligned*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 178 (17d8+55)\n> - **Speed** 30ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |29 (+9)|17 (+3)|21 (+5)|12 (+1)|16 (+3)|8 (-1)|\n> ___\n> - **Saving Throws** Str +10, Dex +7, Wis +7\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing, and slashing from non magical weapons that aren't adamantine\n> - **Condition Immunities** charmed, exhaustion, frightened, paralyzed, petrified, poisoned\n> - **Senses** darkvision 120 ft., passive Perception 13\n> - **Languages** Common\n> - **Challenge** 11 (7,200 XP)\n> ___\n> Is That Seriously a Chainsaw? When the shell misses an enemy with either its scissor-clamp or buzz-saw by 2 or less, the target's speed is reduced to 0 until the end of the shell's next turn.\n>\n> ***Second Wind.*** If the shell is reduced below 60 hit points, it gains a +2 bonus to all saving throws and AC.\n>\n> ***Clamped Down.*** The shell has advantage against target it is grappling.\n>\n> ### Actions\n> ***Multiattack.*** The shell makes any other 3 attacks.\n>\n> ***Scissor Clamp.*** Melee Weapon Attack: +13 to hit, reach 10ft., one target. Hit: 17 (2d8+9) bludgeoning damage and the target is grappled (Escape DC 19). The shell can only grapple one target at a time.\n>\n> ***Buzz-Saw.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target. Hit: 17 (2d8+9) slashing damage. This weapon has the AP property.\n>\n> ***Slam.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target. Hit: 21 (3d8+9) bludgeoning damage."
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Jagannath",
-      "description": "Large construct, neutral (15 (13,000 XP)) — AC 19 (natural armor), HP 189 (18d8+90), Speed 40 ft..",
+      "description": "Large construct, neutral (CR 15 (13,000 XP)) — AC 19 (natural armor), HP 189 (18d8+90), Speed 40 ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Companion",
-        "stat_block_md": "___\n> ## Jagannath\n> *Large construct, neutral*\n> ___\n> - **Armor Class** 19 (natural armor)\n> - **Hit Points** 189 (18d8+90)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|18 (+4)|15 (+2)|16 (+3)|15 (+2)|15 (+2)|\n> ___\n> - **Saving Throws** Str +11, Dex +9, Con +10\n> - **Skills** Perception +7\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing,\n> - **Condition Immunities** charmed, exhaustion, frightened,\n> - **Senses** darkvision 120 ft., passive Perception 17\n> - **Languages** Common\n> - **Challenge** 15 (13,000 XP)\n> ___\n> and slashing from non magical weapons that aren't adamantine paralyzed, petrified, poisoned\n>\n> ***Direct Attack.*** The jagannath can use 20 ft. and make either a nuclear caster or a metal fists attack.\n>\n> ***Phase Shield.*** The jagannath can spend 30 ft. of movement to erect the phase shield, which lasts until the beginning of its next turn. When the shield is up, the jagannath gains a +1 bonus to AC and can Disengage taking no action.\n>\n> ### Actions\n> ***Multiattack.*** The jagannath makes two attacks from either the nuclear caster or its metal fists.\n>\n> ***Nuclear Caster.*** Ranged Weapon Attack: +9 to hit, range 300/1,200 ft., Hit: 19 (1d10+14) energy damage, and the target suffers 10 energy damage at the end of its next turn. This weapon has the AP property.\n>\n> ***Metal Fists.*** Melee Weapon Attack: +11 to hit, reach 5ft., one target. Hit: 17 (2d10+6) bludgeoning damage LEGENDARY ACTIONS The jagannath can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The jagannath regains spent legendary actions at the start of its turn.\n>\n> ***Nano-Reconstruction.*** The jagannath regains 10 hit points.\n>\n> ***Topographical Analysis.*** The jagannath can take the Disengage action and move up to 20 feet.\n>\n> ***Caster Surge.*** The jagannath makes a nuclear caster attack. g j g STRONGPOINT PLATFORM"
+        "stat_block_md": "___\n> ## Jagannath\n> *Large construct, neutral*\n> ___\n> - **Armor Class** 19 (natural armor)\n> - **Hit Points** 189 (18d8+90)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|18 (+4)|15 (+2)|16 (+3)|15 (+2)|15 (+2)|\n> ___\n> - **Saving Throws** Str +11, Dex +9, Con +10\n> - **Skills** Perception +7\n> - **Damage Immunities** lightning, poison; bludgeoning, piercing, and slashing from non magical weapons that aren't adamantine\n> - **Condition Immunities** charmed, exhaustion, frightened, paralyzed, petrified, poisoned\n> - **Senses** darkvision 120 ft., passive Perception 17\n> - **Languages** Common\n> - **Challenge** 15 (13,000 XP)\n> ___\n> ***Direct Attack.*** The jagannath can use 20 ft. and make either a nuclear caster or a metal fists attack.\n>\n> ***Phase Shield.*** The jagannath can spend 30 ft. of movement to erect the phase shield, which lasts until the beginning of its next turn. When the shield is up, the jagannath gains a +1 bonus to AC and can Disengage taking no action.\n>\n> ### Actions\n> ***Multiattack.*** The jagannath makes two attacks from either the nuclear caster or its metal fists.\n>\n> ***Nuclear Caster.*** Ranged Weapon Attack: +9 to hit, range 300/1,200 ft., Hit: 19 (1d10+14) energy damage, and the target suffers 10 energy damage at the end of its next turn. This weapon has the AP property.\n>\n> ***Metal Fists.*** Melee Weapon Attack: +11 to hit, reach 5ft., one target. Hit: 17 (2d10+6) bludgeoning damage\n>\n> ### Legendary Actions\n> The jagannath can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The jagannath regains spent legendary actions at the start of its turn.\n>\n> ***Nano-Reconstruction.*** The jagannath regains 10 hit points.\n>\n> ***Topographical Analysis.*** The jagannath can take the Disengage action and move up to 20 feet.\n>\n> ***Caster Surge.*** The jagannath makes a nuclear caster attack. g j g"
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "Strongpoint Platform",
-      "description": "Huge construct, unaligned (12 (8,400 XP)) — AC 19 (armor), HP 200 (20d10+100), Speed 40ft..",
+      "description": "Huge construct, unaligned (CR 16 (15,000 XP)) — AC 19 (armor), HP 200 (20d10+100), Speed 40ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Companion",
-        "stat_block_md": "___\n> ## Strongpoint Platform\n> *Huge construct, unaligned*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 200 (20d10+100)\n> - **Speed** 40ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|20 (+5)|20 (+5)|3 (-4)|14 (+2)|1 (-5)|\n> ___\n> - **Saving Throws** Str +10\n> - **Skills** Persuasion +7\n> - **Damage Immunities** bludgeoning, piercing, and slashing\n> - **Condition Immunities** exhaustion, frightened, petrified,\n> - **Senses** darkvision 120 ft., Passive Perception 17\n> - **Languages** none\n> - **Challenge** 16 (15,000 XP)\n> - **Challenge** 12 (8,400 XP)\n> ___\n> from nonmagical weapons. poisoned.\n>\n> ***Cargo Space.*** The strongpoint can carry 500 lb. of gear or carry up to 2 passengers.\n>\n> ***Platform.*** The platform can mount two heavy weapons or one super-heavy weapon. As the platform is Huge, a super-heavy is counted as two-handed small arm and a heavy weapon as a one-handed small arm for the purposes of movement and attack penalties. I can carry three clips for each weapon.\n>\n> ***Sturdy Legs.*** The platform does not reduce it's speed when moving through difficult terrain. Variations of the mobile platform are designed so they can support one person atop if needed.\n>\n> ### Actions\n> ***Multiattack.*** The strongpoint makes six attacks if it has heavy weapons or four attacks with a super heavy weapon.\n>\n> ***Ranged Weapon.*** Ranged Weapon Attack: +12 to hit, range based on weapon, one target. Hit: Weapon damage +7.\n>\n> ***Slam.*** Melee Weapon Attack: +7 (+12) to hit, reach 10 ft., one target. Hit: 19 (3d8+7) bludgeoning damage, and the target is pushed 10 feet. ft., Hit: 11 (1d10+6) piercing damage. ft., Hit: 11 (1d10+6) piercing damage. XR-0 BODYGUARD ANDROID"
+        "stat_block_md": "___\n> ## Strongpoint Platform\n> *Huge construct, unaligned*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 200 (20d10+100)\n> - **Speed** 40ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|20 (+5)|20 (+5)|3 (-4)|14 (+2)|1 (-5)|\n> ___\n> - **Saving Throws** Str +10\n> - **Skills** Persuasion +7\n> - **Damage Immunities** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petrified, poisoned.\n> - **Senses** darkvision 120 ft., Passive Perception 17\n> - **Languages** none\n> - **Challenge** 16 (15,000 XP)\n> ___\n> ***Cargo Space.*** The strongpoint can carry 500 lb. of gear or carry up to 2 passengers.\n>\n> ***Platform.*** The platform can mount two heavy weapons or one super-heavy weapon. As the platform is Huge, a super-heavy is counted as two-handed small arm and a heavy weapon as a one-handed small arm for the purposes of movement and attack penalties. I can carry three clips for each weapon.\n>\n> ***Sturdy Legs.*** The platform does not reduce it's speed when moving through difficult terrain. Variations of the mobile platform are designed so they can support one person atop if needed.\n>\n> ### Actions\n> ***Multiattack.*** The strongpoint makes six attacks if it has heavy weapons or four attacks with a super heavy weapon.\n>\n> ***Ranged Weapon.*** Ranged Weapon Attack: +12 to hit, range based on weapon, one target. Hit: Weapon damage +7.\n>\n> ***Slam.*** Melee Weapon Attack: +7 (+12) to hit, reach 10 ft., one target. Hit: 19 (3d8+7) bludgeoning damage, and the target is pushed 10 feet."
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
     },
     {
       "name": "XR-0 Bodyguard Android",
-      "description": "Medium humanoid construct, unaligned (12 (8,400 XP)) — AC 20 (armor), HP 120 (16d8+48), Speed 30ft..",
+      "description": "Medium humanoid construct, unaligned (CR 12 (8,400 XP) Challenge 12 (8,400 XP)) — AC 20 (armor), HP 120 (16d8+48), Speed 30ft..",
       "features": {
         "stat_block_only": true,
         "ally_type": "Companion",
-        "stat_block_md": "___\n> ## XR-0 Bodyguard Android\n> *Medium humanoid construct, unaligned*\n> ___\n> - **Armor Class** 20 (armor)\n> - **Hit Points** 120 (16d8+48)\n> - **Speed** 30ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|22 (+6)|16 (+3)|10 (+0)|14 (+2)|7 (-2)|\n> ___\n> - **Damage Resistances** bludgeoning, piercing, and slashing\n> - **Condition Immunities** exhaustion, frightened, petrified,\n> - **Skills** Perception +6\n> - **Saving Throws** Dex +10\n> - **Senses** darkvision 120 ft., Passive Perception 16\n> - **Languages** One language (usually English)\n> - **Challenge** 12 (8,400 XP)\n> ___\n> from nonmagical weapons. poisoned\n>\n> ***Programmed Protector.*** As a bonus action, the XR-O can target one ally within five feet. Both the XR-0 and the target share the android's AC and Dexterity bonus (unless the ally's is higher). Any damage from successful attacks on either target is taken by the XR-0. The only way for the target to take direct damage is for either the target or the bodyguard android to move more than five feet away. The XR-0's defense includes area attacks.\n>\n> ***To Safety.*** If the XR-0 moves, it call pull one ally within five feet of it with it. This movement does not provoke an opportunity attack.\n>\n> ### Actions\n> ***Multiattack.*** The XR-O makes any combination of six attacks of its slam or pistol attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +6 (+10) to hit, reach 5ft., one target. Hit: 11 (1d10+6) bludgeoning damage.\n>\n> ***Pistol.*** Ranged Weapon Attack: +6 (+10) to hit, range 200/800"
+        "stat_block_md": "___\n> ## XR-0 Bodyguard Android\n> *Medium humanoid construct, unaligned*\n> ___\n> - **Armor Class** 20 (armor)\n> - **Hit Points** 120 (16d8+48)\n> - **Speed** 30ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|22 (+6)|16 (+3)|10 (+0)|14 (+2)|7 (-2)|\n> ___\n> - **Saving Throws** Dex +10\n> - **Skills** Perception +6\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petrified, poisoned\n> - **Senses** darkvision 120 ft., Passive Perception 16\n> - **Languages** One language (usually English)\n> - **Challenge** 12 (8,400 XP) Challenge 12 (8,400 XP)\n> ___\n> ***Programmed Protector.*** As a bonus action, the XR-O can target one ally within five feet. Both the XR-0 and the target share the android's AC and Dexterity bonus (unless the ally's is higher). Any damage from successful attacks on either target is taken by the XR-0. The only way for the target to take direct damage is for either the target or the bodyguard android to move more than five feet away. The XR-0's defense includes area attacks.\n>\n> ***To Safety.*** If the XR-0 moves, it call pull one ally within five feet of it with it. This movement does not provoke an opportunity attack.\n>\n> ### Actions\n> ***Multiattack.*** The XR-O makes any combination of six attacks of its slam or pistol attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +6 (+10) to hit, reach 5ft., one target. Hit: 11 (1d10+6) bludgeoning damage.\n>\n> ***Pistol.*** Ranged Weapon Attack: +6 (+10) to hit, range 200/800 ft., Hit: 11 (1d10+6) piercing damage. ft., Hit: 11 (1d10+6) piercing damage."
       },
-      "reference": "UM5 OGL"
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Tiny Skin Mass",
+      "description": "Tiny ooze, unaligned (CR 1/2 (100 XP)) — AC 8 (natural armor), HP 22 (3d10+6) or 5 with reform, Speed 30 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Tiny Skin Mass\n> *Tiny ooze, unaligned*\n> ___\n> - **Armor Class** 8 (natural armor)\n> - **Hit Points** 22 (3d10+6) or 5 with reform\n> - **Speed** 30 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|12 (+1)|14 (+2)|1 (-5)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2, Stealth +3\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Regeneration.*** The tiny skin mass regenerates 2 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 10 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +5 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Pseudopod.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) necrotic damage. A target reduced to 0 hit points can be immediately affected by seizure if the skin mass is at full hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Small Skin Mass",
+      "description": "Small ooze, unaligned (CR 1 (200 XP)) — AC 8 (natural armor), HP 34 (4d10+12) or 7 with reform, Speed 30 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Small Skin Mass\n> *Small ooze, unaligned*\n> ___\n> - **Armor Class** 8 (natural armor)\n> - **Hit Points** 34 (4d10+12) or 7 with reform\n> - **Speed** 30 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|16 (+3)|1 (-5)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2, Stealth +3\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Regeneration.*** The skin mass regains 3 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 20 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +7 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Pseudopod.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 9 (2d6+2) necrotic damage. A target reduced to 0 hit points can be immediately affected by seizure if the skin mass is at full hit points."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Medium Skin Mass",
+      "description": "Medium ooze, unaligned (CR 3 (700 XP)) — AC 8 (natural armor), HP 66 (7d10+28) or 16 with reform, Speed 30 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Medium Skin Mass\n> *Medium ooze, unaligned*\n> ___\n> - **Armor Class** 8 (natural armor)\n> - **Hit Points** 66 (7d10+28) or 16 with reform\n> - **Speed** 30 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|12 (+1)|18 (+4)|1 (-5)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2, Stealth +3\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Regeneration.*** The skin mass regains 5 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 30 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +9 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The medium skin mass makes two pseudopod attacks.\n>\n> ***Pseudopod.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 12 (3d6+3) necrotic damage. A target reduced to 0 hit points can be immediately affected by seizure if to 0 hit points can be immedia the skin mass is at full hit points. A random electronic the skin mass is at full hit poin device on the target is disrupted until the end of the device on the target is disrupt target's next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Large Skin Mass",
+      "description": "Large ooze, unaligned (CR 5 (1,800 XP)) — AC 10 (natural armor), HP 99 (9d10+45) or 25 reform, Speed 20 ft., climb 20 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Large Skin Mass\n> *Large ooze, unaligned*\n> ___\n> - **Armor Class** 10 (natural armor)\n> - **Hit Points** 99 (9d10+45) or 25 reform\n> - **Speed** 20 ft., climb 20 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|8 (-1)|20 (+5)|1 (-5)|12 (+1)|2 (-4)|\n> ___\n> - **Skills** Perception +4\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Regeneration.*** The skin mass regains 8 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 50 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +11 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The large skin mass makes four pseudopod attacks.\n>\n> ***Pseudopod.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 17 (4d6+3) necrotic damage. A target reduced to 0 hit points can be immediately affected by seizure if the skin mass is at full hit points. A random electronic device on the target is disrupted until the end of the target's next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Huge Skin Mass",
+      "description": "Huge ooze, unaligned (CR 7 (2,900 XP)) — AC 10 (natural armor), HP 126 (11d10+66) or 31 reform, Speed 20 ft., climb 20 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Huge Skin Mass\n> *Huge ooze, unaligned*\n> ___\n> - **Armor Class** 10 (natural armor)\n> - **Hit Points** 126 (11d10+66) or 31 reform\n> - **Speed** 20 ft., climb 20 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|8 (-1)|22 (+6)|1 (-5)|14 (+2)|2 (-4)|\n> ___\n> - **Skills** Perception +5\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 240 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Regeneration.*** The skin mass regains 10 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 70 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +13 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The huge skin mass makes four pseudopod attacks.\n>\n> ***Pseudopod.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 22 (6d6+4) necrotic damage. A target reduced to 0 hit points can be immediately affected by seizure if the mass is at full hit points. A random electronic device on the target is disrupted until the end of the target's next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Small Skinner",
+      "description": "all humanoid, unaligned (CR 1 (200 XP)) — AC 15 (natural armor), HP 30 (4d10+8), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Small Skinner\n> *all humanoid, unaligned*\n> ___\n> - **Armor Class** 15 (natural armor)\n> - **Hit Points** 30 (4d10+8)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|14 (+2)|4 (-3)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft., passive Perception 12\n> - **Languages** -\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Regeneration.*** The small skinner regains 2 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 20 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +7 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Melee.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 11 (2d8+2) piercing damage. A random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ### Bonus Actions\n> ***Morph.*** The skinner can adjust its melee weapon to inflict piercing, slashing, or bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Medium Skinner",
+      "description": "Medium humanoid, unaligned (CR 3 (700 XP)) — AC 17 (natural armor), HP 68 (8d10+24), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Medium Skinner\n> *Medium humanoid, unaligned*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 68 (8d10+24)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|14 (+2)|16 (+3)|4 (-3)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft., passive Perception 12\n> - **Languages** -\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Regeneration.*** The medium skinner regains 5 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 30 rol electronics wirelessly within 30 feet as long as the device does not possess an ability score ce does not possess an ability score and is not a weapon or armor. The skin is considered to armor. The skin is considered to have a +9 bonus on Intelligence (Engineering) checks. elligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The skinner makes two melee attacks. makes two melee attacks.\n>\n> ***Melee.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. k: +5 to hit, reach 5 ft., one target. Hit: 12 (2d8+3) piercing damage. A random electronic g damage. A random electronic device on the target is disrupted until the end of the disrupted until the end of the target's next turn.\n>\n> ### Bonus Actions\n> ***Morph.*** The skinner can adjust its melee weapon to just its melee weapon to inflict piercing, slashing, or bludgeoning damage. or bludgeoning damage. It can also increase its reach by 5 feet, though reach by 5 feet, though the attack bonus drops to +4, and the damage to +4, and the damage drops to 7 (1d8+3)."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Large Skinner",
+      "description": "Medium humanoid, unaligned (CR 5 (1,800 XP)) — AC 17 (natural armor), HP 95 (10d10+40), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Large Skinner\n> *Medium humanoid, unaligned*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 95 (10d10+40)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|13 (+1)|18 (+4)|4 (-3)|10 (+0)|2 (-4)|\n> ___\n> - **Skills** Perception +2\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 60 ft., passive Perception 12\n> - **Languages** -\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Regeneration.*** The medium skinner regains 5 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 30 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +9 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The skinner makes two melee attacks.\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 26 (5d8+4) piercing damage. A random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ***Melee.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 17 (3d8+4) piercing damage. A random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ### Bonus Actions\n> ***Morph.*** The skinner can adjust its melee weapon to inflict piercing, slashing, or bludgeoning damage. It can also increase its reach by 5 feet, though the attack bonus drops to +5, and the damage drops to 11 (2d8+4)."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Skin Cultist",
+      "description": "Medium humanoid, chaotic evil (CR 1/2 (100 XP)) — AC 17 (natural armor), HP 95 (10d10+40), Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Skin Cultist\n> *Medium humanoid, chaotic evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 95 (10d10+40)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Perception +2\n> - **Condition Immunities** charmed, frightened\n> - **Senses** passive Perception 12\n> - **Languages** one language (often English)\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Shared Mind.*** A cultist knows the location of all other skin creatures, including other cultists, within 1 mile.\n>\n> ### Actions\n> ***Archaic Melee Weapon.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) bludgeoning damage.\n>\n> ***Archaic Firearm.*** Ranged Weapon Attack: +4 to hit, range 75/400 ft., one target. Hit: 6 (1d8+2) radiant damage. This weapon has the AP property.\n>\n> ### Bonus Actions\n> ***Communion.*** The cultist selects another cultist within 30 feet to regain 1 hit point.\n>\n> ### Reactions\n> ***Emboldended.*** If the cultist regains hit points outside of its turn, it can use a reaction to make a single archaic attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Anathema Examples Skin Basilisk",
+      "description": "Medium Monstrosity, unaligned (CR 3 (700 XP)) — AC 15 (natural armor), HP 52 (8d8+16), Speed 20 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Anathema Examples Skin Basilisk\n> *Medium Monstrosity, unaligned*\n> ___\n> - **Armor Class** 15 (natural armor)\n> - **Hit Points** 52 (8d8+16)\n> - **Speed** 20 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|9 (-1)|15 (+2)|1 (-5)|10 (+0)|2 (-4)|\n> ___\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Disruption.*** Each time the basilisk hits with an attack, a random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ***Regeneration.*** The skin regains 5 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 30 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +9 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6+3) piercing damage plus 7 (2d6) necrotic damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Skin Chimera",
+      "description": "Large monstrosity, unaligned (CR 6 (2,300 XP)) — AC 14 (natural armor), HP 114 (12d10+48), Speed 30., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Skin Chimera\n> *Large monstrosity, unaligned*\n> ___\n> - **Armor Class** 14 (natural armor)\n> - **Hit Points** 114 (12d10+48)\n> - **Speed** 30., fly 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |19 (+4)|11 (+0)|19 (+4)|1 (-5)|12 (+1)|2 (-4)|\n> ___\n> - **Skills** Perception +4\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Disruption.*** Each time the chimera hits with an attack, a random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ***Regeneration.*** The skin regains 8 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 50 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +11 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The chimera makes three attacks: one with its bite, one with its horns, and one with its claws.\n>\n> ***Bite.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) piercing damage.\n>\n> ***Horns.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 10 (1d12 + 4) bludgeoning damage.\n>\n> ***Claws.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Skin Tyrannosaurus",
+      "description": "Huge monstrosity, unaligned (CR 8 (3,900 XP)) — AC 13 (natural armor), HP 136 (13d12+52), Speed 50 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Skin Tyrannosaurus\n> *Huge monstrosity, unaligned*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 136 (13d12+52)\n> - **Speed** 50 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |25 (+7)|10 (+0)|19 (+4)|1 (-5)|12 (+1)|2 (-4)|\n> ___\n> - **Skills** Perception +4\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius), passive\n> - **Languages** -\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Disruption.*** Each time the tyrannosaurus hits with an attack, a random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ***Regeneration.*** The skin regains 10 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 70 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +13 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The tyrannosaurus makes two attacks: one with its bite and one with its tail. It can't make both attacks against the same target.\n>\n> ***Bite.*** Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 33 (4d12+7) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the tyrannosaurus can't bite another target.\n>\n> ***Tail.*** Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 20 (3d8+7) bludgeoning damage."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Skin Worm",
+      "description": "Gargantuan monstrosity, unaligned (CR 8 (3,900 XP)) — AC 18 (natural armor), HP 247(15d20+90), Speed 50 ft., burrow 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Skin Worm\n> *Gargantuan monstrosity, unaligned*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 247(15d20+90)\n> - **Speed** 50 ft., burrow 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|7 (-2)|22 (+6)|1 (-5)|12 (+1)|2 (-4)|\n> ___\n> - **Saving Throws** Con + 11, Wis +4\n> - **Skills** Perception +4\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius),\n> - **Languages** -\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Disruption.*** Each time the tyrannosaurus hits with an attack, a random electronic device on the target is disrupted until the end of the target's next turn.\n>\n> ***Regeneration.*** The skin regains 10 hp at the beginning of each of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly within 70 feet as long as the device does not possess an ability score and is not a weapon or armor. The skin is considered to have a +13 bonus on Intelligence (Engineering) checks.\n>\n> ### Actions\n> ***Multiattack.*** The worm makes two attacks: one with its bite and one with its stinger.\n>\n> ***Bite.*** Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 22 (3d8+9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19\n>\n> ***Dexterity saving throw or be swallowed by the worm.*** A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 21 (6d6) necrotic damage at the start of each of the worm's turns. If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.\n>\n> ***Tail Stinger.*** Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 19 (3d6+9) piercing damage, and the target must make a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Skin Wyvern",
+      "description": "Large monstrosity, unaligned (CR 6 (2,300 XP) lenge 6 (2,300 XP)) — AC 13 (natural armor), HP 110 (13d10+39), Speed 20 ft., fly 80 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Skin Wyvern\n> *Large monstrosity, unaligned*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 110 (13d10+39)\n> - **Speed** 20 ft., fly 80 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |19 (+4)|10 (+0)|16 (+3)|1 (-5)|12 (+1)|2 (-4)|\n> ___\n> - **Skills** Perception +4\n> - **Damage Resistances** acid\n> - **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone\n> - **Senses** blindsight 120 ft. (blind beyond this radius), passive\n> - **Languages** -uages -\n> - **Challenge** 6 (2,300 XP) lenge 6 (2,300 XP)\n> ___\n> ***Disruption.*** Each time the wyvern hits with an attack, a ption . Each time the wyvern hits with an attack, a random electronic device on the target is disrupted until andom electronic device on the target is disrupted until the end of the target's next turn. he end of the target's next turn.\n>\n> ***Regeneration.*** The skin regains 8 hp at the beginning of neration. The skin regains 8 hp at the beginning of each of its turns as long as it has at least 1 hit point. ach of its turns as long as it has at least 1 hit point.\n>\n> ***Wireless.*** The skin can control electronics wirelessly ess. The skin can control electronics wirelessly within 50 feet as long as the device does not possess an ability score and is not weapon or ossess an ability score and is not weapon or armor. The skin is considered to have a +11 rmor. The skin is considered to have a +11 bonus on Intelligence (Engineering) checks onus on Intelligence (Engineering) checks\n>\n> ### Actions\n> ***Multiattack.*** The wyvern makes two attacks: one with its bite and one with its stinger. While flying, it can use its claws in place of one other attack.\n>\n> ***Bite.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 11 (2d6+4) piercing damage.\n>\n> ***Claws.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8+4) slashing damage.\n>\n> ***Stinger.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 11 (2d6+4) piercing damage. The target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Xenobite Drone E",
+      "description": "Medium aberration, neutral evil (CR 6 (2,300 XP)) — AC 16 (natural armor), HP 85 (9d8+45), Speed 40 ft., burrow 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Drone",
+        "stat_block_md": "___\n> ## Xenobite Drone E\n> *Medium aberration, neutral evil*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 85 (9d8+45)\n> - **Speed** 40 ft., burrow 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|20 (+5)|20 (+5)|4 (-3)|14 (+2)|2 (-4)|\n> ___\n> - **Saving Throws** Dex +8, Con +8\n> - **Skills** Acrobatics +8, Perception +5, Stealth +8\n> - **Condition Immunities** charmed, exhaustion, frightened\n> - **Senses** darkvision 60 ft., tremorsense 60 ft., passive\n> - **Languages** None\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Camouflage.*** If the xenobite does not move, it has advantage on Stealth checks.\n>\n> ***Leap.*** The drone's long jump is up to 40 feet, and its high jump is up to 20 feet, with or without a running start.\n>\n> ***Organic Configuration.*** When born, a drone is equipped with one weapon from the following list—scythe, impaler,\n>\n> ### Actions\n> ***Multiattack.*** The drone makes any other two attacks.\n>\n> ***Bite.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 9 (1d8+5) piercing damage, and the target is grappled (escape DC 15). The drone can only grapple one target at a time, and while grappled, it cannot use bite.\n>\n> ***Scythe.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8+5) slashing damage.\n>\n> ***Impaler.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6+5) piercing damage; this weapon has the AP property.\n>\n> ***Spinerifle.*** Ranged Weapon Attack: +8 to hit, range 50/250 ft., one target. Hit: 12 (2d6+5) piercing damage; this weapon has the AP property.\n>\n> ### Bonus Actions\n> ***Rip (Recharge 6).*** The drone makes a multi-attack against a"
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Xenobite Noble",
+      "description": "Large aberration, neutral evil (CR 10 (5,900 XP)) — AC 17 (natural armor), HP 190 (20d8+100), Speed 40 ft., fly 50 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Xenobite Noble\n> *Large aberration, neutral evil*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 190 (20d8+100)\n> - **Speed** 40 ft., fly 50 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|22 (+6)|20 (+5)|8 (-1)|16 (+3)|2 (-4)|\n> ___\n> - **Saving Throws** Dex +10, Con +9\n> - **Skills** Acrobatics +10, Perception +7, Stealth +10\n> - **Condition Immunities** charmed, exhaustion, frightened\n> - **Senses** darkvision 120 ft., passive Perception 17\n> - **Languages** None\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Camouflage.*** If the xenobite does not move, it has advantage on Stealth checks.\n>\n> ***Organic Configuration.*** When born, a noble is equipped with one weapon from following list—claws, boneblade, biopulse, flesh-flechette, spore launcher.\n>\n> ### Actions\n> ***Multiattack.*** The noble makes any three other attacks.\n>\n> ***Claw.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 11 (1d10+6) slashing damage. One a critical hit, make one additional claw attack (max 1/turn)\n>\n> ***Boneblade.*** Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 15 (2d8+6) slashing damage; this weapon has the AP property.\n>\n> ***Biopulse.*** Ranged Weapon Attack: +10 to hit, range 100/450 ft., up to two targets within 5 feet of each other. Hit: 13 (2d6+6) force damage; this weapon has the AP property.\n>\n> ***Flesh-Flechette.*** Ranged Weapon Attack: +11 to hit, range 300/1,000 ft., one target. Hit: 13 (2d6+6) piercing damage; this weapon has the AP property.\n>\n> ***Spore Launcher (Recharge 5-6).*** The noble selects a point up to 300 feet away it can see, which then erupts in plasma. Each creature in a 20-foot radius sphere centered on that point must make a DC 15 Dexterity saving throw, taking 35 (10d6) radiant and fire damage on a failed save or half as much on a successful one.\n>\n> ### Bonus Actions\n> ***Tail.*** Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 11 (26+5) piercing damage.\n>\n> ***Wing Shield.*** The noble wings wrap around its body to boost protection; its AC increases to 18, but it cannot fly. These effects last until the beginning of the noble's next turn."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Xenobite Queen",
+      "description": "Huge aberration, neutral evil (CR 17 (18,000 XP)) — AC 19 (natural armor), HP 311 (23d10+184), Speed 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Xenobite Queen\n> *Huge aberration, neutral evil*\n> ___\n> - **Armor Class** 19 (natural armor)\n> - **Hit Points** 311 (23d10+184)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |25 (+7)|18 (+4)|26 (+8)|14 (+2)|16 (+3)|16 (+3)|\n> ___\n> - **Saving Throws** Str +13, Dex +10, Con +14, Int +8, Wis +9,\n> - **Skills** Acrobatics +8, Perception +5, Stealth +8\n> - **Damage Immunities** poison Damage Resistance bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** charmed, exhaustion, frightened\n> - **Senses** darkvision 120 ft.\n> - **Languages** None\n> - **Challenge** 17 (18,000 XP)\n> ___\n> ***Gestalt.*** All drones and nobles within 120 feet of the queen can use her saving throws bonuses instead of their own.\n>\n> ***Refined.*** All of the queen's attacks have the AP property.\n>\n> ### Actions\n> ***Multiattack.*** The queen makes three attacks, two with its claws and one with its bite.\n>\n> ***Bite.*** Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 23 (4d8+7) piercing damage, and the queen has advantage on her next attack roll against the same target.\n>\n> ***Claws.*** Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 16 (2d8+7) slashing damage. One a critical hit, make one additional claw attack (max 1/turn).\n>\n> ***Tail.*** Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 23 (4d8+7) slashing damage, and if a creature, the target must succeed on a DC 21 Strength saving throw or be knocked prone.\n>\n> ### Bonus Actions\n> ***Direct.*** One xenobite within 120 feet makes a single melee attack.\n>\n> ### Legendary Actions\n> The queen can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The queen regains spent legendary actions at the start of its turn.\n>\n> ***Multiped.*** The queen can stand up from prone.\n>\n> ***Tail Attack.*** The queen makes a tail attack.\n>\n> ***Attack (Costs 2 Actions).*** One xenobite within 120 feet makes a single melee attack."
+      },
+      "reference": "UM5 REDUX 1.2"
+    },
+    {
+      "name": "Box House Droid",
+      "description": "Small construct, unaligned (CR 1 (200 XP)) — AC 16 ( armor), HP 27 (5d8+5), Speed 40ft.. Firewall 16.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Box House Droid\n> *Small construct, unaligned*\n> ___\n> - **Armor Class** 16 ( armor)\n> - **Hit Points** 27 (5d8+5)\n> - **Speed** 40ft.\n> - **Firewall Defense** 16 | **Control Bonus** +2\n> ___\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** passive perception 9\n> - **Languages** none\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Upgradeable.*** The box house droid has an arm which can hold a one-handed small arm.\n>\n> ### Actions\n> ***Ranged Weapon.*** Ranged Weapon Attack: A box house droid has no standard weapons, though it can be given one (one one-handed small arm). +3 (+5) to hit, range based on weapon, one target. Hit: Weap- on damage +3."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Buzz-Bot",
+      "description": "Medium construct, unaligned (CR 3 (700 XP)) — AC 17 (armor), HP 51 (6d8+24), Speed —, fly 70 ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Drone",
+        "stat_block_md": "___\n> ## Buzz-Bot\n> *Medium construct, unaligned*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 51 (6d8+24)\n> - **Speed** —, fly 70 ft.\n> - **Firewall Defense** 17 | **Control Bonus** +2\n> ___\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** darkvision 120 ft., Passive Perception 11\n> - **Languages** none\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Capacity.*** The small buzz-bot has a single cargo space where it can hold one cubic foot (or 5 lb.) of cargo (or explosives).\n>\n> ***Eyes in the Air.*** The buzz-bot transmits all visual and auditory input to its controller. The controller can make a Perception check instead of the robot.\n>\n> ***Upgradeable.*** The buzz-bot has a weapon turret in which you can install a two-handed small arm and up to three additional clips.\n>\n> ### Actions\n> ***Ranged Weapon.*** Ranged Weapon Attack: A buzz-bot has no standard weapons, though it can be given one (one one-handed small arm). +4 (+6) to hit, range based on weapon, one target. Hit: Weapon damage +4."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Buzz-Bot, Large",
+      "description": "Large construct, unaligned (CR 10 (5,900 XP)) — AC 18 (armor), HP 136 (16d10+48), Speed —, fly 120 ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Drone",
+        "stat_block_md": "___\n> ## Buzz-Bot, Large\n> *Large construct, unaligned*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 136 (16d10+48)\n> - **Speed** —, fly 120 ft.\n> - **Firewall Defense** 18 | **Control Bonus** +4\n> ___\n> - **Saving Throws** Dex +4 (+8)\n> - **Skills** Perception +2 (+4)\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** darkvision 120 ft., Passive Perception 12 (16)\n> - **Languages** none\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Capacity.*** The large buzz-bot has a crew module where it can hold up to 2 people or 400 lb. of cargo (or explosives). It does not have manual controls.\n>\n> ***Eyes in the Air.*** The buzz-bot transmits all visual and auditory input to its controller.\n>\n> ***Upgradeable.*** The buzz-bot has a weapon turret in which you can install a heavy weapon and three additional clips\n>\n> ### Actions\n> ***Multiattack.*** The large buzz-bot makes five attacks with its ranged weapon.\n>\n> ***Ranged Weapon.*** Ranged Weapon Attack: A large buzz- bot has no standard weapons, though it can be given one (one two-handed small arm). +5 (+9) to hit, range based on weapon, one target. Hit: Weapon damage +5."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Drum Drone",
+      "description": "Medium construct, unaligned (CR 8 (3,900 XP)) — AC 19 (armor), HP 104 (16d8+32), Speed 40ft.. Firewall 19.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Drone",
+        "stat_block_md": "___\n> ## Drum Drone\n> *Medium construct, unaligned*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 104 (16d8+32)\n> - **Speed** 40ft.\n> - **Firewall Defense** 19 | **Control Bonus** +3\n> ___\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** Passive Perception 12\n> - **Languages** none\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Turret.*** The drum-drone has a weapon turret in which you can install two two-handed small arm and three clips.\n>\n> ***Pinning Fire.*** Any target the drum drone hits with its ranged attack cannot move any closer to the drum drone on its turn.\n>\n> ### Actions\n> ***Multiattack.*** The drum drone makes up to two at- tacks with each of its ranged weapons (four total). If one attack hits, you can make an additional attack with the alternate weapon with a bonus action.\n>\n> ***Ranged Weapon.*** Ranged Weapon Attack: A drum drone has no standard weapons, though it can be given one (one two-handed small arm). +5 (+8) to hit, range based on weapon, one target. Hit: Weapon damage +4."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Class B Armored Defender",
+      "description": "Small construct, unaligned (CR 9 (5,000 XP)) — AC 18 (armor), HP 76 (17d8), Speed 40ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Class B Armored Defender\n> *Small construct, unaligned*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 76 (17d8)\n> - **Speed** 40ft.\n> - **Firewall Defense** 18 | **Control Bonus** +4\n> ___\n> - **Saving Throws** Dex +9\n> - **Skills** Perception +6\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** darkvision 60 ft., Passive Perception 16\n> - **Languages** none\n> - **Challenge** 9 (5,000 XP)\n> ___\n> Class Link: Up to two B-AD can be operated from the same remote and can be activated on the same action. Spheroid: The class B can use an action to change to or from a sphere. As a sphere, it's AC increases to 20, but it can make no SMG attacks. It's speed also increases to 60 ft.\n>\n> ### Actions\n> ***Multiattack.*** The class B makes four SMG attacks.\n>\n> ***SMG.*** Ranged Weapon Attack: +5 (+9) to hit, range 80/160 ft., one target. Hit: 16 (2d10 + 5). This weapon has the AP property.\n>\n> ***SMG Burst.*** The class B targets a 10-foot radius sphere within 100 feet. Each creature in that area must make a DC10 (14) Dexterity saving throw, taking 25 (4d10+5) piercing damage on a failed save, or half as much damage on a successful one."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Kaaris KCA-SSS",
+      "description": "Medium humanoid construct, any alignment (CR 8 (3,900 XP)) — AC 19 (armor), HP 104 (16d8+32), Speed 30ft.. Firewall 19.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Kaaris KCA-SSS\n> *Medium humanoid construct, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 104 (16d8+32)\n> - **Speed** 30ft.\n> - **Firewall Defense** 19 | **Control Bonus** +3\n> ___\n> - **Saving Throws** Dex +7 (+10)\n> - **Skills** Performance +3 (+6), Persuasion +3 (+6)\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** Passive Perception 13 (16)\n> - **Languages** Three languages\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Observant Companion.*** If the KCA takes an action to study an opponent, it gains an additional +2 bonus to all ability checks and attack rolls. This only works against opponents with an Intelligence higher than 5.\n>\n> ***Striking Appearance.*** If a target is within 50 feet and is visible to the KCA, the KCA has advantage with Charisma (Persuasion) checks.\n>\n> ### Actions\n> ***Multiattack.*** The KCA-SSS makes four slam attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +7 (+10) to hit, reach 5 ft., one target. Hit: 13 (2d6+7) bludgeoning damage."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Kaaris Full Service Protector",
+      "description": "Medium humanoid construct, unaligned (CR 14 (11,500 XP)) — AC 20 (armor), HP 120 (16d8+48), Speed 30ft.. Firewall 20.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Kaaris Full Service Protector\n> *Medium humanoid construct, unaligned*\n> ___\n> - **Armor Class** 20 (armor)\n> - **Hit Points** 120 (16d8+48)\n> - **Speed** 30ft.\n> - **Firewall Defense** 20 | **Control Bonus** +5\n> ___\n> - **Saving Throws** Str +8 (+13), Dex +8 (+13)\n> - **Skills** Acrobatics +8 (+13), Performance +4 (+9), Persua-\n> - **Damage Immunities** bludgeoning, piercing, and slashing\n> - **Condition Immunities** exhaustion, frightened, petrified, poisoned sion +4 (+9)\n> - **Senses** darkvision 120 ft., passive Perception 13 (18)\n> - **Languages** Three languages\n> - **Challenge** 14 (11,500 XP)\n> ___\n> ***Deployed Mode.*** As an action, the FSP can activate or activate deployed mode. In this mode, the FSP has advantage with Strength and Dexterity ability checks, saving throws, and attack rolls, but it also has disadvantage to all Charisma-based ability checks.\n>\n> ***Programmed Protector.*** As a bonus action, the FSP can target one ally within five feet. Both the FSP and the target both share the FSP's AC and Dexterity saving throws. Any damage from successful attacks on either target is taken by the FSP. The only way for the target to take direct damage is for either the target or the FSP to move out of range. The FSP defense includes area attacks.\n>\n> ### Actions\n> ***Multiattack.*** The FSP makes two hindering slam attacks or three concealed shotgun attacks.\n>\n> ***Hindering Slam.*** Melee Weapon Attack: +8 (+13) to hit, reach 5ft., one target. Hit: 12 (1d8+8) bludgeoning dam- age, and the target is knocked prone.\n>\n> ***Concealed Shotgun.*** Ranged Weapon Attack: +8 (+13), range 30/120 ft., one target. Hit: 16 (2d8+8) piercing damage. The concealed shotgun inflicts +5 damage if fired at 10 feet or closer. At long range, it only delivers half damage. On a critical hit, the target is pushed 10 feet and knocked prone. This weapon has the AP property. Bonus Actions\n>\n> ***Crippling Sweep.*** The FSP can make a hindering slam attack against each target in reach."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "KBT Calgar",
+      "description": "Large humanoid construct, unaligned (CR 7 (2 ,900 XP)) — AC 15 (armor), HP 111 (13d10+39), Speed 40ft.. Firewall 15.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## KBT Calgar\n> *Large humanoid construct, unaligned*\n> ___\n> - **Armor Class** 15 (armor)\n> - **Hit Points** 111 (13d10+39)\n> - **Speed** 40ft.\n> - **Firewall Defense** 15 | **Control Bonus** +3\n> ___\n> - **Saving Throws** Str +8 (+11)\n> - **Skills** Perception +0 (+3)\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** Passive Perception 10\n> - **Languages** none\n> - **Challenge** 7 (2 ,900 XP)\n> ___"
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "MAT Wrathe",
+      "description": "Small construct, unaligned (CR 5 (1,800 XP)) — AC 18 (armor), HP 65 (10d8+20), Speed 30ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## MAT Wrathe\n> *Small construct, unaligned*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 30ft.\n> - **Firewall Defense** 18 | **Control Bonus** +3\n> ___\n> - **Saving Throws** Dex +5 (+8)\n> - **Skills** Perception +2 (+5)\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** Passive Perception 12 (15)\n> - **Languages** none\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Applied Virulence.*** If an enemy suffers damage from the dart rifle, apply one of the following effects. •The enemy must make a DC 12 [15] Constitution saving throw be poisoned for one hour. The target can attempt another save every minute. •The enemy's speed is reduced by half for one minute. •The enemy suffers an additional 12 (4d6) damage.\n>\n> ***Reactive Camouflage.*** The MAT WRATHE can use an ac- tion to become invisible until the end of its next turn. If it attacks an enemy, it immediately becomes visible.\n>\n> ***Variation.*** The MAT Wraith is also available in a Tiny model. This variant only has 32 hit points and half Hit Dice, but has a fly of 40 instead of a move of 40. It has no ground speed. All every statistics are the same (including cost).\n>\n> ### Actions\n> ***Dart Rifle.*** Ranged Weapon Attack: +8 to hit, range 100/400 ft., one target. Hit: 11 (2d6+5) piercing dam- age plus applied virulence."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Mobile Platform",
+      "description": "Medium construct, unaligned (CR 4 (1,100 XP)) — AC 17 (armor), HP 65 (10d8+20), Speed 50ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Mobile Platform\n> *Medium construct, unaligned*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 50ft.\n> - **Firewall Defense** 17 | **Control Bonus** +2\n> ___\n> - **Skills** Persuasion +3 (+5)\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** Darkvision 120 ft., Passive Perception 13 (15)\n> - **Languages** None\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Platform.*** The platform can mount up to three two-handed small arms with three clips for each.\n>\n> ***Sturdy Legs.*** The mobile platform does not reduce it's speed when moving through difficult terrain. Variations of the mobile platform are designed so they can support one per- son atop if needed.\n>\n> ### Actions\n> ***Multiattack.*** The drum drone makes up to two at- tacks with its ranged weapons (four total).\n>\n> ***Ranged Weapon.*** Ranged Weapon Attack: +4 (+6) to hit, range based on weapon, one target. Hit: Weapon damage +4."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Operator Droid",
+      "description": "Medium humanoid construct, unaligned (CR 6 (2,300 XP)) — AC 14 (armor), HP 50 (l2d8), Speed 25 ft.. Firewall 20.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Operator Droid\n> *Medium humanoid construct, unaligned*\n> ___\n> - **Armor Class** 14 (armor)\n> - **Hit Points** 50 (l2d8)\n> - **Speed** 25 ft.\n> - **Firewall Defense** 20 | **Control Bonus** +3\n> ___\n> - **Saving Throws** Int +5 (+8), Wis +5 (+8)\n> - **Skills** Computer Use +5 (+8), Engineering +5 (+8), His-\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** passive Perception 15 (18)\n> - **Languages** Fourteen languages\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Agent Status.*** The operator droid can be used as a router for hacking by its controller. The droid appears to be the source of any hacks until its system is breached. Enemies back- hacking and/or tracing must locate the operator droid and break through its defense before moving on.\n>\n> ***Primary Function.*** The operator has advantage with Comput- er Use, Engineering, History checks.\n>\n> ***Slave Firewall.*** As a bonus action, the operator droid selects one ally within ten feet to gain a +1 bonus to his or her Fire- wall defense until the beginning of the operator droid's next turn.\n>\n> ### Actions\n> ***Multiattack.*** The operator droid makes three slam attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +4 (+7) to hit, reach 5 ft., one target. Hit: 7 (1d6+4) bludgeoning damage."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Rourke SAD",
+      "description": "Large construct, unaligned (CR 5 (1 ,800 XP)) — AC 17 (armor), HP 78 (10d10+20), Speed 30ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Rourke SAD\n> *Large construct, unaligned*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 78 (10d10+20)\n> - **Speed** 30ft.\n> - **Firewall Defense** 17 | **Control Bonus** +3\n> ___\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** Passive Perception 10\n> - **Languages** none\n> - **Challenge** 5 (1 ,800 XP)\n> ___\n> ***Onslaught.*** The SAD cannot be moved by an external effect. Redundant Systems Purged, SAD online. When the SAD is reduced to 0 hit points, it heals hit points equal to half its total hit point value as a reaction. It also stands up on its turn taking no movement. This can only occur once a day.\n>\n> ### Actions\n> ***Dig them out (Recharge 5-6).*** The SAD makes two grenade launcher attacks. Any target which fails its save against either attack has its speed reduced to zero until the beginning of the SAD's next turn. Any target which fails its save against both attacks is stunned until the end of the SAD's next turn.\n>\n> ***Grenade Launcher.*** The SAD targets a 10-foot radius area within 100 feet. All creatures affected must make a DC 13 [16] Dexterity saving throw, taking 14 (4d6) damage on a failed save, half as much on a successful one.\n>\n> ***Slam.*** Melee Weapon Attack: +5 (+8) to hit, reach 5 ft., one target. Hit: 8 (1d6+5) bludgeoning damage, and target is pushed 5 feet."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Fastcore TED-902",
+      "description": "Huge construct, unaligned (CR 10 (5,900 XP)) — AC 18 (armor), HP 152 (16d10+64), Speed 40ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Fastcore TED-902\n> *Huge construct, unaligned*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 152 (16d10+64)\n> - **Speed** 40ft.\n> - **Firewall Defense** 17 | **Control Bonus** +4\n> ___\n> - **Damage Resistances** bludgeoning, piercing, and slashing from nonmagical weapons.\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** passive Perception 13\n> - **Languages** one language\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***The Bigger They Are.*** If TED-902 is knocked prone, it re- quires an action to stand back up."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "TARA",
+      "description": "Medium humanoid construct, any alignment (CR ?) — AC 19 (armor), HP 207 (20d8+126), Speed 40ft.. Firewall 20.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## TARA\n> *Medium humanoid construct, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 207 (20d8+126)\n> - **Speed** 40ft.\n> - **Firewall Defense** 20 | **Control Bonus** +5\n> ___\n> - **Saving Throws** Str +5 (+10), Dex +8 (+13)\n> - **Skills** Acrobatics +8 (+13),\n> - **Damage Immunities** bludgeoning, piercing, and slash-\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** darkvision 120 ft., blindsense 30 ft., passive\n> - **Languages** Up to ten languages\n> ___"
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "XIX Cyber Dog",
+      "description": "Medium construct, any alignment (CR 1 (200 XP)) — AC 16 ( armor), HP 27 (5d8+5), Speed 40ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## XIX Cyber Dog\n> *Medium construct, any alignment*\n> ___\n> - **Armor Class** 16 ( armor)\n> - **Hit Points** 27 (5d8+5)\n> - **Speed** 40ft.\n> - **Firewall Defense** 17 | **Control Bonus** +2\n> ___\n> - **Skills** Acrobatics +3 (+5)\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned\n> - **Senses** darkvision 60 ft., Passive Perception 10\n> - **Languages** none (it barks)\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The cyber dog makes two attacks: one with its bite and one with one of its claws.\n>\n> ***Claws.*** Melee Weapon Attack: +3 (+5) to hit, reach 5 ft., one target. Hit: 7 (1d8+3) slashing damage.\n>\n> ***Bite.*** Melee Weapon Attack: +3 (+5) to hit, reach 5 ft., one target. Hit: 9 (2d6+3) piercing damage.\n>\n> ***Piezo Bark.*** The cyber dog emits a high pitched scream in a 30-foot cone. Creatures in the cone must make a DC15 Constitution saving throw or be stunned until the beginning of the cyber dog's next turn.\n>\n> ***Leap.*** The cyber dog disengages and leaps up to 40 feet. At the end of the leap, it can make a single bite attack. A hit target is knocked prone and the cyber dog lands in the tar- get's square. It may then immediately follow up with another bite attack. It must leap at least 20 feet to use this ability."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "MAT DTS",
+      "description": "Medium humanoid, any alignment (CR 4 (1,100 XP)) — AC 17 (armor), HP 72 (10d8+22), Speed 30ft.. Firewall 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## MAT DTS\n> *Medium humanoid, any alignment*\n> ___\n> - **Armor Class** 17 (armor)\n> - **Hit Points** 72 (10d8+22)\n> - **Speed** 30ft.\n> - **Firewall Defense** 17\n> ___\n> - **Skills** Acrobatics +6, Athletics +6, Sleight of Hand +6,\n> - **Condition Immunities** disease exhaustion, poisoned Stealth +6,\n> - **Senses** darkvision passive Perception 12\n> - **Languages** any\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Follow Up.*** The DTS has advantage with its garrote against target's it is grappling.\n>\n> ### Actions\n> ***Multiattack.*** The MAT DTS can make three combat knife attacks or three silenced pistol attacks.\n>\n> ***Combat Knife.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6+3) piercing damage.\n>\n> ***Garrote.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 5 (1d4+3) bludgeoning damage, and the target is grappled (escape DC14). If the DTS hits with it's garrote while grappling a target, damage in- creases to 12 (3d4+6) bludgeoning damage.\n>\n> ***Silenced Pistol.*** Ranged Weapon Attack: +6 to hit, range 100/400 ft., one target. Hit: 6 (1d6+3) piercing damage."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Phyrine Oculus",
+      "description": "Medium human, any alignment (CR 8 (3,900 XP)) — AC 19 (armor), HP 75 (l2d8+21), Speed 30ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Drone",
+        "stat_block_md": "___\n> ## Phyrine Oculus\n> *Medium human, any alignment*\n> ___\n> - **Armor Class** 19 (armor)\n> - **Hit Points** 75 (l2d8+21)\n> - **Speed** 30ft.\n> - **Firewall Defense** 18\n> ___\n> - **Saving Throws** Dex +11, Wis +8\n> - **Skills** Perception +8\n> - **Senses** Passive Perception 18\n> - **Languages** any\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***To Ground.*** The oculus sniper rifle does not reveal his loca- tion when making an attack.\n>\n> ### Actions\n> Breathe, Fire, Breathe. The Oculus does not reveal his loca- tion when making a sniper rifle attack.\n>\n> ***Sniper Rifle.*** Ranged Weapon Attack: +11, range 500/1000 ft., one target. Hit: 18 (2d10 +8) and the target is stunned until the beginning of the oculus's next turn.\n>\n> ***Slam.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 11 (1d6+8) bludgeoning damage. Bonus Actions\n>\n> ***Aim.*** The oculus hits with its next sniper rifle attack."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Rourke Forced Entry Cyberbody",
+      "description": "Medium humanoid, any alignment (CR 2 (450 XP)) — AC 16 (armor), HP 39 (6d8+12), Speed 30ft.. Firewall 16.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Rourke Forced Entry Cyberbody\n> *Medium humanoid, any alignment*\n> ___\n> - **Armor Class** 16 (armor)\n> - **Hit Points** 39 (6d8+12)\n> - **Speed** 30ft.\n> - **Firewall Defense** 16\n> ___\n> - **Condition Immunities** exhaustion, petrified, poi- soned\n> - **Senses** Passive Perception 11\n> - **Languages** any\n> - **Challenge** 2 (450 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The FEC makes two assault rifle or two rein- forced hands attacks against one creature.\n>\n> ***Morphine Injection.*** The FEC regains 17 hit points and +2 bonus to melee damage rolls for one minutes. After he uses this ability, the FEC cannot use it again until it finishes a long rest.\n>\n> ***Reinforced Hands.*** Melee Weapon Attack: +5 to hit, reach 5 ft. ., one target. Hit: 7 (1d8+3) bludgeoning damage.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +6 to hit, range 100/400 ft., one target. Hit: 9 (2d6+3) piercing dam- age."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Rourke Tuff-Man Cyberbody",
+      "description": "Medium humanoid, any alignment (CR 5 (1 ,800 XP)) — AC 16 (armor), HP 138 (l2d8+84), Speed 30 ft.. Firewall 16.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Rourke Tuff-Man Cyberbody\n> *Medium humanoid, any alignment*\n> ___\n> - **Armor Class** 16 (armor)\n> - **Hit Points** 138 (l2d8+84)\n> - **Speed** 30 ft.\n> - **Firewall Defense** 16\n> ___\n> - **Saving Throws** Dex +10, Con +10\n> - **Skills** Acrobatics +10, Perception +5\n> - **Damage Resistances** lightning, poison; bludgeoning, piercing, and slashing from non magical weapons.\n> - **Condition Immunities** exhaustion, poisoned\n> - **Senses** darkvision 120 ft., passive Perception 15\n> - **Languages** Any\n> - **Challenge** 5 (1 ,800 XP)\n> ___\n> ***About Damn Time.*** If an ally is killed, the tuff-man makes a minigun attack as a reaction.\n>\n> ### Actions\n> ***Multiattack.*** The tuff-man man two minigun attacks.\n>\n> ***Minigun.*** Ranged Weapon Attack: +7 to hit, range 300/1,200 ft., one target. Hit: 19 (1d8+15) piercing damage. This weapon has the AP property.\n>\n> ***Slam.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d8+4) bludgeoning damage.\n>\n> ***Storm Spray.*** The tuff-man makes a minigun attack against three creatures all of which must be adjacent to one anoth- er."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "XIX ISS",
+      "description": "Medium humanoid, any alignment (CR 11 (7,200 XP)) — AC 18 (armor), HP 178 (17d8+55), Speed 30ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## XIX ISS\n> *Medium humanoid, any alignment*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 178 (17d8+55)\n> - **Speed** 30ft.\n> - **Firewall Defense** 18\n> ___\n> - **Saving Throws** Str +13, Dex +7, Con +9\n> - **Skills** Athletics +13\n> - **Damage Immunities** bludgeoning, piercing, and slash-\n> - **Condition Immunities** exhaustion, frightened, petri- fied, poisoned.\n> - **Senses** darkvision 120 ft., passive Perception 13\n> - **Languages** any\n> - **Challenge** 11 (7,200 XP)\n> ___\n> Is That Seriously a Chainsaw? When the ISS misses an ene- my with either its scissor-clamp or buzz-saw by 2 or less, the target's speed is reduced to 0 until the end of the ISS's next turn.\n>\n> ***Second Wind.*** If the ISS is reduced below 60 hit points, it gains a +2 bonus to all saving throws and AC.\n>\n> ***Clamped Down.*** The ISS has advantage against target it is grap- pling.\n>\n> ### Actions\n> ***Multiattack.*** The ISS makes any three other attacks.\n>\n> ***Scissor Clamp.*** Melee Weapon Attack: +13 to hit, reach 10ft., one target. Hit: 17 (2d8+9) bludgeoning damage and the target is grappled (Escape DC 19). The ISS can only grapple one target at a time.\n>\n> ***Buzz-Saw.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target. Hit: 17 (2d8+9) slashing damage. This weapon has the AP property.\n>\n> ***Slam.*** Melee Weapon Attack: +13 to hit, reach 5ft., one target. Hit: 21 (3d8+9) bludgeoning damage."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Legion",
+      "description": "Medium humanoid, any alignment (CR 10 (5,900 XP)) — AC 18 (armor), HP 42 (6d8+18), Speed 30ft.. Firewall 18.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Legion\n> *Medium humanoid, any alignment*\n> ___\n> - **Armor Class** 18 (armor)\n> - **Hit Points** 42 (6d8+18)\n> - **Speed** 30ft.\n> - **Firewall Defense** 18\n> ___\n> - **Saving Throws** Str +13, Dex +7, Con +9\n> - **Skills** Athletics +9, Computer Use +10, Engineering\n> - **Damage Immunities** bludgeoning, piercing, and slash-\n> - **Condition Immunities** exhaustion, petrified, poisoned.\n> - **Senses** passive Perception 19\n> - **Languages** any\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Communal Fortress.*** A legion mirror gains a bonus to saving throws versus dive talents equal to the number of mirrors functioning.\n>\n> ***Cybermancy.*** Legion emanates a 50-foot radius of cybermancy centered on it. At the beginning of Legion's turn, each uncon- scious or dead creature (within the past five minutes) with a SEED is restored to half hit points, and is under direct control of Legion for up to one hour. Targets reduced to zero hit points again cannot benefit from cybermancy again.\n>\n> ***Mirror Archetype.*** Legion differs from standard creatures—it consists of five mirrors, each with identical statistics. Each mirror activates on Legion's initiative check, in any order. At the beginning of legion's turn, one mirror is designated the archetype, and may use special abilities. The archetype may be a different mirror each turn. If the archetype is killed, another mirror may still be designated the archetype on legion's next turn. Each mirror has access to the same number of physical attacks.\n>\n> ### Actions\n> Multiattack: This mirror makes one other non-firewall attack plus 1 additional attack if two other mirrors are denied their action (either being unconscious, destroyed, stunned, or otherwise outside of the bat- tle).\n>\n> ***Sistema.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (1d10+5) bludgeoning damage.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +13 to hit, range 100/500 ft., one target. Hit: 11 (1d8+7) piercing dam- age.\n>\n> ***We are Many.*** This Legion mirror gives another mir- ror its bonus action.\n>\n> ### Reactions\n> ***Conjunct Assault.*** If a Legion mirror is hit by any attack, one mirror that was not hit by the attack makes an assault rifle attack against the triggering enemy. Bonus Actions\n>\n> ***Cybernetic Hemorrhage (Recharge 5-6).*** Dive Talent: You must have breached a target's firewall and know its GIA—the target must make a DC19 Wisdom sav- ing throw, taking 24 (7d6) psychic damage on this turn. At the beginning of the target's next turn, it must make an identical saving throw or suffer another hit.\n>\n> ***SEED Reverberation.*** Dive Talent: You must have breached a target's firewall and know its GIA—the target must make a DC19 Wisdom saving throw, be- ing poisoned for 1 minute on a failed save.\n>\n> ***Bilateral Sync.*** Firewall Attack: +13 vs. Firewall, range GIA, one target. Hit: Legion breaches one of the target's firewalls.\n>\n> ***Sensory Coordination.*** Dive Talent: You must have breached a target's firewall and know its GIA—the target must make a DC19 Wisdom saving throw, stunning the target until that mirror's next turn on a failed save."
+      },
+      "reference": "UM5 NeuroSpasta"
+    },
+    {
+      "name": "Conquistador",
+      "description": "Super-Heavy Mecha — AC 19 + Dex (max 2)*, Weight 35,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Conquistador\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 19 + Dex (max 2)*\n> - **Weight** 35,000 lb.\n> ___\n> On the surface, the conquistador appears ordinary. It doesn't boast inbuilt weapons, wheels or multiple limbs. It doesn't even possess a colourful history. It began as a prototypical experiment to test various technologies that would later be implemented in more prominent production models. The conquistador's greatest asset was never isolated into a fancier model-its astounding agility, placing this demigod as one of the fastest exo-suits, period, not just among the demigods. This is emphasized by the conquistador lacking bulky elements, including significant armour or weapon mounts. Ability Scores. Strength: 22; Dexterity: +2 (max 22). Your carrying capacity doubles, and you have Advantage on Strength checks and Strength saving throws. Hit Points. 100 HP; Threshold 50. Melee Attacks. 1d6+6 Bludgeoning ; +1 enhancement bonus (attack/damage); reach 10 feet Size. Huge. Speed. 30 ft...."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Fáfnir",
+      "description": "Super-Heavy Mecha — AC 21, Weight 25,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Fáfnir\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 21\n> - **Weight** 25,000 lb.\n> ___\n> The Fáfnir is a classic bipedal humanoid demigod, a versatile and proven workhorse that has served across countless fronts. As one of the earlier mass-produced models of its class, it lacks the specialized defences of newer designs but more than compensates with a perfect balance of firepower, mobility, and rugged reliability. Its recognizable, headless silhouette has become synonymous with the very concept of a super-heavy mech. Like most in the line, the Fáfnir lacks both a head and the rounded, curved aesthetic of the smaller mechs. It boasts many of the standard features later models would offer, making the multi-purpose Fáfnir a popular option; a few of the wealthiest mercenary companies have also been able to afford one or two. Ability Scores. Strength: 26; Dexterity: +2 (max 22). Your carrying capacity doubles, and you have Advantage on Strength checks and Strength saving..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Jörmungandr",
+      "description": "Super-Heavy Mecha — AC 23, Weight 100,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Jörmungandr\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 23\n> - **Weight** 100,000 lb.\n> ___\n> Although all demigods fall into the same classification, some are larger than others, and Jörmungandr is the biggest of them all. The heaviest and most visually clumsy of the demigods, the Jörmungandr is the most heavily armed, the strongest, and, honestly, the most absurd. An evolution of the smaller Lagarfljótsormur (before it went into production as the Peluda), this mech flaunts more weapon hardpoints than any other, operates with the largest potential crew capacity, and is so large that it has been seen poking over a tree line and stepping over mountains. After decades of short patrols, the Jörmungandr was finally permitted to push beyond, proving shockingly effective. This was intentional, as the mech was purpose-built for long-duration stays from home. It addresses this challenge through significant shielding and the obvious inclusion of a third leg. Unlike the panzer, which..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Locust Recon Mech",
+      "description": "Super-Heavy Mecha — AC 19 + Dex (max 2), Weight 15,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Locust Recon Mech\n> *Super-Heavy Mecha (TL4)*\n> ___\n> - **Armor Class** 19 + Dex (max 2)\n> - **Weight** 15,000 lb.\n> ___\n> What began as a heavy, area-denial multi-ped battletank eventually evolved into a light reconnaissance mech, a somewhat contrary outcome despite the initial design not being altered. As nanocarbon myomer muscle fibres were developed, the locust served as the prototype to demonstrate their effectiveness and was subsequently rushed into production under the assumption that its size and battlefield presence would not be superseded. It would be overtaken by much larger demigods shortly after, and a design intended initially for combat dominance was relegated to scouting and quick-strike sorties thanks to a surprising ground speed and a reliable construction that permitted independence from supply lines. As wars dragged on and wastelands grew in size, locusts proved effective with mercenaries and scavengers, with lifespans extending far beyond the juggernauts which were intended to..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Multi-Ped Tank",
+      "description": "Super-Heavy Mecha — AC 22, Weight 45,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Multi-Ped Tank\n> *Super-Heavy Mecha (TL4)*\n> ___\n> - **Armor Class** 22\n> - **Weight** 45,000 lb.\n> ___\n> Yes, this is a tank, a robotics weapons platform that can also employ artificial intelligence to support supplementary functions. But it's still a tank, classed as a mech rather than a vehicle due to its lack of wheeled propulsion. While this entry can technically encompass several models with four to six legs, the latter is emphasized given its multi-role capability. For a smaller variant, refer to the Rourke. Ability Scores. Strength: 24. Your carrying capacity doubles, and you have Advantage on Strength checks and Strength saving throws. Hit Points. 200 HP; Threshold 100. Melee Attacks. 1d10+10 Bludgeoning (stomp). Power. 11-hour rechargeable power plant. Size. Huge Speed. 20 feet. You cannot take the Dash action. Resistances. Damage Resistance (Heavy). AI. The MPT benefits from an advanced artificial intelligence system that can operate other systems as a pilot (the maximum pilot..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Panzer",
+      "description": "Super-Heavy Mecha — AC 22, Weight 35,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Panzer\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 22\n> - **Weight** 35,000 lb.\n> ___\n> The Panzer defies the standard humanoid demigod form, instead taking the form of a massive, quadrupedal mobile stronghold. It is a weapon of area denial and immense firepower, designed to secure a position and become an immovable object on the battlefield. Numerous side-mounted weapon hardpoints compensate for its lack of arms, and its cavernous interior can serve as a temporary shelter and command post, making it a bastion of stability in the chaos of war. Inside, there's space for passengers, including sleeping pods. While too cramped to be considered an extended transport vehicle, it can be used as a temporary shelter in desperate situations. The panzer is not designed for mobility or agility. Its top speed is slow, and it cannot maneuver quickly on the battlefield. It has a singular purpose: to secure and defend any territory it occupies. Once the panzer is deployed, it becomes a..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Orbital Frame",
+      "description": "Super-Heavy Mecha — AC 16 + Dex, Weight 15,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Orbital Frame\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 16 + Dex\n> - **Weight** 15,000 lb.\n> ___\n> A high-frequency-blade-wielding mech, the Orbital Frame is a blur of high-speed motion. It specializes in close-quarters combat, able to manipulate space and sub-atomic particles for devastating effects. Ability Scores. Strength: 22; Dexterity: +6 (max 26). Your carrying capacity doubles. Hit Points. 160 HP; Threshold 40. Melee Attacks. HF Blades: 2d8+16 Slashing; AP+ property; ; +1 enhancement bonus (attack/damage); reach 10 feet Size. Huge. Speed. 40 feet. Fly 80 ft. (hover). Resistances. Damage Resistance (Heavy). Zero Shift. As a Bonus Action, you can teleport to an unoccupied space you can see within 120 feet. Attacks made after teleporting this way have Advantage until the end of your turn. Vector Trap. As an Action, you can target a Huge or smaller creature within 60 feet. The target must make a Dexterity saving throw (DC 18). On a failed save, the target is trapped in a..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Peluda",
+      "description": "Super-Heavy Mecha — AC 22, Weight 50,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Peluda\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 22\n> - **Weight** 50,000 lb.\n> ___\n> Its original internal designation was the Lagarfljótsormur, but this proved obviously unpopular when it began being marketed to the outside, so it was renamed the Peluda. Among outsiders, it is often referred to just as the Rifleman, given its prominent characteristic. Unlike many other mechs, while the Peluda possesses arms, it doesn't have hands, replaced with various weapon mounts. It offsets this deficiency with various active denial systems and non-lethal radial abilities, some of which border on the supernatural, showcasing how deceptively advanced these mechs are. Ability Scores. Strength: 22; Dexterity +2 (max 22). You have Advantage on Strength checks and Strength saving throws (even though you have no hands). Hit Points. 160 HP; Threshold 80. Melee Attacks. 1d10+10 Bludgeoning (stomp). Power. 11-hour rechargeable power plant. Size. Huge Speed. 25 feet. Resistances. Damage..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Rex Nuclear Weapons Platform",
+      "description": "Super-Heavy Mecha — AC 22, Weight 55,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rex Nuclear Weapons Platform\n> *Super-Heavy Mecha (TL4)*\n> ___\n> - **Armor Class** 22\n> - **Weight** 55,000 lb.\n> ___\n> A walking nuclear launch platform designed for first-strike capability. Rex is a stealth weapon, meant to move undetected and deliver a nuclear payload from any terrain. Its railgun can achieve tactical nuclear strike capability without a ballistic trajectory. Ability Scores. Strength: 26; Dexterity: +0 (max 20). Your carrying capacity is tripled. Hit Points. 240 HP; Threshold 120. Melee Attacks. Stomp: 2d6+12 Bludgeoning. Size. Gargantuan. Speed. 30 feet. Resistances. Damage Resistance (Heavy); Immunity to Radiant damage. Radar Stealth. You are invisible to radar and other long-range sensor-based detection methods. Railgun. As an action, you can fire a depleted uranium shell at a target you can see within 2 miles. The attack automatically hits, dealing 4d12+48 Piercing damage. If you load a nuclear warhead(rare and expensive), the attack deals 6d12+72 Radiant damage in a 300-foot..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "RX-78-2",
+      "description": "Super-Heavy Mecha — AC 21, Weight 35,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## RX-78-2\n> *Super-Heavy Mecha (TL4)*\n> ___\n> - **Armor Class** 21\n> - **Weight** 35,000 lb.\n> ___\n> Pilotable super-heavy combat mecha."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Tiamat",
+      "description": "Super-Heavy Mecha — AC 21, Weight 30,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Tiamat\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 21\n> - **Weight** 30,000 lb.\n> ___\n> The Tiamat is a brutalist masterpiece of battlefield salvage and reverse-engineering. Featuring a bulky, top-heavy torso mounted on powerful, often scavenged, robotic legs, the Tiamat initially emerged from mercenary workshops and industrial conglomerates attempting to replicate superior technology. It has proven itself as a brutally effective and surprisingly reliable weapons platform, its intimidating presence belying its rough-hewn origins. Ability Scores. Strength: 26; Dexterity +2 (max 22). Your carrying capacity doubles, and you have Advantage on Strength checks and Strength saving throws. Hit Points. 150 HP; Threshold 40. Melee Attacks. 1d8+8 Bludgeoning; +2 enhancement bonus (attack/damage); reach 10 ft. Power. 11-hour rechargeable power plant. Size. Huge Speed. 35 feet. Resistances. Damage Resistance (Heavy). Charge. If you move at least 10 feet in a straight line..."
+      },
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Unit One",
+      "description": "Super-Heavy Mecha — AC 20 + Dex (max 2), Weight 20,000 lb..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Unit One\n> *Super-Heavy Mecha (TL5)*\n> ___\n> - **Armor Class** 20 + Dex (max 2)\n> - **Weight** 20,000 lb.\n> ___\n> A biological cyborg encased in armoured plating, the Unit One is less a machine and more a captured god forced into a humanoid shape. It moves with an unnerving, organic fluidity and possesses a terrifying capacity for berserk rage when its pilot is threatened. Ability Scores. Strength: 28; Dexterity: +4 (max 24). Your carrying capacity is tripled. Hit Points. 280 HP; Threshold 50. Melee Attacks. 2d6+12 Bludgeoning (slam); +2 enhancement bonus (attack/damage); reach 10 feet Size. Huge. Speed. 50 feet. Resistances. Damage Resistance (Heavy); Resistance to Psychic and Necrotic damage. Terror Field. As a Reaction, when you would take damage, you can create a Terror Field, granting you immunity to all damage until the start of your next turn. Once you use this feature, you cannot use it again until you recharge it as part of a Long Rest. Berserker Mode. If reduced below 100 HP, Unit One..."
+      },
+      "reference": "UM5 Armoury"
     }
   ]
 }

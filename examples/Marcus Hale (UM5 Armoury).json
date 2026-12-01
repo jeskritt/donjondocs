@@ -1,0 +1,451 @@
+{
+  "version": 7,
+  "exported_at": "2026-12-01T14:00:00+00:00",
+  "name": "Marcus Hale",
+  "style": "Ultramodern 5e",
+  "character_data": {
+    "owner_id": "example-um5-armoury-owner",
+    "style": "Ultramodern 5e",
+    "name": "Marcus Hale",
+    "race": {
+      "ancestry": "Human",
+      "culture": "Modern",
+      "lineage": null
+    },
+    "background": "Veteran",
+    "destiny": {
+      "name": "",
+      "src_inspiration": "",
+      "inspiration_feat": "",
+      "fullfillment": ""
+    },
+    "prof_bonus": 3,
+    "ac": {
+      "base": 10,
+      "misc": 0
+    },
+    "initiative": {
+      "base": 0,
+      "misc": 1
+    },
+    "inspiration": true,
+    "conditions": [],
+    "speed": 30,
+    "size": "Medium",
+    "proficiency": {
+      "weapon": [
+        "simple weapons",
+        "one-handed small arms",
+        "two-handed small arms",
+        "heavy weapons",
+        "super heavy weapons"
+      ],
+      "armor": [
+        "All armor",
+        "shields",
+        "helmets"
+      ],
+      "language": [
+        "English",
+        "Spanish"
+      ],
+      "instrument": [],
+      "tool": [
+        "Ground vehicles",
+        "Aircraft"
+      ],
+      "game": []
+    },
+    "experience_points": 6500,
+    "classes": [
+      {
+        "name": "Grounder",
+        "archetype": "Infantry Support",
+        "level": 5,
+        "hit_dice": "d10",
+        "hit_dice_current": 5,
+        "hit_dice_max": 5,
+        "saving_throw_grants": [
+          "STR",
+          "DEX"
+        ],
+        "proficiency_grants": {
+          "weapon": [
+            "simple weapons",
+            "one-handed small arms",
+            "two-handed small arms",
+            "heavy weapons",
+            "super heavy weapons"
+          ],
+          "armor": [
+            "All armor",
+            "shields"
+          ]
+        }
+      }
+    ],
+    "character_class": "Grounder",
+    "level": 5,
+    "hp_current": 54,
+    "hp_max": 54,
+    "hp_temp": 0,
+    "exhaustion": 0,
+    "strife": 0,
+    "death_save_successes": 0,
+    "death_save_failures": 0,
+    "resistances": "Damage Resistance (Light) via KDH Magnum TAC-1",
+    "immunities": "",
+    "vulnerabilities": "",
+    "str_score": { "base": 15, "racial": 1, "level": 0, "misc": 0 },
+    "dex_score": { "base": 14, "racial": 0, "level": 2, "misc": 0 },
+    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "int_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
+    "wis_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
+    "cha_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "vigor_enabled": false,
+    "saving_throws": [
+      { "attribute": "STR", "proficiency": 2, "misc": 0 },
+      { "attribute": "DEX", "proficiency": 2, "misc": 0 },
+      { "attribute": "CON", "proficiency": 0, "misc": 0 },
+      { "attribute": "INT", "proficiency": 0, "misc": 0 },
+      { "attribute": "WIS", "proficiency": 0, "misc": 0 },
+      { "attribute": "CHA", "proficiency": 0, "misc": 0 }
+    ],
+    "skills": [
+      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Animal Handling", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Arcana", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Athletics", "attribute": "STR", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Computer Use", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Deception", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Demolitions", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Breaching charges" },
+      { "name": "Engineering", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Modular weapon field-swaps" },
+      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Insight", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Intimidation", "attribute": "CHA", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Investigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Medicine", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Nature", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Perception", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Performance", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Persuasion", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Sciences", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Survival", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null }
+    ],
+    "abilities": [
+      {
+        "name": "Extra Attack",
+        "source": "Class",
+        "description": "Attack twice, instead of once, whenever you take the Attack action on your turn.",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Second Wind",
+        "source": "Class",
+        "description": "Bonus action to regain 1d10 + 5 (Grounder level) HP. Recharges on a short or long rest.",
+        "sub_abilities": [],
+        "tracker": { "name": "", "current": 1, "maximum": 1, "reset_on": "short" }
+      },
+      {
+        "name": "Action Surge",
+        "source": "Class",
+        "description": "Take one additional action on your turn. Recharges on a short or long rest.",
+        "sub_abilities": [],
+        "tracker": { "name": "", "current": 1, "maximum": 1, "reset_on": "short" }
+      },
+      {
+        "name": "Speedboost & Pain Shield (Neural Implants)",
+        "source": "Cybernetic",
+        "description": "+1 Initiative (Speedboost), +10 maximum HP and recover from Stunned at the end of your next turn (Pain Shield).",
+        "sub_abilities": [],
+        "tracker": null
+      }
+    ],
+    "actions": [
+      {
+        "name": "Heckler & Koch HK433",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 1,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "1d6+3 piercing",
+        "range": "240/960 ft. (Holo Sight)",
+        "notes": "Auto (1d8), Mag+ (30), Suppressed (-5 acoustic DC) | Mastery: Vex"
+      },
+      {
+        "name": "Glock 19",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "1d6+3 piercing",
+        "range": "70/280 ft.",
+        "notes": "Light, Mag+ (15) | Mastery: Slow"
+      },
+      {
+        "name": "ZIG-9 Modular Breacher (Ultrasound Beam)",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": false,
+        "show_attack_dc": true,
+        "damage": "1d8 thunder (Con save, Deafened 1 rd)",
+        "range": "20-ft. line",
+        "notes": "DC 14 Con save (half on pass); Volt Core, Acoustic Driver + Accelerator Index"
+      },
+      {
+        "name": "Bone Knife (Desert Power)",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "1d6+3 piercing/slashing",
+        "range": "5 ft. (20/60 thrown)",
+        "notes": "Finesse, Light, Thrown, Adamantine"
+      }
+    ],
+    "magic_resources": [],
+    "spells": [],
+    "combat_maneuvers": [],
+    "known_traditions": "",
+    "exertion_current": 0,
+    "exertion_max": 0,
+    "maneuvers_known": 0,
+    "max_degree": 0,
+    "maneuver_attack_misc": 0,
+    "maneuver_dc_misc": 0,
+    "inventory": [
+      {
+        "item_type": "weapon",
+        "name": "Heckler & Koch HK433",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Primary TL2 modular assault rifle fitted with **Sight, Holo (S)** (+1 hit w/ 20 ft. move, x2 range) and **Suppressor (B)** (-5 acoustic DC).",
+        "damage": "1d6",
+        "damage_type": "piercing",
+        "weapon_range": "120/480",
+        "weight": "7.5 lb.",
+        "value": "$1,500",
+        "item_notes": "TL2 Auto (1d8), Mag+ (30 rounds), Mod(B/M/S/U) | Mastery: Vex",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "weapon",
+        "name": "Glock 19",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Reliable compact sidearm carried in KDH Magnum TAC-1 integrated holster.",
+        "damage": "1d6",
+        "damage_type": "piercing",
+        "weapon_range": "70/280",
+        "weight": "1.5 lb.",
+        "value": "$500",
+        "item_notes": "TL2 Light, Mag+ (15 rounds), Mod(S/U) | Mastery: Slow",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "weapon",
+        "name": "(Uncommon) ZIG-9 Light Frame (Modular)",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "### Modular Weapon Build\n- **Frame:** (Uncommon) ZIG-9 Light Frame (1H) — *Slots: 1 Driver, 1 Upgrade, 2 Attachments, 1 Processor*\n- **Power Core:** Volt (V) Core\n- **Driver:** (Common) SIE-862 Acoustic Driver (base `1d6`, Sonic)\n- **Index & Expression:** (Common) TELOS-1 Accelerator → **Ultrasound Beam** (`+1` die step → `1d8` thunder, 20-ft. line, DC 14 Con save or Deafened 1 round)\n- **Processors (1/1):** (Uncommon) Reload Chip (1 free core swap / long rest)\n- **Upgrades / Attachments:** Foregrip, Tactical Sling\n- **Enhancement Value:** `4` (Uncommon Frame 2 + Common Driver 1 + Common Index 1)",
+        "damage": "1d8",
+        "damage_type": "thunder",
+        "weapon_range": "20-ft. line",
+        "weight": "3.5 lb.",
+        "value": "$1,500",
+        "item_notes": "TL4+ Modular 1H | Sonic, Con save DC 14",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "weapon",
+        "name": "Bone Knife",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Dense desert-forged close-quarters blade treated as adamantine (UM5 Desert Power).",
+        "damage": "1d6",
+        "damage_type": "piercing/slashing",
+        "weapon_range": "20/60",
+        "weight": "1 lb.",
+        "value": "—",
+        "item_notes": "Finesse, light, thrown (20/60), adamantine",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "armor",
+        "name": "KDH Magnum TAC-1",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Lightweight tactical plate carrier with integrated concealed holsters for two 1H small arms and 2 handcuff pockets. **Resistances:** Damage Resistance (Light).",
+        "armor_class": "16",
+        "base_ac": 16,
+        "dex_cap": 2,
+        "is_shield": false,
+        "weight": "18 lb.",
+        "value": "$1,200",
+        "item_notes": "TL2 Medium | DR (Light)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "armor",
+        "name": "Ballistics Mask/Helmet",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Ballistic facial mask and tactical helmet providing +1 AC.",
+        "armor_class": "+1",
+        "base_ac": 1,
+        "dex_cap": null,
+        "is_shield": true,
+        "weight": "2 lb.",
+        "value": "$500",
+        "item_notes": "TL1 Helmet (+1 AC)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Sight, Holo (S)",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Mounted on HK433. Spend 20 ft. movement for +1 attack roll within 120 ft. on first attack; doubles normal and long range. B-Cell (6 months).",
+        "weight": "0.5 lb.",
+        "value": "$1,000",
+        "item_notes": "Weapon Mod (TL3, Scope slot)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Suppressor (B)",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Mounted on HK433 barrel. Reduces weapon acoustic volume by one step (-5 detection DC).",
+        "weight": "2 lb.",
+        "value": "$500",
+        "item_notes": "Weapon Mod (TL2, Barrel slot)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Speedboost",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Neural reflex accelerator granting +1 Initiative.",
+        "weight": "—",
+        "value": "$1,500",
+        "item_notes": "Cybernetic (Neural Implant) | +1 Initiative",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Pain Shield",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Neural dampener granting +10 maximum HP and automatic recovery from Stunned at the end of your next turn.",
+        "weight": "—",
+        "value": "$1,000",
+        "item_notes": "Cybernetic (Neural Implant) | +10 HP, stun recovery",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Security Floater",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Silent compact disc-shaped recon drone (AC 15, 10 HP, fly 30 ft., 1,000 ft. live feed). M-Cell (6 hours).",
+        "weight": "4 lb.",
+        "value": "$1,500",
+        "item_notes": "Drone (TL3, AC 15, HP 10) — linked in Allies & Stat Blocks",
+        "ally_id": "ally-floater",
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Polaris RZR XP 1000",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "High-performance off-road side-by-side ATV with Roll Cage (3/4 cover for occupants).",
+        "weight": "—",
+        "value": "$22,000",
+        "item_notes": "Vehicle (Cap 2, AC 14, HP 65, Speed 80 ft.) — linked in Allies & Stat Blocks",
+        "ally_id": "ally-polaris",
+        "is_custom": false
+      }
+    ],
+    "currency": {
+      "$": 2450
+    },
+    "attunement_bonus": 0,
+    "weapon_mastery_limit": null,
+    "personality": "Methodical, dry-humored, checks sightlines before sitting down in any diner.",
+    "ideals": "Preparation keeps the squad breathing when intel goes sideways.",
+    "bonds": "Still owes his old recon chief a clean extraction after the border blackout.",
+    "flaws": "Tinkers obsessively with weapon optics and modular cores during downtime.",
+    "appearance": "Weathered tactical jacket over a KDH Magnum TAC-1 plate carrier, matte ballistic helmet clipped to his pack, scar along his left jaw.",
+    "backstory": "Former expeditionary infantry specialist turned independent security contractor. Marcus pairs field-proven TL2 rifles with experimental TL4 modular breachers and autonomous recon drones.",
+    "age": "34",
+    "gender": "Male",
+    "height": "6'0\"",
+    "weight": "195 lb",
+    "eyes": "Hazel",
+    "hair": "Short dark brown",
+    "skin": "Olive",
+    "alignment": "Neutral Good",
+    "title": "Expeditionary Tactical Specialist",
+    "deity": ""
+  },
+  "allies": [
+    {
+      "name": "Security Floater",
+      "ally_type": "Drone",
+      "body_md": "___\n> ## Security Floater\n> *Tiny/Small drone (TL3 — UM5 Armoury)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 10\n> - **Speed** 30 ft. (fly)\n> ___\n> ***Quiet Recon.*** Silent compact disc-shaped drone with wide-angle camera streaming live video/audio to a linked receiver within 1,000 ft. Can patrol a pre-programmed route or track a signal.\n>\n> ***Power.*** M-Cell; 6 hours; Rechargeable/Replaceable."
+    },
+    {
+      "name": "Polaris RZR XP 1000",
+      "ally_type": "Vehicle",
+      "body_md": "___\n> ## Polaris RZR XP 1000\n> *Large vehicle (Civilian Ground Vehicles — TL2)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 65\n> - **Speed** 80 ft.\n> - **Capacity** 2 | **Cargo** 300 lb. | **Power** Petrol\n> ___\n> ***Roll Cage.*** Occupants are Exposed but gain three-quarters cover against incoming attacks.\n>\n> ***All-Terrain.*** High-travel suspension built to conquer dunes, gravel, and rough backcountry trails."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Armoury Loadout & Modular Build",
+      "body_md": "## Combat Math\n- **AC 19:** KDH Magnum TAC-1 (`16 + 2 DEX cap`) + Ballistics Mask/Helmet (`+1`).\n- **HP 54:** Base Level 5 Grounder (`44`) + Pain Shield implant (`+10`).\n- **Primary Rifle:** HK433 (`1d6+3`, Vex mastery) with Holo Sight (`+1` hit w/ 20 ft. move, `240/960` range) and Suppressor (`-5` acoustic DC).\n- **Modular Breacher (`ZIG-9`):** Swap the Acoustic Driver for a Flechette or Ion Driver during a short rest with an Engineering kit to change damage profile without carrying a second rifle."
+    },
+    {
+      "title": "Field SOP & Ammo Log",
+      "body_md": "## Carried Munitions\n- **5.56mm (HK433):** 4 × 30-round Mag+ magazines (`120` rounds).\n- **9mm (Glock 19):** 3 × 15-round Mag+ magazines (`45` rounds).\n- **Volt Cores (ZIG-9):** 2 charged cores + 1 spare M-Cell for the Security Floater."
+    }
+  ]
+}

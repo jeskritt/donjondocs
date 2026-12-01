@@ -99,6 +99,8 @@ Open **http://localhost:8080** in your browser and sign in!
 > **Want to see populated sheets right away?**
 > Go to **Characters → Import** and upload one of the sample sheets in `examples/`:
 > - `examples/Torak Vermil.json` (Level Up: Advanced 5e — Level 5 Fighter)
+> - `examples/Marcus Hale (UM5 Armoury).json` (Ultramodern5 — Level 5 Grounder w/ Armoury gear, Modular Weapon & drone/vehicle)
+> - `examples/Nadia Chen (UM5 Freediver).json` (Ultramodern5 / NeuroSpasta — Level 5 Freediver w/ Dive Talents, Programs, SEED & Buzz-Bot)
 > - `examples/Vex Takahashi (GeneFunk).json` (GeneFunk 2090 — Level 5 Codehacker)
 > - `examples/Sora Vance (Carbon 2185).json` (Carbon 2185 — Level 5 Hacker / Robomancer)
 > - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0 — Combat Decker)
@@ -146,7 +148,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 - **D&D 5e (2024 & 2014)** — pick **2024 Rules (SRD 5.2)** or **2014 Rules (SRD 5.1)** right in the New Character dialog. 2024 sheets include **Weapon Mastery** tracking (`Ma` toggle column, class-scaled `Masteries X / Y` counter, Mastery badges with hover rule tooltips), `Species` labels, updated 2024 tools/gear/mounts/vehicles, and revised SRD 5.2 spells & animal stat blocks.
 - **Level Up: Advanced 5e (A5e)** — tactical 5e with Strife, Fatigue, Combat Maneuvers, and Exertion.
 - **Shadowdark RPG** — minimalist OSR layout with proficiency bonus hidden and single-currency GP tracking.
-- **Ultramodern5 (UM5)** — sci-fi/modern 5e with dollar-priced gear, optional **7th "Vigor" attribute** (auto-enabled by Vigor casters like the Magus), and Vigor-powered **DARK** magic (vessel/river/VR pool).
+- **Ultramodern5 (UM5)** — sci-fi/modern 5e with dollar-priced gear across *REDUX 1.2*, *UM5-Armoury* (weapons with 2024 Mastery, Modular Weapon Markdown templates, armour/mechs, cybernetics, drones, and vehicles), *Desert Power*, and *NeuroSpasta* (*Freediver* class, Dive Talents, Programs, SEEDs/Firewalls, and robotics), plus the optional **7th "Vigor" attribute** (auto-enabled by Vigor casters like the Magus) and Vigor-powered **DARK** magic (vessel/river/VR pool).
 - **Voidrunner** — sci-fi expansion of Level Up: A5e with psionic classes, credits (`cr`), futuristic gear/cyberware/vehicles, Strife/maneuvers, and a dedicated **Psionics** power pool.
 - **GeneFunk 2090** — biopunk/cyberpunk 5e (Core Rulebook + *Shadows of Korea* Part 5, OGL 1.0a) with `Genome` labels, 20 custom skills (`Computers`, `Drive`, `Streetwise`, sciences), Satoshi (`シ`) currency, metric movement (`9 m`), automatic **Damage Reduction (DR)** (equipped armor vs non-stacking Dermal Weave + misc), toggleable **Extra Senses**, a dedicated **Upgrades** tab (`Bioware` / `Cybernetic` / `Daemon`, `X / 8` cap with cosmetic exemption), **Hacking** slots & 165 Level 1–5 hacks, **Cadre & Mosaic Score**, plus Daemon AI, Bot, Vehicle, and Bioengineered Bestiary stat blocks.
 

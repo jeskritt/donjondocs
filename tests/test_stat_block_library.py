@@ -284,3 +284,65 @@ async def test_sora_carbon_example_imports_with_linked_hoverbike_dr_and_blood_to
     assert vd["details"]["street_influence"] == 6
     assert vd["details"]["corporate_influence"] == 2
     assert vd["details"]["vice"] == "Arcade Stim-Sims"
+
+
+async def test_um5_armoury_and_freediver_examples_import_cleanly(db_session, test_user):
+    from app.builders import get_builder
+    from app.schemas.registry import parse_character
+
+    owner_ctx = UserContext.from_user(test_user)
+
+    # 1. Armoury-equipped Level 5 Grounder (Marcus Hale)
+    marcus_path = REPO_ROOT / "examples" / "Marcus Hale (UM5 Armoury).json"
+    m_env = json.loads(marcus_path.read_text(encoding="utf-8"))
+    m_rec = await import_character(
+        db_session,
+        name=m_env["name"],
+        style=SheetStyle(m_env["style"]),
+        character_data=m_env["character_data"],
+        current_user=owner_ctx,
+        version=m_env["version"],
+        allies=m_env.get("allies"),
+        notes=m_env.get("notes"),
+    )
+    m_allies = await list_allies(db_session, m_rec.id, owner_ctx)
+    assert len(m_allies) == 2
+    floater_ally = next(a for a in m_allies if a.name == "Security Floater")
+    polaris_ally = next(a for a in m_allies if a.name == "Polaris RZR XP 1000")
+    assert floater_ally.ally_type == "Drone"
+    assert polaris_ally.ally_type == "Vehicle"
+    polaris_item = next(it for it in m_rec.character_data["inventory"] if it["name"] == "Polaris RZR XP 1000")
+    assert polaris_item["ally_id"] == polaris_ally.id
+    modular_wpn = next(it for it in m_rec.character_data["inventory"] if "ZIG-9" in it["name"])
+    assert "### Modular Weapon Build" in modular_wpn["notes"]
+
+    m_vd = get_builder(parse_character(m_rec.style, m_rec.character_data)).build()
+    assert m_vd["top_bar"]["level"] == 5
+    # KDH Magnum TAC-1 (16 + 2 DEX cap) + Ballistics Mask/Helmet (+1) = AC 19
+    assert m_vd["top_bar"]["ac"] == 19
+    assert m_vd["top_bar"]["hp_max"] == 54
+
+    # 2. NeuroSpasta Level 5 Freediver (Nadia Chen)
+    nadia_path = REPO_ROOT / "examples" / "Nadia Chen (UM5 Freediver).json"
+    n_env = json.loads(nadia_path.read_text(encoding="utf-8"))
+    n_rec = await import_character(
+        db_session,
+        name=n_env["name"],
+        style=SheetStyle(n_env["style"]),
+        character_data=n_env["character_data"],
+        current_user=owner_ctx,
+        version=n_env["version"],
+        allies=n_env.get("allies"),
+        notes=n_env.get("notes"),
+    )
+    n_allies = await list_allies(db_session, n_rec.id, owner_ctx)
+    assert len(n_allies) == 1
+    assert n_allies[0].name == "Buzz-Bot"
+    assert n_allies[0].ally_type == "Drone"
+
+    n_vd = get_builder(parse_character(n_rec.style, n_rec.character_data)).build()
+    assert n_vd["top_bar"]["level"] == 5
+    # Desert Suit (12 + 2 DEX) + Exposed But Not Defenseless (+2 ac.misc) = AC 16
+    assert n_vd["top_bar"]["ac"] == 16
+    assert n_vd["top_bar"]["hp_max"] == 32
+    assert any(m["name"] == "Dive Slots" for m in n_vd["magic"]["resources"])
