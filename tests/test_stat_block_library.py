@@ -198,3 +198,45 @@ async def test_kestrel_example_imports_with_linked_motorcycle_ally(db_session, t
     # Cyberdeck stays inline on Shadow Amps with no Ally link.
     assert amps_by_id["amp-deck"].get("ally_id") is None
     assert "Matrix Damage Monitor:" in amps_by_id["amp-deck"]["body_md"]
+
+
+async def test_vex_genefunk_example_imports_with_linked_motorbike_and_dr(db_session, test_user):
+    from app.builders import get_builder
+    from app.schemas.registry import parse_character
+
+    owner_ctx = UserContext.from_user(test_user)
+    vex_path = REPO_ROOT / "examples" / "Vex Takahashi (GeneFunk).json"
+    envelope = json.loads(vex_path.read_text(encoding="utf-8"))
+
+    rec = await import_character(
+        db_session,
+        name=envelope["name"],
+        style=SheetStyle(envelope["style"]),
+        character_data=envelope["character_data"],
+        current_user=owner_ctx,
+        version=envelope["version"],
+        allies=envelope.get("allies"),
+        notes=envelope.get("notes"),
+    )
+    allies = await list_allies(db_session, rec.id, owner_ctx)
+    assert len(allies) == 2
+    bike_ally = next(a for a in allies if a.name == "Motorbike, Premium")
+    assert bike_ally.ally_type == "Vehicle"
+
+    bike_item = next(
+        it for it in rec.character_data["inventory"] if it["name"] == "Motorbike, Premium"
+    )
+    # Motorbike inventory item automatically relinked to freshly created Vehicle ally UUID.
+    assert bike_item["ally_id"] == bike_ally.id
+
+    schema = parse_character(rec.style, rec.character_data)
+    vd = get_builder(schema).build()
+    # Level 5 Codehacker: AC 13 + 2 DEX = 15; Dermal Weave DR 4 overrides Durile Outfit DR 2.
+    assert vd["top_bar"]["level"] == 5
+    assert vd["top_bar"]["ac"] == 15
+    assert vd["dr_breakdown"]["total"] == 4
+    assert vd["dr_breakdown"]["base_source"] == "Dermal Weave (Hexie)"
+    assert vd["combat"]["extra_senses"] == ["Darkvision", "Macrovision", "Microvision"]
+    assert vd["details"]["cadre"] == "Neon Jackals"
+    assert vd["details"]["mosaic_score"] == 3
+    assert vd["details"]["mosaic_lifestyle"] == "Middle Class"

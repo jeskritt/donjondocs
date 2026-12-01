@@ -98,8 +98,9 @@ Open **http://localhost:8080** in your browser and sign in!
 
 > **Want to see populated sheets right away?**
 > Go to **Characters → Import** and upload one of the sample sheets in `examples/`:
-> - `examples/Torak Vermil.json` (Level Up: Advanced 5e)
-> - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0)
+> - `examples/Torak Vermil.json` (Level Up: Advanced 5e — Level 5 Fighter)
+> - `examples/Vex Takahashi (GeneFunk).json` (GeneFunk 2090 — Level 5 Codehacker)
+> - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0 — Combat Decker)
 
 ### Sharing on Wi-Fi for table play (LAN)
 

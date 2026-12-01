@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from playwright.sync_api import Page, expect
 
@@ -13,6 +14,9 @@ from tests.e2e.helpers import (
     select_quasar_option,
     sheet_card,
 )
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+VEX_EXAMPLE_JSON = REPO_ROOT / "examples" / "Vex Takahashi (GeneFunk).json"
 
 
 def test_genefunk_2090_full_sheet_flow(
@@ -178,3 +182,59 @@ def test_genefunk_2090_full_sheet_flow(
     row = authed_page.locator("tr", has_text="Sora K.").first
     expect(row).to_be_visible()
     expect(row.get_by_text("GeneFunk 2090")).to_be_visible()
+
+
+def test_import_genefunk_level5_example_character(
+    authed_page: Page, e2e_server: dict[str, str]
+) -> None:
+    """Import examples/Vex Takahashi (GeneFunk).json via /characters and verify
+    the Level 5 Codehacker sheet renders DR, Extra Senses, Upgrades (4 / 8 + Exempt),
+    Hacking L1-L2 slots & Hacks, Cadre/Mosaic, and linked Motorbike Stat Block jump.
+    """
+    base = e2e_server["base_url"]
+    authed_page.goto(f"{base}/characters")
+    expect(authed_page.get_by_text("My Characters")).to_be_visible()
+
+    authed_page.get_by_role("button", name="Import", exact=True).click()
+    imp_dlg = active_dialog(authed_page)
+    imp_dlg.locator("input[type='file']").set_input_files(str(VEX_EXAMPLE_JSON))
+    expect(imp_dlg).to_be_hidden()
+
+    table = authed_page.locator("table").first
+    expect(table.get_by_text("Vex Takahashi").first).to_be_visible()
+    table.locator("tbody tr", has_text="Vex Takahashi").first.click()
+
+    expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+"))
+    expect(authed_page.get_by_text("Vex Takahashi").first).to_be_visible()
+
+    # Defenses: AC 15, Dermal Weave DR 4, 9 m speed, and Extra Senses from Cyberoptics.
+    def_card = sheet_card(authed_page, "Defenses")
+    expect(def_card.get_by_text("DR: 4 (Dermal Weave (Hexie))")).to_be_visible()
+    expect(def_card.get_by_text("9 m")).to_be_visible()
+    expect(def_card.get_by_text("Darkvision, Macrovision, Microvision")).to_be_visible()
+
+    # Equipment: Upgrades 4 / 8 (Cosmetic Alteration exempt), Satoshi currency, linked Motorbike.
+    eq_card = sheet_card(authed_page, "Equipment")
+    expect(eq_card.get_by_text("Upgrades 4 / 8")).to_be_visible()
+    eq_card.get_by_role("tab", name="Upgrades", exact=True).click()
+    expect(eq_card.get_by_text("Cyberoptics (Vitruvian)", exact=True)).to_be_visible()
+    expect(eq_card.get_by_text("Cosmetic Alteration", exact=True)).to_be_visible()
+    expect(eq_card.get_by_text("Exempt", exact=True)).to_be_visible()
+
+    # Linked Motorbike Stat Block button jumps straight to Allies & Stat Blocks.
+    eq_card.get_by_role("tab", name="Items", exact=True).click()
+    expect(eq_card.get_by_text("Motorbike, Premium", exact=True)).to_be_visible()
+    eq_card.get_by_role("button", name="Stat Block").first.click()
+    expect(authed_page.get_by_text("Open Seating.")).to_be_visible()
+
+    # Character tab: Hacking L1-L2 slots + Hacks & Description Cadre/Mosaic.
+    authed_page.get_by_role("tab", name="Character", exact=True).click()
+    expect(authed_page.locator(".q-transition--slide-left-leave-active")).to_have_count(0)
+    feat_card = sheet_card(authed_page, "Abilities, Hacking & Features")
+    feat_card.get_by_role("tab", name="Hacking", exact=True).click()
+    expect(feat_card.get_by_text("Codehacker Slots (Hacking)")).to_be_visible()
+    expect(feat_card.get_by_text("Disable Vehicle", exact=True)).to_be_visible()
+
+    desc_card = sheet_card(authed_page, "Description")
+    expect(desc_card.get_by_text("Neon Jackals", exact=True)).to_be_visible()
+    expect(desc_card.get_by_text("3 (Middle Class)", exact=True)).to_be_visible()
