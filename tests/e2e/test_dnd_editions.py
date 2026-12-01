@@ -33,7 +33,7 @@ def test_dnd_2024_edition_flow_weapon_mastery_gear_mounts_and_spells(
     expect(authed_page.get_by_text("Select Game System")).to_be_visible()
 
     # Keep /sheet/new compact at 7 system cards (one unified D&D 5e card + GeneFunk 2090).
-    expect(authed_page.locator(".q-card")).to_have_count(7)
+    expect(authed_page.locator(".q-card")).to_have_count(8)
     authed_page.locator(".q-card", has_text="Dungeons & Dragons 5e").first.click()
 
     dlg = active_dialog(authed_page)

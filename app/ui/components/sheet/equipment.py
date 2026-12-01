@@ -11,6 +11,7 @@ from nicegui import ui
 import json
 import re
 
+from app.builders.carbon import CARBON_BLOOD_TOX_BY_TIER, CARBON_BODY_SLOTS, parse_carbon_dr_from_notes
 from app.builders.genefunk import parse_dr_from_notes
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.rule_systems import SheetStyle
@@ -69,16 +70,42 @@ def _strip_mastery_from_notes(item_notes: str | None) -> str:
     return cleaned
 
 
-_UPGRADE_ITEM_TYPES = frozenset({"Bioware Upgrade", "Cybernetic Upgrade", "Daemon Upgrade"})
+_UPGRADE_ITEM_TYPES = frozenset({
+    "Bioware Upgrade",
+    "Cybernetic Upgrade",
+    "Daemon Upgrade",
+    "Tier 0 Augmentation",
+    "Tier 1 Augmentation",
+    "Tier 2 Augmentation",
+    "Tier 3 Augmentation",
+    "Tier 4 Augmentation",
+    "Tier 5 Augmentation",
+})
 _UPGRADE_CATEGORY_COLORS: dict[str, str] = {
     "Bioware": "green-7",
     "Cybernetic": "cyan-7",
     "Daemon": "purple-7",
+    "Neural": "purple-7",
+    "Eyes": "cyan-7",
+    "Torso": "orange-8",
+    "Skin": "teal-7",
+    "Legs": "indigo-7",
+    "Arms (Either)": "amber-8",
+    "Arm (Dominant)": "amber-8",
+    "Arms (Both)": "amber-8",
+    "Right Arm": "amber-8",
+    "Left Arm": "amber-8",
+    "Any": "grey-7",
 }
 
 
+def _is_upgrade_row(row) -> bool:
+    rtype = (getattr(row, "type", None) or "").strip()
+    return rtype in _UPGRADE_ITEM_TYPES or rtype.endswith("Augmentation") or rtype.endswith("Upgrade")
+
+
 def _parse_upgrade_meta(row) -> dict:
-    """Parse structured metadata from a GeneFunk upgrade `GlobalItem` row."""
+    """Parse structured metadata from a GeneFunk upgrade or Carbon 2185 augmentation `GlobalItem` row."""
     meta: dict = {}
     raw = getattr(row, "effects", None)
     if isinstance(raw, str) and raw.strip().startswith("{"):
@@ -90,12 +117,21 @@ def _parse_upgrade_meta(row) -> dict:
             pass
     rtype = (getattr(row, "type", None) or "").strip()
     inferred_cat = rtype.replace(" Upgrade", "").strip() if rtype.endswith("Upgrade") else "Cybernetic"
+    tier = int(meta["tier"]) if meta.get("tier") is not None else None
+    btox = (
+        int(meta["blood_toxicity"])
+        if meta.get("blood_toxicity") is not None
+        else (CARBON_BLOOD_TOX_BY_TIER.get(tier) if tier is not None else None)
+    )
     return {
         "summary": str(meta.get("summary") or (raw if isinstance(raw, str) and not raw.strip().startswith("{") else "") or ""),
         "category": str(meta.get("category") or inferred_cat or "Cybernetic"),
         "brand": str(meta.get("brand") or ""),
         "counts_toward_cap": bool(meta.get("counts_toward_cap", True)),
         "damage_reduction": int(meta["damage_reduction"]) if meta.get("damage_reduction") is not None else None,
+        "tier": tier,
+        "blood_toxicity": btox,
+        "stacks_dr": bool(meta.get("stacks_dr", False)),
     }
 
 
@@ -124,12 +160,17 @@ def _render_equipment(state, char_id, user, _save):
         default_mastery_max = int(style_flags.get("weapon_mastery_default_limit", 0) or 0)
         mastery_max = cs.weapon_mastery_limit if cs.weapon_mastery_limit is not None else default_mastery_max
 
-        # Bioware / Cybernetic / Daemon Upgrades tracking (GeneFunk 2090).
+        # Upgrades (GeneFunk 2090) & Augmentations / Blood Toxicity (Carbon 2185).
         show_upgrades = bool(style_flags.get("show_upgrades", False))
+        use_blood_tox = bool(style_flags.get("use_blood_toxicity", False))
+        upgrade_noun = style_flags.get("upgrade_noun") or "Upgrade"
+        upgrade_tab_label = style_flags.get("upgrade_tab_label") or "Upgrades"
+        shield_noun = style_flags.get("shield_noun") or "Shield"
         show_dr = bool(style_flags.get("show_damage_reduction", False))
         default_upgrade_max = int(style_flags.get("upgrade_default_limit", 8) or 8)
         upgrade_max = cs.upgrade_limit if cs.upgrade_limit is not None else default_upgrade_max
         upgrade_count = sum(1 for u in upgrades if u.equipped and u.counts_toward_upgrades)
+        btox = state["vd"].get("blood_toxicity") or {}
 
         async def _toggle_attuned(v, name, itype):
             updated = []
@@ -173,7 +214,26 @@ def _render_equipment(state, char_id, user, _save):
                                 icon='edit',
                                 on_click=lambda: _open_mastery_limit_dialog(cs, default_mastery_max, _save),
                             ).props('flat round dense size=sm color=amber').tooltip("Edit Weapon Mastery limit")
-                    if show_upgrades:
+                    if show_upgrades and use_blood_tox:
+                        bt_cur = btox.get("current", 0)
+                        bt_lim = btox.get("basic_limit", 2)
+                        bt_status = btox.get("status", "Safe")
+                        bt_color = (
+                            'text-red-400' if bt_status in ("Poisoned & Incapacitated", "Fatal")
+                            else ('text-amber-300' if bt_status == "Poisoned"
+                                  else ('text-orange-400' if bt_cur > 0 else 'text-gray-300'))
+                        )
+                        with ui.row().classes('items-center gap-1'):
+                            ui.label(f"Blood Tox {bt_cur} / {bt_lim}").classes(
+                                f'text-sm font-semibold {bt_color}'
+                            )
+                            if bt_status != "Safe":
+                                ui.badge(bt_status, color="red-8" if bt_status != "Poisoned" else "amber-9").classes('text-xs')
+                            ui.button(
+                                icon='edit',
+                                on_click=lambda: _open_blood_tox_dialog(cs, btox, _save),
+                            ).props('flat round dense size=sm color=orange').tooltip("Edit Blood Toxicity limit bonus (e.g. Lukolite / Lymphomight)")
+                    elif show_upgrades:
                         with ui.row().classes('items-center gap-1'):
                             ui.label(f"Upgrades {upgrade_count} / {upgrade_max}").classes(
                                 'text-sm font-semibold ' +
@@ -203,7 +263,7 @@ def _render_equipment(state, char_id, user, _save):
                 tab_w = ui.tab("Weapons")
                 tab_a = ui.tab("Armor")
                 tab_i = ui.tab("Items")
-                tab_u = ui.tab("Upgrades") if show_upgrades else None
+                tab_u = ui.tab("Upgrades", label=upgrade_tab_label) if show_upgrades else None
 
             with ui.tab_panels(tabs, value=state["equipment_tab"]).classes('w-full').bind_value(state, "equipment_tab").style('max-height: 400px; overflow-y: auto;'):
 
@@ -384,7 +444,7 @@ def _render_equipment(state, char_id, user, _save):
                                 + (["At"] if show_attunement else [])
                                 + ["Name", "AC"]
                                 + (["DR"] if show_dr else [])
-                                + ["Base", "Dex Cap", "Shield?", "Weight", "Qty", ""]
+                                + ["Base", "Dex Cap", f"{shield_noun}?", "Weight", "Qty", ""]
                             )
                             for h in armor_headers:
                                 if h in ("Eq", "At"):
@@ -422,7 +482,7 @@ def _render_equipment(state, char_id, user, _save):
                                     name_lbl = ui.label(a.name).classes('flex-1 text-white text-sm cursor-pointer')
                                     ui.label(a.armor_class or "—").classes('flex-1 text-gray-300 text-sm')
                                     if show_dr:
-                                        a_dr = a.damage_reduction if a.damage_reduction is not None else parse_dr_from_notes(a.item_notes)
+                                        a_dr = a.damage_reduction if a.damage_reduction is not None else parse_carbon_dr_from_notes(a.item_notes)
                                         ui.label(str(a_dr)).classes('w-10 text-center text-lime-300 text-sm font-semibold')
                                     ui.label(str(a.base_ac) if a.base_ac is not None else "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label("∞" if a.dex_cap is None else str(a.dex_cap)).classes('flex-1 text-gray-400 text-sm')
@@ -522,14 +582,24 @@ def _render_equipment(state, char_id, user, _save):
                                   on_click=lambda: _open_custom_dialog(cs, state, user, _save, _section, "item")
                                   ).props('flat dense').classes('text-gray-400')
 
-                # --- Upgrades tab (GeneFunk 2090: Bioware / Cybernetic / Daemon) ---
+                # --- Upgrades / Augmentations tab (GeneFunk 2090 & Carbon 2185) ---
                 if tab_u is not None:
                     with ui.tab_panel(tab_u):
                         if not upgrades:
-                            ui.label("No bioware, cybernetic, or daemon upgrades installed.").classes('text-gray-500 italic text-sm py-1')
+                            empty_msg = (
+                                "No cybernetic augmentations installed."
+                                if use_blood_tox
+                                else "No bioware, cybernetic, or daemon upgrades installed."
+                            )
+                            ui.label(empty_msg).classes('text-gray-500 italic text-sm py-1')
                         else:
                             with ui.row().classes('w-full text-xs text-gray-500 px-1 mb-1 gap-2'):
-                                for h in ["Inst", "Name", "Type", "Brand", "Cost", ""]:
+                                headers = (
+                                    ["Inst", "Name", "Slot", "Tier / Tox", "Cost", ""]
+                                    if use_blood_tox
+                                    else ["Inst", "Name", "Type", "Brand", "Cost", ""]
+                                )
+                                for h in headers:
                                     if h == "Inst":
                                         lbl = ui.label(h).classes('w-8 text-center')
                                         lbl.tooltip("Installed / Active")
@@ -544,20 +614,29 @@ def _render_equipment(state, char_id, user, _save):
                                         ui.checkbox(
                                             value=bool(u.equipped),
                                             on_change=lambda e, n=uname: _toggle_upgrade_installed(e.value, n),
-                                        ).props('color=light-green').classes('w-8').tooltip("Installed")
+                                        ).props('color=orange' if use_blood_tox else 'color=light-green').classes('w-8').tooltip("Installed")
                                         with ui.row().classes('flex-1 items-center gap-1 flex-wrap'):
                                             name_lbl = ui.label(u.name).classes('text-white text-sm cursor-pointer')
-                                            if not u.counts_toward_upgrades:
+                                            if not use_blood_tox and not u.counts_toward_upgrades:
                                                 ui.badge("Exempt", color="grey-7").props('outline').classes('text-xs').tooltip("Does not count toward upgrade cap")
-                                        cat = u.upgrade_category or "Cybernetic"
+                                        cat = u.upgrade_category or ("Neural" if use_blood_tox else "Cybernetic")
                                         with ui.row().classes('flex-1 items-center'):
                                             ui.badge(cat, color=_UPGRADE_CATEGORY_COLORS.get(cat, "indigo-7")).classes('text-xs')
-                                        ui.label(u.upgrade_brand or "—").classes('flex-1 text-gray-300 text-sm')
+                                        if use_blood_tox:
+                                            t_val = u.upgrade_tier if u.upgrade_tier is not None else 0
+                                            tox_val = (
+                                                u.blood_toxicity
+                                                if u.blood_toxicity is not None
+                                                else CARBON_BLOOD_TOX_BY_TIER.get(t_val, 0)
+                                            )
+                                            ui.label(f"T{t_val} • Tox {tox_val}").classes('flex-1 text-gray-300 text-sm')
+                                        else:
+                                            ui.label(u.upgrade_brand or "—").classes('flex-1 text-gray-300 text-sm')
                                         ui.label(u.value or "—").classes('flex-1 text-gray-400 text-sm')
                                         with ui.row().classes('w-16 justify-end gap-0 no-wrap'):
                                             ui.button(
                                                 icon='edit',
-                                                on_click=lambda n=uname: _open_edit_inventory_dialog(cs, _save, _section, n, "upgrade", show_attunement, False, show_dr),
+                                                on_click=lambda n=uname: _open_edit_inventory_dialog(cs, _save, _section, n, "upgrade", show_attunement, False, show_dr, use_blood_tox),
                                             ).props('flat round dense color=primary')
 
                                             async def _rm_u(n=uname):
@@ -566,28 +645,74 @@ def _render_equipment(state, char_id, user, _save):
                                             ui.button(icon='delete', on_click=_rm_u).props('flat round dense color=negative')
                                     desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                                     with desc_row:
-                                        u_pairs = [
-                                            ("Category", u.upgrade_category),
-                                            ("Brand", u.upgrade_brand),
-                                            ("Cost", u.value),
-                                            ("Summary", u.item_notes),
-                                            ("DR", str(u.damage_reduction) if u.damage_reduction else None),
-                                            ("Counts Toward Cap", "Yes" if u.counts_toward_upgrades else "No (Exempt)"),
-                                        ]
+                                        if use_blood_tox:
+                                            t_val = u.upgrade_tier if u.upgrade_tier is not None else 0
+                                            tox_val = (
+                                                u.blood_toxicity
+                                                if u.blood_toxicity is not None
+                                                else CARBON_BLOOD_TOX_BY_TIER.get(t_val, 0)
+                                            )
+                                            u_pairs = [
+                                                ("Body Slot", u.upgrade_category),
+                                                ("Tier", f"Tier {t_val}"),
+                                                ("Blood Toxicity", str(tox_val)),
+                                                ("Manufacturer", u.upgrade_brand),
+                                                ("Cost", u.value),
+                                                ("DR", f"+{u.damage_reduction} (stacks)" if (u.damage_reduction and u.stacks_dr) else (str(u.damage_reduction) if u.damage_reduction else None)),
+                                            ]
+                                        else:
+                                            u_pairs = [
+                                                ("Category", u.upgrade_category),
+                                                ("Brand", u.upgrade_brand),
+                                                ("Cost", u.value),
+                                                ("Summary", u.item_notes),
+                                                ("DR", str(u.damage_reduction) if u.damage_reduction else None),
+                                                ("Counts Toward Cap", "Yes" if u.counts_toward_upgrades else "No (Exempt)"),
+                                            ]
                                         render_detail_pairs(u_pairs)
                                         render_plain_markdown(u.notes)
                                     name_lbl.on('click', lambda dr=desc_row: toggle_element_display(dr))
 
                         with ui.row().classes('gap-2 mt-2'):
-                            ui.button("Add Upgrade from Library", icon='library_add',
+                            ui.button(f"Add {upgrade_noun} from Library", icon='library_add',
                                       on_click=lambda: _open_picker_dialog(cs, state, char_id, user, _save, _section, "upgrade")
-                                      ).props('flat dense').classes('text-lime-400')
-                            ui.button("Add Custom Upgrade", icon='add',
+                                      ).props('flat dense').classes('text-orange-400' if use_blood_tox else 'text-lime-400')
+                            ui.button(f"Add Custom {upgrade_noun}", icon='add',
                                       on_click=lambda: _open_custom_dialog(cs, state, user, _save, _section, "upgrade")
                                       ).props('flat dense').classes('text-gray-400')
 
     _section()
     return _section
+
+
+def _open_blood_tox_dialog(cs, btox: dict, _save):
+    """Edit the per-character Blood Toxicity limit modifier (Carbon 2185; e.g. Lukolite / Lymphomight)."""
+    with ui.dialog() as dlg, ui.card().classes('w-80').style(DIALOG_CARD_STYLE):
+        ui.label("Blood Toxicity Limit").classes('text-lg font-bold text-white mb-1')
+        ui.label(
+            f"Basic limit = max(2, 2 × CON mod). Upper = {btox.get('upper_limit', 4)} (Poisoned & Incapacitated). "
+            "Lukolite adds +2 (CON mod +1); Lymphomight adds +4 (CON mod +2)."
+        ).classes('text-xs text-gray-400 mb-2')
+        misc_in = ui.number(
+            label="Limit misc bonus",
+            value=cs.blood_tox_limit_misc or 0,
+            step=1,
+        ).props('dense outlined').classes('w-full')
+        with ui.row().classes('w-full justify-between items-center mt-2'):
+            async def _reset():
+                await _save({"blood_tox_limit_misc": 0})
+                dlg.close()
+
+            ui.button("Reset", on_click=_reset).props('flat dense').style('color:#94A3B8;')
+            with ui.row().classes('gap-2'):
+                ui.button("Cancel", on_click=dlg.close).props('flat').style('color:#94A3B8;')
+
+                async def _apply():
+                    await _save({"blood_tox_limit_misc": int(misc_in.value or 0)})
+                    dlg.close()
+
+                ui.button("Save", on_click=_apply).props('unelevated color=primary')
+    dlg.open()
 
 
 def _open_upgrade_limit_dialog(cs, default_limit: int, _save):
@@ -685,19 +810,24 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             rows = await list_armor(session, style, owner_id)
         elif item_type == "upgrade":
             all_items = await list_items(session, style, owner_id)
-            rows = [r for r in all_items if (r.type or "") in _UPGRADE_ITEM_TYPES]
+            rows = [r for r in all_items if _is_upgrade_row(r)]
         else:
             all_items = await list_items(session, style, owner_id)
             if state["vd"]["style_flags"].get("show_upgrades"):
-                rows = [r for r in all_items if (r.type or "") not in _UPGRADE_ITEM_TYPES]
+                rows = [r for r in all_items if not _is_upgrade_row(r)]
             else:
                 rows = all_items
 
+    style_flags = state["vd"]["style_flags"]
+    use_blood_tox = bool(style_flags.get("use_blood_toxicity", False))
+    upgrade_noun = style_flags.get("upgrade_noun") or "Upgrade"
+    picker_noun = upgrade_noun if item_type == "upgrade" else item_type.title()
+
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-lg').style(DIALOG_CARD_STYLE):
-        ui.label(f"Add {item_type.title()} from Library").classes('text-lg font-bold mb-2 text-white')
+        ui.label(f"Add {picker_noun} from Library").classes('text-lg font-bold mb-2 text-white')
 
         if not rows:
-            ui.label(f"No {item_type}s found. Run `python -m app.cli.ingest data/` to populate.").classes('text-yellow-400 text-sm')
+            ui.label(f"No {picker_noun.lower()}s found. Run `python -m app.cli.ingest data/` to populate.").classes('text-yellow-400 text-sm')
             ui.button("Close", on_click=dialog.close).props('flat')
             dialog.open()
             return
@@ -705,15 +835,20 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
         options = {r.name: r for r in rows}
         cat_filter = None
         if item_type == "upgrade":
+            filter_opts = (
+                ["All", "Tier 0", "Tier 1", "Tier 2", "Tier 3", "Tier 4", "Tier 5"]
+                if use_blood_tox
+                else ["All", "Bioware", "Cybernetic", "Daemon"]
+            )
             cat_filter = ui.select(
-                options=["All", "Bioware", "Cybernetic", "Daemon"],
+                options=filter_opts,
                 value="All",
-                label="Filter by Upgrade Type",
+                label="Filter by Tier" if use_blood_tox else "Filter by Upgrade Type",
             ).props('dense outlined dark').classes('w-full mb-2')
 
         selected = ui.select(
             options=list(options.keys()),
-            label=f"Choose {item_type}",
+            label=f"Choose {picker_noun.lower()}",
             value=list(options.keys())[0],
             with_input=True,
         ).classes('w-full')
@@ -799,7 +934,7 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         armor_class=r.armor_class,
                         base_ac=r.base_ac, dex_cap=r.dex_cap,
                         is_shield=bool(r.is_shield),
-                        damage_reduction=parse_dr_from_notes(r.notes) if show_dr else None,
+                        damage_reduction=parse_carbon_dr_from_notes(r.notes) if show_dr else None,
                         weight=r.weight, value=r.value,
                         item_notes=r.notes, notes=r.description or "",
                         attuned=attuned,
@@ -818,6 +953,9 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         upgrade_brand=umeta["brand"] or None,
                         counts_toward_upgrades=umeta["counts_toward_cap"],
                         damage_reduction=umeta["damage_reduction"],
+                        upgrade_tier=umeta["tier"],
+                        blood_toxicity=umeta["blood_toxicity"],
+                        stacks_dr=umeta["stacks_dr"],
                     )
                 else:
                     info = extract_item_stat_block(r)
@@ -864,12 +1002,15 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
 
 
 def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
+    style_flags = state["vd"]["style_flags"]
+    use_blood_tox = bool(style_flags.get("use_blood_toxicity", False))
+    upgrade_noun = style_flags.get("upgrade_noun") or "Upgrade"
+    custom_noun = upgrade_noun if item_type == "upgrade" else item_type.title()
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-        ui.label(f"Add Custom {item_type.title()}").classes('text-lg font-bold mb-2 text-white')
+        ui.label(f"Add Custom {custom_noun}").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name*").classes('w-full')
         qty_inp  = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense') if item_type != "upgrade" else None
-        style_flags = state["vd"]["style_flags"]
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
         show_dr = bool(style_flags.get("show_damage_reduction", False))
@@ -879,6 +1020,9 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
         inp_u_brand = None
         inp_u_counts = None
         inp_u_installed = None
+        inp_u_tier = None
+        inp_u_btox = None
+        inp_u_stacks_dr = None
 
         if item_type == "weapon":
             inp_type   = ui.input("Type (e.g. Simple Melee)").classes('w-full').props('dense')
@@ -900,14 +1044,28 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
             inp_value  = ui.input("Cost").classes('w-full').props('dense')
             inp_notes  = ui.input("Notes").classes('w-full').props('dense')
         elif item_type == "upgrade":
-            inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value="Cybernetic").classes('w-full').props('dense')
-            inp_u_brand = ui.input("Brand (e.g. Vitruvian, Hexie, Apollo)").classes('w-full').props('dense')
-            inp_value  = ui.input("Cost (e.g. シ25,000)").classes('w-full').props('dense')
-            inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes('w-full').props('dense')
-            inp_effects = ui.input("Effect Summary").classes('w-full').props('dense')
-            with ui.row().classes('w-full gap-4'):
-                inp_u_installed = ui.checkbox("Installed", value=True).props('color=light-green')
-                inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=True)
+            if use_blood_tox:
+                inp_u_cat = ui.select(list(CARBON_BODY_SLOTS), label="Body Slot", value="Neural").classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-2'):
+                    inp_u_tier = ui.select([0, 1, 2, 3, 4, 5], label="Tier", value=1).classes('flex-1').props('dense')
+                    inp_u_btox = ui.number("Blood Toxicity", value=1, min=0, step=1).classes('flex-1').props('dense')
+                inp_u_tier.on_value_change(lambda e: inp_u_btox.set_value(CARBON_BLOOD_TOX_BY_TIER.get(int(e.value or 0), 0)))
+                inp_u_brand = ui.input("Manufacturer (e.g. ZA Korp, SHNZN, REKY)").classes('w-full').props('dense')
+                inp_value  = ui.input("Cost (e.g. 120,000₩)").classes('w-full').props('dense')
+                inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes('w-full').props('dense')
+                inp_effects = ui.input("Effect Summary").classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-4'):
+                    inp_u_installed = ui.checkbox("Installed", value=True).props('color=orange')
+                    inp_u_stacks_dr = ui.checkbox("DR stacks with armor", value=False)
+            else:
+                inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value="Cybernetic").classes('w-full').props('dense')
+                inp_u_brand = ui.input("Brand (e.g. Vitruvian, Hexie, Apollo)").classes('w-full').props('dense')
+                inp_value  = ui.input("Cost (e.g. シ25,000)").classes('w-full').props('dense')
+                inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes('w-full').props('dense')
+                inp_effects = ui.input("Effect Summary").classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-4'):
+                    inp_u_installed = ui.checkbox("Installed", value=True).props('color=light-green')
+                    inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=True)
         else:
             inp_type   = ui.input("Type").classes('w-full').props('dense')
             inp_weight = ui.input("Weight").classes('w-full').props('dense')
@@ -974,20 +1132,30 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             is_custom=True, attuned=attuned,
                         )
                     elif item_type == "upgrade":
-                        u_cat = inp_u_cat.value or "Cybernetic"
+                        u_cat = inp_u_cat.value or ("Neural" if use_blood_tox else "Cybernetic")
                         u_brand = (inp_u_brand.value or "").strip()
                         u_counts = bool(inp_u_counts.value) if inp_u_counts is not None else True
                         u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
+                        u_tier = int(inp_u_tier.value) if inp_u_tier is not None and inp_u_tier.value is not None else None
+                        u_btox = int(inp_u_btox.value or 0) if inp_u_btox is not None else None
+                        u_stacks = bool(inp_u_stacks_dr.value) if inp_u_stacks_dr is not None else False
                         meta_payload = {
                             "summary": (inp_effects.value or "").strip(),
                             "category": u_cat,
                             "brand": u_brand,
-                            "counts_toward_cap": u_counts,
+                            "counts_toward_cap": (u_tier > 0) if (use_blood_tox and u_tier is not None) else u_counts,
                         }
+                        if u_tier is not None:
+                            meta_payload["tier"] = u_tier
+                        if u_btox is not None:
+                            meta_payload["blood_toxicity"] = u_btox
                         if u_dr > 0:
                             meta_payload["damage_reduction"] = u_dr
+                            if u_stacks:
+                                meta_payload["stacks_dr"] = True
                         dto = CustomItemInput(
-                            name=name, item_type=f"{u_cat} Upgrade",
+                            name=name,
+                            item_type=(f"Tier {u_tier} Augmentation" if (use_blood_tox and u_tier is not None) else f"{u_cat} Upgrade"),
                             weight="—", value=inp_value.value,
                             effects=json.dumps(meta_payload, ensure_ascii=False),
                         )
@@ -1002,8 +1170,11 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             notes=desc,
                             upgrade_category=u_cat,
                             upgrade_brand=u_brand or None,
-                            counts_toward_upgrades=u_counts,
+                            counts_toward_upgrades=meta_payload["counts_toward_cap"],
                             damage_reduction=u_dr if u_dr > 0 else None,
+                            upgrade_tier=u_tier,
+                            blood_toxicity=u_btox,
+                            stacks_dr=u_stacks,
                             is_custom=True,
                         )
                     else:
@@ -1038,6 +1209,7 @@ def _open_edit_inventory_dialog(
     show_attunement: bool = True,
     show_weapon_mastery: bool = False,
     show_dr: bool = False,
+    use_blood_tox: bool = False,
 ):
     """Edit an existing inventory entry's display fields and quantity.
 
@@ -1063,6 +1235,9 @@ def _open_edit_inventory_dialog(
         inp_u_brand = None
         inp_u_counts = None
         inp_u_installed = None
+        inp_u_tier = None
+        inp_u_btox = None
+        inp_u_stacks_dr = None
 
         if item_type == "weapon":
             inp_dmg    = ui.input("Damage (e.g. 1d8)", value=target.damage or "").classes('w-full').props('dense')
@@ -1082,20 +1257,36 @@ def _open_edit_inventory_dialog(
                                   ).classes('w-full').props('dense')
             inp_ac     = ui.input("AC (e.g. 11 + Dex)", value=target.armor_class or "").classes('w-full').props('dense')
             if show_dr:
-                cur_dr = target.damage_reduction if target.damage_reduction is not None else parse_dr_from_notes(target.item_notes)
+                cur_dr = target.damage_reduction if target.damage_reduction is not None else parse_carbon_dr_from_notes(target.item_notes)
                 inp_dr = ui.number("Damage Reduction (DR)", value=cur_dr, min=0, step=1).classes('w-full').props('dense')
             inp_weight = ui.input("Weight", value=target.weight or "").classes('w-full').props('dense')
             inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
             inp_notes  = ui.input("Notes", value=target.item_notes or "").classes('w-full').props('dense')
         elif item_type == "upgrade":
-            inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value=target.upgrade_category or "Cybernetic").classes('w-full').props('dense')
-            inp_u_brand = ui.input("Brand", value=target.upgrade_brand or "").classes('w-full').props('dense')
-            inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
-            inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes('w-full').props('dense')
-            inp_notes  = ui.input("Effect Summary", value=target.item_notes or "").classes('w-full').props('dense')
-            with ui.row().classes('w-full gap-4'):
-                inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props('color=light-green')
-                inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=bool(target.counts_toward_upgrades))
+            if use_blood_tox:
+                cur_slot = target.upgrade_category if target.upgrade_category in CARBON_BODY_SLOTS else "Neural"
+                inp_u_cat = ui.select(list(CARBON_BODY_SLOTS), label="Body Slot", value=cur_slot).classes('w-full').props('dense')
+                cur_t = target.upgrade_tier if target.upgrade_tier is not None else 1
+                cur_bt = target.blood_toxicity if target.blood_toxicity is not None else CARBON_BLOOD_TOX_BY_TIER.get(cur_t, 0)
+                with ui.row().classes('w-full gap-2'):
+                    inp_u_tier = ui.select([0, 1, 2, 3, 4, 5], label="Tier", value=cur_t).classes('flex-1').props('dense')
+                    inp_u_btox = ui.number("Blood Toxicity", value=cur_bt, min=0, step=1).classes('flex-1').props('dense')
+                inp_u_brand = ui.input("Manufacturer", value=target.upgrade_brand or "").classes('w-full').props('dense')
+                inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
+                inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes('w-full').props('dense')
+                inp_notes  = ui.input("Effect Summary", value=target.item_notes or "").classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-4'):
+                    inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props('color=orange')
+                    inp_u_stacks_dr = ui.checkbox("DR stacks with armor", value=bool(target.stacks_dr))
+            else:
+                inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value=target.upgrade_category or "Cybernetic").classes('w-full').props('dense')
+                inp_u_brand = ui.input("Brand", value=target.upgrade_brand or "").classes('w-full').props('dense')
+                inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
+                inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes('w-full').props('dense')
+                inp_notes  = ui.input("Effect Summary", value=target.item_notes or "").classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-4'):
+                    inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props('color=light-green')
+                    inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=bool(target.counts_toward_upgrades))
         else:
             inp_weight = ui.input("Weight", value=target.weight or "").classes('w-full').props('dense')
             inp_value  = ui.input("Cost", value=target.value or "").classes('w-full').props('dense')
@@ -1173,6 +1364,9 @@ def _open_edit_inventory_dialog(
                     )
                 elif item_type == "upgrade":
                     u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
+                    u_tier = int(inp_u_tier.value) if inp_u_tier is not None and inp_u_tier.value is not None else target.upgrade_tier
+                    u_btox = int(inp_u_btox.value or 0) if inp_u_btox is not None else target.blood_toxicity
+                    u_stacks = bool(inp_u_stacks_dr.value) if inp_u_stacks_dr is not None else target.stacks_dr
                     new_entry = InventoryItem(
                         item_type="upgrade",
                         name=new_name,
@@ -1181,10 +1375,13 @@ def _open_edit_inventory_dialog(
                         notes=new_desc,
                         value=(inp_value.value or "").strip() or None,
                         item_notes=(inp_notes.value or "").strip() or None,
-                        upgrade_category=inp_u_cat.value or "Cybernetic",
+                        upgrade_category=inp_u_cat.value or ("Neural" if use_blood_tox else "Cybernetic"),
                         upgrade_brand=(inp_u_brand.value or "").strip() or None,
-                        counts_toward_upgrades=bool(inp_u_counts.value) if inp_u_counts is not None else True,
+                        counts_toward_upgrades=bool(inp_u_counts.value) if inp_u_counts is not None else ((u_tier > 0) if (use_blood_tox and u_tier is not None) else True),
                         damage_reduction=u_dr if u_dr > 0 else None,
+                        upgrade_tier=u_tier,
+                        blood_toxicity=u_btox,
+                        stacks_dr=u_stacks,
                         is_custom=True,
                     )
                 else:

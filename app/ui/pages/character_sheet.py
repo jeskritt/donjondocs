@@ -235,7 +235,7 @@ async def character_sheet_page(char_id: str):
 
         # Rebuild saves including the Vigor save iff enabled (otherwise the save
         # list is rebuilt 6-wide and any Vigor save is dropped).
-        saves = _aggregate_saves(seeded, include_vigor=vigor_enabled)
+        saves = _aggregate_saves(seeded, include_vigor=vigor_enabled, style=cs.style)
 
         updates = {
             "name": form["name"],

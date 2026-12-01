@@ -235,7 +235,7 @@ class MagicResource(BaseModel):
     name: str
     source: str = ""
     magic_type: MagicType = MagicType.PERLEVEL
-    attribute: Literal["STR", "DEX", "CON", "INT", "WIS", "CHA", "VIG"] | None = None
+    attribute: Literal["STR", "DEX", "CON", "INT", "WIS", "CHA", "VIG", "TEC", "PEO"] | None = None
     spell_attack_misc: int = 0
     spell_dc_misc: int = 0
     current: list[int] | None = None
@@ -266,7 +266,7 @@ class CharacterAction(BaseModel):
     :param notes: free-form player notes
     """
     name: str
-    attribute: Literal["STR", "DEX", "CON", "INT", "WIS", "CHA", "VIG"] | None = None
+    attribute: Literal["STR", "DEX", "CON", "INT", "WIS", "CHA", "VIG", "TEC", "PEO"] | None = None
     proficient: bool = False
     attack_misc: int = 0
     dc_misc: int = 0
@@ -369,6 +369,10 @@ class Character(BaseModel):
     # Optional 7th attribute — Ultramodern5 "Vigor" (powers the DARK magic system).
     # Always present structurally (dormant default); surfaced only when `vigor_enabled`.
     vig_score: AbilityScore = Field(default_factory=AbilityScore)
+    # Carbon 2185 attributes — Technology (TEC) and People (PEO), replacing WIS/CHA.
+    # Always present structurally (dormant default); surfaced only on Carbon 2185 sheets.
+    tec_score: AbilityScore = Field(default_factory=AbilityScore)
+    peo_score: AbilityScore = Field(default_factory=AbilityScore)
 
     # Per-character opt-in for the Vigor attribute (UM5). Off by default → no impact
     # on existing characters or non-UM5 styles. Gates display/seeding of VIG everywhere.
@@ -403,6 +407,12 @@ class Character(BaseModel):
     extra_senses: list[str] = Field(default_factory=list)
     cadre: str = ""
     mosaic_score: int = 1
+    # Carbon 2185 fields (stored in JSON blob -> zero DB migration; ignored by other styles).
+    street_influence: int = Field(default=0, ge=0, le=20)
+    corporate_influence: int = Field(default=0, ge=0, le=20)
+    vice: str = ""
+    careers: str = ""
+    blood_tox_limit_misc: int = 0
 
     # --- Roleplaying description (rendered on the Description card) ---
     personality: str = ""
@@ -505,11 +515,14 @@ class InventoryItem(BaseModel):
     base_ac: int | None = None
     dex_cap: int | None = None
     is_shield: bool = False
-    # GeneFunk 2090 Armor DR & Bioware/Cybernetic/Daemon Upgrade fields.
+    # GeneFunk 2090 & Carbon 2185 Armor DR and Upgrade / Augmentation fields.
     damage_reduction: int | None = None
-    upgrade_category: str | None = None  # "Bioware", "Cybernetic", "Daemon"
+    upgrade_category: str | None = None  # GeneFunk: Bioware/Cybernetic/Daemon; Carbon: body slot
     upgrade_brand: str | None = None
     counts_toward_upgrades: bool = True
+    upgrade_tier: int | None = None      # Carbon 2185 augmentation tier (0–5)
+    blood_toxicity: int | None = None    # Carbon 2185 blood toxicity cost (0/1/2/4/6/8)
+    stacks_dr: bool = False              # True when an augmentation's DR stacks with worn armor
     weight: str | None = None
     value: str | None = None
     item_notes: str | None = None

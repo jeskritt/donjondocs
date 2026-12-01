@@ -92,6 +92,13 @@ async def sheet_creator_page():
                 "#84CC16",
             )
             system_card(
+                "Carbon 2185",
+                "Cyberpunk 5e OGL. TEC & PEO abilities, Fortitude/Reflex/Mind saves, Augmentations & Blood Toxicity, Exploits, and Wonlongs (₩).",
+                SheetStyle.CARBON,
+                "terminal",
+                "#F97316",
+            )
+            system_card(
                 "Shadowrun: Anarchy 2.0",
                 "Narrative cyberpunk-fantasy d6 dice pools. Metatypes, Shadow Amps, Essence, and Condition Monitors.",
                 SheetStyle.SHADOWRUN_ANARCHY_2,

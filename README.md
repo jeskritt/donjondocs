@@ -2,7 +2,7 @@
 
 **A home for your tabletop characters, and your monsters too.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, and **Shadowrun: Anarchy 2.0** characters in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, and **Shadowrun: Anarchy 2.0** characters in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
@@ -100,6 +100,7 @@ Open **http://localhost:8080** in your browser and sign in!
 > Go to **Characters → Import** and upload one of the sample sheets in `examples/`:
 > - `examples/Torak Vermil.json` (Level Up: Advanced 5e — Level 5 Fighter)
 > - `examples/Vex Takahashi (GeneFunk).json` (GeneFunk 2090 — Level 5 Codehacker)
+> - `examples/Sora Vance (Carbon 2185).json` (Carbon 2185 — Level 5 Hacker / Robomancer)
 > - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0 — Combat Decker)
 
 ### Sharing on Wi-Fi for table play (LAN)

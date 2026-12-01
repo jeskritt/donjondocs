@@ -1,0 +1,42 @@
+{
+  "style": "Carbon 2185",
+  "kind": "attributes",
+  "items": [
+    {
+      "name": "Strength",
+      "alias": "STR",
+      "description": "Measures bodily power, athletic training, melee force, and physical intimidation.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dexterity",
+      "alias": "DEX",
+      "description": "Measures agility, reflexes (Reflex saving throw), stealth, land vehicles, and ranged/finesse precision.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Constitution",
+      "alias": "CON",
+      "description": "Measures stamina, health, resilience (Fortitude saving throw), and Blood Toxicity tolerance for augmentations.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Intelligence",
+      "alias": "INT",
+      "description": "Measures mental acuity, willpower (Mind saving throw), perception, investigation, engineering, and streetwise deduction.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Technology",
+      "alias": "TEC",
+      "description": "Measures technical aptitude with computers, hacking, robotics, mechanics, medicine, and aircraft.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "People",
+      "alias": "PEO",
+      "description": "Measures social savvy, persuasion, deception, presence, bureaucracy, and reading others' motives.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    }
+  ]
+}

@@ -216,7 +216,11 @@ async def update_character(session: AsyncSession, character_id: str, update_data
 
         # Re-seed saves + weapon/armor profs from the new primary class.
         # Preserve language/tool/instrument/game entries (not class-granted).
-        current_data["saving_throws"] = seed_saves_from_primary(class_entries)
+        current_data["saving_throws"] = seed_saves_from_primary(
+            class_entries,
+            include_vigor=bool(current_data.get("vigor_enabled", False)),
+            style=style,
+        )
         new_profs = seed_profs_from_primary(class_entries)
         existing_profs = dict(current_data.get("proficiency", {}))
         existing_profs["weapon"] = new_profs["weapon"]

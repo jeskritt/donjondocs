@@ -3,6 +3,7 @@ from typing import Protocol
 from app.builders.base import BaseSheetBuilder
 from app.builders.dnd5e import DnD2014Builder, DnD2024Builder
 from app.builders.a5e import A5eBuilder
+from app.builders.carbon import CarbonBuilder
 from app.builders.genefunk import GeneFunkBuilder
 from app.builders.shadowdark import ShadowdarkBuilder
 from app.builders.shadowrun_anarchy import ShadowrunAnarchyBuilder
@@ -24,6 +25,7 @@ _BUILDERS: dict[SheetStyle, type] = {
     SheetStyle.UM5: Um5Builder,
     SheetStyle.VOIDRUNNER: VoidrunnerBuilder,
     SheetStyle.GENEFUNK: GeneFunkBuilder,
+    SheetStyle.CARBON: CarbonBuilder,
     SheetStyle.SHADOWRUN_ANARCHY_2: ShadowrunAnarchyBuilder,
 }
 

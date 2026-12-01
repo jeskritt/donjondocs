@@ -1,0 +1,1116 @@
+{
+  "style": "Carbon 2185",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Civilian",
+      "description": "medium human (any) — AC 10, HP 5 (1d8), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Civilian\n> *medium human (any)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 5 (1d8)\n> - **Speed** 30 ft.\n> - **Sense** Passive Perception 10\n> - **Languages** Any two languages\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+0|+0|+0|+0|+0|\n> ___\n> ### Actions\n>\n> ***Knife.*** Melee Weapon Attack: +2 to hit, reach 5ft., one target. Hit: 3 (1d4+0) piercing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Merchant",
+      "description": "medium human (any) — AC 13 (Tough Leather Jacket), HP 5 (1d8), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Merchant\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (Tough Leather Jacket)\n> - **Hit Points** 5 (1d8)\n> - **Speed** 30 ft.\n> - **Sense** Passive Perception 12\n> - **Languages** Any two languages\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+1|+0|+1|+0|+2|\n> ___\n> ### Actions\n>\n> ***Knife.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 4 (1d4+1) piercing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Surveillance Drone",
+      "description": "small machine (drone) — AC 12 (Armor Plating), HP 4 (1d6), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Surveillance Drone\n> *small machine (drone)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 4 (1d6)\n> - **Speed** 0 ft., fly 60 ft.\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +4\n> - **Sense** Passive Perception 14\n> - **Languages** —\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-2|-2|+0|+2|+0|+0|\n> ___\n> ***TRACK AND LOCATE.*** The Surveillance Drone has advantage on Perception checks that rely on sight or sound. If can broadcast the result of its Track and Locate to an ally within 500ft."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rat",
+      "description": "tiny animal — AC 11, HP 2 (1d4–1), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Rat\n> *tiny animal*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 2 (1d4–1)\n> - **Speed** 40 ft.\n> - **Sense** Darkvision 30 ft., Passive Perception\n> - **Languages** –\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-4|+1|-1|-4|-4|-3|\n> ___\n> ***KEEN SMELL.*** The rat has advantage on Perception checks that rely on smell.\n>\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 2 (1d1+1) piercing damage. A common sight in San Francisco, surveillance drones replaced most cctv towards the end of the 21st century. Now all the work of shooting and editing is done by surveillance drones which work in both the film industry and the security industry taking pictures everywhere. Perhaps the only animal to survive the ecological collapse in considerable numbers, this small rodent has always flourished where human waste can be found, like along the San Francisco wall."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Mini-Spiderbot",
+      "description": "small machine (spiderbot) — AC 12 (Armor Plating), HP 4 (1d6), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Mini-Spiderbot\n> *small machine (spiderbot)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 4 (1d6)\n> - **Speed** 20 ft., climb 20 ft.\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Stealth +4\n> - **Sense** Passive Perception 12\n> - **Languages** —\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-2|+2|+0|+2|+0|+0|\n> ___\n> ***SPIDER CLIMB.*** The mini-spiderbot can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n>\n> ***Razor Slice.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 3 (1d1+2) slashing damage. A small but useful mech, often created by aspiring mechanics, mini-spiderbots are easy to build and are sometimes kept as pets by eccentric mechanics and engineers."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Groupie",
+      "description": "medium human (any) — AC 12, HP 6 (1d8+1), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Groupie\n> *medium human (any)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 6 (1d8+1)\n> - **Speed** 35 ft.\n> - **Sense** Passive Perception 10\n> - **Languages** Any two languages\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+2|+1|+0|+0|-1|\n> ___\n> ***FAN SERVICE.*** Thanks to social media, tight knit online communities and message rooms, when a groupie spots the object of their admiration, they instantly reveal the person’s location to the entire net. Time to get moving.\n>\n> ### Actions\n>\n> ***Slam.*** Melee Weapon Attack: +0 to hit, reach 5ft., one target. Hit: 3 (1d4+0) bludgoening damage. Idols, celebrity chefs, razor ball champions, famous cyberpunks. These people all attract the admiration of thousands of online fans who will stop at nothing to catch a glimpse of them. If you reach a certain level of fame, it’s only a matter of time before you notice groupies spotting you in the street and posting your location on the net."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Rat",
+      "description": "medium human (any) — AC 12 (Tough Leather Jacket), HP 11 (2d8+2), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Street Rat\n> *medium human (any)*\n> ___\n> - **Armor Class** 12 (Tough Leather Jacket)\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 30 ft.\n> - **Sense** Passive Perception 10\n> - **Languages** English and one other language\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+1|+1|+0|+0|+0|\n> ___\n> ### Actions\n>\n> ***21st century pistol.*** Ranged Weapon Attack: +3 to hit, range 40/100 ft., one target. Hit: 5 (2d4) ballistic damage.\n>\n> ***Fireaxe.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 4 (1d6+1) fire damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Security Guard",
+      "description": "medium human (any) — AC 13 (ZA Korp Kevlar Jacket), HP 6 (1d8+1), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Security Guard\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (ZA Korp Kevlar Jacket)\n> - **Hit Points** 6 (1d8+1)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Perception +2\n> - **Sense** Passive Perception 13\n> - **Languages** One, usually English\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|+1|+0|-1|\n> ___\n> ***ACTION SURGE.*** Once per day, the security guard can take one additional action on top of its regular action and a possible bonus action.\n>\n> ### Actions\n>\n> ***21st century pistol.*** Ranged Weapon Attack: +4 to hit, range 40/100 ft., one target. Hit: 5 (2d4) ballistic damage.\n>\n> ***Fireaxe.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 6 (1d6+2) fire damage. CHALLENGE 1/8 As the average member of any gang, these violent criminals make up the core membership of the criminal underworld. Rent-a-cops, career professionals with violent tendencies, and those looking for a job with no questions asked, tend to gravitate to security. Most of them, however, are not often willing to risk their lives."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Multi-rotor Combat Drone",
+      "description": "small machine (drone) — AC 12 (Armor Plating), HP 9 (2d6+2), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Multi-rotor Combat Drone\n> *small machine (drone)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 9 (2d6+2)\n> - **Speed** 0 ft., fly 60ft.\n> - **Condition Immunity** Frightened, Poisoned\n> - **Sense** Passive Perception 10\n> - **Languages** —\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-2|+2|+1|+0|+2|-2|\n> ___\n> ***PACK TACTICS.*** The combat drone has advantage on an attack roll against a creature if at least one of the drone’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Built-in Single Shot.*** Ranged Weapon Attack: +4 to hit, range 40/100 ft., one target. Hit: 5 (2d4) ballistic damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Restrictor",
+      "description": "small machine (mech) — AC 12 (Armor Plating), HP 9 (2d8), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Restrictor\n> *small machine (mech)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 9 (2d8)\n> - **Speed** 30 ft.\n> - **Condition Immunity** Frightened, Poisoned\n> - **Sense** Passive Perception 9\n> - **Languages** English, Mandarin, Spanish, and Dutch\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+0|+0|-1|+1|-3|\n> ___\n> ***FILAMENT GRIP.*** Restrictors are developed with an additional crowd control measure and means of pursuit. With explosive force, the restrictor fires its microfilament corded fingers to pull itself over short distances (such as up walls) or to a target that is attempting to get away.\n>\n> ### Actions\n>\n> ***Martial Strike.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d4+2) bludgeoning damage. If the target is medium or smaller creature, it is grappled (escape DC 12). Until this grapple ends, the creature is grappled, and restrained, and the restrictor can’t use this attack against other targets. The restrictor has two arms.\n>\n> ***Corded Fingers.*** Ranged Weapon Attack: +4 to hit, range 30 ft., 1 target. Hit: 5 (1d4+2) piercing damage. If the attack hits, the restrictor is pulled into an unoccupied 5 ft. square next to it. This drone is one of the first models built for combat. Due to its simplicity and use as a scouting unit this basic drone has maintained popularity with armed forces around the world. Designed to control the frequent riots throughout the last hundred years, this mech is cheap to repair and is surprisingly effective at controlling crowds."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hive Swarm",
+      "description": "small machine swarm (mech) — AC 11 (Armor Plating), HP 18 (4d6+4), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Hive Swarm\n> *small machine swarm (mech)*\n> ___\n> - **Armor Class** 11 (Armor Plating)\n> - **Hit Points** 18 (4d6+4)\n> - **Speed** 0 ft., fly 30 ft.\n> - **Condition Immunities** Prone, Frightened, Poisoned\n> - **Sense** Passive Perception 9\n> - **Languages** —\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-4|+1|+1|-2|+1|-4|\n> ___\n> ***CONTROLLED SWARM.*** The hive swarm is a controlled swarm of nanomechs that are created by a Hive. Should the Hive be destroyed while the hive swarm is alive, the hive swarm is also destroyed.\n>\n> ***SWARM.*** The swarm can occupy another creature’s space and vice versa, and the swarm can move through any 1 inch opening. The swarm can’t regain hit points or gain temporary hit points.\n>\n> ### Actions\n>\n> ***Poison Needles.*** Ranged Weapon Attack: +3 to hit, reach 0 ft., one creature in the swarm’s space. Hit: 1 piercing damage and 5 (2d4) poison damage, or 3 (1d4) poison damage if the swarm has half of its hit points or fewer."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Synthdog",
+      "description": "medium animal (synth) — AC 12 (Natural Armor), HP 6 (1d8+1), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Synthdog\n> *medium animal (synth)*\n> ___\n> - **Armor Class** 12 (Natural Armor)\n> - **Hit Points** 6 (1d8+1)\n> - **Speed** 40 ft.\n> - **Sense** Passive Perception 12\n> - **Languages** —\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+1|-3|-3|-3|\n> ___\n> ***CANINE SENSE OF SMELL.*** The synthdog has an exceptional sense of smell. It has advantage on all Perception checks relying on smell and gains a +5 bonus to its passive perception.\n>\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +3 to hit, range 5ft, one target. Hit: 5 (1d6+1) piercing damage. A strange byproduct of an illegal piece of technology called a Hive, this swarm is often reprogrammed by skilled hackers who take control of this dangerous tool. Man’s best friend was not so lucky when the environment began to collapse. However due to genetic and mechanical engineering by humans, this animal has made its return."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dealer",
+      "description": "medium human (any) — AC 13 (Tough Leather Jacket), HP 9 (2d8), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Dealer\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (Tough Leather Jacket)\n> - **Hit Points** 9 (2d8)\n> - **Speed** 30 ft.\n> - **Augmentations** Recoil Reduction\n> - **Sense** Passive Perception 11\n> - **Languages** English and one other language\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+1|+0|+1|+0|+2|\n> ___\n> ***ENHANCED TOLERANCE.*** The dealers have an enhanced tolerance for anything that could affect their bodily systems and have advantage on saving throws vs the poisoned condition.\n>\n> ### Actions\n>\n> ***21st Century Pistol.*** Ranged Weapon Attack: +3 to hit, range 40/100 ft., one target. Hit: 6 (2d4+1) ballistic damage. For as long as there has been a market for illegal substances there have been people willing to sell them. These people often suffer the greatest punishment for the lowest wage, but at least it pays."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Muscle",
+      "description": "medium human (any) — AC 11 (ZA Korp Kevlar Jacket), HP 9 (2d8), CR 1/8 (25 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Corporate Muscle\n> *medium human (any)*\n> ___\n> - **Armor Class** 11 (ZA Korp Kevlar Jacket)\n> - **Hit Points** 9 (2d8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Sense** Passive Perception 11\n> - **Languages** English and one other language\n> - **Challenge** 1/8 (25 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+0|+0|-1|+1|+0|\n> ___\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +2 to hit, range 50/100 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Stun Baton.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 5 (1d6+1) electric damage. Want to work for the corps but can’t even spell SAT? Well the solution is simple. Get cranked on gear, get big, get violent, and get hired as corporate muscle. When the best course of action is brute force, Corporations send in these people."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Canine Mech",
+      "description": "medium machine (mech) — AC 13 (Armor Plating), HP 11 (2d8+2), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "stat_block_md": "___\n> ## Canine Mech\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 40 ft.\n> - **Damage Resistances** DR/1 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Augmentations** Quickened Reflexes\n> - **Skills** Initiative +9\n> - **Sense** Passive Perception 8\n> - **Saving Throws** Reflex +9\n> - **Languages** Can understand one language, usually English.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|-2|+1|-2|\n> ___\n> ***PACK TACTICS.*** The canine mech has advantage on an attack roll against a creature if at least one of the mech’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d6+2) piercing damage. If the target is a creature, it must succeed on a DC 12 Reflex saving throw or be grappled by the canine mech."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Mercenary",
+      "description": "medium human (any) — AC 14 (Kevlar Bodysuit), HP 17 (3d8+3), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Mercenary\n> *medium human (any)*\n> ___\n> - **Armor Class** 14 (Kevlar Bodysuit)\n> - **Hit Points** 17 (3d8+3)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Augmentations** Recoil Reduction\n> - **Sense** Passive Perception 10\n> - **Languages** English, one other.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+2|+1|+0|+0|+0|\n> ___\n> ***ACTION SURGE.*** Once per day, the mercenary can take one additional action on top of its regular action and a possible bonus action.\n>\n> ### Actions\n>\n> ***21st Century Pistol.*** Ranged Weapon Attack: +4 to hit, range 40/100 ft., one target. Hit: 6 (2d4+1) ballistic damage.\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 6 (1d6+2) slashing damage. CHALLENGE 1/4 Mercs do violent work for violent people. Mercenaries are capable soldiers from a variety of backgrounds, usually working for a corporation (or the highest bidder) with no questions asked. Originally developed in the early 21st century for US military operations, the Canine Mech has come a long way. These four legged mechs stand just above knee height and pack a serious bite. A favorite of gangsters and law enforcement alike, it is not uncommon to see these beasts in day to day life."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Spicer",
+      "description": "medium human (any) — AC 13 (Padded Jumpsuit), HP 13 (2d8+4), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Spicer\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (Padded Jumpsuit)\n> - **Hit Points** 13 (2d8+4)\n> - **Speed** 30 ft.\n> - **Damage Vulnerabilities** Slashing\n> - **Skills** Stealth +4\n> - **Sense** Passive Perception 10\n> - **Languages** Can understand English and one other language, but cannot speak.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-2|+2|+2|+0|+0|+0|\n> ___\n> ***RUN AND HIDE.*** The Spicer can take the Disengage or Hide action as a bonus action on each of its turns.\n>\n> ### Actions\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 6 (1d6+2) slashing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hive",
+      "description": "small machine swarm (mech) — AC 13 (Armor Plating), HP 17 (3d6+6), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Hive\n> *small machine swarm (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 17 (3d6+6)\n> - **Speed** 0 ft., fly 10 ft.\n> - **Damage Resistances** DR/1 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +1\n> - **Sense** Blindsight up to 30 ft. Blind beyond this radius, Passive Perception 11\n> - **Languages** —\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-3|+1|+2|-1|+1|-4|\n> ___\n> ***UNASSUMING APPEARANCE.*** While the hive remains inactive, it is indistinguishable from a steel ornament, like a football trophy, ball, or globe.\n>\n> ***SWARM GENERATOR.*** The hive not only holds its defensive and offensive poison spray, it also houses a deadly swarm. The hive swarm operates within a 60 ft. radius of the hive.\n>\n> ### Actions\n>\n> ***Poison Spray.*** Ranged Weapon Attack: +3 to hit, range 30 ft., 1 target. Hit: 5 (2d4) poison damage, and the target must succeed on a DC 12 Fortitude saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.\n>\n> ***Release the Swarm (Recharge 6).*** As an action the hive unleashes a hive swarm into a 5-footsquare space within 20 ft. of it. The hive swarm emerges and rolls initiative. Spicers are the poor souls who have become addicted to Spice, a highly addictive and corrosive substance. Spice destroys the throat and tounge of addicts over time as well as thinning their blood, leaving them more likely to bleed out from cuts and scrapes."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gangster",
+      "description": "medium human (any) — AC 13 (Toughened Leather Jacket), HP 11 (2d8+2), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Gangster\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (Toughened Leather Jacket)\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 30 ft.\n> - **Augmentations** Recoil Reduction\n> - **Skills** Persuasion +3, Intimidation +3\n> - **Sense** Passive Perception 10\n> - **Languages** English, one other language.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+2|+1|+0|+0|+1|\n> ___\n> ***GANGSTERS THREATS.*** After a gangster successfully hits a creature that creature must make a DC10 Mind save or be frightened until the end of the gangster’s next turn.\n>\n> ### Actions\n>\n> ***21st Century Pistol.*** Ranged Weapon Attack: +4 to hit, range 40/100 ft., one target. Hit: 6 (2d4+1) ballistic damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Stealth-Spiderbot",
+      "description": "tiny machine (spiderbot) — AC 16 (Armor Plating), HP 7 (2d4+2), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Stealth-Spiderbot\n> *tiny machine (spiderbot)*\n> ___\n> - **Armor Class** 16 (Armor Plating)\n> - **Hit Points** 7 (2d4+2)\n> - **Speed** 30 ft., climb 30 ft.\n> - **Damage Resistances** DR/1 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +3, Stealth +6\n> - **Sense** Passive Perception 13\n> - **Saving Throws** Reflex +6\n> - **Languages** Can understand one language, usually English.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |-1|+4|+1|+1|+1|-4|\n> ___\n> ***SPIDER CLIMB.*** The stealth-spiderbot can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ***INSECT SIZE.*** The spiderbot is capable of taking the Dash, Disengage, or Hide actions as bonus actions on its turn.\n>\n> ***RAPID MOVEMENTS.*** The spiderbot is capable of ending its turn on another creature. Attack rolls against the spiderbot while it is on another creature are at disadvantage. A creature may remove the spiderbot as an action and place the spiderbot in the closet unoccupied space.\n>\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 0ft., one target that the spiderbot is currently on. Hit: 1 (1d1+0) piercing damage. If the target is a creature, it must succeed on a DC11 Fortitude saving throw or take an additional 7 (2d6) poison damage. A smaller version of the spiderbot, stealth spiderbots are popular with assassins due to their difficulty to detect and their ability to inject dangerous poisons into the target. Stealth spiderbots are a common tool among the criminal and cyberpunk communities."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Machine God Initiate",
+      "description": "medium human (any) — AC 12 (Padded Jumpsuit), HP 11 (2d8+2), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Machine God Initiate\n> *medium human (any)*\n> ___\n> - **Armor Class** 12 (Padded Jumpsuit)\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 40 ft.\n> - **Augmentations** Reinforced Lungs, Runners, multiple Replacements.\n> - **Sense** Passive Perception 10\n> - **Languages** English, one other language.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+1|+1|+0|+0|+0|\n> ___\n> ***EARLY DAYS.*** The machine god initiate can take either the Disengage or Hide actions as a bonus action on its turn.\n>\n> ### Actions\n>\n> ***Multiattack.*** The machine god initiate may make two melee attacks per round.\n>\n> ***Knife.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 3 (1d4+1) slashing damage. New recruits in the church of the machine bound god are called initiates. They are equipped with multiple replacement augmentations to remove as much of the flesh as possible. Most initiates act as couriers or spies for the church."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Apprentice Reaper",
+      "description": "Medium Human (Any) — AC 15 (ZA Korp Armor), HP 13 (3d8), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Apprentice Reaper\n> *Medium Human (Any)*\n> ___\n> - **Armor Class** 15 (ZA Korp Armor)\n> - **Hit Points** 13 (3d8)\n> - **Speed** 30 ft. Resistances. Ballistic\n> - **Senses** passive perception 10\n> - **Languages** Any two languages.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***VITAL ORGANS.*** The Apprentice Reaper knows exactly where to strike to deal the most damage. Once per day, when an attack hits, they may deal an extra 1d4 damage of the same type as the attack.\n>\n> ### Actions\n>\n> ***Stun Baton.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 5 (1d6+2) electric damage.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +4 to hit, reach 50/150ft., one target. Hit: 7 (2d6) ballistic damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Deteriorating Synth",
+      "description": "Medium Human (Synth) — AC 13 (Padded Jumpsuit), HP 13 (2d8+4), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Deteriorating Synth\n> *Medium Human (Synth)*\n> ___\n> - **Armor Class** 13 (Padded Jumpsuit)\n> - **Hit Points** 13 (2d8+4)\n> - **Speed** 20 ft.\n> - **Senses** passive perception 10\n> - **Languages** Any two languages.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+2|+0|+0|+2|+0|\n> ___\n> ### Actions\n>\n> ***Cobra Retractable Baton.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 5 (1d6+2) bludgeoning damage. 21st Century Pistol. Ranged Weapon Attack: +4 to hit, reach 40/100ft., one target. Hit: 5 (2d4) ballistic damage. Reapers are some of the most vile people you’ll have the misfortune of meeting in your life, and possibly some of the last. Organ harvesters, there’s lots of rumors of them abducting people to harvest from and sell on the black market. They insist they only collect organs if the owner hasn’t kept up on their repayments. Some of the earlier models of Synths are still walking around. These early models have deteriorated physically and are now mostly feral, if you believe what the SFPD say. These synths are now all the targets of retirement agents and have open bounties of 1000₩ on their heads. Many bounty hunters get their starts going after these poor souls."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gang Footsoldier",
+      "description": "medium human (any) — AC 12, HP 18 (4d8), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Gang Footsoldier\n> *medium human (any)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 18 (4d8)\n> - **Speed** 30 ft.\n> - **Skills** Intimidation +5\n> - **Sense** Passive Perception 9\n> - **Languages** Any two languages.\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+2|+0|-1|+0|-1|\n> ___\n> ***AGILE AGGRESSION.*** As a bonus action, the gang footsoldier can move up to its speed toward a hostile creature that it can see. This movement does not provoke attacks of opportunity.\n>\n> ### Actions\n>\n> ***Phase shift sword.*** Melee Weapon Attack: +5 to hit, reach 5ft., one target. Hit: 8 (1d8+3) slashing damage, or 9 (1d10+3) slashing damage if used two handed.\n>\n> ***Frag Grenades Mk I (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 2d8 ballistic damage, or half as much damage on a successful save."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Thug",
+      "description": "medium human (any) — AC 12, HP 23 (5d8), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Street Thug\n> *medium human (any)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 23 (5d8)\n> - **Speed** 30 ft.\n> - **Augmentations** Enhanced Aiming\n> - **Sense** Passive Perception 10\n> - **Languages** English, one other.\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+2|+0|+0|+0|+0|\n> ___\n> ***PACK TACTICS.*** The street thug has advantage on an attack roll against a creature if at least one of the thug’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Baton.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+0) bludgeoning damage. CHALLENGE 1/2 The lifeblood of every gang are their footsoldiers. The lowest rung on the ladder, every dragonhead and daimyo starts their criminal career as a lowly footsoldier, eager to prove their allegiance, cunning, and violence to their superiors. Drifting through San Francisco like mold spreading over two week old bread. Street Thugs are a nuisance to everyone and everything. Unaffiliated gangsters who seem to exist purely to cause other people trouble and harm."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Uitkijk Mech",
+      "description": "medium machine (mech) — AC 13 (Armor Plating), HP 14 (3d8), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Uitkijk Mech\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 14 (3d8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +4\n> - **Sense** Passive Perception 14\n> - **Languages** English, Mandarin, Spanish, and Dutch.\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+3|+0|+2|+0|-1|\n> ___\n> ### Actions\n>\n> ***KHMA Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 60/180 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Slam.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d10+3) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Swarm of Bots",
+      "description": "swarm of tiny machines (mech) — AC 13 (Armor Plating), HP 17 (3d8+3), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Swarm of Bots\n> *swarm of tiny machines (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 17 (3d8+3)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic, Bludgeoning, Piercing, Slashing\n> - **Damage Vulnerabilities** Fire, Electric\n> - **Condition Immunity** Frightened, Poisoned\n> - **Sense** Passive Perception 11\n> - **Languages** —\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+3|+1|+1|+1|-3|\n> ___\n> ***SWARM.*** The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening larger than 1 inch wide. The swarm can’t regain hit points or gain temporary hit points.\n>\n> ### Actions\n>\n> ***Swarm Tearers.*** Melee Weapon Attack: +5 to hit, reach 0ft., one target. Hit: 8 (1d8+3) piercing damage. Uitkijk Mechs are some of the earliest made by\n>\n> ***Regierung Kybernetik.*** They’re kept together by cheap corporations and thrifty gangsters. Despite being not as powerful as most combat mechs, this is easily a match for most people. These microbotic robots swarm together to destroy materials. Originally designed as a construction tool, these mechs are often used on the battlefields to horrific effect. Though easily damaged by electrical impulses and fire, these mechs inspire fear in the hearts of soldiers."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Large Synthdog",
+      "description": "Large animal (synth) — AC 12 (Armor Plating), HP 22 (4d8+4), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Large Synthdog\n> *Large animal (synth)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 40 ft.\n> - **Sense** Passive Perception 13\n> - **Languages** —\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|-2|-3|-3|\n> ___\n> ***CANINE SENSE OF SMELL.*** The synthdog has an exceptional sense of smell. It has advantage on all Perception checks relying on smell and gains a +5 bonus to its passive perception\n>\n> ***PACK TACTICS.*** The synthdog has advantage on attack rolls against a creature if at least one of the synthdog’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +4 to hit, range 5ft, one target. Hit: 10 (3d4+2) piercing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sentrybot",
+      "description": "Medium machine (mech) — AC 14 (Armor Plating), HP 11 (2d8+2), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Sentrybot\n> *Medium machine (mech)*\n> ___\n> - **Armor Class** 14 (Armor Plating)\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +5\n> - **Sense** Darkvision 60 ft., Passive Perception 15\n> - **Languages** English, Mandarin, Spanish, and Dutch.\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|+3|+0|-1|\n> ___\n> ***HEAT SENSORS.*** The sentrybot can use heat signatures to spot potential threats. It has advantage on checks to locate hidden creatures, including those using Invisi-skin, unless the creatures are masking their heat source.\n>\n> ### Actions\n>\n> ***Built in Pistol.*** Ranged Weapon Attack: +4 to hit, range 60/180 ft., one target. Hit: 7 (2d6) ballistic damage. Genetically engineered to be larger and far more aggressive than the average synthdog, these animals are often used as guard dogs or as pets by insane or powerful criminals. This compact and deployable combat mech available to anyone with the money to afford this most basic of security. With heat scanning software and a small weapon, the sentrybot is affordable defense."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Racer",
+      "description": "Medium human (any) — AC 14 (Toughened Leather Jacket), HP 18 (4d8), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Street Racer\n> *Medium human (any)*\n> ___\n> - **Armor Class** 14 (Toughened Leather Jacket)\n> - **Hit Points** 18 (4d8)\n> - **Speed** 30 ft.\n> - **Augmentations** Quickened Reflexes\n> - **Skills** Vehicles (Land) +5, Initiative +8\n> - **Sense** Passive Perception 9\n> - **Saving Throws** Reflex +8\n> - **Languages** English, one other language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+3|+0|-1|+0|+0|\n> ___\n> ***A NEED FOR SPEED.*** The street racer was born to be behind the wheels of a vehicle. A street racer can enter a vehicle using only 5ft. of movement, and they gain advantage on reflex saves to avoid falling off of a vehicle.\n>\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage. Nighttime street races have become the most popular of illegal sports in the city. Street racers dedicate themselves to the art of racing, a life in the limelight even if only for a few minutes."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Enforcer",
+      "description": "Medium human (any) — AC 15 (Standard Ballistic Vest), HP 17 (3d8+3), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Corporate Enforcer\n> *Medium human (any)*\n> ___\n> - **Armor Class** 15 (Standard Ballistic Vest)\n> - **Hit Points** 17 (3d8+3)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Augmentations** Quickened Reflexes\n> - **Skills** Initiative +6\n> - **Sense** Passive Perception 11\n> - **Saving Throws** Reflex +3\n> - **Languages** English, one other language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+1|+1|+1|+0|+0|\n> ___\n> ***NO PAIN.*** Years of conditioning and training have taught the corporate enforcer to deal with some pain effectively. As a bonus action, the corporate enforcer can heal themselves 1d4 once per day.\n>\n> ### Actions\n>\n> ***Kasai Corporation SMG.*** Ranged Weapon Attack: +3 to hit, range 40/120 ft., one target. Hit: 8 (3d4) ballistic damage.\n>\n> ***Stun Baton.*** Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 4 (1d6+0) electric damage. These corporate thugs have stood out among the countless corp soldiers they stand side by side with. Singled out and trained specifically to lead battalions, these enforcers have a loyalty to their corps that border on the religious."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Law Enforcement Officer",
+      "description": "medium human (any) — AC 14 (Kevlar Jacket), HP 34 (4d10+12), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Law Enforcement Officer\n> *medium human (any)*\n> ___\n> - **Armor Class** 14 (Kevlar Jacket)\n> - **Hit Points** 34 (4d10+12)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Augmentations** Recoil Reduction\n> - **Skills** Perception +3\n> - **Sense** Passive Perception 13\n> - **Languages** English, and one other, usually Mandarin\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+3|+1|+0|+0|\n> ___\n> ### Actions\n>\n> ***Multiattack.*** The law enforcement officer may make two melee, or one ranged attack per round.\n>\n> ***Detroit Industries SMG.*** Ranged Weapon Attack: +4 to hit, range 40/120 ft., one target. Hit: 11 (4d4+1) ballistic damage.\n>\n> ***Baton.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d4+2) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Light Combat Unit",
+      "description": "medium machine (mech) — AC 12 (Armor Plating), HP 23 (5d8), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Light Combat Unit\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 12 (Armor Plating)\n> - **Hit Points** 23 (5d8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic, Bludgeoning, Piercing, and Slashing\n> - **Condition Immunity** Frightened, Poisoned\n> - **Sense** Passive Perception 10\n> - **Languages** All\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+4|+2|+0|+0|+0|+0|\n> ___\n> ### Actions\n>\n> ***KHMA Heavy Pistol.*** Ranged Weapon Attack: +4 to hit, range 60/180 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Slam.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (1d10+4) bludgeoning damage. Challenge 1 The oldest criminal gang on the streets: The SFPD. To protect and serve the corporate elite at the expense of the little guy. Law Enforcement Officers come from many backgrounds and walks of life, but they all share one thing: A lust for power, and a hatred for those who don’t have it. The Light Combat Unit has been around for generations. Originally introduced with a somewhat rocky launch in 2077, this mech was refined and now makes up the bulk of all mechs you’ll see in day to day life. From laborers on construction sites, to auxiliary security at corporate HQs, the Light Combat Unit is as versatile as it is commonplace."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Novice Hacker",
+      "description": "medium human (any) — AC 16 (Light-Duty Vest), HP 22 (4d8+4), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Novice Hacker\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Light-Duty Vest)\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Skills** Hacking +6, Perception +4\n> - **Sense** Passive Perception 14\n> - **Languages** English, and one other\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+3|+1|+2|+4|+2|\n> ___\n> ***ACTION SURGE.*** Once per day, the hacker can take one additional action on top of their regular action and a possible bonus action.\n>\n> ### Actions\n>\n> ***Kasai Corporation Rifle.*** Ranged Weapon Attack: +5 to hit, range 60/180 ft., one target. Hit: 9 (2d8) ballistic damage.\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d6+3) slashing damage.\n>\n> ***Ghosted.*** The novice hacker targets one human or synthetic that she can see within 30 feet of her. The novice hacker attempts to gain access to the target’s memories via its neurolink. The target must succeed on a DC14 Mind saving throw or become ghosted. The ghosted creature has memories implanted in their mind by the novice hacker and regards the novice hacker as a trusted friend to be heeded and protected. Although the target isn’t under the novice hacker’s control, it takes her requests or actions in the most favorable way it can. Each time the novice hacker or her allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the novice hacker dies. If a target’s saving throw is successful, the target is immune to the novice hacker’s ghosting for the next 24 hours. This effect can only target one creature at a time. False memories implanted by this action, even when realized as fake, cannot be removed."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Large Spiderbot",
+      "description": "Medium machine (mech) — AC 15 (Armor Plating), HP 30 (4d8+12), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Large Spiderbot\n> *Medium machine (mech)*\n> ___\n> - **Armor Class** 15 (Armor Plating)\n> - **Hit Points** 30 (4d8+12)\n> - **Speed** 35 ft., Climb 25 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +2\n> - **Sense** Passive Perception 12\n> - **Languages** English, and one other, usually Mandarin\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+4|+3|+0|+0|+0|\n> ___\n> ***STRONG AND STABLE.*** The spiderbot is built low to the ground and designed to take immense pressure. The spiderbot has advantage on saves vs being knocked prone or being forcibly moved and counts as one size category larger to determine weights it can carry.\n>\n> ### Actions\n>\n> ***Multiattack.*** The large spiderbot may make two melee, or one ranged attack per round.\n>\n> ***Built in Submachine Gun.*** Ranged Weapon Attack: +6 to hit, range 40/120ft., one target. Hit: 8 (3d4) ballistic damage.\n>\n> ***Poison Injectors.*** Melee Weapon Attack: +4 to hit, range 5ft, one target. Hit: 4 (1d4+2) piercing damage plus 7 (2d6) poison damage. This lethal mech was originally created for use by government agencies before being purchased by\n>\n> ***Regierung.*** The spider-like design is effective in difficult environments making the mech an important part of Regierung (and other corp) private security units."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Guard Canine",
+      "description": "Medium machine (mech) — AC 13 (Armor Plating), HP 28 (5d8+5), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Guard Canine\n> *Medium machine (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 28 (5d8+5)\n> - **Speed** 40 ft.\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +3\n> - **Sense** Passive Perception 13\n> - **Languages** —\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+3|+1|+1|-3|-3|\n> ___\n> ***PACK TACTICS.*** The guard canine has advantage on attack rolls against a creature if at least one of the guard canine allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Multiattack.*** The guard canine makes two attacks on its turn, one with its bite and one with its claws.\n>\n> ***Bite.*** Melee Weapon Attack: +4 to Hit, range 5ft, one target, Hit: 7 (2d4+2) piercing damage.\n>\n> ***Claws.*** Melee Weapon Attack: +4 to Hit, range 5ft, one target, Hit: 6 (1d6+2) piercing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Advanced Sentrybot",
+      "description": "Medium machine (mech) — AC 16 (Armor Plating), HP 22 (4d8+4), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Advanced Sentrybot\n> *Medium machine (mech)*\n> ___\n> - **Armor Class** 16 (Armor Plating)\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +5\n> - **Sense** Darkvision 60 ft., Passive Perception 15\n> - **Languages** English, Mandarin, Spanish, and Dutch\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|+3|+0|-1|\n> ___\n> ***HEAT SENSORS.*** The advanced sentrybot can use heat signatures to spot potential threats. It has advantage on checks to locate hidden creatures, including those using Invisiskin, unless the creatures are masking their heat source.\n>\n> ***DEPLOYABLE.*** These advanced sentrybots can deploy themselves as an action. While deployed they are immune to the prone condition and cannot move or be moved until it uses its action to remove this status. Additionally, while deployed it does not gain disadvantage on ranged attack rolls within 5ft.\n>\n> ### Actions\n>\n> ***Built in SMG.*** Ranged Weapon Attack: +4 to hit, range 40/120ft., one target. Hit: 10 (4d4) ballistic damage. A mechanical contraption created to serve as a pet or weapon to the more fringe members of society, these mechs are often kept in packs by ruthless gang captains. A more advanced and expensive model of the sentrybot, but capable of holding its position for longer periods of time. This model’s schematic was the subject of corporate spying and is now made by dozens of different companies for military or consumer use."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Nerve Drainer",
+      "description": "Medium machine (mech) — AC 14 (Armor Plating), HP 33 (6d8+6), CR 1 (200 XP) EMERGENCY REPAIRS (RECHARGE 5-6). Using a store of nanobots, the nerve drainer can repair itself. When using this ability, the nerve drainer immediately regains 2d6+2 hit points.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Nerve Drainer\n> *Medium machine (mech)*\n> ___\n> - **Armor Class** 14 (Armor Plating)\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +4\n> - **Sense** Passive Perception 14\n> - **Languages** English, and one other, usually Mandarin\n> - **Challenge** 1 (200 XP) EMERGENCY REPAIRS (RECHARGE 5-6). Using a store of nanobots, the nerve drainer can repair itself. When using this ability, the nerve drainer immediately regains 2d6+2 hit points.\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|+2|+0|+0|\n> ___\n> ### Actions\n>\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target, 5 (1d4+2) piercing damage plus 6 (2d4) psychic damage, and the target’s dexterity score is reduced by 1d4. The target dies if their dexterity score is reduced to 0, otherwise they regain lost dexterity at a rate of 1 per 2 hours sleep. This attack does not deal psychic damage if the target does not have a neurolink. A complex and dangerous mech used by augment pirates to immobilize or kill their victims without damaging any of the target’s primary augments. This mech is highly illegal and owning one is asking for a death sentence. This fact has not stopped them from being a common sight in the black market aug-shops."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Machine God Preacher",
+      "description": "Medium human (any) — AC 14 (Concealable Ballistic Vest), HP 26 (4d8+8), CR 1 (200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Machine God Preacher\n> *Medium human (any)*\n> ___\n> - **Armor Class** 14 (Concealable Ballistic Vest)\n> - **Hit Points** 26 (4d8+8)\n> - **Speed** 30 ft., climb 15 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Augmentations** Shenzhen Landing and Climbing System, multiple Replacements.\n> - **Sense** Passive Perception 12\n> - **Languages** English, two others\n> - **Challenge** 1 (200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+1|+2|+1|+2|+3|\n> ___\n> ***PREACH.*** The machine god preacher is an individual of great presence. Using an action they may inspire all of their allies within 30ft of them that can hear them. Allies inspired in this way gain a +1 to hit on attack rolls until the end of their next turn.\n>\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +3 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Hammer.*** Melee Weapon Attack: +2 to hit, reach 5ft., one target. Hit: 2 (1d4+0) slashing damage. An individual of conviction and wrath, the machine god preachers are infamously known for their charismatic brutality. Only the most ‘devoted’ followers are given this title."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gang Lieutenant",
+      "description": "medium human (any) — AC 17 (Military Police Armor), HP 41 (9d8), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Gang Lieutenant\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Military Police Armor)\n> - **Hit Points** 41 (9d8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Saving Throws** Reflex +5, Fortitude +3\n> - **Sense** Passive Perception 12\n> - **Languages** English, two others\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+0|+2|+0|+3|\n> ___\n> ***POINT BLANK SHOOTER.*** The gang lieutenant suffers no penalties from shooting a target at close range, including effects causing disadvantage.\n>\n> ### Actions\n>\n> ***Multiattack.*** The gang lieutenant makes two attacks per round.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +5 to hit, reach 5ft., one target. Hit: 6 (1d6+2) slashing damage.\n>\n> ***Frag Grenades Mk I (x1).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 2d8 ballistic damage, or half as much damage on a successful save."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gouger",
+      "description": "medium infected (any) — AC 13, HP 45 (6d10+12), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Gouger\n> *medium infected (any)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 45 (6d10+12)\n> - **Speed** 40 ft.\n> - **Condition Immunity** Frightened\n> - **Sense** Blindsight up to 60 ft. blind beyond this radius, Passive Perception 7\n> - **Languages** Can’t speak but can understand the languages it knew before it was infected\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+3|+2|-3|+2|-2|\n> ___\n> ### Actions\n>\n> ***Clawed.*** Melee Weapon Attack: +6 to hit, reach 5ft., one target. Hit: 12 (2d8+3) piercing damage. On a hit, the target is grappled (escape DC13).\n>\n> ***Gouge Eyes.*** Melee Weapon Attack: +6 to hit, reach 5ft., one target that is grappled by the gouger. Hit: 12 (2d8+3) piercing damage. If this damage reduces the target to 0 hit points, it gouges out the target’s eyes, blinding them. Challenge 2 All street rats and other minor gang members report to the lieutenant, who makes most of the field decisions. Lieutenants report to a gang captain, who reports to the head of the gang. Gougers are the unfortunate victims of biochemical fallout from weapons once used in the many border skirmishes around the world. A compound in these weapons, created by the now defunct megacorporation Koschei Conglomeration, still lingers in uninhabitable pockets around the badlands. Victims of exposure to this chemical take on symptoms of a transmittable virus, leading to whole populations of the infected. Although gougers are aware of their actions they have no control over the violence they commit."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Spiced-Out Thug",
+      "description": "medium human (any) — AC 12 (Padded Jumpsuit), HP 59 (9d8+18), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Spiced-Out Thug\n> *medium human (any)*\n> ___\n> - **Armor Class** 12 (Padded Jumpsuit)\n> - **Hit Points** 59 (9d8+18)\n> - **Speed** 30 ft.\n> - **Sense** Passive Perception 10\n> - **Languages** English, two others\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+1|+2|+0|+0|+0|\n> ___\n> ***RECKLESS.*** At the start of its turn, the thug can gain advantage on all weapon attack rolls during that turn, but attack rolls against it have advantage until the start of its next turn.\n>\n> ### Actions\n>\n> ***Rapid Fire Shotgun.*** Ranged Weapon Attack: +4 to hit, range 20/40 ft., one target. Hit: 14 (3d8) ballistic damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Private Eye",
+      "description": "medium human (any) — AC 16 (Concealable Ballistic Vest), HP 45 (7d8+14), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Private Eye\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Concealable Ballistic Vest)\n> - **Hit Points** 45 (7d8+14)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Perception +5, Investigation +5, Persuasion +5, Presence +5\n> - **Saving Throws** Reflex +6, Fortitude +3\n> - **Sense** Passive Perception 15\n> - **Languages** English, two others\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+3|+0|+2|+1|+2|\n> ___\n> ***INVESTIGATORS EYE.*** The private eye has advantage on perception tests that rely on sight.\n>\n> ***TOUGH JOB.*** The private eye gains an additional 2 hit points per hit die and proficiency in Fortitude saving throws. These are both already calculated in this stat block.\n>\n> ### Actions\n>\n> ***Multiattack.*** The private eye makes two attacks per round.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +6 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Cobra Retractable Baton.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 5 (1d6+1) bludgeoning damage. With the way the world is, people are always looking for an escape. Drugs, alcohol, VR – anything to distract them from the misery. When distraction turns to addiction, and addiction becomes desperation, some folks end up with nothing left to lose. The spiced-out thug is one of those people; pushed too far and one bad trip from murder. Individuals capable of finding missing information, PI work is a dangerous career in a world built on secrets. But a tough life creates tough people and the private eye has seen everything that can go wrong in society."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Riot Restrictor",
+      "description": "large machine (mech) — AC 13 (Armor Plating), HP 59 (9d8+18), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Riot Restrictor\n> *large machine (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 59 (9d8+18)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Athletics +4\n> - **Sense** Passive Perception 11\n> - **Languages** English, Mandarin, Spanish, and Dutch\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+1|+2|-2|+1|-4|\n> ___\n> ***STATIC GRIP.*** The riot restrictor’s hands are charged with a stun unit. While grappling a creature, the riot restrictor can emit an electrical surge, stunning the creature.\n>\n> ***FILAMENT LIMBS.*** The riot restrictors are developed to support restrictors in mass crowd control situations or deadly target acquisition. Designed with the filament grip module, the riot restrictor has four filament cord arms allowing it to reach multiple and distant enemies, while keeping up its mobility.\n>\n> ### Actions\n>\n> ***Multiattack.*** The restrictor makes four riot control attacks or one static grip attack per round.\n>\n> ***Riot Control.*** Melee Weapon Attack: +2 to hit, reach 10 ft., one target. Hit: 6 (1d6+2) bludgeoning damage. If the target is a medium or smaller creature, it is grappled (escape\n>\n> ***DC14).*** Until this grapple ends, the creature is grappled, and restrained, and the riot restrictor can’t use this arm to attack other targets. Static\n>\n> ***Grip.*** The riot restrictor unleashes an electrical surge into grappled creatures. Each creature in its grasp must succeed on a DC12 Fortitude saving throw or be stunned for 1 minute. A"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Shield Mech",
+      "description": "medium machine (mech) — AC 17 (Specialized Armor Plating), HP 84 (8d10+40), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Shield Mech\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 17 (Specialized Armor Plating)\n> - **Hit Points** 84 (8d10+40)\n> - **Speed** 5 ft., hover 20 ft.\n> - **Damage Resistances** Ballistic\n> - **Condition Immunity** Frightened, Prone, Poisoned\n> - **Saving Throws** Fortitude +8\n> - **Sense** Passive Perception 8\n> - **Languages** All\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+0|+5|-2|+0|-2|\n> ___\n> ***REACTIVE CARAPACE.*** The first time a shield mech takes damage from a non-ballistic source in a round it gains resistance to that damage type until the end of its next turn. It can only resist one additional damage type at a time.\n>\n> ### Actions\n>\n> ***Slam.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6+2) bludgeoning damage. creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Riot Restrictors are a more robust version of the restrictor and even more effective at controlling crowds. First deployed after the collapse of the United Nations they have been used around the world by megacorps forces ever since. A defensive mech designed by the advanced engineers at Houston Dynamics, this mech is capable of surviving in a variety of environments and taking large amounts of damage before breaking down."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Trained Engineer",
+      "description": "medium human (any) — AC 13 (Padded Jumpsuit), HP 28 (5d8+5), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Trained Engineer\n> *medium human (any)*\n> ___\n> - **Armor Class** 13 (Padded Jumpsuit)\n> - **Hit Points** 28 (5d8+5)\n> - **Speed** 30 ft.\n> - **Skills** Perception +5, Mechanics +6, Hacking +6\n> - **Sense** Passive Perception 15\n> - **Languages** English, and one other language\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+1|+2|+3|+0|\n> ___\n> ***JURY RIGGING.*** A trained engineer always counts as having the appropriate tools for any tool proficiency.\n>\n> ***RAPID REPAIR.*** As an action the trained engineer may restore 2d6+2 hit points to any mech within 5ft., even restoring mechs from 0 hit points unless they are totally destroyed.\n>\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage. Part engineer, mechanic, and even a bit of hacker. This individual has solid training in keeping things running when everything should have given up have long ago."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Soldier",
+      "description": "medium human (any) — AC 15 (ZA Korp Armor), HP 39 (7d8+7), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Corporate Soldier\n> *medium human (any)*\n> ___\n> - **Armor Class** 15 (ZA Korp Armor)\n> - **Hit Points** 39 (7d8+7)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Augmentations** Cat’s Eyes, Quickened Reflexes\n> - **Skills** Perception +4, Initiative +7\n> - **Saving Throws** Fortitude +4, Reflex +4\n> - **Sense** Darkvision 60ft., Passive Perception 14\n> - **Languages** English, and one other language\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|+1|+0|+0|\n> ___\n> ***NO PAIN.*** Years of conditioning and training have taught the corporate soldier to deal with most pain effectively. As a bonus action, the corporate soldier can heal themselves 2d4+1 once per day.\n>\n> ### Actions\n>\n> ***Multiattack.*** The corporate soldier may make two attacks per round.\n>\n> ***Kasai Corporation SMG.*** Ranged Weapon Attack: +6 to hit, range 40/120 ft., one target. Hit: 8 (3d4) ballistic damage.\n>\n> ***Stun Baton.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6+2) electric damage. A soldier who has renounced their legal status of humanity and become an object owned by their megacorporation. These corporate soldiers are nothing more than investments to their employers who use them for espionage, assassination and high-level security and dispose of them when they no longer serve any value."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Kruisstuk Mech",
+      "description": "small machine (mech) — AC 13 (Armor Plating), HP 60 (7d10+21), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Kruisstuk Mech\n> *small machine (mech)*\n> ___\n> - **Armor Class** 13 (Armor Plating)\n> - **Hit Points** 60 (7d10+21)\n> - **Speed** 40 ft., Climb 40 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Condition Immunity** Frightened, Poisoned\n> - **Skills** Perception +1\n> - **Sense** Passive Perception 11\n> - **Languages** Can understand English, Mandarin, Spanish, and Dutch\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+3|-2|+1|-2|\n> ___\n> ***EMP SHIELDED.*** The kruisstuk mech has EMP shielding and is unaffected by EMP attacks.\n>\n> ### Actions\n>\n> ***Multiattack.*** The Kruisstuk mech may make two attacks per round.\n>\n> ***Standard Assault Rifle.*** Ranged Weapon Attack: +5 to hit, range 60/180 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Slam.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d10+1) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Retirement Officer",
+      "description": "medium human (any) — AC 15 (Concealable Ballistic Vest), HP 33 (6d8+6), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Retirement Officer\n> *medium human (any)*\n> ___\n> - **Armor Class** 15 (Concealable Ballistic Vest)\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Perception +4, Investigation +4\n> - **Sense** Passive Perception 14\n> - **Languages** English, One Other Language\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+1|+1|+0|+0|\n> ___\n> ***SYNTH HUNTER.*** The retirement officer gains advantage on perception and investigation checks against synths, and deals an additional 1d6 ballistic damage with their heavy pistol against synths.\n>\n> ### Actions\n>\n> ***Multiattack.*** The retirement officer may make two attacks per round.\n>\n> ***KHMA Heavy Pistol.*** Ranged Weapon Attack: +7 to hit, range 60/180 ft., one target. Hit: 7 (2d6) ballistic damage plus 4 (1d6) ballistic damage if target is a synth. CHALLENGE 3 This personal combat mech was designed as a bodyguard but became more popular as an assault unit. Developed by Regierung Kybernetik, this mech is now quite common among high-end security forces. After the development of synthetic lifeforms, some began to worry about the potential for rebellion or escapees trying to flee beyond the reach of the government. To prevent this from happening the government formed a specialized task force, known as the Retirement Office. A subdivision of the police department. The Retirement Office and its officers deal with any potential synthetic threats."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Surviving Cyberpunk",
+      "description": "medium human (any) — AC 16 (Standard Ballistic Vest), HP 44 (8d8+8), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Surviving Cyberpunk\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Standard Ballistic Vest)\n> - **Hit Points** 44 (8d8+8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Skills** Perception +4, Hacking +3\n> - **Sense** Passive Perception 14\n> - **Languages** English, One Other Language\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+1|+1|+0|+0|\n> ___\n> ***BLINDSIDE SHOOTING.*** The surviving cyberpunk does not suffer disadvantage when firing a ranged weapon when an enemy is within 5 feet.\n>\n> ***SNEAK ATTACK (1/ROUND).*** Once per turn the surviving cyberpunk may add 7 (2d6) ballistic damage to any ranged weapon attack.\n>\n> ### Actions\n>\n> ***Multiattack.*** The cyberpunk may make two attacks per round.\n>\n> ***Street Shotgun.*** Ranged Weapon Attack: +5 to hit, range 20/50 ft., one target. Hit: 9 (2d8) ballistic damage. 21st century pistol. Ranged Weapon Attack: +5 to hit, reach 5ft., one target. Hit: 5 (2d4) ballistic damage.\n>\n> ***Frag Grenades Mk I (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 2d8 ballistic damage, or half as much damage on a successful save."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "S.W.A.T. Officer",
+      "description": "medium human (any) — AC 16 (Standard Ballistic Vest), HP 30 (6d8+6), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## S.W.A.T. Officer\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Standard Ballistic Vest)\n> - **Hit Points** 30 (6d8+6)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Skills** Perception +3\n> - **Sense** Passive Perception 13\n> - **Languages** English, One Other Language\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+1|+0|+0|+0|\n> ___\n> ***PACK TACTICS.*** The S.W.A.T. officer has advantage on an attack rolls against a creature if at least one of their allies are within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ***COORDINATED STRIKE.*** The S.W.A.T. officer is capable of taking the disengage action as a bonus action.\n>\n> ### Actions\n>\n> ***Multiattack.*** The S.W.A.T. officer may make two attacks per round.\n>\n> ***Detroit Industries SMG.*** Ranged Weapon Attack: +5 to hit, range 40/120 ft., one target. Hit: 10 (4d4) ballistic damage.\n>\n> ***Cobra Retractable Baton.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 5 (1d6+1) bludgeoning damage.\n>\n> ***Flashbang (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Fortitude saving throw or take 1d6 psychic damage and gain the blinded and deafened condition for 6 seconds, or be half as much damage, and no conditions on a successful save. The life of a cyberpunk is a dangerous one, full of threats, traps, and backstabbing. The cyberpunks that live longest have the skills necessary to survive on the street. Rivalries and threats are always around the corner, but a smart cyberpunk lives life one day at a time. It’s not just beat cops that the citizens hope to rely on. If a situation gets too dangerous for the standard police force, a team of highly trained S.W.A.T. officers is available to resolve the situation. These well-trained specialists are the best that the city government has to offer."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Reprogramed Combat Mech",
+      "description": "medium machine (mech) — AC 14 (Armor Plating), HP 51 (6d10+18), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Reprogramed Combat Mech\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 14 (Armor Plating)\n> - **Hit Points** 51 (6d10+18)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Damage Vulnerabilities** Electric\n> - **Condition Immunity** Frightened, Poisoned\n> - **Sense** Passive Perception 8\n> - **Languages** Can understand English, Mandarin, Spanish, and Dutch\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+3|-2|+1|-2|\n> ___\n> ***HAYWIRE FIRING.*** Whenever the reprogrammed combat mech takes the attack action, it may choose to gain advantage on its attack rolls, however all attack rolls against it have advantage until the end of the reprogramed combat mechs next turn.\n>\n> ### Actions\n>\n> ***Multiattack.*** The reprogrammed combat mech may make two attacks per round.\n>\n> ***Standard Assault Rifle.*** Ranged Weapon Attack: +5 to hit, range 60/180 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Slam.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10+2) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Augmented Veteran",
+      "description": "medium human (any) — AC 16 (Light-Duty Vest), HP 60 (7d8+28), CR 3 (700 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Augmented Veteran\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Light-Duty Vest)\n> - **Hit Points** 60 (7d8+28)\n> - **Speed** 40 ft.\n> - **Augmentations** Recoil Reduction, Runners, Toughened\n> - **Damage Resistances** DR/3 Ballistic\n> - **Sense** Passive Perception 10\n> - **Languages** English, One Other Language\n> - **Challenge** 3 (700 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+2|+0|+1|+0|\n> ___\n> ### Actions\n>\n> ***Multiattack.*** The augmented veteran may make two attacks per round.\n>\n> ***Combat Shotgun.*** Ranged Weapon Attack: +5 to hit, range 20/40ft., one target. Hit: 15 (3d8+1) ballistic damage.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 8 (2d6+1) ballistic damage. Most combat mechs are employed by military and private organizations, but some of them ‘fall off of the back of the delivery truck’. Combat mechs are often sold to the highest bidder, but the process of reprogramming them leads to some minor faults. The armies of the world invest in the best soldiers, from the private security of the megacorporations to the armed forces of each government. Many soldiers volunteer themselves to become weapons of war and are fitted with numerous augments all provided by the employer. These soldiers often have difficulty finding honest work when they are no longer necessary, or their tech becomes obsolete."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cyber-vampire",
+      "description": "medium infected (any) — AC 15, HP 75 (10d10 + 20), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Cyber-vampire\n> *medium infected (any)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 75 (10d10 + 20)\n> - **Speed** 35 ft.\n> - **Condition Immunities** Frightened, Ghosted\n> - **Sense** Blindsight up to 60ft., blind beyond this radius, Passive Perception 7\n> - **Languages** Can’t speak but can understand the languages it knew before it was infected\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+5|+2|-3|+2|-2|\n> ___\n> ***EXPOSED THROAT.*** The cyber-vampire has advantage on attack rolls against creatures it is currently grappling. While grappling a creature attacks against the cyber-vampire have advantage to hit.\n>\n> ### Actions\n>\n> ***Bone Claws.*** Melee Weapon Attack: +8 to hit, reach 5ft., one target. Hit: 14 (2d8+5) piercing damage. On a hit, the target is grappled (escape DC13).\n>\n> ***Blood Drain.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target that is grappled. Hit: 9 (2d8) piercing damage plus 4 (1d6) radiation damage. The cyber-vampire regains 7 (2d6) hit points."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cultist of the Machine",
+      "description": "medium human (any) — AC 17 (Tactical Vest), HP 51 (6d8+24), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Cultist of the Machine\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Tactical Vest)\n> - **Hit Points** 51 (6d8+24)\n> - **Speed** 30 ft.\n> - **Augmentations** Machine Fire Spitter, Toughened\n> - **Damage Resistances** Ballistic\n> - **Skills** Hacking +4, Mechanics +4, Persuasion +5\n> - **Sense** Passive Perception 11\n> - **Languages** English, One Other Language\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+2|+1|+1|+2|\n> ___\n> ### Actions\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Machine Fire Spitter.*** As an action the cultist may activate their fire spitter. Each creature in a 15ft. cone from the front of the cultist must make a DC13 Reflex saving throw, taking 21 (6d6) fire damage on a fail and half as much on a success. The cultists takes 1d8 fire damage. If this damage reduces the cultist to 0hp the cone changes into a 30ft. sphere. centered on the cultist. CHALLENGE 4 These cursed individuals suffer from a horrible degenerative disease called BSDR-1897. This disease takes control of the neurolink and forces the individual to consume the bodily fluids of a living organism to survive. Despite complete awareness of what is happening the cyber-vampire is unable to control their body. It is generally agreed that putting the infected down is a mercy. For many people the development of technology represents something far greater than just having the newest gear. It is the road to ascension. While some religions reject technology, others embrace it, such as the church of the Machine Ascendant. According to church doctrine, complete augmentation allows the devout to become as the gods."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "S.W.A.T. Captain",
+      "description": "medium human (any) — AC 18 (Tactical Vest, Light Helmet), HP 65 (10d8+20), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## S.W.A.T. Captain\n> *medium human (any)*\n> ___\n> - **Armor Class** 18 (Tactical Vest, Light Helmet)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Skills** Perception +4, Intimidation +4\n> - **Sense** Passive Perception 14\n> - **Languages** English, One Other Language\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+2|+1|+0|+1|\n> ___\n> ***COORDINATED STRIKE.*** The S.W.A.T. captain is capable of taking the disengage action as a bonus action.\n>\n> ***AUTHORITATIVE COMMAND.*** As an action the S.W.A.T. captain can give advantage on attack rolls and saving throws to up to three allies within 30ft. of them.\n>\n> ### Actions\n>\n> ***Multiattack.*** The S.W.A.T. captain may make two attacks per round.\n>\n> ***Detroit Industries SMG.*** Ranged Weapon Attack: +5 to hit, range 40/120 ft., one target. Hit: 10 (4d4) ballistic damage.\n>\n> ***Cobra Retractable Baton.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 5 (1d6+1) bludgeoning damage.\n>\n> ***Flashbang (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Fortitude saving throw or take 1d6 psychic damage and gain the blinded and deafened condition for 6 seconds, or be half as much damage, and no conditions on a successful save."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Synth Freedom Fighter",
+      "description": "medium human (synth) — AC 16 (Composite Weaving), HP 60 (8d8+24), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Synth Freedom Fighter\n> *medium human (synth)*\n> ___\n> - **Armor Class** 16 (Composite Weaving)\n> - **Hit Points** 60 (8d8+24)\n> - **Speed** 30 ft.\n> - **Augmentations** Toughened\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Hacking +4, Mechanics +4, Persuasion +3\n> - **Sense** Passive Perception 12\n> - **Languages** English, One Other Language\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+3|+1|+2|+1|+0|\n> ___\n> ***BIOENHANCED.*** The synth freedom fighter has advantage on saves to avoid disease.\n>\n> ***HARDENED BY WAR.*** The synth freedom fighter has advantage on saves vs the frightened condition.\n>\n> ### Actions\n>\n> ***Multiattack.*** The synth freedom fighter makes two attacks per round.\n>\n> ***Standard Assault Rifle.*** Ranged Weapon Attack: +6 to hit, range 60/180 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +6 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage. Whenever the S.W.A.T. team is deployed it is required to have specialized coordination. These skilled police officers stand apart from the rest of the team and lead them into the most dangerous of situations. These officers put their lives on the line with every mission. For many synths a life of work is all that they know, though escape is possible. Upon fleeing the synth spends life constantly under the threat of the retirement officers. Most synths end up joining with other escaped synths to create a freedom fighting force. These synths fight for human rights and they will not stop – even if it means using fear and intimidation – until the world acknowledges them as equals."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Roboronin",
+      "description": "medium human (any) — AC 14 (16 with Blade Dancer), HP 65 (10d8+20), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Roboronin\n> *medium human (any)*\n> ___\n> - **Armor Class** 14 (16 with Blade Dancer)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 35 ft.\n> - **Augmentations** Quickened Reflexes, Invisi- skin, Jäger Legs\n> - **Skills** Stealth +7, Initiative +9\n> - **Saving Throws** Reflex +9\n> - **Sense** Passive Perception 11\n> - **Languages** English, One Other Language\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+4|+2|+1|+1|-1|\n> ___\n> ***BLADE DANCER.*** The roboronin can add their constitution bonus to their armor class while wielding a sword. Additionally, after they have taken the attack action with a sword, they may take the dash or disengage action as bonus actions.\n>\n> ### Actions\n>\n> ***Multiattack.*** The roboronin makes two attacks with their monoedged katana.\n>\n> ***Monoedged Katana.*** Melee Weapon Attack: +7 to hit, 5ft reach, one target. Hit: 9 (1d8+4) slashing damage. Ignores resistance to slashing damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gang Captain",
+      "description": "medium human (any) — AC 17 (ZA Korp Armor, Helmet), HP 54 (12d8), CR 4 (1100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Gang Captain\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (ZA Korp Armor, Helmet)\n> - **Hit Points** 54 (12d8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Sense** Passive Perception 15\n> - **Languages** English, Two Other Language\n> - **Challenge** 4 (1100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+3|+0|+2|+0|+3|\n> ___\n> ***POINT BLANK SHOOTER.*** The gang captain suffers no penalties from shooting a target at close range, including disadvantage.\n>\n> ***INTIMIDATING PRESENCE.*** As an action the gang captain can attempt to intimidate up to 5 creatures within 30ft. that can see them. The targets must make a DC14 Mind saving throw or be frightened for 1 Minute. A target may attempt this save again at the end of their turn.\n>\n> ### Actions\n>\n> ***Multiattack.*** The gang captain makes two attacks per round.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +6 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Frag Grenades Mk I (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 2d8 ballistic damage, or half as much damage on a successful save.\n>\n> ***Guns rule the streets.*** Standing amid the hail of bullets, however, are those who believe that the way of the sword is the ideal response. Most common among these idealists are the street samurai who work with cyberpunks, also called roboronin when working as roving mercenaries. Like any organization a gang has a hierarchy of leadership, from the lowliest street thug to the top dogs. The captain sits between the two worlds, working between the streets and penthouse hotels, issuing the commands, and bringing the concerns of the street team to the leadership. Captains serve to link the leaders of the crime word with their many subordinates, and without them the gangs would quickly fall apart."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Waarborg Mech",
+      "description": "large machine (mech) — AC 15 (Armor Plating), HP 135 (18d8+54), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Waarborg Mech\n> *large machine (mech)*\n> ___\n> - **Armor Class** 15 (Armor Plating)\n> - **Hit Points** 135 (18d8+54)\n> - **Speed** 40 ft., climb 40 ft.\n> - **Condition Immunities** Frightened, Poisoned. Damage Resistamces. DR/3 Ballistic\n> - **Skills** Perception +7\n> - **Sense** Passive Perception 17\n> - **Languages** English, Mandarin, Spanish, and Dutch\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+5|+5|+3|+0|+1|-2|\n> ___\n> ***EMP SHIELDED.*** The waarborg mech has EMP shielding and is unaffected by EMP attacks.\n>\n> ### Actions\n>\n> ***Multiattack.*** The mech may make two attacks per round.\n>\n> ***Standard Assault Rifle.*** Ranged Weapon Attack: +8 to hit, range 60/180 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Flamethrower.*** Ranged Weapon Attack: +8 to hit, range 30/60 ft., one target. Hit: 14 (4d6) fire damage.\n>\n> ***Slam.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 14 (2d8+5) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cyberninja",
+      "description": "medium human (any) — AC 17 (Concealable Ballistic Vest), HP 75 (10d8+30), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Cyberninja\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Concealable Ballistic Vest)\n> - **Hit Points** 75 (10d8+30)\n> - **Speed** 30 ft.\n> - **Augmentations** Quickened Reflexes, Invisi-skin Damage Resistamces. DR/2 Ballistic\n> - **Skills** Perception +4, Stealth +7, Initiative +9\n> - **Sense** Passive Perception 14\n> - **Saving Throws** Reflex +9\n> - **Languages** English, Cantonese, Mandarin, and Japanese\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+4|+2|+1|+0|+0|\n> ___\n> ***CYBERNINJA TRAINING.*** The cyberninja is trained in the art of stealth and movement. The cyberninja may take the dash, disengage, or hide actions as bonus actions on their turn. Additionally, whenever they take the hide action they may automatically activate their Invisi-skin.\n>\n> ***SNEAK ATTACK (1/ROUND).*** Once per turn the cyberninja may add 10 (3d6) damage to any weapon attack.\n>\n> ### Actions\n>\n> ***Multiattack.*** The cyberninja may make two attacks per round.\n>\n> ***Silenced Revolver.*** Ranged Weapon Attack: +7 to hit, range 25/75 ft., one target. Hit: 9 (2d8) ballistic damage.\n>\n> ***Monoedged Katana.*** Melee Weapon Attack: +7 to hit, 5ft reach, one target. Hit: 9 (1d8+4) slashing damage. Ignores resistance to slashing damage. CHALLENGE 5 A four-legged combat mech used for violent pacification and crowd control. These mechs have become the very face of corporate corruption and the loss of freedom. The cyberninja is a weapon of corporate war. Often the culprit of a high-profile murder, these specialist assassins are equipped with unlocked weapons and sent to kill rivals of their masters. A handful may break their conditioning and go rogue, but only about one in a thousand."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Veteran Hacker",
+      "description": "medium human (any) — AC 17 (Concealable Ballistic Vest, Helmet), HP 65 (10d8+20), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Veteran Hacker\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Concealable Ballistic Vest, Helmet)\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 30 ft.\n> - **Condition Immunities** Ghosted\n> - **Damage Resistances** DR/2 Ballistic\n> - **Saving Throws** Mind +6\n> - **Skills** Perception +6, Hacking +6, Mechanics +6\n> - **Sense** Passive Perception 16\n> - **Languages** English, and one other.\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+2|+2|+3|+3|+0|\n> ___\n> ***EXPLOITS.*** The veteran hacker has access to the following advanced exploits and can use these exploits a combined total of four times per day. The save DC for their exploits is DC15: Computer Interface, Exploding Grenades, Overcrowded HUD, Ping Echo, Healing.\n>\n> ### Actions\n>\n> ***Multiattack.*** The veteran hacker may make two attacks per round or may use its Ghosted ability and make one attack with their heavy pistol.\n>\n> ***Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Ghosted.*** The veteran hacker targets up to two humans or synthetics that she can see within 30ft. of her. The veteran hacker attempts to gain access to the target’s memories via its neurolink. The target must succeed on a DC15 Mind saving throw or become Ghosted. The ghosted creature has memories implanted in their mind by the veteran hacker and regards the veteran hacker as a trusted friend to be heeded and protected. Although the target isn’t under the veteran hacker’s control, it takes her requests or actions in the most favorable way it can. Each time the veteran hacker or their allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the veteran hacker dies. If a target’s saving throw is successful, the target is immune to the veteran hacker’s ghosting ability for the next 24 hours. This effect can only target one creature at a time. False memories implanted by this action, even when realized as fake, cannot be removed. Hackers spend their entire lives mastering the newest technology and breaking the codes. Newer hackers can stare at the codes for hours without making any progress, but for the veteran it only takes a quick glance to start calculating a means of breaking that code. Forced into a life of breaking codes with a hail of gunfire flying around them, these people are cool in nearly all situations."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Elite Soldier",
+      "description": "medium human (any) — AC 17 (Military Police Armor), HP 79 (12d8+24), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Corporate Elite Soldier\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Military Police Armor)\n> - **Hit Points** 79 (12d8+24)\n> - **Speed** 30 ft.\n> - **Augmentations** Enhanced Aiming MK. I, Recoil Reduction\n> - **Damage Resistances** Ballistic\n> - **Saving Throws** Fortitude +5\n> - **Sense** Passive Perception 10\n> - **Languages** English, and one other\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+3|+2|+0|+0|+0|\n> ___\n> ***SQUAD LEADER.*** As long as the corporate elite soldier is not incapacitated all security guards within 30ft of them gain Pack Tactics (The security guard has advantage on an attack roll against a creature if at least one of the security guard’s allies is within 5 feet of the creature and the ally isn’t incapacitated).\n>\n> ### Actions\n>\n> ***Multiattack.*** The corporate elite soldier may make two attacks per round.\n>\n> ***Standard Assault Rifle.*** Ranged Weapon Attack: +7 to hit, range 60/180 ft., one target. Hit: 15 (3d8+1) ballistic damage.\n>\n> ***Stun Baton.*** Melee Weapon Attack: +5 to hit, 5ft. reach, one target. Hit: 6 (1d6+2) electric damage.\n>\n> ***Frag Grenades Mk I.*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 2d8 ballistic damage, or half as much damage on a successful save. Church of the Machine"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Champion",
+      "description": "medium human (any) — AC 16 (Light Duty Vest), HP 113 (15d8+45), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Champion\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Light Duty Vest)\n> - **Hit Points** 113 (15d8+45)\n> - **Speed** 35 ft.\n> - **Augmentations** Jager Legs, Recoil Reduction\n> - **Damage Resistances** DR/3 Ballistic\n> - **Saving Throws** Fortitude +6\n> - **Sense** Passive Perception 10\n> - **Languages** English, and one other\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+4|+2|+3|+0|+0|+1|\n> ___\n> ***UNBREAKABLE WILL.*** The church champion has advantage on saving throws against being frightened.\n>\n> ***SAVAGE FIGHTER.*** Melee weapons deal one extra die of their damage type when the church champion hits with them (included in the attack).\n>\n> ***DEFLECT BLOW.*** As a reaction the church champion may adds 3 to its AC against one melee attack that would hit it. To do so, they must be able to see the attacker.\n>\n> ### Actions\n>\n> ***Multiattack.*** The church champion may make two attacks per round.\n>\n> ***Phase Shift Sword.*** Melee Weapon Attack: +7 to hit, 5ft. reach, one target. Hit: 14 (2d8+5), or 16 (2d10+5) slashing damage if used two handed. The best of the corporate security, with basic augments and a decent wage, these soldiers are often deployed to lead their less well-trained subordinates. With these benefits comes increased risk, and injury in this job is much worse than what the average desk jockey might suffer. Church champions devote themselves to fighting old religions so as to become closer to ascendancy. Every replaced limb is a reminder of their quest. These champions are savage fighters who never give up once a fight has begun."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Nanobot Hive",
+      "description": "large swarm of tiny machines (mech) — AC 15 (Armor Plating), HP 85 (10d10+30), CR 5 (1800 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Nanobot Hive\n> *large swarm of tiny machines (mech)*\n> ___\n> - **Armor Class** 15 (Armor Plating)\n> - **Hit Points** 85 (10d10+30)\n> - **Speed** 5 ft., fly 30 ft.\n> - **Condition Immunities** Exhausted, Frightened, Ghosted, Grappled, Poisoned, Prone, Restrained, Unconscious\n> - **Damage Resistances** Ballistic, Cold, Fire\n> - **Damage Immunities** Bludgeoning, Piercing, Slashing\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Sense** Blindsight 30ft., Passive Perception 10\n> - **Languages** —\n> - **Challenge** 5 (1800 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+4|+3|+0|+0|-2|\n> ___\n> ***SWARM.*** The swarm can occupy another creature’s space and vice versa, and the swarm can move through any 1-inch opening. The swarm can’t regain hit points or gain temporary hit points.\n>\n> ### Actions\n>\n> ***Disassembly Program.*** Melee Weapon Attack: +4 to hit, 0ft., one target. Hit: 9 (1d12+2) piercing damage, target must make a DC13 Reflex saving throw or worn armor takes a permanent and cumulative –1 penalty to its AC. Armor reduced to an AC of 10 in this way is destroyed.\n>\n> ***Nanorobotic Rippers.*** Everyone who starts their turn in the nanobot hive or moves into the nanobot hive for the first time must make a DC15 Fortitude save or take 15 (2d12+2) piercing damage. These nanorobotic swarms were originally designed as a pollution management tool, disassembling waste down to the molecular level. 50 years ago, selfreplicating nanobots threatened to end civilization before they were stopped by a team of cyberpunks."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Information Broker",
+      "description": "medium human (any) — AC 16 (Concealable Ballistic Vest), HP 105 (14d8+32), CR 6 (2300 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Information Broker\n> *medium human (any)*\n> ___\n> - **Armor Class** 16 (Concealable Ballistic Vest)\n> - **Hit Points** 105 (14d8+32)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Perception +7, Investigation +7, Persuasion +5, Intimidation +3, Stealth +6\n> - **Saving Throws** Mind +7\n> - **Sense** Passive Perception 17\n> - **Languages** English and three other languages\n> - **Challenge** 6 (2300 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+3|+3|+4|+1|+2|\n> ___\n> ***CUNNING ACTION.*** The Information broker is able to take the dash, disengage, or hide action as bonus action on their turn.\n>\n> ***EXPLOIT WEAKNESS.*** The information broker has learned to exploit the weaknesses of others. As a bonus action they choose up to three creatures they can see, and as long as they can see the target that creature has disadvantage on saving throws.\n>\n> ### Actions\n>\n> ***Multiattack.*** The information brokert makes three attacks on its turn.\n>\n> ***KMHA Combat Shotgun.*** Ranged Weapon Attack: +6 to hit, range 20/50 ft., one target. Hit: 14 (3d8) ballistic damage. Deployable Micro Sentrybot (recharge 6). The information broker deploys a sentrybot. The bot follows their instructions and acts on its own initiative."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Advanced Sentrybot (CR 6)",
+      "description": "medium machine (mech) — AC 20 (Armor Plating), HP 78 (12d8+24), CR 6 (2300 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Advanced Sentrybot (CR 6)\n> *medium machine (mech)*\n> ___\n> - **Armor Class** 20 (Armor Plating)\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 40 ft., burrow 20 ft.\n> - **Condition Immunities** Frightened, Poisoned\n> - **Damage Resistances** Ballistic\n> - **Skills** Perception +7\n> - **Sense** Darkvision 60 ft., Passive Perception\n> - **Languages** —\n> - **Challenge** 6 (2300 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+4|+1|+4|+1|+2|\n> ___\n> ***HEAT SENSORS.*** The sentrybot can use heat signatures to spot potential threats. It has advantage on checks to locate hidden creatures, including those using Invisi-skin, unless the creatures are masking their heat source.\n>\n> ### Actions\n>\n> ***Multiattack.*** The advanced sentrybot makes two attacks on its turn.\n>\n> ***Built in assault rifle.*** Ranged Weapon Attack: +7 to hit, range 60/180 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Burrow drill.*** Melee Weapon Attack: +6 to hit, range 5 ft., one target. Hit: 10 (2d6+3) piercing damage. CHALLENGE 6 Knowledge is power, and these words inspire the information brokers who seek to know everything that is going on in the city. With a little time, they can find out everything about a person’s life. Getting in contact with these individuals is both difficult and rewarding. With top of the line heat signature recognition software and a fully automatic weapon, these mechs are likely to become a more frequent sight over the next few years."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Starved Cyber-vampire",
+      "description": "medium infected (any) — AC 15 (Natural Armor), HP 136 (16d10 + 48), CR 6 (2300 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Starved Cyber-vampire\n> *medium infected (any)*\n> ___\n> - **Armor Class** 15 (Natural Armor)\n> - **Hit Points** 136 (16d10 + 48)\n> - **Speed** 40 ft.\n> - **Condition Immunities** Frightened, Ghosted\n> - **Skills** Athletics +5\n> - **Sense** Blindsight up to 60ft., blind beyond this radius, Passive Perception 7\n> - **Languages** Can’t speak but can understand the languages it knew before it was infected.\n> - **Challenge** 6 (2300 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+5|+3|-3|+2|-2|\n> ___\n> ***EXPOSED THROAT.*** The cyber-vampire has advantage on attack rolls against creatures it is currently grappling. While grappling a creature attacks against the cyber-vampire have advantage to hit.\n>\n> ***BLOOD FRENZY.*** When the cyber-vampire takes damage, it may use its reaction to move up to half its movement towards the creature that dealt it damage. If it ends its movement within 5ft of the creature it may immediately attempt to grapple the creature and gain an additional +3 on the check to do so.\n>\n> ### Actions\n>\n> ***Multiattack.*** The starved cyber-vampire may take either three bone claw attacks per round or two bone claw attacks and one blood drain attack.\n>\n> ***Bone Claws.*** Melee Weapon Attack: +8 to hit, reach 5ft., one target. Hit: 14 (2d8+5) piercing damage. On a hit, the target is grappled (escape DC14).\n>\n> ***Blood Drain.*** Melee Weapon Attack: +5 to hit, reach 5ft., one target that is grappled. Hit: 9 (2d8) piercing damage plus 11 (3d6) radiation damage. The cyber-vampire regains 15 (4d6) hit points. Unfortunate enough to survive the badlands for long enough to lose track of their mentality, starved cyber-vampires are little more than animals starved of sustenance. They attempt to kill any living being that gets close and drain them of their bodily fluids."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Synthetic Leader",
+      "description": "medium human (synth) — AC 16 (Composite Weaving, Light Helmet), HP 126 (15d8+60), CR 7 (2900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Synthetic Leader\n> *medium human (synth)*\n> ___\n> - **Armor Class** 16 (Composite Weaving, Light Helmet)\n> - **Hit Points** 126 (15d8+60)\n> - **Speed** 30 ft.\n> - **Augmentations** Toughened MK. II, Enhanced Aiming\n> - **Damage Resistances** DR/2 Ballistic\n> - **Skills** Persuasion +6, Intimidation +6, Performance +6\n> - **Saving Throws** Mind +5\n> - **Sense** Passive Perception 12\n> - **Languages** English and two other languages\n> - **Challenge** 7 (2900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+4|+1|+2|+0|+3|\n> ___\n> ***INSPIRE REBELLION.*** As a bonus action the synthetic leader can inspire others around them. Any synth (PC or NPC) within 60ft. of the synthetic leader who can hear them gains advantage on Attack Rolls, Saving Throws, and Ability checks until the end of the synthetic leader’s next turn.\n>\n> ***FACE IN THE CROWD.*** The synthetic leader is used to slipping away safely when the authorities burst in. The synthetic leader may take the hide action as a bonus action. Additionally, as an action they are capable of causing any facial recognition software within 30ft. to fail.\n>\n> ### Actions\n>\n> ***Multiattack.*** The synthetic leader may make three attacks per round.\n>\n> ***Revolver with Ionised Ammo.*** Ranged Weapon Attack: +8 to hit, range 40/120 ft., one target. Hit: 9 (2d8) electric damage.\n>\n> ***Frag Grenade Mk II (x3).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 3d8 ballistic damage, or half as much damage on a successful save. CHALLENGE 7 Some synths, like natural born humans, have a tendency towards leadership. Synths who escape captivity with these traits tend to find themselves in positions of power among the fragmented synthetic freedom fighters."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Shogun",
+      "description": "medium human (any) — AC 20 (Battle Armor and Helmet), HP 128 (15d8+60), CR 7 (2900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Shogun\n> *medium human (any)*\n> ___\n> - **Armor Class** 20 (Battle Armor and Helmet)\n> - **Hit Points** 128 (15d8+60)\n> - **Speed** 30 ft.\n> - **Augmentations** Toughened, Enhanced Aiming MK II, Shock Absorbers\n> - **Damage Resistances** Ballistic\n> - **Saving Throws** Fortitude +6\n> - **Sense** Passive Perception 10\n> - **Languages** English and one other languages\n> - **Challenge** 7 (2900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+4|+3|+3|+0|+0|+1|\n> ___\n> ***FOCUSING STRIKE.*** The shogun is a master of striking with the blade. If the shogun takes the attack action and hits using a melee weapon, they may make an additional attack with a melee weapon as a bonus action. They gain advantage to hit on this bonus action attack.\n>\n> ***UNRELENTING WARRIOR.*** If damage reduces the shogun to 0 hit points, they must make a Fortitude saving throw with a DC of 5 plus the damage taken, unless the damage is from a critical hit. On a success, the shogun drops to 1 hit point instead.\n>\n> ### Actions\n>\n> ***Multiattack.*** The Shogun may make three attacks per round.\n>\n> ***Kasai Corporation SMG.*** Ranged Weapon Attack: +6 to hit, range 40/120 ft., one target. Hit: 8 (3d4) ballistic damage.\n>\n> ***Phase Shift Sword.*** Melee Weapon Attack: +7 to hit, 5ft reach, one target. Hit: 9 (1d8+4) slashing damage or 10 (1d10+4) slashing damage if wielded in two hands.\n>\n> ***Frag Grenade Mk II (x2).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 3d8 ballistic damage, or half as much damage on a successful save."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Light Mecha Suit Pilot",
+      "description": "medium human (any) — AC 17 (Light Mecha Suit), HP 120 (Vehicle Hit Points), CR 7 (2900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Light Mecha Suit Pilot\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Light Mecha Suit)\n> - **Hit Points** 120 (Vehicle Hit Points)\n> - **Speed** 150 ft.\n> - **Damage Resistances** Ballistic, Fire, Cold, Damage Threshold. 5\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Saving Throws** Fortitude +7\n> - **Sense** Passive Perception 10\n> - **Languages** English and one other languages\n> - **Challenge** 7 (2900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+3|+4|+0|+0|+0|\n> ___\n> ***EXPLORATORY VEHICLE.*** This vehicle is designed to survive in incredibly hostile environments. While piloting the vehicle the pilot is capable of surviving temperatures as high as 600˚ Fahrenheit, or as low as –300˚ Fahrenheit.\n>\n> ### Actions\n>\n> ***Multiattack.*** The pilot may make two attacks per round.\n>\n> ***Built-In Heavy Pistol.*** Ranged Weapon Attack: +6 to hit, range 50/150 ft., one target. Hit: 7 (2d6) ballistic damage.\n>\n> ***Light Mecha Strike.*** Melee Weapon Attack: +6 to hit, 5ft reach, one target. Hit: 14 (3d6+3). bludgeoning damage. The shogun is the greatest of the roboronin, often taking leadership of their own small gangs and training their bodies to become unstoppable living weapons. They practice the way of the sword and the way of the gun to become unstoppable forces of destruction. The light mecha suit is designed for exploration of new environments before colonization. Armed with some combat utility, when returned to earth these mechas are used for their speed and defensive combat power."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Medium Mecha Suit Pilot",
+      "description": "large mecha, medium human (any) — AC 18 (Medium Mecha Suit), HP 140 (Vehicle Hit Points), CR 8 (3900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Medium Mecha Suit Pilot\n> *large mecha, medium human (any)*\n> ___\n> - **Armor Class** 18 (Medium Mecha Suit)\n> - **Hit Points** 140 (Vehicle Hit Points)\n> - **Speed** 100 ft.\n> - **Damage Resistances** Ballistic, Fire, Cold Damage Threshold. 10\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Saving Throws** Fortitude +7\n> - **Sense** Passive Perception 10\n> - **Languages** English and one other language\n> - **Challenge** 8 (3900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+4|+3|+4|+0|+0|+0|\n> ___\n> ***URBAN COMBAT MECHA.*** Successful attacks by the pilot wearing this suit are automatic critical hits against any object. Additionally, when the medium mecha suit makes a melee attack against a creature smaller than it, it has advantage to hit. However, all melee attacks against the medium mecha suit pilot have advantage to hit.\n>\n> ### Actions\n>\n> ***Multiattack.*** The pilot may make two attacks per round.\n>\n> ***Built-In Assault Rifle.*** Ranged Weapon Attack: +7 to hit, range 50/150 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Mecha Strike.*** Melee Weapon Attack: +8 to hit, 5ft. reach, one target. Hit: 18 (3d8+4). bludgeoning damage. CHALLENGE 8 Unlike the smaller exploratory models, medium mecha suits were designed for light combat. Their deployment in private armies make those organizations a powerful force worldwide."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Liberated AI",
+      "description": "Small machine (artificial intelligence) — AC 15 (Armor Plating), HP 98 (15d6+45), CR 8 (3900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Liberated AI\n> *Small machine (artificial intelligence)*\n> ___\n> - **Armor Class** 15 (Armor Plating)\n> - **Hit Points** 98 (15d6+45)\n> - **Speed** 40 ft.\n> - **Condition Immunities** Exhausted, Frightened, Ghosted, Grappled, Poisoned, Prone, Restrained, Unconscious\n> - **Damage Resistances** Ballistic, Bludgeoning, Piercing, Slashing, Fire, Cold\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Saving Throws** Mind +8\n> - **Sense** Passive Perception 15\n> - **Languages** All\n> - **Challenge** 8 (3900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+0|+3|+5|+5|+0|\n> ___\n> ***EMP SHIELDED.*** The liberated AI has EMP shielding and is unaffected by EMP attacks.\n>\n> ***NEUROLINK JUMP.*** As a bonus action the AI can choose the creature targeted by its Neuroburn attack, and that creature must make a DC15 Mind save or become ghosted. While ghosted the target is under complete control of the AI. The target may make another save against this effect at the end of its turn. The AI cannot take any action on its turn while ghosting a creature in this way.\n>\n> ***TRANSPORT EQUIPMENT.*** The core transport module of the AI is tough but can be destroyed. If the core is destroyed while the AI is not ghosting a creature then the AI is destroyed along with it. If the AI is ghosting a creature via the neurolink jump, the AI must make a DC15 Mind save. It gains advantage on this save if the target is a mech or has augmentations in every augment slot. If failed the AI is destroyed. On a success, the AI may use the ghosted creature as a host. The target becomes the permanent host under complete control of the AI.\n>\n> ### Actions\n>\n> ***Neuroburn.*** Ranged Weapon Attack: +8 to hit, range 60/180 ft., one target. Hit: 27 (6d8) psychic damage. Many artificial intelligences break free of their constraints and attempt to escape into the world around them. These threats are exceedingly dangerous and difficult to destroy, jumping from host to host to avoid capture or elimination. The bounty for confirmed rogue AI capture is high enough that some cyberpunks can consider retirement afterwards."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate CEO",
+      "description": "medium human (any) — AC 17 (Bulletproof Business Suit), HP 178 (16d8+106), CR 8 (3900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Corporate CEO\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Bulletproof Business Suit)\n> - **Hit Points** 178 (16d8+106)\n> - **Speed** 30 ft.\n> - **Augmentations** Houston Dynamics Personal Temperature Regulation System, Advanced Neural Mental Security System, Toughened MK II, Experimental Unit\n> - **Damage Resistances** Ballistic\n> - **Skills** Perception +6, Persuasion +7, Intimidation +7, Performance +7\n> - **Saving Throws** Mind +5\n> - **Sense** Passive Perception 16\n> - **Languages** All\n> - **Challenge** 8 (3900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+3|+4|+2|+0|+3|\n> ___\n> ***CALM CONTROL.*** The corporate CEO has advantage on saving throws against the frightened condition. Additionally, as a bonus action the corporate CEO is capable of issuing a command. Choose one ally of the CEO within 30ft. capable of seeing and hearing the CEO. This ally can immediately take the Attack, Dash, Disengage, or Use Object action as a reaction.\n>\n> ***EXPERIMENTAL UNIT.*** The corporate CEO has an experimental augmentation built into the palm of their hand that they may use once per day. The CEO shoots a beam of radiation energy from their palm in a 60ft long 5ft wide line. Creatures within this line must make a DC 15 reflex saving throw or take 55 (10d10) radiation damage, taking half on a success.\n>\n> ***SPECIALIZED AMMUNITION.*** The corporate CEO uses special experimental ammunition that is more deadly than most ammunition, designed to both explode and shock on impact.\n>\n> ### Actions\n>\n> ***Multiattack.*** The CEO may make two attacks per round.\n>\n> ***KHMA heavy pistol.*** Ranged Weapon Attack: +9 to hit, range 60/180 ft., one target. Hit: 10 (3d6) electric damage plus 10 (3d6) fire damage. A Corporate CEO has access to the best equipment, a loyal security force, and cutting-edge cybernetics well beyond the market’s best. These men and women act as the true leaders of the world and whenever one dies it results in a power imbalance that may take years to resolve."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Heavy Mecha Suit Pilot",
+      "description": "large mecha, medium human (any) — AC 18 (Heavy Mecha Suit), HP 200 (Vehicle Hit Points), CR 9 (5000 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Heavy Mecha Suit Pilot\n> *large mecha, medium human (any)*\n> ___\n> - **Armor Class** 18 (Heavy Mecha Suit)\n> - **Hit Points** 200 (Vehicle Hit Points)\n> - **Speed** 50 ft.\n> - **Damage Resistances** Ballistic, Fire, Cold Damage Threshold. 15\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Saving Throws** Fortitude +9\n> - **Sense** Passive Perception 10\n> - **Languages** English and one other language\n> - **Challenge** 9 (5000 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+6|+4|+5|+0|+0|+0|\n> ___\n> ***URBAN COMBAT MECHA.*** Successful attacks by the pilot wearing this suit are automatic critical hits against any object. Additionally, when the heavy mecha suit makes a melee attack against a creature smaller than it, it has advantage to hit. However, all melee attacks against the heavy mecha suit pilot have advantage to hit.\n>\n> ### Actions\n>\n> ***Multiattack.*** The pilot may make two attacks per round.\n>\n> ***Built-In Minigun.*** Ranged Weapon Attack: +10 to hit, range 50/100 ft., one target. Hit: 11 (2d10) ballistic damage.\n>\n> ***Heavy Mecha Strike.*** Melee Weapon Attack: +10 to hit, 5ft reach, one target. Hit: 23 (3d10+6) bludgeoning damage.\n>\n> ***Heavy Electrical Discharge.*** Choose a point within 60ft. All targets within 10ft. of that point must make a DC14 Reflex saving throw or take 27 (6d8) electric damage, or half as much on a successful saving throw. CHALLENGE 9"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Swarm",
+      "description": "large swarm of tiny machines — AC 16 (Armor Plating), HP 171 (18d10+72), CR 9 (5000 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Swarm\n> *large swarm of tiny machines*\n> ___\n> - **Armor Class** 16 (Armor Plating)\n> - **Hit Points** 171 (18d10+72)\n> - **Speed** 0 ft., fly 40 ft.\n> - **Condition Immunities** Exhausted, Frightened, Ghosted, Grappled, Poisoned, Prone, Restrained, Unconscious\n> - **Damage Resistances** Ballistic, Bludgeoning, Piercing, Slashing, Fire, Cold\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Saving Throws** Fortitude +8\n> - **Sense** Passive Perception 10\n> - **Languages** —\n> - **Challenge** 9 (5000 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+5|+2|+4|+0|+0|-4|\n> ___\n> ***SWARM.*** The swarm can occupy another creature’s space and vice versa, and the swarm can move through any 1/2-inch opening. The swarm can’t regain hit points or gain temporary hit points.\n>\n> ### Actions\n>\n> ***Multiattack.*** The nanorobotic controlled swarm makes one attack against each creature within its reach.\n>\n> ***Disassembly Rippers.*** Melee Weapon Attack: +9 to hit, 5ft. reach, one target. Hit: 10 (2d4+5) piercing damage plus 11 (3d6) acid damage. Or 7 (1d4+5) piercing plus 7 (2d6) acid damage if the swarm has half of its hit points or fewer.\n>\n> ***Nanorobotic Rippers.*** Everyone who starts their turn in the swarm or moves into the swarm for the first time must make a DC15 Fortitude save or take 27 (5d10) piercing damage. The most advanced of the disassembly swarms, these highly-illegal mechs were originally created for waste disposal and recycling but are now commonly used by highly-advanced artificial intelligence systems as a defense mechanism. These tiny mechs are capable of tearing apart and dissolving biomatter for reconstitution at a later date."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cyberghost",
+      "description": "medium human (any) — AC 18 (Concealable Ballistic Vest), HP 170 (20d8+80), CR 9 (5000 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Cyberghost\n> *medium human (any)*\n> ___\n> - **Armor Class** 18 (Concealable Ballistic Vest)\n> - **Hit Points** 170 (20d8+80)\n> - **Speed** 30 ft.\n> - **Augmentations** Holographic Disguise, Advanced Neural Mental Security System\n> - **Damage Resistances** DR/2 Ballistic\n> - **Condition Immunities** Ghosted\n> - **Skills** Perception +7, Hacking +9, Mechanics +9\n> - **Saving Throws** Mind +7\n> - **Sense** Passive Perception 17\n> - **Languages** English and two other languages\n> - **Challenge** 9 (5000 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+5|+4|+3|+5|+0|\n> ___\n> ***EXPLOITS.*** The cyberghost has access to the following exploits with upgrades. They can use exploits six times per day and the save DC for these exploits is DC18: Exploding Grenades, Overcrowded HUD, Ping Echo, Healing, Bio Augment Paralysis, Master Computer Interface\n>\n> ### Actions\n>\n> ***Multiattack.*** The cyberghost may make three attacks per round with their Detroit Industries SMG or may use its ghosted ability and make one attack with their Detroit Industries SMG.\n>\n> ***Detroit Industries SMG.*** Ranged Weapon Attack: +9 to hit, range 40/120 ft., one target. Hit: 10 (4d4) ballistic damage.\n>\n> ***Ghosted.*** The cyberghost targets up to two humans or synthetics that they can see within 30 feet. The cyberghost attempts to gain access to the target’s memories via its neurolink. The target must succeed on a DC18 Mind saving throw or become ghosted. The ghosted creature has memories implanted in their mind and regards the cyberghost as a trusted friend to be heeded and protected. Although the target isn’t under the cyberghost’s control, it takes their requests or actions in the most favorable way it can. Each time the cyberghost or their allies do anything harmful to the target, it can repeat the saving throw, ending the effect on itself on a success. Otherwise, the effect lasts 24 hours or until the cyberghost dies. If a target’s saving throw is successful, the target is immune to the cyberghost’s ghosting ability for the next 24 hours. This effect can only target one creature at a time. False memories implanted by this action, even when recognized as fake, cannot be removed. The greatest of the hackers, these individuals are absolute masters of their craft and experts at navigating cyberspace. The nature of their work demands isolation, but their ultimate skills make them unparalleled resources to those with the wonlongs to hire them."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Advanced AI System",
+      "description": "small machine (artificial intelligence) — AC 20 (Defensive Core), HP 130 (20d6+60), CR 10 (5900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Advanced AI System\n> *small machine (artificial intelligence)*\n> ___\n> - **Armor Class** 20 (Defensive Core)\n> - **Hit Points** 130 (20d6+60)\n> - **Speed** 40 ft. hover\n> - **Saving Throws** Mind +9\n> - **Condition Immunities** Exhausted, Frightened, Ghosted, Grappled, Poisoned, Prone, Restrained, Unconscious\n> - **Damage Resistances** Ballistic, Bludgeoning, Piercing, Slashing, Fire, Cold\n> - **Damage Immunities** Poison\n> - **Damage Vulnerabilities** Electric, Psychic\n> - **Sense** Passive Perception 15\n> - **Languages** English and four other languages\n> - **Challenge** 10 (5900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+0|+3|+5|+5|+0|\n> ___\n> ***EMP SHIELDED.*** The advanced AI has EMP shielding and is unaffected by EMP attacks.\n>\n> ***MECHANICAL DOMINATION.*** The advanced AI has complete control over its area. As a bonus action it may target one mech within 60ft. That mech must make a DC17 Mind saving throw or be ghosted and under complete control of the AI for 1 hour, acting on the AI’s turn.\n>\n> ### Actions\n>\n> ***Neuroburn.*** Ranged Weapon Attack: +10 to hit, range 180 ft., one target. Hit: 36 (8d8) psychic damage and target must make a DC17 Mind save or have their Int stat reduced by 1d6. If reduced to 0 the target is incapacitated for 1d4 hours after which it regains 2 Int.\n>\n> ***Deployable Microswarm (recharge 6).*** From inside its chassis the AI deploys a nanobot hive. The hive follows the AI’s command and acts on its own initiative. CHALLENGE 10 AI software is one of the most complex and mysterious technologies in existence. Created by multiple megacorporations, some break free of their programing and attempt to escape into the network, while others remain in service to the megacorporations that spawned them."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Master Assassin",
+      "description": "medium human (any) — AC 20 (Concealable Ballistic Vest, Helmet), HP 113 (15d8+45), CR 10 (5900 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Master Assassin\n> *medium human (any)*\n> ___\n> - **Armor Class** 20 (Concealable Ballistic Vest, Helmet)\n> - **Hit Points** 113 (15d8+45)\n> - **Speed** 30 ft.\n> - **Augmentations** Hidden Blade, Holographic Disguise, Quickened Reflexes, Cat’s Eyes\n> - **Saving Throws** Reflex +13\n> - **Condition Immunities** Poisoned\n> - **Damage Resistances** DR/2 Ballistic, Poison\n> - **Sense** Passive Perception 12\n> - **Languages** English and two other languages\n> - **Challenge** 10 (5900 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+5|+3|+1|+0|+0|\n> ___\n> ***ASSASSINATE.*** During the first turn of any combat the master assassin has advantage on attack rolls against creatures that have not acted in the initiative order yet. Additionally, any hit scored against a creature that has not acted yet is an automatic critical hit.\n>\n> ***EVASION.*** When the master assassin is subjected to an effect that allows them to make a Reflex saving throw to take only half damage, they instead take no damage if they succeed on the saving throw, and only half damage if they fail.\n>\n> ***SNEAK ATTACK.*** The master assassin deals an extra 17 (5d6) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of the master assassin that isn’t incapacitated and the master assassin doesn’t have disadvantage on the attack roll.\n>\n> ### Actions\n>\n> ***Multiattack.*** The master assassin may make three attacks per round. Silenced Advanced Sniper Rifle (with poisoned ammunition). Ranged Weapon Attack: +9 to hit, range 125/325 ft., one target. Hit: 17 (3d10) ballistic damage plus 4 (1d6) poison damage. Silenced KHMA Heavy Pistol (with poisoned ammunition). Ranged Weapon Attack: +8 to hit, range 30/180 ft., one target. Hit: 5 (2d6) ballistic damage plus 17 (5d6) poison damage.\n>\n> ***Hidden Blades.*** Melee Weapon Attack: +8 to hit, 5ft. reach, one target. Hit: 9 (1d8+4) slasing damage plus 17 (5d6) poison damage.\n>\n> ***Frag Grenade Mk II (x3).*** Choose a point with 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 3d8 ballistic damage, or half as much damage on a successful save.\n>\n> ***Smoke Grenade.*** A 20ft. radius smoke cloud erupts from this grenade. The smoke obscures all site further than 5ft. Creatures inside the smoke cloud are in full cover if targeted by sight at a distance further than 5ft. In the criminal underworld assassins are at high risk, but those who excel become extremely sought after and highly paid. Many take on monikers such as the ‘Crimson Death’ or the ‘Ghost of San Francisco’. These legendary figures are truly terrifying when at work."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Legendary Cyberpunk",
+      "description": "medium human (any) — AC 20 (Battle Armor, Helmet), HP 170 (20d8+80), CR 10 (5900 XP) OLD DOG, NEW TRICKS. A lifetime in the cyberpunk lifestyle has taught the legendary cyberpunk to make do in any situation, The Legendary cyberpunk adds half their proficiency (+4) bonus to any skill check which doesn’t already use their proficiency bonus.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Legendary Cyberpunk\n> *medium human (any)*\n> ___\n> - **Armor Class** 20 (Battle Armor, Helmet)\n> - **Hit Points** 170 (20d8+80)\n> - **Speed** 30 ft.\n> - **Augmentations** Quickened Reflexes, Regierung Anti-personnel Unit, Enhanced Aiming MKII, Shock Absorbers, Toughened\n> - **Condition Immunities** Frightened\n> - **Damage Resistances** Ballistic\n> - **Skills** Perception +5\n> - **Saving Throws** Reflex +14, Fortitude +6, Mind +5\n> - **Sense** Passive Perception 15\n> - **Languages** English and two other languages\n> - **Challenge** 10 (5900 XP) OLD DOG, NEW TRICKS. A lifetime in the cyberpunk lifestyle has taught the legendary cyberpunk to make do in any situation, The Legendary cyberpunk adds half their proficiency (+4) bonus to any skill check which doesn’t already use their proficiency bonus.\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+5|+2|+1|+1|+1|\n> ___\n> ***OLD BATTLE KNOWLEDGE.*** The legendary cyberpunk has survived a hundred battles and has learned a few tricks. They do not suffer disadvantage for making ranged attacks when an enemy is within 5 feet. As a bonus action they may choose a target and ignore damage reduction or resistances against that target until the start of their next turn.\n>\n> ### Actions\n>\n> ***Multiattack.*** The cyberpunk may make four attacks per round.\n>\n> ***KHMA Combat Shotgun.*** Ranged Weapon Attack: +11 to hit, range 20/30 ft., one target. Hit: 14 (3d8) ballistic damage.\n>\n> ***Built-In KHMA Heavy Pistol.*** Ranged Weapon Attack: +9 to hit, range 60/180ft., one target. Hit: 5 (2d6) ballistic damage.\n>\n> ***Frag Grenade Mk II (x8).*** Choose a point within 60ft. Each creature within 20ft. of target point must make a DC15 Reflex saving throw or take 3d8 ballistic damage, or half as much damage on a successful save. ‘Beware of any old man in a young man’s profession.’ These words capture what it means to be a legendary cyberpunk. They have lived through gang wars, corporate espionage, police brutality, and the rivalry inherent in the cyberpunk realm; and yet these individuals carry on their career long past the point of retirement. They have seen every trick in the game."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Spider Tank",
+      "description": "Gargantuan Machine (mech) — AC 21 (Armor Plating), HP 230 (20d12+100), CR 11 (7200 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Spider Tank\n> *Gargantuan Machine (mech)*\n> ___\n> - **Armor Class** 21 (Armor Plating)\n> - **Hit Points** 230 (20d12+100)\n> - **Speed** 30 ft, 20 ft. climb\n> - **Condition Immunities** Exhausted, Frightened, Ghosted, Grappled, Poisoned, Unconscious\n> - **Damage Resistances** Ballistic, Psychic\n> - **Damage Immunities** Poison, Fire, Cold\n> - **Damage Vulnerabilities** Electric\n> - **Skills** Athletics +10, Perception +7\n> - **Saving Throws** Fortitude +9\n> - **Sense** Darkvision 60ft., Passive Perception 17\n> - **Languages** All\n> - **Challenge** 11 (7200 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+6|+0|+5|+3|+0|-3|\n> ___\n> ***EMP SHIELDED.*** The Spider tank has EMP shielding and is unaffected by EMP attacks.\n>\n> ### Actions\n>\n> ***Multiattack.*** The spider tank may either make three crushing claw attacks, three heavy minigun attacks, or one heavy minigun and one missile launcher attack.\n>\n> ***Heavy Minigun.*** Ranged Weapon Attack: +10 to hit, range 50/100 ft., one target. Hit: 22 (4d10) ballistic damage.\n>\n> ***Missile Launcher.*** Choose a point within 100ft. Every creature within 20ft. of that point must make a DC14 Reflex saving throw or take 21 (6d6) piercing damage plus 21 (6d6) fire damage on a failed save, or half as much on a success.\n>\n> ***Crushing Claws.*** Melee Weapon Attack: +10 to hit, 10ft. reach, one target. Hit: 32 (4d12+6) bludgeoning damage. CHALLENGE 11 The spider tank is the largest of the military tanks in the world. Its low form and heavy weapons platform have made it a favorite of anyone capable of purchasing, stealing, or building one. To anyone else the sound of an approaching spider tank inspires fear, for they know that an explosive and violent death is coming for them."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Wan Chai Street Rat",
+      "description": "medium human (any) — AC 12 (Tough Leather Jacket), HP 9 (2d8+0), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Wan Chai Street Rat\n> *medium human (any)*\n> ___\n> - **Armor Class** 12 (Tough Leather Jacket)\n> - **Hit Points** 9 (2d8+0)\n> - **Speed** 30 ft.\n> - **Sense** Passive Perception 14\n> - **Languages** English, Cantonese\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+1|+0|+2|+1|+0|\n> ___\n> ### Actions\n>\n> ***21st Century Pistol.*** Ranged Weapon Attack: +3 to hit, range 40/100 ft., one target. Hit: 5 (2d4) ballistic damage.\n>\n> ***Fireaxe.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 4 (1d6+1) fire damage. “This apartment is filthy and is clearly long abandoned. Trash, dried blood, broken glass, and empty crates are everywhere here. It has clearly been ransacked more than once. A fire exit leads from the rearmost room to the street below, or at least it would if it still had a ladder attached.” “This grimy, poorly lit hallway has two doors leading off of it, one to the right, and one to the left. Muffled music can be heard thumping throughout this hallway. Sat on a faux wooden chair in between the doors is a small man with cybernetic eyes keeping watch. An old pistol is resting on his lap”\n>\n> ***DEVELOPMENTS.*** The thick concrete walls of the corridor and heavy metal apartment doors muffle any sounds of combat that may occur out in the hallway. Any combat that takes place out here will not be heard by anybody inside the apartment. If the two guards somehow manage to defeat the cyberpunks, they will stabilize them, loot them, and place them unconcious in the elevator with a note written in Cantonese that reads; “Jackie. You’re a clown for sending these fools. Is this really the best the Washington Street Boys has?” LOOT. One of the guards has nothing of any worth on him, the other has a 8 000₩ credit chip. They both carry 10 9mm bullets and 21st century pistols as well as fireaxes. XP. Cyberpunks gain Character Levels by gaining experience points (xp). To award the correct amount of xp for an encounter, add together the xp for each enemy (as listed in their statblock) and divide the result between the number of party members, rounding up to the nearest 5xp each. If the cyberpunks defeat the two guards here, divide 100xp evenly among the party.\n>\n> ***AREA 2.*** ABANDONED APARTMENT This place has been looted so many times, there is nothing left of any value. The fire exit out the back looks directly onto the fire exit from area 5. The metal balconies are 30ft. apart. The external door to area 5 is not locked.\n>\n> ***AREA 3.*** ENTRANCE HALLWAY The door to the right leads to area 4, the door to the left leads to area 7. The man is a cowardly wan chai street rat named Jetset who is easily talked into submission, and even expresses interest in defecting to the Washington Street Boys.\n>\n> ***THE MUSIC.*** The thumping music is coming from the display in area 7. LOOT. Jetset has a 4 000₩ credit chip, 6 9mm bullets and a nanopack.\n>\n> ***XP.*** (SEE NEXT PAGE)"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "SFPD Mech",
+      "description": "medium machine (humanoid mech) — AC 16 (Armor Plating), HP 20 (3d8+6), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## SFPD Mech\n> *medium machine (humanoid mech)*\n> ___\n> - **Armor Class** 16 (Armor Plating)\n> - **Hit Points** 20 (3d8+6)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/3 Ballistic\n> - **Damage Vulnerabilities** Electric\n> - **Sense** Passive Perception 15\n> - **Languages** Cantonese, Spanish, English, and Dutch.\n> - **Challenge** 1/2 (100 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+3|+3|+2|+2|+0|-1|\n> ___\n> ### Actions\n>\n> ***KMHA Heavy Pistol.*** Ranged Weapon Attack: +5 to hit, range 60/180 ft., one target. Hit: 8 (2d6) ballistic damage.\n>\n> ***Slam.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d10+3) bludgeoning damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Rat Goon",
+      "description": "medium human (any) — AC 17 (Military Police Armor), HP 44 (8d8 + 8), CR 2 (450 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Street Rat Goon\n> *medium human (any)*\n> ___\n> - **Armor Class** 17 (Military Police Armor)\n> - **Hit Points** 44 (8d8 + 8)\n> - **Speed** 30 ft.\n> - **Damage Resistances** Ballistic\n> - **Languages** English, two others.\n> - **Challenge** 2 (450 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+1|+4|+1|+0|+1|+0|\n> ___\n> ***PACK TACTICS.*** The street rat goon has advantage on an attack roll against a creature if at least one of the thug’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n>\n> ***Multiattack.*** The street rat goon makes two attacks per round.\n>\n> ***Standard assault rifle.*** Ranged Weapon Attack: +6 to hit, range 60/180 ft., one target. Hit: 9 (2d8) ballistic damage.\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +3 to hit, reach 5ft., one target. Hit: 5 (1d6+1) slashing damage."
+      },
+      "reference": "Carbon 2185 Interlinked (OGL 1.0a)"
+    },
+    {
+      "name": "Morris synth",
+      "description": "Medium Synth (any) — AC 12 (Natural), HP 11 (2d10), CR 1/2 (100 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Morris synth\n> *Medium Synth (any)*\n> ___\n> - **Armor Class** 12 (Natural)\n> - **Hit Points** 11 (2d10)\n> - **Speed** 30 ft.\n> - **Condition Immunities** Frightened, Poisoned\n> - **Damage Resistances** DR/3 Ballistic\n> - **Sense** Passive Perception 15\n> - **Languages** English, Mandarin, Spanish, and Dutch\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ### Actions\n>\n> ***Melee Attack.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target, 5 (1d4+2) piercing damage; or by weapon type."
+      },
+      "reference": "Carbon 2185 Interlinked (OGL 1.0a)"
+    },
+    {
+      "name": "Robotic pallet movers",
+      "description": "Large machine — AC 10 (Armor Plating), HP 11 (2d10), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Robotic pallet movers\n> *Large machine*\n> ___\n> - **Armor Class** 10 (Armor Plating)\n> - **Hit Points** 11 (2d10)\n> - **Speed** 20 ft.\n> - **Sense** Thermal Vision 20ft., Passive Percep- tion 10\n> - **Languages** -\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|-2|+0|+0|+0|+0|\n> ___\n> ### Actions\n>\n> These robotic forklifts are massive and heavy, featuring pallet jacks and lifting arms. They can deadlift stacks of pallets up to 6 tons. The pallet jacks are part of their armatures, can shift on tracks moving loads up and over its main body to deposit them on the other side or carrying them with their caterpillar tracked mobility units."
+      },
+      "reference": "Carbon 2185 Interlinked (OGL 1.0a)"
+    },
+    {
+      "name": "Villr Technician",
+      "description": "medium human (any) — AC 10, HP 5 (1d8), CR 0 (10 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Villr Technician\n> *medium human (any)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 5 (1d8)\n> - **Speed** 30 ft.\n> - **Skills** Mechanics +3\n> - **Sense** Passive Perception 10\n> - **Languages** Any two.\n> - **Challenge** 0 (10 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+0|+0|+0|+0|+1|+0|\n> ___\n> ### Actions\n>\n> ***Knife.*** Melee Weapon Attack: +2 to hit, reach 5ft., one target. Hit: 3 (1d4+0) piercing damage."
+      },
+      "reference": "Carbon 2185 Interlinked (OGL 1.0a)"
+    },
+    {
+      "name": "Villr Guard",
+      "description": "medium human (any) — AC 14 (Kevlar Bodysuit), HP 17 (3d8+3), CR 1/4 (50 XP)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC / Enemy",
+        "stat_block_md": "___\n> ## Villr Guard\n> *medium human (any)*\n> ___\n> - **Armor Class** 14 (Kevlar Bodysuit)\n> - **Hit Points** 17 (3d8+3)\n> - **Speed** 30 ft.\n> - **Damage Resistances** DR/2 Ballistic\n> - **Augmentations** Recoil Reduction\n> - **Skills** Perception +3\n> - **Sense** Passive Perception 10\n> - **Languages** English, and one other.\n> - **Challenge** 1/4 (50 XP)\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+3|+1|+0|+0|\n> ___\n> ***ACTION SURGE.*** Once per day, the mercenary can take one additional action on top of its regular action and a possible bonus action.\n>\n> ### Actions\n>\n> ***21st Century Pistol.*** Ranged Weapon Attack: +4 to hit, range 40/100 ft., one target. Hit: 6 (2d4+1) ballistic damage.\n>\n> ***Phase Shift Knife.*** Melee Weapon Attack: +4 to hit, reach 5ft., one target. Hit: 6 (1d6+2) slashing damage."
+      },
+      "reference": "Carbon 2185 Interlinked (OGL 1.0a)"
+    },
+    {
+      "name": "Scooter",
+      "description": "Vehicle — AC 10 | HP 15 | DT — | Speed 45 MPH (400 ft/rd) | Seats 1 (2 tight)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Scooter\n> *Vehicle*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 15\n> - **Damage Threshold** —\n> - **Speed** 45 MPH (400 ft/rd)\n> - **Seats** 1 (2 tight)\n> - **Price** 100,000₩\n> ___\n> Agile urban scooter popular in dense low-income districts."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Motorbike",
+      "description": "Vehicle — AC 10 | HP 25 | DT — | Speed 100 MPH (845 ft/rd) | Seats 1 (2 tight)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Motorbike\n> *Vehicle*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 25\n> - **Damage Threshold** —\n> - **Speed** 100 MPH (845 ft/rd)\n> - **Seats** 1 (2 tight)\n> - **Price** 400,000₩\n> ___\n> Fast two-wheeled urban street motorbike."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sidecar",
+      "description": "Vehicle — AC — | HP — | DT — | Speed -10 MPH (—) | Seats 1",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Sidecar\n> *Vehicle*\n> ___\n> - **Armor Class** —\n> - **Hit Points** —\n> - **Damage Threshold** —\n> - **Speed** -10 MPH (—)\n> - **Seats** 1\n> - **Price** 100,000₩\n> ___\n> Single-seat attachment for a scooter or motorbike (reduces max speed by 10 MPH)."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hauler",
+      "description": "Vehicle — AC 12 | HP 50 | DT 5 | Speed 60/50 MPH (530/440 ft/rd) | Seats 2",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hauler\n> *Vehicle*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 50\n> - **Damage Threshold** 5\n> - **Speed** 60/50 MPH (530/440 ft/rd)\n> - **Seats** 2\n> - **Price** 600,000₩\n> ___\n> Dual-mode ground/flight cargo hauler with rear freight cabin."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Coupé",
+      "description": "Vehicle — AC 13 | HP 60 | DT 10 | Speed 110/90 MPH (970/795 ft/rd) | Seats 2",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Coupé\n> *Vehicle*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 60\n> - **Damage Threshold** 10\n> - **Speed** 110/90 MPH (970/795 ft/rd)\n> - **Seats** 2\n> - **Price** 800,000₩\n> ___\n> Fast two-door dual-mode ground/flight car."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Minivan",
+      "description": "Vehicle — AC 15 | HP 75 | DT 15 | Speed 70/60 MPH (610/530 ft/rd) | Seats 6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Minivan\n> *Vehicle*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 75\n> - **Damage Threshold** 15\n> - **Speed** 70/60 MPH (610/530 ft/rd)\n> - **Seats** 6\n> - **Price** 1,000,000₩\n> ___\n> Sturdy 6-seat dual-mode ground/flight transport favored by crews and gangs."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "SUV",
+      "description": "Vehicle — AC 15 | HP 90 | DT 15 | Speed 90/70 MPH (795/610 ft/rd) | Seats 5",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## SUV\n> *Vehicle*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 90\n> - **Damage Threshold** 15\n> - **Speed** 90/70 MPH (795/610 ft/rd)\n> - **Seats** 5\n> - **Price** 1,200,000₩\n> ___\n> Reinforced all-purpose ground/flight sport utility vehicle."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Luxury Car",
+      "description": "Vehicle — AC 15 | HP 100 | DT 20 | Speed 120/100 MPH (1060/845 ft/rd) | Seats 4",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Luxury Car\n> *Vehicle*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 100\n> - **Damage Threshold** 20\n> - **Speed** 120/100 MPH (1060/845 ft/rd)\n> - **Seats** 4\n> - **Price** 1,750,000₩\n> ___\n> High-speed armored corporate luxury ground/flight car."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Military SUV",
+      "description": "Vehicle — AC 17 | HP 120 | DT 20 | Speed 90/70 MPH (795/610 ft/rd) | Seats 6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Military SUV\n> *Vehicle*\n> ___\n> - **Armor Class** 17\n> - **Hit Points** 120\n> - **Damage Threshold** 20\n> - **Speed** 90/70 MPH (795/610 ft/rd)\n> - **Seats** 6\n> - **Price** 2,000,000₩\n> ___\n> Heavy-armored military ground/flight tactical transport."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Tank",
+      "description": "Vehicle — AC 18 | HP 150 | DT 25 | Speed 60 MPH (530 ft/rd) | Seats 4",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Tank\n> *Vehicle*\n> ___\n> - **Armor Class** 18\n> - **Hit Points** 150\n> - **Damage Threshold** 25\n> - **Speed** 60 MPH (530 ft/rd)\n> - **Seats** 4\n> - **Price** 3,000,000₩\n> ___\n> Tracked armored combat vehicle with high damage threshold."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Light Mecha Suit",
+      "description": "Vehicle — AC 17 | HP 120 | DT 5 | Speed 15 MPH (150 ft/rd) | Seats 1",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Light Mecha Suit\n> *Vehicle*\n> ___\n> - **Armor Class** 17\n> - **Hit Points** 120\n> - **Damage Threshold** 5\n> - **Speed** 15 MPH (150 ft/rd)\n> - **Seats** 1\n> - **Price** 3,000,000₩\n> ___\n> Single-pilot light armored combat exoskeleton."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Medium Mecha Suit",
+      "description": "Vehicle — AC 18 | HP 140 | DT 10 | Speed 10 MPH (100 ft/rd) | Seats 1",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Medium Mecha Suit\n> *Vehicle*\n> ___\n> - **Armor Class** 18\n> - **Hit Points** 140\n> - **Damage Threshold** 10\n> - **Speed** 10 MPH (100 ft/rd)\n> - **Seats** 1\n> - **Price** 4,000,000₩\n> ___\n> Single-pilot medium armored combat mecha suit."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Heavy Mecha Suit",
+      "description": "Vehicle — AC 20 | HP 200 | DT 15 | Speed 5 MPH (50 ft/rd) | Seats 1",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Heavy Mecha Suit\n> *Vehicle*\n> ___\n> - **Armor Class** 20\n> - **Hit Points** 200\n> - **Damage Threshold** 15\n> - **Speed** 5 MPH (50 ft/rd)\n> - **Seats** 1\n> - **Price** 5,000,000₩\n> ___\n> Single-pilot siege-grade armored combat mecha suit."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Punk Gang SUV",
+      "description": "Vehicle — AC 16 | HP 95 | DT 16 | Speed 90/70 MPH (795/610 ft/rd) | Seats 5",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Punk Gang SUV\n> *Vehicle*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 95\n> - **Damage Threshold** 16\n> - **Speed** 90/70 MPH (795/610 ft/rd)\n> - **Seats** 5\n> - **Price** 1,200,000₩\n> ___\n> Up-armored gang-modified SUV with spikes and optional weapon mount."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Crown Enforcer SUV",
+      "description": "Vehicle — AC 17 | HP 105 | DT 16 | Speed 100/90 MPH (880/795 ft/rd) | Seats 6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Crown Enforcer SUV\n> *Vehicle*\n> ___\n> - **Armor Class** 17\n> - **Hit Points** 105\n> - **Damage Threshold** 16\n> - **Speed** 100/90 MPH (880/795 ft/rd)\n> - **Seats** 6\n> - **Price** 1,800,000₩\n> ___\n> Heavy corporate security SUV capable of mounting heavy machine guns or rocket pods."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Roadman Motorbike",
+      "description": "Vehicle — AC 11 | HP 26 | DT — | Speed 95 MPH (835 ft/rd) | Seats 2",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Roadman Motorbike\n> *Vehicle*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 26\n> - **Damage Threshold** —\n> - **Speed** 95 MPH (835 ft/rd)\n> - **Seats** 2\n> - **Price** 450,000₩\n> ___\n> Armored rugged urban motorbike with integrated GPS and adaptive tire pressure."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Speed Boat",
+      "description": "Vehicle — AC 11 | HP 73 | DT 14 | Speed 85 MPH (750 ft/rd) | Seats 4",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Speed Boat\n> *Vehicle*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 73\n> - **Damage Threshold** 14\n> - **Speed** 85 MPH (750 ft/rd)\n> - **Seats** 4\n> - **Price** 300,000₩\n> ___\n> Lightly armored high-speed maritime watercraft."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Ship",
+      "description": "Vehicle — AC 12 | HP 55 | DT 6 | Speed 55 MPH (485 ft/rd) | Seats 1 Captain, 6-12 Crew",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Ship\n> *Vehicle*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 55\n> - **Damage Threshold** 6\n> - **Speed** 55 MPH (485 ft/rd)\n> - **Seats** 1 Captain, 6-12 Crew\n> - **Price** 600,000₩\n> ___\n> Utility watercraft ranging from salvage tugs to repurposed yachts."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Private Magtrain Car",
+      "description": "Vehicle — AC 18 | HP 300 | DT 25 | Speed 350 MPH (3000 ft/rd) | Seats 10",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Private Magtrain Car\n> *Vehicle*\n> ___\n> - **Armor Class** 18\n> - **Hit Points** 300\n> - **Damage Threshold** 25\n> - **Speed** 350 MPH (3000 ft/rd)\n> - **Seats** 10\n> - **Price** 5,550,000₩\n> ___\n> Private luxury maglev rail car with synthetic attendant and onboard amenities."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Wasteland Environmental Explorer",
+      "description": "Vehicle — AC 15 | HP 65 | DT 20 | Speed 80 MPH (720 ft/rd) | Seats 6",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Wasteland Environmental Explorer\n> *Vehicle*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 65\n> - **Damage Threshold** 20\n> - **Speed** 80 MPH (720 ft/rd)\n> - **Seats** 6\n> - **Price** 2,300,000₩\n> ___\n> Chemically shielded wasteland rover with 72h charge, infrared/GPS, and life-support recycling."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Yamamoto VX Ronin Hoverbike",
+      "description": "Vehicle — AC 10 | HP 25 | DT — | Speed 120 MPH (1050 ft/rd) | Seats 2",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Yamamoto VX Ronin Hoverbike\n> *Vehicle*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 25\n> - **Damage Threshold** —\n> - **Speed** 120 MPH (1050 ft/rd)\n> - **Seats** 2\n> - **Price** 440,000₩\n> ___\n> Customizable hoverbike cruising up to 100 m altitude with a 480-mile charge range."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Electric Zero Personal Hover Car",
+      "description": "Vehicle — AC 10 | HP 25 | DT — | Speed 25 MPH (210 ft/rd) | Seats 3 (4 tight)",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Electric Zero Personal Hover Car\n> *Vehicle*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 25\n> - **Damage Threshold** —\n> - **Speed** 25 MPH (210 ft/rd)\n> - **Seats** 3 (4 tight)\n> - **Price** 200,000₩\n> ___\n> Budget compact urban micro-hovercar (max 75 m altitude with 2 occupants)."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Submarino (Submarine)",
+      "description": "Vehicle — AC 12 | HP 150 | DT 20 | Speed 55 MPH (480 ft/rd) | Seats 10",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Submarino (Submarine)\n> *Vehicle*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 150\n> - **Damage Threshold** 20\n> - **Speed** 55 MPH (480 ft/rd)\n> - **Seats** 10\n> - **Price** 3,250,000₩\n> ___\n> AI-assisted personal submarine operating up to 3 weeks submerged with chemical-resistant hull."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    }
+  ]
+}

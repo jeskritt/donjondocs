@@ -1,0 +1,21 @@
+OPEN GAME LICENSE Version 1.0a
+
+The mechanical data files in this directory (`attributes.json`, `skills.json`,
+`classes.json`, `armor.json`, `weapons.json`, `equipment.json`, `spells.json`,
+`allies_library.json`) contain Open Game Content derived from Carbon 2185: A
+Cyberpunk RPG and its supplements under the Open Game License v1.0a. Product
+Identity, trademarks, logos, artwork, and setting prose remain the property of
+their respective owners and are excluded.
+
+Section 15 — Copyright Notice:
+Open Game License v1.0a Copyright 2000, Wizards of the Coast, LLC.
+System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.;
+Authors Mike Mearls, Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter
+Lee, James Wyatt, Robert J. Schwalb, Bruce R. Cordell, Chris Sims, and Steve
+Townshend, based on original material by E. Gary Gygax and Dave Arneson.
+Carbon 2185: A Cyberpunk RPG Core Rulebook, Copyright 2019-2021 Robert
+Marriner-Dodds, Dragon Turtle Games Ltd.
+Carbon 2185: Cities Sourcebook, Copyright 2020 Dodds Corp, Dragon Turtle Games
+Ltd.
+Carbon 2185: Interlinked, Copyright Dragon Turtle Games Ltd. / Robert
+Marriner-Dodds.

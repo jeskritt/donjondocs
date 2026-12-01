@@ -30,50 +30,62 @@ def _render_abilities(state, char_id, user, _save):
 
             with display_col:
                 for a in attrs:
+                    has_save = a.get('has_save', True)
+                    save_label = a.get('save_label') or ''
                     si, sc = _PROF_ICONS.get(a['save_proficiency'], ("○", "text-gray-500"))
                     with ui.row().classes('w-full justify-between border-b border-gray-800 py-1 items-center'):
                         ui.label(a['label']).classes('font-bold text-gray-300 w-10')
                         ui.label(str(a['total'])).classes('text-white w-12 text-center')
                         ui.label(_fmt_bonus(a['modifier'])).classes('text-gray-400 text-sm w-12 text-center')
                         with ui.row().classes('flex-1 justify-center items-center gap-2'):
-                            ui.label(si).classes(f'{sc} text-sm')
-                            ui.label(_fmt_bonus(a['save_total'])).classes('text-white text-sm')
+                            if has_save:
+                                ui.label(si).classes(f'{sc} text-sm')
+                                if save_label:
+                                    ui.label(save_label).classes('text-gray-400 text-xs')
+                                ui.label(_fmt_bonus(a['save_total'])).classes('text-white text-sm')
+                            else:
+                                ui.label('—').classes('text-gray-600 text-sm')
 
             key_map = {"STR": "str_score", "DEX": "dex_score", "CON": "con_score",
                        "INT": "int_score", "WIS": "wis_score", "CHA": "cha_score",
-                       "VIG": "vig_score"}
+                       "VIG": "vig_score", "TEC": "tec_score", "PEO": "peo_score"}
 
             with edit_col:
                 ui.label("Score Breakdown").classes('text-xs text-gray-500 mb-1')
                 for a in attrs:
                     key = a['label']
+                    has_save = a.get('has_save', True)
+                    save_label = a.get('save_label') or ''
                     save_prof_state[key] = [a['save_proficiency']]
-                    ui.label(key).classes('font-bold text-gray-400 text-sm mt-2')
+                    hdr = f"{key} ({save_label} save)" if (has_save and save_label) else key
+                    ui.label(hdr).classes('font-bold text-gray-400 text-sm mt-2')
                     with ui.row().classes('w-full gap-1 items-end'):
                         score_inputs[f"{key}_base"]   = ui.number('Base',  value=a['base'],   min=3, max=24, step=1).classes('flex-1').props('dense')
                         score_inputs[f"{key}_racial"] = ui.number('Race',  value=a['racial'], step=1).classes('flex-1').props('dense')
                         score_inputs[f"{key}_level"]  = ui.number('ASI',   value=a['level'],  step=1).classes('flex-1').props('dense')
                         score_inputs[f"{key}_misc"]   = ui.number('Misc',  value=a['misc'],   step=1).classes('flex-1').props('dense')
 
-                        si, sc = _PROF_ICONS[save_prof_state[key][0]]
-                        save_badge = ui.label(si).classes(f'{sc} w-6 text-center cursor-pointer text-lg ml-2')
+                        if has_save:
+                            si, sc = _PROF_ICONS[save_prof_state[key][0]]
+                            save_badge = ui.label(si).classes(f'{sc} w-6 text-center cursor-pointer text-lg ml-2')
 
-                        def _make_cycle(badge_el, attr_key):
-                            def _cycle():
-                                save_prof_state[attr_key][0] = (save_prof_state[attr_key][0] + 1) % 4
-                                ni, nc = _PROF_ICONS[save_prof_state[attr_key][0]]
-                                badge_el.text = ni
-                                badge_el.classes(replace=f'{nc} w-6 text-center cursor-pointer text-lg ml-2')
-                                badge_el.update()
-                            return _cycle
+                            def _make_cycle(badge_el, attr_key):
+                                def _cycle():
+                                    save_prof_state[attr_key][0] = (save_prof_state[attr_key][0] + 1) % 4
+                                    ni, nc = _PROF_ICONS[save_prof_state[attr_key][0]]
+                                    badge_el.text = ni
+                                    badge_el.classes(replace=f'{nc} w-6 text-center cursor-pointer text-lg ml-2')
+                                    badge_el.update()
+                                return _cycle
 
-                        save_badge.on('click', _make_cycle(save_badge, key))
-                        save_misc_inputs[key] = ui.number('Save+', value=a['save_misc'], step=1).classes('w-14').props('dense')
+                            save_badge.on('click', _make_cycle(save_badge, key))
+                            save_misc_inputs[key] = ui.number('Save+', value=a['save_misc'], step=1).classes('w-14').props('dense')
 
                 async def _save_abilities():
                     # Iterate the *displayed* attributes (6, or 7 when Vigor is
                     # enabled) — the edit inputs only exist for those.
                     displayed = [a['label'] for a in attrs]
+                    save_enabled = {a['label'] for a in attrs if a.get('has_save', True)}
                     score_updates = {}
                     # Preserve saves for attributes not currently shown (e.g. a
                     # dormant VIG save while Vigor is hidden) so an ability edit
@@ -88,11 +100,12 @@ def _render_abilities(state, char_id, user, _save):
                             "level":  int(score_inputs[f"{label}_level"].value  or 0),
                             "misc":   int(score_inputs[f"{label}_misc"].value   or 0),
                         }
-                        new_saves.append({
-                            "attribute":   label,
-                            "proficiency": save_prof_state[label][0],
-                            "misc":        int(save_misc_inputs[label].value or 0),
-                        })
+                        if label in save_enabled:
+                            new_saves.append({
+                                "attribute":   label,
+                                "proficiency": save_prof_state[label][0],
+                                "misc":        int(save_misc_inputs[label].value or 0),
+                            })
                     score_updates["saving_throws"] = new_saves
                     await _save(score_updates)
 

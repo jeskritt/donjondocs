@@ -30,8 +30,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 65
-    assert report1["inserted"] > 3400
+    assert report1["files"] == 73
+    assert report1["inserted"] > 3700
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -162,7 +162,36 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert any(p.name == "Driver 3.4" for p in gf_presets)
     assert any(p.name == "Quillion" for p in gf_presets)
 
-    # --- Admin global stats reports all 8 rule systems including maneuvers & destinies ---
+    # --- Carbon 2185 (Core Rulebook + Cities Sourcebook v1.1 + Interlinked, OGL 1.0a) ---
+    cb_attrs = await list_attributes(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_skills = await list_skills(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_classes = await list_classes(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_armor = await list_armor(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_weapons = await list_weapons(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_items = await list_items(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_exploits = await list_spells(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    cb_presets = await list_ally_presets(db_session, SheetStyle.CARBON, owner)
+    assert len(cb_attrs) == 6
+    assert {a.alias for a in cb_attrs} == {"STR", "DEX", "CON", "INT", "TEC", "PEO"}
+    assert len(cb_skills) == 27
+    assert any(s.name == "Hacking" and s.attribute == "TEC" for s in cb_skills)
+    assert any(s.name == "Bureaucracy" and s.attribute == "PEO" for s in cb_skills)
+    assert len(cb_classes) == 6
+    assert any(c.name == "Hacker" and c.hit_dice == "d8" for c in cb_classes)
+    assert len(cb_armor) == 20
+    assert any(a.name == "Light Helmet" and a.is_shield and a.base_ac == 1 for a in cb_armor)
+    assert any(a.name == "Crown Tech Enforcer Armor Mk II" and a.base_ac == 19 for a in cb_armor)
+    assert len(cb_weapons) == 37
+    assert any(w.name == "Katanzi Nanocable Blade" for w in cb_weapons)
+    assert len(cb_items) == 159
+    assert any(i.name == "Tungsten Armored Bodyform" and i.type == "Tier 1 Augmentation" for i in cb_items)
+    assert len(cb_exploits) == 14
+    assert any(e.name == "Hack Mech" and e.level == "1" for e in cb_exploits)
+    assert any(e.name == "Master Ghosting" and e.level == "2" for e in cb_exploits)
+    assert any(p.name == "Canine Mech" for p in cb_presets)
+    assert any(p.name == "Yamamoto VX Ronin Hoverbike" for p in cb_presets)
+
+    # --- Admin global stats reports all 9 rule systems including maneuvers & destinies ---
     from app.services.admin_service import get_global_table_stats
     from app.user_roles import UserRole
 
@@ -175,7 +204,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     )
     stats = await get_global_table_stats(db_session, admin_ctx)
     sources = {row["source"] for row in stats}
-    assert len(sources) == 8
+    assert len(sources) == 9
+    assert SheetStyle.CARBON.value in sources
     assert SheetStyle.GENEFUNK.value in sources
     assert SheetStyle.DND5E_2024.value in sources
     assert SheetStyle.DND5E.value in sources

@@ -40,6 +40,9 @@ _ATTR_ALIAS = {
     "wisdom": "WIS", "wis": "WIS",
     "charisma": "CHA", "cha": "CHA",
     "vigor": "VIG", "vig": "VIG",  # Ultramodern5 optional 7th attribute
+    # Carbon 2185 attributes
+    "technology": "TEC", "tec": "TEC",
+    "people": "PEO", "peo": "PEO",
     # Shadowrun: Anarchy 2.0 attributes
     "agility": "AGI", "agi": "AGI",
     "willpower": "WIL", "wil": "WIL",
@@ -71,6 +74,8 @@ def get_style_from_filename(filename: str) -> SheetStyle:
         return SheetStyle.VOIDRUNNER
     elif "genefunk" in low:
         return SheetStyle.GENEFUNK
+    elif "carbon" in low:
+        return SheetStyle.CARBON
     elif "sra2" in low or "anarchy" in low:
         return SheetStyle.SHADOWRUN_ANARCHY_2
     return SheetStyle.DND5E # default
@@ -93,7 +98,7 @@ def parse_armor_stats(armor_type: str | None, armor_class: str | None,
     Returns (None, None, False) if the cells are too malformed to parse — the
     sheet math then falls back on `c.ac.base` as today.
     """
-    is_shield = (armor_type or "").strip().lower() == "shield"
+    is_shield = (armor_type or "").strip().lower() in {"shield", "helmet"}
     ac_str = (armor_class or "").strip()
 
     if is_shield:
