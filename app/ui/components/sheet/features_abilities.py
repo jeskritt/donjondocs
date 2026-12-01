@@ -12,7 +12,7 @@ from app.schemas.char_sheet_specific import (
     CharacterAbilityEntry,
     SubAbilityEntry,
 )
-from app.ui.components.sheet.helpers import _render_ability_tracker
+from app.ui.components.sheet.helpers import _render_ability_tracker, render_plain_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
@@ -47,14 +47,17 @@ def _render_abilities_tab(state, cs, features, _save):
                         exp.on_value_change(lambda e, k=key: expanded.add(k) if e.value else expanded.discard(k))
                         with exp:
                             if feat["description"]:
-                                ui.label(feat["description"]).classes('text-gray-300 text-sm whitespace-pre-wrap')
+                                render_plain_markdown(feat["description"])
                             for sub in feat.get("sub_abilities", []):
-                                with ui.row().classes('gap-2 mt-1'):
+                                with ui.row().classes('gap-2 mt-1 w-full'):
                                     ui.label("▸").classes('text-indigo-400')
-                                    with ui.column().classes('gap-0'):
+                                    with ui.column().classes('gap-0 flex-1'):
                                         ui.label(sub["name"]).classes('font-bold text-gray-200 text-sm')
                                         if sub.get("description"):
-                                            ui.label(sub["description"]).classes('text-gray-400 text-xs')
+                                            render_plain_markdown(
+                                                sub["description"],
+                                                classes='w-full text-xs text-gray-400 whitespace-normal',
+                                            )
 
                             tracker = feat.get("tracker")
                             fname = feat["name"]
@@ -81,7 +84,7 @@ def _open_add_ability(cs, _save, source_options=None):
         ui.label("Add Ability / Feature").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name").classes('w-full')
         inp_source = ui.select(opts, label="Source", value=opts[0]).classes('w-full')
-        inp_desc   = ui.textarea("Description").classes('w-full').props('rows=3')
+        inp_desc   = ui.textarea("Description (Markdown)").classes('w-full').props('rows=3')
         ui.label("Sub-features (optional)").classes('text-sm text-gray-400 mt-2')
         sub_inputs = []
         sub_container = ui.column().classes('w-full gap-1')
@@ -144,7 +147,7 @@ def _open_edit_ability(cs, _save, ability_name, source_options=None):
         ui.label("Edit Ability / Feature").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name", value=ability_obj.name).classes('w-full')
         inp_source = ui.select(opts, label="Source", value=cur_src).classes('w-full')
-        inp_desc   = ui.textarea("Description", value=ability_obj.description).classes('w-full').props('rows=3')
+        inp_desc   = ui.textarea("Description (Markdown)", value=ability_obj.description).classes('w-full').props('rows=3')
         ui.label("Sub-features (optional)").classes('text-sm text-gray-400 mt-2')
         sub_inputs = []
         sub_container = ui.column().classes('w-full gap-1')

@@ -276,4 +276,9 @@ def test_um5_import_armoury_and_freediver_examples(
     ab_feat = sheet_card(authed_page, "Abilities, Magic, Hacking & Features")
     ab_feat.get_by_role("tab", name="Abilities", exact=True).click()
     ab_feat.get_by_role("tab", name="Cybernetic", exact=True).click()
-    expect(ab_feat.get_by_text("SEED — Model Alpha", exact=True)).to_be_visible()
+    seed_exp = ab_feat.locator(".q-expansion-item", has_text="SEED — Model Alpha").first
+    expect(seed_exp).to_be_visible()
+    seed_exp.locator(".q-expansion-item__container > .q-item").first.click()
+    seed_content = seed_exp.locator(".q-expansion-item__content").first
+    expect(seed_content.locator("strong", has_text="Max Neural Implants:")).to_be_visible()
+    assert "**" not in seed_content.inner_text()

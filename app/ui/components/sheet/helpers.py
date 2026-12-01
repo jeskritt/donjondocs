@@ -31,17 +31,26 @@ def render_pm_adjuster(
         btn_p.tooltip(plus_tooltip)
 
 
-def render_plain_markdown(text) -> None:
+def render_plain_markdown(
+    text,
+    *,
+    classes: str = 'w-full text-sm text-gray-200 whitespace-normal',
+) -> None:
     """Render a markdown description WITHOUT the PHB parchment typography.
 
-    Spell/maneuver/equipment descriptions should read like the rest of the dark
-    UI regardless of the sheet's PHB-style toggle, so this deliberately never
-    attaches the vendored `.phb` class (unlike notes.py/allies.py, which gate on
-    it). No-op for empty text so callers can pass an optional field directly.
+    Ability/spell/maneuver/equipment descriptions should read like the rest of
+    the dark UI regardless of the sheet's PHB-style toggle, so this deliberately
+    never attaches the vendored `.phb` class (unlike notes.py/allies.py, which
+    gate on it). Preserves single line breaks (`break-on-newline`) so compact
+    key/value lines like `**Category:** ...\\n**Properties:** ...` stay readable.
+    No-op for empty text so callers can pass an optional field directly.
     """
     if not text:
         return
-    ui.markdown(str(text)).classes('w-full text-sm text-gray-200 whitespace-normal')
+    ui.markdown(
+        str(text),
+        extras=['fenced-code-blocks', 'tables', 'break-on-newline'],
+    ).classes(classes)
 
 
 def render_detail_pairs(pairs) -> None:
