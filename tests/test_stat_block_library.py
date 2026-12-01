@@ -240,3 +240,47 @@ async def test_vex_genefunk_example_imports_with_linked_motorbike_and_dr(db_sess
     assert vd["details"]["cadre"] == "Neon Jackals"
     assert vd["details"]["mosaic_score"] == 3
     assert vd["details"]["mosaic_lifestyle"] == "Middle Class"
+
+
+async def test_sora_carbon_example_imports_with_linked_hoverbike_dr_and_blood_tox(db_session, test_user):
+    from app.builders import get_builder
+    from app.schemas.registry import parse_character
+
+    owner_ctx = UserContext.from_user(test_user)
+    sora_path = REPO_ROOT / "examples" / "Sora Vance (Carbon 2185).json"
+    envelope = json.loads(sora_path.read_text(encoding="utf-8"))
+
+    rec = await import_character(
+        db_session,
+        name=envelope["name"],
+        style=SheetStyle(envelope["style"]),
+        character_data=envelope["character_data"],
+        current_user=owner_ctx,
+        version=envelope["version"],
+        allies=envelope.get("allies"),
+        notes=envelope.get("notes"),
+    )
+    allies = await list_allies(db_session, rec.id, owner_ctx)
+    assert len(allies) == 2
+    hoverbike_ally = next(a for a in allies if a.name == "Yamamoto VX Ronin Hoverbike")
+    assert hoverbike_ally.ally_type == "Vehicle"
+
+    bike_item = next(
+        it for it in rec.character_data["inventory"] if it["name"] == "Yamamoto VX Ronin Hoverbike"
+    )
+    assert bike_item["ally_id"] == hoverbike_ally.id
+
+    schema = parse_character(rec.style, rec.character_data)
+    vd = get_builder(schema).build()
+    # Level 5 Hacker (Robomancer): AC 13 + 3 DEX + 1 Light Helmet = 17;
+    # DR 2 (Concealable Ballistic Vest) + 1 (Tungsten Armored Bodyform) = 3;
+    # Blood Tox 4 / 4 (Safe).
+    assert vd["top_bar"]["level"] == 5
+    assert vd["top_bar"]["ac"] == 17
+    assert vd["top_bar"]["dr"] == 3
+    assert vd["blood_toxicity"]["current"] == 4
+    assert vd["blood_toxicity"]["basic_limit"] == 4
+    assert vd["blood_toxicity"]["status"] == "Safe"
+    assert vd["details"]["street_influence"] == 6
+    assert vd["details"]["corporate_influence"] == 2
+    assert vd["details"]["vice"] == "Arcade Stim-Sims"

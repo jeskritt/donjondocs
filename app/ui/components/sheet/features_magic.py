@@ -75,14 +75,28 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
     has_dark = any(r['magic_type'] == MagicType.DARK.value for r in resources)
     prepared_label = "River" if has_dark else "Prepared"
 
-    # PSIONICS (Voidrunner) & HACKING (GeneFunk 2090): reword the fantasy-magic
-    # vocabulary so psi/hacker characters read native terminology.
+    # PSIONICS (Voidrunner), HACKING (GeneFunk 2090), & EXPLOITS (Carbon 2185):
+    # reword the fantasy-magic vocabulary so sci-fi/cyberpunk sheets read natively.
     has_psionics = any(r['magic_type'] == MagicType.PSIONICS.value for r in resources)
+    is_exploits = style_flags.get("spell_noun") == "Exploit"
     is_hacking = (
-        style_flags.get("spell_noun") == "Hack"
+        is_exploits
+        or style_flags.get("spell_noun") == "Hack"
         or any(r['magic_type'] == MagicType.HACKING.value for r in resources)
     )
-    if is_hacking:
+    attr_options = list(style_flags.get("attribute_order") or ["STR", "DEX", "CON", "INT", "WIS", "CHA"])
+    if cs.vigor_enabled and "VIG" not in attr_options:
+        attr_options.append("VIG")
+    exploit_pool_label = style_flags.get("exploit_pool_label") or ""
+    if is_exploits:
+        spell_noun = "Exploit"
+        dc_label = "Exploit Save DC"
+        atk_label = "Exploit Attack"
+        resource_noun = "Hacking Resource"
+        cast_label = "Action"
+        school_label = "Exploit Tier"
+        ritual_label = "Ritual"
+    elif is_hacking:
         spell_noun = "Hack"
         dc_label = "Hack Save DC"
         atk_label = "Hack Attack"
@@ -155,7 +169,12 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                         ui.label(f"River: {dk.get('river_total', 0)} spells").classes('text-gray-400 text-xs')
                         ui.label(f"VR: {dk.get('vr_total', 0)}").classes('text-gray-400 text-xs')
                 elif mtype in (MagicType.POINTS.value, MagicType.PSIONICS.value):
-                    pool_label = "Psi Points" if mtype == MagicType.PSIONICS.value else "Points"
+                    if mtype == MagicType.PSIONICS.value:
+                        pool_label = "Psi Points"
+                    elif exploit_pool_label:
+                        pool_label = exploit_pool_label
+                    else:
+                        pool_label = "Points"
                     with ui.row().classes('items-center gap-2 mt-1'):
                         ui.label(f"{pool_label}: {cur_list[0] if cur_list else 0} / {max_list[0] if max_list else 0}").classes('text-gray-300 text-sm')
                         render_pm_adjuster(_pool_adjuster(rname, max_list[0] if max_list else 0))
@@ -203,14 +222,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     ui.button(icon='add', on_click=lambda n=er_rname: _er_adjust(1, n)).props('flat round dense size=sm')
 
             with ui.row().classes('gap-1 mt-1'):
-                ui.button("Edit", icon='edit', on_click=lambda n=rname: _open_edit_resource(cs, _save, n, is_hacking=is_hacking)).props('flat dense color=primary')
+                ui.button("Edit", icon='edit', on_click=lambda n=rname: _open_edit_resource(cs, _save, n, is_hacking=is_hacking, attr_options=attr_options)).props('flat dense color=primary')
 
                 async def _rm_resource(n=rname):
                     updated = [mr for mr in cs.magic_resources if mr.name != n]
                     await _save({"magic_resources": [mr.model_dump() for mr in updated]})
                 ui.button("Remove", icon='delete', on_click=_rm_resource).props('flat dense color=negative')
 
-    ui.button(f"Add {resource_noun}", icon='add', on_click=lambda: _open_add_resource(cs, _save, resources, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
+    ui.button(f"Add {resource_noun}", icon='add', on_click=lambda: _open_add_resource(cs, _save, resources, is_hacking=is_hacking, is_exploits=is_exploits, attr_options=attr_options)).props('unelevated color=indigo').classes('mt-2')
 
     if resources or spells:
         ui.separator()
@@ -296,21 +315,34 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
         _spells_section()
 
 
-def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False):
+def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False, is_exploits: bool = False, attr_options: list[str] | None = None):
+    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else [])))
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Add Hacking Resource" if is_hacking else "Add Magic Resource").classes('text-lg font-bold mb-2 text-white')
-        inp_name = ui.input("Name", value="Hacking" if is_hacking else "Spellcasting").classes('w-full')
+        default_name = "Botnets" if is_exploits else ("Hacking" if is_hacking else "Spellcasting")
+        inp_name = ui.input("Name", value=default_name).classes('w-full')
         inp_src  = ui.input("Source (class/feat/item)").classes('w-full')
-        default_type = MagicType.HACKING.value if is_hacking else MagicType.PERLEVEL.value
+        if is_exploits:
+            default_type = MagicType.POINTS.value
+        elif is_hacking:
+            default_type = MagicType.HACKING.value
+        else:
+            default_type = MagicType.PERLEVEL.value
         inp_type = ui.select([t.value for t in MagicType], label="Resource Type" if is_hacking else "Magic Type", value=default_type).classes('w-full')
-        inp_attr = ui.select(["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else []) + [None], label="Attribute", value="INT").classes('w-full')
+        default_attr = "TEC" if (is_exploits and "TEC" in attrs) else "INT"
+        inp_attr = ui.select(attrs + [None], label="Attribute", value=default_attr).classes('w-full')
         with ui.row().classes('w-full gap-2'):
             inp_atk_misc = ui.number("Attack Misc", value=0, step=1).classes('flex-1').props('dense')
             inp_dc_misc  = ui.number("DC Misc",    value=0, step=1).classes('flex-1').props('dense')
         slots_container = ui.column().classes('w-full gap-0')
         slots_container.bind_visibility_from(inp_type, 'value', backward=lambda v: v != MagicType.DARK.value)
         with slots_container:
-            slots_label = "Hack Slots L1–L5 (comma-separated, e.g. 2,0,0,0,0)" if is_hacking else "Slots (comma-separated, e.g. 4,2)"
+            if is_exploits:
+                slots_label = "Botnet Uses (single number, e.g. 5)"
+            elif is_hacking:
+                slots_label = "Hack Slots L1–L5 (comma-separated, e.g. 2,0,0,0,0)"
+            else:
+                slots_label = "Slots (comma-separated, e.g. 4,2)"
             inp_slots = ui.input(slots_label, value="").classes('w-full')
             ui.label("SLOTS: one entry. PERLEVEL/HACKING: per level. SHADOWDARK/POINTS/PSIONICS: leave blank or single.").classes('text-xs text-gray-500')
 
@@ -393,7 +425,8 @@ def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False):
     dialog.open()
 
 
-def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False):
+def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, attr_options: list[str] | None = None):
+    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else [])))
     res_obj = next((mr for mr in cs.magic_resources if mr.name == resource_name), None)
     if not res_obj:
         return
@@ -416,7 +449,7 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False):
         inp_name = ui.input("Name", value=res_obj.name).classes('w-full')
         inp_src  = ui.input("Source (class/feat/item)", value=res_obj.source or "").classes('w-full')
         inp_type = ui.select([t.value for t in MagicType], label="Magic Type", value=res_obj.magic_type.value if hasattr(res_obj.magic_type, 'value') else res_obj.magic_type).classes('w-full')
-        inp_attr = ui.select(["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else []) + [None], label="Attribute", value=res_obj.attribute).classes('w-full')
+        inp_attr = ui.select(attrs + [None], label="Attribute", value=res_obj.attribute).classes('w-full')
         with ui.row().classes('w-full gap-2'):
             inp_atk_misc = ui.number("Attack Misc", value=res_obj.spell_attack_misc, step=1).classes('flex-1').props('dense')
             inp_dc_misc  = ui.number("DC Misc", value=res_obj.spell_dc_misc, step=1).classes('flex-1').props('dense')

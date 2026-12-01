@@ -10,6 +10,10 @@ def _render_defenses(state, char_id, user, _save):
         combat = state["vd"].get("combat", {})
         style_flags = state["vd"].get("style_flags", {})
         show_dr = bool(style_flags.get("show_damage_reduction", False))
+        dr_label = style_flags.get("dr_label") or "Damage Reduction (DR)"
+        shield_noun = (style_flags.get("shield_noun") or "shield").lower()
+        use_blood_tox = bool(style_flags.get("use_blood_toxicity", False))
+        btox = state["vd"].get("blood_toxicity", {})
         show_extra_senses = bool(style_flags.get("show_extra_senses", False))
         sense_options = style_flags.get("extra_sense_options") or []
         speed_unit = style_flags.get("speed_unit", "")
@@ -32,7 +36,7 @@ def _render_defenses(state, char_id, user, _save):
                 ac_subline = (
                     f"{ac_bd.get('base', 0)} base"
                     f" + {ac_bd.get('dex', 0)} DEX"
-                    + (f" + {ac_bd.get('shield', 0)} shield" if ac_bd.get('shield') else "")
+                    + (f" + {ac_bd.get('shield', 0)} {shield_noun}" if ac_bd.get('shield') else "")
                     + (f" + {ac_bd.get('misc', 0)} misc" if ac_bd.get('misc') else "")
                 ) if ac_bd else None
 
@@ -41,7 +45,12 @@ def _render_defenses(state, char_id, user, _save):
                     ("AC", str(top.get('ac', 10))),
                 ]
                 if show_dr:
-                    rows.append(("Damage Reduction (DR)", str(dr_bd.get("total", 0))))
+                    rows.append((dr_label, str(dr_bd.get("total", 0))))
+                if use_blood_tox and btox:
+                    bt_txt = f"{btox.get('current', 0)} / {btox.get('basic_limit', 2)}"
+                    if btox.get("status") and btox["status"] != "Safe":
+                        bt_txt += f" ({btox['status']})"
+                    rows.append(("Blood Toxicity", bt_txt))
                 rows.extend([
                     ("Initiative", str(top.get('initiative', '+0'))),
                     ("Speed", speed_display),
@@ -96,6 +105,13 @@ def _render_defenses(state, char_id, user, _save):
                     dr_misc_inp = ui.number("DR Misc", value=cs.dr_misc or 0, step=1).classes('w-full').props('dense')
                     if dr_bd.get("base_source"):
                         ui.label(f"Base DR {dr_bd.get('base', 0)} from {dr_bd['base_source']}").classes('text-gray-500 text-xs italic')
+                btox_misc_inp = None
+                if use_blood_tox:
+                    btox_misc_inp = ui.number(
+                        "Blood Tox Limit Misc (e.g. +2 Lukolite)",
+                        value=cs.blood_tox_limit_misc or 0,
+                        step=1,
+                    ).classes('w-full').props('dense')
                 init_misc = ui.number("Initiative Misc", value=cs.initiative.misc, step=1).classes('w-full').props('dense')
                 speed_step = 1 if speed_unit == "m" else 5
                 speed_label = f"Speed ({speed_unit})" if speed_unit else "Speed"
@@ -124,6 +140,8 @@ def _render_defenses(state, char_id, user, _save):
                     }
                     if dr_misc_inp is not None:
                         updates["dr_misc"] = int(dr_misc_inp.value or 0)
+                    if btox_misc_inp is not None:
+                        updates["blood_tox_limit_misc"] = int(btox_misc_inp.value or 0)
                     if show_extra_senses and sense_boxes:
                         updates["extra_senses"] = [s for s in sense_options if sense_boxes[s].value]
                     await _save(updates)

@@ -1,0 +1,60 @@
+{
+  "style": "Carbon 2185",
+  "kind": "classes",
+  "items": [
+    {
+      "name": "Daimyo",
+      "hit_dice": "d12",
+      "primary_ability": "Strength, People",
+      "saving_throws": "Constitution",
+      "proficiencies": "Medium armor, heavy armor, melee weapons, pistols, submachine guns, shotguns, heavy weapons",
+      "description": "Frontline leader and heavy-weapons powerhouse driven by Fury and Rallying Cry (Saving Throw: Fortitude [CON]). Focuses (Level 3): Sugo, Sengoku.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Doc",
+      "hit_dice": "d8",
+      "primary_ability": "Technology, Intelligence",
+      "saving_throws": "Intelligence",
+      "proficiencies": "Light armor, medium armor, helmets, melee weapons, pistols, submachine guns, shotguns",
+      "description": "Field medic and cybernetics surgeon equipped with a nanobot Medical Implant (Saving Throw: Mind [INT]). Specialties (Level 1): Combat Medic, Cybersurgeon.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Enforcer",
+      "hit_dice": "d10",
+      "primary_ability": "Strength or Dexterity",
+      "saving_throws": "Constitution",
+      "proficiencies": "Light armor, medium armor, heavy armor, helmets, melee weapons, pistols, submachine guns, shotguns, assault rifles, sniper rifles, combat shotguns, heavy weapons",
+      "description": "Tactical soldier and martial specialist with Fighting Style, Second Wind, Action Surge, and Extra Attack (Saving Throw: Fortitude [CON]). Archetypes (Level 2): Rapid Deployment, Marine, Street Samurai.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacker",
+      "hit_dice": "d8",
+      "primary_ability": "Technology, Intelligence",
+      "saving_throws": "Intelligence",
+      "proficiencies": "Light armor, helmets, melee weapons, pistols, submachine guns, shotguns",
+      "description": "Battlefield technologist commanding Botnet Uses to execute Exploits (DC 8 + PB + TEC) and neural/drone control (Saving Throw: Mind [INT]). Specialties (Level 3): Combat Hacker, Robomancer.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Investigator",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence, Dexterity",
+      "saving_throws": "Dexterity",
+      "proficiencies": "Light armor, medium armor, melee weapons, pistols, shotguns",
+      "description": "Detective and intel specialist with Nose for Trouble, Watchful Eye, Expertise, and Deductive Reasoning (Saving Throw: Reflex [DEX]). Archetypes (Level 3): Investigative Journalist, Private Investigator.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Scoundrel",
+      "hit_dice": "d8",
+      "primary_ability": "Dexterity, People",
+      "saving_throws": "Dexterity",
+      "proficiencies": "Light armor, helmets, melee weapons, pistols, submachine guns, shotguns",
+      "description": "Agile hustler, smuggler, and precision striker with Cunning Action, Sneak Attack, Expertise, Uncanny Dodge, and Evasion (Saving Throw: Reflex [DEX]). Archetypes (Level 3): Troublemaker, Stuntman, Smuggler.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    }
+  ]
+}

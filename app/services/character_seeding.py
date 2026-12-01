@@ -39,6 +39,12 @@ _ATTR_ALIAS = {
     "wisdom": "WIS", "wis": "WIS",
     "charisma": "CHA", "cha": "CHA",
     "vigor": "VIG", "vig": "VIG",  # Ultramodern5 optional 7th attribute
+    # Carbon 2185 attributes & named saving throws
+    "technology": "TEC", "tec": "TEC",
+    "people": "PEO", "peo": "PEO",
+    "fortitude": "CON",
+    "reflex": "DEX",
+    "mind": "INT",
 }
 
 
@@ -72,7 +78,7 @@ def _parse_proficiencies(raw: str | None) -> dict[str, list[str]]:
         if not name:
             continue
         low = name.lower()
-        bucket = "armor" if ("armor" in low or "shield" in low) else "weapon"
+        bucket = "armor" if ("armor" in low or "shield" in low or "helmet" in low) else "weapon"
         if name not in result[bucket]:
             result[bucket].append(name)
     return result
@@ -117,14 +123,23 @@ def prof_bonus_for(total_level: int, style: SheetStyle) -> int:
     """Standard 5e table: L1-4=2, L5-8=3, L9-12=4, L13-16=5, L17-20=6.
 
     Shadowdark doesn't use proficiency bonus — always 0.
+    Carbon 2185 (levels 1–10) uses L1-4=+2, L5-7=+3, L8-10=+4.
     """
     if style == SheetStyle.SHADOWDARK:
         return 0
+    if style == SheetStyle.CARBON:
+        lvl = max(1, total_level)
+        if lvl <= 4:
+            return 2
+        if lvl <= 7:
+            return 3
+        return 4
     return 2 + max(0, (max(1, total_level) - 1) // 4)
 
 
 def seed_saves_from_primary(classes: list[CharacterClassEntry],
-                            include_vigor: bool = False) -> list[dict]:
+                            include_vigor: bool = False,
+                            style: SheetStyle | None = None) -> list[dict]:
     """5e multiclass rule: only the FIRST class grants save proficiencies.
     Returns a full save list with proficiency=2 on granted attrs.
 
@@ -132,11 +147,15 @@ def seed_saves_from_primary(classes: list[CharacterClassEntry],
     attribute). Callers pass the character's `vigor_enabled` here so the save
     list stays in sync every time it is rebuilt — otherwise the Vigor save
     would be silently dropped on the next identity/ability edit.
+    Carbon 2185 uses only 3 saving throws: Fortitude (CON), Reflex (DEX), Mind (INT).
     """
     granted: set[str] = set(classes[0].saving_throw_grants) if classes else set()
-    attrs = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
-    if include_vigor:
-        attrs.append("VIG")
+    if style == SheetStyle.CARBON:
+        attrs = ["CON", "DEX", "INT"]
+    else:
+        attrs = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
+        if include_vigor:
+            attrs.append("VIG")
     return [
         {"attribute": attr, "proficiency": 2 if attr in granted else 0, "misc": 0}
         for attr in attrs
@@ -178,6 +197,9 @@ def default_money(style: SheetStyle) -> dict[str, int]:
     if style == SheetStyle.GENEFUNK:
         # GeneFunk 2090 uses Satoshi ('シ'), 1/100,000,000th of a bitcoin.
         return {"シ": 0}
+    if style == SheetStyle.CARBON:
+        # Carbon 2185 uses Wonlongs ('₩').
+        return {"₩": 0}
     return {"CP": 0, "SP": 0, "EP": 0, "GP": 0, "PP": 0}
 
 
@@ -212,7 +234,7 @@ async def build_blank_character_data(
     force-enables it regardless.
     """
     vigor_enabled = vigor_enabled or classes_require_vigor(seeded_classes)
-    saving_throws = seed_saves_from_primary(seeded_classes, include_vigor=vigor_enabled)
+    saving_throws = seed_saves_from_primary(seeded_classes, include_vigor=vigor_enabled, style=style)
     prof_aggregate = seed_profs_from_primary(seeded_classes)
     total_level = sum(c.level for c in seeded_classes)
 
@@ -247,6 +269,7 @@ async def build_blank_character_data(
         "STR": "str_score", "DEX": "dex_score", "CON": "con_score",
         "INT": "int_score", "WIS": "wis_score", "CHA": "cha_score",
         "VIG": "vig_score",
+        "TEC": "tec_score", "PEO": "peo_score",
     }
     aliases = [r.alias for r in attr_rows if r.alias in _ALIAS_TO_FIELD] or list(_ALIAS_TO_FIELD.keys())
     score_defaults = {

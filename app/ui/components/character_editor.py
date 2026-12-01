@@ -19,6 +19,8 @@ def _ancestry_labels_for(style: SheetStyle) -> tuple[str, str]:
         return ("Species", "Lineage / Subspecies")
     if style == SheetStyle.GENEFUNK:
         return ("Genome", "Sub-Genome / Lineage")
+    if style == SheetStyle.CARBON:
+        return ("Origin", "Sub-Origin / Notes")
     return ("Ancestry / Race", "Culture / Subrace")
 
 
@@ -90,8 +92,12 @@ async def open_character_editor(
 
         name_input = ui.input(label="Name", value=initial.get("name", "")).classes("w-full").props("outlined dark")
 
-        default_ancestry = "Unmodified" if active_style[0] == SheetStyle.GENEFUNK else "Human"
-        default_bg = "Technician" if active_style[0] == SheetStyle.GENEFUNK else "Peasant"
+        if active_style[0] == SheetStyle.GENEFUNK:
+            default_ancestry, default_bg = "Unmodified", "Technician"
+        elif active_style[0] == SheetStyle.CARBON:
+            default_ancestry, default_bg = "Regular Joe", "Criminal"
+        else:
+            default_ancestry, default_bg = "Human", "Peasant"
         with ui.row().classes("w-full gap-2 mt-2"):
             ancestry_input = ui.input(label=ancestry_label, value=initial.get("ancestry", default_ancestry)).classes("flex-1").props("outlined dark")
             culture_input = ui.input(label=culture_label, value=initial.get("culture") or "").classes("flex-1").props("outlined dark")

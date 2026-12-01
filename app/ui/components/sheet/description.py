@@ -30,6 +30,7 @@ def _render_description(state, char_id, user, _save):
             hide_alignment = bool(details.get("alignment_suppressed"))
             hide_deity = bool(details.get("deity_suppressed"))
             show_cadre_mosaic = bool(details.get("show_cadre_mosaic"))
+            show_carbon_details = bool(details.get("show_carbon_details"))
 
             with display_col:
                 rows = [
@@ -42,6 +43,12 @@ def _render_description(state, char_id, user, _save):
                     m_score = details.get("mosaic_score", 1)
                     m_life = details.get("mosaic_lifestyle", "")
                     rows.append(("Mosaic Score", f"{m_score} ({m_life})" if m_life else str(m_score)))
+                if show_carbon_details:
+                    rows.append(("Street Influence", f"{details.get('street_influence', 0)} / 20"))
+                    rows.append(("Corporate Influence", f"{details.get('corporate_influence', 0)} / 20"))
+                    rows.append(("Vice", details.get("vice") or "—"))
+                    if details.get("careers"):
+                        rows.append(("Careers", details.get("careers")))
                 destiny = details.get("destiny")
                 if destiny is not None:
                     rows.append(("Destiny", destiny.get("name", "")))
@@ -107,6 +114,16 @@ def _render_description(state, char_id, user, _save):
                     with ui.row().classes('w-full gap-2'):
                         inp_cadre = ui.input("Cadre", value=details.get("cadre", "")).classes('flex-[2]').props('dense')
                         inp_mosaic = ui.number("Mosaic Score (1-10)", value=details.get("mosaic_score", 1), step=1, min=1, max=10).classes('flex-1').props('dense')
+                inp_street_inf = None
+                inp_corp_inf = None
+                inp_vice = None
+                inp_careers = None
+                if show_carbon_details:
+                    with ui.row().classes('w-full gap-2'):
+                        inp_street_inf = ui.number("Street Influence (0-20)", value=details.get("street_influence", 0), step=1, min=0, max=20).classes('flex-1').props('dense')
+                        inp_corp_inf = ui.number("Corporate Influence (0-20)", value=details.get("corporate_influence", 0), step=1, min=0, max=20).classes('flex-1').props('dense')
+                    inp_vice = ui.input("Vice", value=details.get("vice", "")).classes('w-full').props('dense')
+                    inp_careers = ui.input("Careers (e.g. Criminal 3 yrs, Technician 2 yrs)", value=details.get("careers", "")).classes('w-full').props('dense')
                 inp_destiny_name = None
                 inp_destiny_src = None
                 inp_destiny_feat = None
@@ -188,6 +205,10 @@ def _render_description(state, char_id, user, _save):
                     }
                     if inp_cadre  is not None: updates["cadre"] = (inp_cadre.value or "").strip()
                     if inp_mosaic is not None: updates["mosaic_score"] = max(1, min(10, int(inp_mosaic.value or 1)))
+                    if inp_street_inf is not None: updates["street_influence"] = max(0, min(20, int(inp_street_inf.value or 0)))
+                    if inp_corp_inf is not None: updates["corporate_influence"] = max(0, min(20, int(inp_corp_inf.value or 0)))
+                    if inp_vice is not None: updates["vice"] = (inp_vice.value or "").strip()
+                    if inp_careers is not None: updates["careers"] = (inp_careers.value or "").strip()
                     if inp_ideals is not None: updates["ideals"] = inp_ideals.value or ""
                     if inp_bonds  is not None: updates["bonds"]  = inp_bonds.value or ""
                     if inp_flaws  is not None: updates["flaws"]  = inp_flaws.value or ""

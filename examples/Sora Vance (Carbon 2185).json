@@ -1,0 +1,608 @@
+{
+  "version": 7,
+  "exported_at": "2026-12-01T12:00:00+00:00",
+  "name": "Sora Vance",
+  "style": "Carbon 2185",
+  "character_data": {
+    "owner_id": "example-carbon-owner",
+    "style": "Carbon 2185",
+    "name": "Sora Vance",
+    "race": {
+      "ancestry": "Gutter Punk",
+      "culture": "Bay Area",
+      "lineage": null
+    },
+    "background": "Technician",
+    "destiny": {
+      "name": "",
+      "src_inspiration": "",
+      "inspiration_feat": "",
+      "fullfillment": ""
+    },
+    "prof_bonus": 3,
+    "ac": {
+      "base": 10,
+      "misc": 0
+    },
+    "initiative": {
+      "base": 0,
+      "misc": 5
+    },
+    "inspiration": true,
+    "conditions": [],
+    "speed": 40,
+    "size": "Medium",
+    "proficiency": {
+      "weapon": [
+        "melee weapons",
+        "pistols",
+        "submachine guns",
+        "shotguns"
+      ],
+      "armor": [
+        "Light armor",
+        "helmets"
+      ],
+      "language": [
+        "English",
+        "Japanese",
+        "Spanish"
+      ],
+      "instrument": [],
+      "tool": [
+        "Hacker's Device",
+        "Repair Tools"
+      ],
+      "game": []
+    },
+    "experience_points": 6500,
+    "classes": [
+      {
+        "name": "Hacker",
+        "archetype": "Robomancer",
+        "level": 5,
+        "hit_dice": "d8",
+        "hit_dice_current": 5,
+        "hit_dice_max": 5,
+        "saving_throw_grants": [
+          "INT"
+        ],
+        "proficiency_grants": {
+          "weapon": [
+            "melee weapons",
+            "pistols",
+            "submachine guns",
+            "shotguns"
+          ],
+          "armor": [
+            "Light armor",
+            "helmets"
+          ]
+        }
+      }
+    ],
+    "character_class": "Hacker",
+    "level": 5,
+    "hp_current": 38,
+    "hp_max": 38,
+    "hp_temp": 0,
+    "exhaustion": 0,
+    "strife": 0,
+    "death_save_successes": 0,
+    "death_save_failures": 0,
+    "resistances": "",
+    "immunities": "",
+    "vulnerabilities": "Electric (while wearing armor with Tungsten Armored Bodyform)",
+    "str_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "dex_score": { "base": 14, "racial": 2, "level": 0, "misc": 0 },
+    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "int_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
+    "wis_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "cha_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "tec_score": { "base": 15, "racial": 1, "level": 2, "misc": 0 },
+    "peo_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "vigor_enabled": false,
+    "dr_misc": 0,
+    "street_influence": 6,
+    "corporate_influence": 2,
+    "vice": "Arcade Stim-Sims",
+    "careers": "Technician (3 yrs), Criminal (2 yrs)",
+    "blood_tox_limit_misc": 0,
+    "saving_throws": [
+      { "attribute": "CON", "proficiency": 0, "misc": 0 },
+      { "attribute": "DEX", "proficiency": 0, "misc": 2 },
+      { "attribute": "INT", "proficiency": 2, "misc": 0 }
+    ],
+    "skills": [
+      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Athletics", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Bureaucracy", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Computing", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Deception", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Engineering", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Gambling", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Hacking", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Electronic locks & terminals" },
+      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Intimidation", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Investigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Mechanics", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Robomancer specialty" },
+      { "name": "Medicine", "attribute": "TEC", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Navigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Perception", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Performance", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Persuasion", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Presence", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Robotics", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Robomancer specialty" },
+      { "name": "Sense Motive", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
+      { "name": "Streetwise", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Black market & chop shops" },
+      { "name": "Tracking", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Vehicles (Aircraft)", "attribute": "TEC", "proficiency": 0, "misc": 0, "notes": null },
+      { "name": "Vehicles (Land)", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": "Hoverbikes & alleys" }
+    ],
+    "abilities": [
+      {
+        "name": "Healing (Hacked Implant)",
+        "source": "Class",
+        "description": "Action to touch a creature and restore 1d8 + TEC modifier HP. Regain uses on short or long rest.",
+        "sub_abilities": [],
+        "tracker": { "name": "", "current": 2, "maximum": 2, "reset_on": "short" }
+      },
+      {
+        "name": "Redistribution",
+        "source": "Class",
+        "description": "Reaction when you or a visible ally hits with an attack: spend unused Hit Dice and add them to the damage roll.",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Exploit Upgrade (Level 5)",
+        "source": "Class",
+        "description": "All known standard Exploits gain their Level 5 upgraded parameters (60 ft. Overcrowded HUD, CR 6 Hack Mech, 5 Ping Echoes, 2d6 Tracking, 40 ft. Comms Blackout).",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Robotic Companion & Companion Bond",
+        "source": "Class",
+        "description": "Neurolinked Canine Mech companion (Sparky). Uses your proficiency bonus (+3), adds half your level rounded up (+3) to AC and damage rolls, and is proficient in all saving throws. Action to share senses.",
+        "sub_abilities": [],
+        "tracker": null
+      },
+      {
+        "name": "Team Attack",
+        "source": "Class",
+        "description": "Whenever you take the Attack action on your turn, your robotic companion can use its reaction to make an attack simultaneously.",
+        "sub_abilities": [],
+        "tracker": null
+      }
+    ],
+    "actions": [
+      {
+        "name": "KHMA Heavy Pistol",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "2d6+3 ballistic",
+        "range": "60/180 ft.",
+        "notes": "15 Shots (10mm), Biolocked, Laser Targeting Sights"
+      },
+      {
+        "name": "Vibro Knife",
+        "attribute": "DEX",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": true,
+        "show_attack_dc": false,
+        "damage": "1d6+3 piercing",
+        "range": "5 ft.",
+        "notes": "Finesse, Light"
+      },
+      {
+        "name": "Exploit Save DC (Botnets)",
+        "attribute": "TEC",
+        "proficient": true,
+        "attack_misc": 0,
+        "dc_misc": 0,
+        "show_attack_bonus": false,
+        "show_attack_dc": true,
+        "damage": "Mind Save",
+        "range": "30–90 ft.",
+        "notes": "8 + PB (+3) + TEC (+4) = DC 15"
+      }
+    ],
+    "magic_resources": [
+      {
+        "name": "Botnets",
+        "source": "Hacker",
+        "magic_type": "Spell Points",
+        "attribute": "TEC",
+        "spell_attack_misc": 0,
+        "spell_dc_misc": 0,
+        "current": [5],
+        "maximum": [5],
+        "extra_resource": null,
+        "dark": null
+      }
+    ],
+    "spells": [
+      {
+        "name": "Comms Blackout",
+        "level": 1,
+        "school": "Exploit",
+        "description": "Choose a 40 ft. square (Level 5 upgrade) within range. All comms devices in the area are overloaded and shut down for 1 hour.",
+        "casting_time": "1 reaction",
+        "duration": "1 hour",
+        "spell_range": "90 ft.",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Botnets"
+      },
+      {
+        "name": "Hack Mech",
+        "level": 1,
+        "school": "Exploit",
+        "description": "Target a mech of CR 6 or lower (Level 5 upgrade) within range. Mind save or come under your control (acts on your initiative; action each turn to direct).",
+        "casting_time": "1 action",
+        "duration": "1 hour",
+        "spell_range": "30 ft.",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Botnets"
+      },
+      {
+        "name": "Overcrowded HUD",
+        "level": 1,
+        "school": "Exploit",
+        "description": "Target a creature within 60 ft. (Level 5 upgrade); Mind save or HUD is flooded with ads and pop-ups, Blinded for 3 rounds.",
+        "casting_time": "1 bonus action",
+        "duration": "3 rounds",
+        "spell_range": "60 ft.",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Botnets"
+      },
+      {
+        "name": "Ping Echo",
+        "level": 1,
+        "school": "Exploit",
+        "description": "Broadcast five neural pings (Level 5 upgrade) into one or more visible creatures within range; each ping deals 1d4+1 psychic damage.",
+        "casting_time": "1 action",
+        "duration": "Instantaneous",
+        "spell_range": "90 ft.",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Botnets"
+      },
+      {
+        "name": "Tracking",
+        "level": 1,
+        "school": "Exploit",
+        "description": "Hack a visible target's device or augmentation to monitor vitals/location and deal +2d6 bonus damage (Level 5 upgrade) on weapon hits.",
+        "casting_time": "1 bonus action",
+        "duration": "1 hour",
+        "spell_range": "90 ft.",
+        "ritual": false,
+        "concentration": false,
+        "prepared": true,
+        "resource_name": "Botnets"
+      }
+    ],
+    "combat_maneuvers": [],
+    "known_traditions": "",
+    "exertion_current": 0,
+    "exertion_max": 0,
+    "maneuvers_known": 0,
+    "max_degree": 0,
+    "maneuver_attack_misc": 0,
+    "maneuver_dc_misc": 0,
+    "inventory": [
+      {
+        "item_type": "weapon",
+        "name": "KHMA Heavy Pistol",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Fitted with Laser Targeting Sights (ignores dim light/darkness penalties; disabled by EMP until fixed as an action).",
+        "damage": "2d6",
+        "damage_type": "ballistic",
+        "weapon_range": "60/180 ft.",
+        "weight": "4 lb",
+        "value": "120,000₩",
+        "item_notes": "Ammo: 10mm | 15 Shots, Biolocked",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "weapon",
+        "name": "Vibro Knife",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Ultrasonic vibrating combat blade.",
+        "damage": "1d6",
+        "damage_type": "piercing",
+        "weapon_range": "5 ft.",
+        "weight": "1 lb",
+        "value": "10,000₩",
+        "item_notes": "Finesse, Light",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "weapon",
+        "name": "EMP Grenade",
+        "quantity": 2,
+        "equipped": false,
+        "attuned": false,
+        "notes": "All unshielded electronics within 20 ft. lose power for 1 minute.",
+        "damage": "—",
+        "damage_type": "none",
+        "weapon_range": "60 ft.",
+        "weight": "2 lb",
+        "value": "150,000₩",
+        "item_notes": "Light, Thrown | 20ft EMP pulse (1 min)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "armor",
+        "name": "Concealable Ballistic Vest",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Slim ballistic vest worn discreetly under normal street clothing.",
+        "armor_class": "13 + Dex",
+        "base_ac": 13,
+        "dex_cap": null,
+        "is_shield": false,
+        "damage_reduction": 2,
+        "weight": "13 lb",
+        "value": "50,000₩",
+        "item_notes": "DR 2 (Ballistic)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "armor",
+        "name": "Light Helmet",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Lightweight ballistic helmet; stacks +1 AC with worn armor.",
+        "armor_class": "+1",
+        "base_ac": 1,
+        "dex_cap": null,
+        "is_shield": true,
+        "damage_reduction": 0,
+        "weight": "4 lb",
+        "value": "15,000₩",
+        "item_notes": "Helmet (+1 AC)",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "upgrade",
+        "name": "Neurolink",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Standard skull data port allowing direct neural upload/download and companion commands.",
+        "value": "—",
+        "item_notes": "Tier 0 • Neural • Blood Tox 0",
+        "upgrade_category": "Neural",
+        "upgrade_brand": "Any",
+        "counts_toward_upgrades": false,
+        "upgrade_tier": 0,
+        "blood_toxicity": 0,
+        "damage_reduction": null,
+        "stacks_dr": false,
+        "is_custom": false
+      },
+      {
+        "item_type": "upgrade",
+        "name": "Enhanced HUD",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Ad-free ocular display linking to biolocked weapons for live ammo count and personal vitals.",
+        "value": "30,000₩",
+        "item_notes": "Tier 0 • Eyes • Blood Tox 0",
+        "upgrade_category": "Eyes",
+        "upgrade_brand": "SAUD",
+        "counts_toward_upgrades": false,
+        "upgrade_tier": 0,
+        "blood_toxicity": 0,
+        "damage_reduction": null,
+        "stacks_dr": false,
+        "is_custom": false
+      },
+      {
+        "item_type": "upgrade",
+        "name": "Tungsten Armored Bodyform",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "AC cannot be lower than 11 + DEX mod; grants DR/1 Ballistic that stacks with worn armor (causes vulnerability to electric damage while wearing armor).",
+        "value": "180,000₩",
+        "item_notes": "Tier 1 • Torso • Blood Tox 1 • DR +1 Ballistic (stacks)",
+        "upgrade_category": "Torso",
+        "upgrade_brand": "ZA Korp",
+        "counts_toward_upgrades": true,
+        "upgrade_tier": 1,
+        "blood_toxicity": 1,
+        "damage_reduction": 1,
+        "stacks_dr": true,
+        "is_custom": false
+      },
+      {
+        "item_type": "upgrade",
+        "name": "Quickened Reflexes",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Upgraded nervous system granting +5 to initiative rolls and +2 to Reflex saving throws.",
+        "value": "100,000₩",
+        "item_notes": "Tier 1 • Neural • Blood Tox 1",
+        "upgrade_category": "Neural",
+        "upgrade_brand": "HODY",
+        "counts_toward_upgrades": true,
+        "upgrade_tier": 1,
+        "blood_toxicity": 1,
+        "damage_reduction": null,
+        "stacks_dr": false,
+        "is_custom": false
+      },
+      {
+        "item_type": "upgrade",
+        "name": "Runners",
+        "quantity": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Increases movement speed by +10 ft. (to 40 ft.), ignores difficult terrain when Dashing, and adds +10 lb carrying capacity.",
+        "value": "250,000₩",
+        "item_notes": "Tier 2 • Legs • Blood Tox 2",
+        "upgrade_category": "Legs",
+        "upgrade_brand": "REKY",
+        "counts_toward_upgrades": true,
+        "upgrade_tier": 2,
+        "blood_toxicity": 2,
+        "damage_reduction": null,
+        "stacks_dr": false,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Yamamoto VX Ronin Hoverbike",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Customizable maroon-and-amber hoverbike cruising up to 100 m altitude with a 480-mile charge range.",
+        "weight": "—",
+        "value": "440,000₩",
+        "item_notes": "AC 10 | HP 25 | DT — | Speed 120 MPH (1050 ft/rd) | Seats 2",
+        "ally_id": "ally-hoverbike",
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Hacker's Device",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Handheld port-interfacing unit; add PB to ability checks hacking electronic locks.",
+        "weight": "0.5 lb",
+        "value": "5,000₩",
+        "item_notes": "Add PB to hacking electronic locks.",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Repair Tools",
+        "quantity": 1,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Tools to repair vehicles, damaged cybernetics, and robotic companions.",
+        "weight": "10 lb",
+        "value": "5,000₩",
+        "item_notes": "Vehicle, cybernetic, and robotics repair kit.",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Lukolite — Work Day Relief",
+        "quantity": 2,
+        "equipped": false,
+        "attuned": false,
+        "notes": "8 hours: treat CON modifier as +1 higher for Blood Toxicity limits (+2 Basic Limit).",
+        "weight": "1 lb",
+        "value": "2,000₩",
+        "item_notes": "8h: +1 effective CON mod for Blood Toxicity.",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "Nanopack",
+        "quantity": 2,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Medical nanobot syringe restoring 2d4 + 2 HP (interaction on self, action on another).",
+        "weight": "0.5 lb",
+        "value": "50,000₩",
+        "item_notes": "Restores 2d4 + 2 HP.",
+        "ally_id": null,
+        "is_custom": false
+      },
+      {
+        "item_type": "item",
+        "name": "10mm Ammo (10)",
+        "quantity": 3,
+        "equipped": false,
+        "attuned": false,
+        "notes": "Standard 10mm ammunition for the KHMA Heavy Pistol.",
+        "weight": "—",
+        "value": "500₩",
+        "item_notes": "30 rounds total.",
+        "ally_id": null,
+        "is_custom": false
+      }
+    ],
+    "currency": {
+      "₩": 185000
+    },
+    "attunement_bonus": 0,
+    "weapon_mastery_limit": null,
+    "personality": "Talks to drones like old friends and prefers silent exits over loud standoffs.",
+    "ideals": "Code belongs to whoever can compile it, not whichever boardroom bought the patent.",
+    "bonds": "Rebuilt Sparky from salvaged warehouse parts during a blackout; refuses to leave the mech behind.",
+    "flaws": "Spends way too many wonlongs chasing top-ten scores on underground stim-sim cabinets.",
+    "appearance": "Oil-stained work parka over a concealed ballistic vest, amber HUD glare, and matte-black carbon-fiber Runner legs.",
+    "backstory": "Grew up salvaging scrap electronics along the docks before cutting teeth as a back-alley robotics tech. After a corporate repossession squad torched her workshop, Sora went freelance—pairing battlefield exploits with her custom-tuned Canine Mech.",
+    "age": "26",
+    "gender": "Female",
+    "height": "5'7\"",
+    "weight": "138 lb",
+    "eyes": "Amber HUD",
+    "hair": "Buzzcut with faded copper dye",
+    "skin": "Tan",
+    "alignment": "",
+    "title": "Robomancer / Drone Specialist",
+    "deity": ""
+  },
+  "allies": [
+    {
+      "name": "Sparky (Canine Mech)",
+      "ally_type": "Companion",
+      "body_md": "___\n> ## Sparky (Canine Mech)\n> *Medium machine (Robomancer Companion — Level 5)*\n> ___\n> - **Armor Class** 16 (13 Armor Plating + 3 Companion Bond)\n> - **Hit Points** 31 (5d8 + 9)\n> - **Speed** 40 ft.\n> - **Damage Resistances** DR/1 Ballistic\n> - **Condition Immunities** Frightened, Poisoned\n> - **Saving Throws** Proficient in all saves (+3 PB)\n> - **Augmentations** Quickened Reflexes (Initiative +9)\n> - **Senses** Passive Perception 8\n> ___\n> |STR|DEX|CON|INT|TEC|PEO|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |+2|+2|+1|-2|+1|-2|\n> ___\n> ***Pack Tactics.*** Advantage on attack rolls against a creature if at least one non-incapacitated ally is within 5 ft.\n>\n> ***Team Attack.*** Whenever Sora takes the Attack action, Sparky can use its reaction to attack simultaneously.\n>\n> ### Actions\n>\n> ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 9 (1d6 + 5) piercing damage, and target must pass a DC 12 Reflex save or be grappled."
+    },
+    {
+      "name": "Yamamoto VX Ronin Hoverbike",
+      "ally_type": "Vehicle",
+      "body_md": "___\n> ## Yamamoto VX Ronin Hoverbike\n> *Vehicle*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 25\n> - **Damage Threshold** —\n> - **Speed** 120 MPH (1050 ft/rd)\n> - **Seats** 2\n> - **Price** 440,000₩\n> ___\n> Customizable maroon-and-amber hoverbike cruising up to 100 m altitude with a 480-mile charge range."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Carbon 2185 Quick Reference",
+      "body_md": "## Combat & Augmentation Math\n- **AC 17:** Concealable Ballistic Vest (`13 + 3 DEX`) + Light Helmet (`+1`).\n- **DR 3 (Ballistic):** Concealable Ballistic Vest (`DR 2`) + Tungsten Armored Bodyform (`+1` stacking).\n- **Blood Toxicity (`4 / 4`):** Quickened Reflexes (`1`) + Tungsten Armored Bodyform (`1`) + Runners (`2`) = `4`, matching Basic Limit (`2 × CON mod +2 = 4`). Pop a **Lukolite** (`+2` limit misc) before installing anything heavier!\n- **Botnets (`5 / Long Rest`):** Exploit Save DC `15` (`8 + 3 PB + 4 TEC`)."
+    },
+    {
+      "title": "Street Contacts & Jobs",
+      "body_md": "## Active Leads\n- **Street Influence 6:** Access to **Black Market II** (fence goods up to `500,000₩`) and back-alley Tier 2 surgeons.\n- **Corporate Influence 2:** Low-level auction house access (`Auction House I`).\n- **Next Upgrade Goal:** Save `100,000₩` to add a spare **EMP-shielded** chassis kit for Sparky."
+    }
+  ]
+}

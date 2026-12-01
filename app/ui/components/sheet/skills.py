@@ -102,8 +102,11 @@ def _render_skills(state, char_id, user, _save):
 
             async def _open_add_skill():
                 cs = state["cs"]
-                _ATTRS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
-                if cs.vigor_enabled:
+                _ATTRS = list(
+                    state["vd"].get("style_flags", {}).get("attribute_order")
+                    or ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
+                )
+                if cs.vigor_enabled and "VIG" not in _ATTRS:
                     _ATTRS = _ATTRS + ["VIG"]
                 async with service_session() as session:
                     global_skills = await list_skills(session, cs.style, owner_id=user.id)

@@ -88,6 +88,14 @@ class TestProfBonusFor:
         assert prof_bonus_for(1, SheetStyle.SHADOWDARK) == 0
         assert prof_bonus_for(20, SheetStyle.SHADOWDARK) == 0
 
+    def test_carbon_2185_10_level_table(self):
+        assert prof_bonus_for(1, SheetStyle.CARBON) == 2
+        assert prof_bonus_for(4, SheetStyle.CARBON) == 2
+        assert prof_bonus_for(5, SheetStyle.CARBON) == 3
+        assert prof_bonus_for(7, SheetStyle.CARBON) == 3
+        assert prof_bonus_for(8, SheetStyle.CARBON) == 4
+        assert prof_bonus_for(10, SheetStyle.CARBON) == 4
+
     def test_zero_or_negative_clamps_to_level_1(self):
         """Level should never push PB below the L1 baseline."""
         assert prof_bonus_for(0, SheetStyle.DND5E) == 2
@@ -125,6 +133,13 @@ class TestSeedSavesFromPrimary:
         saves = seed_saves_from_primary([])
         assert all(s["proficiency"] == 0 for s in saves)
 
+    def test_carbon_seeds_three_named_saves_only(self):
+        classes = [CharacterClassEntry(name="Hacker", level=1, saving_throw_grants=["INT"])]
+        saves = seed_saves_from_primary(classes, style=SheetStyle.CARBON)
+        assert [s["attribute"] for s in saves] == ["CON", "DEX", "INT"]
+        by_attr = {s["attribute"]: s["proficiency"] for s in saves}
+        assert by_attr == {"CON": 0, "DEX": 0, "INT": 2}
+
 
 class TestSeedProfsFromPrimary:
     def test_only_primary_grants_weapons_and_armor(self):
@@ -158,6 +173,9 @@ class TestDefaultMoney:
     def test_a5e_seeds_five_currencies(self):
         money = default_money(SheetStyle.A5E)
         assert set(money.keys()) == {"CP", "SP", "EP", "GP", "PP"}
+
+    def test_carbon_seeds_wonlongs(self):
+        assert default_money(SheetStyle.CARBON) == {"₩": 0}
 
     def test_shadowdark_seeds_only_gp(self):
         assert default_money(SheetStyle.SHADOWDARK) == {"GP": 0}

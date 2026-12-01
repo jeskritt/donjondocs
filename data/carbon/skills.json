@@ -1,0 +1,195 @@
+{
+  "style": "Carbon 2185",
+  "kind": "skills",
+  "items": [
+    {
+      "name": "Acrobatics",
+      "attribute": "DEX",
+      "example_uses": "Performing agile stunts such as crossing tightropes, tumbling, or catching ledges while falling.",
+      "description": "Performing agile stunts such as crossing tightropes, tumbling, or catching ledges while falling.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Athletics",
+      "attribute": "STR",
+      "example_uses": "Physical feats of muscle including jumping, climbing, swimming, and sprinting.",
+      "description": "Physical feats of muscle including jumping, climbing, swimming, and sprinting.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Bureaucracy",
+      "attribute": "PEO",
+      "example_uses": "Understanding and manipulating corporate policies, red tape, and institutional procedures.",
+      "description": "Understanding and manipulating corporate policies, red tape, and institutional procedures.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Computing",
+      "attribute": "TEC",
+      "example_uses": "Operating, diagnosing, and repairing standard computer software and hardware.",
+      "description": "Operating, diagnosing, and repairing standard computer software and hardware.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Deception",
+      "attribute": "PEO",
+      "example_uses": "Lying and concealing truth convincingly without getting caught (opposed by Sense Motive).",
+      "description": "Lying and concealing truth convincingly without getting caught (opposed by Sense Motive).",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Engineering",
+      "attribute": "INT",
+      "example_uses": "Understanding structural design, such as locating service ducts or weak points for demolitions.",
+      "description": "Understanding structural design, such as locating service ducts or weak points for demolitions.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gambling",
+      "attribute": "INT",
+      "example_uses": "Skill-based wagering, reading odds, and cheating at games of chance.",
+      "description": "Skill-based wagering, reading odds, and cheating at games of chance.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacking",
+      "attribute": "TEC",
+      "example_uses": "Bypassing electronic security, breaching networks, and overriding digital locks.",
+      "description": "Bypassing electronic security, breaching networks, and overriding digital locks.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "History",
+      "attribute": "INT",
+      "example_uses": "Recalling historical events, corporate lineages, and how past eras shape modern society.",
+      "description": "Recalling historical events, corporate lineages, and how past eras shape modern society.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Intimidation",
+      "attribute": "STR",
+      "example_uses": "Using physical presence, muscle, and threats to coerce compliance through fear.",
+      "description": "Using physical presence, muscle, and threats to coerce compliance through fear.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Investigation",
+      "attribute": "INT",
+      "example_uses": "Connecting clues, spotting anomalies, and uncovering hidden secrets.",
+      "description": "Connecting clues, spotting anomalies, and uncovering hidden secrets.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Mechanics",
+      "attribute": "TEC",
+      "example_uses": "Repairing, modifying, and jury-rigging weapons, vehicles, and mechanical gear.",
+      "description": "Repairing, modifying, and jury-rigging weapons, vehicles, and mechanical gear.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Medicine",
+      "attribute": "TEC",
+      "example_uses": "Diagnosing and treating trauma, bullet wounds, and illness; DC 10 stabilizes a dying creature.",
+      "description": "Diagnosing and treating trauma, bullet wounds, and illness; DC 10 stabilizes a dying creature.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Navigation",
+      "attribute": "INT",
+      "example_uses": "Determining position, plotting fast routes, and offline mapping.",
+      "description": "Determining position, plotting fast routes, and offline mapping.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Perception",
+      "attribute": "INT",
+      "example_uses": "Spotting subtle visual or auditory details, ambushes, and hidden threats (opposed by Stealth).",
+      "description": "Spotting subtle visual or auditory details, ambushes, and hidden threats (opposed by Stealth).",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Performance",
+      "attribute": "PEO",
+      "example_uses": "Entertaining crowds through music, acting, or storytelling to earn wonlongs or create distractions.",
+      "description": "Entertaining crowds through music, acting, or storytelling to earn wonlongs or create distractions.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Persuasion",
+      "attribute": "PEO",
+      "example_uses": "Influencing others through charm, reason, and negotiation.",
+      "description": "Influencing others through charm, reason, and negotiation.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Presence",
+      "attribute": "PEO",
+      "example_uses": "Blending into unfamiliar social circles and acting as though you belong.",
+      "description": "Blending into unfamiliar social circles and acting as though you belong.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Religion",
+      "attribute": "INT",
+      "example_uses": "Knowledge of faiths, cults, and philosophies across 2185 society.",
+      "description": "Knowledge of faiths, cults, and philosophies across 2185 society.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Robotics",
+      "attribute": "TEC",
+      "example_uses": "Designing, diagnosing, repairing, and identifying drones, mechs, and mecha suits.",
+      "description": "Designing, diagnosing, repairing, and identifying drones, mechs, and mecha suits.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sense Motive",
+      "attribute": "PEO",
+      "example_uses": "Reading body language and intent to detect lies, deception, or hidden agendas.",
+      "description": "Reading body language and intent to detect lies, deception, or hidden agendas.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sleight of Hand",
+      "attribute": "DEX",
+      "example_uses": "Manual trickery, pickpocketing, and concealing small objects.",
+      "description": "Manual trickery, pickpocketing, and concealing small objects.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Stealth",
+      "attribute": "DEX",
+      "example_uses": "Moving silently and staying hidden in shadows (opposed by Perception).",
+      "description": "Moving silently and staying hidden in shadows (opposed by Perception).",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Streetwise",
+      "attribute": "INT",
+      "example_uses": "Knowing underworld contacts, gang territory, black markets, and street rumors.",
+      "description": "Knowing underworld contacts, gang territory, black markets, and street rumors.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Tracking",
+      "attribute": "INT",
+      "example_uses": "Following physical trails, footprints, and signs of passage through urban or wasteland terrain.",
+      "description": "Following physical trails, footprints, and signs of passage through urban or wasteland terrain.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Vehicles (Aircraft)",
+      "attribute": "TEC",
+      "example_uses": "Piloting, maneuvering, and handling aerial vehicles and flying cars.",
+      "description": "Piloting, maneuvering, and handling aerial vehicles and flying cars.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Vehicles (Land)",
+      "attribute": "DEX",
+      "example_uses": "Driving, stunting, and maneuvering ground vehicles such as motorbikes, cars, and armored trucks.",
+      "description": "Driving, stunting, and maneuvering ground vehicles such as motorbikes, cars, and armored trucks.",
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    }
+  ]
+}

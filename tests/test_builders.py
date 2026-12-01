@@ -55,6 +55,10 @@ def test_builder_factory_returns_correct_instance():
     # Voidrunner extends A5e, so its builder is also an A5eBuilder instance.
     assert isinstance(get_builder(c_vr), VoidrunnerBuilder)
     assert isinstance(get_builder(c_vr), A5eBuilder)
+    from app.builders.carbon import CarbonBuilder
+    from app.builders.genefunk import GeneFunkBuilder
+    assert isinstance(get_builder(create_mock_character(SheetStyle.GENEFUNK)), GeneFunkBuilder)
+    assert isinstance(get_builder(create_mock_character(SheetStyle.CARBON)), CarbonBuilder)
 
 
 @pytest.mark.parametrize("style,expected", [
@@ -64,17 +68,20 @@ def test_builder_factory_returns_correct_instance():
     (SheetStyle.VOIDRUNNER, True),   # inherits the 5e-family cap
     (SheetStyle.SHADOWDARK, False),  # no attunement concept
     (SheetStyle.GENEFUNK, False),    # uses Upgrades (cap 8) instead of attunement
+    (SheetStyle.CARBON, False),      # uses Augmentations + Blood Toxicity instead of attunement
 ])
 def test_show_attunement_style_flag(style, expected):
     vd = get_builder(create_mock_character(style)).build()
     assert vd["style_flags"]["show_attunement"] is expected
 
 
-@pytest.mark.parametrize("style", [SheetStyle.CARBON])
-def test_builder_factory_raises_for_unimplemented_styles(style):
-    c = create_mock_character(style)
-    with pytest.raises(NotImplementedError):
-        get_builder(c)
+def test_every_5e_sheet_style_has_a_concrete_builder():
+    from app.rule_systems import SystemFamily, system_family_for
+
+    for style in SheetStyle:
+        if system_family_for(style) == SystemFamily.DND5E:
+            vd = get_builder(create_mock_character(style)).build()
+            assert "top_bar" in vd and "style_flags" in vd
 
 
 def test_um5_builder_inherits_dnd_view_model():
@@ -335,6 +342,128 @@ def test_genefunk_builder_dr_senses_upgrades_hacking_and_cadre():
     vd2 = get_builder(c).build()
     assert vd2["dr_breakdown"]["total"] == 3
     assert vd2["dr_breakdown"]["base_source"] == "Durile Outfit"
+
+
+def test_carbon_builder_abilities_saves_dr_blood_tox_and_details():
+    from app.builders.carbon import CarbonBuilder
+    from app.schemas.char_sheet_specific import (
+        AbilityScore,
+        CharacterSavingThrowSimple,
+        InventoryItem,
+    )
+
+    c = create_mock_character(SheetStyle.CARBON)
+    c.con_score = AbilityScore(base=14)   # +2 mod -> Basic Blood Tox Limit = 4, Upper = 8
+    c.dex_score = AbilityScore(base=16)   # +3 mod
+    c.int_score = AbilityScore(base=14)   # +2 mod
+    c.tec_score = AbilityScore(base=18)   # +4 mod
+    c.peo_score = AbilityScore(base=12)   # +1 mod
+    c.prof_bonus = 3
+    c.dr_misc = 1
+    c.street_influence = 6
+    c.corporate_influence = 2
+    c.vice = "Arcade Stim-Sims"
+    c.careers = "Technician (3 yrs)"
+    c.saving_throws = [
+        CharacterSavingThrowSimple(attribute="CON", proficiency=0, misc=0),
+        CharacterSavingThrowSimple(attribute="DEX", proficiency=0, misc=2),
+        CharacterSavingThrowSimple(attribute="INT", proficiency=2, misc=0),
+    ]
+    c.inventory = [
+        InventoryItem(
+            item_type="armor",
+            name="Concealable Ballistic Vest",
+            equipped=True,
+            base_ac=13,
+            dex_cap=None,
+            damage_reduction=2,
+            item_notes="DR 2 (Ballistic)",
+        ),
+        InventoryItem(
+            item_type="armor",
+            name="Light Helmet",
+            equipped=True,
+            base_ac=1,
+            is_shield=True,
+            item_notes="Helmet (+1 AC)",
+        ),
+        InventoryItem(
+            item_type="upgrade",
+            name="Tungsten Armored Bodyform",
+            equipped=True,
+            upgrade_category="Torso",
+            upgrade_brand="ZA Korp",
+            upgrade_tier=1,
+            blood_toxicity=1,
+            damage_reduction=1,
+            stacks_dr=True,
+        ),
+        InventoryItem(
+            item_type="upgrade",
+            name="Runners",
+            equipped=True,
+            upgrade_category="Legs",
+            upgrade_brand="REKY",
+            upgrade_tier=2,
+            blood_toxicity=2,
+        ),
+    ]
+
+    builder = get_builder(c)
+    assert isinstance(builder, CarbonBuilder)
+    vd = builder.build()
+
+    # Abilities: STR, DEX, CON, INT, TEC, PEO (no WIS/CHA)
+    labels = [a["label"] for a in vd["attributes"]]
+    assert labels == ["STR", "DEX", "CON", "INT", "TEC", "PEO"]
+    by_attr = {a["label"]: a for a in vd["attributes"]}
+    assert by_attr["TEC"]["total"] == 18 and by_attr["TEC"]["modifier"] == 4
+    assert by_attr["PEO"]["total"] == 12 and by_attr["PEO"]["modifier"] == 1
+    assert by_attr["STR"]["has_save"] is False
+    assert by_attr["TEC"]["has_save"] is False
+    assert by_attr["PEO"]["has_save"] is False
+    assert by_attr["CON"]["has_save"] is True and by_attr["CON"]["save_label"] == "Fortitude" and by_attr["CON"]["save_total"] == 2
+    assert by_attr["DEX"]["has_save"] is True and by_attr["DEX"]["save_label"] == "Reflex" and by_attr["DEX"]["save_total"] == 5
+    assert by_attr["INT"]["has_save"] is True and by_attr["INT"]["save_label"] == "Mind" and by_attr["INT"]["save_total"] == 5
+
+    # AC: 13 vest + 3 DEX + 1 Light Helmet = 17
+    assert vd["top_bar"]["ac"] == 17
+    # DR: Vest 2 + stacking Tungsten Armored Bodyform 1 + dr_misc 1 = 4
+    assert vd["dr_breakdown"]["total"] == 4
+    assert vd["top_bar"]["dr"] == 4
+    assert "Tungsten Armored Bodyform" in vd["dr_breakdown"]["base_source"]
+
+    # Blood Toxicity: 1 + 2 = 3 / 4 -> Safe; adding Tier 2 (+2 -> 5/4) -> Poisoned
+    assert vd["blood_toxicity"]["current"] == 3
+    assert vd["blood_toxicity"]["basic_limit"] == 4
+    assert vd["blood_toxicity"]["status"] == "Safe"
+    c.inventory.append(
+        InventoryItem(item_type="upgrade", name="Cat's Eyes", equipped=True, upgrade_tier=2, blood_toxicity=2)
+    )
+    vd_tox = get_builder(c).build()
+    assert vd_tox["blood_toxicity"]["current"] == 5
+    assert vd_tox["blood_toxicity"]["status"] == "Poisoned"
+    # Lukolite (+2 basic limit misc) brings limit to 6 -> back to Safe
+    c.blood_tox_limit_misc = 2
+    vd_med = get_builder(c).build()
+    assert vd_med["blood_toxicity"]["basic_limit"] == 6
+    assert vd_med["blood_toxicity"]["status"] == "Safe"
+
+    # Details & style flags
+    assert vd["details"]["street_influence"] == 6
+    assert vd["details"]["corporate_influence"] == 2
+    assert vd["details"]["vice"] == "Arcade Stim-Sims"
+    assert vd["details"]["deity_suppressed"] is True
+    assert vd["details"]["alignment_suppressed"] is True
+    sf = vd["style_flags"]
+    assert sf["use_blood_toxicity"] is True
+    assert sf["upgrade_tab_label"] == "Augmentations"
+    assert sf["shield_noun"] == "Helmet"
+    assert sf["spell_noun"] == "Exploit"
+    assert sf["exploit_pool_label"] == "Botnet Uses"
+    assert "Origin" in sf["ability_sources"]
+    assert "Augmentation" in sf["ability_sources"]
+
 
 def test_a5e_builder_retains_destiny_and_suppresses_alignments():
     c_a5e = create_mock_character(SheetStyle.A5E)

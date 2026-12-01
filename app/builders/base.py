@@ -98,6 +98,9 @@ class BaseSheetBuilder:
             # Vigor is always computed (harmless when hidden) so VIG-keyed skills
             # and actions get the right modifier as soon as the character enables it.
             "VIG": _score_total(c.vig_score),
+            # Carbon 2185 Technology & People (harmless when hidden on other styles).
+            "TEC": _score_total(c.tec_score),
+            "PEO": _score_total(c.peo_score),
         }
 
     def _attr_mods(self) -> dict[str, int]:
