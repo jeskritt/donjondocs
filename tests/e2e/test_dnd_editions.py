@@ -130,15 +130,22 @@ def test_dnd_2024_edition_flow_weapon_mastery_gear_mounts_and_spells(
     expect(i_dlg).to_be_hidden()
 
     eq_card.get_by_role("button", name="Stat Block").first.click()
-    expect(authed_page.get_by_text("40,000 GP")).to_be_visible()
+    expect(
+        authed_page.get_by_role("tab", name="Allies & Stat Blocks", exact=True)
+    ).to_have_attribute("aria-selected", "true")
+    expect(authed_page.get_by_text("Gargantuan Airborne Vehicle")).to_be_visible()
+    expect(authed_page.get_by_text("Cost 40,000 GP")).to_be_visible()
 
     # --- 3. 2024 Spell Library picker ---
     authed_page.get_by_role("tab", name="Character", exact=True).click()
-    expect(authed_page.locator(".q-transition--slide-left-leave-active")).to_have_count(0)
+    expect(
+        authed_page.get_by_role("tab", name="Character", exact=True)
+    ).to_have_attribute("aria-selected", "true")
+    expect(authed_page.locator("[class*='-leave-active'], [class*='-enter-active']")).to_have_count(0)
     feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
     expect(feat_card).to_be_visible()
     feat_card.get_by_role("tab", name="Magic", exact=True).click()
-    expect(feat_card.locator(".q-transition--slide-left-leave-active")).to_have_count(0)
+    expect(feat_card.locator("[class*='-leave-active'], [class*='-enter-active']")).to_have_count(0)
     m_panel = feat_card.locator(".q-tab-panel", has_text="Add Magic Resource").first
     expect(m_panel).to_be_visible()
     m_panel.get_by_role("button", name="Add Magic Resource").click()

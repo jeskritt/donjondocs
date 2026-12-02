@@ -267,6 +267,7 @@ class BaseSheetBuilder:
         c = self.character
         self.view_data['features'] = [
             {
+                "id": a.id,
                 "name": a.name,
                 "source": a.source,
                 "description": a.description,
@@ -305,6 +306,7 @@ class BaseSheetBuilder:
             attack_bonus = attr_mod + prof + a.attack_misc
             attack_dc = 8 + attr_mod + prof + a.dc_misc
             actions_view.append({
+                "id": a.id,
                 "name": a.name,
                 "attribute": a.attribute,
                 "proficient": a.proficient,
@@ -337,6 +339,7 @@ class BaseSheetBuilder:
             spell_attack = c.prof_bonus + attr_mod + r.spell_attack_misc
             spell_dc = 8 + c.prof_bonus + attr_mod + r.spell_dc_misc
             row = {
+                "id": r.id,
                 "name": r.name,
                 "source": r.source,
                 "magic_type": r.magic_type.value if hasattr(r.magic_type, "value") else r.magic_type,

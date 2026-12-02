@@ -141,29 +141,29 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
         ui.label(f"No {empty_noun} resources yet. Add one to start tracking {spell_noun.lower()}s.").classes('text-gray-500 italic text-sm py-2')
 
     for r in resources:
+        rid = r['id']
         exp = ui.expansion(f"{r['name']} ({r['magic_type']})", icon='auto_awesome',
-                           value=(r['name'] in expanded)).classes('w-full border border-gray-700 rounded mb-1')
-        exp.on_value_change(lambda e, n=r['name']: expanded.add(n) if e.value else expanded.discard(n))
+                           value=(rid in expanded)).classes('w-full border border-gray-700 rounded mb-1')
+        exp.on_value_change(lambda e, k=rid: expanded.add(k) if e.value else expanded.discard(k))
         with exp:
             with ui.row().classes('gap-6 text-sm'):
                 ui.label(f"Attribute: {r['attribute'] or '—'}").classes('text-gray-400')
                 ui.label(f"{atk_label}: {_fmt_bonus(r['spell_attack_total'])}").classes('text-white')
                 ui.label(f"{dc_label}: {r['spell_dc_total']}").classes('text-white')
 
-            rname = r['name']
             cur_list = r['current']
             max_list = r['maximum']
             mtype = r['magic_type']
 
             if isinstance(cur_list, list) and isinstance(max_list, list):
                 # Spend/recover a single-pool resource (POINTS or DARK): clamp
-                # current[0] to [0, cap] and persist.
-                def _pool_adjuster(n, cap):
+                # current[0] to [0, cap] and persist against fresh state["cs"].
+                def _pool_adjuster(target_id, cap):
                     async def _adj(delta):
                         updated = []
-                        for mr in cs.magic_resources:
+                        for mr in state["cs"].magic_resources:
                             d = mr.model_dump()
-                            if mr.name == n and isinstance(d.get("current"), list) and d["current"]:
+                            if mr.id == target_id and isinstance(d.get("current"), list) and d["current"]:
                                 d["current"][0] = max(0, min(cap, d["current"][0] + delta))
                             updated.append(d)
                         await _save({"magic_resources": updated})
@@ -174,7 +174,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     vessel_total = dk.get('vessel_total', max_list[0] if max_list else 0)
                     with ui.row().classes('items-center gap-2 mt-1'):
                         ui.label(f"Dark: {cur_list[0] if cur_list else 0} / {vessel_total}").classes('text-gray-300 text-sm')
-                        render_pm_adjuster(_pool_adjuster(rname, vessel_total))
+                        render_pm_adjuster(_pool_adjuster(rid, vessel_total))
                     with ui.row().classes('gap-4 mt-1'):
                         ui.label(f"River: {dk.get('river_total', 0)} spells").classes('text-gray-400 text-xs')
                         ui.label(f"VR: {dk.get('vr_total', 0)}").classes('text-gray-400 text-xs')
@@ -187,19 +187,19 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                         pool_label = "Points"
                     with ui.row().classes('items-center gap-2 mt-1'):
                         ui.label(f"{pool_label}: {cur_list[0] if cur_list else 0} / {max_list[0] if max_list else 0}").classes('text-gray-300 text-sm')
-                        render_pm_adjuster(_pool_adjuster(rname, max_list[0] if max_list else 0))
+                        render_pm_adjuster(_pool_adjuster(rid, max_list[0] if max_list else 0))
                 else:
-                    _render_slot_checkboxes(cs, rname, cur_list, max_list, mtype, _save)
+                    _render_slot_checkboxes(state, rid, cur_list, max_list, mtype, _save)
 
                 # Reset restores the pool to full — for DARK that's vessel_total
                 # (base + misc), otherwise the stored maximum.
                 _dark_cap = (r.get('dark') or {}).get('vessel_total') if mtype == MagicType.DARK.value else None
 
-                async def _reset_resource(n=rname, dark_cap=_dark_cap):
+                async def _reset_resource(target_id=rid, dark_cap=_dark_cap):
                     updated = []
-                    for mr in cs.magic_resources:
+                    for mr in state["cs"].magic_resources:
                         d = mr.model_dump()
-                        if mr.name == n and isinstance(d.get("maximum"), list):
+                        if mr.id == target_id and isinstance(d.get("maximum"), list):
                             d["current"] = [dark_cap] if dark_cap is not None else list(d["maximum"])
                         updated.append(d)
                     await _save({"magic_resources": updated})
@@ -214,13 +214,11 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     ui.label(f"{er['current']} / {er['maximum']}").classes('text-white text-sm font-bold')
                     ui.label(f"({_RESET_LABELS.get(er['reset_on'], 'Manual')})").classes('text-gray-500 text-xs')
 
-                    er_rname = rname
-
-                    async def _er_adjust(delta: int, n=er_rname):
+                    async def _er_adjust(delta: int, target_id=rid):
                         updated = []
-                        for mr in cs.magic_resources:
+                        for mr in state["cs"].magic_resources:
                             d = mr.model_dump()
-                            if mr.name == n and d.get("extra_resource"):
+                            if mr.id == target_id and d.get("extra_resource"):
                                 d["extra_resource"]["current"] = max(0, min(
                                     d["extra_resource"]["maximum"],
                                     d["extra_resource"]["current"] + delta,
@@ -228,18 +226,19 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                             updated.append(d)
                         await _save({"magic_resources": updated})
 
-                    ui.button(icon='remove', on_click=lambda n=er_rname: _er_adjust(-1, n)).props('flat round dense size=sm')
-                    ui.button(icon='add', on_click=lambda n=er_rname: _er_adjust(1, n)).props('flat round dense size=sm')
+                    ui.button(icon='remove', on_click=lambda target_id=rid: _er_adjust(-1, target_id)).props('flat round dense size=sm')
+                    ui.button(icon='add', on_click=lambda target_id=rid: _er_adjust(1, target_id)).props('flat round dense size=sm')
 
             with ui.row().classes('gap-1 mt-1'):
-                ui.button("Edit", icon='edit', on_click=lambda n=rname: _open_edit_resource(cs, _save, n, is_hacking=is_hacking, attr_options=attr_options)).props('flat dense color=primary')
+                ui.button("Edit", icon='edit', on_click=lambda target_id=rid: _open_edit_resource(state, _save, target_id, is_hacking=is_hacking, attr_options=attr_options)).props('flat dense color=primary')
 
-                async def _rm_resource(n=rname):
-                    updated = [mr for mr in cs.magic_resources if mr.name != n]
-                    await _save({"magic_resources": [mr.model_dump() for mr in updated]})
+                async def _rm_resource(target_id=rid):
+                    updated = [mr.model_dump() for mr in state["cs"].magic_resources if mr.id != target_id]
+                    expanded.discard(target_id)
+                    await _save({"magic_resources": updated})
                 ui.button("Remove", icon='delete', on_click=_rm_resource).props('flat dense color=negative')
 
-    ui.button(f"Add {resource_noun}", icon='add', on_click=lambda: _open_add_resource(cs, _save, resources, is_hacking=is_hacking, is_exploits=is_exploits, attr_options=attr_options)).props('unelevated color=indigo').classes('mt-2')
+    ui.button(f"Add {resource_noun}", icon='add', on_click=lambda: _open_add_resource(state, _save, resources, is_hacking=is_hacking, is_exploits=is_exploits, attr_options=attr_options)).props('unelevated color=indigo').classes('mt-2')
 
     if resources or spells:
         ui.separator()
@@ -276,8 +275,8 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     ui.label(f"No {spell_noun.lower()}s match the active filters.").classes('text-gray-500 italic text-sm py-1')
                 else:
                     sorted_spells = sorted(visible_spells, key=lambda s: (s['level'], s['name']))
-                    for sp_idx, sp in enumerate(sorted_spells):
-                        orig_idx = spells.index(sp)
+                    for sp in sorted_spells:
+                        sp_id = sp['id']
                         sp_name = sp['name']
                         with ui.column().classes('w-full gap-0'):
                             with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
@@ -299,10 +298,10 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                     dur_display = f"Conc. {dur}" if sp.get('concentration') and dur else ('Conc.' if sp.get('concentration') else dur or '—')
                                     ui.label(dur_display).classes('w-24 text-gray-400 text-xs')
                                     ui.label(sp.get('resource_name') or '—').classes('w-24 text-gray-400 text-sm')
-                                ui.button(icon='edit', on_click=lambda n=sp_name, i=orig_idx: _open_edit_spell(cs, _save, resources, n, i, spell_noun=spell_noun, is_hacking=is_hacking)).props('flat round dense color=primary')
-                                async def _rm_spell(n=sp_name):
-                                    updated = [s for s in cs.spells if s.name != n]
-                                    await _save({"spells": [s.model_dump() for s in updated]})
+                                ui.button(icon='edit', on_click=lambda sid=sp_id: _open_edit_spell(state, _save, resources, sid, spell_noun=spell_noun, is_hacking=is_hacking)).props('flat round dense color=primary')
+                                async def _rm_spell(sid=sp_id):
+                                    updated = [s.model_dump() for s in state["cs"].spells if s.id != sid]
+                                    await _save({"spells": updated})
                                 ui.button(icon='delete', on_click=_rm_spell).props('flat round dense color=negative')
                             desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                             with desc_row:
@@ -320,13 +319,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                 render_plain_markdown(sp.get('description'))
                             info_row.on('click', lambda dr=desc_row: toggle_element_display(dr))
 
-            ui.button(f"Add {spell_noun}", icon='add', on_click=lambda: _open_add_spell(cs, _save, resources, user=user, spell_noun=spell_noun, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
+            ui.button(f"Add {spell_noun}", icon='add', on_click=lambda: _open_add_spell(state, _save, resources, user=user, spell_noun=spell_noun, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
 
         _spells_section()
 
 
-def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False, is_exploits: bool = False, attr_options: list[str] | None = None):
-    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else [])))
+def _open_add_resource(state, _save, resources, *, is_hacking: bool = False, is_exploits: bool = False, attr_options: list[str] | None = None):
+    cs_init = state["cs"]
+    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs_init.vigor_enabled else [])))
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Add Hacking Resource" if is_hacking else "Add Magic Resource").classes('text-lg font-bold mb-2 text-white')
         default_name = "Botnets" if is_exploits else ("Hacking" if is_hacking else "Spellcasting")
@@ -360,7 +360,7 @@ def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False, is_exp
 
         # DARK casters are Vigor-powered: default the attribute to VIG when picked.
         def _default_dark_attr():
-            if inp_type.value == MagicType.DARK.value and cs.vigor_enabled:
+            if inp_type.value == MagicType.DARK.value and state["cs"].vigor_enabled:
                 inp_attr.value = "VIG"
         inp_type.on_value_change(_default_dark_attr)
 
@@ -427,7 +427,7 @@ def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False, is_exp
                     extra_resource=extra,
                     dark=dark,
                 )
-                updated = [mr.model_dump() for mr in cs.magic_resources] + [entry.model_dump()]
+                updated = [mr.model_dump() for mr in state["cs"].magic_resources] + [entry.model_dump()]
                 await _save({"magic_resources": updated})
                 dialog.close()
 
@@ -435,12 +435,13 @@ def _open_add_resource(cs, _save, resources, *, is_hacking: bool = False, is_exp
     dialog.open()
 
 
-def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, attr_options: list[str] | None = None):
-    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs.vigor_enabled else [])))
-    res_obj = next((mr for mr in cs.magic_resources if mr.name == resource_name), None)
+def _open_edit_resource(state, _save, resource_id, *, is_hacking: bool = False, attr_options: list[str] | None = None):
+    cs_init = state["cs"]
+    attrs = list(attr_options or (["STR","DEX","CON","INT","WIS","CHA"] + (["VIG"] if cs_init.vigor_enabled else [])))
+    res_obj = next((mr for mr in cs_init.magic_resources if mr.id == resource_id), None)
     if not res_obj:
         return
-    res_idx = next(i for i, mr in enumerate(cs.magic_resources) if mr.name == resource_name)
+    target_id = res_obj.id
     old_max = res_obj.maximum
     old_slots_str = ",".join(str(x) for x in old_max) if isinstance(old_max, list) else ""
     has_er = res_obj.extra_resource is not None
@@ -472,7 +473,7 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, a
         d_vessel, d_current, d_vessel_misc, d_river_misc, d_vr_base, d_vr_misc = _dark_fields(inp_type, **_dark_seed)
 
         def _default_dark_attr():
-            if inp_type.value == MagicType.DARK.value and cs.vigor_enabled:
+            if inp_type.value == MagicType.DARK.value and state["cs"].vigor_enabled:
                 inp_attr.value = "VIG"
         inp_type.on_value_change(_default_dark_attr)
 
@@ -496,7 +497,7 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, a
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
 
-            async def _confirm(idx=res_idx):
+            async def _confirm():
                 name = inp_name.value.strip()
                 if not name:
                     notify_error("Name required"); return
@@ -531,6 +532,7 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, a
                     max_val = new_slots
                     dark = None
                 entry = MagicResource(
+                    id=target_id,
                     name=name,
                     source=(inp_src.value or "").strip(),
                     magic_type=mt,
@@ -542,13 +544,16 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, a
                     extra_resource=extra,
                     dark=dark,
                 )
-                updated = [mr.model_dump() for mr in cs.magic_resources]
-                updated[idx] = entry.model_dump()
+                cur_cs = state["cs"]
+                updated = [
+                    entry.model_dump() if mr.id == target_id else mr.model_dump()
+                    for mr in cur_cs.magic_resources
+                ]
                 updates = {"magic_resources": updated}
                 old_name = res_obj.name
                 if name != old_name:
                     updated_spells = []
-                    for sp in cs.spells:
+                    for sp in cur_cs.spells:
                         d = sp.model_dump()
                         if d.get("resource_name") == old_name:
                             d["resource_name"] = name
@@ -561,10 +566,10 @@ def _open_edit_resource(cs, _save, resource_name, *, is_hacking: bool = False, a
     dialog.open()
 
 
-async def _open_add_spell(cs, _save, resources, user=None, *, spell_noun: str = "Spell", is_hacking: bool = False):
+async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str = "Spell", is_hacking: bool = False):
     lib_rows = []
     async with service_session() as session:
-        lib_rows = await list_spells(session, cs.style, owner_id=user.id if user else None)
+        lib_rows = await list_spells(session, state["cs"].style, owner_id=user.id if user else None)
 
     selected_school = {"value": ""}
 
@@ -651,7 +656,7 @@ async def _open_add_spell(cs, _save, resources, user=None, *, spell_noun: str = 
                     resource_name=inp_res.value,
                     prepared=bool(inp_prep.value),
                 )
-                updated = [s.model_dump() for s in cs.spells] + [entry.model_dump()]
+                updated = [s.model_dump() for s in state["cs"].spells] + [entry.model_dump()]
                 await _save({"spells": updated})
                 dialog.close()
 
@@ -659,10 +664,11 @@ async def _open_add_spell(cs, _save, resources, user=None, *, spell_noun: str = 
     dialog.open()
 
 
-def _open_edit_spell(cs, _save, resources, spell_name, spell_idx, *, spell_noun: str = "Spell", is_hacking: bool = False):
-    spell_obj = next((s for s in cs.spells if s.name == spell_name), None)
+def _open_edit_spell(state, _save, resources, spell_id, *, spell_noun: str = "Spell", is_hacking: bool = False):
+    spell_obj = next((s for s in state["cs"].spells if s.id == spell_id), None)
     if not spell_obj:
         return
+    target_id = spell_obj.id
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label(f"Edit {spell_noun}").classes('text-lg font-bold mb-2 text-white')
         inp_name   = ui.input("Name", value=spell_obj.name).classes('w-full')
@@ -693,11 +699,12 @@ def _open_edit_spell(cs, _save, resources, spell_name, spell_idx, *, spell_noun:
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
 
-            async def _confirm(idx=spell_idx):
+            async def _confirm():
                 name = inp_name.value.strip()
                 if not name:
                     notify_error("Name required"); return
                 entry = CharacterSpell(
+                    id=target_id,
                     name=name,
                     level=int(inp_level.value or 0),
                     school=spell_obj.school,
@@ -710,8 +717,10 @@ def _open_edit_spell(cs, _save, resources, spell_name, spell_idx, *, spell_noun:
                     resource_name=inp_res.value,
                     prepared=bool(inp_prep.value),
                 )
-                updated = [s.model_dump() for s in cs.spells]
-                updated[idx] = entry.model_dump()
+                updated = [
+                    entry.model_dump() if s.id == target_id else s.model_dump()
+                    for s in state["cs"].spells
+                ]
                 await _save({"spells": updated})
                 dialog.close()
 
