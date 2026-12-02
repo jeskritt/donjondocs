@@ -15,6 +15,10 @@ from nicegui import ui
 from app.rule_systems import SheetStyle
 from app.services.global_items_service import list_armor
 from app.services.session import service_session
+from app.ui.components.sheet.inventory_ui import (
+    render_container_badge,
+    render_container_move_button,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
@@ -58,6 +62,14 @@ def _render_anarchy_wounds(state, char_id, user, _save):
     async def _delete_armor(idx: int):
         items = [a.model_dump() for a in state["cs"].armor]
         items.pop(idx)
+        await _save({"armor": items})
+
+    async def _move_armor_container(armor_id: str, container_id: str | None):
+        items = [a.model_dump() for a in state["cs"].armor]
+        for a in items:
+            if a.get("id") == armor_id:
+                a["container_id"] = container_id
+                break
         await _save({"armor": items})
 
     async def _open_add_armor():
@@ -188,13 +200,19 @@ def _render_anarchy_wounds(state, char_id, user, _save):
                 ui.label("Armor").classes("text-sm font-semibold text-gray-200")
                 ui.button("Add Armor", icon="add", on_click=_open_add_armor).props("flat dense").classes("text-cyan-300 text-xs")
 
+            containers = vd.get("inventory_containers", [])
+            containers_by_id = {c["id"]: c for c in containers}
             if not armors:
                 ui.label("No armor equipped.").classes("text-xs text-gray-500 italic")
             else:
                 for ar in armors:
+                    arid = ar["id"]
                     with ui.row().classes("w-full items-center justify-between py-1 border-b border-gray-800 gap-2"):
                         with ui.column().classes("gap-0 flex-1"):
-                            ui.label(f"{ar['name']} (Armor {ar['rating']})").classes("text-sm text-white font-medium")
+                            with ui.row().classes("items-center gap-2 flex-wrap"):
+                                ui.label(f"{ar['name']} (Armor {ar['rating']})").classes("text-sm text-white font-medium")
+                                if ar.get("container_id") and ar["container_id"] in containers_by_id:
+                                    render_container_badge(containers_by_id[ar["container_id"]])
                             if ar.get("notes"):
                                 ui.label(ar["notes"]).classes("text-xs text-gray-400")
                         ui.select(
@@ -202,6 +220,12 @@ def _render_anarchy_wounds(state, char_id, user, _save):
                             value=ar["slot"],
                             on_change=lambda e, i=ar["index"]: _set_armor_slot(i, str(e.value)),
                         ).props("dense outlined dark").classes("w-24")
+                        if containers:
+                            render_container_move_button(
+                                ar.get("container_id"),
+                                containers,
+                                on_move=lambda cid, item_id=arid: _move_armor_container(item_id, cid),
+                            )
                         ui.button(
                             icon="delete",
                             on_click=lambda i=ar["index"]: _delete_armor(i),

@@ -16,9 +16,19 @@ from app.builders.genefunk import parse_dr_from_notes
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.rule_systems import SheetStyle
 from app.schemas.ally import AllyCreate
+from app.schemas.char_sheet_global import InventoryContainer, WeaponAmmo
 from app.schemas.char_sheet_specific import CharacterAbilityEntry, InventoryItem
 from app.schemas.char_sheet_global import CustomWeaponInput, CustomArmorInput, CustomItemInput
 from app.services.ally_service import create_ally
+from app.services.inventory_helpers import (
+    adjust_weapon_ammo,
+    is_thrown_weapon,
+    looks_like_container_item,
+    parse_weapon_magazine_capacity,
+    reload_weapon_ammo,
+    remove_container_and_unassign,
+    summarize_container_stats,
+)
 from app.services.session import service_session
 from app.services.stat_block_library import extract_item_stat_block
 from app.services.global_items_service import (
@@ -30,6 +40,13 @@ from app.ui.components.sheet.helpers import (
     render_plain_markdown,
     render_pm_adjuster,
     toggle_element_display,
+)
+from app.ui.components.sheet.inventory_ui import (
+    build_ammo_form_fields,
+    open_container_dialog,
+    render_ammo_inline,
+    render_container_badge,
+    render_container_move_button,
 )
 
 # Base 5e-family attunement cap; a per-character `attunement_bonus` (feats/archetypes)
@@ -149,6 +166,11 @@ def _render_equipment(state, char_id, user, _save):
         items    = [i for i in inventory if i.item_type == "item"]
         upgrades = [i for i in inventory if i.item_type == "upgrade"]
 
+        containers = list(cs.inventory_containers or [])
+        containers_by_id = {c.id: c for c in containers}
+        reserve_by_id = {it.id: it.model_dump() for it in items}
+        containers_open: dict[str, bool] = state.setdefault("containers_open", {})
+
         # Attunement is a 5e-family concept; the builder's style flag hides it for
         # systems that don't use it (Shadowdark, GeneFunk 2090).
         style_flags = state["vd"]["style_flags"]
@@ -156,7 +178,7 @@ def _render_equipment(state, char_id, user, _save):
         attuned_count = sum(1 for i in inventory if i.attuned)
         attunement_max = BASE_ATTUNEMENT_LIMIT + (cs.attunement_bonus or 0)
 
-        # Weapon Mastery tracking (D&D 5e 2024 / SRD 5.2 only).
+        # Weapon Mastery tracking (D&D 5e 2024 / SRD 5.2 & optional UM5).
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
         mastery_count = sum(1 for w in weapons if w.mastery_active)
         default_mastery_max = int(style_flags.get("weapon_mastery_default_limit", 0) or 0)
@@ -174,32 +196,85 @@ def _render_equipment(state, char_id, user, _save):
         upgrade_count = sum(1 for u in upgrades if u.equipped and u.counts_toward_upgrades)
         btox = state["vd"].get("blood_toxicity") or {}
 
-        async def _toggle_attuned(v, name, itype):
+        async def _toggle_attuned(v, item_id):
             updated = []
             for it in cs.inventory:
                 d = it.model_dump()
-                if it.item_type == itype and it.name == name:
+                if it.id == item_id:
                     d["attuned"] = bool(v)
                 updated.append(d)
             await _save({"inventory": updated})
 
-        async def _toggle_mastery(v, name):
+        async def _toggle_mastery(v, item_id):
             updated = []
             for it in cs.inventory:
                 d = it.model_dump()
-                if it.item_type == "weapon" and it.name == name:
+                if it.id == item_id:
                     d["mastery_active"] = bool(v)
                 updated.append(d)
             await _save({"inventory": updated})
 
-        async def _toggle_upgrade_installed(v, name):
+        async def _toggle_upgrade_installed(v, item_id):
             updated = []
             for it in cs.inventory:
                 d = it.model_dump()
-                if it.item_type == "upgrade" and it.name == name:
+                if it.id == item_id:
                     d["equipped"] = bool(v)
                 updated.append(d)
             await _save({"inventory": updated})
+
+        async def _move_to_container(item_id: str, container_id: str | None):
+            updated = []
+            for it in cs.inventory:
+                d = it.model_dump()
+                if it.id == item_id:
+                    d["container_id"] = container_id
+                updated.append(d)
+            if container_id:
+                containers_open[container_id] = True
+            await _save({"inventory": updated})
+
+        async def _save_containers(new_containers: list[dict]):
+            for c in new_containers:
+                containers_open.setdefault(c["id"], True)
+            await _save({"inventory_containers": new_containers})
+
+        async def _toggle_container_carried(cid: str):
+            updated = []
+            for c in cs.inventory_containers:
+                d = c.model_dump()
+                if c.id == cid:
+                    d["carried"] = not bool(d.get("carried", True))
+                updated.append(d)
+            await _save({"inventory_containers": updated})
+
+        async def _delete_container(cid: str):
+            new_c, [new_inv] = remove_container_and_unassign(
+                [c.model_dump() for c in cs.inventory_containers],
+                [[it.model_dump() for it in cs.inventory]],
+                cid,
+            )
+            containers_open.pop(cid, None)
+            await _save({"inventory_containers": new_c, "inventory": new_inv})
+
+        async def _ammo_delta(weapon_id: str, delta: int):
+            inv_dicts = [it.model_dump() for it in cs.inventory]
+            updated, _, notice = adjust_weapon_ammo(inv_dicts, weapon_id, delta)
+            if notice:
+                notify_error(notice)
+                return
+            await _save({"inventory": updated})
+
+        async def _ammo_reload(weapon_id: str):
+            inv_dicts = [it.model_dump() for it in cs.inventory]
+            updated, _, notice, changed = reload_weapon_ammo(inv_dicts, weapon_id)
+            if not changed:
+                if notice:
+                    notify_error(notice)
+                return
+            await _save({"inventory": updated})
+            if notice:
+                notify_error(notice)
 
         with ui.card().classes('w-full'):
             with ui.row().classes('w-full items-center justify-between flex-wrap gap-2'):
@@ -336,51 +411,66 @@ def _render_equipment(state, char_id, user, _save):
                     if not weapons:
                         ui.label("No weapons carried.").classes('text-gray-500 italic text-sm py-1')
                     else:
+                        has_inline_ammo = any(
+                            w.ammo is not None and w.ammo.mode in ("magazine", "reserve")
+                            for w in weapons
+                        )
+                        has_qty_spinner = any(
+                            w.ammo is not None and w.ammo.mode == "quantity"
+                            for w in weapons
+                        )
                         with ui.row().classes('w-full text-xs text-gray-500 px-1 mb-1 gap-2'):
                             weapon_headers = (
                                 ["Eq"]
                                 + (["At"] if show_attunement else [])
                                 + (["Ma"] if show_weapon_mastery else [])
-                                + ["Name", "Damage", "Type", "Range", "Properties", "Qty", ""]
+                                + ["Name", "Damage", "Type", "Range", "Properties"]
+                                + (["Ammo"] if has_inline_ammo else [])
+                                + ["Qty", ""]
                             )
                             for h in weapon_headers:
                                 if h in ("Eq", "At", "Ma"):
                                     lbl = ui.label(h).classes('w-8 text-center')
                                     if h == "Ma":
                                         lbl.tooltip("Weapon Mastery")
-                                elif h in ("Qty", ""):
-                                    ui.label(h).classes('w-10 text-center')
+                                elif h == "Ammo":
+                                    ui.label(h).classes('w-36 text-center')
+                                elif h == "Qty":
+                                    ui.label(h).classes('w-24 text-center' if has_qty_spinner else 'w-10 text-center')
+                                elif h == "":
+                                    ui.label(h).classes('w-20 text-center' if containers else 'w-14 text-center')
                                 else:
                                     ui.label(h).classes('flex-1')
 
                         for w in weapons:
                             with ui.column().classes('w-full gap-0'):
                                 with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
-                                    wname = w.name
-                                    async def _toggle_w(v, n=wname):
+                                    wid = w.id
+                                    async def _toggle_w(v, item_id=wid):
                                         updated = []
                                         for it in cs.inventory:
-                                            if it.item_type == "weapon" and it.name == n:
-                                                d = it.model_dump()
+                                            d = it.model_dump()
+                                            if it.id == item_id:
                                                 d["equipped"] = bool(v)
-                                                updated.append(d)
-                                            else:
-                                                updated.append(it.model_dump())
+                                            updated.append(d)
                                         await _save({"inventory": updated})
                                     ui.checkbox(value=bool(w.equipped),
-                                                on_change=lambda e, n=wname: _toggle_w(e.value, n)
+                                                on_change=lambda e, item_id=wid: _toggle_w(e.value, item_id)
                                                 ).classes('w-8')
                                     if show_attunement:
                                         ui.checkbox(value=bool(w.attuned),
-                                                    on_change=lambda e, n=wname: _toggle_attuned(e.value, n, "weapon")
+                                                    on_change=lambda e, item_id=wid: _toggle_attuned(e.value, item_id)
                                                     ).classes('w-8')
                                     if show_weapon_mastery:
                                         ui.checkbox(value=bool(w.mastery_active),
-                                                    on_change=lambda e, n=wname: _toggle_mastery(e.value, n)
+                                                    on_change=lambda e, item_id=wid: _toggle_mastery(e.value, item_id)
                                                     ).props('color=amber').classes('w-8').tooltip("Weapon Mastery")
                                     # Name toggles the extended view (the equip
                                     # checkbox and edit/delete stay independent).
-                                    name_lbl = ui.label(w.name).classes('flex-1 text-white text-sm cursor-pointer')
+                                    with ui.row().classes('flex-1 items-center gap-1 flex-wrap'):
+                                        name_lbl = ui.label(w.name).classes('text-white text-sm cursor-pointer')
+                                        if w.container_id and w.container_id in containers_by_id:
+                                            render_container_badge(containers_by_id[w.container_id])
                                     ui.label(w.damage or "—").classes('flex-1 text-gray-300 text-sm')
                                     ui.label(w.damage_type or "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(w.weapon_range or "—").classes('flex-1 text-gray-400 text-sm')
@@ -402,20 +492,55 @@ def _render_equipment(state, char_id, user, _save):
                                             badge.tooltip(m_tip)
                                     else:
                                         ui.label(w.item_notes or "—").classes('flex-1 text-gray-400 text-xs')
-                                    ui.label(str(w.quantity)).classes('w-10 text-center text-white text-sm')
-                                    ui.button(icon='edit',
-                                              on_click=lambda n=wname: _open_edit_inventory_dialog(cs, _save, _section, n, "weapon", show_attunement, show_weapon_mastery)
-                                              ).props('flat round dense color=primary')
-                                    async def _rm_w(n=wname):
-                                        updated = [it for it in cs.inventory if it.name != n or it.item_type != "weapon"]
-                                        await _save({"inventory": [it.model_dump() for it in updated]})
-                                    ui.button(icon='delete', on_click=_rm_w).props('flat round dense color=negative')
+
+                                    if has_inline_ammo:
+                                        with ui.row().classes('w-36 items-center justify-center no-wrap'):
+                                            if w.ammo is not None and w.ammo.mode in ("magazine", "reserve"):
+                                                render_ammo_inline(
+                                                    w.ammo,
+                                                    reserve_by_id,
+                                                    on_delta=lambda delta, item_id=wid: _ammo_delta(item_id, delta),
+                                                    on_reload=lambda item_id=wid: _ammo_reload(item_id),
+                                                )
+                                            else:
+                                                ui.label("—").classes('text-gray-600 text-xs')
+
+                                    if w.ammo is not None and w.ammo.mode == "quantity":
+                                        with ui.row().classes('w-24 items-center justify-center gap-1 no-wrap'):
+                                            q_cls = 'text-red-400 font-bold' if w.quantity <= 0 else 'text-white'
+                                            ui.label(str(w.quantity)).classes(f'{q_cls} text-sm')
+                                            render_pm_adjuster(
+                                                lambda delta, item_id=wid: _ammo_delta(item_id, delta),
+                                                minus_tooltip="Use / throw 1",
+                                                plus_tooltip="Recover / add 1",
+                                            )
+                                    else:
+                                        ui.label(str(w.quantity)).classes(
+                                            ('w-24' if has_qty_spinner else 'w-10') + ' text-center text-white text-sm'
+                                        )
+
+                                    with ui.row().classes(('w-20' if containers else 'w-14') + ' items-center justify-end gap-0 no-wrap'):
+                                        if containers:
+                                            render_container_move_button(
+                                                w.container_id,
+                                                containers,
+                                                on_move=lambda cid, item_id=wid: _move_to_container(item_id, cid),
+                                            )
+                                        ui.button(icon='edit',
+                                                  on_click=lambda item_id=wid: _open_edit_inventory_dialog(cs, _save, _section, item_id, "weapon", show_attunement, show_weapon_mastery)
+                                                  ).props('flat round dense color=primary')
+                                        async def _rm_w(item_id=wid):
+                                            updated = [it for it in cs.inventory if it.id != item_id]
+                                            await _save({"inventory": [it.model_dump() for it in updated]})
+                                        ui.button(icon='delete', on_click=_rm_w).props('flat round dense color=negative')
                                 desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                                 with desc_row:
                                     detail_pairs = [
                                         ("Weight", w.weight),
                                         ("Value", w.value),
                                     ]
+                                    if w.container_id and w.container_id in containers_by_id:
+                                        detail_pairs.append(("Container", containers_by_id[w.container_id].name))
                                     if show_weapon_mastery and mastery_name:
                                         m_status = f"{mastery_name} (Selected)" if w.mastery_active else mastery_name
                                         m_rule = WEAPON_MASTERY_DESCRIPTIONS.get(mastery_name)
@@ -451,23 +576,25 @@ def _render_equipment(state, char_id, user, _save):
                             for h in armor_headers:
                                 if h in ("Eq", "At"):
                                     ui.label(h).classes('w-8 text-center')
-                                elif h in ("DR", "Qty", ""):
+                                elif h in ("DR", "Qty"):
                                     ui.label(h).classes('w-10 text-center')
+                                elif h == "":
+                                    ui.label(h).classes('w-20 text-center' if containers else 'w-14 text-center')
                                 else:
                                     ui.label(h).classes('flex-1')
                         for a in armors:
                             with ui.column().classes('w-full gap-0'):
                                 with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
-                                    aname = a.name
+                                    aid = a.id
                                     aname_is_shield = bool(a.is_shield)
 
-                                    async def _toggle_a(v, n=aname, shield=aname_is_shield):
+                                    async def _toggle_a(v, item_id=aid, shield=aname_is_shield):
                                         updated = []
                                         for it in cs.inventory:
                                             d = it.model_dump()
                                             if it.item_type == "armor":
                                                 same_kind = bool(it.is_shield) == shield
-                                                if it.name == n:
+                                                if it.id == item_id:
                                                     d["equipped"] = bool(v)
                                                 elif v and same_kind:
                                                     d["equipped"] = False
@@ -475,13 +602,16 @@ def _render_equipment(state, char_id, user, _save):
                                         await _save({"inventory": updated})
 
                                     ui.checkbox(value=bool(a.equipped),
-                                                on_change=lambda e, n=aname, s=aname_is_shield: _toggle_a(e.value, n, s)
+                                                on_change=lambda e, item_id=aid, s=aname_is_shield: _toggle_a(e.value, item_id, s)
                                                 ).classes('w-8')
                                     if show_attunement:
                                         ui.checkbox(value=bool(a.attuned),
-                                                    on_change=lambda e, n=aname: _toggle_attuned(e.value, n, "armor")
+                                                    on_change=lambda e, item_id=aid: _toggle_attuned(e.value, item_id)
                                                     ).classes('w-8')
-                                    name_lbl = ui.label(a.name).classes('flex-1 text-white text-sm cursor-pointer')
+                                    with ui.row().classes('flex-1 items-center gap-1 flex-wrap'):
+                                        name_lbl = ui.label(a.name).classes('text-white text-sm cursor-pointer')
+                                        if a.container_id and a.container_id in containers_by_id:
+                                            render_container_badge(containers_by_id[a.container_id])
                                     ui.label(a.armor_class or "—").classes('flex-1 text-gray-300 text-sm')
                                     if show_dr:
                                         a_dr = a.damage_reduction if a.damage_reduction is not None else parse_carbon_dr_from_notes(a.item_notes)
@@ -491,19 +621,29 @@ def _render_equipment(state, char_id, user, _save):
                                     ui.label("Yes" if a.is_shield else "No").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(a.weight or "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(str(a.quantity)).classes('w-10 text-center text-white text-sm')
-                                    ui.button(icon='edit',
-                                              on_click=lambda n=aname: _open_edit_inventory_dialog(cs, _save, _section, n, "armor", show_attunement, False, show_dr)
-                                              ).props('flat round dense color=primary')
-                                    async def _rm_a(n=aname):
-                                        updated = [it for it in cs.inventory if it.name != n or it.item_type != "armor"]
-                                        await _save({"inventory": [it.model_dump() for it in updated]})
-                                    ui.button(icon='delete', on_click=_rm_a).props('flat round dense color=negative')
+                                    with ui.row().classes(('w-20' if containers else 'w-14') + ' items-center justify-end gap-0 no-wrap'):
+                                        if containers:
+                                            render_container_move_button(
+                                                a.container_id,
+                                                containers,
+                                                on_move=lambda cid, item_id=aid: _move_to_container(item_id, cid),
+                                            )
+                                        ui.button(icon='edit',
+                                                  on_click=lambda item_id=aid: _open_edit_inventory_dialog(cs, _save, _section, item_id, "armor", show_attunement, False, show_dr)
+                                                  ).props('flat round dense color=primary')
+                                        async def _rm_a(item_id=aid):
+                                            updated = [it for it in cs.inventory if it.id != item_id]
+                                            await _save({"inventory": [it.model_dump() for it in updated]})
+                                        ui.button(icon='delete', on_click=_rm_a).props('flat round dense color=negative')
                                 desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                                 with desc_row:
-                                    render_detail_pairs([
+                                    a_pairs = [
                                         ("Value", a.value),
                                         ("Properties", a.item_notes),
-                                    ])
+                                    ]
+                                    if a.container_id and a.container_id in containers_by_id:
+                                        a_pairs.append(("Container", containers_by_id[a.container_id].name))
+                                    render_detail_pairs(a_pairs)
                                     render_plain_markdown(a.notes)
                                 name_lbl.on('click', lambda dr=desc_row: toggle_element_display(dr))
 
@@ -517,9 +657,10 @@ def _render_equipment(state, char_id, user, _save):
 
                 # --- Items tab ---
                 with ui.tab_panel(tab_i):
-                    if not items:
-                        ui.label("No equipment carried.").classes('text-gray-500 italic text-sm py-1')
-                    else:
+                    def _render_item_table(group_items):
+                        if not group_items:
+                            ui.label("Empty.").classes('text-gray-500 italic text-xs py-1 pl-2')
+                            return
                         with ui.row().classes('w-full text-xs text-gray-500 px-1 mb-1 gap-2'):
                             for h in ((["At"] if show_attunement else []) + ["Name", "Weight", "Value", "Qty", ""]):
                                 if h == "At":
@@ -527,16 +668,16 @@ def _render_equipment(state, char_id, user, _save):
                                 elif h == "Qty":
                                     ui.label(h).classes('w-24 text-center')
                                 elif h == "":
-                                    ui.label(h).classes('w-10 text-center')
+                                    ui.label(h).classes('w-20 text-center' if containers else 'w-14 text-center')
                                 else:
                                     ui.label(h).classes('flex-1')
-                        for it in items:
+                        for it in group_items:
                             with ui.column().classes('w-full gap-0'):
                                 with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
-                                    iname = it.name
+                                    iid = it.id
                                     if show_attunement:
                                         ui.checkbox(value=bool(it.attuned),
-                                                    on_change=lambda e, n=iname: _toggle_attuned(e.value, n, "item")
+                                                    on_change=lambda e, item_id=iid: _toggle_attuned(e.value, item_id)
                                                     ).classes('w-8')
                                     name_lbl = ui.label(it.name).classes('flex-1 text-white text-sm cursor-pointer')
                                     if it.ally_id and callable(state.get("open_ally")):
@@ -548,11 +689,11 @@ def _render_equipment(state, char_id, user, _save):
                                     ui.label(it.weight or "—").classes('flex-1 text-gray-400 text-sm')
                                     ui.label(it.value or "—").classes('flex-1 text-gray-400 text-sm')
 
-                                    async def _qty_adjust(delta: int, n=iname):
+                                    async def _qty_adjust(delta: int, item_id=iid):
                                         updated = []
                                         for x in cs.inventory:
                                             d = x.model_dump()
-                                            if x.name == n and x.item_type == "item":
+                                            if x.id == item_id:
                                                 d["quantity"] = max(0, d["quantity"] + delta)
                                             updated.append(d)
                                         await _save({"inventory": updated})
@@ -560,13 +701,20 @@ def _render_equipment(state, char_id, user, _save):
                                     with ui.row().classes('w-24 items-center justify-center gap-1 no-wrap'):
                                         ui.label(str(it.quantity)).classes('text-white text-sm')
                                         render_pm_adjuster(_qty_adjust)
-                                    ui.button(icon='edit',
-                                              on_click=lambda n=iname: _open_edit_inventory_dialog(cs, _save, _section, n, "item", show_attunement)
-                                              ).props('flat round dense color=primary')
-                                    async def _rm_i(n=iname):
-                                        updated = [x for x in cs.inventory if x.name != n or x.item_type != "item"]
-                                        await _save({"inventory": [x.model_dump() for x in updated]})
-                                    ui.button(icon='delete', on_click=_rm_i).props('flat round dense color=negative')
+                                    with ui.row().classes(('w-20' if containers else 'w-14') + ' items-center justify-end gap-0 no-wrap'):
+                                        if containers:
+                                            render_container_move_button(
+                                                it.container_id,
+                                                containers,
+                                                on_move=lambda cid, item_id=iid: _move_to_container(item_id, cid),
+                                            )
+                                        ui.button(icon='edit',
+                                                  on_click=lambda item_id=iid: _open_edit_inventory_dialog(cs, _save, _section, item_id, "item", show_attunement)
+                                                  ).props('flat round dense color=primary')
+                                        async def _rm_i(item_id=iid):
+                                            updated = [x for x in cs.inventory if x.id != item_id]
+                                            await _save({"inventory": [x.model_dump() for x in updated]})
+                                        ui.button(icon='delete', on_click=_rm_i).props('flat round dense color=negative')
                                 desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                                 with desc_row:
                                     render_detail_pairs([
@@ -575,6 +723,105 @@ def _render_equipment(state, char_id, user, _save):
                                     ])
                                     render_plain_markdown(it.notes)
                                 name_lbl.on('click', lambda dr=desc_row: toggle_element_display(dr))
+
+                    # Toolbar for inventory groups / containers
+                    with ui.row().classes('w-full items-center justify-between mb-1 gap-2 flex-wrap'):
+                        if containers:
+                            ui.label(f"{len(containers)} group{'s' if len(containers) != 1 else ''}").classes('text-xs text-gray-400')
+                        else:
+                            ui.element('div')
+                        ui.button(
+                            "New Group",
+                            icon='create_new_folder',
+                            on_click=lambda: open_container_dialog(containers, _save_containers),
+                        ).props('flat dense size=sm').classes('text-cyan-300 text-xs')
+
+                    if not containers:
+                        if not items:
+                            ui.label("No equipment carried.").classes('text-gray-500 italic text-sm py-1')
+                        else:
+                            _render_item_table(items)
+                    else:
+                        valid_cids = set(containers_by_id.keys())
+                        for c in containers:
+                            c_items = [it for it in items if it.container_id == c.id]
+                            c_weapons = [w for w in weapons if w.container_id == c.id]
+                            c_armors = [a for a in armors if a.container_id == c.id]
+                            stats_txt = summarize_container_stats(c_items + c_weapons + c_armors)
+                            is_open = containers_open.get(c.id, True)
+                            is_phys = c.kind == "container"
+                            is_stored = is_phys and not c.carried
+
+                            def _on_exp_change(e, cid=c.id):
+                                containers_open[cid] = bool(e.value)
+
+                            with ui.expansion(
+                                value=is_open,
+                                on_value_change=_on_exp_change,
+                            ).props('dense header-class="bg-slate-900/70 rounded px-2 py-1"').classes(
+                                'w-full mb-1 border border-gray-800 rounded'
+                                + (' opacity-75' if is_stored else '')
+                            ) as exp:
+                                with exp.add_slot('header'):
+                                    with ui.row().classes('w-full items-center justify-between gap-2 no-wrap'):
+                                        with ui.row().classes('items-center gap-2 flex-wrap'):
+                                            if is_phys:
+                                                ui.icon(
+                                                    'backpack' if c.carried else 'inventory_2',
+                                                    size='xs',
+                                                ).classes('text-cyan-400' if c.carried else 'text-amber-400')
+                                            else:
+                                                ui.icon('folder', size='xs').classes('text-indigo-400')
+                                            ui.label(c.name).classes('text-sm font-semibold text-white')
+                                            ui.label(f"({stats_txt})").classes('text-xs text-gray-400')
+                                            if is_stored:
+                                                ui.badge("Stored", color="amber-9").classes('text-[10px]')
+                                        with ui.row().classes('items-center gap-0 no-wrap').on('click.stop', lambda: None):
+                                            if is_phys:
+                                                ui.button(
+                                                    icon='luggage' if c.carried else 'warehouse',
+                                                    on_click=lambda cid=c.id: _toggle_container_carried(cid),
+                                                ).props('flat round dense size=xs color=grey').tooltip(
+                                                    "Carried (click to mark Stored)" if c.carried else "Stored (click to mark Carried)"
+                                                )
+                                            ui.button(
+                                                icon='edit',
+                                                on_click=lambda cont=c: open_container_dialog(containers, _save_containers, editing=cont),
+                                            ).props('flat round dense size=xs color=primary').tooltip("Edit group")
+                                            ui.button(
+                                                icon='delete',
+                                                on_click=lambda cid=c.id: _delete_container(cid),
+                                            ).props('flat round dense size=xs color=negative').tooltip("Delete group (items move to Ungrouped)")
+                                with ui.column().classes('w-full px-2 py-1 gap-1'):
+                                    if c.notes:
+                                        ui.label(c.notes).classes('text-xs text-gray-400 italic')
+                                    _render_item_table(c_items)
+                                    if c_weapons or c_armors:
+                                        with ui.row().classes('w-full items-center gap-1 flex-wrap pt-1 text-xs text-gray-400'):
+                                            ui.label("Also in this group:").classes('text-gray-500')
+                                            for sw in c_weapons:
+                                                ui.badge(f"{sw.name} (Weapon)", color="indigo-10").props('outline').classes('text-[10px]')
+                                            for sa in c_armors:
+                                                ui.badge(f"{sa.name} (Armor)", color="teal-10").props('outline').classes('text-[10px]')
+
+                        loose_items = [it for it in items if not it.container_id or it.container_id not in valid_cids]
+                        if loose_items or not items:
+                            loose_open = containers_open.get("__loose__", True)
+                            loose_stats = summarize_container_stats(loose_items)
+                            with ui.expansion(
+                                value=loose_open,
+                                on_value_change=lambda e: containers_open.__setitem__("__loose__", bool(e.value)),
+                            ).props('dense header-class="bg-slate-900/40 rounded px-2 py-1"').classes('w-full mb-1 border border-gray-800/70 rounded') as lexp:
+                                with lexp.add_slot('header'):
+                                    with ui.row().classes('items-center gap-2'):
+                                        ui.icon('person', size='xs').classes('text-gray-400')
+                                        ui.label("Ungrouped / Loose").classes('text-sm font-medium text-gray-300')
+                                        ui.label(f"({loose_stats})").classes('text-xs text-gray-500')
+                                with ui.column().classes('w-full px-2 py-1'):
+                                    if not loose_items:
+                                        ui.label("No ungrouped items.").classes('text-gray-500 italic text-xs py-1')
+                                    else:
+                                        _render_item_table(loose_items)
 
                     with ui.row().classes('gap-2 mt-2'):
                         ui.button("Add from Library", icon='library_add',
@@ -612,10 +859,10 @@ def _render_equipment(state, char_id, user, _save):
                             for u in upgrades:
                                 with ui.column().classes('w-full gap-0'):
                                     with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
-                                        uname = u.name
+                                        uid = u.id
                                         ui.checkbox(
                                             value=bool(u.equipped),
-                                            on_change=lambda e, n=uname: _toggle_upgrade_installed(e.value, n),
+                                            on_change=lambda e, item_id=uid: _toggle_upgrade_installed(e.value, item_id),
                                         ).props('color=orange' if use_blood_tox else 'color=light-green').classes('w-8').tooltip("Installed")
                                         with ui.row().classes('flex-1 items-center gap-1 flex-wrap'):
                                             name_lbl = ui.label(u.name).classes('text-white text-sm cursor-pointer')
@@ -638,11 +885,11 @@ def _render_equipment(state, char_id, user, _save):
                                         with ui.row().classes('w-16 justify-end gap-0 no-wrap'):
                                             ui.button(
                                                 icon='edit',
-                                                on_click=lambda n=uname: _open_edit_inventory_dialog(cs, _save, _section, n, "upgrade", show_attunement, False, show_dr, use_blood_tox),
+                                                on_click=lambda item_id=uid: _open_edit_inventory_dialog(cs, _save, _section, item_id, "upgrade", show_attunement, False, show_dr, use_blood_tox),
                                             ).props('flat round dense color=primary')
 
-                                            async def _rm_u(n=uname):
-                                                updated = [x for x in cs.inventory if x.name != n or x.item_type != "upgrade"]
+                                            async def _rm_u(item_id=uid):
+                                                updated = [x for x in cs.inventory if x.id != item_id]
                                                 await _save({"inventory": [x.model_dump() for x in updated]})
                                             ui.button(icon='delete', on_click=_rm_u).props('flat round dense color=negative')
                                     desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
@@ -869,6 +1116,17 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             cat_filter.on_value_change(_on_cat_change)
 
         qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense') if item_type != "upgrade" else None
+        containers = list(cs.inventory_containers or [])
+        container_sel = None
+        if containers and item_type in ("weapon", "armor", "item"):
+            c_opts = {"": "Ungrouped / Loose"}
+            for c in containers:
+                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
+            container_sel = ui.select(
+                options=c_opts,
+                value="",
+                label="Group / Container",
+            ).classes('w-full').props('dense')
         style_flags = state["vd"]["style_flags"]
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
@@ -881,10 +1139,43 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             else None
         )
 
+        # Auto-detected magazine/count tracker opt-in for weapons picked from the library.
+        auto_ammo_box = None
+        auto_ammo_state: dict = {"cap": None, "thrown": False}
+        if item_type == "weapon":
+            auto_ammo_box = ui.checkbox(
+                "Enable magazine ammo tracker",
+                value=False,
+            ).classes('mt-1 text-xs text-emerald-300')
+            auto_ammo_box.set_visibility(False)
+
+            def _sync_weapon_ammo(_=None):
+                row = options.get(selected.value)
+                cap = parse_weapon_magazine_capacity(getattr(row, "notes", None)) if row else None
+                thrown = is_thrown_weapon(getattr(row, "notes", None)) if row else False
+                auto_ammo_state["cap"] = cap
+                auto_ammo_state["thrown"] = thrown
+                if cap is not None:
+                    auto_ammo_box.set_text(f"Enable magazine tracker ({cap} shots)")
+                    auto_ammo_box.set_value(True)
+                    auto_ammo_box.set_visibility(True)
+                elif thrown:
+                    auto_ammo_box.set_text("Track weapon quantity (+/-)")
+                    auto_ammo_box.set_value(False)
+                    auto_ammo_box.set_visibility(True)
+                else:
+                    auto_ammo_box.set_value(False)
+                    auto_ammo_box.set_visibility(False)
+
+            selected.on_value_change(_sync_weapon_ammo)
+            _sync_weapon_ammo()
+
         # Stat-block seeding checkbox for Vehicle/Drone/Mount/Pet items, plus
-        # opt-in Abilities seeding for Cybernetic / SEED / Firewall items (UM5).
+        # opt-in Abilities seeding for Cybernetic / SEED / Firewall items (UM5),
+        # plus opt-in container group creation for bag/pack/case items.
         seed_ally_box = None
         seed_cyber_ability_box = None
+        seed_container_box = None
         supports_cyber_abilities = "Cybernetic" in (style_flags.get("ability_sources") or [])
         if item_type == "item":
             seed_ally_box = ui.checkbox(
@@ -900,6 +1191,12 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                 ).classes('mt-1 text-xs text-indigo-300')
                 seed_cyber_ability_box.set_visibility(False)
 
+            seed_container_box = ui.checkbox(
+                "Also create container group",
+                value=False,
+            ).classes('mt-1 text-xs text-emerald-300')
+            seed_container_box.set_visibility(False)
+
             def _sync_item_stat_block(_=None):
                 row = options.get(selected.value)
                 if row is None:
@@ -908,6 +1205,9 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     if seed_cyber_ability_box is not None:
                         seed_cyber_ability_box.set_value(False)
                         seed_cyber_ability_box.set_visibility(False)
+                    if seed_container_box is not None:
+                        seed_container_box.set_value(False)
+                        seed_container_box.set_visibility(False)
                     return
                 info = extract_item_stat_block(row)
                 ally_type = info["ally_type"]
@@ -926,6 +1226,14 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     seed_cyber_ability_box.set_value(False)
                     seed_cyber_ability_box.set_visibility(is_cyber)
 
+                if seed_container_box is not None:
+                    is_cont = looks_like_container_item(
+                        getattr(row, "name", None),
+                        bool(getattr(row, "is_container", False)),
+                    )
+                    seed_container_box.set_value(False)
+                    seed_container_box.set_visibility(is_cont)
+
             selected.on_value_change(_sync_item_stat_block)
             _sync_item_stat_block()
 
@@ -936,7 +1244,19 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                 r = options[selected.value]
                 attuned = bool(attuned_box.value) if attuned_box is not None else False
                 mastery_active = bool(mastery_box.value) if mastery_box is not None else False
+                chosen_container_id = (
+                    (container_sel.value or "").strip() or None
+                    if container_sel is not None
+                    else None
+                )
                 if item_type == "weapon":
+                    initial_ammo = None
+                    if auto_ammo_box is not None and auto_ammo_box.visible and auto_ammo_box.value:
+                        if auto_ammo_state["cap"] is not None:
+                            cap = int(auto_ammo_state["cap"])
+                            initial_ammo = WeaponAmmo(mode="magazine", loaded=cap, capacity=cap)
+                        elif auto_ammo_state["thrown"]:
+                            initial_ammo = WeaponAmmo(mode="quantity")
                     inv_item = InventoryItem(
                         item_type="weapon", name=r.name,
                         quantity=int(qty_inp.value or 1),
@@ -946,6 +1266,8 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         attuned=attuned,
                         mastery_active=mastery_active,
                         weapon_mastery=_extract_weapon_mastery(r.notes) if show_weapon_mastery else None,
+                        container_id=chosen_container_id,
+                        ammo=initial_ammo,
                     )
                 elif item_type == "armor":
                     inv_item = InventoryItem(
@@ -958,6 +1280,7 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         weight=r.weight, value=r.value,
                         item_notes=r.notes, notes=r.description or "",
                         attuned=attuned,
+                        container_id=chosen_container_id,
                     )
                 elif item_type == "upgrade":
                     umeta = _parse_upgrade_meta(r)
@@ -1010,6 +1333,7 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         notes=info["description"] or "",
                         ally_id=linked_ally_id,
                         attuned=attuned,
+                        container_id=chosen_container_id,
                     )
                 updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
                 updates = {"inventory": updated}
@@ -1026,6 +1350,17 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         description=ability_desc,
                     )
                     updates["abilities"] = [a.model_dump() for a in cs.abilities] + [ability_entry.model_dump()]
+                if (
+                    item_type == "item"
+                    and seed_container_box is not None
+                    and seed_container_box.visible
+                    and seed_container_box.value
+                ):
+                    new_c = InventoryContainer(name=r.name)
+                    state.setdefault("containers_open", {})[new_c.id] = True
+                    updates["inventory_containers"] = [
+                        c.model_dump() for c in (cs.inventory_containers or [])
+                    ] + [new_c.model_dump()]
                 await _save(updates)
                 dialog.close()
                 refresh_fn.refresh()
@@ -1041,10 +1376,17 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
     upgrade_noun = style_flags.get("upgrade_noun") or "Upgrade"
     custom_noun = upgrade_noun if item_type == "upgrade" else item_type.title()
 
-    with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
+    with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE + ' max-height: 88vh; overflow-y: auto;'):
         ui.label(f"Add Custom {custom_noun}").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name*").classes('w-full')
         qty_inp  = ui.number("Quantity", value=1, step=1, min=1).classes('w-full').props('dense') if item_type != "upgrade" else None
+        containers = list(cs.inventory_containers or [])
+        container_sel = None
+        if containers and item_type in ("weapon", "armor", "item"):
+            c_opts = {"": "Ungrouped / Loose"}
+            for c in containers:
+                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
+            container_sel = ui.select(options=c_opts, value="", label="Group / Container").classes('w-full').props('dense')
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
         show_dr = bool(style_flags.get("show_damage_reduction", False))
@@ -1057,6 +1399,7 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
         inp_u_tier = None
         inp_u_btox = None
         inp_u_stacks_dr = None
+        read_ammo = None
 
         if item_type == "weapon":
             inp_type   = ui.input("Type (e.g. Simple Melee)").classes('w-full').props('dense')
@@ -1114,6 +1457,9 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
             if (item_type == "weapon" and show_weapon_mastery)
             else None
         )
+        if item_type == "weapon":
+            reserve_items = [x.model_dump() for x in cs.inventory if x.item_type == "item"]
+            read_ammo = build_ammo_form_fields(None, reserve_items)
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
@@ -1126,6 +1472,11 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                 attuned = bool(attuned_box.value) if attuned_box is not None else False
                 mastery_active = bool(mastery_box.value) if mastery_box is not None else False
                 mastery_val = (inp_mastery.value or "").strip() if inp_mastery is not None else ""
+                chosen_container_id = (
+                    (container_sel.value or "").strip() or None
+                    if container_sel is not None
+                    else None
+                )
 
                 async with service_session() as session:
                     if item_type == "weapon":
@@ -1143,6 +1494,8 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             is_custom=True, attuned=attuned,
                             mastery_active=mastery_active,
                             weapon_mastery=mastery_val or _extract_weapon_mastery(dto.notes),
+                            container_id=chosen_container_id,
+                            ammo=read_ammo() if read_ammo is not None else None,
                         )
                     elif item_type == "armor":
                         from app.cli.ingest import parse_armor_stats
@@ -1164,6 +1517,7 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             weight=dto.weight,
                             value=dto.value, item_notes=dto.notes, notes=desc,
                             is_custom=True, attuned=attuned,
+                            container_id=chosen_container_id,
                         )
                     elif item_type == "upgrade":
                         u_cat = inp_u_cat.value or ("Neural" if use_blood_tox else "Cybernetic")
@@ -1221,6 +1575,7 @@ def _open_custom_dialog(cs, state, user, _save, refresh_fn, item_type: str):
                             item_type="item", name=name, quantity=int(qty_inp.value or 1),
                             weight=dto.weight, value=dto.value, notes=desc,
                             is_custom=True, attuned=attuned,
+                            container_id=chosen_container_id,
                         )
 
                 updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
@@ -1238,7 +1593,7 @@ def _open_edit_inventory_dialog(
     cs,
     _save,
     refresh_fn,
-    item_name: str,
+    item_id: str,
     item_type: str,
     show_attunement: bool = True,
     show_weapon_mastery: bool = False,
@@ -1251,18 +1606,28 @@ def _open_edit_inventory_dialog(
     Armor / Item row. Every successful save sets is_custom=True so a
     previously-pristine library snapshot is marked as diverged.
     """
-    target = next(
-        (x for x in cs.inventory if x.name == item_name and x.item_type == item_type),
-        None,
-    )
+    target = next((x for x in cs.inventory if x.id == item_id), None)
+    if target is None:
+        target = next(
+            (x for x in cs.inventory if x.name == item_id and x.item_type == item_type),
+            None,
+        )
     if not target:
         return
     target_idx = cs.inventory.index(target)
 
-    with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
+    with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE + ' max-height: 88vh; overflow-y: auto;'):
         ui.label(f"Edit {item_type.title()}").classes('text-lg font-bold mb-2 text-white')
         inp_name = ui.input("Name*", value=target.name).classes('w-full')
         qty_inp  = ui.number("Quantity", value=target.quantity, step=1, min=0).classes('w-full').props('dense') if item_type != "upgrade" else None
+        containers = list(cs.inventory_containers or [])
+        container_sel = None
+        if containers and item_type in ("weapon", "armor", "item"):
+            c_opts = {"": "Ungrouped / Loose"}
+            for c in containers:
+                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
+            init_cid = target.container_id if target.container_id in c_opts else ""
+            container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").classes('w-full').props('dense')
         inp_mastery = None
         inp_dr = None
         inp_u_cat = None
@@ -1272,6 +1637,7 @@ def _open_edit_inventory_dialog(
         inp_u_tier = None
         inp_u_btox = None
         inp_u_stacks_dr = None
+        read_ammo = None
 
         if item_type == "weapon":
             inp_dmg    = ui.input("Damage (e.g. 1d8)", value=target.damage or "").classes('w-full').props('dense')
@@ -1334,6 +1700,13 @@ def _open_edit_inventory_dialog(
             if (item_type == "weapon" and show_weapon_mastery)
             else None
         )
+        if item_type == "weapon":
+            reserve_items = [x.model_dump() for x in cs.inventory if x.item_type == "item"]
+            read_ammo = build_ammo_form_fields(
+                target.ammo,
+                reserve_items,
+                detected_capacity=parse_weapon_magazine_capacity(target.item_notes),
+            )
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
@@ -1351,14 +1724,22 @@ def _open_edit_inventory_dialog(
                     if inp_mastery is not None
                     else target.weapon_mastery
                 )
+                new_container_id = (
+                    ((container_sel.value or "").strip() or None)
+                    if container_sel is not None
+                    else target.container_id
+                )
 
                 if item_type == "weapon":
                     new_entry = InventoryItem(
+                        id=target.id,
                         item_type="weapon",
                         name=new_name,
                         quantity=new_qty,
                         equipped=target.equipped,
                         attuned=new_attuned,
+                        container_id=new_container_id,
+                        ammo=read_ammo() if read_ammo is not None else target.ammo,
                         mastery_active=new_mastery_active,
                         weapon_mastery=new_mastery_name,
                         notes=new_desc,
@@ -1379,11 +1760,13 @@ def _open_edit_inventory_dialog(
                         inp_atype.value or "", inp_ac.value or "", None,
                     )
                     new_entry = InventoryItem(
+                        id=target.id,
                         item_type="armor",
                         name=new_name,
                         quantity=new_qty,
                         equipped=target.equipped,
                         attuned=new_attuned,
+                        container_id=new_container_id,
                         notes=new_desc,
                         armor_class=(inp_ac.value or "").strip() or None,
                         base_ac=base_ac,
@@ -1402,6 +1785,7 @@ def _open_edit_inventory_dialog(
                     u_btox = int(inp_u_btox.value or 0) if inp_u_btox is not None else target.blood_toxicity
                     u_stacks = bool(inp_u_stacks_dr.value) if inp_u_stacks_dr is not None else target.stacks_dr
                     new_entry = InventoryItem(
+                        id=target.id,
                         item_type="upgrade",
                         name=new_name,
                         quantity=1,
@@ -1420,11 +1804,13 @@ def _open_edit_inventory_dialog(
                     )
                 else:
                     new_entry = InventoryItem(
+                        id=target.id,
                         item_type="item",
                         name=new_name,
                         quantity=new_qty,
                         equipped=target.equipped,
                         attuned=new_attuned,
+                        container_id=new_container_id,
                         notes=new_desc,
                         weight=(inp_weight.value or "").strip() or None,
                         value=(inp_value.value or "").strip() or None,

@@ -93,15 +93,60 @@
     "resistances": "",
     "immunities": "",
     "vulnerabilities": "Electric (while wearing armor with Tungsten Armored Bodyform)",
-    "str_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
-    "dex_score": { "base": 14, "racial": 2, "level": 0, "misc": 0 },
-    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "int_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "wis_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
-    "cha_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
-    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
-    "tec_score": { "base": 15, "racial": 1, "level": 2, "misc": 0 },
-    "peo_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "str_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "dex_score": {
+      "base": 14,
+      "racial": 2,
+      "level": 0,
+      "misc": 0
+    },
+    "con_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "int_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "wis_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "cha_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "vig_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "tec_score": {
+      "base": 15,
+      "racial": 1,
+      "level": 2,
+      "misc": 0
+    },
+    "peo_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
     "vigor_enabled": false,
     "dr_misc": 0,
     "street_influence": 6,
@@ -110,38 +155,212 @@
     "careers": "Technician (3 yrs), Criminal (2 yrs)",
     "blood_tox_limit_misc": 0,
     "saving_throws": [
-      { "attribute": "CON", "proficiency": 0, "misc": 0 },
-      { "attribute": "DEX", "proficiency": 0, "misc": 2 },
-      { "attribute": "INT", "proficiency": 2, "misc": 0 }
+      {
+        "attribute": "CON",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 2
+      },
+      {
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0
+      }
     ],
     "skills": [
-      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Athletics", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Bureaucracy", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Computing", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Deception", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Engineering", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Gambling", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Hacking", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Electronic locks & terminals" },
-      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Intimidation", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Investigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Mechanics", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Robomancer specialty" },
-      { "name": "Medicine", "attribute": "TEC", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Navigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Perception", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Performance", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Persuasion", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Presence", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Robotics", "attribute": "TEC", "proficiency": 2, "misc": 0, "notes": "Robomancer specialty" },
-      { "name": "Sense Motive", "attribute": "PEO", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Streetwise", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Black market & chop shops" },
-      { "name": "Tracking", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Vehicles (Aircraft)", "attribute": "TEC", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Vehicles (Land)", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": "Hoverbikes & alleys" }
+      {
+        "name": "Acrobatics",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Athletics",
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Bureaucracy",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Computing",
+        "attribute": "TEC",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Deception",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Engineering",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Gambling",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Hacking",
+        "attribute": "TEC",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Electronic locks & terminals"
+      },
+      {
+        "name": "History",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Intimidation",
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Investigation",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Mechanics",
+        "attribute": "TEC",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Robomancer specialty"
+      },
+      {
+        "name": "Medicine",
+        "attribute": "TEC",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Navigation",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Perception",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Performance",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Persuasion",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Presence",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Religion",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Robotics",
+        "attribute": "TEC",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Robomancer specialty"
+      },
+      {
+        "name": "Sense Motive",
+        "attribute": "PEO",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Sleight of Hand",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Stealth",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Streetwise",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Black market & chop shops"
+      },
+      {
+        "name": "Tracking",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Vehicles (Aircraft)",
+        "attribute": "TEC",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Vehicles (Land)",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Hoverbikes & alleys"
+      }
     ],
     "abilities": [
       {
@@ -149,7 +368,12 @@
         "source": "Class",
         "description": "Action to touch a creature and restore 1d8 + TEC modifier HP. Regain uses on short or long rest.",
         "sub_abilities": [],
-        "tracker": { "name": "", "current": 2, "maximum": 2, "reset_on": "short" }
+        "tracker": {
+          "name": "",
+          "current": 2,
+          "maximum": 2,
+          "reset_on": "short"
+        }
       },
       {
         "name": "Redistribution",
@@ -226,8 +450,12 @@
         "attribute": "TEC",
         "spell_attack_misc": 0,
         "spell_dc_misc": 0,
-        "current": [5],
-        "maximum": [5],
+        "current": [
+          5
+        ],
+        "maximum": [
+          5
+        ],
         "extra_resource": null,
         "dark": null
       }
@@ -322,7 +550,16 @@
         "value": "120,000₩",
         "item_notes": "Ammo: 10mm | 15 Shots, Biolocked",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-1",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 15,
+          "capacity": 15,
+          "linked_item_id": "sora-ammo-10mm",
+          "reload_consumes": "magazine",
+          "label": "10mm"
+        }
       },
       {
         "item_type": "weapon",
@@ -338,7 +575,8 @@
         "value": "10,000₩",
         "item_notes": "Finesse, Light",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-2"
       },
       {
         "item_type": "weapon",
@@ -354,7 +592,16 @@
         "value": "150,000₩",
         "item_notes": "Light, Thrown | 20ft EMP pulse (1 min)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-3",
+        "ammo": {
+          "mode": "quantity",
+          "loaded": 0,
+          "capacity": null,
+          "linked_item_id": null,
+          "reload_consumes": "round",
+          "label": ""
+        }
       },
       {
         "item_type": "armor",
@@ -372,7 +619,8 @@
         "value": "50,000₩",
         "item_notes": "DR 2 (Ballistic)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-4"
       },
       {
         "item_type": "armor",
@@ -390,7 +638,8 @@
         "value": "15,000₩",
         "item_notes": "Helmet (+1 AC)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-5"
       },
       {
         "item_type": "upgrade",
@@ -408,7 +657,8 @@
         "blood_toxicity": 0,
         "damage_reduction": null,
         "stacks_dr": false,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-6"
       },
       {
         "item_type": "upgrade",
@@ -426,7 +676,8 @@
         "blood_toxicity": 0,
         "damage_reduction": null,
         "stacks_dr": false,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-7"
       },
       {
         "item_type": "upgrade",
@@ -444,7 +695,8 @@
         "blood_toxicity": 1,
         "damage_reduction": 1,
         "stacks_dr": true,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-8"
       },
       {
         "item_type": "upgrade",
@@ -462,7 +714,8 @@
         "blood_toxicity": 1,
         "damage_reduction": null,
         "stacks_dr": false,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-9"
       },
       {
         "item_type": "upgrade",
@@ -480,7 +733,8 @@
         "blood_toxicity": 2,
         "damage_reduction": null,
         "stacks_dr": false,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-10"
       },
       {
         "item_type": "item",
@@ -493,7 +747,8 @@
         "value": "440,000₩",
         "item_notes": "AC 10 | HP 25 | DT — | Speed 120 MPH (1050 ft/rd) | Seats 2",
         "ally_id": "ally-hoverbike",
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-11"
       },
       {
         "item_type": "item",
@@ -506,7 +761,9 @@
         "value": "5,000₩",
         "item_notes": "Add PB to hacking electronic locks.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-12",
+        "container_id": "sora-pack"
       },
       {
         "item_type": "item",
@@ -519,7 +776,9 @@
         "value": "5,000₩",
         "item_notes": "Vehicle, cybernetic, and robotics repair kit.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-13",
+        "container_id": "sora-pack"
       },
       {
         "item_type": "item",
@@ -532,7 +791,9 @@
         "value": "2,000₩",
         "item_notes": "8h: +1 effective CON mod for Blood Toxicity.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-14",
+        "container_id": "sora-consumables"
       },
       {
         "item_type": "item",
@@ -545,7 +806,9 @@
         "value": "50,000₩",
         "item_notes": "Restores 2d4 + 2 HP.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-inv-15",
+        "container_id": "sora-consumables"
       },
       {
         "item_type": "item",
@@ -558,7 +821,9 @@
         "value": "500₩",
         "item_notes": "30 rounds total.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "sora-ammo-10mm",
+        "container_id": "sora-pack"
       }
     ],
     "currency": {
@@ -581,7 +846,23 @@
     "skin": "Tan",
     "alignment": "",
     "title": "Robomancer / Drone Specialist",
-    "deity": ""
+    "deity": "",
+    "inventory_containers": [
+      {
+        "id": "sora-pack",
+        "name": "Runner Pack",
+        "kind": "container",
+        "notes": "Decking tools & spare ammo",
+        "carried": true
+      },
+      {
+        "id": "sora-consumables",
+        "name": "Consumables",
+        "kind": "category",
+        "notes": "Blood-tox meds & nanopacks",
+        "carried": true
+      }
+    ]
   },
   "allies": [
     {

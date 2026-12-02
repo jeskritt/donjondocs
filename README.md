@@ -144,7 +144,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 
 ### Nine rulesets across eight system cards
 
-**5e-family sheets** (multiclass-aware, live AC/save/skill/spell-DC math, HP `+/-` & slider, death saves, short/long rests, per-item equipment editing, searchable library pickers):
+**5e-family sheets** (multiclass-aware, live AC/save/skill/spell-DC math, HP `+/-` & slider, death saves, short/long rests, optional per-weapon **Ammo / Magazine / Qty Tracker** with auto-detected firearm capacities and linked inventory reloads, collapsible **Inventory Groups & Containers** for both physical bags/packs/cases and logical categories like consumables, recipes, scrolls, or camping gear, per-item equipment editing, searchable library pickers):
 - **D&D 5e (2024 & 2014)** — pick **2024 Rules (SRD 5.2)** or **2014 Rules (SRD 5.1)** right in the New Character dialog. 2024 sheets include **Weapon Mastery** tracking (`Ma` toggle column, class-scaled `Masteries X / Y` counter, Mastery badges with hover rule tooltips), `Species` labels, updated 2024 tools/gear/mounts/vehicles, and revised SRD 5.2 spells & animal stat blocks.
 - **Level Up: Advanced 5e (A5e)** — tactical 5e with Strife, Fatigue, Combat Maneuvers, and Exertion.
 - **Shadowdark RPG** — minimalist OSR layout with proficiency bonus hidden and single-currency GP tracking.
@@ -159,7 +159,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
   - 14 grouped Skills with inline `+2` **Specializations**, dual-attribute switching, and auto-aggregated **Risk Reduction (`RR 0–3`)** alongside the Risk Dice & Glitch reference table.
   - Discrete **Condition Monitor** (Light / Serious / Incapacitated boxes + **Stim Patch** toggle) and precalculated Physical & Mental **Wound Thresholds**.
   - Unified **Shadow Amps** (Cyberware, Bioware, Adept Powers, Qualities, Mentor Spirits, Equipment, **Cyberdecks**, **Vehicles**, **Drones**, and **Contacts**) — prebuilt catalog items include **editable Markdown stat-block templates** copied locally onto your runner so you can customize mods and upgrades freely.
-  - **Weapons & Spells** with dynamic `STR+X` DV evaluation, color-coded range pills, and a play-time **Sustained** spell toggle.
+  - **Weapons & Spells** with dynamic `STR+X` DV evaluation, color-coded range pills, optional inline **Ammo / Magazine / Qty tracking**, collapsible **Equipment Groups & Containers**, and a play-time **Sustained** spell toggle.
 
 ### Allies, Stat Blocks & Notes
 - Every character has **Allies & Stat Blocks** and **Notes** tabs backed by Markdown.
