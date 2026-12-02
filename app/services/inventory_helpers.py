@@ -27,6 +27,7 @@ _MAG_RELOAD_PATTERNS: tuple[re.Pattern[str], ...] = (
         re.IGNORECASE,
     ),
     re.compile(r"\breload\s*\(\s*(\d+)\b", re.IGNORECASE),
+    re.compile(r"\bholds\s+(\d+)\b", re.IGNORECASE),
     re.compile(r"\b(\d+)\s+shots?\b", re.IGNORECASE),
 )
 

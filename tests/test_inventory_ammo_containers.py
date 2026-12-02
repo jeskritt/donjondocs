@@ -46,6 +46,7 @@ from app.services.inventory_helpers import (
         ("Recoil 0 | Reload (6), two-handed", 6),
         ("Ammunition (range 50/150), reload (20 shots), simple", 20),
         ("Ammunition (range 150/600), reload (1 shot), two-handed", 1),
+        ("Loading (holds 6 bullets)", 6),
         # Melee / bows / thrown should NOT false-positive
         ("Finesse, Light, Thrown (Range 20/60) | Mastery: Nick", None),
         ("Ammunition (Range 150/600), Heavy, Two-Handed", None),

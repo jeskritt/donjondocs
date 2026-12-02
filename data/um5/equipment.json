@@ -15940,6 +15940,394 @@
       "effects": "{'summary': 'Cap 10; Cargo 5,500; Speed 70 ft.; AC 16; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Tilt-Jet\\n> *Size H Vehicle — TL3 (Cost: $125,000)*\\n> ___\\n> - **Armor Class** 16\\n> - **Hit Points** 100\\n> - **Speed** 70 ft.\\n> - **Capacity** 10 passengers · **Cargo** 5,500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
       "description": "Cap 10; Cargo 5,500; Speed 70 ft.; AC 16; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
+    },
+    {
+      "name": "Arrows / Bolts — TL0 Wooden (20)",
+      "type": "Ammunition",
+      "value": "$1",
+      "weight": "1 lb",
+      "effects": "Arrows & Bolts (TL0) | 50% recovery",
+      "description": "**TL0 Wooden Projectiles (20):** Traditional wooden arrows or crossbow bolts with simple metal tips for pre-modern and antique bows/crossbows (incompatible with modern high-tension TL1+ bows). After combat, 50% of fired projectiles can be recovered undamaged.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — Standard Practice (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$8 / $12 / $20",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $8, Standard $12, Heavy $20 per 5 | 75% recovery",
+      "description": "**TL1+ Aluminum / Carbon Fibre Projectiles (5):** Precisely weighted modern arrows or bolts for Light (≤1d6), Standard (1d8–1d10), or Heavy (1d12+) bows and crossbows (including Carbon Crossbows). 75% recovery after combat. Can accept Specialized Heads.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — Broadhead (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$20 / $30 / $50",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $20, Standard $30, Heavy $50 per 5 | Half Piercing / Half Slashing",
+      "description": "**Broadhead (5):** Tipped with a bladed chevron or delta. Divide rolled damage in half (round up): half is Piercing, and the other half is Slashing. 75% recovery after combat.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — Corkscrew (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$30 / $50 / $70",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $30, Standard $50, Heavy $70 per 5 | +1 attack (normal range)",
+      "description": "**Corkscrew (5):** Stabilized flight profile grants a **+1 bonus to attack rolls** within normal range. 75% recovery after combat.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — High Penetration Bodkin (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$40 / $60 / $100",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $40, Standard $60, Heavy $100 per 5 | AP (normal range)",
+      "description": "**High Penetration Bodkin (5):** Designed purely for armor penetration; gains the **AP** property within normal range. 75% recovery after combat.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — Mechanical Broadhead (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$60 / $90 / $150",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $60, Standard $90, Heavy $150 per 5 | Half Piercing / Half Slashing +2",
+      "description": "**Mechanical Broadhead (5):** Expanding blades split rolled damage in half (round up) into Piercing and Slashing, and increase the Slashing portion by **+2**. 75% recovery after combat.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Arrows / Bolts — Small Game Head (TL1+, 5)",
+      "type": "Ammunition",
+      "value": "$20 / $30 / $50",
+      "weight": "0.5 lb",
+      "effects": "Arrows & Bolts (TL1+) | Light $20, Standard $30, Heavy $50 per 5 | Half Bludgeoning, 90% recovery",
+      "description": "**Small Game Head (5):** Splits rolled damage in half (round up) into Piercing and Bludgeoning. Recovery rate after combat increases to **90%**.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Quiver / Bolt Case",
+      "type": "Gear",
+      "value": "$15",
+      "weight": "1 lb",
+      "effects": "Container — holds up to 20 arrows or crossbow bolts",
+      "description": "Tactical or traditional quiver/bolt case holding up to 20 arrows or crossbow bolts.",
+      "is_container": true,
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Spare Magazine — Handgun",
+      "type": "Ammunition",
+      "value": "$20",
+      "weight": "0.5 lb",
+      "effects": "Loaded spare magazine (1 item per reload)",
+      "description": "Loaded spare box magazine for a handgun or machine pistol. Link to a firearm in Weapons with Reload Consumes = 1 item per reload.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Spare Magazine — Rifle / SMG",
+      "type": "Ammunition",
+      "value": "$25",
+      "weight": "1 lb",
+      "effects": "Loaded spare magazine (1 item per reload)",
+      "description": "Loaded spare detachable magazine for an assault rifle, carbine, battle rifle, or SMG. Link to a firearm in Weapons with Reload Consumes = 1 item per reload.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Spare Magazine — Heavy / Drum",
+      "type": "Ammunition",
+      "value": "$60",
+      "weight": "2 lb",
+      "effects": "Loaded high-capacity drum/box magazine (1 item per reload)",
+      "description": "Loaded high-capacity drum, box, or belt magazine for squad automatic weapons, heavy rifles, or assault shotguns.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Acid (TL3)",
+      "type": "Ammunition",
+      "value": "×5 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL3) | +1d4 Acid",
+      "description": "On a hit, the target takes an additional **1d4 acid** damage, and the acid corrodes a 1-foot square of a non-magical metal or mineral object.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Adamantine",
+      "type": "Ammunition",
+      "value": "×20 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head | AP+, 90% recovery",
+      "description": "Tipped with adamantine refined to a molecular point. Gains the **AP+** property and can be retrieved **90%** of the time.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Bola",
+      "type": "Ammunition",
+      "value": "×3 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head | Restrains (DC 13 STR), 0 damage",
+      "description": "Deals no damage. On a hit, a Medium-sized creature that requires legs for movement is **Restrained** (Action, DC 13 Strength check to escape).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Cable",
+      "type": "Ammunition",
+      "value": "×4 base bolt cost",
+      "weight": "1 lb",
+      "effects": "Specialized Head | 80 ft cable (500 lb), half range",
+      "description": "Trails an 80-foot high-tensile cable capable of anchoring into stone or metal and supporting up to 500 lbs (Action to secure loose end). Weapon range is halved.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Electro-Disrupter (TL3)",
+      "type": "Ammunition",
+      "value": "×7 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL3) | +1d4 Lightning, DC 13 CON half speed",
+      "description": "On a hit, deals an extra **1d4 lightning** damage and forces a **DC 13 Constitution save** or the target's speed is halved until the end of its next turn.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Explosive-Tip",
+      "type": "Ammunition",
+      "value": "×10 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head | Exp (5 ft.), DC 14 DEX, 2d6 Bludgeoning",
+      "description": "**Exp (5 ft.):** On a hit, detonates; target and creatures within 5 feet make a **DC 14 Dexterity save**, taking **2d6 bludgeoning** damage on a fail (half on success). Projectile is destroyed.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Flare",
+      "type": "Ammunition",
+      "value": "×3 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head | 1 min bright light 30 ft, DC 12 CON Blinded",
+      "description": "Emits a brilliant flash on impact and burns for 1 minute (30 ft bright / 30 ft dim light; visible 5 miles in air). Creatures within 10 ft must pass a **DC 12 Constitution save** or be **Blinded** until the end of their next turn.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Smoke Bomb (TL2)",
+      "type": "Ammunition",
+      "value": "×4 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL2) | 15-ft cube standard obscurant (1 min)",
+      "description": "Creates a 15-foot cube of standard smoke on impact, heavily obscuring the area for 1 minute (blocks vision except fusion, motion/seismic, radar, thermal, and sonar).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Smoke Bomb (TL3)",
+      "type": "Ammunition",
+      "value": "×6 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL3) | 20-ft cube multi-spectrum obscurant (1 min)",
+      "description": "Creates a 20-foot cube of multi-spectrum smoke on impact for 1 minute (blocks vision including thermal; penetrated by fusion, motion/seismic, radar, and sonar).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Smoke Bomb (TL4+)",
+      "type": "Ammunition",
+      "value": "×8 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL4+) | 20-ft cube advanced obscurant (1 min)",
+      "description": "Creates a 20-foot cube of advanced obscurant smoke on impact for 1 minute (blocks all sensors except motion/seismic and sonar).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Sonic (TL3)",
+      "type": "Ammunition",
+      "value": "×5 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL3) | DC 13 CON Deafened (1 min)",
+      "description": "On a hit, target must succeed on a **DC 13 Constitution save** or be **Deafened** for 1 minute. Shatters brittle, non-magical objects in a 5-foot cube.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Suction Cup",
+      "type": "Ammunition",
+      "value": "×2 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head | Half damage as Bludgeoning (non-lethal / tracker)",
+      "description": "Deals half damage as **Bludgeoning** instead of Piercing. Designed for non-lethal takedowns or affixing trackers to surfaces.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Specialized Head — Tear Gas (TL2)",
+      "type": "Ammunition",
+      "value": "×6 base bolt cost",
+      "weight": "—",
+      "effects": "Specialized Head (TL2) | 10-ft radius gas (1d4 min), DC 13 CON Poisoned",
+      "description": "**Gas Effect:** Creates a 10-foot radius cloud of irritant gas for 1d4 minutes. Creatures in the radius must pass a **DC 13 Constitution save** or be **Poisoned** (repeat save at end of turn).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Adrenal Surge",
+      "type": "Ammunition",
+      "value": "$250",
+      "weight": "—",
+      "effects": "Injection Dart | Adv STR/DEX (1 min), then +1 exhaustion",
+      "description": "Target gains Advantage on Strength and Dexterity checks and saving throws for 1 minute. When the effect ends, the target gains 1 level of exhaustion.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Antitoxin",
+      "type": "Ammunition",
+      "value": "$125",
+      "weight": "—",
+      "effects": "Injection Dart | Ends Poisoned + Adv vs Poison (1 hr)",
+      "description": "Immediately ends the Poisoned condition on the target and grants Advantage on saving throws against Poison for 1 hour.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Bio-Marker",
+      "type": "Ammunition",
+      "value": "$175",
+      "weight": "—",
+      "effects": "Injection Dart | UV/radio dye visible for 24 hrs",
+      "description": "Splashes target with a UV-reactive or radio-tagged dye on impact, visible with appropriate sensors or eyewear for 24 hours.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Coagulant",
+      "type": "Ammunition",
+      "value": "$100",
+      "weight": "—",
+      "effects": "Injection Dart | Heal 1d8 HP + stops bleeding",
+      "description": "Target immediately regains **1d8 Hit Points** and stops suffering from any persistent bleeding effects.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Detonator",
+      "type": "Ammunition",
+      "value": "$100",
+      "weight": "—",
+      "effects": "Injection Dart | Reaction: 12 damage on preset condition",
+      "description": "Introduces programmable nanites; as a reaction when a preset condition triggers, the target takes **12 damage**.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Extended Capacity",
+      "type": "Ammunition",
+      "value": "$150",
+      "weight": "—",
+      "effects": "Injection Dart | Requires 2 saves vs active injections",
+      "description": "Prolongs other active injections: an affected target must succeed on that injection's saving throw twice to overcome it.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Fear",
+      "type": "Ammunition",
+      "value": "$200",
+      "weight": "—",
+      "effects": "Injection Dart | Frightened (DC 13 CON start of turn)",
+      "description": "Hit creature is **Frightened**; can attempt a **DC 13 Constitution save** at the start of each turn to end the effect.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Lethal Toxin",
+      "type": "Ammunition",
+      "value": "$1,000",
+      "weight": "—",
+      "effects": "Injection Dart | DC 17 CON or 10d6 Poison (half on save)",
+      "description": "Target must succeed on a **DC 17 Constitution save**, taking **10d6 poison** damage on a fail, or half as much on a success.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Neuro-Inhibitor",
+      "type": "Ammunition",
+      "value": "$500",
+      "weight": "—",
+      "effects": "Injection Dart | DC 16 CON or Paralyzed (1 min)",
+      "description": "Target must pass a **DC 16 Constitution save** or be **Paralyzed** for 1 minute (repeat save at end of each turn).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Open Mind",
+      "type": "Ammunition",
+      "value": "$200",
+      "weight": "—",
+      "effects": "Injection Dart | Charmed (DC 13 CON start of turn)",
+      "description": "Hit creature becomes highly suggestible and is **Charmed** (DC 13 Constitution save at the start of its turn to end).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Pain",
+      "type": "Ammunition",
+      "value": "$250",
+      "weight": "—",
+      "effects": "Injection Dart | +1d4 damage on every hit (DC 13 CON start of turn)",
+      "description": "Hypersensitizes dermal nerves: each time the target takes damage, it suffers an extra **1d4 damage** (not multiplied on crits). DC 13 Constitution save at start of turn to end.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Potent Sedative",
+      "type": "Ammunition",
+      "value": "$150",
+      "weight": "—",
+      "effects": "Injection Dart | DC 15 CON or Unconscious (2d4 hrs)",
+      "description": "Target must pass a **DC 15 Constitution save** or fall **Unconscious** for 2d4 hours (ends if the target takes damage).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Reduced Capacity",
+      "type": "Ammunition",
+      "value": "$200",
+      "weight": "—",
+      "effects": "Injection Dart | Disadvantage on all saves until end of next turn",
+      "description": "Hit target suffers **Disadvantage on all saving throws** until the end of its next turn.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Sedative",
+      "type": "Ammunition",
+      "value": "$75",
+      "weight": "—",
+      "effects": "Injection Dart | DC 13 CON or Unconscious (1d4 hrs)",
+      "description": "Target must pass a **DC 13 Constitution save** or fall **Unconscious** for 1d4 hours (ends if the target takes damage).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Slow",
+      "type": "Ammunition",
+      "value": "$150",
+      "weight": "—",
+      "effects": "Injection Dart | Half speed + Disadv DEX checks/saves (DC 13 CON)",
+      "description": "Hit creature's speed is halved and it has Disadvantage on Dexterity checks and saves (DC 13 Constitution save at start of turn to end).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Stimulant",
+      "type": "Ammunition",
+      "value": "$100",
+      "weight": "—",
+      "effects": "Injection Dart | -1 exhaustion, +10 Temp HP, wakes unconscious",
+      "description": "Removes 1 level of exhaustion, grants **10 temporary Hit Points**, and wakes an unconscious target.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Tracking Serum",
+      "type": "Ammunition",
+      "value": "$300",
+      "weight": "—",
+      "effects": "Injection Dart | Trackable for 7 days via scanner",
+      "description": "Injects a unique biochemical marker allowing the target to be tracked without a check for 7 days using a specialized scanner.",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Tranquillizer",
+      "type": "Ammunition",
+      "value": "$200",
+      "weight": "—",
+      "effects": "Injection Dart | DC 14 CON or Poisoned & half speed (1 hr)",
+      "description": "Target must pass a **DC 14 Constitution save** or be **Poisoned** with halved speed for 1 hour (repeat save at end of each turn).",
+      "reference": "UM5 Armoury"
+    },
+    {
+      "name": "Injection Dart — Truth Serum",
+      "type": "Ammunition",
+      "value": "$400",
+      "weight": "—",
+      "effects": "Injection Dart | DC 15 WIS cannot speak deliberate lies (10 min)",
+      "description": "Target must pass a **DC 15 Wisdom save** or be unable to speak a deliberate lie for 10 minutes (target is aware and may still be evasive).",
+      "reference": "UM5 Armoury"
     }
   ]
 }

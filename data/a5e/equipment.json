@@ -2022,6 +2022,80 @@
       "effects": "Starting equipment bundle",
       "description": "Includes a backpack, a book of lore, a bottle of ink, an ink pen, 10 sheets of parchment, a little bag of sand, and a small knife.",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Arrows (20)",
+      "type": "Ammunition",
+      "value": "1 gp",
+      "weight": "1 lb",
+      "effects": "Standard bow ammunition (20 arrows)",
+      "description": "A bundle of 20 fletched arrows for shortbows, longbows, and composite bows. Half of expended arrows can typically be recovered after battle.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Crossbow bolts (20)",
+      "type": "Ammunition",
+      "value": "1 gp",
+      "weight": "1.5 lb",
+      "effects": "Standard crossbow ammunition (20 bolts)",
+      "description": "A bundle of 20 bolts for hand, light, heavy, and ratcheting crossbows. Half of expended bolts can typically be recovered after battle.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Blowgun needles (50)",
+      "type": "Ammunition",
+      "value": "1 gp",
+      "weight": "1 lb",
+      "effects": "Blowgun ammunition (50 needles)",
+      "description": "A pouch of 50 fine needles fired from a blowgun.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Sling bullets (20)",
+      "type": "Ammunition",
+      "value": "4 cp",
+      "weight": "1.5 lb",
+      "effects": "Sling & slingshot ammunition (20 bullets)",
+      "description": "A pouch of 20 shaped lead or stone bullets for slings and geared slingshots.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Firearm bullets (10)",
+      "type": "Ammunition",
+      "value": "3 gp",
+      "weight": "2 lb",
+      "effects": "Black-powder firearm ammunition (10 rounds)",
+      "description": "Ten rounds of black-powder ammunition for pistols, carbines, muskets, and revolvers.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Shotgun shells (10)",
+      "type": "Ammunition",
+      "value": "5 gp",
+      "weight": "2 lb",
+      "effects": "Shotgun ammunition (10 shells)",
+      "description": "Ten shells loaded with shot for rare black-powder shotguns.",
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Quiver",
+      "type": "Adventuring Gear",
+      "value": "1 gp",
+      "weight": "1 lb",
+      "effects": "Container — holds up to 20 arrows",
+      "description": "A leather quiver worn on the hip or back that holds up to 20 arrows.",
+      "is_container": true,
+      "reference": "A5e AG"
+    },
+    {
+      "name": "Case, crossbow bolt",
+      "type": "Adventuring Gear",
+      "value": "1 gp",
+      "weight": "1 lb",
+      "effects": "Container — holds up to 20 crossbow bolts",
+      "description": "A wooden case that holds up to 20 crossbow bolts.",
+      "is_container": true,
+      "reference": "A5e AG"
     }
   ]
 }

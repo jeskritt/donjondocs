@@ -88,6 +88,48 @@
       "value": "2,500¥",
       "description": "Non-lethal incapacitating chemical payload for darts or gas grenades.",
       "reference": "SRA2 Core"
+    },
+    {
+      "name": "Spare Clip — Pistol / SMG",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional spare ammo clip for linking to a pistol or SMG weapon ammo tracker (core SRA2 abstracts mundane ammo cost).",
+      "reference": "SRA2 Core"
+    },
+    {
+      "name": "Spare Magazine — Rifle / Heavy",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional spare magazine for linking to an assault rifle, sniper rifle, or machine gun ammo tracker.",
+      "reference": "SRA2 Core"
+    },
+    {
+      "name": "Shotgun Shells",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional loose shells or speedloader for linking to a shotgun ammo tracker.",
+      "reference": "SRA2 Core"
+    },
+    {
+      "name": "Special Ammo Clip (APDS / Gel / Stick-n-Shock)",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional specialty ammo clip for tracking loaded specialty rounds on a firearm.",
+      "reference": "SRA2 Core"
+    },
+    {
+      "name": "Arrows / Crossbow Bolts",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional quiver of arrows or bolts for linking to a bow or crossbow ammo tracker.",
+      "reference": "SRA2 Core"
+    },
+    {
+      "name": "Throwing Knives / Shuriken Pack",
+      "type": "Ammo",
+      "value": "0¥",
+      "description": "Optional reserve pack of throwing blades or shuriken.",
+      "reference": "SRA2 Core"
     }
   ]
 }
