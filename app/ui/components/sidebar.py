@@ -46,12 +46,11 @@ def build_sidebar():
         ui.button(
             icon=toggle_icon,
             on_click=_toggle_sidebar,
-        ).props("flat round dense").classes("ml-auto mb-2").style("color: #94A3B8;")
+            color=None,
+        ).props("flat round dense").classes("ml-auto mb-2 text-slate-400")
 
         if not collapsed:
-            ui.label("Navigation").classes("text-xs font-semibold mb-3 uppercase tracking-wider").style(
-                "color: #94A3B8;"
-            )
+            ui.label("Navigation").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")
 
         # Main nav. Order matters — Creatures sits under Characters per spec.
         _nav_item("Dashboard", "/", "dashboard", collapsed)
@@ -64,9 +63,7 @@ def build_sidebar():
         if me.role == UserRole.ADMIN:
             ui.separator().classes("my-4")
             if not collapsed:
-                ui.label("Admin").classes("text-xs font-semibold mb-3 uppercase tracking-wider").style(
-                    "color: #94A3B8;"
-                )
+                ui.label("Admin").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")
             _nav_item("Admin Panel", "/admin/users", "admin_panel_settings", collapsed)
 
     return drawer
@@ -80,10 +77,11 @@ def _nav_item(label: str, path: str, icon: str, collapsed: bool):
         btn_label,
         on_click=lambda: ui.navigate.to(path),
         icon=icon,
+        color=None,
     ).props("flat no-caps align=left").classes(
-        "w-full justify-center" if collapsed else "w-full justify-start"
-    ).style(
-        "color: #E2E8F0; border-radius: 8px; padding: 0.5rem 0.5rem;"
+        "w-full justify-center text-slate-200 rounded-lg p-2"
+        if collapsed
+        else "w-full justify-start text-slate-200 rounded-lg p-2"
     )
     if collapsed:
         # When the label is empty Quasar still shows a tooltip on hover.

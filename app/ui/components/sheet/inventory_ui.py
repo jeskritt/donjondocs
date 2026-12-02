@@ -405,7 +405,7 @@ def open_container_dialog(
         _sync_carried()
 
         with ui.row().classes("w-full justify-end gap-2 mt-4"):
-            ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+            ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
 
             async def _commit():
                 nm = (name_in.value or "").strip()

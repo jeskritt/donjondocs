@@ -265,7 +265,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                     updated = [s.model_dump() for s in state["cs"].spells if s.id != sid]
                                     await _save({"spells": updated})
                                 ui.button(icon='delete', on_click=_rm_spell).props('flat round dense color=negative')
-                            desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
+                            desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').set_visibility(False)
                             with desc_row:
                                 render_detail_pairs([
                                     ("Level", "Cantrip" if sp['level'] == 0 else str(sp['level'])),
@@ -345,7 +345,7 @@ def _open_add_resource(state, _save, resources, *, is_hacking: bool = False, is_
             er_check.on_value_change(_toggle_er)
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
             async def _confirm():
                 name = inp_name.value.strip()
@@ -457,7 +457,7 @@ def _open_edit_resource(state, _save, resource_id, *, is_hacking: bool = False, 
             er_check.on_value_change(_toggle_er)
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
             async def _confirm():
                 name = inp_name.value.strip()
@@ -599,7 +599,7 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
             lib_select.on_value_change(_on_lib_pick)
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
             async def _confirm():
                 name = inp_name.value.strip()
@@ -659,7 +659,7 @@ def _open_edit_spell(state, _save, resources, spell_id, *, spell_noun: str = "Sp
         inp_prep   = ui.checkbox(_prep_label, value=spell_obj.prepared)
 
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
             async def _confirm():
                 name = inp_name.value.strip()

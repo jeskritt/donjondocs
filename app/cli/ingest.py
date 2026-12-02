@@ -1,17 +1,15 @@
 """
 AI Helper Docstring
-Purpose: Automation pipeline for parsing CSV game data (Weapons, Armor, Classes, Skills, Items, Attributes) into SQLite lookup tables. Extracts armor AC stats (base_ac, dex_cap, is_shield) from CSV formats.
+Purpose: Automation pipeline for parsing JSON game data catalogs (Weapons, Armor, Classes, Skills, Items, Attributes, Spells, Abilities, Combat Maneuvers, Destinies) into global lookup tables. Extracts armor AC stats (base_ac, dex_cap, is_shield) when not explicitly supplied.
 Interactions:
-- `app.models.char_sheet.py`: Uses `GlobalClass` and others as the core ORM objects for `session.add`.
-- `app.database.py`: Establishes its own async pipeline during module runtime.
+- `app.models.char_sheet.py`: Uses `GlobalClass` and other `Global*` ORM models for upserts.
+- `app.database.py`: Establishes its own async pipeline when run via CLI (`python -m app.cli.ingest data/`).
 """
 
 import asyncio
-import csv
 import glob
 import json
 import os
-import re
 import sys
 
 from sqlalchemy import String, select
@@ -29,8 +27,9 @@ from app.models.char_sheet import (
     GlobalArmor,
     GlobalCombatManeuver,
     GlobalSpell,
-    GlobalDestiny
+    GlobalDestiny,
 )
+from app.services.inventory_helpers import parse_armor_stats  # noqa: F401 (re-exported for callers)
 
 _ATTR_ALIAS = {
     "strength": "STR", "str": "STR",
@@ -58,50 +57,6 @@ def normalize_attribute(value: str | None) -> str | None:
     return _ATTR_ALIAS.get(v, value.strip())
 
 
-def get_style_from_filename(filename: str) -> SheetStyle:
-    low = filename.lower()
-    if "2024" in low or "srd52" in low or "dnd2024" in low:
-        return SheetStyle.DND5E_2024
-    elif "phb2014" in low:
-        return SheetStyle.DND5E
-    elif "levelup" in low or "a5e" in low:
-        return SheetStyle.A5E
-    elif "shadowdark" in low:
-        return SheetStyle.SHADOWDARK
-    elif "um5" in low or "ultramodern" in low:
-        return SheetStyle.UM5
-    elif "voidrunner" in low:
-        return SheetStyle.VOIDRUNNER
-    elif "genefunk" in low:
-        return SheetStyle.GENEFUNK
-    elif "carbon" in low:
-        return SheetStyle.CARBON
-    elif "sra2" in low or "anarchy" in low:
-        return SheetStyle.SHADOWRUN_ANARCHY_2
-    return SheetStyle.DND5E # default
-
-from app.services.inventory_helpers import parse_armor_stats  # noqa: F401 (re-exported for callers)
-
-
-def normalize_key(key: str) -> str:
-    key = key.lower().strip()
-    if 'name' in key and 'weapon' in key: return 'name'
-    if 'name' in key and 'armor' in key: return 'name'
-    if 'type' in key and 'weapon' in key: return 'type'
-    if 'type' in key and 'armor' in key: return 'type'
-    if 'cost' in key: return 'value'
-    if 'properties' in key: return 'notes'
-    if 'armor class' in key or 'ac' in key: return 'armor_class'
-    if 'strength' in key: return 'strength_requirement'
-    if 'stealth' in key: return 'disadvantage_on_stealth'
-    if 'item' == key: return 'name'
-    # Skills CSV columns
-    if key == 'skill': return 'name'
-    if key == 'ability': return 'attribute'
-    if 'example uses' in key: return 'example_uses'
-    return key
-
-
 _JSON_KIND_TO_MODEL = {
     "attributes": GlobalAttribute,
     "skills": GlobalSkill,
@@ -121,7 +76,7 @@ _JSON_KIND_TO_MODEL = {
 async def _load_existing_by_name(session, ModelCls, style: SheetStyle) -> dict[str, object]:
     """Preload all seeded (`owner_id IS NULL`) rows for a (Model, style) in one query.
 
-    Avoids issuing one SELECT per CSV/JSON row (hundreds of remote DB round-trips
+    Avoids issuing one SELECT per catalog row (hundreds of remote DB round-trips
     when reseeding against hosted Postgres like Supabase).
     """
     stmt = select(ModelCls).where(
@@ -215,88 +170,30 @@ async def ingest_json_file(session, filepath: str) -> dict[str, int]:
 
 
 async def ingest_file(session, filepath: str) -> dict[str, int]:
+    """Ingest a single JSON catalog file (non-JSON files are skipped)."""
     if filepath.lower().endswith(".json"):
         return await ingest_json_file(session, filepath)
-
-    filename = os.path.basename(filepath)
-    style = get_style_from_filename(filename)
-
-    if "armor" in filename:
-        ModelCls = GlobalArmor
-    elif "weapon" in filename:
-        ModelCls = GlobalWeapon
-    elif "equipment" in filename:
-        ModelCls = GlobalItem
-    elif "classes" in filename:
-        ModelCls = GlobalClass
-    elif "attributes" in filename:
-        ModelCls = GlobalAttribute
-    elif "skills" in filename:
-        ModelCls = GlobalSkill
-    else:
-        print(f"Skipping unknown file prefix for {filename}")
-        return {"inserted": 0, "updated": 0}
-
-    print(f"Ingesting {filename} as {style.value}...")
-
-    valid_keys = [c.name for c in ModelCls.__table__.columns]
-    existing_by_name = await _load_existing_by_name(session, ModelCls, style)
-    counts = {"inserted": 0, "updated": 0}
-
-    with open(filepath, 'r', encoding='utf-8-sig') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            parsed_row = {}
-            raw_max_dex = None
-            for k, v in row.items():
-                if not k: continue
-                norm_k = normalize_key(k)
-                if k.strip().lower().replace(' ', '') in {'maxdex', 'max_dex'}:
-                    raw_max_dex = v
-                if norm_k in valid_keys:
-                    if norm_k == 'disadvantage_on_stealth':
-                        parsed_row[norm_k] = "Yes" if "Disadvantage" in str(v) else None
-                    elif norm_k == 'attribute' and ModelCls is GlobalSkill:
-                        parsed_row[norm_k] = normalize_attribute(v)
-                    else:
-                        parsed_row[norm_k] = v
-
-            if ModelCls is GlobalArmor:
-                base_ac, dex_cap, is_shield = parse_armor_stats(
-                    parsed_row.get('type'),
-                    parsed_row.get('armor_class'),
-                    raw_max_dex,
-                )
-                parsed_row['base_ac'] = base_ac
-                parsed_row['dex_cap'] = dex_cap
-                parsed_row['is_shield'] = is_shield
-
-            if 'name' not in parsed_row: continue
-            status = _upsert_cached_row(session, ModelCls, style, parsed_row, existing_by_name)
-            counts[status] += 1
-
-    return counts
+    print(f"Skipping non-JSON catalog file {os.path.basename(filepath)}")
+    return {"inserted": 0, "updated": 0}
 
 
 async def run_ingestion_in_session(session, data_dir: str, *, on_progress=None) -> dict[str, int]:
-    """Ingest all `*.csv` and `**/*.json` catalogs under `data_dir` using an existing session.
+    """Ingest all `**/*.json` catalogs under `data_dir` using an existing session.
 
     Optional `on_progress(completed: int, total: int, label: str, report: dict)` callback
     is invoked after each file (and right before commit) so callers like the Admin UI
     can stream live progress bars over WebSocket.
     """
-    csv_files = sorted(glob.glob(os.path.join(data_dir, "*.csv")))
-    json_files = sorted(glob.glob(os.path.join(data_dir, "**", "*.json"), recursive=True))
-    files = csv_files + json_files
+    files = sorted(glob.glob(os.path.join(data_dir, "**", "*.json"), recursive=True))
     total = len(files)
     report = {"files": total, "inserted": 0, "updated": 0}
     if not files:
-        print(f"No CSV or JSON files found in {data_dir}")
+        print(f"No JSON catalog files found in {data_dir}")
         return report
 
     for idx, f in enumerate(files, start=1):
         rel_name = os.path.relpath(f, data_dir).replace("\\", "/")
-        c = await ingest_file(session, f)
+        c = await ingest_json_file(session, f)
         report["inserted"] += c["inserted"]
         report["updated"] += c["updated"]
         if on_progress is not None:
@@ -325,6 +222,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python -m app.cli.ingest <data_dir>")
         sys.exit(1)
-    
+
     get_settings()
     asyncio.run(run_ingestion(sys.argv[1]))

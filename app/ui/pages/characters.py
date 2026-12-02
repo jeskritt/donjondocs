@@ -60,11 +60,11 @@ async def characters_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
             "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
         ):
-            ui.label("Delete Character").classes("text-lg font-semibold mb-2").style("color: #EF4444;")
-            ui.label(f"Are you sure you want to permanently delete {char_row['name']}?").style("color: #E2E8F0;")
+            ui.label("Delete Character").classes("text-lg font-semibold mb-2 text-red-500")
+            ui.label(f"Are you sure you want to permanently delete {char_row['name']}?").classes("text-slate-200")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def do_delete():
                     async with service_session() as session:
@@ -162,7 +162,7 @@ async def characters_page():
             ).props('accept=".json"').classes("w-full")
 
             with ui.row().classes("w-full justify-end mt-4"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
         dialog.open()
 
 

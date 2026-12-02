@@ -60,7 +60,7 @@ def _render_anarchy_top_bar(state, char_id, user, _save, _apply_rest):
                 dlg.close()
 
             with ui.row().classes("w-full justify-end gap-2 mt-4"):
-                ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
                 ui.button("Save", on_click=_commit).props("unelevated color=primary")
         dlg.open()
 
@@ -78,7 +78,7 @@ def _render_anarchy_top_bar(state, char_id, user, _save, _apply_rest):
             ui.table(columns=cols, rows=vd.get("risk_table", []), row_key="rr").props("dense flat bordered dark hide-bottom").classes("w-full")
             ui.label(vd.get("glitch_scale", "")).classes("text-xs text-gray-300 mt-3")
             with ui.row().classes("w-full justify-end mt-3"):
-                ui.button("Close", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                ui.button("Close", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
         dlg.open()
 
     async def _adjust_edge(delta: int):

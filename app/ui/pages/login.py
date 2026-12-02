@@ -46,13 +46,9 @@ async def login_page(redirect_to: str = "/"):
         with ui.card().classes("auth-card"):
             # Logo / Title
             with ui.column().classes("items-center mb-6 gap-2"):
-                ui.icon("shield", size="xl").style("color: #4F46E5;")
-                ui.label(settings.APP_NAME).classes("text-2xl font-bold").style(
-                    "color: #E2E8F0; letter-spacing: -0.025em;"
-                )
-                ui.label("Sign in to your account").classes("text-sm").style(
-                    "color: #94A3B8;"
-                )
+                ui.icon("shield", size="xl").classes("text-indigo-600")
+                ui.label(settings.APP_NAME).classes("text-2xl font-bold text-slate-200 tracking-tight")
+                ui.label("Sign in to your account").classes("text-sm text-slate-400")
 
             # Form fields
             email = ui.input(
@@ -113,7 +109,5 @@ async def login_page(redirect_to: str = "/"):
             # Register link
             if settings.ALLOW_REGISTRATION:
                 with ui.row().classes("w-full justify-center mt-5"):
-                    ui.label("Don't have an account?").style("color: #94A3B8;")
-                    ui.link("Register", "/register").style(
-                        "color: #818CF8; font-weight: 500;"
-                    )
+                    ui.label("Don't have an account?").classes("text-slate-400")
+                    ui.link("Register", "/register").classes("text-indigo-400 font-medium")

@@ -149,7 +149,7 @@ def _render_skills(state, char_id, user, _save):
                     skill_select.on_value_change(_on_change)
 
                     with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                        ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+                        ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
                         async def _confirm():
                             picked = skill_select.value

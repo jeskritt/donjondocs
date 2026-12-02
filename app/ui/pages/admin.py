@@ -91,7 +91,7 @@ async def admin_users_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(
             "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
         ):
-            ui.label("Create New User").classes("text-lg font-semibold mb-4").style("color: #E2E8F0;")
+            ui.label("Create New User").classes("text-lg font-semibold mb-4 text-slate-200")
 
             c_username = ui.input(label="Username").classes("w-full").props("outlined dark")
             c_email = ui.input(label="Email").classes("w-full mt-2").props("outlined dark")
@@ -103,7 +103,7 @@ async def admin_users_page():
             ).classes("w-full mt-2").props("outlined dark")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def do_create():
                     async with service_session() as session:
@@ -137,9 +137,7 @@ async def admin_users_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(
             "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
         ):
-            ui.label(f"Edit User: {user['username']}").classes("text-lg font-semibold mb-4").style(
-                "color: #E2E8F0;"
-            )
+            ui.label(f"Edit User: {user['username']}").classes("text-lg font-semibold mb-4 text-slate-200")
 
             e_username = ui.input(label="Username", value=user["username"]).classes("w-full").props("outlined dark")
             e_email = ui.input(label="Email", value=user["email"]).classes("w-full mt-2").props("outlined dark")
@@ -151,7 +149,7 @@ async def admin_users_page():
             e_active = ui.switch("Active", value=user["is_active"]).classes("mt-2")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def do_save():
                     payload = {}
@@ -194,14 +192,12 @@ async def admin_users_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
             "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
         ):
-            ui.label(f"Reset Password: {user['username']}").classes("text-lg font-semibold mb-4").style(
-                "color: #E2E8F0;"
-            )
+            ui.label(f"Reset Password: {user['username']}").classes("text-lg font-semibold mb-4 text-slate-200")
 
             new_pw = ui.input(label="New Password", password=True).classes("w-full").props("outlined dark")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def do_reset():
                     if not new_pw.value or len(new_pw.value) < 8:
@@ -230,12 +226,12 @@ async def admin_users_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
             "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
         ):
-            ui.label("Deactivate User").classes("text-lg font-semibold mb-2").style("color: #EF4444;")
-            ui.label(f"Are you sure you want to deactivate {user['username']}?").style("color: #E2E8F0;")
-            ui.label("This can be reversed by editing the user.").classes("text-xs mt-1").style("color: #94A3B8;")
+            ui.label("Deactivate User").classes("text-lg font-semibold mb-2 text-red-500")
+            ui.label(f"Are you sure you want to deactivate {user['username']}?").classes("text-slate-200")
+            ui.label("This can be reversed by editing the user.").classes("text-xs mt-1 text-slate-400")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def do_delete():
                     async with service_session() as session:
@@ -259,7 +255,7 @@ async def admin_users_page():
     # -----------------------------------------------------------------------
     with ui.column().classes("page-content"):
         with ui.row().classes("w-full items-center justify-between mb-6"):
-            ui.label("User Management").classes("text-2xl font-bold").style("color: #E2E8F0;")
+            ui.label("User Management").classes("text-2xl font-bold text-slate-200")
             ui.button(
                 "Create User",
                 on_click=show_create_dialog,
@@ -272,7 +268,7 @@ async def admin_users_page():
         @ui.refreshable
         def users_table():
             if not users_data:
-                ui.label("No users found. Create one to get started.").style("color: #94A3B8;")
+                ui.label("No users found. Create one to get started.").classes("text-slate-400")
                 return
 
             columns = [
@@ -354,14 +350,14 @@ async def admin_users_page():
         ui.separator().classes("my-8")
         with ui.row().classes("w-full items-center justify-between flex-wrap gap-3 mb-4"):
             with ui.column().classes("gap-0"):
-                ui.label("Rule Data & Database Backup").classes("text-2xl font-bold").style("color: #E2E8F0;")
+                ui.label("Rule Data & Database Backup").classes("text-2xl font-bold text-slate-200")
                 ui.label("Reseed bundled rulebook tables from data/ or export a password-verified backup.").classes("text-xs text-gray-400")
             with ui.row().classes("gap-2"):
                 def show_reseed_dialog():
                     with ui.dialog().props("persistent") as dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
                         ui.label("Reseed Global Rule Data").classes("text-lg font-bold text-white mb-2")
                         ui.label(
-                            "Re-ingests bundled CSV and JSON rule catalogs from the server's data/ directory "
+                            "Re-ingests bundled JSON rule catalogs from the server's data/ directory "
                             "using idempotent upserts. User accounts, characters, creatures, and user-owned custom "
                             "items are never modified."
                         ).classes("text-sm text-gray-300")
@@ -377,7 +373,7 @@ async def admin_users_page():
                             ).classes("w-full")
 
                         with ui.row().classes("w-full justify-end gap-2 mt-4"):
-                            cancel_btn = ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                            cancel_btn = ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
                             reseed_btn = ui.button("Reseed Now", icon="sync").props("unelevated color=primary")
 
                             def _on_progress(completed: int, total: int, label: str, rep: dict):
@@ -443,7 +439,7 @@ async def admin_users_page():
                             ui.label("Verifying password and generating backup…").classes("text-xs text-teal-200")
 
                         with ui.row().classes("w-full justify-end gap-2 mt-4"):
-                            cancel_btn = ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                            cancel_btn = ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
                             backup_btn = ui.button("Download Backup", icon="download").props("unelevated").style(
                                 "background: #0F766E !important; border-radius: 8px;"
                             )
