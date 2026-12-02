@@ -37,7 +37,12 @@ def _render_skills(state, char_id, user, _save):
                         with ui.row().classes('w-full justify-between border-b border-gray-800 py-1 items-center'):
                             ui.label(icon).classes(f'{color} w-5 text-center')
                             with ui.column().classes('flex-1 gap-0'):
-                                ui.label(s['name']).classes('text-gray-300')
+                                with ui.row().classes('items-center gap-1.5 flex-wrap'):
+                                    ui.label(s['name']).classes('text-gray-300')
+                                    if s.get('disadvantage'):
+                                        d_badge = ui.badge('Disadv', color='amber-8').props('outline').classes('text-[10px]')
+                                        if s.get('disadvantage_reason'):
+                                            d_badge.tooltip(s['disadvantage_reason'])
                                 if s.get('notes'):
                                     ui.label(s['notes']).classes('text-gray-500 text-xs italic')
                             ui.label(s['attribute']).classes('text-gray-500 text-xs w-10')

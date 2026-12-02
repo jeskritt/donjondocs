@@ -39,6 +39,7 @@ from app.services.inventory_helpers import (
     looks_like_container_item,
     parse_ammo_bundle,
     parse_armor_stats,
+    parse_armor_stealth_disadv,
     parse_upgrade_meta,
     parse_weapon_magazine_capacity,
 )
@@ -494,12 +495,16 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
                         ammo=initial_ammo,
                     )
                 elif item_type == "armor":
+                    raw_str_req = (getattr(r, "strength_requirement", None) or "").strip()
+                    str_req = None if raw_str_req in {"", "-", "—"} else raw_str_req
                     inv_item = InventoryItem(
                         item_type="armor", name=r.name,
                         quantity=add_qty,
                         armor_class=r.armor_class,
                         base_ac=r.base_ac, dex_cap=r.dex_cap,
                         is_shield=bool(r.is_shield),
+                        strength_requirement=str_req,
+                        stealth_disadvantage=parse_armor_stealth_disadv(getattr(r, "disadvantage_on_stealth", None)),
                         damage_reduction=parse_carbon_dr_from_notes(r.notes) if show_dr else None,
                         weight=r.weight, value=r.value,
                         item_notes=r.notes, notes=r.description or "",
@@ -701,8 +706,14 @@ def _build_inventory_item_form(
                 else 0
             )
             w["dr"] = ui.number("Damage Reduction (DR)", value=cur_dr, min=0, step=1).classes("w-full").props("dense")
-        if not is_edit:
-            w["str"] = ui.input("Strength Requirement").classes("w-full").props("dense")
+        w["str"] = ui.input(
+            "Strength Requirement (e.g. Str 15)",
+            value=(target.strength_requirement or "") if is_edit else "",
+        ).classes("w-full").props("dense")
+        w["stealth_disadv"] = ui.checkbox(
+            "Stealth Disadvantage",
+            value=bool(target.stealth_disadvantage) if is_edit else False,
+        ).props("color=amber")
         w["weight"] = ui.input("Weight", value=(target.weight or "") if is_edit else "").classes("w-full").props("dense")
         w["value"] = ui.input("Cost", value=(target.value or "") if is_edit else "").classes("w-full").props("dense")
         w["notes"] = ui.input("Notes", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
@@ -856,9 +867,12 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                         base_ac, dex_cap, is_shield = parse_armor_stats(
                             w["type"].value, w["ac"].value, None,
                         )
+                        str_req_val = (w["str"].value or "").strip()
+                        stealth_disadv = bool(w["stealth_disadv"].value)
                         dto = CustomArmorInput(
                             name=name, armor_type=w["type"].value or "", armor_class=w["ac"].value or "",
-                            strength_requirement=w["str"].value or "",
+                            strength_requirement=str_req_val,
+                            disadvantage_on_stealth="Yes" if stealth_disadv else "",
                             weight=w["weight"].value or "", value=w["value"].value or "", notes=w["notes"].value or "",
                         )
                         await add_custom_armor(session, user.id, cs.style, dto)
@@ -867,6 +881,8 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                             item_type="armor", name=name, quantity=qty_val,
                             armor_class=dto.armor_class,
                             base_ac=base_ac, dex_cap=dex_cap, is_shield=is_shield,
+                            strength_requirement=str_req_val or None,
+                            stealth_disadvantage=stealth_disadv,
                             damage_reduction=dr_val,
                             weight=dto.weight,
                             value=dto.value, item_notes=dto.notes, notes=desc,
@@ -1031,6 +1047,8 @@ def open_edit_inventory_dialog(
                     base_ac, dex_cap, is_shield = parse_armor_stats(
                         w["type"].value or "", w["ac"].value or "", None,
                     )
+                    str_req_val = (w["str"].value or "").strip() or None
+                    stealth_disadv = bool(w["stealth_disadv"].value)
                     new_entry = InventoryItem(
                         id=live_target.id,
                         item_type="armor",
@@ -1044,6 +1062,8 @@ def open_edit_inventory_dialog(
                         base_ac=base_ac,
                         dex_cap=dex_cap,
                         is_shield=is_shield,
+                        strength_requirement=str_req_val,
+                        stealth_disadvantage=stealth_disadv,
                         damage_reduction=int(w["dr"].value or 0) if w.get("dr") is not None else live_target.damage_reduction,
                         weight=(w["weight"].value or "").strip() or None,
                         value=(w["value"].value or "").strip() or None,

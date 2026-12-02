@@ -27,15 +27,7 @@ from app.builders.base import (
 )
 from app.builders.dnd5e import DnD2014Builder
 from app.schemas.char_sheet_specific import Character
-
-CARBON_BLOOD_TOX_BY_TIER: dict[int, int] = {
-    0: 0,
-    1: 1,
-    2: 2,
-    3: 4,
-    4: 6,
-    5: 8,
-}
+from app.services.inventory_helpers import CARBON_BLOOD_TOX_BY_TIER  # noqa: F401
 
 CARBON_SAVE_LABELS: dict[str, str] = {
     "CON": "Fortitude",

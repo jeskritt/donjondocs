@@ -13,7 +13,14 @@ import json
 import re
 from typing import Any
 
-from app.builders.carbon import CARBON_BLOOD_TOX_BY_TIER
+CARBON_BLOOD_TOX_BY_TIER: dict[int, int] = {
+    0: 0,
+    1: 1,
+    2: 2,
+    3: 4,
+    4: 6,
+    5: 8,
+}
 
 # Magazine / reload capacity extractors across all supported rulesets:
 #   - UM5:        "Mag (30 rounds)", "Mag+ (15 rounds)", "Breech (6 rounds)",
@@ -441,6 +448,41 @@ def parse_armor_stats(
             dex_cap = None
 
     return base_ac, dex_cap, False
+
+
+_ARMOR_STR_REQ_RE = re.compile(r"\b(\d+)\b")
+_TRUTHY_STEALTH_DISADV = frozenset({"yes", "true", "disadvantage", "disadv", "1"})
+
+
+def parse_armor_strength_req(raw: str | int | None) -> int | None:
+    """Parse a numeric Strength requirement from strings like ``'Str 15'`` or ``'13'``.
+
+    Returns ``None`` for blank, ``'-'``, ``'—'``, or non-positive values.
+    """
+    if raw is None or isinstance(raw, bool):
+        return None
+    if isinstance(raw, int):
+        return raw if raw > 0 else None
+    text = str(raw).strip()
+    if not text or text in {"-", "—", "none", "None"}:
+        return None
+    m = _ARMOR_STR_REQ_RE.search(text)
+    if not m:
+        return None
+    val = int(m.group(1))
+    return val if val > 0 else None
+
+
+def parse_armor_stealth_disadv(raw: Any) -> bool:
+    """Return True if a catalog or item stealth-disadvantage field indicates Disadvantage."""
+    if isinstance(raw, bool):
+        return raw
+    if raw is None:
+        return False
+    text = str(raw).strip().lower()
+    if not text or text in {"-", "—", "no", "false", "none", "0"}:
+        return False
+    return text in _TRUTHY_STEALTH_DISADV or "disadv" in text
 
 
 # SRD 5.2 (D&D 5e 2024) & UM5 2024 optional Weapon Mastery quick-reference descriptions.

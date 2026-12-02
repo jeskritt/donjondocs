@@ -367,6 +367,10 @@ class Character(BaseModel):
     resistances: str = ""
     immunities: str = ""
     vulnerabilities: str = ""
+    # Character-level armor penalty overrides (e.g. Dwarf heavy-armor speed immunity,
+    # Medium Armor Master stealth immunity). Stored in JSON blob -> zero DB migration.
+    ignore_armor_str_penalty: bool = False
+    ignore_armor_stealth_disadv: bool = False
 
     # --- Ability scores (flat breakdown for JSON blob storage) ---
     str_score: AbilityScore = Field(default_factory=AbilityScore)
@@ -533,6 +537,9 @@ class InventoryItem(BaseModel):
     base_ac: int | None = None
     dex_cap: int | None = None
     is_shield: bool = False
+    # Armor STR threshold (e.g. "Str 15") and Stealth disadvantage flag (copied from GlobalArmor).
+    strength_requirement: str | None = None
+    stealth_disadvantage: bool = False
     # GeneFunk 2090 & Carbon 2185 Armor DR and Upgrade / Augmentation fields.
     damage_reduction: int | None = None
     upgrade_category: str | None = None  # GeneFunk: Bioware/Cybernetic/Daemon; Carbon: body slot

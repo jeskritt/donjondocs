@@ -249,6 +249,10 @@ async def character_sheet_page(char_id: str):
                             ui.label(label).classes('text-xs text-gray-400')
                             if label == 'HP':
                                 ui.label(f"{top.get('hp_current', 0)}/{top.get('hp_max', 0)}").classes('text-2xl font-bold text-white')
+                            elif label == 'SPEED' and top.get('speed_penalty'):
+                                spd_lbl = ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-amber-300 cursor-help')
+                                if top.get('speed_tooltip'):
+                                    spd_lbl.tooltip(top['speed_tooltip'])
                             else:
                                 ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-white')
 

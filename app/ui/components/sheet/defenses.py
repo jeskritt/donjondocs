@@ -40,26 +40,54 @@ def _render_defenses(state, char_id, user, _save):
                     + (f" + {ac_bd.get('misc', 0)} misc" if ac_bd.get('misc') else "")
                 ) if ac_bd else None
 
-                speed_display = f"{cs.speed} {speed_unit}".strip() if speed_unit else str(cs.speed)
+                armor_pen = state["vd"].get("armor_penalties") or {}
+                eff_speed = top.get("speed", cs.speed)
+                speed_display = f"{eff_speed} {speed_unit}".strip() if speed_unit else str(eff_speed)
+                speed_penalized = bool(armor_pen.get("speed_penalty"))
+                speed_tooltip = armor_pen.get("speed_tooltip") or ""
                 rows = [
-                    ("AC", str(top.get('ac', 10))),
+                    ("AC", str(top.get('ac', 10)), None, ""),
                 ]
                 if show_dr:
-                    rows.append((dr_label, str(dr_bd.get("total", 0))))
+                    rows.append((dr_label, str(dr_bd.get("total", 0)), None, ""))
                 if use_blood_tox and btox:
                     bt_txt = f"{btox.get('current', 0)} / {btox.get('basic_limit', 2)}"
                     if btox.get("status") and btox["status"] != "Safe":
                         bt_txt += f" ({btox['status']})"
-                    rows.append(("Blood Toxicity", bt_txt))
+                    rows.append(("Blood Toxicity", bt_txt, None, ""))
                 rows.extend([
-                    ("Initiative", str(top.get('initiative', '+0'))),
-                    ("Speed", speed_display),
-                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None'),
+                    ("Initiative", str(top.get('initiative', '+0')), None, ""),
+                    (
+                        "Speed",
+                        speed_display,
+                        "text-amber-300 font-semibold cursor-help" if speed_penalized else None,
+                        speed_tooltip,
+                    ),
+                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None', None, ""),
                 ])
-                for label, val in rows:
+                for label, val, val_cls, tip in rows:
                     with ui.row().classes('w-full justify-between border-b border-gray-800 py-1'):
                         ui.label(label).classes('text-gray-400')
-                        ui.label(val).classes('text-white')
+                        v_lbl = ui.label(val).classes(val_cls or 'text-white')
+                        if tip:
+                            v_lbl.tooltip(tip)
+
+                if armor_pen.get("stealth_disadvantage"):
+                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
+                        ui.label("Stealth").classes('text-gray-400')
+                        st_b = ui.badge("Disadvantage", color="amber-8").props("outline").classes("text-xs")
+                        if armor_pen.get("stealth_tooltip"):
+                            st_b.tooltip(armor_pen["stealth_tooltip"])
+
+                override_notes = []
+                if cs.ignore_armor_str_penalty:
+                    override_notes.append("Ignore armor STR speed penalty")
+                if cs.ignore_armor_stealth_disadv:
+                    override_notes.append("Ignore armor Stealth disadvantage")
+                if override_notes:
+                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
+                        ui.label("Armor Overrides").classes('text-gray-400 text-xs')
+                        ui.label(", ".join(override_notes)).classes('text-gray-300 text-xs text-right flex-1')
 
                 if show_extra_senses:
                     checked_senses = combat.get("extra_senses") or []
@@ -114,8 +142,10 @@ def _render_defenses(state, char_id, user, _save):
                     ).classes('w-full').props('dense')
                 init_misc = ui.number("Initiative Misc", value=cs.initiative.misc, step=1).classes('w-full').props('dense')
                 speed_step = 1 if speed_unit == "m" else 5
-                speed_label = f"Speed ({speed_unit})" if speed_unit else "Speed"
+                speed_label = f"Base Speed ({speed_unit})" if speed_unit else "Base Speed"
                 speed_inp = ui.number(speed_label, value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
+                if armor_pen.get("speed_penalty"):
+                    ui.label(armor_pen["speed_tooltip"]).classes('text-amber-300 text-xs italic')
                 cond_inp  = ui.input("Conditions (comma-separated)", value=', '.join(cs.conditions)).classes('w-full').props('dense')
                 sense_boxes: dict[str, object] = {}
                 if show_extra_senses and sense_options:
@@ -127,6 +157,20 @@ def _render_defenses(state, char_id, user, _save):
                 res_inp = ui.input("Resistances", value=cs.resistances).classes('w-full').props('dense')
                 imm_inp = ui.input("Immunities", value=cs.immunities).classes('w-full').props('dense')
                 vul_inp = ui.input("Vulnerabilities", value=cs.vulnerabilities).classes('w-full').props('dense')
+                has_any_override = bool(cs.ignore_armor_str_penalty) or bool(cs.ignore_armor_stealth_disadv)
+                with ui.expansion(
+                    "Armor Penalty Overrides",
+                    icon="shield",
+                    value=has_any_override,
+                ).props("dense").classes("w-full mt-1 border border-gray-800 rounded text-xs text-gray-300"):
+                    ignore_str_cb = ui.checkbox(
+                        "Ignore armor STR speed penalty (e.g. Dwarf)",
+                        value=bool(cs.ignore_armor_str_penalty),
+                    ).props("dense")
+                    ignore_stealth_cb = ui.checkbox(
+                        "Ignore armor Stealth disadvantage (e.g. Medium Armor Master)",
+                        value=bool(cs.ignore_armor_stealth_disadv),
+                    ).props("dense")
 
                 async def _save_defenses():
                     updates = {
@@ -137,6 +181,8 @@ def _render_defenses(state, char_id, user, _save):
                         "resistances": (res_inp.value or "").strip(),
                         "immunities": (imm_inp.value or "").strip(),
                         "vulnerabilities": (vul_inp.value or "").strip(),
+                        "ignore_armor_str_penalty": bool(ignore_str_cb.value),
+                        "ignore_armor_stealth_disadv": bool(ignore_stealth_cb.value),
                     }
                     if dr_misc_inp is not None:
                         updates["dr_misc"] = int(dr_misc_inp.value or 0)
