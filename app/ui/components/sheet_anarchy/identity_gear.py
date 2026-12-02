@@ -19,12 +19,12 @@ from app.services.inventory_helpers import (
     looks_like_container_item,
     parse_ammo_bundle,
     remove_container_and_unassign,
-    summarize_container_stats,
 )
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.components.sheet.inventory_ui import (
     open_container_dialog,
+    render_container_accordions,
     render_container_move_button,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
@@ -173,7 +173,7 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     if not low:
                         return None
                     return next(
-                        (g for g in cs.equipment if (g.name or "").strip().lower() == low),
+                        (g for g in state["cs"].equipment if (g.name or "").strip().lower() == low),
                         None,
                     )
 
@@ -268,6 +268,7 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                 updates: dict = {"equipment": items}
                 if (
                     not is_edit
+                    and not merged
                     and seed_container_box is not None
                     and seed_container_box.visible
                     and seed_container_box.value
@@ -342,7 +343,9 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     ui.button(
                         "New Group",
                         icon="create_new_folder",
-                        on_click=lambda: open_container_dialog(containers, _save_containers),
+                        on_click=lambda: open_container_dialog(
+                            lambda: state["cs"].inventory_containers, _save_containers
+                        ),
                     ).props("flat dense").classes("text-emerald-300 text-xs")
                     ui.button("Add Gear", icon="add", on_click=_open_add_gear).props("flat dense").classes("text-cyan-300 text-xs")
 
@@ -386,85 +389,21 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                 else:
                     _render_gear_rows(gear)
             else:
-                valid_cids = {c["id"] for c in containers}
-                for c in containers:
-                    cid = c["id"]
-                    is_phys = c.get("kind", "container") == "container"
-                    carried = bool(c.get("carried", True))
-                    is_stored = is_phys and not carried
-                    c_gear = [g for g in gear if g.get("container_id") == cid]
-                    c_weapons = [w for w in weapons if w.get("container_id") == cid]
-                    c_armors = [a for a in armors if a.get("container_id") == cid]
-                    stats_txt = summarize_container_stats(c_gear + c_weapons + c_armors)
-                    is_open = containers_open.get(cid, True)
-
-                    with ui.expansion(
-                        value=is_open,
-                        on_value_change=lambda e, target_id=cid: containers_open.__setitem__(target_id, bool(e.value)),
-                    ).props('dense header-class="bg-slate-900/70 rounded px-2 py-1"').classes(
-                        "w-full mb-1 border border-gray-800 rounded" + (" opacity-75" if is_stored else "")
-                    ) as exp:
-                        with exp.add_slot("header"):
-                            with ui.row().classes("w-full items-center justify-between gap-2 no-wrap"):
-                                with ui.row().classes("items-center gap-1.5 flex-wrap"):
-                                    if is_phys:
-                                        ui.icon("backpack" if carried else "inventory_2", size="xs").classes(
-                                            "text-cyan-400" if carried else "text-amber-400"
-                                        )
-                                    else:
-                                        ui.icon("folder", size="xs").classes("text-indigo-400")
-                                    ui.label(c["name"]).classes("text-xs font-semibold text-white")
-                                    ui.label(f"({stats_txt})").classes("text-[11px] text-gray-400")
-                                    if is_stored:
-                                        ui.badge("Stored", color="amber-9").classes("text-[10px]")
-                                with ui.row().classes("items-center gap-0 no-wrap").on("click.stop", lambda: None):
-                                    if is_phys:
-                                        ui.button(
-                                            icon="luggage" if carried else "warehouse",
-                                            on_click=lambda target_id=cid: _toggle_container_carried(target_id),
-                                        ).props("flat round dense size=xs color=grey").tooltip(
-                                            "Carried (click to mark Stored)" if carried else "Stored (click to mark Carried)"
-                                        )
-                                    ui.button(
-                                        icon="edit",
-                                        on_click=lambda cont=c: open_container_dialog(containers, _save_containers, editing=cont),
-                                    ).props("flat round dense size=xs color=primary").tooltip("Edit group")
-                                    ui.button(
-                                        icon="delete",
-                                        on_click=lambda target_id=cid: _delete_container(target_id),
-                                    ).props("flat round dense size=xs color=negative").tooltip("Delete group (gear moves to Ungrouped)")
-                        with ui.column().classes("w-full px-2 py-1 gap-1"):
-                            if c.get("notes"):
-                                ui.label(c["notes"]).classes("text-xs text-gray-400 italic")
-                            _render_gear_rows(c_gear)
-                            if c_weapons or c_armors:
-                                with ui.row().classes("w-full items-center gap-1 flex-wrap pt-1 text-xs text-gray-400"):
-                                    ui.label("Also in this group:").classes("text-gray-500")
-                                    for sw in c_weapons:
-                                        ui.badge(f"{sw['name']} (Weapon)", color="indigo-10").props("outline").classes("text-[10px]")
-                                    for sa in c_armors:
-                                        ui.badge(f"{sa['name']} (Armor)", color="teal-10").props("outline").classes("text-[10px]")
-
-                loose_gear = [g for g in gear if not g.get("container_id") or g.get("container_id") not in valid_cids]
-                if loose_gear or not gear:
-                    loose_open = containers_open.get("__loose__", True)
-                    loose_stats = summarize_container_stats(loose_gear)
-                    with ui.expansion(
-                        value=loose_open,
-                        on_value_change=lambda e: containers_open.__setitem__("__loose__", bool(e.value)),
-                    ).props('dense header-class="bg-slate-900/40 rounded px-2 py-1"').classes(
-                        "w-full mb-1 border border-gray-800/70 rounded"
-                    ) as lexp:
-                        with lexp.add_slot("header"):
-                            with ui.row().classes("items-center gap-2"):
-                                ui.icon("person", size="xs").classes("text-gray-400")
-                                ui.label("Ungrouped / Loose").classes("text-xs font-medium text-gray-300")
-                                ui.label(f"({loose_stats})").classes("text-[11px] text-gray-500")
-                        with ui.column().classes("w-full px-2 py-1"):
-                            if not loose_gear:
-                                ui.label("No ungrouped gear.").classes("text-xs text-gray-500 italic py-1")
-                            else:
-                                _render_gear_rows(loose_gear)
+                render_container_accordions(
+                    containers=containers,
+                    items=gear,
+                    weapons=weapons,
+                    armors=armors,
+                    containers_open=containers_open,
+                    render_items_fn=_render_gear_rows,
+                    on_toggle_carried=_toggle_container_carried,
+                    on_edit_container=lambda cont: open_container_dialog(
+                        lambda: state["cs"].inventory_containers, _save_containers, editing=cont
+                    ),
+                    on_delete_container=_delete_container,
+                    empty_loose_label="No ungrouped gear.",
+                    compact=True,
+                )
 
             ui.separator().classes("my-3")
             with ui.expansion("Risk Dice & Glitch Table", icon="casino").props("dense").classes("w-full text-xs text-cyan-300"):

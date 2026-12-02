@@ -9,8 +9,11 @@ framework-agnostic, and thoroughly unit-testable.
 from __future__ import annotations
 
 import copy
+import json
 import re
 from typing import Any
+
+from app.builders.carbon import CARBON_BLOOD_TOX_BY_TIER
 
 # Magazine / reload capacity extractors across all supported rulesets:
 #   - UM5:        "Mag (30 rounds)", "Mag+ (15 rounds)", "Breech (6 rounds)",
@@ -394,3 +397,131 @@ def remove_container_and_unassign(
                 entry["container_id"] = None
         new_lists.append(copied)
     return new_containers, new_lists
+
+
+# ---------------------------------------------------------------------------
+# Armor, Weapon Mastery, and Upgrade/Augmentation metadata parsing
+# (Pure domain logic shared by CLI ingestion and the Equipment UI.)
+# ---------------------------------------------------------------------------
+
+_DEX_CAP_PATTERNS = (
+    re.compile(r"^\s*\+?\s*Dex(?:\s*mod)?\s*$", re.IGNORECASE),
+    re.compile(r"unlimited", re.IGNORECASE),
+)
+
+
+def parse_armor_stats(
+    armor_type: str | None,
+    armor_class: str | None,
+    max_dex: str | None,
+) -> tuple[int | None, int | None, bool]:
+    """Extract ``(base_ac, dex_cap, is_shield)`` from armor type / AC / Max Dex strings."""
+    is_shield = (armor_type or "").strip().lower() in {"shield", "helmet"}
+    ac_str = (armor_class or "").strip()
+
+    if is_shield:
+        m = re.match(r"^\+?\s*(\d+)", ac_str)
+        return (int(m.group(1)) if m else 0, None, True)
+
+    m = re.match(r"^(\d+)", ac_str)
+    base_ac = int(m.group(1)) if m else None
+
+    cap_raw = (max_dex or "").strip()
+    ac_mentions_dex = bool(re.search(r"dex", ac_str, re.IGNORECASE))
+    is_light = (armor_type or "").strip().lower() == "light"
+
+    if not cap_raw or cap_raw in {"-", "—"}:
+        dex_cap = None if (is_light or ac_mentions_dex) else 0
+    elif any(p.search(cap_raw) for p in _DEX_CAP_PATTERNS):
+        dex_cap = None
+    else:
+        try:
+            dex_cap = int(cap_raw)
+        except ValueError:
+            dex_cap = None
+
+    return base_ac, dex_cap, False
+
+
+# SRD 5.2 (D&D 5e 2024) & UM5 2024 optional Weapon Mastery quick-reference descriptions.
+WEAPON_MASTERY_DESCRIPTIONS: dict[str, str] = {
+    "Cleave": "On a melee hit, make one extra melee attack (no ability mod to damage unless negative) against a second creature within 5 ft. of the first and within your reach (once per turn).",
+    "Graze": "On a miss, deal damage equal to the ability modifier used for the attack roll (same damage type).",
+    "Nick": "Make the extra Light-property attack as part of the Attack action instead of a Bonus Action (once per turn).",
+    "Precision": "UM5 2024: If this weapon forces a saving throw, increase the save DC by 2.",
+    "Push": "On a hit, push a Large or smaller creature up to 10 feet straight away from you.",
+    "Sap": "On a hit, the target has Disadvantage on its next attack roll before the start of your next turn.",
+    "Slow": "On a hit that deals damage, reduce the target's Speed by 10 feet until the start of your next turn.",
+    "Topple": "On a hit, force a Constitution save (DC 8 + attack ability mod + PB) or knock the target Prone.",
+    "Unique": "UM5 2024: Unlocks this weapon's unique tech properties (e.g. laser, plasma, magnetic, organic) and any level-based bonuses.",
+    "Vex": "On a hit that deals damage, gain Advantage on your next attack roll against that creature before the end of your next turn.",
+}
+
+_MASTERY_RE = re.compile(r"(?:\|\s*)?Mastery:\s*([A-Za-z]+)", re.IGNORECASE)
+
+
+def extract_weapon_mastery(item_notes: str | None, explicit: str | None = None) -> str | None:
+    """Return the weapon's Mastery property name from explicit field or item_notes."""
+    if explicit and explicit.strip():
+        return explicit.strip()
+    if not item_notes:
+        return None
+    m = _MASTERY_RE.search(item_notes)
+    return m.group(1).strip().title() if m else None
+
+
+def strip_mastery_from_notes(item_notes: str | None) -> str:
+    """Remove trailing '| Mastery: X' from properties text when rendered as a badge."""
+    if not item_notes:
+        return ""
+    return _MASTERY_RE.sub("", item_notes).strip(" |,")
+
+
+_UPGRADE_ITEM_TYPES = frozenset({
+    "Bioware Upgrade",
+    "Cybernetic Upgrade",
+    "Daemon Upgrade",
+    "Tier 0 Augmentation",
+    "Tier 1 Augmentation",
+    "Tier 2 Augmentation",
+    "Tier 3 Augmentation",
+    "Tier 4 Augmentation",
+    "Tier 5 Augmentation",
+})
+
+
+def is_upgrade_row(row: Any) -> bool:
+    """Return True if a GlobalItem row represents a GeneFunk Upgrade or Carbon Augmentation."""
+    rtype = (getattr(row, "type", None) or "").strip()
+    return rtype in _UPGRADE_ITEM_TYPES or rtype.endswith("Augmentation") or rtype.endswith("Upgrade")
+
+
+def parse_upgrade_meta(row: Any) -> dict[str, Any]:
+    """Parse structured metadata from a GeneFunk upgrade or Carbon 2185 augmentation row."""
+    meta: dict[str, Any] = {}
+    raw = getattr(row, "effects", None)
+    if isinstance(raw, str) and raw.strip().startswith("{"):
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                meta = parsed
+        except json.JSONDecodeError:
+            pass
+    rtype = (getattr(row, "type", None) or "").strip()
+    inferred_cat = rtype.replace(" Upgrade", "").strip() if rtype.endswith("Upgrade") else "Cybernetic"
+    tier = int(meta["tier"]) if meta.get("tier") is not None else None
+    btox = (
+        int(meta["blood_toxicity"])
+        if meta.get("blood_toxicity") is not None
+        else (CARBON_BLOOD_TOX_BY_TIER.get(tier) if tier is not None else None)
+    )
+    return {
+        "summary": str(meta.get("summary") or (raw if isinstance(raw, str) and not raw.strip().startswith("{") else "") or ""),
+        "category": str(meta.get("category") or inferred_cat or "Cybernetic"),
+        "brand": str(meta.get("brand") or ""),
+        "counts_toward_cap": bool(meta.get("counts_toward_cap", True)),
+        "damage_reduction": int(meta["damage_reduction"]) if meta.get("damage_reduction") is not None else None,
+        "tier": tier,
+        "blood_toxicity": btox,
+        "stacks_dr": bool(meta.get("stacks_dr", False)),
+    }

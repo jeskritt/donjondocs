@@ -133,7 +133,7 @@ def _render_description(state, char_id, user, _save):
 
                     async def _load_destiny_options():
                         async with service_session() as s:
-                            rows = await list_destinies(s, SheetStyle(cs.style), cs.owner_id)
+                            rows = await list_destinies(s, SheetStyle(cs.style), user.id)
                         for r in rows:
                             destiny_options[r.name] = {
                                 "src_inspiration": r.src_inspiration or "",

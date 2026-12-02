@@ -39,6 +39,8 @@ from app.services.character_mechanics import apply_rest
 from app.services.character_seeding import (
     build_blank_anarchy_character_data,
     build_blank_character_data,
+    classes_require_vigor,
+    normalize_attr_alias,
     prof_bonus_for,
     seed_classes_from_db,
     seed_profs_from_primary,
@@ -281,6 +283,84 @@ async def update_character(session: AsyncSession, character_id: str, update_data
     await session.commit()
     await session.refresh(char)
     return char
+
+
+async def update_character_identity(
+    session: AsyncSession,
+    character_id: str,
+    form: dict[str, Any],
+    current_user: UserContext,
+) -> CharacterRecord:
+    """Apply a 5e-family Edit Character identity form in a single service call.
+
+    Handles class seeding, forced Vigor on Vigor-caster classes, Vigor save/skill
+    backfilling when Vigor toggles on/off, and delegates final validation/commit
+    to ``update_character``.
+    """
+    from app.services.global_items_service import list_skills
+
+    char = await get_character(session, character_id, current_user)
+    style = SheetStyle(char.style)
+    old_data = dict(char.character_data)
+
+    entries = [CharacterClassEntry(**c) for c in (form.get("classes") or [])]
+    if not entries:
+        raise CharacterServiceError("At least one class is required.", status_code=400)
+
+    seeded = await seed_classes_from_db(session, style, char.owner_id, entries)
+    vigor_enabled = bool(form.get("vigor_enabled", False)) or classes_require_vigor(seeded)
+
+    # Preserve existing saves unless primary class changed or Vigor toggled on/off.
+    old_saves = [dict(s) for s in (old_data.get("saving_throws") or []) if isinstance(s, dict)]
+    old_vigor = bool(old_data.get("vigor_enabled", False))
+    saves_update: list[dict] | None = None
+    if vigor_enabled != old_vigor:
+        existing_by_attr = {s.get("attribute"): s for s in old_saves if s.get("attribute")}
+        rebuilt = seed_saves_from_primary(seeded, include_vigor=vigor_enabled, style=style)
+        for sv in rebuilt:
+            prev = existing_by_attr.get(sv.get("attribute"))
+            if prev is not None:
+                sv["proficiency"] = prev.get("proficiency", sv["proficiency"])
+                sv["misc"] = int(prev.get("misc") or 0)
+        saves_update = rebuilt
+
+    updates: dict[str, Any] = {
+        "name": form["name"],
+        "race": {
+            "ancestry": form.get("ancestry", ""),
+            "culture": form.get("culture"),
+            "lineage": (old_data.get("race") or {}).get("lineage"),
+        },
+        "background": form.get("background", ""),
+        "classes": [c.model_dump() for c in seeded],
+        "vigor_enabled": vigor_enabled,
+        "weapon_mastery_enabled": bool(form.get("weapon_mastery_enabled", False)),
+    }
+    if saves_update is not None:
+        updates["saving_throws"] = saves_update
+
+    if vigor_enabled:
+        vig_skill_rows = [
+            s for s in await list_skills(session, style, owner_id=char.owner_id)
+            if normalize_attr_alias(s.attribute) == "VIG"
+        ]
+        existing_skills = list(old_data.get("skills") or [])
+        existing_names = {sk.get("name") for sk in existing_skills if isinstance(sk, dict)}
+        additions = [
+            {
+                "name": s.name,
+                "attribute": "VIG",
+                "proficiency": 0,
+                "misc": 0,
+                "example_uses": s.example_uses,
+            }
+            for s in vig_skill_rows
+            if s.name not in existing_names
+        ]
+        if additions:
+            updates["skills"] = existing_skills + additions
+
+    return await update_character(session, character_id, updates, current_user)
 
 
 async def export_character(

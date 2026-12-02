@@ -13,6 +13,7 @@ from typing import Any, Callable
 from nicegui import ui
 
 from app.schemas.char_sheet_global import InventoryContainer, WeaponAmmo
+from app.services.inventory_helpers import summarize_container_stats
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _AMMO_MODE_OPTIONS: dict[str, str] = {
@@ -391,9 +392,10 @@ def open_container_dialog(
                     return
                 chosen_kind = kind_sel.value if kind_sel.value in ("container", "category") else "container"
                 chosen_carried = bool(carried_box.value) if chosen_kind == "container" else True
+                source_list = existing_containers() if callable(existing_containers) else existing_containers
                 updated = [
                     c.model_dump() if isinstance(c, InventoryContainer) else dict(c)
-                    for c in existing_containers
+                    for c in source_list
                 ]
                 if is_edit:
                     for c in updated:
@@ -418,3 +420,126 @@ def open_container_dialog(
 
             ui.button("Save" if is_edit else "Create", on_click=_commit).props("unelevated color=primary")
     dlg.open()
+
+
+def _attr_or_key(obj: Any, key: str, default: Any = None) -> Any:
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+def render_container_accordions(
+    *,
+    containers: list[Any],
+    items: list[Any],
+    weapons: list[Any],
+    armors: list[Any],
+    containers_open: dict[str, bool],
+    render_items_fn: Callable[[list[Any]], None],
+    on_toggle_carried: Callable[[str], Any],
+    on_edit_container: Callable[[Any], Any],
+    on_delete_container: Callable[[str], Any],
+    empty_loose_label: str = "No ungrouped items.",
+    compact: bool = False,
+) -> None:
+    """Shared collapsible accordion renderer for physical containers and logical groups.
+
+    Used by both 5e-family (`equipment.py`) and Shadowrun: Anarchy 2.0
+    (`identity_gear.py`) so both sheets stay visually and behaviorally aligned.
+    """
+    valid_cids = {_attr_or_key(c, "id") for c in containers}
+    title_cls = "text-xs font-semibold text-white" if compact else "text-sm font-semibold text-white"
+    stats_cls = "text-[11px] text-gray-400" if compact else "text-xs text-gray-400"
+
+    for c in containers:
+        cid = _attr_or_key(c, "id")
+        cname = _attr_or_key(c, "name", "")
+        ckind = _attr_or_key(c, "kind", "container")
+        cnotes = _attr_or_key(c, "notes", "")
+        carried = bool(_attr_or_key(c, "carried", True))
+        is_phys = ckind == "container"
+        is_stored = is_phys and not carried
+
+        c_items = [it for it in items if _attr_or_key(it, "container_id") == cid]
+        c_weapons = [w for w in weapons if _attr_or_key(w, "container_id") == cid]
+        c_armors = [a for a in armors if _attr_or_key(a, "container_id") == cid]
+        stats_txt = summarize_container_stats(c_items + c_weapons + c_armors)
+        is_open = containers_open.get(cid, True)
+
+        with ui.expansion(
+            value=is_open,
+            on_value_change=lambda e, target_id=cid: containers_open.__setitem__(target_id, bool(e.value)),
+        ).props('dense header-class="bg-slate-900/70 rounded px-2 py-1"').classes(
+            "w-full mb-1 border border-gray-800 rounded" + (" opacity-75" if is_stored else "")
+        ) as exp:
+            with exp.add_slot("header"):
+                with ui.row().classes("w-full items-center justify-between gap-2 no-wrap"):
+                    with ui.row().classes(("items-center gap-1.5 flex-wrap") if compact else ("items-center gap-2 flex-wrap")):
+                        if is_phys:
+                            ui.icon(
+                                "backpack" if carried else "inventory_2",
+                                size="xs",
+                            ).classes("text-cyan-400" if carried else "text-amber-400")
+                        else:
+                            ui.icon("folder", size="xs").classes("text-indigo-400")
+                        ui.label(cname).classes(title_cls)
+                        ui.label(f"({stats_txt})").classes(stats_cls)
+                        if is_stored:
+                            ui.badge("Stored", color="amber-9").classes("text-[10px]")
+                    with ui.row().classes("items-center gap-0 no-wrap").on("click.stop", lambda: None):
+                        if is_phys:
+                            ui.button(
+                                icon="luggage" if carried else "warehouse",
+                                on_click=lambda target_id=cid: on_toggle_carried(target_id),
+                            ).props("flat round dense size=xs color=grey").tooltip(
+                                "Carried (click to mark Stored)" if carried else "Stored (click to mark Carried)"
+                            )
+                        ui.button(
+                            icon="edit",
+                            on_click=lambda cont=c: on_edit_container(cont),
+                        ).props("flat round dense size=xs color=primary").tooltip("Edit group")
+                        ui.button(
+                            icon="delete",
+                            on_click=lambda target_id=cid: on_delete_container(target_id),
+                        ).props("flat round dense size=xs color=negative").tooltip(
+                            "Delete group (items move to Ungrouped)"
+                        )
+            with ui.column().classes("w-full px-2 py-1 gap-1"):
+                if cnotes:
+                    ui.label(cnotes).classes("text-xs text-gray-400 italic")
+                render_items_fn(c_items)
+                if c_weapons or c_armors:
+                    with ui.row().classes("w-full items-center gap-1 flex-wrap pt-1 text-xs text-gray-400"):
+                        ui.label("Also in this group:").classes("text-gray-500")
+                        for sw in c_weapons:
+                            ui.badge(f"{_attr_or_key(sw, 'name')} (Weapon)", color="indigo-10").props("outline").classes("text-[10px]")
+                        for sa in c_armors:
+                            ui.badge(f"{_attr_or_key(sa, 'name')} (Armor)", color="teal-10").props("outline").classes("text-[10px]")
+
+    loose_items = [
+        it for it in items
+        if not _attr_or_key(it, "container_id") or _attr_or_key(it, "container_id") not in valid_cids
+    ]
+    if loose_items or not items:
+        loose_open = containers_open.get("__loose__", True)
+        loose_stats = summarize_container_stats(loose_items)
+        with ui.expansion(
+            value=loose_open,
+            on_value_change=lambda e: containers_open.__setitem__("__loose__", bool(e.value)),
+        ).props('dense header-class="bg-slate-900/40 rounded px-2 py-1"').classes(
+            "w-full mb-1 border border-gray-800/70 rounded"
+        ) as lexp:
+            with lexp.add_slot("header"):
+                with ui.row().classes("items-center gap-2"):
+                    ui.icon("person", size="xs").classes("text-gray-400")
+                    ui.label("Ungrouped / Loose").classes(
+                        "text-xs font-medium text-gray-300" if compact else "text-sm font-medium text-gray-300"
+                    )
+                    ui.label(f"({loose_stats})").classes(
+                        "text-[11px] text-gray-500" if compact else "text-xs text-gray-500"
+                    )
+            with ui.column().classes("w-full px-2 py-1"):
+                if not loose_items:
+                    ui.label(empty_loose_label).classes("text-xs text-gray-500 italic py-1")
+                else:
+                    render_items_fn(loose_items)

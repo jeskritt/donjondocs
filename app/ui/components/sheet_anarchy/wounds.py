@@ -49,19 +49,21 @@ def _render_anarchy_wounds(state, char_id, user, _save):
         w["stim_patch_active"] = bool(checked)
         await _save({"wounds": w})
 
-    async def _set_armor_slot(idx: int, new_slot: str):
+    async def _set_armor_slot(armor_id: str, new_slot: str):
         items = [a.model_dump() for a in state["cs"].armor]
         # Only one Main and one Alternate armor at a time.
         if new_slot in ("main", "alternate"):
-            for i, it in enumerate(items):
-                if i != idx and it["slot"] == new_slot:
+            for it in items:
+                if it.get("id") != armor_id and it.get("slot") == new_slot:
                     it["slot"] = "inactive"
-        items[idx]["slot"] = new_slot
+        for it in items:
+            if it.get("id") == armor_id:
+                it["slot"] = new_slot
+                break
         await _save({"armor": items})
 
-    async def _delete_armor(idx: int):
-        items = [a.model_dump() for a in state["cs"].armor]
-        items.pop(idx)
+    async def _delete_armor(armor_id: str):
+        items = [a.model_dump() for a in state["cs"].armor if a.id != armor_id]
         await _save({"armor": items})
 
     async def _move_armor_container(armor_id: str, container_id: str | None):
@@ -218,7 +220,7 @@ def _render_anarchy_wounds(state, char_id, user, _save):
                         ui.select(
                             options={"main": "Main", "alternate": "Alt", "inactive": "Off"},
                             value=ar["slot"],
-                            on_change=lambda e, i=ar["index"]: _set_armor_slot(i, str(e.value)),
+                            on_change=lambda e, item_id=arid: _set_armor_slot(item_id, str(e.value)),
                         ).props("dense outlined dark").classes("w-24")
                         if containers:
                             render_container_move_button(
@@ -228,7 +230,7 @@ def _render_anarchy_wounds(state, char_id, user, _save):
                             )
                         ui.button(
                             icon="delete",
-                            on_click=lambda i=ar["index"]: _delete_armor(i),
+                            on_click=lambda item_id=arid: _delete_armor(item_id),
                         ).props("flat round dense size=sm").classes("text-red-400")
 
     _section()

@@ -80,59 +80,7 @@ def get_style_from_filename(filename: str) -> SheetStyle:
         return SheetStyle.SHADOWRUN_ANARCHY_2
     return SheetStyle.DND5E # default
 
-_DEX_CAP_PATTERNS = (
-    re.compile(r'^\s*\+?\s*Dex(?:\s*mod)?\s*$', re.IGNORECASE),  # "-"/"DEX mod"
-    re.compile(r'unlimited', re.IGNORECASE),
-)
-
-
-def parse_armor_stats(armor_type: str | None, armor_class: str | None,
-                      max_dex: str | None) -> tuple[int | None, int | None, bool]:
-    """Extract (base_ac, dex_cap, is_shield) from the CSV's armor_class / max_dex / type cells.
-
-    Handles the three CSV flavors in `data/`:
-      PHB:        base is a plain int, `Max Dex` is "-"/"0"/"2".  Shield row uses `Armor Type == "Shield"`.
-      A5e:        same, but `Max Dex` of "Unlimited" means no cap; shields use "+N" in `Armor Class`.
-      Shadowdark: base may be "11 + DEX mod" (uncapped light) or a plain int.
-
-    Returns (None, None, False) if the cells are too malformed to parse — the
-    sheet math then falls back on `c.ac.base` as today.
-    """
-    is_shield = (armor_type or "").strip().lower() in {"shield", "helmet"}
-    ac_str = (armor_class or "").strip()
-
-    if is_shield:
-        # Strip leading "+" and parse as bonus. "+2" → 2, "2" → 2.
-        m = re.match(r'^\+?\s*(\d+)', ac_str)
-        return (int(m.group(1)) if m else 0, None, True)
-
-    # Non-shield: pull the first integer run as base_ac. Catches "11", "11 + DEX mod", "15".
-    m = re.match(r'^(\d+)', ac_str)
-    base_ac = int(m.group(1)) if m else None
-
-    # Dex cap: a plain integer means a hard cap (Medium = 2, Heavy = 0);
-    # any "Dex"-shaped marker or "Unlimited" means no cap.
-    cap_raw = (max_dex or "").strip()
-    ac_mentions_dex = bool(re.search(r'dex', ac_str, re.IGNORECASE))
-    is_light = (armor_type or "").strip().lower() == "light"
-
-    if not cap_raw or cap_raw in {"-", "—"}:
-        # PHB light armor: "-" means uncapped. Shadowdark armor doesn't list
-        # caps; infer from whether the AC string mentions DEX (e.g.
-        # "11 + DEX mod" ⇒ uncapped; a plain "15" ⇒ no dex contribution).
-        if is_light or ac_mentions_dex:
-            dex_cap = None
-        else:
-            dex_cap = 0
-    elif any(p.search(cap_raw) for p in _DEX_CAP_PATTERNS):
-        dex_cap = None
-    else:
-        try:
-            dex_cap = int(cap_raw)
-        except ValueError:
-            dex_cap = None
-
-    return base_ac, dex_cap, False
+from app.services.inventory_helpers import parse_armor_stats  # noqa: F401 (re-exported for callers)
 
 
 def normalize_key(key: str) -> str:

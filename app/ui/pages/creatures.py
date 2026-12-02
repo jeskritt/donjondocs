@@ -38,6 +38,7 @@ from app.services.creature_service import (
     create_creature,
     delete_creature,
     get_creature,
+    get_owner_username_map,
     list_creatures_visible_to,
     update_creature,
 )
@@ -108,17 +109,7 @@ async def creatures_page():
         async with service_session() as session:
             rows = await list_creatures_visible_to(session, user)
             state["rows"] = [_row_to_dict(r) for r in rows]
-            # Resolve owner usernames for the visible set in one query.
-            from sqlalchemy import select
-            from app.models.user import User
-            owner_ids = {r.owner_id for r in rows}
-            if owner_ids:
-                u_rows = await session.execute(
-                    select(User.id, User.username).where(User.id.in_(owner_ids))
-                )
-                state["owner_usernames"] = {uid: uname for uid, uname in u_rows.all()}
-            else:
-                state["owner_usernames"] = {}
+            state["owner_usernames"] = await get_owner_username_map(session, rows)
         _card_list.refresh()
 
     def _visible_rows() -> list[dict]:

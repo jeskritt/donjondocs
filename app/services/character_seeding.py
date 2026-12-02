@@ -435,3 +435,13 @@ async def build_blank_anarchy_character_data(
         "nuyen": 0,
         "bio": "",
     }
+
+
+def vigor_class_names_from(class_rows) -> set[str]:
+    """Return class names whose saving-throw grants include Vigor (``VIG``)."""
+    return {c.name for c in class_rows if "VIG" in _parse_saving_throws(c.saving_throws)}
+
+
+def normalize_attr_alias(attr: str | None) -> str:
+    """Normalize an attribute name or alias (e.g. ``'Vigor'`` -> ``'VIG'``)."""
+    return _ATTR_ALIAS.get((attr or "").strip().lower(), (attr or "").strip().upper())

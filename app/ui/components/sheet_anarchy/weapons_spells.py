@@ -42,9 +42,8 @@ def _range_badge_color(val: str) -> str:
 def _render_anarchy_weapons_spells(state, char_id, user, _save):
     """Render the Weapons & Spells card."""
 
-    async def _delete_weapon(idx: int):
-        items = [w.model_dump() for w in state["cs"].weapons]
-        items.pop(idx)
+    async def _delete_weapon(weapon_id: str):
+        items = [w.model_dump() for w in state["cs"].weapons if w.id != weapon_id]
         await _save({"weapons": items})
 
     async def _ammo_delta(weapon_id: str, delta: int):
@@ -76,20 +75,22 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                 break
         await _save({"weapons": items})
 
-    async def _delete_spell(idx: int):
-        items = [s.model_dump() for s in state["cs"].spells]
-        items.pop(idx)
+    async def _delete_spell(spell_id: str):
+        items = [s.model_dump() for s in state["cs"].spells if s.id != spell_id]
         await _save({"spells": items})
 
-    async def _toggle_sustained(idx: int, active: bool):
+    async def _toggle_sustained(spell_id: str, active: bool):
         items = [s.model_dump() for s in state["cs"].spells]
-        items[idx]["sustained_active"] = bool(active)
+        for s in items:
+            if s.get("id") == spell_id:
+                s["sustained_active"] = bool(active)
+                break
         await _save({"spells": items})
 
-    async def _open_weapon_dialog(edit_idx: int | None = None):
-        is_edit = edit_idx is not None
+    async def _open_weapon_dialog(edit_id: str | None = None):
         cs = state["cs"]
-        existing = cs.weapons[edit_idx] if is_edit else None
+        existing = next((w for w in cs.weapons if w.id == edit_id), None) if edit_id else None
+        is_edit = existing is not None
         lib_rows = []
         if not is_edit:
             async with service_session() as session:
@@ -191,7 +192,7 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                 }
                 items = [w.model_dump() for w in state["cs"].weapons]
                 if is_edit:
-                    items[edit_idx] = payload
+                    items = [payload if w.get("id") == existing.id else w for w in items]
                 else:
                     items.append(payload)
                 await _save({"weapons": items})
@@ -330,11 +331,11 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                     )
                                 ui.button(
                                     icon="edit",
-                                    on_click=lambda i=w["index"]: _open_weapon_dialog(i),
+                                    on_click=lambda item_id=wid: _open_weapon_dialog(item_id),
                                 ).props("flat round dense size=xs color=primary")
                                 ui.button(
                                     icon="delete",
-                                    on_click=lambda i=w["index"]: _delete_weapon(i),
+                                    on_click=lambda item_id=wid: _delete_weapon(item_id),
                                 ).props("flat round dense size=xs").classes("text-red-400")
                         with ui.row().classes("items-center gap-1 flex-wrap"):
                             for r_lbl, r_val in w["ranges"]:
@@ -353,6 +354,7 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                 ui.label("No spells learned (Awakened Sorcery runners add spells here).").classes("text-xs text-gray-500 italic")
             else:
                 for sp in spells:
+                    sid = sp["id"]
                     with ui.column().classes("w-full gap-0.5 py-1.5 border-b border-gray-800"):
                         with ui.row().classes("w-full items-center justify-between gap-2"):
                             with ui.row().classes("items-center gap-2 flex-wrap"):
@@ -366,11 +368,11 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                     ui.checkbox(
                                         "Active",
                                         value=bool(sp.get("sustained_active", False)),
-                                        on_change=lambda e, i=sp["index"]: _toggle_sustained(i, bool(e.value)),
+                                        on_change=lambda e, spell_id=sid: _toggle_sustained(spell_id, bool(e.value)),
                                     ).props("dense color=purple").classes("text-xs")
                                 ui.button(
                                     icon="delete",
-                                    on_click=lambda i=sp["index"]: _delete_spell(i),
+                                    on_click=lambda spell_id=sid: _delete_spell(spell_id),
                                 ).props("flat round dense size=xs").classes("text-red-400")
                         if sp.get("notes"):
                             ui.label(sp["notes"]).classes("text-xs text-gray-400")
