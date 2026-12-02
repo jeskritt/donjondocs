@@ -119,19 +119,26 @@ def test_carbon_2185_full_sheet_flow(
     expect(def_card.get_by_text("DR: 3 (Concealable Ballistic Vest + Tungsten Armored Bodyform)")).to_be_visible()
 
     # Install Tier 2 Runners (Tox 2 -> total Tox 3 / 2 -> Poisoned!)
+    # and opt in to seeding it under Abilities -> Augmentation.
     u_panel = eq_card.locator(".q-tab-panel", has_text="Tungsten Armored Bodyform").first
     u_panel.get_by_role("button", name="Add Augmentation from Library").click()
     u_dlg2 = active_dialog(authed_page)
     select_quasar_option(authed_page, u_dlg2, "Filter by Tier", "Tier 2")
     select_quasar_option(authed_page, u_dlg2, "Choose augmentation", "Runners", filterable=True)
+    aug_ab_box = u_dlg2.locator(".q-checkbox", has_text="Also add to Abilities (Augmentation)").first
+    expect(aug_ab_box).to_be_visible()
+    expect(aug_ab_box).to_have_attribute("aria-checked", "false")
+    aug_ab_box.click()
     u_dlg2.get_by_role("button", name="Add").click()
     expect(u_dlg2).to_be_hidden()
 
     expect(eq_card.get_by_text("Blood Tox 3 / 2")).to_be_visible()
     expect(eq_card.get_by_text("Poisoned", exact=True)).to_be_visible()
 
-    # --- 3. Hacking tab (Botnets + Exploit) & Description (Influence + Vice) ---
+    # --- 3. Abilities (seeded Augmentation), Hacking (Botnets + Exploit) & Description ---
     feat_card = sheet_card(authed_page, "Abilities, Hacking & Features")
+    feat_card.get_by_role("tab", name="Augmentation", exact=True).click()
+    expect(feat_card.locator(".q-expansion-item", has_text="Runners").first).to_be_visible()
     feat_card.get_by_role("tab", name="Hacking", exact=True).click()
     h_panel = feat_card.locator(".q-tab-panel", has_text="Add Hacking Resource").first
     expect(h_panel).to_be_visible()

@@ -107,6 +107,10 @@ def test_genefunk_2090_full_sheet_flow(
     u_dlg = active_dialog(authed_page)
     select_quasar_option(authed_page, u_dlg, "Filter by Upgrade Type", "Cybernetic")
     select_quasar_option(authed_page, u_dlg, "Choose upgrade", "Dermal Weave (Hexie)", filterable=True)
+    upg_ab_box = u_dlg.locator(".q-checkbox", has_text="Also add to Abilities (Upgrade)").first
+    expect(upg_ab_box).to_be_visible()
+    expect(upg_ab_box).to_have_attribute("aria-checked", "false")
+    upg_ab_box.click()
     u_dlg.get_by_role("button", name="Add").click()
     expect(u_dlg).to_be_hidden()
 
@@ -132,6 +136,8 @@ def test_genefunk_2090_full_sheet_flow(
 
     feat_card = sheet_card(authed_page, "Abilities, Hacking & Features")
     expect(feat_card).to_be_visible()
+    feat_card.get_by_role("tab", name="Upgrade", exact=True).click()
+    expect(feat_card.locator(".q-expansion-item", has_text="Dermal Weave (Hexie)").first).to_be_visible()
     feat_card.get_by_role("tab", name="Hacking", exact=True).click()
 
     h_panel = feat_card.locator(".q-tab-panel", has_text="Add Hacking Resource").first

@@ -1199,3 +1199,17 @@ def test_um5_optional_weapon_mastery_and_context_aware_magic_labels():
     assert get_builder(multi).build()["style_flags"]["magic_tab_label"] == "Magic & Hacking"
 
 
+def test_cyberpunk_scifi_ability_sources():
+    """Carbon, GeneFunk, UM5, and Voidrunner each expose their native cyber/aug ability source."""
+    for style, expected in (
+        (SheetStyle.CARBON, "Augmentation"),
+        (SheetStyle.GENEFUNK, "Upgrade"),
+        (SheetStyle.UM5, "Cybernetic"),
+        (SheetStyle.VOIDRUNNER, "Cyberware"),
+    ):
+        c = create_mock_character(style)
+        sources = get_builder(c).build()["style_flags"]["ability_sources"]
+        assert expected in sources
+
+
+

@@ -23,5 +23,19 @@ from app.builders.a5e import A5eBuilder
 
 
 class VoidrunnerBuilder(A5eBuilder):
-    """Voidrunner sheet builder. Inherits the A5e view model unchanged."""
-    pass
+    """Voidrunner sheet builder. Inherits the A5e view model and adds Cyberware ability source."""
+
+    def build_style_flags(self):
+        super().build_style_flags()
+        self.view_data["style_flags"]["ability_sources"] = [
+            "Class",
+            "Background",
+            "Heritage",
+            "Culture",
+            "Feat",
+            "Cyberware",
+            "Item",
+            "DM Gift",
+            "General",
+        ]
+        return self

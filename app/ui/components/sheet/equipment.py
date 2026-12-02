@@ -1171,22 +1171,37 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             _sync_weapon_ammo()
 
         # Stat-block seeding checkbox for Vehicle/Drone/Mount/Pet items, plus
-        # opt-in Abilities seeding for Cybernetic / SEED / Firewall items (UM5),
+        # opt-in Abilities seeding for:
+        #   - Upgrade/Augmentation rows (GeneFunk 2090 -> Upgrade, Carbon 2185 -> Augmentation)
+        #   - Cybernetic / SEED / Firewall items (UM5 -> Cybernetic)
+        #   - Cyberware items (Voidrunner -> Cyberware)
         # plus opt-in container group creation for bag/pack/case items.
         seed_ally_box = None
         seed_cyber_ability_box = None
         seed_container_box = None
-        supports_cyber_abilities = "Cybernetic" in (style_flags.get("ability_sources") or [])
-        if item_type == "item":
+        ability_sources = style_flags.get("ability_sources") or []
+        item_cyber_source: str | None = None
+        if item_type == "upgrade" and upgrade_noun in ability_sources:
+            item_cyber_source = upgrade_noun
+            seed_cyber_ability_box = ui.checkbox(
+                f"Also add to Abilities ({upgrade_noun})",
+                value=False,
+            ).classes('mt-1 text-xs text-indigo-300')
+        elif item_type == "item":
+            if "Cybernetic" in ability_sources:
+                item_cyber_source = "Cybernetic"
+            elif "Cyberware" in ability_sources:
+                item_cyber_source = "Cyberware"
+
             seed_ally_box = ui.checkbox(
                 "Also create stat block in Allies & Stat Blocks",
                 value=False,
             ).classes('mt-1 text-xs text-cyan-300')
             seed_ally_box.set_visibility(False)
 
-            if supports_cyber_abilities:
+            if item_cyber_source is not None:
                 seed_cyber_ability_box = ui.checkbox(
-                    "Also add to Abilities (Cybernetic)",
+                    f"Also add to Abilities ({item_cyber_source})",
                     value=False,
                 ).classes('mt-1 text-xs text-indigo-300')
                 seed_cyber_ability_box.set_visibility(False)
@@ -1221,8 +1236,9 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     seed_ally_box.set_value(False)
                     seed_ally_box.set_visibility(False)
 
-                if seed_cyber_ability_box is not None:
-                    is_cyber = (getattr(row, "type", None) or "").strip().lower().startswith("cybernetic")
+                if seed_cyber_ability_box is not None and item_cyber_source is not None:
+                    rtype_low = (getattr(row, "type", None) or "").strip().lower()
+                    is_cyber = rtype_low.startswith(item_cyber_source.lower())
                     seed_cyber_ability_box.set_value(False)
                     seed_cyber_ability_box.set_visibility(is_cyber)
 
@@ -1338,15 +1354,19 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                 updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
                 updates = {"inventory": updated}
                 if (
-                    item_type == "item"
+                    item_type in ("item", "upgrade")
+                    and item_cyber_source is not None
                     and seed_cyber_ability_box is not None
                     and seed_cyber_ability_box.visible
                     and seed_cyber_ability_box.value
                 ):
-                    ability_desc = (info["description"] or info["summary"] or "").strip()
+                    if item_type == "upgrade":
+                        ability_desc = (r.description or umeta["summary"] or "").strip()
+                    else:
+                        ability_desc = (info["description"] or info["summary"] or "").strip()
                     ability_entry = CharacterAbilityEntry(
                         name=r.name,
-                        source="Cybernetic",
+                        source=item_cyber_source,
                         description=ability_desc,
                     )
                     updates["abilities"] = [a.model_dump() for a in cs.abilities] + [ability_entry.model_dump()]

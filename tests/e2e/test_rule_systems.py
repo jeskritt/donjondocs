@@ -282,3 +282,38 @@ def test_um5_import_armoury_and_freediver_examples(
     seed_content = seed_exp.locator(".q-expansion-item__content").first
     expect(seed_content.locator("strong", has_text="Max Neural Implants:")).to_be_visible()
     assert "**" not in seed_content.inner_text()
+
+
+def test_voidrunner_cyberware_ability_seeding(
+    authed_page: Page, e2e_server: dict[str, str]
+) -> None:
+    """Voidrunner Equipment -> Items -> Add from Library offers opt-in
+    'Also add to Abilities (Cyberware)' for Cyberware items and renders Markdown."""
+    authed_page.goto(f"{e2e_server['base_url']}/sheet/new")
+    authed_page.locator(".q-card", has_text="Voidrunner").first.click()
+    dlg = active_dialog(authed_page)
+    fill_field(dlg, "Name", "Nova Vance")
+    dlg.get_by_role("button", name="Create").click()
+    expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+"))
+
+    eq_card = sheet_card(authed_page, "Equipment")
+    eq_card.get_by_role("tab", name="Items", exact=True).click()
+    i_panel = eq_card.locator(".q-tab-panel", has_text="No equipment carried.").first
+    expect(i_panel).to_be_visible()
+    i_panel.get_by_role("button", name="Add from Library").click()
+    lib_dlg = active_dialog(authed_page)
+    select_quasar_option(authed_page, lib_dlg, "Choose item", "Adhesion pads", filterable=True)
+    cw_box = lib_dlg.locator(".q-checkbox", has_text="Also add to Abilities (Cyberware)").first
+    expect(cw_box).to_be_visible()
+    expect(cw_box).to_have_attribute("aria-checked", "false")
+    cw_box.click()
+    click_and_wait_refresh(authed_page, lib_dlg.get_by_role("button", name="Add", exact=True))
+
+    expect(sheet_card(authed_page, "Equipment").get_by_text("Adhesion pads", exact=True)).to_be_visible()
+    feat_card = sheet_card(authed_page, "Abilities, Magic & Features")
+    feat_card.get_by_role("tab", name="Cyberware", exact=True).click()
+    cw_exp = feat_card.locator(".q-expansion-item", has_text="Adhesion pads").first
+    expect(cw_exp).to_be_visible()
+    cw_exp.locator(".q-expansion-item__container > .q-item").first.click()
+    cw_content = cw_exp.locator(".q-expansion-item__content").first
+    expect(cw_content.locator("em", has_text="Cyberware Note:")).to_be_visible()
