@@ -44,24 +44,179 @@
         "category": "General",
         "rating": 2,
         "attribute": "STR",
-        "alt_attributes": ["AGI"],
+        "alt_attributes": [
+          "AGI"
+        ],
         "specializations": [
-          {"name": "ranged defense", "attribute": "AGI", "bonus": 2}
+          {
+            "name": "ranged defense",
+            "attribute": "AGI",
+            "bonus": 2
+          }
         ]
       },
-      {"name": "Perception", "category": "General", "rating": 3, "attribute": "LOG", "alt_attributes": [], "specializations": [{"name": "Matrix", "attribute": "LOG", "bonus": 2}]},
-      {"name": "Piloting", "category": "General", "rating": 2, "attribute": "AGI", "alt_attributes": [], "specializations": [{"name": "bikes", "attribute": "AGI", "bonus": 2}]},
-      {"name": "Stealth", "category": "General", "rating": 2, "attribute": "AGI", "alt_attributes": ["LOG"], "specializations": [{"name": "Matrix sneaking", "attribute": "LOG", "bonus": 2}]},
-      {"name": "Survival", "category": "General", "rating": 1, "attribute": "LOG", "alt_attributes": ["CHA", "WIL"], "specializations": []},
-      {"name": "Close Combat", "category": "Fighting", "rating": 1, "attribute": "AGI", "alt_attributes": ["WIL"], "specializations": []},
-      {"name": "Ranged Weapons", "category": "Fighting", "rating": 4, "attribute": "AGI", "alt_attributes": [], "specializations": [{"name": "pistols", "attribute": "AGI", "bonus": 2}]},
-      {"name": "Cracking", "category": "Technical", "rating": 5, "attribute": "LOG", "alt_attributes": ["WIL"], "specializations": [{"name": "backdoor", "attribute": "LOG", "bonus": 2}, {"name": "cybercombat", "attribute": "WIL", "bonus": 2}]},
-      {"name": "Electronics", "category": "Technical", "rating": 4, "attribute": "LOG", "alt_attributes": [], "specializations": [{"name": "Matrix search", "attribute": "LOG", "bonus": 2}]},
-      {"name": "Engineering", "category": "Technical", "rating": 2, "attribute": "LOG", "alt_attributes": [], "specializations": []},
-      {"name": "Influence", "category": "Social", "rating": 1, "attribute": "CHA", "alt_attributes": [], "specializations": []},
-      {"name": "Network", "category": "Social", "rating": 2, "attribute": "CHA", "alt_attributes": [], "specializations": [{"name": "Matrix", "attribute": "CHA", "bonus": 2}]},
-      {"name": "Conjuring", "category": "Magic", "rating": 0, "attribute": "LOG", "alt_attributes": ["CHA"], "specializations": []},
-      {"name": "Sorcery", "category": "Magic", "rating": 0, "attribute": "WIL", "alt_attributes": [], "specializations": []}
+      {
+        "name": "Perception",
+        "category": "General",
+        "rating": 3,
+        "attribute": "LOG",
+        "alt_attributes": [],
+        "specializations": [
+          {
+            "name": "Matrix",
+            "attribute": "LOG",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Piloting",
+        "category": "General",
+        "rating": 2,
+        "attribute": "AGI",
+        "alt_attributes": [],
+        "specializations": [
+          {
+            "name": "bikes",
+            "attribute": "AGI",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Stealth",
+        "category": "General",
+        "rating": 2,
+        "attribute": "AGI",
+        "alt_attributes": [
+          "LOG"
+        ],
+        "specializations": [
+          {
+            "name": "Matrix sneaking",
+            "attribute": "LOG",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Survival",
+        "category": "General",
+        "rating": 1,
+        "attribute": "LOG",
+        "alt_attributes": [
+          "CHA",
+          "WIL"
+        ],
+        "specializations": []
+      },
+      {
+        "name": "Close Combat",
+        "category": "Fighting",
+        "rating": 1,
+        "attribute": "AGI",
+        "alt_attributes": [
+          "WIL"
+        ],
+        "specializations": []
+      },
+      {
+        "name": "Ranged Weapons",
+        "category": "Fighting",
+        "rating": 4,
+        "attribute": "AGI",
+        "alt_attributes": [],
+        "specializations": [
+          {
+            "name": "pistols",
+            "attribute": "AGI",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Cracking",
+        "category": "Technical",
+        "rating": 5,
+        "attribute": "LOG",
+        "alt_attributes": [
+          "WIL"
+        ],
+        "specializations": [
+          {
+            "name": "backdoor",
+            "attribute": "LOG",
+            "bonus": 2
+          },
+          {
+            "name": "cybercombat",
+            "attribute": "WIL",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Electronics",
+        "category": "Technical",
+        "rating": 4,
+        "attribute": "LOG",
+        "alt_attributes": [],
+        "specializations": [
+          {
+            "name": "Matrix search",
+            "attribute": "LOG",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Engineering",
+        "category": "Technical",
+        "rating": 2,
+        "attribute": "LOG",
+        "alt_attributes": [],
+        "specializations": []
+      },
+      {
+        "name": "Influence",
+        "category": "Social",
+        "rating": 1,
+        "attribute": "CHA",
+        "alt_attributes": [],
+        "specializations": []
+      },
+      {
+        "name": "Network",
+        "category": "Social",
+        "rating": 2,
+        "attribute": "CHA",
+        "alt_attributes": [],
+        "specializations": [
+          {
+            "name": "Matrix",
+            "attribute": "CHA",
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "name": "Conjuring",
+        "category": "Magic",
+        "rating": 0,
+        "attribute": "LOG",
+        "alt_attributes": [
+          "CHA"
+        ],
+        "specializations": []
+      },
+      {
+        "name": "Sorcery",
+        "category": "Magic",
+        "rating": 0,
+        "attribute": "WIL",
+        "alt_attributes": [],
+        "specializations": []
+      }
     ],
     "shadow_amps": [
       {
@@ -81,8 +236,18 @@
         "rating": 5,
         "essence_cost": 1.0,
         "effects": [
-          {"kind": "unarmed_dv_bonus", "target": "unarmed", "value": 1, "note": "Unarmed DV +1"},
-          {"kind": "light_wound_box", "target": "light", "value": 1, "note": "+1 Light wound box"}
+          {
+            "kind": "unarmed_dv_bonus",
+            "target": "unarmed",
+            "value": 1,
+            "note": "Unarmed DV +1"
+          },
+          {
+            "kind": "light_wound_box",
+            "target": "light",
+            "value": 1,
+            "note": "+1 Light wound box"
+          }
         ],
         "body_md": "Metallic skeletal reinforcement granting Unarmed DV +1 and +1 Light wound box.",
         "is_custom": false
@@ -94,7 +259,12 @@
         "rating": 11,
         "essence_cost": 0.0,
         "effects": [
-          {"kind": "rr_skill", "target": "Cracking", "value": 1, "note": "RR 1 Cracking"}
+          {
+            "kind": "rr_skill",
+            "target": "Cracking",
+            "value": 1,
+            "note": "RR 1 Cracking"
+          }
         ],
         "body_md": "### MCT 360 *(Cyberdeck — Rating 11, 55,000¥)*\n| Attack | Firewall | Light | Serious | Incap. |\n|:---:|:---:|:---:|:---:|:---:|\n| 3 | 3 | 3 | 6 | 9 |\n\n**Matrix Damage Monitor:** `[ ]` `[ ]` Light · `[ ]` Serious · `[ ]` Incap.  \n**Effects:** RR 1 on Cracking Tests  \n**Custom Notes:** Matte-black gauntlet chassis with retractable fiber-optic tap.",
         "is_custom": true
@@ -112,27 +282,136 @@
       }
     ],
     "weapons": [
-      {"id": "w-unarmed", "name": "Unarmed", "weapon_type": "Unarmed", "dv": "STR", "range_close": "OK", "range_short": "—", "range_medium": "—", "range_long": "—", "skill": "Close Combat", "specialization": "unarmed", "notes": "", "is_custom": false},
-      {"id": "w-pistol", "name": "Browning Ultra Power", "weapon_type": "Weapon", "dv": "5", "range_close": "OK", "range_short": "OK", "range_medium": "Dis.", "range_long": "—", "skill": "Ranged Weapons", "specialization": "pistols", "notes": "Heavy pistol", "is_custom": false}
+      {
+        "id": "w-unarmed",
+        "name": "Unarmed",
+        "weapon_type": "Unarmed",
+        "dv": "STR",
+        "range_close": "OK",
+        "range_short": "—",
+        "range_medium": "—",
+        "range_long": "—",
+        "skill": "Close Combat",
+        "specialization": "unarmed",
+        "notes": "",
+        "is_custom": false,
+        "quantity": 1
+      },
+      {
+        "id": "w-pistol",
+        "name": "Browning Ultra Power",
+        "weapon_type": "Weapon",
+        "dv": "5",
+        "range_close": "OK",
+        "range_short": "OK",
+        "range_medium": "Dis.",
+        "range_long": "—",
+        "skill": "Ranged Weapons",
+        "specialization": "pistols",
+        "notes": "Heavy pistol",
+        "is_custom": false,
+        "quantity": 1,
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 10,
+          "capacity": 10,
+          "linked_item_id": "kestrel-clip-hp",
+          "reload_consumes": "magazine",
+          "label": "Clip"
+        }
+      }
     ],
     "spells": [],
     "armor": [
-      {"id": "a-vest", "name": "Kevlar Vest", "rating": 3, "slot": "main", "notes": "Standard runner light armor", "is_custom": false},
-      {"id": "a-clothes", "name": "Armored Clothes", "rating": 1, "slot": "alternate", "notes": "Discreet club/corp wear", "is_custom": false}
+      {
+        "id": "a-vest",
+        "name": "Kevlar Vest",
+        "rating": 3,
+        "slot": "main",
+        "notes": "Standard runner light armor",
+        "is_custom": false
+      },
+      {
+        "id": "a-clothes",
+        "name": "Armored Clothes",
+        "rating": 1,
+        "slot": "alternate",
+        "notes": "Discreet club/corp wear",
+        "is_custom": false
+      }
     ],
     "equipment": [
-      {"id": "e-sin", "name": "Fake SIN & Licenses", "category": "Identity", "cost": 2500, "notes": "Registered as 'Marcus Vance, Network Contractor'", "is_custom": true},
-      {"id": "e-commlink", "name": "Commlink", "category": "Electronics", "cost": 2500, "notes": "Burner AR unit", "is_custom": false},
-      {"id": "e-medkit", "name": "Medkit", "category": "Medical", "cost": 2500, "notes": "1 Edge -> Advantage on First Aid", "is_custom": false}
+      {
+        "id": "e-sin",
+        "name": "Fake SIN & Licenses",
+        "category": "Identity",
+        "cost": 2500,
+        "notes": "Registered as 'Marcus Vance, Network Contractor'",
+        "is_custom": true,
+        "quantity": 1,
+        "container_id": "kestrel-ids"
+      },
+      {
+        "id": "e-commlink",
+        "name": "Commlink",
+        "category": "Electronics",
+        "cost": 2500,
+        "notes": "Burner AR unit",
+        "is_custom": false,
+        "quantity": 1,
+        "container_id": "kestrel-bag"
+      },
+      {
+        "id": "e-medkit",
+        "name": "Medkit",
+        "category": "Medical",
+        "cost": 2500,
+        "notes": "1 Edge -> Advantage on First Aid",
+        "is_custom": false,
+        "quantity": 1,
+        "container_id": "kestrel-bag"
+      },
+      {
+        "id": "kestrel-clip-hp",
+        "name": "Heavy Pistol Clip",
+        "category": "Ammo",
+        "cost": 0,
+        "quantity": 3,
+        "container_id": "kestrel-bag",
+        "notes": "Spare 10-round clips for Browning Ultra Power.",
+        "is_custom": true
+      }
     ],
     "wounds": {
-      "light": [false, false, false],
-      "serious": [false],
+      "light": [
+        false,
+        false,
+        false
+      ],
+      "serious": [
+        false
+      ],
       "incapacitated": false,
       "stim_patch_active": false
     },
     "nuyen": 5000,
-    "bio": "Former dockside security technician turned freelance combat decker operating out of Tacoma."
+    "bio": "Former dockside security technician turned freelance combat decker operating out of Tacoma.",
+    "inventory_containers": [
+      {
+        "id": "kestrel-bag",
+        "name": "Runner Go-Bag",
+        "kind": "container",
+        "notes": "Field electronics, medkit & spare clips",
+        "carried": true
+      },
+      {
+        "id": "kestrel-ids",
+        "name": "IDs & Credentials",
+        "kind": "category",
+        "notes": "Burner SINs & licenses",
+        "carried": true
+      }
+    ]
   },
   "allies": [
     {

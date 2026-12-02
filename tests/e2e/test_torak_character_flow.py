@@ -289,7 +289,7 @@ def _customize_abilities_and_verify_expand_collapse(page: Page) -> None:
     select_quasar_option(page, dlg, "Source", "Heritage")
     fill_field(
         dlg,
-        "Description",
+        "Description (Markdown)",
         "On a short rest I can drink the blood from a corpse and regain hit dice.",
     )
     set_checkbox(dlg, "Track uses", True)
@@ -305,7 +305,7 @@ def _customize_abilities_and_verify_expand_collapse(page: Page) -> None:
     select_quasar_option(page, dlg, "Source", "Class")
     fill_field(
         dlg,
-        "Description",
+        "Description (Markdown)",
         "Activate 2 stances in a single Bonus Action without spending exertion.",
     )
     set_checkbox(dlg, "Track uses", True)

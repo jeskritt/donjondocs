@@ -222,7 +222,7 @@
         "attribute": "WIS",
         "proficiency": 0,
         "misc": 0,
-        "example_uses": "Discern a person\u2019s mood and intentions.",
+        "example_uses": "Discern a person’s mood and intentions.",
         "notes": "Adv violence / hostility"
       },
       {
@@ -262,7 +262,7 @@
         "attribute": "WIS",
         "proficiency": 0,
         "misc": 0,
-        "example_uses": "Using a combination of senses, notice something that\u2019s easy to miss.",
+        "example_uses": "Using a combination of senses, notice something that’s easy to miss.",
         "notes": "+5 Passive Perception"
       },
       {
@@ -318,7 +318,7 @@
       {
         "name": "Darkvision 60' (+30')",
         "source": "Heritage",
-        "description": "Your cursed anatomy grants you superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can\u2019t discern color in darkness, only shades of gray.",
+        "description": "Your cursed anatomy grants you superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray.",
         "sub_abilities": [],
         "tracker": null
       },
@@ -408,7 +408,7 @@
       {
         "name": "Blessing of Boreas: Winter Magic",
         "source": "DM Gift",
-        "description": "You know the Ray of Frost cantrip. Choose either the Armor of Agathys or Ice Knife spell. You always have that spell prepared. You can cast the spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast this spell using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat\u2019s spells (choose when you select this feat).",
+        "description": "You know the Ray of Frost cantrip. Choose either the Armor of Agathys or Ice Knife spell. You always have that spell prepared. You can cast the spell once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast this spell using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).",
         "sub_abilities": [],
         "tracker": null
       },
@@ -422,7 +422,7 @@
       {
         "name": "Walking Corpse",
         "source": "Heritage",
-        "description": "Your creature type is both Humanoid and Undead. You do not need to breathe. When a creature would deal you necrotic damage, at their option they can heal you for that amount instead. Once you have been healed this way, you can\u2019t be again until you finish a long rest.",
+        "description": "Your creature type is both Humanoid and Undead. You do not need to breathe. When a creature would deal you necrotic damage, at their option they can heal you for that amount instead. Once you have been healed this way, you can’t be again until you finish a long rest.",
         "sub_abilities": [],
         "tracker": {
           "name": "",
@@ -455,7 +455,7 @@
       {
         "name": "Newblood",
         "source": "Feat",
-        "description": "You have been corrupted with vampirism from exposure to dark forces that unlocked an ancient and unknown power within your blood, or because a vampire has bitten you. In either case your affliction makes you more than mortal, and yet somehow less.\n\nYou gain resistance to necrotic damage (or if you already have it, immunity to necrotic damage) and darkvision to a range of 30 feet (or if you already have it, the range of your darkvision increases by 30 feet). You also gain a bite natural weapon and the Charming Gaze feature.\n\nBite. You gain a bite natural weapon you are proficient with. You are only able to bite grappled , incapacitated , restrained , or willing creatures. On a hit your bite deals piercing damage equal to 1d6 plus your Strength modifier or Dexterity modifier (whichever is highest). You can use Dexterity instead of Strength for the attack rolls of your bite. In addition, once per turn you can choose for your bite to also deal 1d6 necrotic damage \u00d7 your proficiency bonus. You regain hit points equal to the amount of necrotic damage dealt to your target. This necrotic damage can only be increased by a critical hit. \n\nCharming Gaze. You magically target a creature within 30 feet, forcing it to make a Wisdom saving throw (DC 8 + your proficiency bonus + your Charisma modifier). On a failure, the target is charmed by you for a number of hours equal to your proficiency bonus. While charmed it regards you as a trusted friend and is a willing target for your bite. The target repeats the saving throw each time it takes damage, ending the effect on itself on a success. If the target\u2019s saving throw is successful or the effect ends for it, it is immune to your charm for 24 hours. Once you have used this feature, you can\u2019t do so again until you finish a long rest.\n\nThis dark gift comes with a price however, making you averse to sunlight. You have disadvantage on attack rolls and on Perception checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight. In addition, you cannot use your Charming Gaze while you are in direct sunlight.",
+        "description": "You have been corrupted with vampirism from exposure to dark forces that unlocked an ancient and unknown power within your blood, or because a vampire has bitten you. In either case your affliction makes you more than mortal, and yet somehow less.\n\nYou gain resistance to necrotic damage (or if you already have it, immunity to necrotic damage) and darkvision to a range of 30 feet (or if you already have it, the range of your darkvision increases by 30 feet). You also gain a bite natural weapon and the Charming Gaze feature.\n\nBite. You gain a bite natural weapon you are proficient with. You are only able to bite grappled , incapacitated , restrained , or willing creatures. On a hit your bite deals piercing damage equal to 1d6 plus your Strength modifier or Dexterity modifier (whichever is highest). You can use Dexterity instead of Strength for the attack rolls of your bite. In addition, once per turn you can choose for your bite to also deal 1d6 necrotic damage × your proficiency bonus. You regain hit points equal to the amount of necrotic damage dealt to your target. This necrotic damage can only be increased by a critical hit. \n\nCharming Gaze. You magically target a creature within 30 feet, forcing it to make a Wisdom saving throw (DC 8 + your proficiency bonus + your Charisma modifier). On a failure, the target is charmed by you for a number of hours equal to your proficiency bonus. While charmed it regards you as a trusted friend and is a willing target for your bite. The target repeats the saving throw each time it takes damage, ending the effect on itself on a success. If the target’s saving throw is successful or the effect ends for it, it is immune to your charm for 24 hours. Once you have used this feature, you can’t do so again until you finish a long rest.\n\nThis dark gift comes with a price however, making you averse to sunlight. You have disadvantage on attack rolls and on Perception checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight. In addition, you cannot use your Charming Gaze while you are in direct sunlight.",
         "sub_abilities": [],
         "tracker": null
       },
@@ -549,7 +549,8 @@
         "weight": null,
         "value": "10 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-1"
       },
       {
         "item_type": "weapon",
@@ -568,7 +569,8 @@
         "weight": "3 lbs.",
         "value": "20 gp",
         "item_notes": "Defensive (medium), magic",
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-2"
       },
       {
         "item_type": "item",
@@ -587,7 +589,9 @@
         "weight": "7 lb.",
         "value": "1 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-3",
+        "container_id": "torak-camp"
       },
       {
         "item_type": "item",
@@ -606,7 +610,9 @@
         "weight": "8 lb.",
         "value": "50 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-4",
+        "container_id": "torak-backpack"
       },
       {
         "item_type": "item",
@@ -625,7 +631,9 @@
         "weight": "4 lb.",
         "value": "2 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-5",
+        "container_id": "torak-backpack"
       },
       {
         "item_type": "item",
@@ -644,7 +652,8 @@
         "weight": "-",
         "value": "25 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-6"
       },
       {
         "item_type": "item",
@@ -663,7 +672,9 @@
         "weight": "1 lb.",
         "value": "25 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-7",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "item",
@@ -682,7 +693,9 @@
         "weight": "",
         "value": "",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-8",
+        "container_id": "torak-backpack"
       },
       {
         "item_type": "item",
@@ -701,7 +714,9 @@
         "weight": "5 lb.",
         "value": "2 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-9",
+        "container_id": "torak-backpack"
       },
       {
         "item_type": "item",
@@ -720,7 +735,8 @@
         "weight": "",
         "value": "",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-10"
       },
       {
         "item_type": "item",
@@ -739,7 +755,9 @@
         "weight": "1 lb.",
         "value": "2 sp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-11",
+        "container_id": "torak-camp"
       },
       {
         "item_type": "item",
@@ -758,7 +776,9 @@
         "weight": "1 lb.",
         "value": "5 sp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-12",
+        "container_id": "torak-camp"
       },
       {
         "item_type": "item",
@@ -777,7 +797,9 @@
         "weight": "1 lb.",
         "value": "1 cp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-13",
+        "container_id": "torak-camp"
       },
       {
         "item_type": "item",
@@ -796,7 +818,9 @@
         "weight": "10 lb.",
         "value": "1 gp",
         "item_notes": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-14",
+        "container_id": "torak-camp"
       },
       {
         "item_type": "item",
@@ -804,7 +828,7 @@
         "quantity": 1,
         "equipped": false,
         "attuned": false,
-        "notes": "**Crafting Components:** Giant body part, vial of mimic essence\n\nAfter you drink this potion, for the next hour your Strength score increases to match the giant whose parts were used to create it. The potion has no effect if your Strength is equal to or greater than the giant\u2019s Strength score.\n\n| Giant |\tStrength Score\t| Rarity | \tCost | \tAppearance |\n|--|--|--|--|--|\n| Hill giant | 20 | Uncommon\t| 300 gp  | Muddy, gray\n| Frost giant | 22 |\tRare\t | 800 gp  | Transparent, viscous\n| Stone giant | 23 |\tRare | 800 gp  | Silver, shimmering\n| Fire giant | 25 | Rare | 2,000 gp | Orange, volatile\n| Cloud giant | 27 | Very rare | 5,000 gp | Opaque white\n| Storm giant | 29 | Legendary | 52,500 gp | Swirling black",
+        "notes": "**Crafting Components:** Giant body part, vial of mimic essence\n\nAfter you drink this potion, for the next hour your Strength score increases to match the giant whose parts were used to create it. The potion has no effect if your Strength is equal to or greater than the giant’s Strength score.\n\n| Giant |\tStrength Score\t| Rarity | \tCost | \tAppearance |\n|--|--|--|--|--|\n| Hill giant | 20 | Uncommon\t| 300 gp  | Muddy, gray\n| Frost giant | 22 |\tRare\t | 800 gp  | Transparent, viscous\n| Stone giant | 23 |\tRare | 800 gp  | Silver, shimmering\n| Fire giant | 25 | Rare | 2,000 gp | Orange, volatile\n| Cloud giant | 27 | Very rare | 5,000 gp | Opaque white\n| Storm giant | 29 | Legendary | 52,500 gp | Swirling black",
         "damage": null,
         "damage_type": null,
         "weapon_range": null,
@@ -815,7 +839,9 @@
         "weight": null,
         "value": "300 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-15",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "item",
@@ -834,7 +860,9 @@
         "weight": null,
         "value": "550 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-16",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "item",
@@ -853,7 +881,9 @@
         "weight": "0.5 lb.",
         "value": "50 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-17",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "item",
@@ -872,7 +902,9 @@
         "weight": "0.5 lb.",
         "value": "150 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-18",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "armor",
@@ -891,7 +923,8 @@
         "weight": "",
         "value": "750 gp",
         "item_notes": "Low-maintenance (expertise die)",
-        "is_custom": false
+        "is_custom": false,
+        "id": "torak-inv-19"
       },
       {
         "item_type": "item",
@@ -899,7 +932,7 @@
         "quantity": 2,
         "equipped": false,
         "attuned": false,
-        "notes": "This sticky, adhesive fluid ignites when exposed to air. You can use an action to throw this flask up to 20 feet where it shatters on impact. Make a ranged weapon attack against a creature or object, treating the alchemist\u2019s fire as an improvised weapon. On a hit, the target takes 1d6 ongoing fire damage. This damage persists for 1 minute. A creature can end all ongoing damage being dealt by alchemist\u2019s fires by using its action to either make a DC 14 Dexterity check to extinguish the flames or by dousing the target with at least 1 gallon of water.",
+        "notes": "This sticky, adhesive fluid ignites when exposed to air. You can use an action to throw this flask up to 20 feet where it shatters on impact. Make a ranged weapon attack against a creature or object, treating the alchemist’s fire as an improvised weapon. On a hit, the target takes 1d6 ongoing fire damage. This damage persists for 1 minute. A creature can end all ongoing damage being dealt by alchemist’s fires by using its action to either make a DC 14 Dexterity check to extinguish the flames or by dousing the target with at least 1 gallon of water.",
         "damage": null,
         "damage_type": null,
         "weapon_range": null,
@@ -910,7 +943,9 @@
         "weight": "1 lb.",
         "value": "35 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-20",
+        "container_id": "torak-consumables"
       },
       {
         "item_type": "item",
@@ -929,7 +964,9 @@
         "weight": "1 lb.",
         "value": "25 gp",
         "item_notes": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "torak-inv-21",
+        "container_id": "torak-consumables"
       }
     ],
     "currency": {
@@ -1075,7 +1112,7 @@
         "name": "Pestilence",
         "level": 0,
         "school": "",
-        "description": "A swarm of insects fills the area. Creatures that begin their turn within the spell\u2019s area or who enter the area for the first time on their turn must make a Constitution saving throw or take 1d4 piercing damage. The pests also ravage any unattended organic material within their radius, such as plant, wood, or fabric.\n\nThis spell\u2019s damage increases by 1d4 when you reach 5th level (2d4), 10th level (3d4), and 15th level (4d4).",
+        "description": "A swarm of insects fills the area. Creatures that begin their turn within the spell’s area or who enter the area for the first time on their turn must make a Constitution saving throw or take 1d4 piercing damage. The pests also ravage any unattended organic material within their radius, such as plant, wood, or fabric.\n\nThis spell’s damage increases by 1d4 when you reach 5th level (2d4), 10th level (3d4), and 15th level (4d4).",
         "casting_time": "1 A",
         "duration": "1 minute",
         "spell_range": "60 ft (10 ft Sphere)",
@@ -1114,7 +1151,7 @@
         "name": "Fog Cloud",
         "level": 1,
         "school": "",
-        "description": "You create a heavily obscured area of fog. The fog spreads around corners and can be dispersed by a moderate wind (at least 10 miles per hour).\n\nCast at Higher Levels\nThe spell\u2019s radius increases by 20 feet for each slot level above 1st.",
+        "description": "You create a heavily obscured area of fog. The fog spreads around corners and can be dispersed by a moderate wind (at least 10 miles per hour).\n\nCast at Higher Levels\nThe spell’s radius increases by 20 feet for each slot level above 1st.",
         "casting_time": "1 A",
         "duration": "1 hour",
         "spell_range": "120 ft (20 ft Sphere)",
@@ -1127,7 +1164,7 @@
         "name": "Inflict Wounds",
         "level": 1,
         "school": "",
-        "description": "You impart fell energies that suck away the target\u2019s life force, making a melee spell attack that deals 3d10 necrotic damage.\n\nCast at Higher Levels\nThe damage increases by 1d10 for each slot level above 1st.",
+        "description": "You impart fell energies that suck away the target’s life force, making a melee spell attack that deals 3d10 necrotic damage.\n\nCast at Higher Levels\nThe damage increases by 1d10 for each slot level above 1st.",
         "casting_time": "1 A",
         "duration": "Instant",
         "spell_range": "Touch",
@@ -1192,7 +1229,7 @@
         "name": "Ray of Frost",
         "level": 0,
         "school": "",
-        "description": "An icy beam shoots from your outstretched fingers. Make a ranged spell attack . On a hit, you deal 1d8 cold damage and reduce the target\u2019s Speed by 10 feet until the start of your next turn.\n\nThis spell\u2019s damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+        "description": "An icy beam shoots from your outstretched fingers. Make a ranged spell attack . On a hit, you deal 1d8 cold damage and reduce the target’s Speed by 10 feet until the start of your next turn.\n\nThis spell’s damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
         "casting_time": "1 A",
         "duration": "Instant",
         "spell_range": "60 ft",
@@ -1205,7 +1242,7 @@
         "name": "Calculated Retribution",
         "level": 1,
         "school": "",
-        "description": "1st-level (AbjurationForceLawWeaponry)\nComponents:VSM (executioner\u2019s hood)\n\nYou surround yourself with a dampening magical field and collect the energy of a foe\u2019s attack to use against them. When you take damage from a weapon attack, you can end the spell to halve the attack\u2019s damage against you, gaining a retribution charge that lasts until the end of your next turn. By expending the retribution charge when you hit with a melee attack, you deal an additional 2d10 force damage.\n\nCast at Higher Levels\nYou may use your reaction to halve the damage of an attack against you up to a number of times equal to the level of the spell slot used, gaining a retribution charge each time that lasts until 1 round after the spell ends. You must still make Constitution saving throws to maintain your concentration on this spell, but you do so with advantage , or if you already have advantage, you automatically succeed.",
+        "description": "1st-level (AbjurationForceLawWeaponry)\nComponents:VSM (executioner’s hood)\n\nYou surround yourself with a dampening magical field and collect the energy of a foe’s attack to use against them. When you take damage from a weapon attack, you can end the spell to halve the attack’s damage against you, gaining a retribution charge that lasts until the end of your next turn. By expending the retribution charge when you hit with a melee attack, you deal an additional 2d10 force damage.\n\nCast at Higher Levels\nYou may use your reaction to halve the damage of an attack against you up to a number of times equal to the level of the spell slot used, gaining a retribution charge each time that lasts until 1 round after the spell ends. You must still make Constitution saving throws to maintain your concentration on this spell, but you do so with advantage , or if you already have advantage, you automatically succeed.",
         "casting_time": "A",
         "duration": "1 Minute",
         "spell_range": "Self",
@@ -1218,7 +1255,7 @@
         "name": "Acid Arrow",
         "level": 2,
         "school": "",
-        "description": "**Target:** Creature or object  \n**Components:** VSM (flint arrowhead)\n\nA jet of acid streaks towards the target like a hissing, green arrow. Make a ranged spell attack . On a hit the target takes 4d4 acid damage and 2d4 ongoing acid damage for 1 round. On a miss the target takes half damage.\n\n**Cast at Higher Levels**\nIncrease this spell\u2019s initial and ongoing damage by 1d4 per slot level above 2nd.",
+        "description": "**Target:** Creature or object  \n**Components:** VSM (flint arrowhead)\n\nA jet of acid streaks towards the target like a hissing, green arrow. Make a ranged spell attack . On a hit the target takes 4d4 acid damage and 2d4 ongoing acid damage for 1 round. On a miss the target takes half damage.\n\n**Cast at Higher Levels**\nIncrease this spell’s initial and ongoing damage by 1d4 per slot level above 2nd.",
         "casting_time": "1A",
         "duration": "Instantaneous",
         "spell_range": "120'",
@@ -1230,7 +1267,30 @@
     ],
     "death_save_successes": 0,
     "death_save_failures": 0,
-    "vigor_enabled": false
+    "vigor_enabled": false,
+    "inventory_containers": [
+      {
+        "id": "torak-backpack",
+        "name": "Backpack",
+        "kind": "container",
+        "notes": "Standard adventuring pack",
+        "carried": true
+      },
+      {
+        "id": "torak-camp",
+        "name": "Camping Gear",
+        "kind": "category",
+        "notes": "Light, shelter & travel supplies",
+        "carried": true
+      },
+      {
+        "id": "torak-consumables",
+        "name": "Consumables",
+        "kind": "category",
+        "notes": "Potions, flasks & alchemical vials",
+        "carried": true
+      }
+    ]
   },
   "allies": [
     {

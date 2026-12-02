@@ -87,45 +87,236 @@
     "resistances": "",
     "immunities": "",
     "vulnerabilities": "",
-    "str_score": { "base": 8, "racial": 0, "level": 0, "misc": 0 },
-    "dex_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "int_score": { "base": 15, "racial": 1, "level": 2, "misc": 0 },
-    "wis_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "cha_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
-    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "str_score": {
+      "base": 8,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "dex_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "con_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "int_score": {
+      "base": 15,
+      "racial": 1,
+      "level": 2,
+      "misc": 0
+    },
+    "wis_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "cha_score": {
+      "base": 12,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "vig_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
     "vigor_enabled": false,
     "saving_throws": [
-      { "attribute": "STR", "proficiency": 0, "misc": 0 },
-      { "attribute": "DEX", "proficiency": 0, "misc": 2 },
-      { "attribute": "CON", "proficiency": 0, "misc": 0 },
-      { "attribute": "INT", "proficiency": 2, "misc": 0 },
-      { "attribute": "WIS", "proficiency": 2, "misc": 0 },
-      { "attribute": "CHA", "proficiency": 0, "misc": 0 }
+      {
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 2
+      },
+      {
+        "attribute": "CON",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0
+      }
     ],
     "skills": [
-      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Animal Handling", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Arcana", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Athletics", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Computer Use", "attribute": "INT", "proficiency": 3, "misc": 0, "notes": "Expertise (Skill Program) | Passive CU 20" },
-      { "name": "Deception", "attribute": "CHA", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Demolitions", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Engineering", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Drone & SEED diagnostics" },
-      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Insight", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Intimidation", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Investigation", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Medicine", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Nature", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Perception", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Performance", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Persuasion", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Sciences", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Survival", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null }
+      {
+        "name": "Acrobatics",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Animal Handling",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Arcana",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Athletics",
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Computer Use",
+        "attribute": "INT",
+        "proficiency": 3,
+        "misc": 0,
+        "notes": "Expertise (Skill Program) | Passive CU 20"
+      },
+      {
+        "name": "Deception",
+        "attribute": "CHA",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Demolitions",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Engineering",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Drone & SEED diagnostics"
+      },
+      {
+        "name": "History",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Insight",
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Intimidation",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Investigation",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Medicine",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Nature",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Perception",
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Performance",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Persuasion",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Religion",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Sciences",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Sleight of Hand",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Stealth",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Survival",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      }
     ],
     "abilities": [
       {
@@ -154,7 +345,12 @@
         "source": "Cybernetic",
         "description": "Bonus action: crash your Cipher Plus firewall for 1 minute to gain +3 to your next dive attack roll or saving throw DC (2/Long Rest).",
         "sub_abilities": [],
-        "tracker": { "name": "", "current": 2, "maximum": 2, "reset_on": "long" }
+        "tracker": {
+          "name": "",
+          "current": 2,
+          "maximum": 2,
+          "reset_on": "long"
+        }
       }
     ],
     "actions": [
@@ -203,8 +399,16 @@
         "attribute": "INT",
         "spell_attack_misc": 1,
         "spell_dc_misc": 1,
-        "current": [4, 3, 2],
-        "maximum": [4, 3, 2],
+        "current": [
+          4,
+          3,
+          2
+        ],
+        "maximum": [
+          4,
+          3,
+          2
+        ],
         "extra_resource": null,
         "dark": null
       }
@@ -364,7 +568,16 @@
         "value": "$500",
         "item_notes": "TL2 Light, Mag+ (15 rounds), Mod(S/U) | Mastery: Slow",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-1",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 15,
+          "capacity": 15,
+          "linked_item_id": null,
+          "reload_consumes": "magazine",
+          "label": "9mm"
+        }
       },
       {
         "item_type": "armor",
@@ -381,7 +594,8 @@
         "value": "—",
         "item_notes": "TL4 Light | Sealed survival suit",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-2"
       },
       {
         "item_type": "item",
@@ -394,7 +608,9 @@
         "value": "$4,000",
         "item_notes": "Cybernetic (SEED) | 5 Implants, 10 Programs, +1 Dive/DC",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-3",
+        "container_id": "nadia-neural"
       },
       {
         "item_type": "item",
@@ -407,7 +623,9 @@
         "value": "$1,500",
         "item_notes": "Cybernetic (Firewall) | Crash +3 Dive/DC (2/LR)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-4",
+        "container_id": "nadia-neural"
       },
       {
         "item_type": "item",
@@ -420,7 +638,9 @@
         "value": "$3,000",
         "item_notes": "Cybernetic (Neural Implant) | +2 Init, +2 Dex saves",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-5",
+        "container_id": "nadia-neural"
       },
       {
         "item_type": "item",
@@ -433,7 +653,9 @@
         "value": "$2,000",
         "item_notes": "Cybernetic (Neural Implant) | Expertise: Computer Use",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-6",
+        "container_id": "nadia-neural"
       },
       {
         "item_type": "item",
@@ -446,7 +668,9 @@
         "value": "$200",
         "item_notes": "24h memory backup + 10 inactive program slots",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-7",
+        "container_id": "nadia-neural"
       },
       {
         "item_type": "item",
@@ -459,7 +683,9 @@
         "value": "$100",
         "item_notes": "Portable terminal interface",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-8",
+        "container_id": "nadia-kit"
       },
       {
         "item_type": "item",
@@ -472,7 +698,9 @@
         "value": "$150",
         "item_notes": "Pocket comms & terminal",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-9",
+        "container_id": "nadia-kit"
       },
       {
         "item_type": "item",
@@ -485,7 +713,9 @@
         "value": "$5,000",
         "item_notes": "Clothing (TL4) | Optical/thermal stealth",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-10",
+        "container_id": "nadia-kit"
       },
       {
         "item_type": "item",
@@ -498,7 +728,9 @@
         "value": "$300",
         "item_notes": "Communications (TL3)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "nadia-inv-11",
+        "container_id": "nadia-kit"
       }
     ],
     "currency": {
@@ -521,7 +753,23 @@
     "skin": "Light",
     "alignment": "Chaotic Good",
     "title": "Freediver / White-Hat Intrusion Specialist",
-    "deity": ""
+    "deity": "",
+    "inventory_containers": [
+      {
+        "id": "nadia-neural",
+        "name": "Neural & Hacking Rig",
+        "kind": "category",
+        "notes": "Installed SEED, Firewall & Diveware",
+        "carried": true
+      },
+      {
+        "id": "nadia-kit",
+        "name": "Field Kit",
+        "kind": "container",
+        "notes": "Messenger bag & recon gear",
+        "carried": true
+      }
+    ]
   },
   "allies": [
     {

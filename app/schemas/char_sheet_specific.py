@@ -12,11 +12,15 @@ character sheet, but rather a collection of fields that can be used to create
 character sheets.
 """
 
+import uuid
 from typing import Literal
 from pydantic import BaseModel, Field, model_validator
-from app.schemas.char_sheet_global import (MagicType,
-                                           SheetStyle,
-                                          )
+from app.schemas.char_sheet_global import (
+    InventoryContainer,
+    MagicType,
+    SheetStyle,
+    WeaponAmmo,
+)
 
 
 class AbilityScore(BaseModel):
@@ -397,6 +401,7 @@ class Character(BaseModel):
     maneuver_attack_misc: int = 0
     maneuver_dc_misc: int = 0
     inventory: list["InventoryItem"] = Field(default_factory=list)
+    inventory_containers: list[InventoryContainer] = Field(default_factory=list)
     currency: dict[str, int] = Field(default_factory=dict)
     # Bonus to the base 5e-family attunement cap of 3 (feats/archetypes can raise it).
     # In the JSON blob → no migration; ignored by styles that hide attunement (Shadowdark).
@@ -499,11 +504,16 @@ class InventoryItem(BaseModel):
         added via "Add from Library". Set on the Add-Custom path and on every
         successful inventory edit.
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     item_type: str  # "weapon", "armor", "item"
     name: str
     quantity: int = 1
     equipped: bool = False
     attuned: bool = False
+    # Optional container/group assignment (soft link to Character.inventory_containers[].id).
+    container_id: str | None = None
+    # Optional ammo / magazine / count tracker (weapons only).
+    ammo: WeaponAmmo | None = None
     # D&D 5e 2024 Weapon Mastery tracking (weapons only; ignored by other styles).
     mastery_active: bool = False
     weapon_mastery: str | None = None

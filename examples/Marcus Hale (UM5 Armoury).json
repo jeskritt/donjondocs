@@ -96,46 +96,237 @@
     "resistances": "Damage Resistance (Light) via KDH Magnum TAC-1",
     "immunities": "",
     "vulnerabilities": "",
-    "str_score": { "base": 15, "racial": 1, "level": 0, "misc": 0 },
-    "dex_score": { "base": 14, "racial": 0, "level": 2, "misc": 0 },
-    "con_score": { "base": 14, "racial": 0, "level": 0, "misc": 0 },
-    "int_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
-    "wis_score": { "base": 12, "racial": 0, "level": 0, "misc": 0 },
-    "cha_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
-    "vig_score": { "base": 10, "racial": 0, "level": 0, "misc": 0 },
+    "str_score": {
+      "base": 15,
+      "racial": 1,
+      "level": 0,
+      "misc": 0
+    },
+    "dex_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 2,
+      "misc": 0
+    },
+    "con_score": {
+      "base": 14,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "int_score": {
+      "base": 12,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "wis_score": {
+      "base": 12,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "cha_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
+    "vig_score": {
+      "base": 10,
+      "racial": 0,
+      "level": 0,
+      "misc": 0
+    },
     "vigor_enabled": false,
     "weapon_mastery_enabled": true,
     "saving_throws": [
-      { "attribute": "STR", "proficiency": 2, "misc": 0 },
-      { "attribute": "DEX", "proficiency": 2, "misc": 0 },
-      { "attribute": "CON", "proficiency": 0, "misc": 0 },
-      { "attribute": "INT", "proficiency": 0, "misc": 0 },
-      { "attribute": "WIS", "proficiency": 0, "misc": 0 },
-      { "attribute": "CHA", "proficiency": 0, "misc": 0 }
+      {
+        "attribute": "STR",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "CON",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0
+      }
     ],
     "skills": [
-      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Animal Handling", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Arcana", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Athletics", "attribute": "STR", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Computer Use", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Deception", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Demolitions", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Breaching charges" },
-      { "name": "Engineering", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Modular weapon field-swaps" },
-      { "name": "History", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Insight", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Intimidation", "attribute": "CHA", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Investigation", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Medicine", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Nature", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Perception", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Performance", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Persuasion", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Religion", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Sciences", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Survival", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null }
+      {
+        "name": "Acrobatics",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Animal Handling",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Arcana",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Athletics",
+        "attribute": "STR",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Computer Use",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Deception",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Demolitions",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Breaching charges"
+      },
+      {
+        "name": "Engineering",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Modular weapon field-swaps"
+      },
+      {
+        "name": "History",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Insight",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Intimidation",
+        "attribute": "CHA",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Investigation",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Medicine",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Nature",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Perception",
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Performance",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Persuasion",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Religion",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Sciences",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Sleight of Hand",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Stealth",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Survival",
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      }
     ],
     "abilities": [
       {
@@ -150,14 +341,24 @@
         "source": "Class",
         "description": "Bonus action to regain 1d10 + 5 (Grounder level) HP. Recharges on a short or long rest.",
         "sub_abilities": [],
-        "tracker": { "name": "", "current": 1, "maximum": 1, "reset_on": "short" }
+        "tracker": {
+          "name": "",
+          "current": 1,
+          "maximum": 1,
+          "reset_on": "short"
+        }
       },
       {
         "name": "Action Surge",
         "source": "Class",
         "description": "Take one additional action on your turn. Recharges on a short or long rest.",
         "sub_abilities": [],
-        "tracker": { "name": "", "current": 1, "maximum": 1, "reset_on": "short" }
+        "tracker": {
+          "name": "",
+          "current": 1,
+          "maximum": 1,
+          "reset_on": "short"
+        }
       },
       {
         "name": "Speedboost & Pain Shield (Neural Implants)",
@@ -244,7 +445,16 @@
         "value": "$1,500",
         "item_notes": "TL2 Auto (1d8), Mag+ (30 rounds), Mod(B/M/S/U) | Mastery: Vex",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-1",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 30,
+          "capacity": 30,
+          "linked_item_id": "marcus-mag-556",
+          "reload_consumes": "magazine",
+          "label": "5.56"
+        }
       },
       {
         "item_type": "weapon",
@@ -262,7 +472,16 @@
         "value": "$500",
         "item_notes": "TL2 Light, Mag+ (15 rounds), Mod(S/U) | Mastery: Slow",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-2",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 15,
+          "capacity": 15,
+          "linked_item_id": "marcus-mag-9mm",
+          "reload_consumes": "magazine",
+          "label": "9mm"
+        }
       },
       {
         "item_type": "weapon",
@@ -278,7 +497,16 @@
         "value": "$1,500",
         "item_notes": "TL4+ Modular 1H | Sonic, Con save DC 14",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-3",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 20,
+          "capacity": 20,
+          "linked_item_id": null,
+          "reload_consumes": "magazine",
+          "label": "Cell"
+        }
       },
       {
         "item_type": "weapon",
@@ -294,7 +522,16 @@
         "value": "—",
         "item_notes": "Finesse, light, thrown (20/60), adamantine",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-4",
+        "ammo": {
+          "mode": "quantity",
+          "loaded": 0,
+          "capacity": null,
+          "linked_item_id": null,
+          "reload_consumes": "round",
+          "label": ""
+        }
       },
       {
         "item_type": "armor",
@@ -311,7 +548,8 @@
         "value": "$1,200",
         "item_notes": "TL2 Medium | DR (Light)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-5"
       },
       {
         "item_type": "armor",
@@ -328,7 +566,8 @@
         "value": "$500",
         "item_notes": "TL1 Helmet (+1 AC)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-6"
       },
       {
         "item_type": "item",
@@ -341,7 +580,9 @@
         "value": "$1,000",
         "item_notes": "Weapon Mod (TL3, Scope slot)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-7",
+        "container_id": "marcus-rig"
       },
       {
         "item_type": "item",
@@ -354,7 +595,9 @@
         "value": "$500",
         "item_notes": "Weapon Mod (TL2, Barrel slot)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-8",
+        "container_id": "marcus-rig"
       },
       {
         "item_type": "item",
@@ -367,7 +610,9 @@
         "value": "$1,500",
         "item_notes": "Cybernetic (Neural Implant) | +1 Initiative",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-9",
+        "container_id": "marcus-stims"
       },
       {
         "item_type": "item",
@@ -380,7 +625,9 @@
         "value": "$1,000",
         "item_notes": "Cybernetic (Neural Implant) | +10 HP, stun recovery",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-10",
+        "container_id": "marcus-stims"
       },
       {
         "item_type": "item",
@@ -393,7 +640,9 @@
         "value": "$1,500",
         "item_notes": "Drone (TL3, AC 15, HP 10) — linked in Allies & Stat Blocks",
         "ally_id": "ally-floater",
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-11",
+        "container_id": "marcus-trunk"
       },
       {
         "item_type": "item",
@@ -406,7 +655,36 @@
         "value": "$22,000",
         "item_notes": "Vehicle (Cap 2, AC 14, HP 65, Speed 80 ft.) — linked in Allies & Stat Blocks",
         "ally_id": "ally-polaris",
-        "is_custom": false
+        "is_custom": false,
+        "id": "marcus-inv-12"
+      },
+      {
+        "id": "marcus-mag-556",
+        "item_type": "item",
+        "name": "5.56mm Magazine (30-rd)",
+        "quantity": 4,
+        "equipped": false,
+        "attuned": false,
+        "container_id": "marcus-rig",
+        "weight": "1 lb",
+        "value": "$25",
+        "item_notes": "Standard 30-round 5.56 NATO STANAG magazine",
+        "notes": "Reloads HK433 (1 magazine per reload).",
+        "is_custom": true
+      },
+      {
+        "id": "marcus-mag-9mm",
+        "item_type": "item",
+        "name": "9mm Magazine (15-rd)",
+        "quantity": 3,
+        "equipped": false,
+        "attuned": false,
+        "container_id": "marcus-rig",
+        "weight": "0.5 lb",
+        "value": "$20",
+        "item_notes": "Standard 15-round 9mm pistol magazine",
+        "notes": "Reloads Glock 19 (1 magazine per reload).",
+        "is_custom": true
       }
     ],
     "currency": {
@@ -429,7 +707,30 @@
     "skin": "Olive",
     "alignment": "Neutral Good",
     "title": "Expeditionary Tactical Specialist",
-    "deity": ""
+    "deity": "",
+    "inventory_containers": [
+      {
+        "id": "marcus-rig",
+        "name": "Tactical Rig",
+        "kind": "container",
+        "notes": "Chest rig & spare magazines",
+        "carried": true
+      },
+      {
+        "id": "marcus-stims",
+        "name": "Consumables & Stims",
+        "kind": "category",
+        "notes": "Combat chems & med boosters",
+        "carried": true
+      },
+      {
+        "id": "marcus-trunk",
+        "name": "Polaris RZR Trunk",
+        "kind": "container",
+        "notes": "Stowed in vehicle cargo bed",
+        "carried": false
+      }
+    ]
   },
   "allies": [
     {

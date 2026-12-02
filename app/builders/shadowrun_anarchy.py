@@ -301,6 +301,9 @@ class ShadowrunAnarchyBuilder:
                 ],
                 "skill": w.skill,
                 "specialization": w.specialization,
+                "quantity": w.quantity,
+                "ammo": w.ammo.model_dump() if w.ammo else None,
+                "container_id": w.container_id,
                 "notes": w.notes,
                 "is_custom": w.is_custom,
             })
@@ -456,6 +459,7 @@ class ShadowrunAnarchyBuilder:
                     "name": ar.name,
                     "rating": ar.rating,
                     "slot": ar.slot,
+                    "container_id": ar.container_id,
                     "notes": ar.notes,
                     "is_custom": ar.is_custom,
                 }
@@ -468,10 +472,15 @@ class ShadowrunAnarchyBuilder:
                     "name": eq.name,
                     "category": eq.category,
                     "cost": eq.cost,
+                    "quantity": eq.quantity,
+                    "container_id": eq.container_id,
                     "notes": eq.notes,
                     "is_custom": eq.is_custom,
                 }
                 for idx, eq in enumerate(self.c.equipment)
+            ],
+            "inventory_containers": [
+                c.model_dump() for c in self.c.inventory_containers
             ],
             "keywords": list(self.c.keywords),
             "dispositions": list(self.c.dispositions),

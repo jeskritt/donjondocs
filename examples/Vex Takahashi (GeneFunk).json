@@ -136,34 +136,178 @@
     },
     "vigor_enabled": false,
     "saving_throws": [
-      { "attribute": "STR", "proficiency": 0, "misc": 0 },
-      { "attribute": "DEX", "proficiency": 0, "misc": 0 },
-      { "attribute": "CON", "proficiency": 0, "misc": 0 },
-      { "attribute": "INT", "proficiency": 2, "misc": 0 },
-      { "attribute": "WIS", "proficiency": 2, "misc": 0 },
-      { "attribute": "CHA", "proficiency": 0, "misc": 0 }
+      {
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "CON",
+        "proficiency": 0,
+        "misc": 0
+      },
+      {
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0
+      },
+      {
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0
+      }
     ],
     "skills": [
-      { "name": "Athletics", "attribute": "STR", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Acrobatics", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Drive", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": "Motorbikes & urban chases" },
-      { "name": "Sleight of Hand", "attribute": "DEX", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Stealth", "attribute": "DEX", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Bureaucracy", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Computers", "attribute": "INT", "proficiency": 3, "misc": 0, "notes": "Expertise — LAN breaches & encryption" },
-      { "name": "Investigation", "attribute": "INT", "proficiency": 3, "misc": 0, "notes": "Expertise — digital forensics" },
-      { "name": "Life Science", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Mechanics", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Physical Science", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Social Science", "attribute": "INT", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Streetwise", "attribute": "INT", "proficiency": 2, "misc": 0, "notes": "Black-market data brokers" },
-      { "name": "Insight", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Perception", "attribute": "WIS", "proficiency": 2, "misc": 0, "notes": null },
-      { "name": "Survival", "attribute": "WIS", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Deception", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Intimidation", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Performance", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null },
-      { "name": "Persuasion", "attribute": "CHA", "proficiency": 0, "misc": 0, "notes": null }
+      {
+        "name": "Athletics",
+        "attribute": "STR",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Acrobatics",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Drive",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Motorbikes & urban chases"
+      },
+      {
+        "name": "Sleight of Hand",
+        "attribute": "DEX",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Stealth",
+        "attribute": "DEX",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Bureaucracy",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Computers",
+        "attribute": "INT",
+        "proficiency": 3,
+        "misc": 0,
+        "notes": "Expertise — LAN breaches & encryption"
+      },
+      {
+        "name": "Investigation",
+        "attribute": "INT",
+        "proficiency": 3,
+        "misc": 0,
+        "notes": "Expertise — digital forensics"
+      },
+      {
+        "name": "Life Science",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Mechanics",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Physical Science",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Social Science",
+        "attribute": "INT",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Streetwise",
+        "attribute": "INT",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": "Black-market data brokers"
+      },
+      {
+        "name": "Insight",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Perception",
+        "attribute": "WIS",
+        "proficiency": 2,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Survival",
+        "attribute": "WIS",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Deception",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Intimidation",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Performance",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      },
+      {
+        "name": "Persuasion",
+        "attribute": "CHA",
+        "proficiency": 0,
+        "misc": 0,
+        "notes": null
+      }
     ],
     "abilities": [
       {
@@ -252,8 +396,20 @@
         "attribute": "INT",
         "spell_attack_misc": 0,
         "spell_dc_misc": 0,
-        "current": [4, 3, 0, 0, 0],
-        "maximum": [4, 3, 0, 0, 0],
+        "current": [
+          4,
+          3,
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          4,
+          3,
+          0,
+          0,
+          0
+        ],
         "extra_resource": null,
         "dark": null
       }
@@ -384,7 +540,16 @@
         "value": "シ10,000",
         "item_notes": "Recoil 0 | Close, light, reload (15), silenced",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-1",
+        "ammo": {
+          "mode": "magazine",
+          "loaded": 15,
+          "capacity": 15,
+          "linked_item_id": null,
+          "reload_consumes": "magazine",
+          "label": "9mm"
+        }
       },
       {
         "item_type": "weapon",
@@ -410,7 +575,8 @@
         "value": "シ1,000",
         "item_notes": "Armor-piercing, finesse, light, thrown (6/18), quick",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-2"
       },
       {
         "item_type": "weapon",
@@ -436,7 +602,16 @@
         "value": "シ2,000",
         "item_notes": "3 m radius, DC 15 save (electronics)",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-3",
+        "ammo": {
+          "mode": "quantity",
+          "loaded": 0,
+          "capacity": null,
+          "linked_item_id": null,
+          "reload_consumes": "round",
+          "label": ""
+        }
       },
       {
         "item_type": "armor",
@@ -462,7 +637,8 @@
         "value": "シ7,000",
         "item_notes": "DR 2",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-4"
       },
       {
         "item_type": "upgrade",
@@ -488,7 +664,8 @@
         "value": "シ30,000",
         "item_notes": "Darkvision (36 m), Microvision (40x), Macrovision (2 km), flash protection.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-5"
       },
       {
         "item_type": "upgrade",
@@ -514,7 +691,8 @@
         "value": "シ35,000",
         "item_notes": "DR 4 vs B/P/S (does not stack with armor).",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-6"
       },
       {
         "item_type": "upgrade",
@@ -540,7 +718,8 @@
         "value": "シ25,000",
         "item_notes": "Auto-stabilize at 0 HP; min 5 HP per Hit Die; adv. & resistance vs poison.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-7"
       },
       {
         "item_type": "upgrade",
@@ -566,7 +745,8 @@
         "value": "シ3,000",
         "item_notes": "Hardline daemon jack; bypasses wireless jamming/detection.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-8"
       },
       {
         "item_type": "upgrade",
@@ -592,7 +772,8 @@
         "value": "シ5,000",
         "item_notes": "Aesthetic body modification; does not count toward the 8-upgrade cap.",
         "ally_id": null,
-        "is_custom": true
+        "is_custom": true,
+        "id": "vex-inv-9"
       },
       {
         "item_type": "item",
@@ -618,7 +799,8 @@
         "value": "シ12,000",
         "item_notes": "Medium wheeled vehicle — AC 13, DR 3, HP 35, Speed 300 kph (45 m combat), Handling +3",
         "ally_id": "ally-bike",
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-10"
       },
       {
         "item_type": "item",
@@ -644,7 +826,9 @@
         "value": "シ1,500",
         "item_notes": "Advantage on Investigation/Perception to find recording bugs.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-11",
+        "container_id": "vex-tech"
       },
       {
         "item_type": "item",
@@ -670,7 +854,9 @@
         "value": "シ1,500",
         "item_notes": "Jams wireless comms in a 4 m radius.",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-12",
+        "container_id": "vex-tech"
       },
       {
         "item_type": "item",
@@ -696,7 +882,9 @@
         "value": "シ100",
         "item_notes": "Advantage on concentration saves (1 hr).",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-13",
+        "container_id": "vex-consumables"
       },
       {
         "item_type": "item",
@@ -722,7 +910,9 @@
         "value": "シ300",
         "item_notes": "Removes 1 level of exhaustion (1/long rest).",
         "ally_id": null,
-        "is_custom": false
+        "is_custom": false,
+        "id": "vex-inv-14",
+        "container_id": "vex-consumables"
       }
     ],
     "currency": {
@@ -745,7 +935,23 @@
     "skin": "Warm olive",
     "alignment": "",
     "title": "Cracker / Intrusion Specialist",
-    "deity": ""
+    "deity": "",
+    "inventory_containers": [
+      {
+        "id": "vex-tech",
+        "name": "Tech Kit",
+        "kind": "container",
+        "notes": "Counter-surveillance pouch",
+        "carried": true
+      },
+      {
+        "id": "vex-consumables",
+        "name": "Consumables",
+        "kind": "category",
+        "notes": "Nootropics & stims",
+        "carried": true
+      }
+    ]
   },
   "allies": [
     {

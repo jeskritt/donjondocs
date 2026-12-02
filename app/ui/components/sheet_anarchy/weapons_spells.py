@@ -14,7 +14,18 @@ from nicegui import ui
 
 from app.rule_systems import SheetStyle
 from app.services.global_items_service import list_spells, list_weapons
+from app.services.inventory_helpers import (
+    adjust_weapon_ammo,
+    reload_weapon_ammo,
+)
 from app.services.session import service_session
+from app.ui.components.sheet.helpers import render_pm_adjuster
+from app.ui.components.sheet.inventory_ui import (
+    build_ammo_form_fields,
+    render_ammo_inline,
+    render_container_badge,
+    render_container_move_button,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _RANGE_OPTIONS = ["OK", "Dis.", "—"]
@@ -36,6 +47,35 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
         items.pop(idx)
         await _save({"weapons": items})
 
+    async def _ammo_delta(weapon_id: str, delta: int):
+        w_dicts = [w.model_dump() for w in state["cs"].weapons]
+        eq_dicts = [g.model_dump() for g in state["cs"].equipment]
+        new_w, new_eq, notice = adjust_weapon_ammo(w_dicts, weapon_id, delta, reserve_items=eq_dicts)
+        if notice:
+            notify_error(notice)
+            return
+        await _save({"weapons": new_w, "equipment": new_eq})
+
+    async def _ammo_reload(weapon_id: str):
+        w_dicts = [w.model_dump() for w in state["cs"].weapons]
+        eq_dicts = [g.model_dump() for g in state["cs"].equipment]
+        new_w, new_eq, notice, changed = reload_weapon_ammo(w_dicts, weapon_id, reserve_items=eq_dicts)
+        if not changed:
+            if notice:
+                notify_error(notice)
+            return
+        await _save({"weapons": new_w, "equipment": new_eq})
+        if notice:
+            notify_error(notice)
+
+    async def _move_weapon_container(weapon_id: str, container_id: str | None):
+        items = [w.model_dump() for w in state["cs"].weapons]
+        for w in items:
+            if w.get("id") == weapon_id:
+                w["container_id"] = container_id
+                break
+        await _save({"weapons": items})
+
     async def _delete_spell(idx: int):
         items = [s.model_dump() for s in state["cs"].spells]
         items.pop(idx)
@@ -46,62 +86,94 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
         items[idx]["sustained_active"] = bool(active)
         await _save({"spells": items})
 
-    async def _open_add_weapon():
-        async with service_session() as session:
-            lib_rows = await list_weapons(session, SheetStyle.SHADOWRUN_ANARCHY_2, owner_id=user.id)
+    async def _open_weapon_dialog(edit_idx: int | None = None):
+        is_edit = edit_idx is not None
+        cs = state["cs"]
+        existing = cs.weapons[edit_idx] if is_edit else None
+        lib_rows = []
+        if not is_edit:
+            async with service_session() as session:
+                lib_rows = await list_weapons(session, SheetStyle.SHADOWRUN_ANARCHY_2, owner_id=user.id)
 
-        with ui.dialog() as dlg, ui.card().classes("w-full max-w-lg").style(DIALOG_CARD_STYLE):
-            ui.label("Add Weapon").classes("text-lg font-bold text-white mb-2")
+        with ui.dialog() as dlg, ui.card().classes("w-full max-w-lg").style(DIALOG_CARD_STYLE + " max-height: 88vh; overflow-y: auto;"):
+            ui.label("Edit Weapon" if is_edit else "Add Weapon").classes("text-lg font-bold text-white mb-2")
             lib_map = {r.name: r for r in lib_rows}
-            lib_select = ui.select(
-                options=["Custom…"] + list(lib_map.keys()),
-                value="Custom…",
-                with_input=True,
-                label="Pick from Library (optional)",
-            ).props("dense outlined dark").classes("w-full")
+            lib_select = None
+            if not is_edit:
+                lib_select = ui.select(
+                    options=["Custom…"] + list(lib_map.keys()),
+                    value="Custom…",
+                    with_input=True,
+                    label="Pick from Library (optional)",
+                ).props("dense outlined dark").classes("w-full")
 
             with ui.row().classes("w-full gap-2 mt-2"):
-                name_in = ui.input("Weapon Name*").props("dense outlined dark").classes("flex-[2]")
-                type_in = ui.select(["Weapon", "Spec. weapon", "Unarmed"], value="Weapon", label="Class").props("dense outlined dark").classes("flex-1")
+                name_in = ui.input("Weapon Name*", value=existing.name if existing else "").props("dense outlined dark").classes("flex-[2]")
+                type_in = ui.select(
+                    ["Weapon", "Spec. weapon", "Unarmed"],
+                    value=existing.weapon_type if existing else "Weapon",
+                    label="Class",
+                ).props("dense outlined dark").classes("flex-1")
 
             with ui.row().classes("w-full gap-2 mt-2"):
-                dv_in = ui.input("DV (e.g. 5 or STR+1)", value="5").props("dense outlined dark").classes("flex-1")
-                skill_in = ui.input("Skill", value="Ranged Weapons").props("dense outlined dark").classes("flex-1")
+                dv_in = ui.input("DV (e.g. 5 or STR+1)", value=existing.dv if existing else "5").props("dense outlined dark").classes("flex-1")
+                skill_in = ui.input("Skill", value=existing.skill if existing else "Ranged Weapons").props("dense outlined dark").classes("flex-1")
+                qty_in = ui.number("Qty", value=existing.quantity if existing else 1, min=0, step=1).props("dense outlined dark").classes("w-20")
 
             ui.label("Range Bands (Close / Short / Medium / Long)").classes("text-xs text-gray-400 mt-2")
             with ui.row().classes("w-full gap-2"):
-                r_close = ui.select(_RANGE_OPTIONS, value="OK", label="Close").props("dense outlined dark").classes("flex-1")
-                r_short = ui.select(_RANGE_OPTIONS, value="OK", label="Short").props("dense outlined dark").classes("flex-1")
-                r_med = ui.select(_RANGE_OPTIONS, value="Dis.", label="Med").props("dense outlined dark").classes("flex-1")
-                r_long = ui.select(_RANGE_OPTIONS, value="—", label="Long").props("dense outlined dark").classes("flex-1")
+                r_close = ui.select(_RANGE_OPTIONS, value=existing.range_close if existing else "OK", label="Close").props("dense outlined dark").classes("flex-1")
+                r_short = ui.select(_RANGE_OPTIONS, value=existing.range_short if existing else "OK", label="Short").props("dense outlined dark").classes("flex-1")
+                r_med = ui.select(_RANGE_OPTIONS, value=existing.range_medium if existing else "Dis.", label="Med").props("dense outlined dark").classes("flex-1")
+                r_long = ui.select(_RANGE_OPTIONS, value=existing.range_long if existing else "—", label="Long").props("dense outlined dark").classes("flex-1")
 
-            notes_in = ui.input("Notes").props("dense outlined dark").classes("w-full mt-2")
+            notes_in = ui.input("Notes", value=existing.notes if existing else "").props("dense outlined dark").classes("w-full mt-2")
 
-            def _apply_weapon(_=None):
-                row = lib_map.get(lib_select.value)
-                if row is None:
-                    return
-                name_in.set_value(row.name)
-                type_in.set_value(row.type if row.type in {"Weapon", "Spec. weapon", "Unarmed"} else "Weapon")
-                dv_in.set_value(row.damage or "STR")
-                parts = [p.strip() for p in (row.range or "OK/—/—/—").split("/")]
-                while len(parts) < 4:
-                    parts.append("—")
-                for widget, val in zip((r_close, r_short, r_med, r_long), parts):
-                    norm = "—" if val in {"-", "–", "—"} else val
-                    widget.set_value(norm if norm in _RANGE_OPTIONS else "—")
-                notes_in.set_value(row.description or row.notes or "")
+            containers = list(cs.inventory_containers or [])
+            container_sel = None
+            if containers:
+                c_opts = {"": "Ungrouped / Loose"}
+                for c in containers:
+                    c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
+                init_cid = (existing.container_id if existing and existing.container_id in c_opts else "")
+                container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").props("dense outlined dark").classes("w-full mt-2")
 
-            lib_select.on_value_change(_apply_weapon)
+            read_ammo = build_ammo_form_fields(
+                existing.ammo if existing else None,
+                [g.model_dump() for g in cs.equipment],
+            )
+
+            if lib_select is not None:
+                def _apply_weapon(_=None):
+                    row = lib_map.get(lib_select.value)
+                    if row is None:
+                        return
+                    name_in.set_value(row.name)
+                    type_in.set_value(row.type if row.type in {"Weapon", "Spec. weapon", "Unarmed"} else "Weapon")
+                    dv_in.set_value(row.damage or "STR")
+                    parts = [p.strip() for p in (row.range or "OK/—/—/—").split("/")]
+                    while len(parts) < 4:
+                        parts.append("—")
+                    for widget, val in zip((r_close, r_short, r_med, r_long), parts):
+                        norm = "—" if val in {"-", "–", "—"} else val
+                        widget.set_value(norm if norm in _RANGE_OPTIONS else "—")
+                    notes_in.set_value(row.description or row.notes or "")
+
+                lib_select.on_value_change(_apply_weapon)
 
             async def _commit():
                 nm = (name_in.value or "").strip()
                 if not nm:
                     notify_error("Weapon name is required.")
                     return
-                items = [w.model_dump() for w in state["cs"].weapons]
-                items.append({
-                    "id": str(uuid.uuid4()),
+                ammo_obj = read_ammo()
+                chosen_cid = (
+                    ((container_sel.value or "").strip() or None)
+                    if container_sel is not None
+                    else (existing.container_id if existing else None)
+                )
+                payload = {
+                    "id": existing.id if existing else str(uuid.uuid4()),
                     "name": nm,
                     "weapon_type": type_in.value or "Weapon",
                     "dv": (dv_in.value or "STR").strip(),
@@ -110,17 +182,28 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                     "range_medium": r_med.value or "—",
                     "range_long": r_long.value or "—",
                     "skill": (skill_in.value or "Ranged Weapons").strip(),
-                    "specialization": "",
+                    "specialization": existing.specialization if existing else "",
+                    "quantity": max(0, int(qty_in.value or 0)),
+                    "ammo": ammo_obj.model_dump() if ammo_obj else None,
+                    "container_id": chosen_cid,
                     "notes": (notes_in.value or "").strip(),
-                    "is_custom": lib_select.value == "Custom…",
-                })
+                    "is_custom": True if is_edit else (lib_select.value == "Custom…"),
+                }
+                items = [w.model_dump() for w in state["cs"].weapons]
+                if is_edit:
+                    items[edit_idx] = payload
+                else:
+                    items.append(payload)
                 await _save({"weapons": items})
                 dlg.close()
 
             with ui.row().classes("w-full justify-end gap-2 mt-4"):
                 ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
-                ui.button("Add", on_click=_commit).props("unelevated color=primary")
+                ui.button("Save" if is_edit else "Add", on_click=_commit).props("unelevated color=primary")
         dlg.open()
+
+    async def _open_add_weapon():
+        await _open_weapon_dialog(None)
 
     async def _open_add_spell():
         async with service_session() as session:
@@ -192,6 +275,9 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
         weapons = vd.get("weapons", [])
         spells = vd.get("spells", [])
         sustained_count = vd.get("sustained_spell_count", 0)
+        containers = vd.get("inventory_containers", [])
+        containers_by_id = {c["id"]: c for c in containers}
+        reserve_by_id = {eq["id"]: eq for eq in vd.get("equipment", [])}
 
         with ui.card().classes("flex-1 min-w-[340px]"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
@@ -206,6 +292,8 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                 ui.label("No weapons equipped.").classes("text-xs text-gray-500 italic")
             else:
                 for w in weapons:
+                    wid = w["id"]
+                    w_ammo = w.get("ammo")
                     with ui.column().classes("w-full gap-1 py-1.5 border-b border-gray-800"):
                         with ui.row().classes("w-full items-center justify-between gap-2"):
                             with ui.row().classes("items-center gap-2 flex-wrap"):
@@ -214,10 +302,40 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                 if w["dv_raw"] != w["dv_computed"]:
                                     ui.label(f"({w['dv_raw']})").classes("text-[11px] text-gray-400")
                                 ui.badge(w["weapon_type"], color="grey-9").classes("text-[10px]")
-                            ui.button(
-                                icon="delete",
-                                on_click=lambda i=w["index"]: _delete_weapon(i),
-                            ).props("flat round dense size=xs").classes("text-red-400")
+                                if w.get("container_id") and w["container_id"] in containers_by_id:
+                                    render_container_badge(containers_by_id[w["container_id"]])
+                            with ui.row().classes("items-center gap-0.5 no-wrap"):
+                                if w_ammo and w_ammo.get("mode") in ("magazine", "reserve"):
+                                    render_ammo_inline(
+                                        w_ammo,
+                                        reserve_by_id,
+                                        on_delta=lambda delta, item_id=wid: _ammo_delta(item_id, delta),
+                                        on_reload=lambda item_id=wid: _ammo_reload(item_id),
+                                    )
+                                elif w_ammo and w_ammo.get("mode") == "quantity":
+                                    qty_val = int(w.get("quantity", 1))
+                                    q_cls = "text-red-400 font-bold" if qty_val <= 0 else "text-cyan-300 font-semibold"
+                                    with ui.row().classes("items-center gap-0.5 no-wrap"):
+                                        ui.label(f"Qty: {qty_val}").classes(f"text-xs {q_cls}")
+                                        render_pm_adjuster(
+                                            lambda delta, item_id=wid: _ammo_delta(item_id, delta),
+                                            minus_tooltip="Use / throw 1",
+                                            plus_tooltip="Recover / add 1",
+                                        )
+                                if containers:
+                                    render_container_move_button(
+                                        w.get("container_id"),
+                                        containers,
+                                        on_move=lambda cid, item_id=wid: _move_weapon_container(item_id, cid),
+                                    )
+                                ui.button(
+                                    icon="edit",
+                                    on_click=lambda i=w["index"]: _open_weapon_dialog(i),
+                                ).props("flat round dense size=xs color=primary")
+                                ui.button(
+                                    icon="delete",
+                                    on_click=lambda i=w["index"]: _delete_weapon(i),
+                                ).props("flat round dense size=xs").classes("text-red-400")
                         with ui.row().classes("items-center gap-1 flex-wrap"):
                             for r_lbl, r_val in w["ranges"]:
                                 ui.badge(f"{r_lbl}: {r_val}", color=_range_badge_color(r_val)).classes("font-mono text-[10px]")

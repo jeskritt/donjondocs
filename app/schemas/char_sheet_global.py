@@ -24,6 +24,8 @@ just a freebie from the DM.
 """
 
 import enum
+import uuid
+from typing import Literal
 from pydantic import BaseModel, Field
 
 # Re-exported from app.rule_systems so existing
@@ -253,3 +255,38 @@ class CustomItemInput(BaseModel):
     weight: str = ""
     value: str = ""
     effects: str = ""
+
+
+class InventoryContainer(BaseModel):
+    """A user-defined inventory group — either a physical container (Backpack,
+    Scroll Case, Vehicle Trunk) or a logical category (Consumables, Recipes,
+    Scrolls, Camping Gear, Quest Items).
+
+    Stored inline in the character JSON blob (zero DB migration) and shared across
+    both the 5e-family `Character` schema and Shadowrun: Anarchy 2.0 `AnarchyCharacter`.
+    """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    kind: Literal["container", "category"] = "container"
+    notes: str = ""
+    carried: bool = True
+
+
+class WeaponAmmo(BaseModel):
+    """Optional ammo / magazine / count tracker attached to a weapon.
+
+    Supports three modes from one compact shape:
+      - ``magazine``: tracks ``loaded`` / ``capacity`` with a Reload action that can
+        optionally consume either 1 linked item per reload (magazines / power cells)
+        or 1 linked item per missing shot (loose rounds / shells).
+      - ``reserve``: no magazine; displays and adjusts a linked inventory item's
+        quantity directly on the weapon row (arrows, bolts, darts).
+      - ``quantity``: shows inline +/- buttons on the weapon's own ``quantity``
+        (throwing axes, knives, javelins, grenades).
+    """
+    mode: Literal["magazine", "reserve", "quantity"] = "magazine"
+    loaded: int = Field(default=0, ge=0)
+    capacity: int | None = Field(default=None, ge=1)
+    linked_item_id: str | None = None
+    reload_consumes: Literal["magazine", "round"] = "magazine"
+    label: str = ""

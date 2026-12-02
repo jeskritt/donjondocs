@@ -17,6 +17,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.rule_systems import SheetStyle
+from app.schemas.char_sheet_global import InventoryContainer, WeaponAmmo
 
 
 class Metatype(str, enum.Enum):
@@ -159,6 +160,9 @@ class AnarchyWeapon(BaseModel):
     range_long: str = "—"
     skill: str = "Ranged Weapons"
     specialization: str = ""
+    quantity: int = Field(default=1, ge=0)
+    ammo: WeaponAmmo | None = None
+    container_id: str | None = None
     notes: str = ""
     is_custom: bool = False
 
@@ -184,6 +188,7 @@ class AnarchyArmor(BaseModel):
     name: str
     rating: int = Field(default=1, ge=0)
     slot: Literal["main", "alternate", "inactive"] = "inactive"
+    container_id: str | None = None
     notes: str = ""
     is_custom: bool = False
 
@@ -195,6 +200,8 @@ class AnarchyEquipmentItem(BaseModel):
     name: str
     category: str = "Gear"
     cost: int = Field(default=2500, ge=0)
+    quantity: int = Field(default=1, ge=0)
+    container_id: str | None = None
     notes: str = ""
     is_custom: bool = False
 
@@ -240,6 +247,7 @@ class AnarchyCharacter(BaseModel):
     spells: list[AnarchySpell] = Field(default_factory=list)
     armor: list[AnarchyArmor] = Field(default_factory=list)
     equipment: list[AnarchyEquipmentItem] = Field(default_factory=list)
+    inventory_containers: list[InventoryContainer] = Field(default_factory=list)
     wounds: WoundMonitor = Field(default_factory=WoundMonitor)
     nuyen: int = Field(default=0, ge=0)
     bio: str = ""
