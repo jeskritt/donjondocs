@@ -367,6 +367,10 @@ class Character(BaseModel):
     resistances: str = ""
     immunities: str = ""
     vulnerabilities: str = ""
+    # Character-level armor penalty overrides (e.g. Dwarf heavy-armor speed immunity,
+    # Medium Armor Master stealth immunity). Stored in JSON blob -> zero DB migration.
+    ignore_armor_str_penalty: bool = False
+    ignore_armor_stealth_disadv: bool = False
 
     # --- Ability scores (flat breakdown for JSON blob storage) ---
     str_score: AbilityScore = Field(default_factory=AbilityScore)

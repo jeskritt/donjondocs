@@ -251,12 +251,15 @@ def _compute_ac(character: Character) -> dict:
 def _compute_armor_penalties(character: Character, speed_unit: str = "") -> dict[str, Any]:
     """Derive Speed penalty (unmet armor STR requirement) and Stealth disadvantage from equipped armor."""
     str_total = _score_total(character.str_score)
+    ignore_str = bool(character.ignore_armor_str_penalty)
+    ignore_stealth = bool(character.ignore_armor_stealth_disadv)
     equipped_armors = [
         it for it in character.inventory
         if it.equipped and it.item_type == "armor"
     ]
 
-    stealth_sources = [a.name for a in equipped_armors if a.stealth_disadvantage]
+    raw_stealth_sources = [a.name for a in equipped_armors if a.stealth_disadvantage]
+    stealth_sources = [] if ignore_stealth else raw_stealth_sources
     stealth_disadvantage = bool(stealth_sources)
     stealth_tooltip = (
         f"Disadvantage on Stealth checks from equipped {', '.join(stealth_sources)}"
@@ -266,12 +269,13 @@ def _compute_armor_penalties(character: Character, speed_unit: str = "") -> dict
 
     str_required: int | None = None
     str_armor_name: str | None = None
-    for a in equipped_armors:
-        req = parse_armor_strength_req(a.strength_requirement)
-        if req is not None and req > str_total:
-            if str_required is None or req > str_required:
-                str_required = req
-                str_armor_name = a.name
+    if not ignore_str:
+        for a in equipped_armors:
+            req = parse_armor_strength_req(a.strength_requirement)
+            if req is not None and req > str_total:
+                if str_required is None or req > str_required:
+                    str_required = req
+                    str_armor_name = a.name
 
     str_unmet = str_required is not None
     is_metric = speed_unit == "m" or character.style == SheetStyle.GENEFUNK
@@ -298,6 +302,8 @@ def _compute_armor_penalties(character: Character, speed_unit: str = "") -> dict
         "stealth_disadvantage": stealth_disadvantage,
         "stealth_sources": stealth_sources,
         "stealth_tooltip": stealth_tooltip,
+        "ignore_str_penalty": ignore_str,
+        "ignore_stealth_disadv": ignore_stealth,
     }
 
 

@@ -9,6 +9,7 @@ from playwright.sync_api import Page, expect
 from tests.e2e.helpers import (
     active_dialog,
     fill_field,
+    icon_button,
     select_quasar_option,
     sheet_card,
 )
@@ -73,8 +74,20 @@ def test_armor_str_penalty_and_stealth_disadvantage_e2e(
 
     expect(def_card.locator("div.row", has_text="Stealth").get_by_text("Disadvantage", exact=True)).to_be_visible()
     expect(skills_card.locator("div.row", has_text="Stealth").first.get_by_text("Disadv", exact=True)).to_be_visible()
+    expect(def_card.get_by_text("Armor Overrides")).to_have_count(0)
 
-    # Unequip Plate Armor -> Speed returns to 30 & Stealth Disadv clears.
-    plate_row.locator(".q-checkbox").first.click()
+    # Enable character-level overrides in Defenses -> Edit while Plate Armor stays equipped.
+    icon_button(def_card, "edit").first.click()
+    def_card.get_by_text("Armor Penalty Overrides").click()
+    def_card.locator(".q-checkbox", has_text="Ignore armor STR speed penalty").click()
+    def_card.locator(".q-checkbox", has_text="Ignore armor Stealth disadvantage").click()
+    def_card.get_by_role("button", name="Save").click()
+
+    # Speed returns to 30, Stealth Disadv clears, and Armor Overrides line now appears on Defenses.
     expect(def_card.locator("div.row", has_text=re.compile(r"^Speed")).get_by_text("30", exact=True)).to_be_visible()
     expect(skills_card.locator("div.row", has_text="Stealth").first.get_by_text("Disadv", exact=True)).to_have_count(0)
+    expect(def_card.get_by_text("Armor Overrides")).to_be_visible()
+
+    # Unequip Plate Armor -> still clean.
+    plate_row.locator(".q-checkbox").first.click()
+    expect(def_card.locator("div.row", has_text=re.compile(r"^Speed")).get_by_text("30", exact=True)).to_be_visible()

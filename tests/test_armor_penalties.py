@@ -219,3 +219,32 @@ async def test_add_custom_armor_persists_str_and_stealth(db_session, test_user):
     )
     assert row.strength_requirement == "Str 15"
     assert row.disadvantage_on_stealth == "Yes"
+
+
+def test_character_level_armor_overrides_suppress_penalties():
+    c = _char(
+        str_score=AbilityScore(base=10),
+        ignore_armor_str_penalty=True,
+        ignore_armor_stealth_disadv=True,
+        inventory=[
+            InventoryItem(
+                item_type="armor",
+                name="Plate Armor",
+                equipped=True,
+                base_ac=18,
+                dex_cap=0,
+                strength_requirement="Str 15",
+                stealth_disadvantage=True,
+            )
+        ],
+    )
+    vd = DnD2024Builder(c).build()
+    assert vd["top_bar"]["speed"] == 30
+    assert vd["top_bar"]["speed_penalty"] == 0
+    assert vd["top_bar"]["speed_tooltip"] == ""
+    assert vd["armor_penalties"]["str_unmet"] is False
+    assert vd["armor_penalties"]["stealth_disadvantage"] is False
+    assert vd["armor_penalties"]["ignore_str_penalty"] is True
+    assert vd["armor_penalties"]["ignore_stealth_disadv"] is True
+    stealth = next(s for s in vd["skills"] if s["name"] == "Stealth")
+    assert stealth["disadvantage"] is False

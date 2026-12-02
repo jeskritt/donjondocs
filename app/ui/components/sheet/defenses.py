@@ -79,6 +79,16 @@ def _render_defenses(state, char_id, user, _save):
                         if armor_pen.get("stealth_tooltip"):
                             st_b.tooltip(armor_pen["stealth_tooltip"])
 
+                override_notes = []
+                if cs.ignore_armor_str_penalty:
+                    override_notes.append("Ignore armor STR speed penalty")
+                if cs.ignore_armor_stealth_disadv:
+                    override_notes.append("Ignore armor Stealth disadvantage")
+                if override_notes:
+                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
+                        ui.label("Armor Overrides").classes('text-gray-400 text-xs')
+                        ui.label(", ".join(override_notes)).classes('text-gray-300 text-xs text-right flex-1')
+
                 if show_extra_senses:
                     checked_senses = combat.get("extra_senses") or []
                     with ui.column().classes('w-full gap-0 border-b border-gray-800 py-1'):
@@ -147,6 +157,20 @@ def _render_defenses(state, char_id, user, _save):
                 res_inp = ui.input("Resistances", value=cs.resistances).classes('w-full').props('dense')
                 imm_inp = ui.input("Immunities", value=cs.immunities).classes('w-full').props('dense')
                 vul_inp = ui.input("Vulnerabilities", value=cs.vulnerabilities).classes('w-full').props('dense')
+                has_any_override = bool(cs.ignore_armor_str_penalty) or bool(cs.ignore_armor_stealth_disadv)
+                with ui.expansion(
+                    "Armor Penalty Overrides",
+                    icon="shield",
+                    value=has_any_override,
+                ).props("dense").classes("w-full mt-1 border border-gray-800 rounded text-xs text-gray-300"):
+                    ignore_str_cb = ui.checkbox(
+                        "Ignore armor STR speed penalty (e.g. Dwarf)",
+                        value=bool(cs.ignore_armor_str_penalty),
+                    ).props("dense")
+                    ignore_stealth_cb = ui.checkbox(
+                        "Ignore armor Stealth disadvantage (e.g. Medium Armor Master)",
+                        value=bool(cs.ignore_armor_stealth_disadv),
+                    ).props("dense")
 
                 async def _save_defenses():
                     updates = {
@@ -157,6 +181,8 @@ def _render_defenses(state, char_id, user, _save):
                         "resistances": (res_inp.value or "").strip(),
                         "immunities": (imm_inp.value or "").strip(),
                         "vulnerabilities": (vul_inp.value or "").strip(),
+                        "ignore_armor_str_penalty": bool(ignore_str_cb.value),
+                        "ignore_armor_stealth_disadv": bool(ignore_stealth_cb.value),
                     }
                     if dr_misc_inp is not None:
                         updates["dr_misc"] = int(dr_misc_inp.value or 0)
