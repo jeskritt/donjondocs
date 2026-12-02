@@ -401,7 +401,9 @@ class Character(BaseModel):
     actions: list[CharacterAction] = Field(default_factory=list)
     magic_resources: list[MagicResource] = Field(default_factory=list)
     spells: list[CharacterSpell] = Field(default_factory=list)
+    spell_sort: str = "level"
     combat_maneuvers: list[CharacterCombatManeuver] = Field(default_factory=list)
+    maneuver_sort: str = "degree"
     known_traditions: str = ""
     exertion_current: int = 0
     exertion_max: int = 0

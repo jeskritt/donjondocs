@@ -12,7 +12,13 @@ from app.schemas.char_sheet_specific import (
     CharacterAbilityEntry,
     SubAbilityEntry,
 )
+from app.services.reorder_helpers import reorder_by_ordered_ids, sort_subset_in_place
 from app.ui.components.sheet.helpers import _render_ability_tracker, render_plain_markdown
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
@@ -31,6 +37,19 @@ def _render_abilities_tab(state, cs, features, _save):
     # click. Keyed by stable ability `id`.
     expanded = state.setdefault("abilities_expanded", set())
 
+    async def _reorder_abilities(new_ids: list[str]):
+        cur_dicts = [a.model_dump() for a in state["cs"].abilities]
+        await _save({"abilities": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+    async def _sort_abilities_source(target_src: str):
+        cur_dicts = [a.model_dump() for a in state["cs"].abilities]
+        updated = sort_subset_in_place(
+            cur_dicts,
+            lambda d: (d.get("source") or "General") == target_src,
+            lambda d: (d.get("name") or "").lower(),
+        )
+        await _save({"abilities": updated})
+
     sources = list(dict.fromkeys(f["source"] or "General" for f in features))
     if sources:
         if state.get("features_source_tab") not in sources:
@@ -40,37 +59,56 @@ def _render_abilities_tab(state, cs, features, _save):
         with ui.tab_panels(tabs, value=state["features_source_tab"]).classes('w-full').bind_value(state, "features_source_tab"):
             for src in sources:
                 with ui.tab_panel(tab_objs[src]):
-                    for feat in [f for f in features if (f["source"] or "General") == src]:
+                    src_feats = [f for f in features if (f["source"] or "General") == src]
+                    if len(src_feats) > 1:
+                        with ui.row().classes('w-full items-center justify-end mb-1'):
+                            render_sort_menu(
+                                [("Name (A–Z)", lambda s=src: _sort_abilities_source(s))],
+                                tooltip=f"Sort {src} abilities",
+                            )
+                    feats_col = ui.column().classes('w-full gap-0')
+                    feat_el_map: dict[int, str] = {}
+                    for feat in src_feats:
                         fid = feat["id"]
-                        exp = ui.expansion(feat["name"], icon='auto_fix_high',
-                                           value=(fid in expanded)).classes('w-full border border-gray-700 rounded mb-1')
-                        exp.on_value_change(lambda e, k=fid: expanded.add(k) if e.value else expanded.discard(k))
-                        with exp:
-                            if feat["description"]:
-                                render_plain_markdown(feat["description"])
-                            for sub in feat.get("sub_abilities", []):
-                                with ui.row().classes('gap-2 mt-1 w-full'):
-                                    ui.label("▸").classes('text-indigo-400')
-                                    with ui.column().classes('gap-0 flex-1'):
-                                        ui.label(sub["name"]).classes('font-bold text-gray-200 text-sm')
-                                        if sub.get("description"):
-                                            render_plain_markdown(
-                                                sub["description"],
-                                                classes='w-full text-xs text-gray-400 whitespace-normal',
-                                            )
+                        with feats_col:
+                            exp = ui.expansion(
+                                value=(fid in expanded),
+                            ).classes('w-full border border-gray-700 rounded mb-1')
+                            feat_el_map[exp.id] = fid
+                            exp.on_value_change(lambda e, k=fid: expanded.add(k) if e.value else expanded.discard(k))
+                            with exp.add_slot("header"):
+                                with ui.row().classes('w-full items-center gap-2 no-wrap'):
+                                    if len(src_feats) > 1:
+                                        render_drag_handle()
+                                    ui.icon('auto_fix_high', size='xs').classes('text-gray-400 shrink-0')
+                                    ui.label(feat["name"]).classes('text-sm text-white flex-1')
+                            with exp:
+                                if feat["description"]:
+                                    render_plain_markdown(feat["description"])
+                                for sub in feat.get("sub_abilities", []):
+                                    with ui.row().classes('gap-2 mt-1 w-full'):
+                                        ui.label("▸").classes('text-indigo-400')
+                                        with ui.column().classes('gap-0 flex-1'):
+                                            ui.label(sub["name"]).classes('font-bold text-gray-200 text-sm')
+                                            if sub.get("description"):
+                                                render_plain_markdown(
+                                                    sub["description"],
+                                                    classes='w-full text-xs text-gray-400 whitespace-normal',
+                                                )
 
-                            tracker = feat.get("tracker")
-                            if tracker:
-                                _render_ability_tracker(state, fid, tracker, _save)
+                                tracker = feat.get("tracker")
+                                if tracker:
+                                    _render_ability_tracker(state, fid, tracker, _save)
 
-                            with ui.row().classes('gap-1 mt-2'):
-                                ui.button("Edit", icon='edit', on_click=lambda target_id=fid: _open_edit_ability(state, _save, target_id, source_options)).props('flat dense color=primary')
+                                with ui.row().classes('gap-1 mt-2'):
+                                    ui.button("Edit", icon='edit', on_click=lambda target_id=fid: _open_edit_ability(state, _save, target_id, source_options)).props('flat dense color=primary')
 
-                                async def _remove(target_id=fid):
-                                    updated = [a.model_dump() for a in state["cs"].abilities if a.id != target_id]
-                                    expanded.discard(target_id)
-                                    await _save({"abilities": updated})
-                                ui.button("Remove", icon='delete', on_click=_remove).props('flat dense color=negative')
+                                    async def _remove(target_id=fid):
+                                        updated = [a.model_dump() for a in state["cs"].abilities if a.id != target_id]
+                                        expanded.discard(target_id)
+                                        await _save({"abilities": updated})
+                                    ui.button("Remove", icon='delete', on_click=_remove).props('flat dense color=negative')
+                    wire_sortable_list(feats_col, feat_el_map, _reorder_abilities)
 
     def _open_add():
         _open_add_ability(state, _save, source_options)

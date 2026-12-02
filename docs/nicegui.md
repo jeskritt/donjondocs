@@ -97,8 +97,10 @@ These look like anti-patterns but are intentional — do not "fix" them:
 
 Recorded so they aren't rediscovered cold:
 
-- `make_sortable()` (added in NiceGUI 3.11) is available for drag-to-reorder
-  sheet lists once we adopt it.
+- `make_sortable()` (NiceGUI 3.11+) is used via `app/ui/components/sheet/reorder_ui.py`
+  for drag-to-reorder sheet lists and cross-container item moves (`fallbackOnBody`,
+  `swapThreshold`, `emptyInsertThreshold`, and distinct handle classes for nested
+  container/item sortables).
 - `ui.tab_panels` already defaults to `keep_alive=True` in NiceGUI 4.1, so
   separate `ui.keep_alive` wrappers are only needed if a non-tab widget must
   preserve client state while hidden.

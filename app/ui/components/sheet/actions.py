@@ -2,7 +2,13 @@ from nicegui import ui
 
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 from app.ui.components.sheet.helpers import _PROF_ICONS, _fmt_bonus, make_toggle_handler
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
+)
 from app.schemas.char_sheet_specific import CharacterAction
+from app.services.reorder_helpers import reorder_by_ordered_ids
 
 _ATTRS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
 
@@ -50,21 +56,40 @@ def _render_actions(state, char_id, user, _save):
                                 ui.label(str(a['attack_dc'])).classes('text-white text-sm')
 
             with edit_col:
+                async def _reorder_actions(new_ids: list[str]):
+                    cur_dicts = [a.model_dump() for a in state["cs"].actions]
+                    await _save({"actions": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+                async def _sort_actions_az():
+                    cur_dicts = [a.model_dump() for a in state["cs"].actions]
+                    cur_dicts.sort(key=lambda d: (d.get("name") or "").lower())
+                    await _save({"actions": cur_dicts})
+
                 if not cs.actions:
                     ui.label("No actions yet. Use Add Action below.").classes('text-gray-500 italic text-sm py-2')
-                for act in cs.actions:
-                    aid = act.id
-                    aname = act.name
-                    with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-1'):
-                        ui.label(aname).classes('flex-1 text-gray-300 text-sm')
+                else:
+                    if len(cs.actions) > 1:
+                        with ui.row().classes('w-full items-center justify-end mb-1'):
+                            render_sort_menu([("Name (A–Z)", _sort_actions_az)], tooltip="Sort custom actions")
+                    actions_edit_col = ui.column().classes('w-full gap-0')
+                    action_el_map: dict[int, str] = {}
+                    for act in cs.actions:
+                        aid = act.id
+                        aname = act.name
+                        with actions_edit_col, ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-1') as act_row:
+                            action_el_map[act_row.id] = aid
+                            if len(cs.actions) > 1:
+                                render_drag_handle()
+                            ui.label(aname).classes('flex-1 text-gray-300 text-sm')
 
-                        ui.button(icon='edit', on_click=lambda target_id=aid: _open_edit_action(target_id)).props('flat round dense color=primary')
+                            ui.button(icon='edit', on_click=lambda target_id=aid: _open_edit_action(target_id)).props('flat round dense color=primary')
 
-                        async def _remove(target_id=aid):
-                            updated = [a.model_dump() for a in state["cs"].actions if a.id != target_id]
-                            await _save({"actions": updated})
+                            async def _remove(target_id=aid):
+                                updated = [a.model_dump() for a in state["cs"].actions if a.id != target_id]
+                                await _save({"actions": updated})
 
-                        ui.button(icon='delete', on_click=_remove).props('flat round dense color=negative')
+                            ui.button(icon='delete', on_click=_remove).props('flat round dense color=negative')
+                    wire_sortable_list(actions_edit_col, action_el_map, _reorder_actions)
 
             edit_col.set_visibility(False)
             edit_btn.on_click(make_toggle_handler(is_editing, display_col, edit_col, edit_btn))

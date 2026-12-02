@@ -18,9 +18,15 @@ from app.schemas.ally import AllyCreate
 from app.schemas.shadowrun_anarchy import DEFAULT_AMP_ESSENCE, AmpType
 from app.services.ally_service import create_ally
 from app.services.global_items_service import list_abilities
+from app.services.reorder_helpers import reorder_by_ordered_ids
 from app.services.session import service_session
 from app.services.stat_block_library import extract_ability_stat_block
 from app.ui.components.sheet.helpers import render_markdown
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
@@ -314,6 +320,15 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
         amps = vd.get("shadow_amps", [])
         active_filter = state["anarchy_amp_filter"]
 
+        async def _reorder_amps(new_ids: list[str]):
+            cur_dicts = [a.model_dump() for a in state["cs"].shadow_amps]
+            await _save({"shadow_amps": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+        async def _sort_amps(key_fn):
+            cur_dicts = [a.model_dump() for a in state["cs"].shadow_amps]
+            cur_dicts.sort(key=key_fn)
+            await _save({"shadow_amps": cur_dicts})
+
         with ui.card().classes("w-full"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                 ui.label("Shadow Amps").classes("text-lg font-bold text-white")
@@ -324,6 +339,15 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                             grp,
                             on_click=lambda g=grp: (state.__setitem__("anarchy_amp_filter", g), _section.refresh()),
                         ).props(btn_props).classes("text-xs")
+                    if len(amps) > 1:
+                        render_sort_menu(
+                            [
+                                ("Name (A–Z)", lambda: _sort_amps(lambda d: (d.get("name") or "").lower())),
+                                ("Type / Name", lambda: _sort_amps(lambda d: ((d.get("amp_type") or "").lower(), (d.get("name") or "").lower()))),
+                                ("Rating (high → low)", lambda: _sort_amps(lambda d: (-int(d.get("rating") or 0), (d.get("name") or "").lower()))),
+                            ],
+                            tooltip="Sort Shadow Amps",
+                        )
                     ui.button("Add Amp", icon="add", on_click=lambda: _open_amp_editor(None)).props("unelevated dense color=primary").classes("ml-2")
 
             filtered = [a for a in amps if _matches_filter(a["amp_type"], active_filter)]
@@ -331,6 +355,8 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                 ui.label("No Shadow Amps in this view. Click 'Add Amp' to pick from the catalog or add custom chrome/decks/vehicles.").classes("text-xs text-gray-500 italic")
                 return
 
+            amps_col = ui.column().classes("w-full gap-2")
+            amp_el_map: dict[int, str] = {}
             for amp in filtered:
                 amp_id = amp["id"]
                 is_open = amp_id in state["anarchy_amps_expanded"]
@@ -342,9 +368,12 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                         state["anarchy_amps_expanded"].add(aid)
                     _section.refresh()
 
-                with ui.card().classes("w-full bg-[#1a1d2e] border border-gray-800 p-2"):
+                with amps_col, ui.card().classes("w-full bg-[#1a1d2e] border border-gray-800 p-2") as amp_card:
+                    amp_el_map[amp_card.id] = amp_id
                     with ui.row().classes("w-full items-center justify-between cursor-pointer").on("click", _toggle):
                         with ui.row().classes("items-center gap-2 flex-wrap"):
+                            if len(filtered) > 1:
+                                render_drag_handle()
                             ui.icon("expand_more" if is_open else "chevron_right").classes("text-gray-400")
                             ui.label(amp["name"]).classes("text-sm font-bold text-white")
                             ui.badge(amp["amp_type"], color="cyan-9").classes("text-[11px]")
@@ -373,6 +402,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                     if is_open and (amp.get("body_md") or "").strip():
                         ui.separator().classes("my-2")
                         render_markdown(amp["body_md"], classes="w-full px-2 text-sm text-gray-200")
+            wire_sortable_list(amps_col, amp_el_map, _reorder_amps)
 
     _section()
     return _section
