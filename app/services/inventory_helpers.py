@@ -53,6 +53,113 @@ _CONTAINER_NAME_KEYWORDS: tuple[str, ...] = (
     "vial",
 )
 
+# Keywords indicating an item is ammunition (even when `type` is generic like "Gear").
+_AMMO_NAME_KEYWORDS: tuple[str, ...] = (
+    "arrow",
+    "bolt",
+    "bullet",
+    "dart",
+    "flechette",
+    "keg",
+    "magazine",
+    "microjet",
+    "needle",
+    "pellet",
+    "rocket",
+    "round",
+    "shell",
+    "shot",
+    "slug",
+)
+
+# Whole-unit reload containers/cells: still detect pack size, but default to Qty=1
+# (whole mags/cells) instead of unpacking to individual shots. Word-boundary
+# matched so "Caseless round" does NOT match "case".
+_WHOLE_UNIT_RELOAD_RE = re.compile(
+    r"\b(?:magazine|clip|cell|keg|tank|quiver|case|pouch|box)s?\b",
+    re.IGNORECASE,
+)
+
+# Bundle-size extractors for library ammo items:
+#   1) "Arrows (20)", "Minigun Keg (30 shots)"            -> trailing (N [shots])
+#   2) "High Penetration Bodkin (TL1+, 5)"                -> (prefix, N)
+#   3) "Caster cell (light/medium/heavy caster; 20)"      -> (prefix; N)
+#   4) "GPS Bullets (10mm x10)"                           -> (prefix xN)
+#   5) effects "QTY 20; Fits/dmg: 1d4-1d6"                -> QTY N in effects
+_BUNDLE_TRAILING_PAREN_RE = re.compile(
+    r"\s*\(\s*(\d+)\s*(?:shots?|rounds?|arrows?|bolts?|darts?|needles?|bullets?|shells?)?\s*\)\s*$",
+    re.IGNORECASE,
+)
+_BUNDLE_INNER_SEP_RE = re.compile(
+    r"\(([^()]+?)\s*(?:,|;|\bx|×)\s*(\d+)\s*(?:shots?|rounds?)?\s*\)\s*$",
+    re.IGNORECASE,
+)
+_BUNDLE_EFFECTS_QTY_RE = re.compile(r"\bQTY\s+(\d+)\b", re.IGNORECASE)
+
+
+def parse_ammo_bundle(
+    name: str | None,
+    item_type: str | None = None,
+    effects: str | None = None,
+) -> tuple[int | None, str, bool]:
+    """Detect a library ammunition bundle's pack size and clean unpacked name.
+
+    Returns ``(pack_size, unpacked_name, default_unpack)``:
+      - ``pack_size``: integer > 1 if the item represents a multi-round bundle, else None.
+      - ``unpacked_name``: item name with the trailing bundle count stripped (e.g.
+        ``"Arrows (20)"`` -> ``"Arrows"``,
+        ``"Arrows / Bolts — High Penetration Bodkin (TL1+, 5)"`` ->
+        ``"Arrows / Bolts — High Penetration Bodkin (TL1+)"``).
+      - ``default_unpack``: True for loose rounds (arrows, bolts, bullets, shells,
+        needles, darts); False for whole-unit reload items (magazines, clips, cells,
+        kegs, tanks) so they default to Qty 1 unless the player chooses to unpack.
+    """
+    raw_name = (name or "").strip()
+    if not raw_name:
+        return None, "", False
+
+    low_name = raw_name.lower()
+    low_type = (item_type or "").strip().lower()
+    is_ammo = (
+        "ammo" in low_type
+        or "ammunition" in low_type
+        or any(kw in low_name for kw in _AMMO_NAME_KEYWORDS)
+    )
+    if not is_ammo:
+        return None, raw_name, False
+
+    pack_size: int | None = None
+    unpacked_name = raw_name
+
+    m = _BUNDLE_TRAILING_PAREN_RE.search(raw_name)
+    if m:
+        val = int(m.group(1))
+        if val > 1:
+            pack_size = val
+            unpacked_name = raw_name[: m.start()].strip()
+    else:
+        m2 = _BUNDLE_INNER_SEP_RE.search(raw_name)
+        if m2:
+            val = int(m2.group(2))
+            if val > 1:
+                pack_size = val
+                inner_prefix = m2.group(1).strip()
+                unpacked_name = f"{raw_name[: m2.start()].strip()} ({inner_prefix})"
+
+    if pack_size is None and effects:
+        m3 = _BUNDLE_EFFECTS_QTY_RE.search(str(effects))
+        if m3:
+            val = int(m3.group(1))
+            if val > 1:
+                pack_size = val
+                unpacked_name = raw_name
+
+    if pack_size is None:
+        return None, raw_name, False
+
+    is_whole_unit = bool(_WHOLE_UNIT_RELOAD_RE.search(low_name))
+    return pack_size, unpacked_name, (not is_whole_unit)
+
 
 def parse_weapon_magazine_capacity(notes: str | None) -> int | None:
     """Return a positive magazine/reload capacity parsed from weapon properties, or None."""

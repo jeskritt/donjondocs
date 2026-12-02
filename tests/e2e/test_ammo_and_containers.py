@@ -74,7 +74,7 @@ def test_um5_ammo_tracker_and_containers_e2e(
     w_dlg.get_by_role("button", name="Add").click()
 
     w_panel = equip.locator(".q-tab-panel").filter(has_text="Glock 19").first
-    expect(w_panel.get_by_text("Glock 19")).to_be_visible()
+    expect(w_panel.get_by_text("Glock 19", exact=True)).to_be_visible()
     expect(w_panel.get_by_text("15/15")).to_be_visible()
 
     # 4. Edit Glock 19 to link 9mm Magazine (1 item per reload) and stow in Tactical Pack.
@@ -197,3 +197,100 @@ def test_anarchy_ammo_tracker_and_containers_e2e(
     expect(page.get_by_text("Ares Predator")).to_be_visible()
     expect(page.get_by_text("15/15")).to_be_visible()
     expect(page.get_by_text("Go-Bag")).to_be_visible()
+
+
+def test_ammo_bundle_unpack_and_restock_merge_e2e(
+    authed_page: Page, e2e_server: dict[str, str]
+):
+    """Verify bundled library ammo (UM5 High Penetration Bodkin (TL1+, 5)) unpacks to
+    Qty 5 with a clean name, links to Carbon Crossbow, and restocking merges into the
+    existing linked stack rather than creating a duplicate row."""
+    page = authed_page
+    page.goto(f"{e2e_server['base_url']}/sheet/new")
+    page.locator(".q-card").filter(has_text="Ultramodern5").click()
+    dlg = active_dialog(page)
+    fill_field(dlg, "Name", "Vesper")
+    dlg.get_by_role("button", name="Create").click()
+    page.wait_for_url(re.compile(r"/character/"))
+
+    equip = sheet_card(page, "Equipment")
+
+    # 1. Add Arrows / Bolts — High Penetration Bodkin (TL1+, 5) from Items Library:
+    #    Unpack checkbox defaults ON and pre-fills Quantity = 5.
+    equip.locator(".q-tab", has_text="Items").click()
+    i_panel = equip.locator(".q-tab-panel", has_text="No equipment carried.").first
+    expect(i_panel).to_be_visible()
+    i_panel.get_by_role("button", name="Add from Library").click()
+    lib_dlg = active_dialog(page)
+    select_quasar_option(
+        page,
+        lib_dlg,
+        "Choose item",
+        "Arrows / Bolts — High Penetration Bodkin (TL1+, 5)",
+        filterable=True,
+    )
+    unpack_cb = lib_dlg.locator(".q-checkbox", has_text="Unpack to individual rounds (5/pack").first
+    expect(unpack_cb).to_be_visible()
+    expect(unpack_cb).to_have_attribute("aria-checked", "true")
+    click_and_wait_refresh(page, lib_dlg.get_by_role("button", name="Add", exact=True))
+
+    # Clean unpacked name with Qty 5 appears in Items.
+    i_panel = equip.locator(".q-tab-panel", has_text="Arrows / Bolts — High Penetration Bodkin (TL1+)").first
+    expect(i_panel.get_by_text("Arrows / Bolts — High Penetration Bodkin (TL1+)", exact=True)).to_be_visible()
+    expect(i_panel.get_by_text("5", exact=True)).to_be_visible()
+
+    # 2. Add Carbon Crossbow and link it in reserve mode to the unpacked bolts, then fire 1 (5 -> 4).
+    equip.locator(".q-tab", has_text="Weapons").click()
+    w_panel = equip.locator(".q-tab-panel", has_text="No weapons carried.").first
+    expect(w_panel).to_be_visible()
+    w_panel.get_by_role("button", name="Add from Library").click()
+    w_dlg = page.locator(".q-dialog .q-card").filter(has_text="Add Weapon from Library").last
+    expect(w_dlg).to_be_visible()
+    select_quasar_option(page, w_dlg, "Choose weapon", "Carbon Crossbow", filterable=True)
+    click_and_wait_refresh(page, w_dlg.get_by_role("button", name="Add", exact=True))
+
+    w_panel = equip.locator(".q-tab-panel", has_text="Carbon Crossbow").first
+    icon_button(w_panel, "edit").first.click()
+    e_dlg = active_dialog(page)
+    select_quasar_option(
+        page,
+        e_dlg,
+        "Tracking Mode",
+        "Linked Inventory Item (e.g. Arrows / Bolts)",
+    )
+    select_quasar_option(
+        page,
+        e_dlg,
+        "Linked Inventory Item",
+        "Arrows / Bolts — High Penetration Bodkin (TL1+) (Qty 5)",
+    )
+    fill_field(e_dlg, "Short Label (optional, defaults to item name)", "Bodkin")
+    click_and_wait_refresh(page, e_dlg.get_by_role("button", name="Save", exact=True))
+
+    expect(w_panel.get_by_text("Bodkin: 5")).to_be_visible()
+    click_and_wait_refresh(page, icon_button(w_panel, "remove").first)
+    expect(w_panel.get_by_text("Bodkin: 4")).to_be_visible()
+
+    # 3. Restock another bundle of 5 from Items Library -> merges into existing stack (4 -> 9).
+    equip.locator(".q-tab", has_text="Items").click()
+    i_panel = equip.locator(".q-tab-panel", has_text="Arrows / Bolts — High Penetration Bodkin (TL1+)").first
+    expect(i_panel).to_be_visible()
+    i_panel.get_by_role("button", name="Add from Library").click()
+    lib_dlg2 = active_dialog(page)
+    select_quasar_option(
+        page,
+        lib_dlg2,
+        "Choose item",
+        "Arrows / Bolts — High Penetration Bodkin (TL1+, 5)",
+        filterable=True,
+    )
+    merge_cb = lib_dlg2.locator(".q-checkbox", has_text="Add to existing 'Arrows / Bolts — High Penetration Bodkin (TL1+)' stack (4 → 9)").first
+    expect(merge_cb).to_be_visible()
+    expect(merge_cb).to_have_attribute("aria-checked", "true")
+    click_and_wait_refresh(page, lib_dlg2.get_by_role("button", name="Add", exact=True))
+
+    # Still a single row (no duplicate), now Qty 9, and Carbon Crossbow immediately shows Bodkin: 9!
+    expect(equip.get_by_text("Arrows / Bolts — High Penetration Bodkin (TL1+)", exact=True)).to_have_count(1)
+    equip.locator(".q-tab", has_text="Weapons").click()
+    expect(equip.get_by_text("Bodkin: 9")).to_be_visible()
+

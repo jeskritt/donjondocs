@@ -24,6 +24,7 @@ from app.services.inventory_helpers import (
     adjust_weapon_ammo,
     is_thrown_weapon,
     looks_like_container_item,
+    parse_ammo_bundle,
     parse_weapon_magazine_capacity,
     reload_weapon_ammo,
     remove_container_and_unassign,
@@ -1179,6 +1180,9 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
         seed_ally_box = None
         seed_cyber_ability_box = None
         seed_container_box = None
+        unpack_bundle_box = None
+        merge_stack_box = None
+        bundle_state: dict = {"pack_size": None, "unpacked_name": "", "raw_name": ""}
         ability_sources = style_flags.get("ability_sources") or []
         item_cyber_source: str | None = None
         if item_type == "upgrade" and upgrade_noun in ability_sources:
@@ -1192,6 +1196,18 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                 item_cyber_source = "Cybernetic"
             elif "Cyberware" in ability_sources:
                 item_cyber_source = "Cyberware"
+
+            unpack_bundle_box = ui.checkbox(
+                "Unpack to individual rounds",
+                value=False,
+            ).classes('mt-1 text-xs text-amber-300')
+            unpack_bundle_box.set_visibility(False)
+
+            merge_stack_box = ui.checkbox(
+                "Add to existing stack",
+                value=True,
+            ).classes('mt-1 text-xs text-cyan-300')
+            merge_stack_box.set_visibility(False)
 
             seed_ally_box = ui.checkbox(
                 "Also create stat block in Allies & Stat Blocks",
@@ -1212,9 +1228,65 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
             ).classes('mt-1 text-xs text-emerald-300')
             seed_container_box.set_visibility(False)
 
+            def _resolved_item_name() -> str:
+                if (
+                    unpack_bundle_box is not None
+                    and unpack_bundle_box.visible
+                    and unpack_bundle_box.value
+                    and bundle_state["unpacked_name"]
+                ):
+                    return bundle_state["unpacked_name"]
+                return bundle_state["raw_name"]
+
+            def _find_existing_stack(target_name: str):
+                low = (target_name or "").strip().lower()
+                if not low:
+                    return None
+                return next(
+                    (
+                        x for x in cs.inventory
+                        if x.item_type == "item" and (x.name or "").strip().lower() == low
+                    ),
+                    None,
+                )
+
+            def _refresh_merge_box(_=None):
+                if merge_stack_box is None:
+                    return
+                match = _find_existing_stack(_resolved_item_name())
+                if match is None:
+                    merge_stack_box.set_visibility(False)
+                    return
+                add_q = max(1, int(qty_inp.value or 1)) if qty_inp is not None else 1
+                merge_stack_box.set_text(
+                    f"Add to existing '{match.name}' stack ({match.quantity} → {match.quantity + add_q})"
+                )
+                merge_stack_box.set_visibility(True)
+
+            def _on_unpack_toggle(_=None):
+                ps = bundle_state["pack_size"]
+                if qty_inp is not None and ps is not None:
+                    if unpack_bundle_box.value:
+                        qty_inp.set_value(ps)
+                    else:
+                        qty_inp.set_value(1)
+                if merge_stack_box is not None:
+                    merge_stack_box.set_value(True)
+                _refresh_merge_box()
+
+            unpack_bundle_box.on_value_change(_on_unpack_toggle)
+            if qty_inp is not None:
+                qty_inp.on_value_change(_refresh_merge_box)
+
             def _sync_item_stat_block(_=None):
                 row = options.get(selected.value)
                 if row is None:
+                    bundle_state["pack_size"] = None
+                    bundle_state["unpacked_name"] = ""
+                    bundle_state["raw_name"] = ""
+                    unpack_bundle_box.set_value(False)
+                    unpack_bundle_box.set_visibility(False)
+                    merge_stack_box.set_visibility(False)
                     seed_ally_box.set_value(False)
                     seed_ally_box.set_visibility(False)
                     if seed_cyber_ability_box is not None:
@@ -1224,6 +1296,34 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                         seed_container_box.set_value(False)
                         seed_container_box.set_visibility(False)
                     return
+
+                pack_size, unpacked_name, default_unpack = parse_ammo_bundle(
+                    getattr(row, "name", None),
+                    getattr(row, "type", None),
+                    getattr(row, "effects", None),
+                )
+                bundle_state["pack_size"] = pack_size
+                bundle_state["unpacked_name"] = unpacked_name
+                bundle_state["raw_name"] = row.name
+
+                if pack_size is not None:
+                    suffix = f" → '{unpacked_name}'" if unpacked_name != row.name else ""
+                    unpack_bundle_box.set_text(
+                        f"Unpack to individual rounds ({pack_size}/pack{suffix})"
+                    )
+                    unpack_bundle_box.set_value(default_unpack)
+                    unpack_bundle_box.set_visibility(True)
+                    if qty_inp is not None:
+                        qty_inp.set_value(pack_size if default_unpack else 1)
+                else:
+                    unpack_bundle_box.set_value(False)
+                    unpack_bundle_box.set_visibility(False)
+                    if qty_inp is not None:
+                        qty_inp.set_value(1)
+
+                merge_stack_box.set_value(True)
+                _refresh_merge_box()
+
                 info = extract_item_stat_block(row)
                 ally_type = info["ally_type"]
                 if ally_type and info["stat_block_md"] and not (
@@ -1318,40 +1418,76 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     )
                 else:
                     info = extract_item_stat_block(r)
-                    linked_ally_id = None
-                    if (
-                        seed_ally_box is not None
-                        and seed_ally_box.visible
-                        and seed_ally_box.value
-                        and info["ally_type"]
-                        and info["stat_block_md"]
-                    ):
-                        async with service_session() as session:
-                            created = await create_ally(
-                                session,
-                                char_id,
-                                AllyCreate(
-                                    name=r.name,
-                                    ally_type=info["ally_type"],
-                                    body_md=info["stat_block_md"],
-                                ),
-                                user,
-                            )
-                        linked_ally_id = created.id
-                        reload_allies = state.get("reload_allies")
-                        if callable(reload_allies):
-                            await reload_allies()
-                    inv_item = InventoryItem(
-                        item_type="item", name=r.name,
-                        quantity=int(qty_inp.value or 1),
-                        weight=r.weight, value=r.value,
-                        item_notes=info["summary"] or None,
-                        notes=info["description"] or "",
-                        ally_id=linked_ally_id,
-                        attuned=attuned,
-                        container_id=chosen_container_id,
+                    resolved_name = (
+                        bundle_state["unpacked_name"]
+                        if (
+                            unpack_bundle_box is not None
+                            and unpack_bundle_box.visible
+                            and unpack_bundle_box.value
+                            and bundle_state["unpacked_name"]
+                        )
+                        else r.name
                     )
-                updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
+                    add_qty = max(1, int(qty_inp.value or 1))
+                    merge_target = None
+                    if (
+                        merge_stack_box is not None
+                        and merge_stack_box.visible
+                        and merge_stack_box.value
+                    ):
+                        low_resolved = resolved_name.strip().lower()
+                        merge_target = next(
+                            (
+                                x for x in cs.inventory
+                                if x.item_type == "item" and (x.name or "").strip().lower() == low_resolved
+                            ),
+                            None,
+                        )
+                    if merge_target is not None:
+                        inv_item = None
+                    else:
+                        linked_ally_id = None
+                        if (
+                            seed_ally_box is not None
+                            and seed_ally_box.visible
+                            and seed_ally_box.value
+                            and info["ally_type"]
+                            and info["stat_block_md"]
+                        ):
+                            async with service_session() as session:
+                                created = await create_ally(
+                                    session,
+                                    char_id,
+                                    AllyCreate(
+                                        name=resolved_name,
+                                        ally_type=info["ally_type"],
+                                        body_md=info["stat_block_md"],
+                                    ),
+                                    user,
+                                )
+                            linked_ally_id = created.id
+                            reload_allies = state.get("reload_allies")
+                            if callable(reload_allies):
+                                await reload_allies()
+                        inv_item = InventoryItem(
+                            item_type="item", name=resolved_name,
+                            quantity=add_qty,
+                            weight=r.weight, value=r.value,
+                            item_notes=info["summary"] or None,
+                            notes=info["description"] or "",
+                            ally_id=linked_ally_id,
+                            attuned=attuned,
+                            container_id=chosen_container_id,
+                        )
+                if item_type == "item" and inv_item is None and merge_target is not None:
+                    updated = []
+                    for it in cs.inventory:
+                        d = it.model_dump()
+                        if it.id == merge_target.id:
+                            d["quantity"] = max(0, int(d.get("quantity") or 0) + add_qty)
+                        updated.append(d)
+                else:
+                    updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
                 updates = {"inventory": updated}
                 if (
                     item_type in ("item", "upgrade")

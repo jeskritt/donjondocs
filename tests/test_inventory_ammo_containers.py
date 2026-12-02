@@ -22,6 +22,7 @@ from app.services.inventory_helpers import (
     default_ammo_for_weapon_notes,
     is_thrown_weapon,
     looks_like_container_item,
+    parse_ammo_bundle,
     parse_weapon_magazine_capacity,
     parse_weight_value,
     reload_weapon_ammo,
@@ -66,6 +67,35 @@ def test_is_thrown_and_container_heuristics():
     assert looks_like_container_item("Scroll Case") is True
     assert looks_like_container_item("Custom Box", is_container_flag=True) is True
     assert looks_like_container_item("Longsword", is_container_flag=False) is False
+
+
+@pytest.mark.parametrize(
+    ("name", "item_type", "effects", "expected"),
+    [
+        ("Arrows (20)", "Ammunition", "", (20, "Arrows", True)),
+        ("Crossbow bolts (20)", "Gear", "", (20, "Crossbow bolts", True)),
+        ("Blowgun needles (50)", "Ammunition", "", (50, "Blowgun needles", True)),
+        (
+            "Arrows / Bolts — High Penetration Bodkin (TL1+, 5)",
+            "Ammunition",
+            "",
+            (5, "Arrows / Bolts — High Penetration Bodkin (TL1+)", True),
+        ),
+        ("GPS Bullets (10mm x10)", "Ammunition", "", (10, "GPS Bullets (10mm)", True)),
+        ("Traditional bullet (1d4-1d6)", "Ammunition", "QTY 20; Fits/dmg: 1d4-1d6", (20, "Traditional bullet (1d4-1d6)", True)),
+        ("Caseless round", "Ammunition", "QTY 20; Fits any", (20, "Caseless round", True)),
+        # Whole-unit magazines / cells / kegs detect pack size, default_unpack=False
+        ("Caster cell (light/medium/heavy caster; 20)", "Ammunition", "", (20, "Caster cell (light/medium/heavy caster)", False)),
+        ("Firearm magazine (pistol/rifle/cannon; 20)", "Ammunition", "", (20, "Firearm magazine (pistol/rifle/cannon)", False)),
+        ("Minigun Keg (30 shots)", "Ammunition", "", (30, "Minigun Keg", False)),
+        # Non-bundle or single items return None
+        ("Quiver", "Adventuring Gear", "", (None, "Quiver", False)),
+        ("Spare Magazine — Handgun", "Ammunition", "", (None, "Spare Magazine — Handgun", False)),
+        ("Rope, hempen (50 feet)", "Gear", "", (None, "Rope, hempen (50 feet)", False)),
+    ],
+)
+def test_parse_ammo_bundle(name, item_type, effects, expected):
+    assert parse_ammo_bundle(name, item_type, effects) == expected
 
 
 def test_default_ammo_for_weapon_notes():

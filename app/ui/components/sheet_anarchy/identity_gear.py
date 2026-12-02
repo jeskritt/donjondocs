@@ -17,6 +17,7 @@ from app.schemas.char_sheet_global import InventoryContainer
 from app.services.global_items_service import list_items
 from app.services.inventory_helpers import (
     looks_like_container_item,
+    parse_ammo_bundle,
     remove_container_and_unassign,
     summarize_container_stats,
 )
@@ -160,9 +161,35 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                 container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").props("dense outlined dark").classes("w-full mt-2")
 
             seed_container_box = None
+            merge_stack_box = None
             if not is_edit:
+                merge_stack_box = ui.checkbox("Add to existing stack", value=True).classes("mt-1 text-xs text-cyan-300")
+                merge_stack_box.set_visibility(False)
                 seed_container_box = ui.checkbox("Also create container group", value=False).classes("mt-1 text-xs text-emerald-300")
                 seed_container_box.set_visibility(False)
+
+                def _find_existing_gear(nm: str):
+                    low = (nm or "").strip().lower()
+                    if not low:
+                        return None
+                    return next(
+                        (g for g in cs.equipment if (g.name or "").strip().lower() == low),
+                        None,
+                    )
+
+                def _refresh_gear_merge(_=None):
+                    match = _find_existing_gear(name_in.value or "")
+                    if match is None:
+                        merge_stack_box.set_visibility(False)
+                        return
+                    add_q = max(1, int(qty_in.value or 1))
+                    merge_stack_box.set_text(
+                        f"Add to existing '{match.name}' stack ({match.quantity} → {match.quantity + add_q})"
+                    )
+                    merge_stack_box.set_visibility(True)
+
+                name_in.on_value_change(_refresh_gear_merge)
+                qty_in.on_value_change(_refresh_gear_merge)
 
             if lib_select is not None:
                 def _apply_gear(_=None):
@@ -172,7 +199,15 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                             seed_container_box.set_value(False)
                             seed_container_box.set_visibility(False)
                         return
-                    name_in.set_value(row.name)
+                    pack_size, unpacked_name, default_unpack = parse_ammo_bundle(
+                        row.name, getattr(row, "type", None), getattr(row, "effects", None)
+                    )
+                    if pack_size is not None and default_unpack:
+                        name_in.set_value(unpacked_name)
+                        qty_in.set_value(pack_size)
+                    else:
+                        name_in.set_value(row.name)
+                        qty_in.set_value(1)
                     cat_in.set_value(row.type or "Gear")
                     raw_cost = (row.value or "2500").replace(",", "").replace("¥", "").strip()
                     try:
@@ -184,6 +219,9 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                         is_cont = looks_like_container_item(row.name, bool(getattr(row, "is_container", False)))
                         seed_container_box.set_value(False)
                         seed_container_box.set_visibility(is_cont)
+                    if merge_stack_box is not None:
+                        merge_stack_box.set_value(True)
+                        _refresh_gear_merge()
 
                 lib_select.on_value_change(_apply_gear)
 
@@ -197,21 +235,36 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     if container_sel is not None
                     else (existing.container_id if is_edit else None)
                 )
-                payload = {
-                    "id": existing.id if is_edit else str(uuid.uuid4()),
-                    "name": nm,
-                    "category": (cat_in.value or "Gear").strip(),
-                    "cost": int(cost_in.value or 0),
-                    "quantity": max(0, int(qty_in.value or 0)),
-                    "container_id": chosen_cid,
-                    "notes": (notes_in.value or "").strip(),
-                    "is_custom": True if is_edit else (lib_select.value == "Custom…"),
-                }
+                add_qty = max(0, int(qty_in.value or 0))
                 items = [g.model_dump() for g in state["cs"].equipment]
-                if is_edit:
-                    items = [payload if g.get("id") == existing.id else g for g in items]
-                else:
-                    items.append(payload)
+                merged = False
+                if (
+                    not is_edit
+                    and merge_stack_box is not None
+                    and merge_stack_box.visible
+                    and merge_stack_box.value
+                ):
+                    low_nm = nm.lower()
+                    for g in items:
+                        if (g.get("name") or "").strip().lower() == low_nm:
+                            g["quantity"] = max(0, int(g.get("quantity", 1)) + max(1, add_qty))
+                            merged = True
+                            break
+                if not merged:
+                    payload = {
+                        "id": existing.id if is_edit else str(uuid.uuid4()),
+                        "name": nm,
+                        "category": (cat_in.value or "Gear").strip(),
+                        "cost": int(cost_in.value or 0),
+                        "quantity": add_qty,
+                        "container_id": chosen_cid,
+                        "notes": (notes_in.value or "").strip(),
+                        "is_custom": True if is_edit else (lib_select.value == "Custom…"),
+                    }
+                    if is_edit:
+                        items = [payload if g.get("id") == existing.id else g for g in items]
+                    else:
+                        items.append(payload)
                 updates: dict = {"equipment": items}
                 if (
                     not is_edit
