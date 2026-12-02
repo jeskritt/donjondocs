@@ -34,9 +34,7 @@ async def profile_page():
     build_sidebar()
 
     with ui.column().classes("page-content"):
-        ui.label("Profile Settings").classes("text-2xl font-bold mb-6").style(
-            "color: #E2E8F0;"
-        )
+        ui.label("Profile Settings").classes("text-2xl font-bold mb-6 text-slate-200")
 
         with ui.row().classes("w-full gap-6 flex-wrap"):
             # Left column: Account info + edit profile
@@ -44,21 +42,21 @@ async def profile_page():
                 # Account Info
                 with ui.card().classes("stat-card w-full"):
                     ui.label("Account Information").classes(
-                        "text-sm font-semibold uppercase tracking-wider mb-4"
-                    ).style("color: #94A3B8;")
+                        "text-sm font-semibold uppercase tracking-wider mb-4 text-slate-400"
+                    )
 
                     with ui.column().classes("gap-3"):
                         _info_row("Username", me.username)
                         _info_row("Email", me.email)
                         with ui.row().classes("items-center gap-2"):
-                            ui.label("Role").classes("text-sm").style("color: #94A3B8; min-width: 100px;")
+                            ui.label("Role").classes("text-sm text-slate-400 min-w-[100px]")
                             ui.html(role_badge_html(me.role.value))
 
                 # Edit Profile
                 with ui.card().classes("stat-card w-full"):
                     ui.label("Edit Profile").classes(
-                        "text-sm font-semibold uppercase tracking-wider mb-4"
-                    ).style("color: #94A3B8;")
+                        "text-sm font-semibold uppercase tracking-wider mb-4 text-slate-400"
+                    )
 
                     edit_username = ui.input(
                         label="Username",
@@ -119,8 +117,8 @@ async def profile_page():
             with ui.column().classes("flex-1 min-w-[350px] gap-4"):
                 with ui.card().classes("stat-card w-full"):
                     ui.label("Change Password").classes(
-                        "text-sm font-semibold uppercase tracking-wider mb-4"
-                    ).style("color: #94A3B8;")
+                        "text-sm font-semibold uppercase tracking-wider mb-4 text-slate-400"
+                    )
 
                     current_pw = ui.input(
                         label="Current Password",
@@ -194,5 +192,5 @@ async def profile_page():
 def _info_row(label: str, value: str):
     """Display an info row with label and value."""
     with ui.row().classes("items-center gap-2"):
-        ui.label(label).classes("text-sm").style("color: #94A3B8; min-width: 100px;")
-        ui.label(value).classes("text-sm font-medium").style("color: #E2E8F0;")
+        ui.label(label).classes("text-sm text-slate-400 min-w-[100px]")
+        ui.label(value).classes("text-sm font-medium text-slate-200")

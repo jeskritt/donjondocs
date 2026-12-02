@@ -4,8 +4,9 @@ Reads `state["cs"].inventory` directly (not the builder view-model) and splits
 it by `item_type`. Each item row's name toggles an extended view (fields not on
 the display line + a markdown description stored in `InventoryItem.notes`,
 rendered PHB-independent). Dialog builders live in `equipment_dialogs.py` and
-shared ammo/container widgets live in `inventory_ui.py`; every write goes
-through the page `_save` against fresh `state["cs"]`.
+`equipment_picker.py`, and shared ammo/container widgets live in
+`inventory_ui.py`; every write goes through the page `_save` against fresh
+`state["cs"]`.
 """
 
 from nicegui import ui
@@ -27,9 +28,9 @@ from app.ui.components.sheet.equipment_dialogs import (
     open_custom_dialog,
     open_edit_inventory_dialog,
     open_mastery_limit_dialog,
-    open_picker_dialog,
     open_upgrade_limit_dialog,
 )
+from app.ui.components.sheet.equipment_picker import open_picker_dialog
 from app.ui.components.sheet.helpers import (
     render_detail_pairs,
     render_plain_markdown,
@@ -323,7 +324,7 @@ def _render_equipment(state, char_id, user, _save):
                             name_in = ui.input(label="Currency code (e.g. SP, GP)").props("dense outlined").classes("w-full")
                             amt_in = ui.number(label="Starting amount", value=0, min=0, step=1).props("dense outlined").classes("w-full")
                             with ui.row().classes("w-full justify-end gap-2 mt-2"):
-                                ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
 
                                 async def _add():
                                     code = (name_in.value or "").strip()
@@ -464,7 +465,7 @@ def _render_equipment(state, char_id, user, _save):
                                             icon="delete",
                                             on_click=lambda item_id=wid: _delete_item(item_id),
                                         ).props("flat round dense color=negative")
-                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").style("display: none")
+                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").set_visibility(False)
                                 with desc_row:
                                     detail_pairs = [
                                         ("Weight", w.weight),
@@ -592,7 +593,7 @@ def _render_equipment(state, char_id, user, _save):
                                             icon="delete",
                                             on_click=lambda item_id=aid: _delete_item(item_id),
                                         ).props("flat round dense color=negative")
-                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").style("display: none")
+                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").set_visibility(False)
                                 with desc_row:
                                     a_pairs = [
                                         ("STR Req", a.strength_requirement),
@@ -672,7 +673,7 @@ def _render_equipment(state, char_id, user, _save):
                                             icon="delete",
                                             on_click=lambda item_id=iid: _delete_item(item_id),
                                         ).props("flat round dense color=negative")
-                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").style("display: none")
+                                desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").set_visibility(False)
                                 with desc_row:
                                     render_detail_pairs([
                                         ("Properties", it.item_notes),
@@ -791,7 +792,7 @@ def _render_equipment(state, char_id, user, _save):
                                                 icon="delete",
                                                 on_click=lambda item_id=uid: _delete_item(item_id),
                                             ).props("flat round dense color=negative")
-                                    desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").style("display: none")
+                                    desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").set_visibility(False)
                                     with desc_row:
                                         if use_blood_tox:
                                             t_val = u.upgrade_tier if u.upgrade_tier is not None else 0

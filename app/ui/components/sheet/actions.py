@@ -95,7 +95,7 @@ def _render_actions(state, char_id, user, _save):
                     inp_notes   = ui.textarea("Notes").classes('w-full').props('rows=2')
 
                     with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                        ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+                        ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
                         async def _confirm():
                             name = (inp_name.value or "").strip()
@@ -139,7 +139,7 @@ def _render_actions(state, char_id, user, _save):
                     inp_notes   = ui.textarea("Notes", value=act_obj.notes).classes('w-full').props('rows=2')
 
                     with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                        ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+                        ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
 
                         async def _confirm():
                             name = (inp_name.value or "").strip()

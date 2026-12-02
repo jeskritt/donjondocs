@@ -94,13 +94,12 @@ def render_detail_pairs(pairs) -> None:
 
 
 def toggle_element_display(el) -> None:
-    """Flip an element's inline `display` between none/block.
+    """Toggle an element's NiceGUI visibility without a server re-render.
 
     Backs the DOM-only expand/collapse of the description row on the spell,
-    maneuver, and equipment lists — no server round-trip, no card re-render.
+    maneuver, and equipment lists — preserving flex layout on `ui.column`.
     """
-    visible = el.style.get('display', 'none') != 'none'
-    el.style('display: none' if visible else 'display: block')
+    el.set_visibility(not el.visible)
 
 
 def make_toggle_handler(is_editing, display_col, edit_col, edit_btn):

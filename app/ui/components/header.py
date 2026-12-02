@@ -25,34 +25,37 @@ def build_header():
     ):
         # Left: App name
         with ui.row().classes("items-center gap-3 cursor-pointer no-wrap"):
-            ui.icon("shield", size="sm").style("color: #4F46E5;")
-            ui.label(settings.APP_NAME).classes("text-lg font-semibold").style(
-                "color: #E2E8F0; letter-spacing: -0.025em;"
-            )
+            ui.icon("shield", size="sm").classes("text-indigo-600")
+            ui.label(settings.APP_NAME).classes("text-lg font-semibold text-slate-200 tracking-tight")
 
         # Center: Nav links
         with ui.row().classes("items-center gap-1 max-[768px]:hidden"):
-            ui.button("Dashboard", on_click=lambda: ui.navigate.to("/"), icon="dashboard").props(
+            ui.button("Dashboard", on_click=lambda: ui.navigate.to("/"), icon="dashboard", color=None).props(
                 "flat no-caps"
-            ).style("color: #94A3B8;")
+            ).classes("text-slate-400")
 
             if me.role == UserRole.ADMIN:
-                ui.button("Admin Panel", on_click=lambda: ui.navigate.to("/admin/users"), icon="admin_panel_settings").props(
+                ui.button("Admin Panel", on_click=lambda: ui.navigate.to("/admin/users"), icon="admin_panel_settings", color=None).props(
                     "flat no-caps"
-                ).style("color: #94A3B8;")
+                ).classes("text-slate-400")
 
         # Right: User menu
         with ui.row().classes("items-center gap-2"):
             username = me.username
             role = me.role.value
 
-            with ui.button(icon="account_circle").props("flat round").style("color: #94A3B8;"):
+            with ui.button(icon="account_circle", color=None).props("flat round").classes("text-slate-400"):
                 with ui.menu().props("auto-close"):
                     with ui.column().classes("p-3 gap-1"):
-                        ui.label(username).classes("font-semibold").style("color: #E2E8F0;")
-                        ui.label(role.upper()).classes("text-xs").style(
-                            f"color: {'#EF4444' if role == 'admin' else '#F59E0B' if role == 'premium' else '#10B981'};"
+                        ui.label(username).classes("font-semibold text-slate-200")
+                        role_cls = (
+                            "text-red-500"
+                            if role == "admin"
+                            else "text-amber-500"
+                            if role == "premium"
+                            else "text-emerald-500"
                         )
+                        ui.label(role.upper()).classes(f"text-xs {role_cls}")
                     ui.separator()
                     ui.menu_item(
                         "Profile",

@@ -78,7 +78,7 @@ async def open_anarchy_character_editor(
 
         ui.separator().classes("my-3")
         with ui.row().classes("w-full justify-end gap-2"):
-            ui.button("Cancel", on_click=lambda: dialog.submit(None)).props("flat").style("color:#94A3B8;")
+            ui.button("Cancel", on_click=lambda: dialog.submit(None), color=None).props("flat").classes("text-slate-400")
             ui.button(confirm_label, on_click=lambda: dialog.submit("ok")).props("unelevated color=primary")
 
     resolved = await dialog

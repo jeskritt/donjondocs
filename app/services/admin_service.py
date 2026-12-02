@@ -117,7 +117,7 @@ async def reseed_global_data(
     data_dir: Path | None = None,
     on_progress=None,
 ) -> dict[str, int]:
-    """Re-ingest bundled `data/` CSV and JSON rulebooks idempotently.
+    """Re-ingest bundled `data/` JSON rulebooks idempotently.
 
     Only mutates seeded rows (`owner_id IS NULL`). User-owned custom entries,
     characters, users, allies, notes, and creatures are untouched.

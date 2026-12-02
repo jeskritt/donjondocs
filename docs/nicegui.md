@@ -95,14 +95,15 @@ These look like anti-patterns but are intentional — do not "fix" them:
 
 ## Known divergences (deferred)
 
-Recorded so they aren't rediscovered cold. Deferred per YAGNI — not in scope of
-the 3.12 upgrade:
+Recorded so they aren't rediscovered cold:
 
-- `.style('display: none' | 'display: block')` toggles in
-  `app/ui/components/sheet/features_maneuvers.py` and `features_magic.py` could
-  become `bind_visibility_from(...)` for proper reactivity.
-- ~70 hardcoded-hex `.style('color: #...')` calls (e.g.
-  `app/ui/components/header.py`) could move to theme classes / a Tailwind
-  palette instead of inline CSS.
-- `make_sortable()` / `ui.keep_alive` (added in 3.11) are available but unused —
-  adopt only when a concrete need arises.
+- `make_sortable()` (added in NiceGUI 3.11) is available for drag-to-reorder
+  sheet lists once we adopt it.
+- `ui.tab_panels` already defaults to `keep_alive=True` in NiceGUI 4.1, so
+  separate `ui.keep_alive` wrappers are only needed if a non-tab widget must
+  preserve client state while hidden.
+- Inline `color: #...` text styles and `.style('display: none' | 'display: block')`
+  row toggles have been migrated to Tailwind text utility classes (with
+  `color=None` on flat `ui.button` elements so Quasar's default `primary` color
+  doesn't override Tailwind) and native `.set_visibility(...)` via
+  `toggle_element_display`.

@@ -55,7 +55,7 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
                 inp_atk_misc = ui.number("Attack Misc", value=cs.maneuver_attack_misc, step=1).classes('flex-1').props('dense')
                 inp_dc_misc  = ui.number("DC Misc", value=cs.maneuver_dc_misc, step=1).classes('flex-1').props('dense')
             with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+                ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
                 async def _save_header():
                     await _save({
                         "known_traditions": (inp_traditions.value or "").strip(),
@@ -99,7 +99,7 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
                         updated = [cm.model_dump() for cm in state["cs"].combat_maneuvers if cm.id != target_id]
                         await _save({"combat_maneuvers": updated})
                     ui.button(icon='delete', on_click=_rm_maneuver).props('flat round dense color=negative')
-                desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
+                desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').set_visibility(False)
                 with desc_row:
                     render_detail_pairs([
                         ("Degree", str(m['degree'])),
@@ -179,7 +179,7 @@ async def _open_add_maneuver(state, _save, tradition_options, user=None):
 
             lib_select.on_value_change(_on_lib_pick)
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
             async def _confirm():
                 name = inp_name.value.strip()
                 if not name:
@@ -222,7 +222,7 @@ def _open_edit_maneuver(state, _save, maneuver_id):
         inp_stance  = ui.checkbox("Stance", value=man_obj.stance)
         inp_desc    = ui.textarea("Description", value=man_obj.description or "").classes('w-full').props('rows=3')
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
-            ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
+            ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
             async def _confirm():
                 name = inp_name.value.strip()
                 if not name:

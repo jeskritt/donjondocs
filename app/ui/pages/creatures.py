@@ -280,9 +280,10 @@ async def creatures_page():
                     "Update from stat block",
                     icon="auto_fix_high",
                     on_click=_apply_parser,
-                ).props("flat").style("color: #818CF8;")
+                    color=None,
+                ).props("flat").classes("text-indigo-400")
                 with ui.row().classes("gap-2"):
-                    ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                    ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
                     ui.button("Save", on_click=_save_click).props("unelevated color=primary")
         dialog.open()
 
@@ -290,10 +291,10 @@ async def creatures_page():
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
             "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
         ):
-            ui.label("Delete Creature").classes("text-lg font-semibold mb-2").style("color: #EF4444;")
-            ui.label(f"Permanently delete {creature['name']!r}?").style("color: #E2E8F0;")
+            ui.label("Delete Creature").classes("text-lg font-semibold mb-2 text-red-500")
+            ui.label(f"Permanently delete {creature['name']!r}?").classes("text-slate-200")
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
                 async def _do_delete():
                     async with service_session() as session:
@@ -406,7 +407,7 @@ async def creatures_page():
                 max_file_size=MAX_IMPORT_BYTES,
             ).props('accept=".json"').classes("w-full")
             with ui.row().classes("w-full justify-end mt-4"):
-                ui.button("Cancel", on_click=dialog.close).props("flat").style("color: #94A3B8;")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
         dialog.open()
 
     def _build_header_and_filters():

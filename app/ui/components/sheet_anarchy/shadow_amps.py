@@ -304,7 +304,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                 dlg.close()
 
             with ui.row().classes("w-full justify-end gap-2 mt-4"):
-                ui.button("Cancel", on_click=dlg.close).props("flat").style("color:#94A3B8;")
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
                 ui.button("Save", on_click=_commit).props("unelevated color=primary")
         dlg.open()
 
