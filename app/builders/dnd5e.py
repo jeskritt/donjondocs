@@ -6,7 +6,16 @@ Interactions:
 - `app.builders.__init__.py`: Dispatches `SheetStyle.DND5E` (`DnD2014Builder`) and `SheetStyle.DND5E_2024` (`DnD2024Builder`).
 """
 
-from app.builders.base import BaseSheetBuilder
+from app.builders.base import BaseSheetBuilder, compute_weapon_mastery_limit
+
+
+_DND2024_MASTERY_TIERS: dict[str, tuple[tuple[int, int], ...]] = {
+    "fighter": ((16, 6), (10, 5), (4, 4), (1, 3)),
+    "barbarian": ((10, 4), (4, 3), (1, 2)),
+    "paladin": ((1, 2),),
+    "ranger": ((1, 2),),
+    "rogue": ((1, 2),),
+}
 
 
 class DnD2014Builder(BaseSheetBuilder):
@@ -30,25 +39,8 @@ class DnD2014Builder(BaseSheetBuilder):
 
 
 def default_weapon_mastery_limit(character) -> int:
-    """Compute the default 2024 D&D 5e Weapon Mastery cap from class levels.
-
-    SRD 5.2 scaling:
-    - Fighter: 3 (L1–3), 4 (L4–9), 5 (L10–15), 6 (L16+)
-    - Barbarian: 2 (L1–3), 3 (L4–9), 4 (L10+)
-    - Paladin / Ranger / Rogue: 2
-    - Other classes: 0 (can still be overridden per-character, e.g. Weapon Master feat).
-    """
-    total = 0
-    for ce in getattr(character, "classes", []) or []:
-        cname = (ce.name or "").strip().lower()
-        lvl = int(ce.level or 1)
-        if cname == "fighter":
-            total += 6 if lvl >= 16 else (5 if lvl >= 10 else (4 if lvl >= 4 else 3))
-        elif cname == "barbarian":
-            total += 4 if lvl >= 10 else (3 if lvl >= 4 else 2)
-        elif cname in {"paladin", "ranger", "rogue"}:
-            total += 2
-    return total
+    """Compute the default 2024 D&D 5e Weapon Mastery cap from class levels."""
+    return compute_weapon_mastery_limit(character, _DND2024_MASTERY_TIERS)
 
 
 class DnD2024Builder(DnD2014Builder):

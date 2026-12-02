@@ -11,39 +11,26 @@ Interactions:
 - `app.builders.__init__.get_builder`: dispatches `SheetStyle.UM5` here.
 """
 
+from app.builders.base import compute_weapon_mastery_limit
 from app.builders.dnd5e import DnD2014Builder
 from app.schemas.char_sheet_global import MagicType
 
 
-_UM5_THREE_MASTERY_CLASSES = frozenset({
-    "gunslinger",
-    "heavy",
-    "infiltrator",
-    "marshal",
-    "marshall",
-    "martial artist",
-    "sniper",
-})
+_UM5_MASTERY_TIERS: dict[str, tuple[tuple[int, int], ...]] = {
+    "grounder": ((16, 6), (10, 5), (4, 4), (1, 3)),
+    "gunslinger": ((1, 3),),
+    "heavy": ((1, 3),),
+    "infiltrator": ((1, 3),),
+    "marshal": ((1, 3),),
+    "marshall": ((1, 3),),
+    "martial artist": ((1, 3),),
+    "sniper": ((1, 3),),
+}
 
 
 def um5_default_weapon_mastery_limit(character) -> int:
-    """Compute the default UM5 2024 optional Weapon Mastery cap from class levels.
-
-    Matches Ultramodern5-REDUX-DD2024-V1:
-    - Grounder: 3 (L1–3), 4 (L4–9), 5 (L10–15), 6 (L16+)
-    - Gunslinger / Heavy / Infiltrator / Marshal / Martial Artist / Sniper: 3
-    - Other classes (Civilian, Face, Freediver, Magus, Medic, Techie): 0
-      (can still be overridden manually via the Masteries limit dialog).
-    """
-    total = 0
-    for ce in getattr(character, "classes", []) or []:
-        cname = (ce.name or "").strip().lower()
-        lvl = int(ce.level or 1)
-        if cname == "grounder":
-            total += 6 if lvl >= 16 else (5 if lvl >= 10 else (4 if lvl >= 4 else 3))
-        elif cname in _UM5_THREE_MASTERY_CLASSES:
-            total += 3
-    return total
+    """Compute the default UM5 2024 optional Weapon Mastery cap from class levels."""
+    return compute_weapon_mastery_limit(character, _UM5_MASTERY_TIERS)
 
 
 class Um5Builder(DnD2014Builder):

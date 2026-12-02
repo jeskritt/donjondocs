@@ -15,6 +15,7 @@ edit/delete buttons sit outside the clickable area so they don't toggle.
 
 from nicegui import ui
 
+from app.builders.base import resolve_magic_vocab
 from app.schemas.char_sheet_global import MagicType
 from app.schemas.char_sheet_specific import (
     CharacterSpell,
@@ -76,60 +77,21 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
     prepared_label = "River" if has_dark else "Prepared"
 
     # PSIONICS (Voidrunner), HACKING (GeneFunk 2090), EXPLOITS (Carbon 2185),
-    # & FREEDIVER TALENTS/PROGRAMS (UM5 NeuroSpasta): reword fantasy-magic labels.
-    has_psionics = any(r['magic_type'] == MagicType.PSIONICS.value for r in resources)
-    is_exploits = style_flags.get("spell_noun") == "Exploit"
-    is_freediver = style_flags.get("spell_noun") == "Talent / Program"
-    is_hacking = (
-        is_exploits
-        or is_freediver
-        or style_flags.get("spell_noun") == "Hack"
-        or any(r['magic_type'] == MagicType.HACKING.value for r in resources)
-    )
+    # & FREEDIVER TALENTS/PROGRAMS (UM5 NeuroSpasta): data-driven vocabulary.
+    vocab = resolve_magic_vocab(style_flags, resources)
+    is_exploits = vocab["is_exploits"]
+    is_hacking = vocab["is_hacking"]
+    spell_noun = vocab["spell_noun"]
+    dc_label = vocab["dc_label"]
+    atk_label = vocab["atk_label"]
+    resource_noun = vocab["resource_noun"]
+    cast_label = vocab["cast_label"]
+    school_label = vocab["school_label"]
+    ritual_label = vocab["ritual_label"]
     attr_options = list(style_flags.get("attribute_order") or ["STR", "DEX", "CON", "INT", "WIS", "CHA"])
     if cs.vigor_enabled and "VIG" not in attr_options:
         attr_options.append("VIG")
     exploit_pool_label = style_flags.get("exploit_pool_label") or ""
-    if is_exploits:
-        spell_noun = "Exploit"
-        dc_label = "Exploit Save DC"
-        atk_label = "Exploit Attack"
-        resource_noun = "Hacking Resource"
-        cast_label = "Action"
-        school_label = "Exploit Tier"
-        ritual_label = "Ritual"
-    elif is_freediver:
-        spell_noun = "Talent / Program"
-        dc_label = "Dive Save DC"
-        atk_label = "Firewall Attack"
-        resource_noun = "Hacking Resource"
-        cast_label = "Activation"
-        school_label = "Type"
-        ritual_label = "Ritual"
-    elif is_hacking:
-        spell_noun = "Hack"
-        dc_label = "Hack Save DC"
-        atk_label = "Hack Attack"
-        resource_noun = "Hacking Resource"
-        cast_label = "Launch Time"
-        school_label = "Hack Type"
-        ritual_label = "Take Your Time"
-    elif has_psionics:
-        spell_noun = "Power"
-        dc_label = "Power DC"
-        atk_label = "Manifest Atk"
-        resource_noun = "Magic Resource"
-        cast_label = "Casting Time"
-        school_label = "School"
-        ritual_label = "Ritual"
-    else:
-        spell_noun = "Spell"
-        dc_label = "Save DC"
-        atk_label = "Attack"
-        resource_noun = "Magic Resource"
-        cast_label = "Casting Time"
-        school_label = "School"
-        ritual_label = "Ritual"
 
     # Which resource expansions are open. Bound into page `state` so they survive
     # the `_save` re-render — otherwise spending a pool with +/- collapses the card

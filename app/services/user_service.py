@@ -218,9 +218,3 @@ async def update_profile(
     await db.flush()
     await db.refresh(user)
     return user
-
-
-async def get_user_count(db: AsyncSession) -> int:
-    """Get total user count (for dashboard stats)."""
-    result = await db.execute(select(func.count(User.id)))
-    return result.scalar() or 0

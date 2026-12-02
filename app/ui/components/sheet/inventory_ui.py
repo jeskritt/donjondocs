@@ -278,6 +278,28 @@ def render_container_badge(container: InventoryContainer | dict[str, Any] | None
     )
 
 
+def build_container_select(
+    containers: list[Any],
+    initial_id: str | None = None,
+    *,
+    props: str = "dense",
+    classes: str = "w-full",
+):
+    """Render a `Group / Container` dropdown when the character has at least one group."""
+    if not containers:
+        return None
+    opts: dict[str, str] = {"": "Ungrouped / Loose"}
+    for c in containers:
+        cid = _attr_or_key(c, "id")
+        cname = _attr_or_key(c, "name", "")
+        ckind = _attr_or_key(c, "kind", "container")
+        carried = bool(_attr_or_key(c, "carried", True))
+        if cid:
+            opts[cid] = cname + (" (Stored)" if (ckind == "container" and not carried) else "")
+    init_val = initial_id if initial_id in opts else ""
+    return ui.select(options=opts, value=init_val, label="Group / Container").props(props).classes(classes)
+
+
 def render_container_move_button(
     current_container_id: str | None,
     containers: list[Any],

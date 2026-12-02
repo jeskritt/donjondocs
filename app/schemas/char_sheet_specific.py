@@ -178,7 +178,7 @@ class CharacterSpell(BaseModel):
 
     :param name: spell name
     :param level: spell slot level (0 = cantrip)
-    :param school: legacy — kept for backward compat, not displayed
+    :param school: spell school / hack type / exploit tier (shown in expanded spell view)
     :param description: free-form effect text
     :param casting_time: e.g. "1 action", "1 bonus action", "1 minute"
     :param duration: e.g. "Instantaneous", "1 hour"

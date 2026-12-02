@@ -23,6 +23,7 @@ from app.services.inventory_helpers import (
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.components.sheet.inventory_ui import (
+    build_container_select,
     open_container_dialog,
     render_container_accordions,
     render_container_move_button,
@@ -151,14 +152,12 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                 qty_in = ui.number("Qty", value=existing.quantity if is_edit else 1, min=0, step=1).props("dense outlined dark").classes("w-20")
             notes_in = ui.input("Notes / Effect", value=existing.notes if is_edit else "").props("dense outlined dark").classes("w-full mt-2")
 
-            containers = list(cs.inventory_containers or [])
-            container_sel = None
-            if containers:
-                c_opts = {"": "Ungrouped / Loose"}
-                for c in containers:
-                    c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
-                init_cid = (existing.container_id if is_edit and existing.container_id in c_opts else "")
-                container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").props("dense outlined dark").classes("w-full mt-2")
+            container_sel = build_container_select(
+                list(cs.inventory_containers or []),
+                existing.container_id if is_edit else None,
+                props="dense outlined dark",
+                classes="w-full mt-2",
+            )
 
             seed_container_box = None
             merge_stack_box = None

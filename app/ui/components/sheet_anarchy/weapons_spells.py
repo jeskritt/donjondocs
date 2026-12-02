@@ -22,6 +22,7 @@ from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.components.sheet.inventory_ui import (
     build_ammo_form_fields,
+    build_container_select,
     render_ammo_inline,
     render_container_badge,
     render_container_move_button,
@@ -130,14 +131,12 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
 
             notes_in = ui.input("Notes", value=existing.notes if existing else "").props("dense outlined dark").classes("w-full mt-2")
 
-            containers = list(cs.inventory_containers or [])
-            container_sel = None
-            if containers:
-                c_opts = {"": "Ungrouped / Loose"}
-                for c in containers:
-                    c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
-                init_cid = (existing.container_id if existing and existing.container_id in c_opts else "")
-                container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").props("dense outlined dark").classes("w-full mt-2")
+            container_sel = build_container_select(
+                list(cs.inventory_containers or []),
+                existing.container_id if existing else None,
+                props="dense outlined dark",
+                classes="w-full mt-2",
+            )
 
             read_ammo = build_ammo_form_fields(
                 existing.ammo if existing else None,

@@ -190,17 +190,6 @@ class Armor(BaseModel):
     source: SheetStyle
     owner_id: str | None = None
 
-class CombatManeuver(BaseModel):
-    name: str
-    description: str | None = None
-    reference: str | None = None
-    tradition: str | None = None
-    exertion: str | None = None
-    activation: str | None = None
-    tier: str | None = None
-    source: SheetStyle
-    owner_id: str | None = None
-
 class Spell(BaseModel):
     name: str
     description: str | None = None

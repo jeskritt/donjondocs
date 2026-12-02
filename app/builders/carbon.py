@@ -18,9 +18,13 @@ Interactions:
 
 from __future__ import annotations
 
-import re
-
-from app.builders.base import _PROF_MULT, _modifier, _score_total
+from app.builders.base import (
+    _PROF_MULT,
+    _modifier,
+    _score_total,
+    compute_damage_reduction,
+    parse_dr_from_notes as parse_carbon_dr_from_notes,  # noqa: F401
+)
 from app.builders.dnd5e import DnD2014Builder
 from app.schemas.char_sheet_specific import Character
 
@@ -53,72 +57,10 @@ CARBON_BODY_SLOTS: tuple[str, ...] = (
     "Any",
 )
 
-_CARBON_DR_RE = re.compile(r"\bDR\s*/?\s*(\d+)\b", re.IGNORECASE)
-
-
-def parse_carbon_dr_from_notes(notes: str | None) -> int:
-    """Extract numeric Damage Reduction from Carbon armor notes (e.g. 'DR 2 (Ballistic)' or 'DR/3 Ballistic')."""
-    if not notes:
-        return 0
-    m = _CARBON_DR_RE.search(notes)
-    return int(m.group(1)) if m else 0
-
 
 def _compute_carbon_dr(character: Character) -> dict:
-    """Derive Carbon 2185 Ballistic DR from equipped armor, stacking DR augmentations, and misc."""
-    equipped_armor = next(
-        (
-            i for i in character.inventory
-            if i.equipped and i.item_type == "armor" and not i.is_shield
-        ),
-        None,
-    )
-    armor_dr = 0
-    armor_name = None
-    if equipped_armor is not None:
-        armor_dr = (
-            int(equipped_armor.damage_reduction)
-            if equipped_armor.damage_reduction is not None
-            else parse_carbon_dr_from_notes(equipped_armor.item_notes)
-        )
-        armor_name = equipped_armor.name
-
-    stacking_aug_dr = 0
-    non_stacking_aug_dr = 0
-    non_stacking_aug_name = None
-    stacking_sources: list[str] = []
-
-    for it in character.inventory:
-        if it.item_type == "upgrade" and it.equipped and it.damage_reduction:
-            val = int(it.damage_reduction)
-            if it.stacks_dr:
-                stacking_aug_dr += val
-                stacking_sources.append(it.name)
-            elif val > non_stacking_aug_dr:
-                non_stacking_aug_dr = val
-                non_stacking_aug_name = it.name
-
-    if non_stacking_aug_dr > armor_dr:
-        base_dr = non_stacking_aug_dr
-        base_source = non_stacking_aug_name
-    elif armor_dr > 0:
-        base_dr = armor_dr
-        base_source = armor_name
-    else:
-        base_dr = 0
-        base_source = None
-
-    misc = int(character.dr_misc or 0)
-    total = max(0, base_dr + stacking_aug_dr + misc)
-    source_parts = [p for p in [base_source, *stacking_sources] if p]
-    return {
-        "total": total,
-        "armor": armor_dr,
-        "upgrade": stacking_aug_dr + non_stacking_aug_dr,
-        "base": base_dr + stacking_aug_dr,
-        "base_source": " + ".join(source_parts) if source_parts else None,
-        "misc": misc,
-    }
+    """Derive Carbon 2185 Ballistic DR (armor + stacking DR augmentations + misc)."""
+    return compute_damage_reduction(character, allow_stacking_upgrades=True)
 
 
 def _compute_blood_toxicity(character: Character) -> dict:

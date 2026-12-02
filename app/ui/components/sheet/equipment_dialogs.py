@@ -44,7 +44,7 @@ from app.services.inventory_helpers import (
 )
 from app.services.session import service_session
 from app.services.stat_block_library import extract_item_stat_block
-from app.ui.components.sheet.inventory_ui import build_ammo_form_fields
+from app.ui.components.sheet.inventory_ui import build_ammo_form_fields, build_container_select
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 # Base 5e-family attunement cap; a per-character `attunement_bonus` is added on top.
@@ -248,17 +248,11 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
             cat_filter.on_value_change(_on_cat_change)
 
         qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes("w-full").props("dense") if item_type != "upgrade" else None
-        containers = list(cs_init.inventory_containers or [])
-        container_sel = None
-        if containers and item_type in ("weapon", "armor", "item"):
-            c_opts = {"": "Ungrouped / Loose"}
-            for c in containers:
-                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
-            container_sel = ui.select(
-                options=c_opts,
-                value="",
-                label="Group / Container",
-            ).classes("w-full").props("dense")
+        container_sel = (
+            build_container_select(list(cs_init.inventory_containers or []))
+            if item_type in ("weapon", "armor", "item")
+            else None
+        )
         show_attunement = style_flags.get("show_attunement", True)
         show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
         show_dr = bool(style_flags.get("show_damage_reduction", False))
@@ -644,6 +638,161 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
     dialog.open()
 
 
+def _build_inventory_item_form(
+    cs_init,
+    item_type: str,
+    *,
+    target: InventoryItem | None = None,
+    show_attunement: bool = True,
+    show_weapon_mastery: bool = False,
+    show_dr: bool = False,
+    use_blood_tox: bool = False,
+) -> dict:
+    """Render shared form fields for both Add Custom and Edit Inventory dialogs.
+
+    Returns a dict of widget handles (and `read_ammo` callable for weapons).
+    """
+    is_edit = target is not None
+    w: dict = {}
+    w["name"] = ui.input("Name*", value=target.name if is_edit else "").classes("w-full")
+    w["qty"] = (
+        ui.number(
+            "Quantity",
+            value=target.quantity if is_edit else 1,
+            step=1,
+            min=0 if is_edit else 1,
+        ).classes("w-full").props("dense")
+        if item_type != "upgrade"
+        else None
+    )
+    w["container"] = (
+        build_container_select(
+            list(cs_init.inventory_containers or []),
+            target.container_id if is_edit else None,
+        )
+        if item_type in ("weapon", "armor", "item")
+        else None
+    )
+
+    if item_type == "weapon":
+        if not is_edit:
+            w["type"] = ui.input("Type (e.g. Simple Melee)").classes("w-full").props("dense")
+        w["dmg"] = ui.input("Damage (e.g. 1d8)", value=(target.damage or "") if is_edit else "").classes("w-full").props("dense")
+        w["dmgt"] = ui.input("Damage Type (e.g. slashing)", value=(target.damage_type or "") if is_edit else "").classes("w-full").props("dense")
+        w["range"] = ui.input("Range (e.g. 20/60)", value=(target.weapon_range or "") if is_edit else "").classes("w-full").props("dense")
+        w["weight"] = ui.input("Weight", value=(target.weight or "") if is_edit else "").classes("w-full").props("dense")
+        w["value"] = ui.input("Cost", value=(target.value or "") if is_edit else "").classes("w-full").props("dense")
+        w["notes"] = ui.input("Properties", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
+        if show_weapon_mastery:
+            w["mastery"] = ui.input(
+                "Mastery (e.g. Cleave, Graze, Nick, Precision, Push, Sap, Slow, Topple, Unique, Vex)",
+                value=(extract_weapon_mastery(target.item_notes, target.weapon_mastery) or "") if is_edit else "",
+            ).classes("w-full").props("dense")
+    elif item_type == "armor":
+        w["type"] = ui.input(
+            "Type (e.g. Light, Medium, Heavy, Shield)" if is_edit else "Type (e.g. Light)",
+            value=("Shield" if (is_edit and target.is_shield) else ""),
+        ).classes("w-full").props("dense")
+        w["ac"] = ui.input("AC (e.g. 11 + Dex)", value=(target.armor_class or "") if is_edit else "").classes("w-full").props("dense")
+        if show_dr:
+            cur_dr = (
+                (target.damage_reduction if target.damage_reduction is not None else parse_carbon_dr_from_notes(target.item_notes))
+                if is_edit
+                else 0
+            )
+            w["dr"] = ui.number("Damage Reduction (DR)", value=cur_dr, min=0, step=1).classes("w-full").props("dense")
+        if not is_edit:
+            w["str"] = ui.input("Strength Requirement").classes("w-full").props("dense")
+        w["weight"] = ui.input("Weight", value=(target.weight or "") if is_edit else "").classes("w-full").props("dense")
+        w["value"] = ui.input("Cost", value=(target.value or "") if is_edit else "").classes("w-full").props("dense")
+        w["notes"] = ui.input("Notes", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
+    elif item_type == "upgrade":
+        if use_blood_tox:
+            cur_slot = (target.upgrade_category if (is_edit and target.upgrade_category in CARBON_BODY_SLOTS) else "Neural")
+            w["u_cat"] = ui.select(list(CARBON_BODY_SLOTS), label="Body Slot", value=cur_slot).classes("w-full").props("dense")
+            cur_t = (target.upgrade_tier if (is_edit and target.upgrade_tier is not None) else 1)
+            cur_bt = (
+                target.blood_toxicity
+                if (is_edit and target.blood_toxicity is not None)
+                else CARBON_BLOOD_TOX_BY_TIER.get(cur_t, 0)
+            )
+            with ui.row().classes("w-full gap-2"):
+                w["u_tier"] = ui.select([0, 1, 2, 3, 4, 5], label="Tier", value=cur_t).classes("flex-1").props("dense")
+                w["u_btox"] = ui.number("Blood Toxicity", value=cur_bt, min=0, step=1).classes("flex-1").props("dense")
+            if not is_edit:
+                w["u_tier"].on_value_change(
+                    lambda e: w["u_btox"].set_value(CARBON_BLOOD_TOX_BY_TIER.get(int(e.value or 0), 0))
+                )
+            w["u_brand"] = ui.input(
+                "Manufacturer" if is_edit else "Manufacturer (e.g. ZA Korp, SHNZN, REKY)",
+                value=(target.upgrade_brand or "") if is_edit else "",
+            ).classes("w-full").props("dense")
+            w["value"] = ui.input(
+                "Cost" if is_edit else "Cost (e.g. 120,000₩)",
+                value=(target.value or "") if is_edit else "",
+            ).classes("w-full").props("dense")
+            w["dr"] = ui.number(
+                "Damage Reduction (DR, optional)",
+                value=(target.damage_reduction or 0) if is_edit else 0,
+                min=0,
+                step=1,
+            ).classes("w-full").props("dense")
+            w["notes"] = ui.input("Effect Summary", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
+            with ui.row().classes("w-full gap-4"):
+                w["u_installed"] = ui.checkbox("Installed", value=bool(target.equipped) if is_edit else True).props("color=orange")
+                w["u_stacks_dr"] = ui.checkbox("DR stacks with armor", value=bool(target.stacks_dr) if is_edit else False)
+        else:
+            w["u_cat"] = ui.select(
+                ["Bioware", "Cybernetic", "Daemon"],
+                label="Upgrade Category",
+                value=(target.upgrade_category or "Cybernetic") if is_edit else "Cybernetic",
+            ).classes("w-full").props("dense")
+            w["u_brand"] = ui.input(
+                "Brand" if is_edit else "Brand (e.g. Vitruvian, Hexie, Apollo)",
+                value=(target.upgrade_brand or "") if is_edit else "",
+            ).classes("w-full").props("dense")
+            w["value"] = ui.input(
+                "Cost" if is_edit else "Cost (e.g. シ25,000)",
+                value=(target.value or "") if is_edit else "",
+            ).classes("w-full").props("dense")
+            w["dr"] = ui.number(
+                "Damage Reduction (DR, optional)",
+                value=(target.damage_reduction or 0) if is_edit else 0,
+                min=0,
+                step=1,
+            ).classes("w-full").props("dense")
+            w["notes"] = ui.input("Effect Summary", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
+            with ui.row().classes("w-full gap-4"):
+                w["u_installed"] = ui.checkbox("Installed", value=bool(target.equipped) if is_edit else True).props("color=light-green")
+                w["u_counts"] = ui.checkbox("Counts toward upgrade cap", value=bool(target.counts_toward_upgrades) if is_edit else True)
+    else:
+        if not is_edit:
+            w["type"] = ui.input("Type").classes("w-full").props("dense")
+        w["weight"] = ui.input("Weight", value=(target.weight or "") if is_edit else "").classes("w-full").props("dense")
+        w["value"] = ui.input("Cost", value=(target.value or "") if is_edit else "").classes("w-full").props("dense")
+        w["notes"] = ui.input("Effects/Notes", value=(target.item_notes or "") if is_edit else "").classes("w-full").props("dense")
+
+    w["desc"] = ui.textarea("Description (markdown)", value=(target.notes or "") if is_edit else "").classes("w-full").props("rows=3")
+    w["attuned"] = (
+        ui.checkbox("Attuned", value=bool(target.attuned) if is_edit else False)
+        if (show_attunement and item_type != "upgrade")
+        else None
+    )
+    w["mastery_box"] = (
+        ui.checkbox("Weapon Mastery", value=bool(target.mastery_active) if is_edit else False).props("color=amber")
+        if (item_type == "weapon" and show_weapon_mastery)
+        else None
+    )
+    if item_type == "weapon":
+        reserve_items = [x.model_dump() for x in cs_init.inventory if x.item_type == "item"]
+        w["read_ammo"] = build_ammo_form_fields(
+            target.ammo if is_edit else None,
+            reserve_items,
+            detected_capacity=parse_weapon_magazine_capacity(target.item_notes) if is_edit else None,
+        )
+    return w
+
+
 def open_custom_dialog(state, user, _save, item_type: str) -> None:
     """Open the Add Custom Weapon / Armor / Item / Upgrade dialog."""
     cs_init = state["cs"]
@@ -654,117 +803,46 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
 
     with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE + " max-height: 88vh; overflow-y: auto;"):
         ui.label(f"Add Custom {custom_noun}").classes("text-lg font-bold mb-2 text-white")
-        inp_name = ui.input("Name*").classes("w-full")
-        qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes("w-full").props("dense") if item_type != "upgrade" else None
-        containers = list(cs_init.inventory_containers or [])
-        container_sel = None
-        if containers and item_type in ("weapon", "armor", "item"):
-            c_opts = {"": "Ungrouped / Loose"}
-            for c in containers:
-                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
-            container_sel = ui.select(options=c_opts, value="", label="Group / Container").classes("w-full").props("dense")
-        show_attunement = style_flags.get("show_attunement", True)
-        show_weapon_mastery = style_flags.get("show_weapon_mastery", False)
-        show_dr = bool(style_flags.get("show_damage_reduction", False))
-        inp_mastery = None
-        inp_dr = None
-        inp_u_cat = None
-        inp_u_brand = None
-        inp_u_counts = None
-        inp_u_installed = None
-        inp_u_tier = None
-        inp_u_btox = None
-        inp_u_stacks_dr = None
-        read_ammo = None
-
-        if item_type == "weapon":
-            inp_type = ui.input("Type (e.g. Simple Melee)").classes("w-full").props("dense")
-            inp_dmg = ui.input("Damage (e.g. 1d8)").classes("w-full").props("dense")
-            inp_dmgt = ui.input("Damage Type (e.g. slashing)").classes("w-full").props("dense")
-            inp_range = ui.input("Range (e.g. 20/60)").classes("w-full").props("dense")
-            inp_weight = ui.input("Weight").classes("w-full").props("dense")
-            inp_value = ui.input("Cost").classes("w-full").props("dense")
-            inp_notes = ui.input("Properties").classes("w-full").props("dense")
-            if show_weapon_mastery:
-                inp_mastery = ui.input("Mastery (e.g. Cleave, Graze, Nick, Precision, Push, Sap, Slow, Topple, Unique, Vex)").classes("w-full").props("dense")
-        elif item_type == "armor":
-            inp_type = ui.input("Type (e.g. Light)").classes("w-full").props("dense")
-            inp_ac = ui.input("AC (e.g. 11 + Dex)").classes("w-full").props("dense")
-            if show_dr:
-                inp_dr = ui.number("Damage Reduction (DR)", value=0, min=0, step=1).classes("w-full").props("dense")
-            inp_str = ui.input("Strength Requirement").classes("w-full").props("dense")
-            inp_weight = ui.input("Weight").classes("w-full").props("dense")
-            inp_value = ui.input("Cost").classes("w-full").props("dense")
-            inp_notes = ui.input("Notes").classes("w-full").props("dense")
-        elif item_type == "upgrade":
-            if use_blood_tox:
-                inp_u_cat = ui.select(list(CARBON_BODY_SLOTS), label="Body Slot", value="Neural").classes("w-full").props("dense")
-                with ui.row().classes("w-full gap-2"):
-                    inp_u_tier = ui.select([0, 1, 2, 3, 4, 5], label="Tier", value=1).classes("flex-1").props("dense")
-                    inp_u_btox = ui.number("Blood Toxicity", value=1, min=0, step=1).classes("flex-1").props("dense")
-                inp_u_tier.on_value_change(lambda e: inp_u_btox.set_value(CARBON_BLOOD_TOX_BY_TIER.get(int(e.value or 0), 0)))
-                inp_u_brand = ui.input("Manufacturer (e.g. ZA Korp, SHNZN, REKY)").classes("w-full").props("dense")
-                inp_value = ui.input("Cost (e.g. 120,000₩)").classes("w-full").props("dense")
-                inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes("w-full").props("dense")
-                inp_effects = ui.input("Effect Summary").classes("w-full").props("dense")
-                with ui.row().classes("w-full gap-4"):
-                    inp_u_installed = ui.checkbox("Installed", value=True).props("color=orange")
-                    inp_u_stacks_dr = ui.checkbox("DR stacks with armor", value=False)
-            else:
-                inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value="Cybernetic").classes("w-full").props("dense")
-                inp_u_brand = ui.input("Brand (e.g. Vitruvian, Hexie, Apollo)").classes("w-full").props("dense")
-                inp_value = ui.input("Cost (e.g. シ25,000)").classes("w-full").props("dense")
-                inp_dr = ui.number("Damage Reduction (DR, optional)", value=0, min=0, step=1).classes("w-full").props("dense")
-                inp_effects = ui.input("Effect Summary").classes("w-full").props("dense")
-                with ui.row().classes("w-full gap-4"):
-                    inp_u_installed = ui.checkbox("Installed", value=True).props("color=light-green")
-                    inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=True)
-        else:
-            inp_type = ui.input("Type").classes("w-full").props("dense")
-            inp_weight = ui.input("Weight").classes("w-full").props("dense")
-            inp_value = ui.input("Cost").classes("w-full").props("dense")
-            inp_effects = ui.input("Effects/Notes").classes("w-full").props("dense")
-
-        inp_desc = ui.textarea("Description (markdown)").classes("w-full").props("rows=3")
-        attuned_box = ui.checkbox("Attuned") if (show_attunement and item_type != "upgrade") else None
-        mastery_box = (
-            ui.checkbox("Weapon Mastery").props("color=amber")
-            if (item_type == "weapon" and show_weapon_mastery)
-            else None
+        w = _build_inventory_item_form(
+            cs_init,
+            item_type,
+            target=None,
+            show_attunement=style_flags.get("show_attunement", True),
+            show_weapon_mastery=style_flags.get("show_weapon_mastery", False),
+            show_dr=bool(style_flags.get("show_damage_reduction", False)),
+            use_blood_tox=use_blood_tox,
         )
-        if item_type == "weapon":
-            reserve_items = [x.model_dump() for x in cs_init.inventory if x.item_type == "item"]
-            read_ammo = build_ammo_form_fields(None, reserve_items)
 
         with ui.row().classes("w-full justify-end gap-2 mt-4"):
             ui.button("Cancel", on_click=dialog.close).props("flat").style("color:#94A3B8;")
 
             async def _confirm():
                 cs = state["cs"]
-                name = (inp_name.value or "").strip()
+                name = (w["name"].value or "").strip()
                 if not name:
                     notify_error("Name is required")
                     return
-                desc = (inp_desc.value or "").strip()
-                attuned = bool(attuned_box.value) if attuned_box is not None else False
-                mastery_active = bool(mastery_box.value) if mastery_box is not None else False
-                mastery_val = (inp_mastery.value or "").strip() if inp_mastery is not None else ""
+                desc = (w["desc"].value or "").strip()
+                attuned = bool(w["attuned"].value) if w.get("attuned") is not None else False
+                mastery_active = bool(w["mastery_box"].value) if w.get("mastery_box") is not None else False
+                mastery_val = (w["mastery"].value or "").strip() if w.get("mastery") is not None else ""
                 chosen_container_id = (
-                    (container_sel.value or "").strip() or None
-                    if container_sel is not None
+                    (w["container"].value or "").strip() or None
+                    if w.get("container") is not None
                     else None
                 )
+                qty_val = int(w["qty"].value or 1) if w.get("qty") is not None else 1
 
                 async with service_session() as session:
                     if item_type == "weapon":
                         dto = CustomWeaponInput(
-                            name=name, weapon_type=inp_type.value or "", damage=inp_dmg.value or "",
-                            damage_type=inp_dmgt.value or "", weapon_range=inp_range.value or "",
-                            weight=inp_weight.value or "", value=inp_value.value or "", notes=inp_notes.value or "",
+                            name=name, weapon_type=w["type"].value or "", damage=w["dmg"].value or "",
+                            damage_type=w["dmgt"].value or "", weapon_range=w["range"].value or "",
+                            weight=w["weight"].value or "", value=w["value"].value or "", notes=w["notes"].value or "",
                         )
                         await add_custom_weapon(session, user.id, cs.style, dto)
                         inv_item = InventoryItem(
-                            item_type="weapon", name=name, quantity=int(qty_inp.value or 1),
+                            item_type="weapon", name=name, quantity=qty_val,
                             damage=dto.damage, damage_type=dto.damage_type,
                             weapon_range=dto.weapon_range, weight=dto.weight,
                             value=dto.value, item_notes=dto.notes, notes=desc,
@@ -772,21 +850,21 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                             mastery_active=mastery_active,
                             weapon_mastery=mastery_val or extract_weapon_mastery(dto.notes),
                             container_id=chosen_container_id,
-                            ammo=read_ammo() if read_ammo is not None else None,
+                            ammo=w["read_ammo"]() if w.get("read_ammo") is not None else None,
                         )
                     elif item_type == "armor":
                         base_ac, dex_cap, is_shield = parse_armor_stats(
-                            inp_type.value, inp_ac.value, None,
+                            w["type"].value, w["ac"].value, None,
                         )
                         dto = CustomArmorInput(
-                            name=name, armor_type=inp_type.value or "", armor_class=inp_ac.value or "",
-                            strength_requirement=inp_str.value or "",
-                            weight=inp_weight.value or "", value=inp_value.value or "", notes=inp_notes.value or "",
+                            name=name, armor_type=w["type"].value or "", armor_class=w["ac"].value or "",
+                            strength_requirement=w["str"].value or "",
+                            weight=w["weight"].value or "", value=w["value"].value or "", notes=w["notes"].value or "",
                         )
                         await add_custom_armor(session, user.id, cs.style, dto)
-                        dr_val = int(inp_dr.value or 0) if inp_dr is not None else None
+                        dr_val = int(w["dr"].value or 0) if w.get("dr") is not None else None
                         inv_item = InventoryItem(
-                            item_type="armor", name=name, quantity=int(qty_inp.value or 1),
+                            item_type="armor", name=name, quantity=qty_val,
                             armor_class=dto.armor_class,
                             base_ac=base_ac, dex_cap=dex_cap, is_shield=is_shield,
                             damage_reduction=dr_val,
@@ -796,15 +874,16 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                             container_id=chosen_container_id,
                         )
                     elif item_type == "upgrade":
-                        u_cat = inp_u_cat.value or ("Neural" if use_blood_tox else "Cybernetic")
-                        u_brand = (inp_u_brand.value or "").strip()
-                        u_counts = bool(inp_u_counts.value) if inp_u_counts is not None else True
-                        u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
-                        u_tier = int(inp_u_tier.value) if inp_u_tier is not None and inp_u_tier.value is not None else None
-                        u_btox = int(inp_u_btox.value or 0) if inp_u_btox is not None else None
-                        u_stacks = bool(inp_u_stacks_dr.value) if inp_u_stacks_dr is not None else False
+                        u_cat = w["u_cat"].value or ("Neural" if use_blood_tox else "Cybernetic")
+                        u_brand = (w["u_brand"].value or "").strip()
+                        u_counts = bool(w["u_counts"].value) if w.get("u_counts") is not None else True
+                        u_dr = int(w["dr"].value or 0) if w.get("dr") is not None else 0
+                        u_tier = int(w["u_tier"].value) if w.get("u_tier") is not None and w["u_tier"].value is not None else None
+                        u_btox = int(w["u_btox"].value or 0) if w.get("u_btox") is not None else None
+                        u_stacks = bool(w["u_stacks_dr"].value) if w.get("u_stacks_dr") is not None else False
+                        eff_summary = (w["notes"].value or "").strip()
                         meta_payload = {
-                            "summary": (inp_effects.value or "").strip(),
+                            "summary": eff_summary,
                             "category": u_cat,
                             "brand": u_brand,
                             "counts_toward_cap": (u_tier > 0) if (use_blood_tox and u_tier is not None) else u_counts,
@@ -820,7 +899,7 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                         dto = CustomItemInput(
                             name=name,
                             item_type=(f"Tier {u_tier} Augmentation" if (use_blood_tox and u_tier is not None) else f"{u_cat} Upgrade"),
-                            weight="—", value=inp_value.value or "",
+                            weight="—", value=w["value"].value or "",
                             effects=json.dumps(meta_payload, ensure_ascii=False),
                         )
                         await add_custom_item(session, user.id, cs.style, dto)
@@ -828,9 +907,9 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                             item_type="upgrade",
                             name=name,
                             quantity=1,
-                            equipped=bool(inp_u_installed.value) if inp_u_installed is not None else True,
-                            value=(inp_value.value or "").strip() or None,
-                            item_notes=(inp_effects.value or "").strip() or None,
+                            equipped=bool(w["u_installed"].value) if w.get("u_installed") is not None else True,
+                            value=(w["value"].value or "").strip() or None,
+                            item_notes=eff_summary or None,
                             notes=desc,
                             upgrade_category=u_cat,
                             upgrade_brand=u_brand or None,
@@ -843,12 +922,12 @@ def open_custom_dialog(state, user, _save, item_type: str) -> None:
                         )
                     else:
                         dto = CustomItemInput(
-                            name=name, item_type=inp_type.value or "",
-                            weight=inp_weight.value or "", value=inp_value.value or "", effects=inp_effects.value or "",
+                            name=name, item_type=w["type"].value or "",
+                            weight=w["weight"].value or "", value=w["value"].value or "", effects=w["notes"].value or "",
                         )
                         await add_custom_item(session, user.id, cs.style, dto)
                         inv_item = InventoryItem(
-                            item_type="item", name=name, quantity=int(qty_inp.value or 1),
+                            item_type="item", name=name, quantity=qty_val,
                             weight=dto.weight, value=dto.value, notes=desc,
                             is_custom=True, attuned=attuned,
                             container_id=chosen_container_id,
@@ -888,95 +967,15 @@ def open_edit_inventory_dialog(
 
     with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE + " max-height: 88vh; overflow-y: auto;"):
         ui.label(f"Edit {item_type.title()}").classes("text-lg font-bold mb-2 text-white")
-        inp_name = ui.input("Name*", value=target.name).classes("w-full")
-        qty_inp = ui.number("Quantity", value=target.quantity, step=1, min=0).classes("w-full").props("dense") if item_type != "upgrade" else None
-        containers = list(cs_init.inventory_containers or [])
-        container_sel = None
-        if containers and item_type in ("weapon", "armor", "item"):
-            c_opts = {"": "Ungrouped / Loose"}
-            for c in containers:
-                c_opts[c.id] = c.name + (" (Stored)" if (c.kind == "container" and not c.carried) else "")
-            init_cid = target.container_id if target.container_id in c_opts else ""
-            container_sel = ui.select(options=c_opts, value=init_cid, label="Group / Container").classes("w-full").props("dense")
-        inp_mastery = None
-        inp_dr = None
-        inp_u_cat = None
-        inp_u_brand = None
-        inp_u_counts = None
-        inp_u_installed = None
-        inp_u_tier = None
-        inp_u_btox = None
-        inp_u_stacks_dr = None
-        read_ammo = None
-
-        if item_type == "weapon":
-            inp_dmg = ui.input("Damage (e.g. 1d8)", value=target.damage or "").classes("w-full").props("dense")
-            inp_dmgt = ui.input("Damage Type (e.g. slashing)", value=target.damage_type or "").classes("w-full").props("dense")
-            inp_range = ui.input("Range (e.g. 20/60)", value=target.weapon_range or "").classes("w-full").props("dense")
-            inp_weight = ui.input("Weight", value=target.weight or "").classes("w-full").props("dense")
-            inp_value = ui.input("Cost", value=target.value or "").classes("w-full").props("dense")
-            inp_notes = ui.input("Properties", value=target.item_notes or "").classes("w-full").props("dense")
-            if show_weapon_mastery:
-                inp_mastery = ui.input(
-                    "Mastery (e.g. Cleave, Graze, Nick, Precision, Push, Sap, Slow, Topple, Unique, Vex)",
-                    value=extract_weapon_mastery(target.item_notes, target.weapon_mastery) or "",
-                ).classes("w-full").props("dense")
-        elif item_type == "armor":
-            inp_atype = ui.input(
-                "Type (e.g. Light, Medium, Heavy, Shield)",
-                value=("Shield" if target.is_shield else ""),
-            ).classes("w-full").props("dense")
-            inp_ac = ui.input("AC (e.g. 11 + Dex)", value=target.armor_class or "").classes("w-full").props("dense")
-            if show_dr:
-                cur_dr = target.damage_reduction if target.damage_reduction is not None else parse_carbon_dr_from_notes(target.item_notes)
-                inp_dr = ui.number("Damage Reduction (DR)", value=cur_dr, min=0, step=1).classes("w-full").props("dense")
-            inp_weight = ui.input("Weight", value=target.weight or "").classes("w-full").props("dense")
-            inp_value = ui.input("Cost", value=target.value or "").classes("w-full").props("dense")
-            inp_notes = ui.input("Notes", value=target.item_notes or "").classes("w-full").props("dense")
-        elif item_type == "upgrade":
-            if use_blood_tox:
-                cur_slot = target.upgrade_category if target.upgrade_category in CARBON_BODY_SLOTS else "Neural"
-                inp_u_cat = ui.select(list(CARBON_BODY_SLOTS), label="Body Slot", value=cur_slot).classes("w-full").props("dense")
-                cur_t = target.upgrade_tier if target.upgrade_tier is not None else 1
-                cur_bt = target.blood_toxicity if target.blood_toxicity is not None else CARBON_BLOOD_TOX_BY_TIER.get(cur_t, 0)
-                with ui.row().classes("w-full gap-2"):
-                    inp_u_tier = ui.select([0, 1, 2, 3, 4, 5], label="Tier", value=cur_t).classes("flex-1").props("dense")
-                    inp_u_btox = ui.number("Blood Toxicity", value=cur_bt, min=0, step=1).classes("flex-1").props("dense")
-                inp_u_brand = ui.input("Manufacturer", value=target.upgrade_brand or "").classes("w-full").props("dense")
-                inp_value = ui.input("Cost", value=target.value or "").classes("w-full").props("dense")
-                inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes("w-full").props("dense")
-                inp_notes = ui.input("Effect Summary", value=target.item_notes or "").classes("w-full").props("dense")
-                with ui.row().classes("w-full gap-4"):
-                    inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props("color=orange")
-                    inp_u_stacks_dr = ui.checkbox("DR stacks with armor", value=bool(target.stacks_dr))
-            else:
-                inp_u_cat = ui.select(["Bioware", "Cybernetic", "Daemon"], label="Upgrade Category", value=target.upgrade_category or "Cybernetic").classes("w-full").props("dense")
-                inp_u_brand = ui.input("Brand", value=target.upgrade_brand or "").classes("w-full").props("dense")
-                inp_value = ui.input("Cost", value=target.value or "").classes("w-full").props("dense")
-                inp_dr = ui.number("Damage Reduction (DR, optional)", value=target.damage_reduction or 0, min=0, step=1).classes("w-full").props("dense")
-                inp_notes = ui.input("Effect Summary", value=target.item_notes or "").classes("w-full").props("dense")
-                with ui.row().classes("w-full gap-4"):
-                    inp_u_installed = ui.checkbox("Installed", value=bool(target.equipped)).props("color=light-green")
-                    inp_u_counts = ui.checkbox("Counts toward upgrade cap", value=bool(target.counts_toward_upgrades))
-        else:
-            inp_weight = ui.input("Weight", value=target.weight or "").classes("w-full").props("dense")
-            inp_value = ui.input("Cost", value=target.value or "").classes("w-full").props("dense")
-            inp_notes = ui.input("Effects/Notes", value=target.item_notes or "").classes("w-full").props("dense")
-
-        inp_desc = ui.textarea("Description (markdown)", value=target.notes or "").classes("w-full").props("rows=3")
-        attuned_box = ui.checkbox("Attuned", value=bool(target.attuned)) if (show_attunement and item_type != "upgrade") else None
-        mastery_box = (
-            ui.checkbox("Weapon Mastery", value=bool(target.mastery_active)).props("color=amber")
-            if (item_type == "weapon" and show_weapon_mastery)
-            else None
+        w = _build_inventory_item_form(
+            cs_init,
+            item_type,
+            target=target,
+            show_attunement=show_attunement,
+            show_weapon_mastery=show_weapon_mastery,
+            show_dr=show_dr,
+            use_blood_tox=use_blood_tox,
         )
-        if item_type == "weapon":
-            reserve_items = [x.model_dump() for x in cs_init.inventory if x.item_type == "item"]
-            read_ammo = build_ammo_form_fields(
-                target.ammo,
-                reserve_items,
-                detected_capacity=parse_weapon_magazine_capacity(target.item_notes),
-            )
 
         with ui.row().classes("w-full justify-end gap-2 mt-4"):
             ui.button("Cancel", on_click=dialog.close).props("flat").style("color:#94A3B8;")
@@ -987,22 +986,22 @@ def open_edit_inventory_dialog(
                 if live_target is None:
                     dialog.close()
                     return
-                new_name = (inp_name.value or "").strip()
+                new_name = (w["name"].value or "").strip()
                 if not new_name:
                     notify_error("Name is required")
                     return
-                new_qty = max(0, int(qty_inp.value or 0)) if qty_inp is not None else 1
-                new_desc = (inp_desc.value or "").strip()
-                new_attuned = bool(attuned_box.value) if attuned_box is not None else live_target.attuned
-                new_mastery_active = bool(mastery_box.value) if mastery_box is not None else live_target.mastery_active
+                new_qty = max(0, int(w["qty"].value or 0)) if w.get("qty") is not None else 1
+                new_desc = (w["desc"].value or "").strip()
+                new_attuned = bool(w["attuned"].value) if w.get("attuned") is not None else live_target.attuned
+                new_mastery_active = bool(w["mastery_box"].value) if w.get("mastery_box") is not None else live_target.mastery_active
                 new_mastery_name = (
-                    ((inp_mastery.value or "").strip() or None)
-                    if inp_mastery is not None
+                    ((w["mastery"].value or "").strip() or None)
+                    if w.get("mastery") is not None
                     else live_target.weapon_mastery
                 )
                 new_container_id = (
-                    ((container_sel.value or "").strip() or None)
-                    if container_sel is not None
+                    ((w["container"].value or "").strip() or None)
+                    if w.get("container") is not None
                     else live_target.container_id
                 )
 
@@ -1015,22 +1014,22 @@ def open_edit_inventory_dialog(
                         equipped=live_target.equipped,
                         attuned=new_attuned,
                         container_id=new_container_id,
-                        ammo=read_ammo() if read_ammo is not None else live_target.ammo,
+                        ammo=w["read_ammo"]() if w.get("read_ammo") is not None else live_target.ammo,
                         mastery_active=new_mastery_active,
                         weapon_mastery=new_mastery_name,
                         notes=new_desc,
-                        damage=(inp_dmg.value or "").strip() or None,
-                        damage_type=(inp_dmgt.value or "").strip() or None,
-                        weapon_range=(inp_range.value or "").strip() or None,
-                        weight=(inp_weight.value or "").strip() or None,
-                        value=(inp_value.value or "").strip() or None,
-                        item_notes=(inp_notes.value or "").strip() or None,
+                        damage=(w["dmg"].value or "").strip() or None,
+                        damage_type=(w["dmgt"].value or "").strip() or None,
+                        weapon_range=(w["range"].value or "").strip() or None,
+                        weight=(w["weight"].value or "").strip() or None,
+                        value=(w["value"].value or "").strip() or None,
+                        item_notes=(w["notes"].value or "").strip() or None,
                         ally_id=live_target.ally_id,
                         is_custom=True,
                     )
                 elif item_type == "armor":
                     base_ac, dex_cap, is_shield = parse_armor_stats(
-                        inp_atype.value or "", inp_ac.value or "", None,
+                        w["type"].value or "", w["ac"].value or "", None,
                     )
                     new_entry = InventoryItem(
                         id=live_target.id,
@@ -1041,34 +1040,34 @@ def open_edit_inventory_dialog(
                         attuned=new_attuned,
                         container_id=new_container_id,
                         notes=new_desc,
-                        armor_class=(inp_ac.value or "").strip() or None,
+                        armor_class=(w["ac"].value or "").strip() or None,
                         base_ac=base_ac,
                         dex_cap=dex_cap,
                         is_shield=is_shield,
-                        damage_reduction=int(inp_dr.value or 0) if inp_dr is not None else live_target.damage_reduction,
-                        weight=(inp_weight.value or "").strip() or None,
-                        value=(inp_value.value or "").strip() or None,
-                        item_notes=(inp_notes.value or "").strip() or None,
+                        damage_reduction=int(w["dr"].value or 0) if w.get("dr") is not None else live_target.damage_reduction,
+                        weight=(w["weight"].value or "").strip() or None,
+                        value=(w["value"].value or "").strip() or None,
+                        item_notes=(w["notes"].value or "").strip() or None,
                         ally_id=live_target.ally_id,
                         is_custom=True,
                     )
                 elif item_type == "upgrade":
-                    u_dr = int(inp_dr.value or 0) if inp_dr is not None else 0
-                    u_tier = int(inp_u_tier.value) if inp_u_tier is not None and inp_u_tier.value is not None else live_target.upgrade_tier
-                    u_btox = int(inp_u_btox.value or 0) if inp_u_btox is not None else live_target.blood_toxicity
-                    u_stacks = bool(inp_u_stacks_dr.value) if inp_u_stacks_dr is not None else live_target.stacks_dr
+                    u_dr = int(w["dr"].value or 0) if w.get("dr") is not None else 0
+                    u_tier = int(w["u_tier"].value) if w.get("u_tier") is not None and w["u_tier"].value is not None else live_target.upgrade_tier
+                    u_btox = int(w["u_btox"].value or 0) if w.get("u_btox") is not None else live_target.blood_toxicity
+                    u_stacks = bool(w["u_stacks_dr"].value) if w.get("u_stacks_dr") is not None else live_target.stacks_dr
                     new_entry = InventoryItem(
                         id=live_target.id,
                         item_type="upgrade",
                         name=new_name,
                         quantity=1,
-                        equipped=bool(inp_u_installed.value) if inp_u_installed is not None else live_target.equipped,
+                        equipped=bool(w["u_installed"].value) if w.get("u_installed") is not None else live_target.equipped,
                         notes=new_desc,
-                        value=(inp_value.value or "").strip() or None,
-                        item_notes=(inp_notes.value or "").strip() or None,
-                        upgrade_category=inp_u_cat.value or ("Neural" if use_blood_tox else "Cybernetic"),
-                        upgrade_brand=(inp_u_brand.value or "").strip() or None,
-                        counts_toward_upgrades=bool(inp_u_counts.value) if inp_u_counts is not None else ((u_tier > 0) if (use_blood_tox and u_tier is not None) else True),
+                        value=(w["value"].value or "").strip() or None,
+                        item_notes=(w["notes"].value or "").strip() or None,
+                        upgrade_category=w["u_cat"].value or ("Neural" if use_blood_tox else "Cybernetic"),
+                        upgrade_brand=(w["u_brand"].value or "").strip() or None,
+                        counts_toward_upgrades=bool(w["u_counts"].value) if w.get("u_counts") is not None else ((u_tier > 0) if (use_blood_tox and u_tier is not None) else True),
                         damage_reduction=u_dr if u_dr > 0 else None,
                         upgrade_tier=u_tier,
                         blood_toxicity=u_btox,
@@ -1085,9 +1084,9 @@ def open_edit_inventory_dialog(
                         attuned=new_attuned,
                         container_id=new_container_id,
                         notes=new_desc,
-                        weight=(inp_weight.value or "").strip() or None,
-                        value=(inp_value.value or "").strip() or None,
-                        item_notes=(inp_notes.value or "").strip() or None,
+                        weight=(w["weight"].value or "").strip() or None,
+                        value=(w["value"].value or "").strip() or None,
+                        item_notes=(w["notes"].value or "").strip() or None,
                         ally_id=live_target.ally_id,
                         is_custom=True,
                     )

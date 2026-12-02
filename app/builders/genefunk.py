@@ -14,8 +14,7 @@ Interactions:
 
 from __future__ import annotations
 
-import re
-
+from app.builders.base import compute_damage_reduction, parse_dr_from_notes  # noqa: F401
 from app.builders.dnd5e import DnD2014Builder
 from app.schemas.char_sheet_specific import Character
 
@@ -43,68 +42,10 @@ MOSAIC_LIFESTYLES: dict[int, str] = {
     10: "Lavish",
 }
 
-_DR_RE = re.compile(r"\bDR\s+(\d+)\b", re.IGNORECASE)
-
-
-def parse_dr_from_notes(notes: str | None) -> int:
-    """Extract numeric Damage Reduction from an item's `notes` string (e.g. 'DR 4 | Concealable')."""
-    if not notes:
-        return 0
-    m = _DR_RE.search(notes)
-    return int(m.group(1)) if m else 0
-
 
 def _compute_dr(character: Character) -> dict:
-    """Derive GeneFunk 2090 Damage Reduction from equipped armor, Dermal Weave, and misc.
-
-    Per GeneFunk 2090 rules, Dermal Weave DR does not stack with armor DR (use
-    whichever is higher), while misc bonuses (e.g. vehicle DR or class features)
-    add on top.
-    """
-    equipped_armor = next(
-        (i for i in character.inventory
-         if i.equipped and i.item_type == "armor" and not i.is_shield),
-        None,
-    )
-    armor_dr = 0
-    armor_name = None
-    if equipped_armor is not None:
-        armor_dr = (
-            int(equipped_armor.damage_reduction)
-            if equipped_armor.damage_reduction is not None
-            else parse_dr_from_notes(equipped_armor.item_notes)
-        )
-        armor_name = equipped_armor.name
-
-    # Installed upgrades that grant non-stacking base DR (e.g., Dermal Weave)
-    upgrade_dr = 0
-    upgrade_name = None
-    for it in character.inventory:
-        if it.item_type == "upgrade" and it.equipped and it.damage_reduction:
-            val = int(it.damage_reduction)
-            if val > upgrade_dr:
-                upgrade_dr = val
-                upgrade_name = it.name
-
-    if upgrade_dr > armor_dr:
-        base_dr = upgrade_dr
-        base_source = upgrade_name
-    elif armor_dr > 0:
-        base_dr = armor_dr
-        base_source = armor_name
-    else:
-        base_dr = 0
-        base_source = None
-
-    misc = int(character.dr_misc or 0)
-    return {
-        "total": max(0, base_dr + misc),
-        "armor": armor_dr,
-        "upgrade": upgrade_dr,
-        "base": base_dr,
-        "base_source": base_source,
-        "misc": misc,
-    }
+    """Derive GeneFunk 2090 Damage Reduction (non-stacking armor vs Dermal Weave + misc)."""
+    return compute_damage_reduction(character, allow_stacking_upgrades=False)
 
 
 class GeneFunkBuilder(DnD2014Builder):
