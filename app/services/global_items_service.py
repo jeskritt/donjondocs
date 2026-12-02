@@ -119,6 +119,7 @@ async def add_custom_armor(
         type=data.armor_type,
         armor_class=data.armor_class,
         strength_requirement=data.strength_requirement,
+        disadvantage_on_stealth=data.disadvantage_on_stealth or None,
         weight=data.weight,
         value=data.value,
         notes=data.notes,

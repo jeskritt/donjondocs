@@ -40,26 +40,44 @@ def _render_defenses(state, char_id, user, _save):
                     + (f" + {ac_bd.get('misc', 0)} misc" if ac_bd.get('misc') else "")
                 ) if ac_bd else None
 
-                speed_display = f"{cs.speed} {speed_unit}".strip() if speed_unit else str(cs.speed)
+                armor_pen = state["vd"].get("armor_penalties") or {}
+                eff_speed = top.get("speed", cs.speed)
+                speed_display = f"{eff_speed} {speed_unit}".strip() if speed_unit else str(eff_speed)
+                speed_penalized = bool(armor_pen.get("speed_penalty"))
+                speed_tooltip = armor_pen.get("speed_tooltip") or ""
                 rows = [
-                    ("AC", str(top.get('ac', 10))),
+                    ("AC", str(top.get('ac', 10)), None, ""),
                 ]
                 if show_dr:
-                    rows.append((dr_label, str(dr_bd.get("total", 0))))
+                    rows.append((dr_label, str(dr_bd.get("total", 0)), None, ""))
                 if use_blood_tox and btox:
                     bt_txt = f"{btox.get('current', 0)} / {btox.get('basic_limit', 2)}"
                     if btox.get("status") and btox["status"] != "Safe":
                         bt_txt += f" ({btox['status']})"
-                    rows.append(("Blood Toxicity", bt_txt))
+                    rows.append(("Blood Toxicity", bt_txt, None, ""))
                 rows.extend([
-                    ("Initiative", str(top.get('initiative', '+0'))),
-                    ("Speed", speed_display),
-                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None'),
+                    ("Initiative", str(top.get('initiative', '+0')), None, ""),
+                    (
+                        "Speed",
+                        speed_display,
+                        "text-amber-300 font-semibold cursor-help" if speed_penalized else None,
+                        speed_tooltip,
+                    ),
+                    ("Conditions", ', '.join(top.get('conditions', [])) or 'None', None, ""),
                 ])
-                for label, val in rows:
+                for label, val, val_cls, tip in rows:
                     with ui.row().classes('w-full justify-between border-b border-gray-800 py-1'):
                         ui.label(label).classes('text-gray-400')
-                        ui.label(val).classes('text-white')
+                        v_lbl = ui.label(val).classes(val_cls or 'text-white')
+                        if tip:
+                            v_lbl.tooltip(tip)
+
+                if armor_pen.get("stealth_disadvantage"):
+                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
+                        ui.label("Stealth").classes('text-gray-400')
+                        st_b = ui.badge("Disadvantage", color="amber-8").props("outline").classes("text-xs")
+                        if armor_pen.get("stealth_tooltip"):
+                            st_b.tooltip(armor_pen["stealth_tooltip"])
 
                 if show_extra_senses:
                     checked_senses = combat.get("extra_senses") or []
@@ -114,8 +132,10 @@ def _render_defenses(state, char_id, user, _save):
                     ).classes('w-full').props('dense')
                 init_misc = ui.number("Initiative Misc", value=cs.initiative.misc, step=1).classes('w-full').props('dense')
                 speed_step = 1 if speed_unit == "m" else 5
-                speed_label = f"Speed ({speed_unit})" if speed_unit else "Speed"
+                speed_label = f"Base Speed ({speed_unit})" if speed_unit else "Base Speed"
                 speed_inp = ui.number(speed_label, value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
+                if armor_pen.get("speed_penalty"):
+                    ui.label(armor_pen["speed_tooltip"]).classes('text-amber-300 text-xs italic')
                 cond_inp  = ui.input("Conditions (comma-separated)", value=', '.join(cs.conditions)).classes('w-full').props('dense')
                 sense_boxes: dict[str, object] = {}
                 if show_extra_senses and sense_options:

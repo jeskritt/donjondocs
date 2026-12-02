@@ -11,6 +11,7 @@ from typing import Dict, Any, Mapping, Sequence
 
 from app.schemas.char_sheet_specific import Character, AbilityScore, DarkParams
 from app.schemas.char_sheet_global import SheetStyle, MagicType
+from app.services.inventory_helpers import parse_armor_strength_req
 
 _PROF_MULT = {0: 0.0, 1: 0.5, 2: 1.0, 3: 2.0}
 _DR_RE = re.compile(r"\bDR\s*/?\s*(\d+)\b", re.IGNORECASE)
@@ -247,6 +248,59 @@ def _compute_ac(character: Character) -> dict:
     }
 
 
+def _compute_armor_penalties(character: Character, speed_unit: str = "") -> dict[str, Any]:
+    """Derive Speed penalty (unmet armor STR requirement) and Stealth disadvantage from equipped armor."""
+    str_total = _score_total(character.str_score)
+    equipped_armors = [
+        it for it in character.inventory
+        if it.equipped and it.item_type == "armor"
+    ]
+
+    stealth_sources = [a.name for a in equipped_armors if a.stealth_disadvantage]
+    stealth_disadvantage = bool(stealth_sources)
+    stealth_tooltip = (
+        f"Disadvantage on Stealth checks from equipped {', '.join(stealth_sources)}"
+        if stealth_disadvantage
+        else ""
+    )
+
+    str_required: int | None = None
+    str_armor_name: str | None = None
+    for a in equipped_armors:
+        req = parse_armor_strength_req(a.strength_requirement)
+        if req is not None and req > str_total:
+            if str_required is None or req > str_required:
+                str_required = req
+                str_armor_name = a.name
+
+    str_unmet = str_required is not None
+    is_metric = speed_unit == "m" or character.style == SheetStyle.GENEFUNK
+    speed_penalty = (3 if is_metric else 10) if str_unmet else 0
+    base_speed = int(character.speed or 0)
+    effective_speed = max(0, base_speed - speed_penalty)
+    unit_lbl = "m" if is_metric else "ft"
+    speed_tooltip = (
+        f"Base {base_speed} {unit_lbl} − {speed_penalty} {unit_lbl} "
+        f"({str_armor_name} requires STR {str_required}; current STR {str_total})"
+        if str_unmet
+        else ""
+    )
+
+    return {
+        "str_current": str_total,
+        "str_unmet": str_unmet,
+        "str_required": str_required,
+        "str_armor_name": str_armor_name,
+        "speed_penalty": speed_penalty,
+        "base_speed": base_speed,
+        "effective_speed": effective_speed,
+        "speed_tooltip": speed_tooltip,
+        "stealth_disadvantage": stealth_disadvantage,
+        "stealth_sources": stealth_sources,
+        "stealth_tooltip": stealth_tooltip,
+    }
+
+
 class BaseSheetBuilder:
     def __init__(self, character: Character):
         self.character = character
@@ -299,6 +353,10 @@ class BaseSheetBuilder:
         ac_breakdown = _compute_ac(c)
         self.view_data['ac_breakdown'] = ac_breakdown
 
+        speed_unit = self.view_data.get("style_flags", {}).get("speed_unit", "")
+        armor_penalties = _compute_armor_penalties(c, speed_unit=speed_unit)
+        self.view_data['armor_penalties'] = armor_penalties
+
         self.view_data['top_bar'] = {
             'name': c.name,
             'race': f"{c.race.ancestry} {c.race.culture or ''}".strip(),
@@ -317,7 +375,10 @@ class BaseSheetBuilder:
             'hp_current': c.hp_current,
             'hp_max': c.hp_max,
             'initiative': _fmt_mod(self._attr_mods()['DEX'] + c.initiative.misc),
-            'speed': c.speed,
+            'speed': armor_penalties["effective_speed"],
+            'speed_base': armor_penalties["base_speed"],
+            'speed_penalty': armor_penalties["speed_penalty"],
+            'speed_tooltip': armor_penalties["speed_tooltip"],
             'inspiration': c.inspiration,
             'conditions': c.conditions,
             'rest_options': ['Short Rest', 'Long Rest'],
@@ -382,6 +443,9 @@ class BaseSheetBuilder:
     def build_skills_view(self):
         c = self.character
         mods = self._attr_mods()
+        armor_penalties = self.view_data.get("armor_penalties") or _compute_armor_penalties(c)
+        stealth_disadv = bool(armor_penalties.get("stealth_disadvantage"))
+        stealth_reason = armor_penalties.get("stealth_tooltip", "")
         skills = []
         for sk in c.skills:
             # Vigor-keyed skills only appear when the character has enabled Vigor
@@ -391,6 +455,7 @@ class BaseSheetBuilder:
             attr_mod = mods.get(sk.attribute, 0)
             prof_bonus = int(c.prof_bonus * _PROF_MULT.get(sk.proficiency, 0))
             total = attr_mod + prof_bonus + sk.misc
+            is_stealth_disadv = stealth_disadv and sk.name.strip().lower() == "stealth"
             skills.append({
                 "name": sk.name,
                 "attribute": sk.attribute,
@@ -398,6 +463,8 @@ class BaseSheetBuilder:
                 "proficiency": sk.proficiency,
                 "misc": sk.misc,
                 "notes": sk.notes,
+                "disadvantage": is_stealth_disadv,
+                "disadvantage_reason": stealth_reason if is_stealth_disadv else "",
             })
         self.view_data['skills'] = skills
         return self

@@ -7,7 +7,7 @@
 # Compile on Python 3.14 (matches the Render runtime) so resolved versions match
 # production. See docs/dependencies.md.
 
-nicegui>=4.0,<5
+nicegui>=4.1,<5
 fastapi
 uvicorn[standard]
 sqlalchemy[asyncio]>=2.0

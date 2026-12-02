@@ -15,6 +15,7 @@ from app.services.inventory_helpers import (
     WEAPON_MASTERY_DESCRIPTIONS,
     adjust_weapon_ammo,
     extract_weapon_mastery,
+    parse_armor_strength_req,
     reload_weapon_ammo,
     remove_container_and_unassign,
     strip_mastery_from_notes,
@@ -532,8 +533,27 @@ def _render_equipment(state, char_id, user, _save):
                                             value=bool(a.attuned),
                                             on_change=lambda e, item_id=aid: _set_item_flag(item_id, "attuned", e.value),
                                         ).classes("w-8")
+                                    armor_pen = state["vd"].get("armor_penalties") or {}
+                                    cur_str = int(armor_pen.get("str_current", 10))
+                                    req_str = parse_armor_strength_req(a.strength_requirement)
+                                    speed_unit = style_flags.get("speed_unit", "")
+                                    pen_unit = "3 m" if speed_unit == "m" else "10 ft"
                                     with ui.row().classes("flex-1 items-center gap-1 flex-wrap"):
                                         name_lbl = ui.label(a.name).classes("text-white text-sm cursor-pointer")
+                                        if req_str is not None:
+                                            unmet = req_str > cur_str
+                                            s_badge = ui.badge(
+                                                f"STR {req_str}",
+                                                color="red-9" if unmet else "grey-7",
+                                            ).props("" if unmet else "outline").classes("text-[10px]")
+                                            s_badge.tooltip(
+                                                f"Requires STR {req_str} (current STR {cur_str}) — Speed −{pen_unit} while equipped"
+                                                if unmet
+                                                else f"Requires STR {req_str} (met — current STR {cur_str})"
+                                            )
+                                        if a.stealth_disadvantage:
+                                            st_badge = ui.badge("Stealth Disadv", color="amber-8").props("outline").classes("text-[10px]")
+                                            st_badge.tooltip("Imposes Disadvantage on Stealth checks while equipped")
                                         if a.container_id and a.container_id in containers_by_id:
                                             render_container_badge(containers_by_id[a.container_id])
                                     ui.label(a.armor_class or "—").classes("flex-1 text-gray-300 text-sm")
@@ -565,6 +585,8 @@ def _render_equipment(state, char_id, user, _save):
                                 desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").style("display: none")
                                 with desc_row:
                                     a_pairs = [
+                                        ("STR Req", a.strength_requirement),
+                                        ("Stealth", "Disadvantage" if a.stealth_disadvantage else None),
                                         ("Value", a.value),
                                         ("Properties", a.item_notes),
                                     ]

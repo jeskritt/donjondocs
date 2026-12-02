@@ -233,6 +233,7 @@ class CustomArmorInput(BaseModel):
     armor_type: str = Field(default="", max_length=100)
     armor_class: str = Field(default="", max_length=100)
     strength_requirement: str = Field(default="", max_length=50)
+    disadvantage_on_stealth: str = Field(default="", max_length=50)
     weight: str = Field(default="", max_length=50)
     value: str = Field(default="", max_length=100)
     notes: str = Field(default="", max_length=2000)
