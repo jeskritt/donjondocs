@@ -18,14 +18,14 @@ class NoteCreate(BaseModel):
     """Inbound payload to add a new note."""
 
     title: str = Field(..., min_length=1, max_length=200)
-    body_md: str = Field(default="")
+    body_md: str = Field(default="", max_length=200_000)
 
 
 class NoteUpdate(BaseModel):
     """Inbound payload to edit an existing note — all fields optional."""
 
     title: str | None = Field(None, min_length=1, max_length=200)
-    body_md: str | None = None
+    body_md: str | None = Field(None, max_length=200_000)
 
 
 class Note(BaseModel):

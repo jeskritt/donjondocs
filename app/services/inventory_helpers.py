@@ -86,12 +86,14 @@ _WHOLE_UNIT_RELOAD_RE = re.compile(
 #   3) "Caster cell (light/medium/heavy caster; 20)"      -> (prefix; N)
 #   4) "GPS Bullets (10mm x10)"                           -> (prefix xN)
 #   5) effects "QTY 20; Fits/dmg: 1d4-1d6"                -> QTY N in effects
-_BUNDLE_TRAILING_PAREN_RE = re.compile(
-    r"\s*\(\s*(\d+)\s*(?:shots?|rounds?|arrows?|bolts?|darts?|needles?|bullets?|shells?)?\s*\)\s*$",
+# Evaluated only on the trailing `(...)` slice found via `rfind("(")` so all
+# matching is strictly O(N) with zero polynomial backtracking.
+_BUNDLE_PAREN_ONLY_NUM_RE = re.compile(
+    r"^\s*(\d+)\s*(?:shots?|rounds?|arrows?|bolts?|darts?|needles?|bullets?|shells?)?\s*$",
     re.IGNORECASE,
 )
-_BUNDLE_INNER_SEP_RE = re.compile(
-    r"\(([^()]+?)\s*(?:,|;|\bx|×)\s*(\d+)\s*(?:shots?|rounds?)?\s*\)\s*$",
+_BUNDLE_PAREN_SEP_NUM_RE = re.compile(
+    r"(?:,|;|\bx|×)\s*(\d+)\s*(?:shots?|rounds?)?\s*$",
     re.IGNORECASE,
 )
 _BUNDLE_EFFECTS_QTY_RE = re.compile(r"\bQTY\s+(\d+)\b", re.IGNORECASE)
@@ -131,20 +133,26 @@ def parse_ammo_bundle(
     pack_size: int | None = None
     unpacked_name = raw_name
 
-    m = _BUNDLE_TRAILING_PAREN_RE.search(raw_name)
-    if m:
-        val = int(m.group(1))
-        if val > 1:
-            pack_size = val
-            unpacked_name = raw_name[: m.start()].strip()
-    else:
-        m2 = _BUNDLE_INNER_SEP_RE.search(raw_name)
-        if m2:
-            val = int(m2.group(2))
-            if val > 1:
-                pack_size = val
-                inner_prefix = m2.group(1).strip()
-                unpacked_name = f"{raw_name[: m2.start()].strip()} ({inner_prefix})"
+    if raw_name.endswith(")"):
+        open_idx = raw_name.rfind("(")
+        if open_idx != -1:
+            inner = raw_name[open_idx + 1 : -1]
+            prefix_outside = raw_name[:open_idx].strip()
+            m = _BUNDLE_PAREN_ONLY_NUM_RE.match(inner)
+            if m:
+                val = int(m.group(1))
+                if val > 1:
+                    pack_size = val
+                    unpacked_name = prefix_outside
+            else:
+                # Match only the trailing separator + count (no leading wildcard -> O(N)).
+                m2 = _BUNDLE_PAREN_SEP_NUM_RE.search(inner)
+                if m2:
+                    inner_prefix = inner[: m2.start()].strip()
+                    val = int(m2.group(1))
+                    if inner_prefix and val > 1:
+                        pack_size = val
+                        unpacked_name = f"{prefix_outside} ({inner_prefix})"
 
     if pack_size is None and effects:
         m3 = _BUNDLE_EFFECTS_QTY_RE.search(str(effects))

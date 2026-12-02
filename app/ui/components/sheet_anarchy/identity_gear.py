@@ -247,7 +247,7 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     low_nm = nm.lower()
                     for g in items:
                         if (g.get("name") or "").strip().lower() == low_nm:
-                            g["quantity"] = max(0, int(g.get("quantity", 1)) + max(1, add_qty))
+                            g["quantity"] = max(0, int(g.get("quantity", 1)) + add_qty)
                             merged = True
                             break
                 if not merged:

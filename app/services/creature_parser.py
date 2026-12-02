@@ -36,7 +36,8 @@ _HEADING = re.compile(r"^(#{1,4})\s+(.+?)\s*$")
 # `*Challenge* 1/8 (25 XP)` or `**Challenge** 1 (200 XP)` — capture the token
 # after the field name. Tolerant to single- or double-asterisks (italic vs
 # bold), extra spaces, and the dagger/emsp glyphs upstream homebrewery uses.
-_CHALLENGE = re.compile(r"\*+\s*Challenge\s*\*+\s*([^\s(*]+)", re.IGNORECASE)
+# Bounded `{1,3}` quantifiers avoid polynomial ReDoS backtracking on repeated `*`.
+_CHALLENGE = re.compile(r"\*{1,3}\s*Challenge\s*\*{1,3}\s*([^\s(*]+)", re.IGNORECASE)
 
 # Splits a size/type italic line into its non-comma tokens. We also split on
 # `/` so compound creature types like `aberration/undead` resolve to two

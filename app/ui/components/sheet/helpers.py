@@ -1,5 +1,7 @@
 from nicegui import ui
 
+from app.services.markdown_sanitize import sanitize_markdown_html
+
 
 _PROF_ICONS = {
     0: ("○", "text-gray-500"),
@@ -31,6 +33,26 @@ def render_pm_adjuster(
         btn_p.tooltip(plus_tooltip)
 
 
+def render_markdown(
+    text,
+    *,
+    classes: str = 'w-full px-2 py-1 text-gray-200',
+    extras: list[str] | None = None,
+) -> None:
+    """Render user-authored Markdown sanitized server-side via `nh3`.
+
+    Blocks raw HTML injection (UI-redressing `<form>`/`<input>`/Tailwind
+    overlays, external `<img>` beacons, and script tags) across all surfaces,
+    including shared Public Creatures.
+    """
+    if not text:
+        return
+    kwargs: dict = {"sanitize": sanitize_markdown_html}
+    if extras is not None:
+        kwargs["extras"] = extras
+    ui.markdown(str(text), **kwargs).classes(classes)
+
+
 def render_plain_markdown(
     text,
     *,
@@ -47,10 +69,11 @@ def render_plain_markdown(
     """
     if not text:
         return
-    ui.markdown(
-        str(text),
+    render_markdown(
+        text,
+        classes=classes,
         extras=['fenced-code-blocks', 'tables', 'break-on-newline'],
-    ).classes(classes)
+    )
 
 
 def render_detail_pairs(pairs) -> None:

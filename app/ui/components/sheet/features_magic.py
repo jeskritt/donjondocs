@@ -700,6 +700,7 @@ def _open_edit_spell(cs, _save, resources, spell_name, spell_idx, *, spell_noun:
                 entry = CharacterSpell(
                     name=name,
                     level=int(inp_level.value or 0),
+                    school=spell_obj.school,
                     description=(inp_desc.value or "").strip(),
                     casting_time=(inp_cast.value or "").strip(),
                     spell_range=(inp_range.value or "").strip(),

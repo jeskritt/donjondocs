@@ -329,7 +329,7 @@ class Character(BaseModel):
     """
     owner_id: str # FK to User
     style: SheetStyle
-    name: str
+    name: str = Field(..., min_length=1, max_length=100)
     race: Race
     background: str
     #class_id: list[CharacterClass]  just query the class table for the class_id

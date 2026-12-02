@@ -126,7 +126,7 @@ async def characters_page():
                     return
 
                 version = envelope.get("version", EXPORT_VERSION)
-                if not isinstance(version, int):
+                if isinstance(version, bool) or not isinstance(version, int):
                     notify_error("Envelope 'version' must be an integer.")
                     return
 

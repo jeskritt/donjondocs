@@ -1479,7 +1479,8 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                             attuned=attuned,
                             container_id=chosen_container_id,
                         )
-                if item_type == "item" and inv_item is None and merge_target is not None:
+                merged_into_existing = (item_type == "item" and inv_item is None and merge_target is not None)
+                if merged_into_existing:
                     updated = []
                     for it in cs.inventory:
                         d = it.model_dump()
@@ -1490,7 +1491,8 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     updated = [it.model_dump() for it in cs.inventory] + [inv_item.model_dump()]
                 updates = {"inventory": updated}
                 if (
-                    item_type in ("item", "upgrade")
+                    not merged_into_existing
+                    and item_type in ("item", "upgrade")
                     and item_cyber_source is not None
                     and seed_cyber_ability_box is not None
                     and seed_cyber_ability_box.visible
@@ -1507,7 +1509,8 @@ async def _open_picker_dialog(cs, state, char_id, user, _save, refresh_fn, item_
                     )
                     updates["abilities"] = [a.model_dump() for a in cs.abilities] + [ability_entry.model_dump()]
                 if (
-                    item_type == "item"
+                    not merged_into_existing
+                    and item_type == "item"
                     and seed_container_box is not None
                     and seed_container_box.visible
                     and seed_container_box.value

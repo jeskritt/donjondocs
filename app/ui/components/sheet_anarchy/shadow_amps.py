@@ -20,6 +20,7 @@ from app.services.ally_service import create_ally
 from app.services.global_items_service import list_abilities
 from app.services.session import service_session
 from app.services.stat_block_library import extract_ability_stat_block
+from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
@@ -368,7 +369,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
 
                     if is_open and (amp.get("body_md") or "").strip():
                         ui.separator().classes("my-2")
-                        ui.markdown(amp["body_md"]).classes("w-full px-2 text-sm text-gray-200")
+                        render_markdown(amp["body_md"], classes="w-full px-2 text-sm text-gray-200")
 
     _section()
     return _section

@@ -218,7 +218,7 @@ class WoundMonitor(BaseModel):
 class AnarchyCharacter(BaseModel):
     """Source-of-truth schema for a Shadowrun: Anarchy 2.0 runner."""
 
-    name: str
+    name: str = Field(..., min_length=1, max_length=100)
     style: SheetStyle = SheetStyle.SHADOWRUN_ANARCHY_2
     owner_id: str | None = None
     metatype: Metatype = Metatype.HUMAN
