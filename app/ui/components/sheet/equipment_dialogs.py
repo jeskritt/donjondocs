@@ -152,6 +152,28 @@ def open_attunement_limit_dialog(state, _save) -> None:
     )
 
 
+def open_add_currency_dialog(state, _save) -> None:
+    """Open the dialog to add a custom currency code and starting amount."""
+    with ui.dialog() as dlg, ui.card().classes("w-80").style(DIALOG_CARD_STYLE):
+        ui.label("Add Currency").classes("text-lg font-bold text-white mb-2")
+        name_in = ui.input(label="Currency code (e.g. SP, GP)").props("dense outlined").classes("w-full")
+        amt_in = ui.number(label="Starting amount", value=0, min=0, step=1).props("dense outlined").classes("w-full")
+        with ui.row().classes("w-full justify-end gap-2 mt-2"):
+            ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+
+            async def _add():
+                code = (name_in.value or "").strip()
+                if not code:
+                    return
+                new_money = dict(state["cs"].currency or {})
+                new_money[code] = max(0, int(amt_in.value or 0))
+                await _save({"currency": new_money})
+                dlg.close()
+
+            ui.button("Add", on_click=_add).props("unelevated color=primary")
+    dlg.open()
+
+
 def _build_inventory_item_form(
     cs_init,
     item_type: str,

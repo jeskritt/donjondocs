@@ -14,11 +14,20 @@ from nicegui import ui
 
 from app.schemas.char_sheet_specific import CharacterCombatManeuver
 from app.services.global_items_service import list_combat_maneuvers
+from app.services.reorder_helpers import (
+    MANEUVER_SORT_OPTIONS,
+    reorder_by_ordered_ids,
+    sort_maneuvers_for_display,
+)
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import (
     render_detail_pairs,
     render_plain_markdown,
     toggle_element_display,
+)
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    wire_sortable_list,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
@@ -70,17 +79,60 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
                 ui.button("Save", on_click=_save_header).props('unelevated color=primary')
         dialog.open()
 
-    ui.button(icon='edit', on_click=_open_edit_maneuver_header).props('flat round dense color=primary').classes('mb-2')
+    sort_mode = getattr(state["cs"], "maneuver_sort", "degree") or "degree"
+    if sort_mode not in MANEUVER_SORT_OPTIONS:
+        sort_mode = "degree"
+    is_custom_sort = sort_mode == "custom"
+
+    async def _on_sort_change(e):
+        new_mode = e.value or "degree"
+        if new_mode == getattr(state["cs"], "maneuver_sort", "degree"):
+            return
+        await _save({"maneuver_sort": new_mode})
+
+    async def _reorder_maneuvers(new_ids: list[str]):
+        cur_dicts = [cm.model_dump() for cm in state["cs"].combat_maneuvers]
+        await _save({"combat_maneuvers": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+    async def _reset_maneuver_order():
+        cur_dicts = [cm.model_dump() for cm in state["cs"].combat_maneuvers]
+        cur_dicts.sort(key=lambda m: (int(m.get("degree") or 0), (m.get("name") or "").lower()))
+        await _save({"combat_maneuvers": cur_dicts})
+
+    with ui.row().classes('w-full items-center justify-between flex-wrap gap-2 mb-2'):
+        ui.button(icon='edit', on_click=_open_edit_maneuver_header).props('flat round dense color=primary')
+        if len(maneuvers) > 1:
+            with ui.row().classes('items-center gap-1'):
+                ui.label("Sort:").classes('text-xs text-gray-500')
+                ui.select(
+                    MANEUVER_SORT_OPTIONS,
+                    value=sort_mode,
+                    on_change=_on_sort_change,
+                ).props('dense outlined dark options-dense').classes('w-36 text-xs')
+                if is_custom_sort:
+                    ui.button(
+                        "Reset",
+                        icon='restart_alt',
+                        on_click=_reset_maneuver_order,
+                        color=None,
+                    ).props('flat dense no-caps').classes('text-slate-400 text-xs').tooltip(
+                        "Reset stored order to Degree → Name"
+                    )
 
     if not maneuvers:
         ui.label("No combat maneuvers added yet.").classes('text-gray-500 italic text-sm py-2')
     else:
-        sorted_maneuvers = sorted(maneuvers, key=lambda m: (m['degree'], m['name']))
+        sorted_maneuvers = sort_maneuvers_for_display(maneuvers, sort_mode)
+        maneuvers_col = ui.column().classes('w-full gap-0')
+        maneuver_el_map: dict[int, str] = {}
         for m in sorted_maneuvers:
             mid = m['id']
             mname = m['name']
-            with ui.column().classes('w-full gap-0'):
+            with maneuvers_col, ui.column().classes('w-full gap-0') as m_wrap:
+                maneuver_el_map[m_wrap.id] = mid
                 with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
+                    if is_custom_sort and len(sorted_maneuvers) > 1:
+                        render_drag_handle()
                     # Whole info area toggles the extended view; the edit/delete
                     # buttons sit outside it so their clicks never reach the toggle.
                     info_row = ui.row().classes('flex-1 items-center gap-2 cursor-pointer no-wrap')
@@ -110,6 +162,8 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
                     ])
                     render_plain_markdown(m.get('description'))
                 info_row.on('click', lambda dr=desc_row: toggle_element_display(dr))
+        if is_custom_sort:
+            wire_sortable_list(maneuvers_col, maneuver_el_map, _reorder_maneuvers)
 
     tradition_options = [t.strip() for t in cs.known_traditions.split(',') if t.strip()] if cs.known_traditions else []
 

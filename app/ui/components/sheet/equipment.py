@@ -11,7 +11,7 @@ rendered PHB-independent). Dialog builders live in `equipment_dialogs.py` and
 
 from nicegui import ui
 
-from app.builders.carbon import CARBON_BLOOD_TOX_BY_TIER, parse_carbon_dr_from_notes
+from app.builders.carbon import parse_carbon_dr_from_notes
 from app.services.inventory_helpers import (
     WEAPON_MASTERY_DESCRIPTIONS,
     adjust_weapon_ammo,
@@ -21,8 +21,14 @@ from app.services.inventory_helpers import (
     remove_container_and_unassign,
     strip_mastery_from_notes,
 )
+from app.services.reorder_helpers import (
+    move_item_to_container_order,
+    reorder_by_ordered_ids,
+    sort_subset_in_place,
+)
 from app.ui.components.sheet.equipment_dialogs import (
     BASE_ATTUNEMENT_LIMIT,
+    open_add_currency_dialog,
     open_attunement_limit_dialog,
     open_blood_tox_dialog,
     open_custom_dialog,
@@ -31,6 +37,7 @@ from app.ui.components.sheet.equipment_dialogs import (
     open_upgrade_limit_dialog,
 )
 from app.ui.components.sheet.equipment_picker import open_picker_dialog
+from app.ui.components.sheet.equipment_upgrades import render_upgrades_tab
 from app.ui.components.sheet.helpers import (
     render_detail_pairs,
     render_plain_markdown,
@@ -44,24 +51,12 @@ from app.ui.components.sheet.inventory_ui import (
     render_container_badge,
     render_container_move_button,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
-
-_UPGRADE_CATEGORY_COLORS: dict[str, str] = {
-    "Bioware": "green-7",
-    "Cybernetic": "cyan-7",
-    "Daemon": "purple-7",
-    "Neural": "purple-7",
-    "Eyes": "cyan-7",
-    "Torso": "orange-8",
-    "Skin": "teal-7",
-    "Legs": "indigo-7",
-    "Arms (Either)": "amber-8",
-    "Arm (Dominant)": "amber-8",
-    "Arms (Both)": "amber-8",
-    "Right Arm": "amber-8",
-    "Left Arm": "amber-8",
-    "Any": "grey-7",
-}
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
+)
+from app.ui.theme import notify_error
 
 
 def _render_equipment(state, char_id, user, _save):
@@ -195,6 +190,40 @@ def _render_equipment(state, char_id, user, _save):
                 updated.append(d)
             await _save({"inventory": updated})
 
+        async def _reorder_inventory_subset(new_ids: list[str]):
+            cur_dicts = [x.model_dump() for x in state["cs"].inventory]
+            updated = reorder_by_ordered_ids(cur_dicts, new_ids)
+            await _save({"inventory": updated})
+
+        async def _drag_move_item(item_id: str, target_cid: str | None, new_target_order: list[str]):
+            cur_dicts = [x.model_dump() for x in state["cs"].inventory]
+            updated = move_item_to_container_order(
+                cur_dicts,
+                item_id,
+                target_cid,
+                new_target_order,
+            )
+            await _save({"inventory": updated})
+
+        async def _reorder_containers(new_cids: list[str]):
+            cur_dicts = [c.model_dump() for c in state["cs"].inventory_containers]
+            updated = reorder_by_ordered_ids(cur_dicts, new_cids)
+            await _save({"inventory_containers": updated})
+
+        async def _sort_inventory_tab(item_type: str, key_fn):
+            cur_dicts = [x.model_dump() for x in state["cs"].inventory]
+            updated = sort_subset_in_place(
+                cur_dicts,
+                lambda d: d.get("item_type") == item_type,
+                key_fn,
+            )
+            await _save({"inventory": updated})
+
+        async def _sort_containers_by_name():
+            cur_dicts = [c.model_dump() for c in state["cs"].inventory_containers]
+            updated = sorted(cur_dicts, key=lambda c: (c.get("name") or "").lower())
+            await _save({"inventory_containers": updated})
+
         with ui.card().classes("w-full"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
                 ui.label("Equipment").classes("text-xl font-bold font-serif")
@@ -318,29 +347,35 @@ def _render_equipment(state, char_id, user, _save):
                                         on_click=lambda _, k=key: _remove_currency(k),
                                     ).props("flat round dense size=sm color=grey")
 
-                    def _open_add_currency():
-                        with ui.dialog() as dlg, ui.card().classes("w-80").style(DIALOG_CARD_STYLE):
-                            ui.label("Add Currency").classes("text-lg font-bold text-white mb-2")
-                            name_in = ui.input(label="Currency code (e.g. SP, GP)").props("dense outlined").classes("w-full")
-                            amt_in = ui.number(label="Starting amount", value=0, min=0, step=1).props("dense outlined").classes("w-full")
-                            with ui.row().classes("w-full justify-end gap-2 mt-2"):
-                                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+                    ui.button(
+                        "Add Currency",
+                        icon="add",
+                        on_click=lambda: open_add_currency_dialog(state, _save),
+                    ).props("flat dense").classes("text-indigo-400 mt-2")
 
-                                async def _add():
-                                    code = (name_in.value or "").strip()
-                                    if not code:
-                                        return
-                                    new_money = dict(state["cs"].currency or {})
-                                    new_money[code] = max(0, int(amt_in.value or 0))
-                                    await _save({"currency": new_money})
-                                    dlg.close()
-
-                                ui.button("Add", on_click=_add).props("unelevated color=primary")
-                        dlg.open()
-
-                    ui.button("Add Currency", icon="add", on_click=_open_add_currency).props("flat dense").classes(
-                        "text-indigo-400 mt-2"
-                    )
+                def _render_tab_footer(
+                    item_type: str,
+                    *,
+                    sort_options=None,
+                    sort_tooltip: str = "Sort list",
+                    lib_label: str = "Add from Library",
+                    custom_label: str = "Add Custom",
+                    lib_cls: str = "text-indigo-400",
+                ):
+                    with ui.row().classes("w-full items-center justify-between gap-2 mt-2"):
+                        with ui.row().classes("gap-2"):
+                            ui.button(
+                                lib_label,
+                                icon="library_add",
+                                on_click=lambda t=item_type: open_picker_dialog(state, char_id, user, _save, t),
+                            ).props("flat dense").classes(lib_cls)
+                            ui.button(
+                                custom_label,
+                                icon="add",
+                                on_click=lambda t=item_type: open_custom_dialog(state, user, _save, t),
+                            ).props("flat dense").classes("text-gray-400")
+                        if sort_options:
+                            render_sort_menu(sort_options, tooltip=sort_tooltip)
 
                 # --- Weapons tab ---
                 with ui.tab_panel(tab_w):
@@ -356,6 +391,8 @@ def _render_equipment(state, char_id, user, _save):
                             for w in weapons
                         )
                         with ui.row().classes("w-full text-xs text-gray-500 px-1 mb-1 gap-2"):
+                            if len(weapons) > 1:
+                                ui.element("div").classes("w-4 shrink-0")
                             weapon_headers = (
                                 ["Eq"]
                                 + (["At"] if show_attunement else [])
@@ -378,10 +415,15 @@ def _render_equipment(state, char_id, user, _save):
                                 else:
                                     ui.label(h).classes("flex-1")
 
+                        weapons_col = ui.column().classes("w-full gap-0")
+                        weapon_el_map: dict[int, str] = {}
                         for w in weapons:
-                            with ui.column().classes("w-full gap-0"):
+                            with weapons_col, ui.column().classes("w-full gap-0") as w_wrap:
+                                wid = w.id
+                                weapon_el_map[w_wrap.id] = wid
                                 with ui.row().classes("w-full items-center border-b border-gray-800 py-1 gap-2"):
-                                    wid = w.id
+                                    if len(weapons) > 1:
+                                        render_drag_handle()
                                     ui.checkbox(
                                         value=bool(w.equipped),
                                         on_change=lambda e, item_id=wid: _set_item_flag(item_id, "equipped", e.value),
@@ -483,18 +525,20 @@ def _render_equipment(state, char_id, user, _save):
                                     render_detail_pairs(detail_pairs)
                                     render_plain_markdown(w.notes)
                                 name_lbl.on("click", lambda dr=desc_row: toggle_element_display(dr))
+                        wire_sortable_list(weapons_col, weapon_el_map, _reorder_inventory_subset)
 
-                    with ui.row().classes("gap-2 mt-2"):
-                        ui.button(
-                            "Add from Library",
-                            icon="library_add",
-                            on_click=lambda: open_picker_dialog(state, char_id, user, _save, "weapon"),
-                        ).props("flat dense").classes("text-indigo-400")
-                        ui.button(
-                            "Add Custom",
-                            icon="add",
-                            on_click=lambda: open_custom_dialog(state, user, _save, "weapon"),
-                        ).props("flat dense").classes("text-gray-400")
+                    _render_tab_footer(
+                        "weapon",
+                        sort_options=(
+                            [
+                                ("Name (A–Z)", lambda: _sort_inventory_tab("weapon", lambda d: (d.get("name") or "").lower())),
+                                ("Equipped first", lambda: _sort_inventory_tab("weapon", lambda d: (0 if d.get("equipped") else 1, (d.get("name") or "").lower()))),
+                            ]
+                            if len(weapons) > 1
+                            else None
+                        ),
+                        sort_tooltip="Sort weapons",
+                    )
 
                 # --- Armor tab ---
                 with ui.tab_panel(tab_a):
@@ -502,6 +546,8 @@ def _render_equipment(state, char_id, user, _save):
                         ui.label("No armor carried.").classes("text-gray-500 italic text-sm py-1")
                     else:
                         with ui.row().classes("w-full text-xs text-gray-500 px-1 mb-1 gap-2"):
+                            if len(armors) > 1:
+                                ui.element("div").classes("w-4 shrink-0")
                             armor_headers = (
                                 ["Eq"]
                                 + (["At"] if show_attunement else [])
@@ -518,10 +564,15 @@ def _render_equipment(state, char_id, user, _save):
                                     ui.label(h).classes("w-20 text-center" if containers else "w-14 text-center")
                                 else:
                                     ui.label(h).classes("flex-1")
+                        armors_col = ui.column().classes("w-full gap-0")
+                        armor_el_map: dict[int, str] = {}
                         for a in armors:
-                            with ui.column().classes("w-full gap-0"):
+                            with armors_col, ui.column().classes("w-full gap-0") as a_wrap:
+                                aid = a.id
+                                armor_el_map[a_wrap.id] = aid
                                 with ui.row().classes("w-full items-center border-b border-gray-800 py-1 gap-2"):
-                                    aid = a.id
+                                    if len(armors) > 1:
+                                        render_drag_handle()
                                     aname_is_shield = bool(a.is_shield)
                                     ui.checkbox(
                                         value=bool(a.equipped),
@@ -606,39 +657,50 @@ def _render_equipment(state, char_id, user, _save):
                                     render_detail_pairs(a_pairs)
                                     render_plain_markdown(a.notes)
                                 name_lbl.on("click", lambda dr=desc_row: toggle_element_display(dr))
+                        wire_sortable_list(armors_col, armor_el_map, _reorder_inventory_subset)
 
-                    with ui.row().classes("gap-2 mt-2"):
-                        ui.button(
-                            "Add from Library",
-                            icon="library_add",
-                            on_click=lambda: open_picker_dialog(state, char_id, user, _save, "armor"),
-                        ).props("flat dense").classes("text-indigo-400")
-                        ui.button(
-                            "Add Custom",
-                            icon="add",
-                            on_click=lambda: open_custom_dialog(state, user, _save, "armor"),
-                        ).props("flat dense").classes("text-gray-400")
+                    _render_tab_footer(
+                        "armor",
+                        sort_options=(
+                            [
+                                ("Name (A–Z)", lambda: _sort_inventory_tab("armor", lambda d: (d.get("name") or "").lower())),
+                                ("Equipped first", lambda: _sort_inventory_tab("armor", lambda d: (0 if d.get("equipped") else 1, (d.get("name") or "").lower()))),
+                            ]
+                            if len(armors) > 1
+                            else None
+                        ),
+                        sort_tooltip="Sort armor",
+                    )
 
                 # --- Items tab ---
                 with ui.tab_panel(tab_i):
+                    show_item_handles = len(items) > 1 or bool(containers)
+
                     def _render_item_table(group_items):
-                        if not group_items:
-                            ui.label("Empty.").classes("text-gray-500 italic text-xs py-1 pl-2")
-                            return
-                        with ui.row().classes("w-full text-xs text-gray-500 px-1 mb-1 gap-2"):
-                            for h in ((["At"] if show_attunement else []) + ["Name", "Weight", "Value", "Qty", ""]):
-                                if h == "At":
-                                    ui.label(h).classes("w-8 text-center")
-                                elif h == "Qty":
-                                    ui.label(h).classes("w-24 text-center")
-                                elif h == "":
-                                    ui.label(h).classes("w-20 text-center" if containers else "w-14 text-center")
-                                else:
-                                    ui.label(h).classes("flex-1")
+                        if group_items:
+                            with ui.row().classes("w-full text-xs text-gray-500 px-1 mb-1 gap-2"):
+                                if show_item_handles:
+                                    ui.element("div").classes("w-4 shrink-0")
+                                for h in ((["At"] if show_attunement else []) + ["Name", "Weight", "Value", "Qty", ""]):
+                                    if h == "At":
+                                        ui.label(h).classes("w-8 text-center")
+                                    elif h == "Qty":
+                                        ui.label(h).classes("w-24 text-center")
+                                    elif h == "":
+                                        ui.label(h).classes("w-20 text-center" if containers else "w-14 text-center")
+                                    else:
+                                        ui.label(h).classes("flex-1")
+                        drop_col = ui.column().classes("w-full gap-0 min-h-[24px]")
+                        row_el_map: dict[int, str] = {}
                         for it in group_items:
-                            with ui.column().classes("w-full gap-0"):
+                            with drop_col, ui.column().classes("w-full gap-0") as it_wrap:
+                                iid = it.id
+                                row_el_map[it_wrap.id] = iid
                                 with ui.row().classes("w-full items-center border-b border-gray-800 py-1 gap-2"):
-                                    iid = it.id
+                                    if show_item_handles:
+                                        render_drag_handle(
+                                            tooltip="Drag to reorder or move between groups" if containers else "Drag to reorder"
+                                        )
                                     if show_attunement:
                                         ui.checkbox(
                                             value=bool(it.attuned),
@@ -681,6 +743,11 @@ def _render_equipment(state, char_id, user, _save):
                                     ])
                                     render_plain_markdown(it.notes)
                                 name_lbl.on("click", lambda dr=desc_row: toggle_element_display(dr))
+                        if not group_items:
+                            ui.label("Empty — drag items here." if containers else "Empty.").classes(
+                                "text-gray-500 italic text-xs py-1 pl-2"
+                            )
+                        return drop_col, row_el_map
 
                     # Toolbar for inventory groups / containers
                     with ui.row().classes("w-full items-center justify-between mb-1 gap-2 flex-wrap"):
@@ -688,19 +755,33 @@ def _render_equipment(state, char_id, user, _save):
                             ui.label(f"{len(containers)} group{'s' if len(containers) != 1 else ''}").classes("text-xs text-gray-400")
                         else:
                             ui.element("div")
-                        ui.button(
-                            "New Group",
-                            icon="create_new_folder",
-                            on_click=lambda: open_container_dialog(
-                                lambda: state["cs"].inventory_containers, _save_containers
-                            ),
-                        ).props("flat dense size=sm").classes("text-cyan-300 text-xs")
+                        with ui.row().classes("items-center gap-1"):
+                            if len(items) > 1 or len(containers) > 1:
+                                item_sort_opts = []
+                                if len(items) > 1:
+                                    item_sort_opts.append(
+                                        ("Items (A–Z)", lambda: _sort_inventory_tab("item", lambda d: (d.get("name") or "").lower()))
+                                    )
+                                    item_sort_opts.append(
+                                        ("Equipped first", lambda: _sort_inventory_tab("item", lambda d: (0 if d.get("equipped") else 1, (d.get("name") or "").lower())))
+                                    )
+                                if len(containers) > 1:
+                                    item_sort_opts.append(("Groups (A–Z)", _sort_containers_by_name))
+                                render_sort_menu(item_sort_opts, tooltip="Sort items or groups")
+                            ui.button(
+                                "New Group",
+                                icon="create_new_folder",
+                                on_click=lambda: open_container_dialog(
+                                    lambda: state["cs"].inventory_containers, _save_containers
+                                ),
+                            ).props("flat dense size=sm").classes("text-cyan-300 text-xs")
 
                     if not containers:
                         if not items:
                             ui.label("No equipment carried.").classes("text-gray-500 italic text-sm py-1")
                         else:
-                            _render_item_table(items)
+                            drop_col, row_el_map = _render_item_table(items)
+                            wire_sortable_list(drop_col, row_el_map, _reorder_inventory_subset)
                     else:
                         render_container_accordions(
                             containers=containers,
@@ -714,130 +795,30 @@ def _render_equipment(state, char_id, user, _save):
                                 lambda: state["cs"].inventory_containers, _save_containers, editing=cont
                             ),
                             on_delete_container=_delete_container,
+                            on_reorder_containers=_reorder_containers,
+                            on_drag_item=_drag_move_item,
+                            drag_group="inv-items-5e",
                         )
 
-                    with ui.row().classes("gap-2 mt-2"):
-                        ui.button(
-                            "Add from Library",
-                            icon="library_add",
-                            on_click=lambda: open_picker_dialog(state, char_id, user, _save, "item"),
-                        ).props("flat dense").classes("text-indigo-400")
-                        ui.button(
-                            "Add Custom",
-                            icon="add",
-                            on_click=lambda: open_custom_dialog(state, user, _save, "item"),
-                        ).props("flat dense").classes("text-gray-400")
+                    _render_tab_footer("item")
 
                 # --- Upgrades / Augmentations tab (GeneFunk 2090 & Carbon 2185) ---
                 if tab_u is not None:
                     with ui.tab_panel(tab_u):
-                        if not upgrades:
-                            empty_msg = (
-                                "No cybernetic augmentations installed."
-                                if use_blood_tox
-                                else "No bioware, cybernetic, or daemon upgrades installed."
-                            )
-                            ui.label(empty_msg).classes("text-gray-500 italic text-sm py-1")
-                        else:
-                            with ui.row().classes("w-full text-xs text-gray-500 px-1 mb-1 gap-2"):
-                                headers = (
-                                    ["Inst", "Name", "Slot", "Tier / Tox", "Cost", ""]
-                                    if use_blood_tox
-                                    else ["Inst", "Name", "Type", "Brand", "Cost", ""]
-                                )
-                                for h in headers:
-                                    if h == "Inst":
-                                        lbl = ui.label(h).classes("w-8 text-center")
-                                        lbl.tooltip("Installed / Active")
-                                    elif h == "":
-                                        ui.label(h).classes("w-16 text-center")
-                                    else:
-                                        ui.label(h).classes("flex-1")
-                            for u in upgrades:
-                                with ui.column().classes("w-full gap-0"):
-                                    with ui.row().classes("w-full items-center border-b border-gray-800 py-1 gap-2"):
-                                        uid = u.id
-                                        ui.checkbox(
-                                            value=bool(u.equipped),
-                                            on_change=lambda e, item_id=uid: _set_item_flag(item_id, "equipped", e.value),
-                                        ).props("color=orange" if use_blood_tox else "color=light-green").classes("w-8").tooltip("Installed")
-                                        with ui.row().classes("flex-1 items-center gap-1 flex-wrap"):
-                                            name_lbl = ui.label(u.name).classes("text-white text-sm cursor-pointer")
-                                            if not use_blood_tox and not u.counts_toward_upgrades:
-                                                ui.badge("Exempt", color="grey-7").props("outline").classes("text-xs").tooltip(
-                                                    "Does not count toward upgrade cap"
-                                                )
-                                        cat = u.upgrade_category or ("Neural" if use_blood_tox else "Cybernetic")
-                                        with ui.row().classes("flex-1 items-center"):
-                                            ui.badge(cat, color=_UPGRADE_CATEGORY_COLORS.get(cat, "indigo-7")).classes("text-xs")
-                                        if use_blood_tox:
-                                            t_val = u.upgrade_tier if u.upgrade_tier is not None else 0
-                                            tox_val = (
-                                                u.blood_toxicity
-                                                if u.blood_toxicity is not None
-                                                else CARBON_BLOOD_TOX_BY_TIER.get(t_val, 0)
-                                            )
-                                            ui.label(f"T{t_val} • Tox {tox_val}").classes("flex-1 text-gray-300 text-sm")
-                                        else:
-                                            ui.label(u.upgrade_brand or "—").classes("flex-1 text-gray-300 text-sm")
-                                        ui.label(u.value or "—").classes("flex-1 text-gray-400 text-sm")
-                                        with ui.row().classes("w-16 justify-end gap-0 no-wrap"):
-                                            ui.button(
-                                                icon="edit",
-                                                on_click=lambda item_id=uid: open_edit_inventory_dialog(
-                                                    state, _save, item_id, "upgrade", show_attunement, False, show_dr, use_blood_tox
-                                                ),
-                                            ).props("flat round dense color=primary")
-                                            ui.button(
-                                                icon="delete",
-                                                on_click=lambda item_id=uid: _delete_item(item_id),
-                                            ).props("flat round dense color=negative")
-                                    desc_row = ui.column().classes("w-full pl-8 py-1 gap-1 border-b border-gray-800").set_visibility(False)
-                                    with desc_row:
-                                        if use_blood_tox:
-                                            t_val = u.upgrade_tier if u.upgrade_tier is not None else 0
-                                            tox_val = (
-                                                u.blood_toxicity
-                                                if u.blood_toxicity is not None
-                                                else CARBON_BLOOD_TOX_BY_TIER.get(t_val, 0)
-                                            )
-                                            u_pairs = [
-                                                ("Body Slot", u.upgrade_category),
-                                                ("Tier", f"Tier {t_val}"),
-                                                ("Blood Toxicity", str(tox_val)),
-                                                ("Manufacturer", u.upgrade_brand),
-                                                ("Cost", u.value),
-                                                (
-                                                    "DR",
-                                                    f"+{u.damage_reduction} (stacks)"
-                                                    if (u.damage_reduction and u.stacks_dr)
-                                                    else (str(u.damage_reduction) if u.damage_reduction else None),
-                                                ),
-                                            ]
-                                        else:
-                                            u_pairs = [
-                                                ("Category", u.upgrade_category),
-                                                ("Brand", u.upgrade_brand),
-                                                ("Cost", u.value),
-                                                ("Summary", u.item_notes),
-                                                ("DR", str(u.damage_reduction) if u.damage_reduction else None),
-                                                ("Counts Toward Cap", "Yes" if u.counts_toward_upgrades else "No (Exempt)"),
-                                            ]
-                                        render_detail_pairs(u_pairs)
-                                        render_plain_markdown(u.notes)
-                                    name_lbl.on("click", lambda dr=desc_row: toggle_element_display(dr))
-
-                        with ui.row().classes("gap-2 mt-2"):
-                            ui.button(
-                                f"Add {upgrade_noun} from Library",
-                                icon="library_add",
-                                on_click=lambda: open_picker_dialog(state, char_id, user, _save, "upgrade"),
-                            ).props("flat dense").classes("text-orange-400" if use_blood_tox else "text-lime-400")
-                            ui.button(
-                                f"Add Custom {upgrade_noun}",
-                                icon="add",
-                                on_click=lambda: open_custom_dialog(state, user, _save, "upgrade"),
-                            ).props("flat dense").classes("text-gray-400")
+                        render_upgrades_tab(
+                            state=state,
+                            upgrades=upgrades,
+                            use_blood_tox=use_blood_tox,
+                            upgrade_noun=upgrade_noun,
+                            show_attunement=show_attunement,
+                            show_dr=show_dr,
+                            _save=_save,
+                            _set_item_flag=_set_item_flag,
+                            _delete_item=_delete_item,
+                            _reorder_inventory_subset=_reorder_inventory_subset,
+                            _sort_inventory_tab=_sort_inventory_tab,
+                            _render_tab_footer=_render_tab_footer,
+                        )
 
     _section()
     return _section

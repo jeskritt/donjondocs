@@ -18,6 +18,7 @@ from app.services.inventory_helpers import (
     adjust_weapon_ammo,
     reload_weapon_ammo,
 )
+from app.services.reorder_helpers import reorder_by_ordered_ids
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.components.sheet.inventory_ui import (
@@ -26,6 +27,11 @@ from app.ui.components.sheet.inventory_ui import (
     render_ammo_inline,
     render_container_badge,
     render_container_move_button,
+)
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
@@ -286,17 +292,43 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                     ui.button("Add Weapon", icon="add", on_click=_open_add_weapon).props("flat dense").classes("text-cyan-300 text-xs")
                     ui.button("Add Spell", icon="auto_fix_high", on_click=_open_add_spell).props("flat dense").classes("text-purple-300 text-xs")
 
+            async def _reorder_weapons(new_ids: list[str]):
+                cur_dicts = [w.model_dump() for w in state["cs"].weapons]
+                await _save({"weapons": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+            async def _sort_weapons_az():
+                cur_dicts = [w.model_dump() for w in state["cs"].weapons]
+                cur_dicts.sort(key=lambda d: (d.get("name") or "").lower())
+                await _save({"weapons": cur_dicts})
+
+            async def _reorder_spells(new_ids: list[str]):
+                cur_dicts = [s.model_dump() for s in state["cs"].spells]
+                await _save({"spells": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+            async def _sort_spells(key_fn):
+                cur_dicts = [s.model_dump() for s in state["cs"].spells]
+                cur_dicts.sort(key=key_fn)
+                await _save({"spells": cur_dicts})
+
             # Weapons
-            ui.label("WEAPONS").classes("text-xs font-bold tracking-wider text-cyan-400 mb-1")
+            with ui.row().classes("w-full items-center justify-between mb-1"):
+                ui.label("WEAPONS").classes("text-xs font-bold tracking-wider text-cyan-400")
+                if len(weapons) > 1:
+                    render_sort_menu([("Name (A–Z)", _sort_weapons_az)], tooltip="Sort weapons")
             if not weapons:
                 ui.label("No weapons equipped.").classes("text-xs text-gray-500 italic")
             else:
+                weapons_col = ui.column().classes("w-full gap-0")
+                weapon_el_map: dict[int, str] = {}
                 for w in weapons:
                     wid = w["id"]
                     w_ammo = w.get("ammo")
-                    with ui.column().classes("w-full gap-1 py-1.5 border-b border-gray-800"):
+                    with weapons_col, ui.column().classes("w-full gap-1 py-1.5 border-b border-gray-800") as w_wrap:
+                        weapon_el_map[w_wrap.id] = wid
                         with ui.row().classes("w-full items-center justify-between gap-2"):
                             with ui.row().classes("items-center gap-2 flex-wrap"):
+                                if len(weapons) > 1:
+                                    render_drag_handle()
                                 ui.label(w["name"]).classes("text-sm font-semibold text-white")
                                 ui.badge(f"DV {w['dv_computed']}", color="red-9").classes("font-mono text-xs")
                                 if w["dv_raw"] != w["dv_computed"]:
@@ -341,22 +373,37 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                 ui.badge(f"{r_lbl}: {r_val}", color=_range_badge_color(r_val)).classes("font-mono text-[10px]")
                         if w.get("notes"):
                             ui.label(w["notes"]).classes("text-xs text-gray-400")
+                wire_sortable_list(weapons_col, weapon_el_map, _reorder_weapons)
 
             # Spells
             ui.separator().classes("my-3")
             with ui.row().classes("w-full items-center justify-between mb-1"):
                 ui.label("SPELLS").classes("text-xs font-bold tracking-wider text-purple-300")
-                if sustained_count > 0:
-                    ui.badge(f"Sustaining: {sustained_count}", color="purple-8").classes("text-[11px]")
+                with ui.row().classes("items-center gap-1"):
+                    if sustained_count > 0:
+                        ui.badge(f"Sustaining: {sustained_count}", color="purple-8").classes("text-[11px]")
+                    if len(spells) > 1:
+                        render_sort_menu(
+                            [
+                                ("Name (A–Z)", lambda: _sort_spells(lambda d: (d.get("name") or "").lower())),
+                                ("Sustained first", lambda: _sort_spells(lambda d: (0 if d.get("sustained_active") else 1, (d.get("name") or "").lower()))),
+                            ],
+                            tooltip="Sort spells",
+                        )
 
             if not spells:
                 ui.label("No spells learned (Awakened Sorcery runners add spells here).").classes("text-xs text-gray-500 italic")
             else:
+                spells_col = ui.column().classes("w-full gap-0")
+                spell_el_map: dict[int, str] = {}
                 for sp in spells:
                     sid = sp["id"]
-                    with ui.column().classes("w-full gap-0.5 py-1.5 border-b border-gray-800"):
+                    with spells_col, ui.column().classes("w-full gap-0.5 py-1.5 border-b border-gray-800") as sp_wrap:
+                        spell_el_map[sp_wrap.id] = sid
                         with ui.row().classes("w-full items-center justify-between gap-2"):
                             with ui.row().classes("items-center gap-2 flex-wrap"):
+                                if len(spells) > 1:
+                                    render_drag_handle()
                                 ui.label(sp["name"]).classes("text-sm font-semibold text-white")
                                 ui.badge(sp["category"], color="purple-9").classes("text-[10px]")
                                 ui.badge("Sustained" if sp["duration"] == "S" else "Instant", color="indigo-9").classes("text-[10px]")
@@ -375,6 +422,7 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                 ).props("flat round dense size=xs").classes("text-red-400")
                         if sp.get("notes"):
                             ui.label(sp["notes"]).classes("text-xs text-gray-400")
+                wire_sortable_list(spells_col, spell_el_map, _reorder_spells)
 
     _section()
     return _section

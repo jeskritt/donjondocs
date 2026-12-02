@@ -14,6 +14,11 @@ from nicegui import ui
 
 from app.schemas.char_sheet_global import InventoryContainer, WeaponAmmo
 from app.services.inventory_helpers import summarize_container_stats
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    wire_cross_container_sortable,
+    wire_sortable_list,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _AMMO_MODE_OPTIONS: dict[str, str] = {
@@ -457,10 +462,13 @@ def render_container_accordions(
     weapons: list[Any],
     armors: list[Any],
     containers_open: dict[str, bool],
-    render_items_fn: Callable[[list[Any]], None],
+    render_items_fn: Callable[[list[Any]], Any],
     on_toggle_carried: Callable[[str], Any],
     on_edit_container: Callable[[Any], Any],
     on_delete_container: Callable[[str], Any],
+    on_reorder_containers: Callable[[list[str]], Any] | None = None,
+    on_drag_item: Callable[[str, str | None, list[str]], Any] | None = None,
+    drag_group: str = "inventory-items",
     empty_loose_label: str = "No ungrouped items.",
     compact: bool = False,
 ) -> None:
@@ -468,81 +476,107 @@ def render_container_accordions(
 
     Used by both 5e-family (`equipment.py`) and Shadowrun: Anarchy 2.0
     (`identity_gear.py`) so both sheets stay visually and behaviorally aligned.
+    Supports optional drag-to-reorder of container accordions (`on_reorder_containers`)
+    and drag-between-containers for items (`on_drag_item`).
     """
     valid_cids = {_attr_or_key(c, "id") for c in containers}
     title_cls = "text-xs font-semibold text-white" if compact else "text-sm font-semibold text-white"
     stats_cls = "text-[11px] text-gray-400" if compact else "text-xs text-gray-400"
 
-    for c in containers:
-        cid = _attr_or_key(c, "id")
-        cname = _attr_or_key(c, "name", "")
-        ckind = _attr_or_key(c, "kind", "container")
-        cnotes = _attr_or_key(c, "notes", "")
-        carried = bool(_attr_or_key(c, "carried", True))
-        is_phys = ckind == "container"
-        is_stored = is_phys and not carried
+    zones: list[tuple[Any, str | None]] = []
+    all_item_el_map: dict[int, str] = {}
+    container_el_map: dict[int, str] = {}
 
-        c_items = [it for it in items if _attr_or_key(it, "container_id") == cid]
-        c_weapons = [w for w in weapons if _attr_or_key(w, "container_id") == cid]
-        c_armors = [a for a in armors if _attr_or_key(a, "container_id") == cid]
-        stats_txt = summarize_container_stats(c_items + c_weapons + c_armors)
-        is_open = containers_open.get(cid, True)
+    containers_col = ui.column().classes("w-full gap-0")
+    with containers_col:
+        for c in containers:
+            cid = _attr_or_key(c, "id")
+            cname = _attr_or_key(c, "name", "")
+            ckind = _attr_or_key(c, "kind", "container")
+            cnotes = _attr_or_key(c, "notes", "")
+            carried = bool(_attr_or_key(c, "carried", True))
+            is_phys = ckind == "container"
+            is_stored = is_phys and not carried
 
-        with ui.expansion(
-            value=is_open,
-            on_value_change=lambda e, target_id=cid: containers_open.__setitem__(target_id, bool(e.value)),
-        ).props('dense header-class="bg-slate-900/70 rounded px-2 py-1"').classes(
-            "w-full mb-1 border border-gray-800 rounded" + (" opacity-75" if is_stored else "")
-        ) as exp:
-            with exp.add_slot("header"):
-                with ui.row().classes("w-full items-center justify-between gap-2 no-wrap"):
-                    with ui.row().classes(("items-center gap-1.5 flex-wrap") if compact else ("items-center gap-2 flex-wrap")):
-                        if is_phys:
-                            ui.icon(
-                                "backpack" if carried else "inventory_2",
-                                size="xs",
-                            ).classes("text-cyan-400" if carried else "text-amber-400")
-                        else:
-                            ui.icon("folder", size="xs").classes("text-indigo-400")
-                        ui.label(cname).classes(title_cls)
-                        ui.label(f"({stats_txt})").classes(stats_cls)
-                        if is_stored:
-                            ui.badge("Stored", color="amber-9").classes("text-[10px]")
-                    with ui.row().classes("items-center gap-0 no-wrap").on("click.stop", lambda: None):
-                        if is_phys:
+            c_items = [it for it in items if _attr_or_key(it, "container_id") == cid]
+            c_weapons = [w for w in weapons if _attr_or_key(w, "container_id") == cid]
+            c_armors = [a for a in armors if _attr_or_key(a, "container_id") == cid]
+            stats_txt = summarize_container_stats(c_items + c_weapons + c_armors)
+            is_open = containers_open.get(cid, True)
+
+            with ui.expansion(
+                value=is_open,
+                on_value_change=lambda e, target_id=cid: containers_open.__setitem__(target_id, bool(e.value)),
+            ).props('dense header-class="bg-slate-900/70 rounded px-2 py-1"').classes(
+                "w-full mb-1 border border-gray-800 rounded" + (" opacity-75" if is_stored else "")
+            ) as exp:
+                container_el_map[exp.id] = cid
+                with exp.add_slot("header"):
+                    with ui.row().classes("w-full items-center justify-between gap-2 no-wrap"):
+                        with ui.row().classes(("items-center gap-1.5 flex-wrap") if compact else ("items-center gap-2 flex-wrap")):
+                            if on_reorder_containers is not None and len(containers) > 1:
+                                render_drag_handle(
+                                    handle_class="container-drag-handle",
+                                    tooltip="Drag to reorder group",
+                                )
+                            if is_phys:
+                                ui.icon(
+                                    "backpack" if carried else "inventory_2",
+                                    size="xs",
+                                ).classes("text-cyan-400" if carried else "text-amber-400")
+                            else:
+                                ui.icon("folder", size="xs").classes("text-indigo-400")
+                            ui.label(cname).classes(title_cls)
+                            ui.label(f"({stats_txt})").classes(stats_cls)
+                            if is_stored:
+                                ui.badge("Stored", color="amber-9").classes("text-[10px]")
+                        with ui.row().classes("items-center gap-0 no-wrap").on("click.stop", lambda: None):
+                            if is_phys:
+                                ui.button(
+                                    icon="luggage" if carried else "warehouse",
+                                    on_click=lambda target_id=cid: on_toggle_carried(target_id),
+                                ).props("flat round dense size=xs color=grey").tooltip(
+                                    "Carried (click to mark Stored)" if carried else "Stored (click to mark Carried)"
+                                )
                             ui.button(
-                                icon="luggage" if carried else "warehouse",
-                                on_click=lambda target_id=cid: on_toggle_carried(target_id),
-                            ).props("flat round dense size=xs color=grey").tooltip(
-                                "Carried (click to mark Stored)" if carried else "Stored (click to mark Carried)"
+                                icon="edit",
+                                on_click=lambda cont=c: on_edit_container(cont),
+                            ).props("flat round dense size=xs color=primary").tooltip("Edit group")
+                            ui.button(
+                                icon="delete",
+                                on_click=lambda target_id=cid: on_delete_container(target_id),
+                            ).props("flat round dense size=xs color=negative").tooltip(
+                                "Delete group (items move to Ungrouped)"
                             )
-                        ui.button(
-                            icon="edit",
-                            on_click=lambda cont=c: on_edit_container(cont),
-                        ).props("flat round dense size=xs color=primary").tooltip("Edit group")
-                        ui.button(
-                            icon="delete",
-                            on_click=lambda target_id=cid: on_delete_container(target_id),
-                        ).props("flat round dense size=xs color=negative").tooltip(
-                            "Delete group (items move to Ungrouped)"
-                        )
-            with ui.column().classes("w-full px-2 py-1 gap-1"):
-                if cnotes:
-                    ui.label(cnotes).classes("text-xs text-gray-400 italic")
-                render_items_fn(c_items)
-                if c_weapons or c_armors:
-                    with ui.row().classes("w-full items-center gap-1 flex-wrap pt-1 text-xs text-gray-400"):
-                        ui.label("Also in this group:").classes("text-gray-500")
-                        for sw in c_weapons:
-                            ui.badge(f"{_attr_or_key(sw, 'name')} (Weapon)", color="indigo-10").props("outline").classes("text-[10px]")
-                        for sa in c_armors:
-                            ui.badge(f"{_attr_or_key(sa, 'name')} (Armor)", color="teal-10").props("outline").classes("text-[10px]")
+                with ui.column().classes("w-full px-2 py-1 gap-1"):
+                    if cnotes:
+                        ui.label(cnotes).classes("text-xs text-gray-400 italic")
+                    res = render_items_fn(c_items)
+                    if isinstance(res, tuple) and len(res) == 2:
+                        drop_col, row_map = res
+                        zones.append((drop_col, cid))
+                        all_item_el_map.update(row_map)
+                    if c_weapons or c_armors:
+                        with ui.row().classes("w-full items-center gap-1 flex-wrap pt-1 text-xs text-gray-400"):
+                            ui.label("Also in this group:").classes("text-gray-500")
+                            for sw in c_weapons:
+                                ui.badge(f"{_attr_or_key(sw, 'name')} (Weapon)", color="indigo-10").props("outline").classes("text-[10px]")
+                            for sa in c_armors:
+                                ui.badge(f"{_attr_or_key(sa, 'name')} (Armor)", color="teal-10").props("outline").classes("text-[10px]")
+
+    if on_reorder_containers is not None:
+        wire_sortable_list(
+            containers_col,
+            container_el_map,
+            on_reorder_containers,
+            handle_class="container-drag-handle",
+        )
 
     loose_items = [
         it for it in items
         if not _attr_or_key(it, "container_id") or _attr_or_key(it, "container_id") not in valid_cids
     ]
-    if loose_items or not items:
+    if loose_items or not items or on_drag_item is not None:
         loose_open = containers_open.get("__loose__", True)
         loose_stats = summarize_container_stats(loose_items)
         with ui.expansion(
@@ -561,7 +595,16 @@ def render_container_accordions(
                         "text-[11px] text-gray-500" if compact else "text-xs text-gray-500"
                     )
             with ui.column().classes("w-full px-2 py-1"):
-                if not loose_items:
+                if on_drag_item is not None:
+                    res = render_items_fn(loose_items)
+                    if isinstance(res, tuple) and len(res) == 2:
+                        drop_col, row_map = res
+                        zones.append((drop_col, None))
+                        all_item_el_map.update(row_map)
+                elif not loose_items:
                     ui.label(empty_loose_label).classes("text-xs text-gray-500 italic py-1")
                 else:
                     render_items_fn(loose_items)
+
+    if on_drag_item is not None and zones:
+        wire_cross_container_sortable(zones, all_item_el_map, drag_group, on_drag_item)

@@ -24,6 +24,11 @@ from app.schemas.char_sheet_specific import (
     MagicResource,
 )
 from app.services.global_items_service import list_spells
+from app.services.reorder_helpers import (
+    SPELL_SORT_OPTIONS,
+    reorder_by_ordered_ids,
+    sort_spells_for_display,
+)
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import (
     _fmt_bonus,
@@ -32,6 +37,10 @@ from app.ui.components.sheet.helpers import (
     render_pm_adjuster,
     render_plain_markdown,
     toggle_element_display,
+)
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    wire_sortable_list,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
@@ -214,15 +223,53 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
 
         @ui.refreshable
         def _spells_section():
-            with ui.row().classes('items-center gap-3 mb-1'):
-                ui.label("Filter:").classes('text-xs text-gray-500')
-                for key, label in ((("prepared", prepared_label),
-                                    ("concentration", "Concentration"),
-                                    ("ritual", ritual_label))):
-                    def _on_change(e, k=key):
-                        filt[k] = bool(e.value)
-                        _spells_section.refresh()
-                    ui.checkbox(label, value=filt[key], on_change=_on_change).props('dense')
+            sort_mode = getattr(state["cs"], "spell_sort", "level") or "level"
+            if sort_mode not in SPELL_SORT_OPTIONS:
+                sort_mode = "level"
+            is_custom_sort = sort_mode == "custom"
+
+            async def _on_sort_change(e):
+                new_mode = e.value or "level"
+                if new_mode == getattr(state["cs"], "spell_sort", "level"):
+                    return
+                await _save({"spell_sort": new_mode})
+
+            async def _reorder_spells(new_ids: list[str]):
+                cur_dicts = [s.model_dump() for s in state["cs"].spells]
+                await _save({"spells": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+            async def _reset_spell_order():
+                cur_dicts = [s.model_dump() for s in state["cs"].spells]
+                cur_dicts.sort(key=lambda s: (int(s.get("level") or 0), (s.get("name") or "").lower()))
+                await _save({"spells": cur_dicts})
+
+            with ui.row().classes('w-full items-center justify-between flex-wrap gap-2 mb-1'):
+                with ui.row().classes('items-center gap-3 flex-wrap'):
+                    ui.label("Filter:").classes('text-xs text-gray-500')
+                    for key, label in ((("prepared", prepared_label),
+                                        ("concentration", "Concentration"),
+                                        ("ritual", ritual_label))):
+                        def _on_change(e, k=key):
+                            filt[k] = bool(e.value)
+                            _spells_section.refresh()
+                        ui.checkbox(label, value=filt[key], on_change=_on_change).props('dense')
+                if len(spells) > 1:
+                    with ui.row().classes('items-center gap-1'):
+                        ui.label("Sort:").classes('text-xs text-gray-500')
+                        ui.select(
+                            SPELL_SORT_OPTIONS,
+                            value=sort_mode,
+                            on_change=_on_sort_change,
+                        ).props('dense outlined dark options-dense').classes('w-36 text-xs')
+                        if is_custom_sort:
+                            ui.button(
+                                "Reset",
+                                icon='restart_alt',
+                                on_click=_reset_spell_order,
+                                color=None,
+                            ).props('flat dense no-caps').classes('text-slate-400 text-xs').tooltip(
+                                "Reset stored order to Level → Name"
+                            )
 
             if not spells:
                 ui.label(f"No {spell_noun.lower()}s added yet.").classes('text-gray-500 italic text-sm py-1')
@@ -236,12 +283,17 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                 if not visible_spells:
                     ui.label(f"No {spell_noun.lower()}s match the active filters.").classes('text-gray-500 italic text-sm py-1')
                 else:
-                    sorted_spells = sorted(visible_spells, key=lambda s: (s['level'], s['name']))
+                    sorted_spells = sort_spells_for_display(visible_spells, sort_mode)
+                    spells_col = ui.column().classes('w-full gap-0')
+                    spell_el_map: dict[int, str] = {}
                     for sp in sorted_spells:
                         sp_id = sp['id']
                         sp_name = sp['name']
-                        with ui.column().classes('w-full gap-0'):
+                        with spells_col, ui.column().classes('w-full gap-0') as sp_wrap:
+                            spell_el_map[sp_wrap.id] = sp_id
                             with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
+                                if is_custom_sort and len(sorted_spells) > 1:
+                                    render_drag_handle()
                                 # Whole info area toggles the extended view; the
                                 # edit/delete buttons sit outside it so their
                                 # clicks never reach the toggle.
@@ -280,6 +332,8 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                 ])
                                 render_plain_markdown(sp.get('description'))
                             info_row.on('click', lambda dr=desc_row: toggle_element_display(dr))
+                    if is_custom_sort:
+                        wire_sortable_list(spells_col, spell_el_map, _reorder_spells)
 
             ui.button(f"Add {spell_noun}", icon='add', on_click=lambda: _open_add_spell(state, _save, resources, user=user, spell_noun=spell_noun, is_hacking=is_hacking)).props('unelevated color=indigo').classes('mt-2')
 

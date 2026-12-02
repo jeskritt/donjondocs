@@ -20,6 +20,10 @@ from app.services.inventory_helpers import (
     parse_ammo_bundle,
     remove_container_and_unassign,
 )
+from app.services.reorder_helpers import (
+    move_item_to_container_order,
+    reorder_by_ordered_ids,
+)
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.components.sheet.inventory_ui import (
@@ -27,6 +31,11 @@ from app.ui.components.sheet.inventory_ui import (
     open_container_dialog,
     render_container_accordions,
     render_container_move_button,
+)
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    render_sort_menu,
+    wire_sortable_list,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
@@ -336,9 +345,43 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
             weapons = vd.get("weapons", [])
             armors = vd.get("armor", [])
 
+            async def _reorder_gear(new_ids: list[str]):
+                cur_dicts = [g.model_dump() for g in state["cs"].equipment]
+                await _save({"equipment": reorder_by_ordered_ids(cur_dicts, new_ids)})
+
+            async def _drag_move_gear(item_id: str, target_cid: str | None, new_target_order: list[str]):
+                cur_dicts = [g.model_dump() for g in state["cs"].equipment]
+                updated = move_item_to_container_order(
+                    cur_dicts, item_id, target_cid, new_target_order
+                )
+                await _save({"equipment": updated})
+
+            async def _reorder_containers(new_cids: list[str]):
+                cur_dicts = [c.model_dump() for c in state["cs"].inventory_containers]
+                await _save({"inventory_containers": reorder_by_ordered_ids(cur_dicts, new_cids)})
+
+            async def _sort_gear_az():
+                cur_dicts = [g.model_dump() for g in state["cs"].equipment]
+                cur_dicts.sort(key=lambda d: (d.get("name") or "").lower())
+                await _save({"equipment": cur_dicts})
+
+            async def _sort_containers_az():
+                cur_dicts = [c.model_dump() for c in state["cs"].inventory_containers]
+                cur_dicts.sort(key=lambda c: (c.get("name") or "").lower())
+                await _save({"inventory_containers": cur_dicts})
+
+            show_gear_handles = len(gear) > 1 or bool(containers)
+
             with ui.row().classes("w-full items-center justify-between mb-1 gap-1 flex-wrap"):
                 ui.label("Equipment").classes("text-sm font-semibold text-gray-200")
                 with ui.row().classes("items-center gap-1"):
+                    if len(gear) > 1 or len(containers) > 1:
+                        s_opts = []
+                        if len(gear) > 1:
+                            s_opts.append(("Gear (A–Z)", _sort_gear_az))
+                        if len(containers) > 1:
+                            s_opts.append(("Groups (A–Z)", _sort_containers_az))
+                        render_sort_menu(s_opts, tooltip="Sort gear or groups")
                     ui.button(
                         "New Group",
                         icon="create_new_folder",
@@ -349,19 +392,24 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     ui.button("Add Gear", icon="add", on_click=_open_add_gear).props("flat dense").classes("text-cyan-300 text-xs")
 
             def _render_gear_rows(rows):
-                if not rows:
-                    ui.label("Empty.").classes("text-xs text-gray-500 italic py-1 pl-2")
-                    return
+                drop_col = ui.column().classes("w-full gap-0 min-h-[24px]")
+                row_el_map: dict[int, str] = {}
                 for g in rows:
                     gid = g["id"]
                     qty_val = int(g.get("quantity", 1))
-                    with ui.row().classes("w-full items-center justify-between py-1 border-b border-gray-800 gap-2"):
-                        with ui.column().classes("gap-0 flex-1"):
-                            with ui.row().classes("items-center gap-2 flex-wrap"):
-                                ui.label(g["name"]).classes("text-sm text-white font-medium")
-                                ui.badge(g["category"], color="grey-9").classes("text-[10px]")
-                            if g.get("notes"):
-                                ui.label(g["notes"]).classes("text-xs text-gray-400")
+                    with drop_col, ui.row().classes("w-full items-center justify-between py-1 border-b border-gray-800 gap-2") as g_row:
+                        row_el_map[g_row.id] = gid
+                        with ui.row().classes("items-center gap-1.5 flex-1 no-wrap"):
+                            if show_gear_handles:
+                                render_drag_handle(
+                                    tooltip="Drag to reorder or move between groups" if containers else "Drag to reorder"
+                                )
+                            with ui.column().classes("gap-0 flex-1"):
+                                with ui.row().classes("items-center gap-2 flex-wrap"):
+                                    ui.label(g["name"]).classes("text-sm text-white font-medium")
+                                    ui.badge(g["category"], color="grey-9").classes("text-[10px]")
+                                if g.get("notes"):
+                                    ui.label(g["notes"]).classes("text-xs text-gray-400")
                         with ui.row().classes("items-center gap-0.5 no-wrap"):
                             ui.label(f"×{qty_val}").classes(
                                 ("text-red-400 font-bold" if qty_val <= 0 else "text-gray-200") + " text-xs font-mono mr-0.5"
@@ -381,12 +429,18 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                                 icon="delete",
                                 on_click=lambda item_id=gid: _delete_gear(item_id),
                             ).props("flat round dense size=xs").classes("text-red-400")
+                if not rows:
+                    ui.label("Empty — drag gear here." if containers else "Empty.").classes(
+                        "text-xs text-gray-500 italic py-1 pl-2"
+                    )
+                return drop_col, row_el_map
 
             if not containers:
                 if not gear:
                     ui.label("No equipment listed.").classes("text-xs text-gray-500 italic")
                 else:
-                    _render_gear_rows(gear)
+                    drop_col, row_el_map = _render_gear_rows(gear)
+                    wire_sortable_list(drop_col, row_el_map, _reorder_gear)
             else:
                 render_container_accordions(
                     containers=containers,
@@ -400,6 +454,9 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                         lambda: state["cs"].inventory_containers, _save_containers, editing=cont
                     ),
                     on_delete_container=_delete_container,
+                    on_reorder_containers=_reorder_containers,
+                    on_drag_item=_drag_move_gear,
+                    drag_group="inv-items-sra2",
                     empty_loose_label="No ungrouped gear.",
                     compact=True,
                 )
