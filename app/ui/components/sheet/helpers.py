@@ -1,5 +1,7 @@
 from nicegui import ui
 
+from app.services.markdown_sanitize import sanitize_markdown_html
+
 
 _PROF_ICONS = {
     0: ("○", "text-gray-500"),
@@ -31,6 +33,26 @@ def render_pm_adjuster(
         btn_p.tooltip(plus_tooltip)
 
 
+def render_markdown(
+    text,
+    *,
+    classes: str = 'w-full px-2 py-1 text-gray-200',
+    extras: list[str] | None = None,
+) -> None:
+    """Render user-authored Markdown sanitized server-side via `nh3`.
+
+    Blocks raw HTML injection (UI-redressing `<form>`/`<input>`/Tailwind
+    overlays, external `<img>` beacons, and script tags) across all surfaces,
+    including shared Public Creatures.
+    """
+    if not text:
+        return
+    kwargs: dict = {"sanitize": sanitize_markdown_html}
+    if extras is not None:
+        kwargs["extras"] = extras
+    ui.markdown(str(text), **kwargs).classes(classes)
+
+
 def render_plain_markdown(
     text,
     *,
@@ -47,10 +69,11 @@ def render_plain_markdown(
     """
     if not text:
         return
-    ui.markdown(
-        str(text),
+    render_markdown(
+        text,
+        classes=classes,
         extras=['fenced-code-blocks', 'tables', 'break-on-newline'],
-    ).classes(classes)
+    )
 
 
 def render_detail_pairs(pairs) -> None:
@@ -90,18 +113,30 @@ def make_toggle_handler(is_editing, display_col, edit_col, edit_btn):
     return _toggle
 
 
-def _render_ability_tracker(cs, ability_name: str, tracker: dict, _save):
+def _resolve_cs(state_or_cs):
+    """Accept either the page `state` dict (fresh read) or a raw Character model."""
+    return state_or_cs["cs"] if isinstance(state_or_cs, dict) else state_or_cs
+
+
+def _render_ability_tracker(state_or_cs, ability_id: str, tracker: dict, _save):
     current = tracker.get("current", 0)
     maximum = tracker.get("maximum", 1)
     reset_on = tracker.get("reset_on", "long")
 
-    async def _persist(new_current: int):
-        new_current = max(0, min(maximum, int(new_current)))
+    async def _persist(*, new_current: int | None = None, delta: int | None = None):
+        cur_cs = _resolve_cs(state_or_cs)
+        has_id_match = any(getattr(a, "id", None) == ability_id for a in cur_cs.abilities)
         updated = []
-        for a in cs.abilities:
+        for a in cur_cs.abilities:
             d = a.model_dump()
-            if a.name == ability_name and d.get("tracker"):
-                d["tracker"]["current"] = new_current
+            matched = (getattr(a, "id", None) == ability_id) if has_id_match else (a.name == ability_id)
+            if matched and d.get("tracker"):
+                mx = int(d["tracker"].get("maximum", maximum))
+                if delta is not None:
+                    live_cur = int(d["tracker"].get("current", 0))
+                    d["tracker"]["current"] = max(0, min(mx, live_cur + delta))
+                elif new_current is not None:
+                    d["tracker"]["current"] = max(0, min(mx, int(new_current)))
             updated.append(d)
         await _save({"abilities": updated})
 
@@ -113,31 +148,35 @@ def _render_ability_tracker(cs, ability_name: str, tracker: dict, _save):
             spent = maximum - current
             for i in range(maximum):
                 is_spent = i < spent
+
                 def _mk_handler():
                     async def _h(e):
-                        new_spent = spent + (1 if e.value else -1)
-                        await _persist(maximum - new_spent)
+                        await _persist(delta=-1 if e.value else 1)
                     return _h
+
                 ui.checkbox(value=is_spent, on_change=_mk_handler()).props('dense')
     elif maximum < 10:
         async def _slider_change(e):
-            await _persist(int(e.value))
+            await _persist(new_current=int(e.value))
         ui.slider(min=0, max=maximum, step=1, value=current, on_change=_slider_change).props('dense label').classes('w-full')
     else:
         async def _num_change(e):
-            await _persist(int(e.value or 0))
+            await _persist(new_current=int(e.value or 0))
         ui.number(label="Current", value=current, min=0, max=maximum, step=1, on_change=_num_change).props('dense').classes('w-32')
 
 
-def _render_slot_checkboxes(cs, resource_name: str, cur_list: list[int],
+def _render_slot_checkboxes(state_or_cs, resource_id: str, cur_list: list[int],
                             max_list: list[int], magic_type: str, _save):
     from app.schemas.char_sheet_global import MagicType
 
     async def _toggle(level_idx: int, slot_idx: int, now_spent: bool):
+        cur_cs = _resolve_cs(state_or_cs)
+        has_id_match = any(getattr(mr, "id", None) == resource_id for mr in cur_cs.magic_resources)
         updated = []
-        for mr in cs.magic_resources:
+        for mr in cur_cs.magic_resources:
             d = mr.model_dump()
-            if mr.name == resource_name and isinstance(d.get("current"), list):
+            matched = (getattr(mr, "id", None) == resource_id) if has_id_match else (mr.name == resource_id)
+            if matched and isinstance(d.get("current"), list):
                 cur = list(d["current"])
                 mx = d["maximum"][level_idx] if level_idx < len(d.get("maximum") or []) else 0
                 cur_at = cur[level_idx] if level_idx < len(cur) else 0

@@ -46,6 +46,7 @@ from app.services.creature_service import (
     create_creature,
     delete_creature,
     get_creature,
+    get_owner_username_map,
     list_creatures_visible_to,
     update_creature,
 )
@@ -58,18 +59,7 @@ router = APIRouter()
 async def _owner_username_map(
     db: AsyncSession, rows: Iterable[CreatureORM]
 ) -> dict[str, str]:
-    """Batch-fetch `username` for the distinct owner ids in `rows`.
-
-    Single query keeps the catalog list endpoint at O(2) round trips. The
-    map is used to populate the denormalised `owner_username` field on the
-    response model so the UI can render "Owned by: <name>" inline.
-    """
-    owner_ids = {r.owner_id for r in rows}
-    if not owner_ids:
-        return {}
-    stmt = select(User.id, User.username).where(User.id.in_(owner_ids))
-    result = await db.execute(stmt)
-    return {uid: uname for uid, uname in result.all()}
+    return await get_owner_username_map(db, rows)
 
 
 def _to_response(row: CreatureORM, owner_map: dict[str, str]) -> Creature:

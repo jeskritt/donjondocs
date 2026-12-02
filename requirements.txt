@@ -107,6 +107,8 @@ multidict==7.2.1
     #   aiohttp
     #   nicegui
     #   yarl
+nh3==0.3.8
+    # via -r requirements.in
 nicegui==4.0.0
     # via -r requirements.in
 opentelemetry-api==1.45.2

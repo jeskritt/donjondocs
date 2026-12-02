@@ -21,7 +21,7 @@ class AllyCreate(BaseModel):
     # Free text — UI offers Contact/Companion/Pet/Wildshape/User Defined as
     # quick-pick chips but anything is allowed.
     ally_type: str = Field(..., min_length=1, max_length=40)
-    body_md: str = Field(default="")
+    body_md: str = Field(default="", max_length=200_000)
 
 
 class AllyUpdate(BaseModel):
@@ -29,7 +29,7 @@ class AllyUpdate(BaseModel):
 
     name: str | None = Field(None, min_length=1, max_length=120)
     ally_type: str | None = Field(None, min_length=1, max_length=40)
-    body_md: str | None = None
+    body_md: str | None = Field(None, max_length=200_000)
 
 
 class Ally(BaseModel):

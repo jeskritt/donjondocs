@@ -143,6 +143,7 @@ class CharacterAbilityEntry(BaseModel):
     :param sub_abilities: list of sub-traits or sub-features
     :param tracker: optional use-tracker for limited-use abilities
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     source: str = ""
     description: str = ""
@@ -160,6 +161,7 @@ class CharacterCombatManeuver(BaseModel):
     :param action_type: "A" (action), "BA" (bonus action), "R" (reaction)
     :param stance: whether this maneuver is a stance
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     degree: int = 1
     tradition: str = ""
@@ -176,7 +178,7 @@ class CharacterSpell(BaseModel):
 
     :param name: spell name
     :param level: spell slot level (0 = cantrip)
-    :param school: legacy — kept for backward compat, not displayed
+    :param school: spell school / hack type / exploit tier (shown in expanded spell view)
     :param description: free-form effect text
     :param casting_time: e.g. "1 action", "1 bonus action", "1 minute"
     :param duration: e.g. "Instantaneous", "1 hour"
@@ -186,6 +188,7 @@ class CharacterSpell(BaseModel):
     :param resource_name: which MagicResource fuels this spell (by name)
     :param prepared: whether the spell is currently prepared/readied
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     level: int = 0
     school: str = ""
@@ -236,6 +239,7 @@ class MagicResource(BaseModel):
                     SLOTS/POINTS is a single-entry list; SHADOWDARK is None.
     :param maximum: maximum value(s); same shape rules as `current`.
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     source: str = ""
     magic_type: MagicType = MagicType.PERLEVEL
@@ -269,6 +273,7 @@ class CharacterAction(BaseModel):
     :param range: free-form range descriptor (e.g. "5 ft" or "20/60")
     :param notes: free-form player notes
     """
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     attribute: Literal["STR", "DEX", "CON", "INT", "WIS", "CHA", "VIG", "TEC", "PEO"] | None = None
     proficient: bool = False
@@ -329,7 +334,7 @@ class Character(BaseModel):
     """
     owner_id: str # FK to User
     style: SheetStyle
-    name: str
+    name: str = Field(..., min_length=1, max_length=100)
     race: Race
     background: str
     #class_id: list[CharacterClass]  just query the class table for the class_id

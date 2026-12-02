@@ -28,7 +28,7 @@ def _render_abilities_tab(state, cs, features, _save):
 
     # Which ability expansions are open. Bound into page `state` so they survive the
     # `_save` re-render — otherwise ticking a use tracker collapses the card on every
-    # click. Keyed by `source:name` since ability names aren't enforced-unique.
+    # click. Keyed by stable ability `id`.
     expanded = state.setdefault("abilities_expanded", set())
 
     sources = list(dict.fromkeys(f["source"] or "General" for f in features))
@@ -41,10 +41,10 @@ def _render_abilities_tab(state, cs, features, _save):
             for src in sources:
                 with ui.tab_panel(tab_objs[src]):
                     for feat in [f for f in features if (f["source"] or "General") == src]:
-                        key = f"{src}:{feat['name']}"
+                        fid = feat["id"]
                         exp = ui.expansion(feat["name"], icon='auto_fix_high',
-                                           value=(key in expanded)).classes('w-full border border-gray-700 rounded mb-1')
-                        exp.on_value_change(lambda e, k=key: expanded.add(k) if e.value else expanded.discard(k))
+                                           value=(fid in expanded)).classes('w-full border border-gray-700 rounded mb-1')
+                        exp.on_value_change(lambda e, k=fid: expanded.add(k) if e.value else expanded.discard(k))
                         with exp:
                             if feat["description"]:
                                 render_plain_markdown(feat["description"])
@@ -60,25 +60,25 @@ def _render_abilities_tab(state, cs, features, _save):
                                             )
 
                             tracker = feat.get("tracker")
-                            fname = feat["name"]
                             if tracker:
-                                _render_ability_tracker(cs, fname, tracker, _save)
+                                _render_ability_tracker(state, fid, tracker, _save)
 
                             with ui.row().classes('gap-1 mt-2'):
-                                ui.button("Edit", icon='edit', on_click=lambda n=fname: _open_edit_ability(cs, _save, n, source_options)).props('flat dense color=primary')
+                                ui.button("Edit", icon='edit', on_click=lambda target_id=fid: _open_edit_ability(state, _save, target_id, source_options)).props('flat dense color=primary')
 
-                                async def _remove(n=fname):
-                                    updated = [a for a in cs.abilities if a.name != n]
-                                    await _save({"abilities": [a.model_dump() for a in updated]})
+                                async def _remove(target_id=fid):
+                                    updated = [a.model_dump() for a in state["cs"].abilities if a.id != target_id]
+                                    expanded.discard(target_id)
+                                    await _save({"abilities": updated})
                                 ui.button("Remove", icon='delete', on_click=_remove).props('flat dense color=negative')
 
     def _open_add():
-        _open_add_ability(cs, _save, source_options)
+        _open_add_ability(state, _save, source_options)
 
     ui.button("Add Ability / Feature", icon='add', on_click=_open_add).props('unelevated color=indigo').classes('mt-2')
 
 
-def _open_add_ability(cs, _save, source_options=None):
+def _open_add_ability(state, _save, source_options=None):
     opts = list(source_options or DEFAULT_ABILITY_SOURCES)
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Add Ability / Feature").classes('text-lg font-bold mb-2 text-white')
@@ -126,7 +126,7 @@ def _open_add_ability(cs, _save, source_options=None):
                     sub_abilities=[SubAbilityEntry(name=n.value.strip(), description=d.value.strip()) for n, d in sub_inputs if n.value.strip()],
                     tracker=tracker,
                 )
-                updated = [a.model_dump() for a in cs.abilities] + [entry.model_dump()]
+                updated = [a.model_dump() for a in state["cs"].abilities] + [entry.model_dump()]
                 await _save({"abilities": updated})
                 dialog.close()
 
@@ -134,11 +134,12 @@ def _open_add_ability(cs, _save, source_options=None):
     dialog.open()
 
 
-def _open_edit_ability(cs, _save, ability_name, source_options=None):
-    ability_obj = next((a for a in cs.abilities if a.name == ability_name), None)
+def _open_edit_ability(state, _save, ability_id, source_options=None):
+    cs_init = state["cs"]
+    ability_obj = next((a for a in cs_init.abilities if a.id == ability_id), None)
     if not ability_obj:
         return
-    ability_idx = next(i for i, a in enumerate(cs.abilities) if a.name == ability_name)
+    target_id = ability_obj.id
     opts = list(source_options or DEFAULT_ABILITY_SOURCES)
     cur_src = ability_obj.source or "General"
     if cur_src not in opts:
@@ -180,7 +181,7 @@ def _open_edit_ability(cs, _save, ability_name, source_options=None):
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
 
-            async def _confirm(idx=ability_idx):
+            async def _confirm():
                 name = inp_name.value.strip()
                 if not name:
                     notify_error("Name required"); return
@@ -194,13 +195,16 @@ def _open_edit_ability(cs, _save, ability_name, source_options=None):
                         reset_on=inp_reset.value or "long",
                     )
                 entry = CharacterAbilityEntry(
+                    id=target_id,
                     name=name, source=inp_source.value or "General",
                     description=inp_desc.value.strip(),
                     sub_abilities=[SubAbilityEntry(name=n.value.strip(), description=d.value.strip()) for n, d in sub_inputs if n.value.strip()],
                     tracker=tracker,
                 )
-                updated = [a.model_dump() for a in cs.abilities]
-                updated[idx] = entry.model_dump()
+                updated = [
+                    entry.model_dump() if a.id == target_id else a.model_dump()
+                    for a in state["cs"].abilities
+                ]
                 await _save({"abilities": updated})
                 dialog.close()
 

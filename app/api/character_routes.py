@@ -131,7 +131,7 @@ async def import_endpoint(
     style = _coerce_style(envelope.get("style", SheetStyle.DND5E.value))
 
     version = envelope.get("version", EXPORT_VERSION)
-    if not isinstance(version, int):
+    if isinstance(version, bool) or not isinstance(version, int):
         raise HTTPException(status_code=400, detail="Envelope 'version' must be an integer.")
 
     try:

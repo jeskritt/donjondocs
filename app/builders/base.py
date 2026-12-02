@@ -6,12 +6,182 @@ Interactions:
 - `app.ui.pages.character_sheet.py`: Outputs normalized dictionaries dictating exactly how NiceGUI cards should render.
 """
 
-from typing import Dict, Any
+import re
+from typing import Dict, Any, Mapping, Sequence
 
 from app.schemas.char_sheet_specific import Character, AbilityScore, DarkParams
 from app.schemas.char_sheet_global import SheetStyle, MagicType
 
 _PROF_MULT = {0: 0.0, 1: 0.5, 2: 1.0, 3: 2.0}
+_DR_RE = re.compile(r"\bDR\s*/?\s*(\d+)\b", re.IGNORECASE)
+
+
+def parse_dr_from_notes(notes: str | None) -> int:
+    """Extract numeric Damage Reduction from item notes (e.g. 'DR 4' or 'DR/3 Ballistic')."""
+    if not notes:
+        return 0
+    m = _DR_RE.search(notes)
+    return int(m.group(1)) if m else 0
+
+
+def compute_damage_reduction(
+    character: Character,
+    *,
+    allow_stacking_upgrades: bool = True,
+) -> dict[str, Any]:
+    """Derive Damage Reduction (DR) from equipped armor, installed upgrades/augmentations, and misc.
+
+    Shared by GeneFunk 2090 (`allow_stacking_upgrades=False`: Dermal Weave does
+    not stack with armor) and Carbon 2185 (`allow_stacking_upgrades=True`:
+    augmentations flagged `stacks_dr` add on top of worn armor).
+    """
+    equipped_armor = next(
+        (
+            i for i in character.inventory
+            if i.equipped and i.item_type == "armor" and not i.is_shield
+        ),
+        None,
+    )
+    armor_dr = 0
+    armor_name = None
+    if equipped_armor is not None:
+        armor_dr = (
+            int(equipped_armor.damage_reduction)
+            if equipped_armor.damage_reduction is not None
+            else parse_dr_from_notes(equipped_armor.item_notes)
+        )
+        armor_name = equipped_armor.name
+
+    stacking_aug_dr = 0
+    non_stacking_aug_dr = 0
+    non_stacking_aug_name = None
+    stacking_sources: list[str] = []
+
+    for it in character.inventory:
+        if it.item_type == "upgrade" and it.equipped and it.damage_reduction:
+            val = int(it.damage_reduction)
+            if allow_stacking_upgrades and it.stacks_dr:
+                stacking_aug_dr += val
+                stacking_sources.append(it.name)
+            elif val > non_stacking_aug_dr:
+                non_stacking_aug_dr = val
+                non_stacking_aug_name = it.name
+
+    if non_stacking_aug_dr > armor_dr:
+        base_dr = non_stacking_aug_dr
+        base_source = non_stacking_aug_name
+    elif armor_dr > 0:
+        base_dr = armor_dr
+        base_source = armor_name
+    else:
+        base_dr = 0
+        base_source = None
+
+    misc = int(character.dr_misc or 0)
+    total = max(0, base_dr + stacking_aug_dr + misc)
+    source_parts = [p for p in [base_source, *stacking_sources] if p]
+    return {
+        "total": total,
+        "armor": armor_dr,
+        "upgrade": stacking_aug_dr + non_stacking_aug_dr,
+        "base": base_dr + stacking_aug_dr,
+        "base_source": " + ".join(source_parts) if source_parts else None,
+        "misc": misc,
+    }
+
+
+def compute_weapon_mastery_limit(
+    character: Any,
+    tier_rules: Mapping[str, Sequence[tuple[int, int]]],
+) -> int:
+    """Compute a class-level Weapon Mastery cap from descending ``(min_level, count)`` tiers."""
+    total = 0
+    for ce in getattr(character, "classes", []) or []:
+        cname = (ce.name or "").strip().lower()
+        lvl = int(ce.level or 1)
+        for min_lvl, count in tier_rules.get(cname, ()):
+            if lvl >= min_lvl:
+                total += count
+                break
+    return total
+
+
+MAGIC_VOCAB_PRESETS: dict[str, dict[str, Any]] = {
+    "exploit": {
+        "spell_noun": "Exploit",
+        "dc_label": "Exploit Save DC",
+        "atk_label": "Exploit Attack",
+        "resource_noun": "Hacking Resource",
+        "cast_label": "Action",
+        "school_label": "Exploit Tier",
+        "ritual_label": "Ritual",
+        "is_hacking": True,
+        "is_exploits": True,
+    },
+    "freediver": {
+        "spell_noun": "Talent / Program",
+        "dc_label": "Dive Save DC",
+        "atk_label": "Firewall Attack",
+        "resource_noun": "Hacking Resource",
+        "cast_label": "Activation",
+        "school_label": "Type",
+        "ritual_label": "Ritual",
+        "is_hacking": True,
+        "is_exploits": False,
+    },
+    "hacking": {
+        "spell_noun": "Hack",
+        "dc_label": "Hack Save DC",
+        "atk_label": "Hack Attack",
+        "resource_noun": "Hacking Resource",
+        "cast_label": "Launch Time",
+        "school_label": "Hack Type",
+        "ritual_label": "Take Your Time",
+        "is_hacking": True,
+        "is_exploits": False,
+    },
+    "psionics": {
+        "spell_noun": "Power",
+        "dc_label": "Power DC",
+        "atk_label": "Manifest Atk",
+        "resource_noun": "Magic Resource",
+        "cast_label": "Casting Time",
+        "school_label": "School",
+        "ritual_label": "Ritual",
+        "is_hacking": False,
+        "is_exploits": False,
+    },
+    "spell": {
+        "spell_noun": "Spell",
+        "dc_label": "Save DC",
+        "atk_label": "Attack",
+        "resource_noun": "Magic Resource",
+        "cast_label": "Casting Time",
+        "school_label": "School",
+        "ritual_label": "Ritual",
+        "is_hacking": False,
+        "is_exploits": False,
+    },
+}
+
+
+def resolve_magic_vocab(
+    style_flags: Mapping[str, Any],
+    resources: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Return the active magic/hacking/psionics vocabulary bundle for the Magic tab."""
+    spell_noun = style_flags.get("spell_noun")
+    if spell_noun == "Exploit":
+        key = "exploit"
+    elif spell_noun == "Talent / Program":
+        key = "freediver"
+    elif spell_noun == "Hack" or any(r.get("magic_type") == MagicType.HACKING.value for r in resources):
+        key = "hacking"
+    elif any(r.get("magic_type") == MagicType.PSIONICS.value for r in resources):
+        key = "psionics"
+    else:
+        key = "spell"
+    return dict(MAGIC_VOCAB_PRESETS[key])
 
 # Default saves for all 6 attributes when a character has none saved yet
 _DEFAULT_ATTRS = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
@@ -267,6 +437,7 @@ class BaseSheetBuilder:
         c = self.character
         self.view_data['features'] = [
             {
+                "id": a.id,
                 "name": a.name,
                 "source": a.source,
                 "description": a.description,
@@ -305,6 +476,7 @@ class BaseSheetBuilder:
             attack_bonus = attr_mod + prof + a.attack_misc
             attack_dc = 8 + attr_mod + prof + a.dc_misc
             actions_view.append({
+                "id": a.id,
                 "name": a.name,
                 "attribute": a.attribute,
                 "proficient": a.proficient,
@@ -337,6 +509,7 @@ class BaseSheetBuilder:
             spell_attack = c.prof_bonus + attr_mod + r.spell_attack_misc
             spell_dc = 8 + c.prof_bonus + attr_mod + r.spell_dc_misc
             row = {
+                "id": r.id,
                 "name": r.name,
                 "source": r.source,
                 "magic_type": r.magic_type.value if hasattr(r.magic_type, "value") else r.magic_type,

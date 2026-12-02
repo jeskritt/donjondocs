@@ -20,6 +20,7 @@ from app.services.ally_service import create_ally
 from app.services.global_items_service import list_abilities
 from app.services.session import service_session
 from app.services.stat_block_library import extract_ability_stat_block
+from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
@@ -82,14 +83,17 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
     state.setdefault("anarchy_amp_filter", "All")
     state.setdefault("anarchy_amps_expanded", set())
 
-    async def _delete_amp(idx: int):
-        amps = [a.model_dump() for a in state["cs"].shadow_amps]
-        amps.pop(idx)
+    async def _delete_amp(amp_id: str):
+        amps = [a.model_dump() for a in state["cs"].shadow_amps if a.id != amp_id]
         await _save({"shadow_amps": amps})
 
-    async def _open_amp_editor(existing_idx: int | None = None):
-        is_new = existing_idx is None
-        existing = state["cs"].shadow_amps[existing_idx] if not is_new else None
+    async def _open_amp_editor(existing_id: str | None = None):
+        existing = (
+            next((a for a in state["cs"].shadow_amps if a.id == existing_id), None)
+            if existing_id is not None
+            else None
+        )
+        is_new = existing is None
 
         lib_rows = []
         if is_new:
@@ -295,7 +299,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                 if is_new:
                     amps.append(payload)
                 else:
-                    amps[existing_idx] = payload
+                    amps = [payload if a.get("id") == existing.id else a for a in amps]
                 await _save({"shadow_amps": amps})
                 dlg.close()
 
@@ -359,16 +363,16 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                             ui.badge(f"R{amp['rating']} ({amp['cost_nuyen']:,}¥)", color="amber-9").classes("font-mono text-[11px]")
                             ui.button(
                                 icon="edit",
-                                on_click=lambda i=amp["index"]: _open_amp_editor(i),
+                                on_click=lambda aid=amp_id: _open_amp_editor(aid),
                             ).props("flat round dense size=sm").classes("text-gray-300")
                             ui.button(
                                 icon="delete",
-                                on_click=lambda i=amp["index"]: _delete_amp(i),
+                                on_click=lambda aid=amp_id: _delete_amp(aid),
                             ).props("flat round dense size=sm").classes("text-red-400")
 
                     if is_open and (amp.get("body_md") or "").strip():
                         ui.separator().classes("my-2")
-                        ui.markdown(amp["body_md"]).classes("w-full px-2 text-sm text-gray-200")
+                        render_markdown(amp["body_md"], classes="w-full px-2 text-sm text-gray-200")
 
     _section()
     return _section

@@ -24,7 +24,7 @@ class CreatureBase(BaseModel):
     """
 
     name: str = Field(..., min_length=1, max_length=120)
-    body_md: str = ""
+    body_md: str = Field(default="", max_length=200_000)
     creature_type: str = Field(default="", max_length=120)
     size: str = Field(default="", max_length=20)
     challenge_rating: str = Field(default="", max_length=10)
@@ -41,7 +41,7 @@ class CreatureUpdate(BaseModel):
     """Inbound payload to edit an existing creature — all fields optional."""
 
     name: str | None = Field(default=None, min_length=1, max_length=120)
-    body_md: str | None = None
+    body_md: str | None = Field(default=None, max_length=200_000)
     creature_type: str | None = Field(default=None, max_length=120)
     size: str | None = Field(default=None, max_length=20)
     challenge_rating: str | None = Field(default=None, max_length=10)

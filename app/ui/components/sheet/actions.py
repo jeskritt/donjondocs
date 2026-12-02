@@ -52,16 +52,17 @@ def _render_actions(state, char_id, user, _save):
             with edit_col:
                 if not cs.actions:
                     ui.label("No actions yet. Use Add Action below.").classes('text-gray-500 italic text-sm py-2')
-                for idx, act in enumerate(cs.actions):
+                for act in cs.actions:
+                    aid = act.id
                     aname = act.name
                     with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-1'):
                         ui.label(aname).classes('flex-1 text-gray-300 text-sm')
 
-                        ui.button(icon='edit', on_click=lambda a=act, i=idx: _open_edit_action(a, i)).props('flat round dense color=primary')
+                        ui.button(icon='edit', on_click=lambda target_id=aid: _open_edit_action(target_id)).props('flat round dense color=primary')
 
-                        async def _remove(n=aname):
-                            updated = [a for a in cs.actions if a.name != n]
-                            await _save({"actions": [a.model_dump() for a in updated]})
+                        async def _remove(target_id=aid):
+                            updated = [a.model_dump() for a in state["cs"].actions if a.id != target_id]
+                            await _save({"actions": updated})
 
                         ui.button(icon='delete', on_click=_remove).props('flat round dense color=negative')
 
@@ -112,14 +113,18 @@ def _render_actions(state, char_id, user, _save):
                                 range=(inp_range.value or "").strip(),
                                 notes=(inp_notes.value or "").strip(),
                             )
-                            updated = [a.model_dump() for a in cs.actions] + [new.model_dump()]
+                            updated = [a.model_dump() for a in state["cs"].actions] + [new.model_dump()]
                             await _save({"actions": updated})
                             dialog.close()
 
                         ui.button("Add", on_click=_confirm).props('unelevated color=primary')
                 dialog.open()
 
-            def _open_edit_action(act_obj, act_idx):
+            def _open_edit_action(action_id: str):
+                act_obj = next((a for a in state["cs"].actions if a.id == action_id), None)
+                if not act_obj:
+                    return
+                target_id = act_obj.id
                 with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
                     ui.label("Edit Action").classes('text-lg font-bold mb-2 text-white')
                     inp_name    = ui.input("Name", value=act_obj.name).classes('w-full').props('dense')
@@ -136,11 +141,12 @@ def _render_actions(state, char_id, user, _save):
                     with ui.row().classes('w-full justify-end gap-2 mt-4'):
                         ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
 
-                        async def _confirm(i=act_idx):
+                        async def _confirm():
                             name = (inp_name.value or "").strip()
                             if not name:
                                 notify_error("Action name required"); return
                             new = CharacterAction(
+                                id=target_id,
                                 name=name,
                                 attribute=None if inp_attr.value == "—" else inp_attr.value,
                                 proficient=bool(inp_prof.value),
@@ -152,8 +158,10 @@ def _render_actions(state, char_id, user, _save):
                                 range=(inp_range.value or "").strip(),
                                 notes=(inp_notes.value or "").strip(),
                             )
-                            updated = [a.model_dump() for a in cs.actions]
-                            updated[i] = new.model_dump()
+                            updated = [
+                                new.model_dump() if a.id == target_id else a.model_dump()
+                                for a in state["cs"].actions
+                            ]
                             await _save({"actions": updated})
                             dialog.close()
 

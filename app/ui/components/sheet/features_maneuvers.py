@@ -32,7 +32,8 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
         ui.label(f"Exertion: {maneuvers_data['exertion_current']} / {maneuvers_data['exertion_max']}").classes('text-white text-sm font-bold')
 
         async def _exertion_adjust(delta: int):
-            new_val = max(0, min(cs.exertion_max, cs.exertion_current + delta))
+            cur = state["cs"]
+            new_val = max(0, min(cur.exertion_max, cur.exertion_current + delta))
             await _save({"exertion_current": new_val})
 
         ui.button(icon='remove', on_click=lambda: _exertion_adjust(-1)).props('flat round dense size=sm')
@@ -76,8 +77,8 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
     else:
         sorted_maneuvers = sorted(maneuvers, key=lambda m: (m['degree'], m['name']))
         for m in sorted_maneuvers:
+            mid = m['id']
             mname = m['name']
-            orig_idx = next(i for i, cm in enumerate(cs.combat_maneuvers) if cm.name == mname)
             with ui.column().classes('w-full gap-0'):
                 with ui.row().classes('w-full items-center border-b border-gray-800 py-1 gap-2'):
                     # Whole info area toggles the extended view; the edit/delete
@@ -93,10 +94,10 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
                             ui.icon('shield', size='xs').classes('text-amber-400')
                         else:
                             ui.label('').classes('w-4')
-                    ui.button(icon='edit', on_click=lambda n=mname, i=orig_idx: _open_edit_maneuver(cs, _save, n, i)).props('flat round dense color=primary')
-                    async def _rm_maneuver(n=mname):
-                        updated = [cm for cm in cs.combat_maneuvers if cm.name != n]
-                        await _save({"combat_maneuvers": [cm.model_dump() for cm in updated]})
+                    ui.button(icon='edit', on_click=lambda target_id=mid: _open_edit_maneuver(state, _save, target_id)).props('flat round dense color=primary')
+                    async def _rm_maneuver(target_id=mid):
+                        updated = [cm.model_dump() for cm in state["cs"].combat_maneuvers if cm.id != target_id]
+                        await _save({"combat_maneuvers": updated})
                     ui.button(icon='delete', on_click=_rm_maneuver).props('flat round dense color=negative')
                 desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').style('display: none')
                 with desc_row:
@@ -112,13 +113,13 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
 
     tradition_options = [t.strip() for t in cs.known_traditions.split(',') if t.strip()] if cs.known_traditions else []
 
-    ui.button("Add Combat Maneuver", icon='add', on_click=lambda: _open_add_maneuver(cs, _save, tradition_options, user=user)).props('unelevated color=indigo').classes('mt-2')
+    ui.button("Add Combat Maneuver", icon='add', on_click=lambda: _open_add_maneuver(state, _save, tradition_options, user=user)).props('unelevated color=indigo').classes('mt-2')
 
 
-async def _open_add_maneuver(cs, _save, tradition_options, user=None):
+async def _open_add_maneuver(state, _save, tradition_options, user=None):
     lib_rows = []
     async with service_session() as session:
-        lib_rows = await list_combat_maneuvers(session, cs.style, owner_id=user.id if user else None)
+        lib_rows = await list_combat_maneuvers(session, state["cs"].style, owner_id=user.id if user else None)
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Add Combat Maneuver").classes('text-lg font-bold mb-2 text-white')
@@ -193,18 +194,20 @@ async def _open_add_maneuver(cs, _save, tradition_options, user=None):
                     stance=bool(inp_stance.value),
                     description=(inp_desc.value or "").strip(),
                 )
-                updated = [cm.model_dump() for cm in cs.combat_maneuvers] + [entry.model_dump()]
+                updated = [cm.model_dump() for cm in state["cs"].combat_maneuvers] + [entry.model_dump()]
                 await _save({"combat_maneuvers": updated})
                 dialog.close()
             ui.button("Add", on_click=_confirm).props('unelevated color=primary')
     dialog.open()
 
 
-def _open_edit_maneuver(cs, _save, maneuver_name, maneuver_idx):
-    man_obj = next((cm for cm in cs.combat_maneuvers if cm.name == maneuver_name), None)
+def _open_edit_maneuver(state, _save, maneuver_id):
+    cs_init = state["cs"]
+    man_obj = next((cm for cm in cs_init.combat_maneuvers if cm.id == maneuver_id), None)
     if not man_obj:
         return
-    tradition_options = [t.strip() for t in cs.known_traditions.split(',') if t.strip()] if cs.known_traditions else []
+    target_id = man_obj.id
+    tradition_options = [t.strip() for t in cs_init.known_traditions.split(',') if t.strip()] if cs_init.known_traditions else []
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
         ui.label("Edit Combat Maneuver").classes('text-lg font-bold mb-2 text-white')
         inp_name    = ui.input("Name", value=man_obj.name).classes('w-full')
@@ -220,12 +223,13 @@ def _open_edit_maneuver(cs, _save, maneuver_name, maneuver_idx):
         inp_desc    = ui.textarea("Description", value=man_obj.description or "").classes('w-full').props('rows=3')
         with ui.row().classes('w-full justify-end gap-2 mt-4'):
             ui.button("Cancel", on_click=dialog.close).props('flat').style('color:#94A3B8;')
-            async def _confirm(idx=maneuver_idx):
+            async def _confirm():
                 name = inp_name.value.strip()
                 if not name:
                     notify_error("Name required"); return
                 trad = inp_trad_custom.value.strip() if inp_trad.value == "Other..." else (inp_trad.value or "")
                 entry = CharacterCombatManeuver(
+                    id=target_id,
                     name=name,
                     degree=int(inp_degree.value or 1),
                     tradition=trad,
@@ -234,8 +238,10 @@ def _open_edit_maneuver(cs, _save, maneuver_name, maneuver_idx):
                     stance=bool(inp_stance.value),
                     description=(inp_desc.value or "").strip(),
                 )
-                updated = [cm.model_dump() for cm in cs.combat_maneuvers]
-                updated[idx] = entry.model_dump()
+                updated = [
+                    entry.model_dump() if cm.id == target_id else cm.model_dump()
+                    for cm in state["cs"].combat_maneuvers
+                ]
                 await _save({"combat_maneuvers": updated})
                 dialog.close()
             ui.button("Save", on_click=_confirm).props('unelevated color=primary')

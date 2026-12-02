@@ -22,6 +22,7 @@ from pathlib import Path
 
 from nicegui import app, ui
 
+from app.user_roles import UserRole
 from app.schemas.char_sheet_global import CREATURE_SIZES, CREATURE_TYPES
 from app.schemas.creature import CreatureCreate, CreatureUpdate
 from app.services._errors import CreatureServiceError
@@ -37,6 +38,7 @@ from app.services.creature_service import (
     create_creature,
     delete_creature,
     get_creature,
+    get_owner_username_map,
     list_creatures_visible_to,
     update_creature,
 )
@@ -44,6 +46,7 @@ from app.services.session import service_session
 from app.ui.auth import current_user_context
 from app.ui.async_helpers import defer_load
 from app.ui.components.header import build_header
+from app.ui.components.sheet.helpers import render_markdown
 from app.ui.components.sidebar import build_sidebar
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 
@@ -106,17 +109,7 @@ async def creatures_page():
         async with service_session() as session:
             rows = await list_creatures_visible_to(session, user)
             state["rows"] = [_row_to_dict(r) for r in rows]
-            # Resolve owner usernames for the visible set in one query.
-            from sqlalchemy import select
-            from app.models.user import User
-            owner_ids = {r.owner_id for r in rows}
-            if owner_ids:
-                u_rows = await session.execute(
-                    select(User.id, User.username).where(User.id.in_(owner_ids))
-                )
-                state["owner_usernames"] = {uid: uname for uid, uname in u_rows.all()}
-            else:
-                state["owner_usernames"] = {}
+            state["owner_usernames"] = await get_owner_username_map(session, rows)
         _card_list.refresh()
 
     def _visible_rows() -> list[dict]:
@@ -489,6 +482,7 @@ async def creatures_page():
 
     def _render_card(creature: dict):
         is_owner = creature["owner_id"] == user.id
+        can_edit = is_owner or user.role == UserRole.ADMIN
         is_open = creature["id"] in state["expanded"]
         owner_username = state["owner_usernames"].get(creature["owner_id"], "")
         owner_label = "me" if is_owner else (owner_username or "another player")
@@ -525,7 +519,7 @@ async def creatures_page():
                             ui.badge("Private", color="grey").props("outline")
 
                 with ui.row().classes("gap-1").on("click.stop", lambda: None):
-                    if is_owner:
+                    if can_edit:
                         ui.button(
                             icon="edit",
                             on_click=lambda c=creature: _open_editor(c),
@@ -538,7 +532,7 @@ async def creatures_page():
                         icon="download",
                         on_click=lambda c=creature: _do_export(c),
                     ).props("flat round dense").classes("text-gray-300").tooltip("Export")
-                    if is_owner:
+                    if can_edit:
                         ui.button(
                             icon="delete",
                             on_click=lambda c=creature: _confirm_delete(c),
@@ -548,7 +542,7 @@ async def creatures_page():
                 ui.separator()
                 if (creature["body_md"] or "").strip():
                     classes = "phb phb-cols-2" if creature["columns"] == 2 else "phb"
-                    ui.markdown(creature["body_md"]).classes(f"w-full px-2 py-1 {classes}")
+                    render_markdown(creature["body_md"], classes=f"w-full px-2 py-1 {classes}")
                 else:
                     ui.label("(empty)").classes("text-gray-500 italic px-2 py-1")
 

@@ -190,17 +190,6 @@ class Armor(BaseModel):
     source: SheetStyle
     owner_id: str | None = None
 
-class CombatManeuver(BaseModel):
-    name: str
-    description: str | None = None
-    reference: str | None = None
-    tradition: str | None = None
-    exertion: str | None = None
-    activation: str | None = None
-    tier: str | None = None
-    source: SheetStyle
-    owner_id: str | None = None
-
 class Spell(BaseModel):
     name: str
     description: str | None = None
@@ -229,32 +218,32 @@ class Destiny(BaseModel):
 
 
 class CustomWeaponInput(BaseModel):
-    name: str
-    weapon_type: str = ""
-    damage: str = ""
-    damage_type: str = ""
-    weapon_range: str = ""
-    weight: str = ""
-    value: str = ""
-    notes: str = ""
+    name: str = Field(..., min_length=1, max_length=200)
+    weapon_type: str = Field(default="", max_length=100)
+    damage: str = Field(default="", max_length=100)
+    damage_type: str = Field(default="", max_length=100)
+    weapon_range: str = Field(default="", max_length=100)
+    weight: str = Field(default="", max_length=50)
+    value: str = Field(default="", max_length=100)
+    notes: str = Field(default="", max_length=2000)
 
 
 class CustomArmorInput(BaseModel):
-    name: str
-    armor_type: str = ""
-    armor_class: str = ""
-    strength_requirement: str = ""
-    weight: str = ""
-    value: str = ""
-    notes: str = ""
+    name: str = Field(..., min_length=1, max_length=200)
+    armor_type: str = Field(default="", max_length=100)
+    armor_class: str = Field(default="", max_length=100)
+    strength_requirement: str = Field(default="", max_length=50)
+    weight: str = Field(default="", max_length=50)
+    value: str = Field(default="", max_length=100)
+    notes: str = Field(default="", max_length=2000)
 
 
 class CustomItemInput(BaseModel):
-    name: str
-    item_type: str = ""
-    weight: str = ""
-    value: str = ""
-    effects: str = ""
+    name: str = Field(..., min_length=1, max_length=200)
+    item_type: str = Field(default="", max_length=100)
+    weight: str = Field(default="", max_length=50)
+    value: str = Field(default="", max_length=100)
+    effects: str = Field(default="", max_length=4000)
 
 
 class InventoryContainer(BaseModel):

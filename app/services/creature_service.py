@@ -11,12 +11,13 @@ Interactions:
 
 """Creature catalog CRUD with visibility filter and owner/admin RBAC."""
 
-from typing import Sequence
+from typing import Iterable, Sequence
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.creature import Creature
+from app.models.user import User
 from app.schemas.creature import CreatureCreate, CreatureUpdate
 from app.services._errors import CreatureServiceError
 from app.user_context import UserContext
@@ -26,6 +27,18 @@ from app.user_roles import UserRole
 def _can_edit(creature: Creature, user: UserContext) -> bool:
     """Owner or admin may edit; everyone else is read-only on public rows."""
     return creature.owner_id == user.id or user.role == UserRole.ADMIN
+
+
+async def get_owner_username_map(
+    session: AsyncSession, rows: Iterable[Creature]
+) -> dict[str, str]:
+    """Batch-resolve ``{owner_id: username}`` for all distinct owners in ``rows``."""
+    owner_ids = {r.owner_id for r in rows}
+    if not owner_ids:
+        return {}
+    stmt = select(User.id, User.username).where(User.id.in_(owner_ids))
+    result = await session.execute(stmt)
+    return {uid: uname for uid, uname in result.all()}
 
 
 async def list_creatures_visible_to(

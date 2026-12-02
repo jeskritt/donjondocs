@@ -39,6 +39,8 @@ from app.services.character_mechanics import apply_rest
 from app.services.character_seeding import (
     build_blank_anarchy_character_data,
     build_blank_character_data,
+    classes_require_vigor,
+    normalize_attr_alias,
     prof_bonus_for,
     seed_classes_from_db,
     seed_profs_from_primary,
@@ -185,27 +187,49 @@ async def rest_character(
     return char
 
 
+_IMMUTABLE_UPDATE_KEYS: frozenset[str] = frozenset({"owner_id", "style", "prof_bonus"})
+MAX_IMPORT_ALLIES = 500
+MAX_IMPORT_NOTES = 500
+
+
 async def update_character(session: AsyncSession, character_id: str, update_data: dict, current_user: UserContext) -> CharacterRecord:
     """Update a character's internal data representation.
 
     For 5e-family sheets, when `classes` is part of the update:
-      - prof_bonus is re-derived from the new total level
-      - saves and weapon/armor proficiencies are re-seeded from the (new)
-        primary class (classes[0]). Language/tool/instrument/game entries are
-        preserved since they aren't class-granted.
-    prof_bonus is not user-editable — it scales from class levels.
+      - prof_bonus, level, and character_class are re-derived from the classes list
+      - saves and weapon/armor proficiencies are re-seeded ONLY when the primary
+        class name (`classes[0].name`) actually changes — ticking Hit Dice +/-,
+        leveling up, or adding a secondary multiclass preserves custom saving-throw
+        bonuses/proficiencies and extra weapon/armor proficiencies.
+    Immutable keys (`owner_id`, `style`, `prof_bonus`) are ignored, and the merged
+    payload is validated via `parse_character` before committing.
     """
     char = await get_character(session, character_id, current_user)
 
-    # Merge existing data with updates
-    current_data = dict(char.character_data)
-    current_data.update(update_data)
+    old_data = dict(char.character_data)
+    old_classes = old_data.get("classes") or []
+    old_primary = (
+        str(old_classes[0].get("name", "")).strip().lower()
+        if old_classes and isinstance(old_classes[0], dict)
+        else ""
+    )
 
-    if "classes" in update_data and system_family_for(char.style) == SystemFamily.DND5E:
-        style = SheetStyle(current_data.get("style", SheetStyle.DND5E.value))
+    safe_updates = {k: v for k, v in update_data.items() if k not in _IMMUTABLE_UPDATE_KEYS}
+    if "name" in safe_updates:
+        raw_name = safe_updates["name"]
+        if not isinstance(raw_name, str) or not (1 <= len(raw_name.strip()) <= 100):
+            raise CharacterServiceError("Character name must be between 1 and 100 characters.", status_code=400)
+        safe_updates["name"] = raw_name.strip()
+
+    # Merge existing data with validated updates
+    current_data = dict(old_data)
+    current_data.update(safe_updates)
+
+    if "classes" in safe_updates and system_family_for(char.style) == SystemFamily.DND5E:
+        style = SheetStyle(char.style)
         raw_entries = [CharacterClassEntry(**c) for c in current_data.get("classes", [])]
-        # Always re-seed from GlobalClass so save/prof grants stay correct even
-        # when the caller passed bare name+level dicts from a form.
+        # Always re-seed from GlobalClass so hit_dice / save / prof grants stay
+        # populated even when the caller passed bare name+level dicts from a form.
         class_entries = await seed_classes_from_db(session, style, char.owner_id, raw_entries)
         total_level = sum(c.level for c in class_entries)
 
@@ -217,28 +241,126 @@ async def update_character(session: AsyncSession, character_id: str, update_data
             else " / ".join(f"{c.name} {c.level}" for c in class_entries)
         ) if class_entries else ""
 
-        # Re-seed saves + weapon/armor profs from the new primary class.
-        # Preserve language/tool/instrument/game entries (not class-granted).
-        current_data["saving_throws"] = seed_saves_from_primary(
-            class_entries,
-            include_vigor=bool(current_data.get("vigor_enabled", False)),
-            style=style,
-        )
-        new_profs = seed_profs_from_primary(class_entries)
-        existing_profs = dict(current_data.get("proficiency", {}))
-        existing_profs["weapon"] = new_profs["weapon"]
-        existing_profs["armor"] = new_profs["armor"]
-        for key in ("language", "instrument", "tool", "game"):
-            existing_profs.setdefault(key, [])
-        current_data["proficiency"] = existing_profs
+        new_primary = class_entries[0].name.strip().lower() if class_entries else ""
+        if new_primary != old_primary:
+            # Primary class actually changed -> re-seed saves + weapon/armor profs,
+            # while preserving existing per-save misc bonuses and non-class profs.
+            existing_misc = {
+                s.get("attribute"): int(s.get("misc") or 0)
+                for s in (old_data.get("saving_throws") or [])
+                if isinstance(s, dict) and s.get("attribute")
+            }
+            reseeded_saves = seed_saves_from_primary(
+                class_entries,
+                include_vigor=bool(current_data.get("vigor_enabled", False)),
+                style=style,
+            )
+            for sv in reseeded_saves:
+                sv["misc"] = existing_misc.get(sv.get("attribute"), 0)
+            current_data["saving_throws"] = reseeded_saves
 
-    char.character_data = current_data
-    if "name" in update_data:
-        char.name = update_data["name"]
+            new_profs = seed_profs_from_primary(class_entries)
+            existing_profs = dict(current_data.get("proficiency", {}))
+            existing_profs["weapon"] = new_profs["weapon"]
+            existing_profs["armor"] = new_profs["armor"]
+            for key in ("language", "instrument", "tool", "game"):
+                existing_profs.setdefault(key, [])
+            current_data["proficiency"] = existing_profs
+
+    # Ensure identity fields match the authoritative DB columns, then validate
+    # the full character schema before persisting so bad payloads never corrupt DB rows.
+    current_data["owner_id"] = str(char.owner_id)
+    current_data["style"] = char.style.value
+    try:
+        parsed = parse_character(char.style, current_data)
+    except Exception as exc:
+        raise CharacterServiceError(f"Invalid character update: {exc}", status_code=400) from exc
+
+    char.character_data = parsed.model_dump(mode="json")
+    if "name" in safe_updates:
+        char.name = safe_updates["name"]
 
     await session.commit()
     await session.refresh(char)
     return char
+
+
+async def update_character_identity(
+    session: AsyncSession,
+    character_id: str,
+    form: dict[str, Any],
+    current_user: UserContext,
+) -> CharacterRecord:
+    """Apply a 5e-family Edit Character identity form in a single service call.
+
+    Handles class seeding, forced Vigor on Vigor-caster classes, Vigor save/skill
+    backfilling when Vigor toggles on/off, and delegates final validation/commit
+    to ``update_character``.
+    """
+    from app.services.global_items_service import list_skills
+
+    char = await get_character(session, character_id, current_user)
+    style = SheetStyle(char.style)
+    old_data = dict(char.character_data)
+
+    entries = [CharacterClassEntry(**c) for c in (form.get("classes") or [])]
+    if not entries:
+        raise CharacterServiceError("At least one class is required.", status_code=400)
+
+    seeded = await seed_classes_from_db(session, style, char.owner_id, entries)
+    vigor_enabled = bool(form.get("vigor_enabled", False)) or classes_require_vigor(seeded)
+
+    # Preserve existing saves unless primary class changed or Vigor toggled on/off.
+    old_saves = [dict(s) for s in (old_data.get("saving_throws") or []) if isinstance(s, dict)]
+    old_vigor = bool(old_data.get("vigor_enabled", False))
+    saves_update: list[dict] | None = None
+    if vigor_enabled != old_vigor:
+        existing_by_attr = {s.get("attribute"): s for s in old_saves if s.get("attribute")}
+        rebuilt = seed_saves_from_primary(seeded, include_vigor=vigor_enabled, style=style)
+        for sv in rebuilt:
+            prev = existing_by_attr.get(sv.get("attribute"))
+            if prev is not None:
+                sv["proficiency"] = prev.get("proficiency", sv["proficiency"])
+                sv["misc"] = int(prev.get("misc") or 0)
+        saves_update = rebuilt
+
+    updates: dict[str, Any] = {
+        "name": form["name"],
+        "race": {
+            "ancestry": form.get("ancestry", ""),
+            "culture": form.get("culture"),
+            "lineage": (old_data.get("race") or {}).get("lineage"),
+        },
+        "background": form.get("background", ""),
+        "classes": [c.model_dump() for c in seeded],
+        "vigor_enabled": vigor_enabled,
+        "weapon_mastery_enabled": bool(form.get("weapon_mastery_enabled", False)),
+    }
+    if saves_update is not None:
+        updates["saving_throws"] = saves_update
+
+    if vigor_enabled:
+        vig_skill_rows = [
+            s for s in await list_skills(session, style, owner_id=char.owner_id)
+            if normalize_attr_alias(s.attribute) == "VIG"
+        ]
+        existing_skills = list(old_data.get("skills") or [])
+        existing_names = {sk.get("name") for sk in existing_skills if isinstance(sk, dict)}
+        additions = [
+            {
+                "name": s.name,
+                "attribute": "VIG",
+                "proficiency": 0,
+                "misc": 0,
+                "example_uses": s.example_uses,
+            }
+            for s in vig_skill_rows
+            if s.name not in existing_names
+        ]
+        if additions:
+            updates["skills"] = existing_skills + additions
+
+    return await update_character(session, character_id, updates, current_user)
 
 
 async def export_character(
@@ -310,17 +432,34 @@ async def import_character(
     """
     await _assert_within_character_limit(session, current_user)
 
+    if isinstance(version, bool) or not isinstance(version, int):
+        raise CharacterServiceError("Envelope 'version' must be an integer.", status_code=400)
+    if not isinstance(name, str) or not (1 <= len(name.strip()) <= 100):
+        raise CharacterServiceError("Character name must be between 1 and 100 characters.", status_code=400)
+    name = name.strip()
+
+    allies_in = allies or []
+    notes_in = notes or []
+    if not isinstance(allies_in, list) or len(allies_in) > MAX_IMPORT_ALLIES:
+        raise CharacterServiceError(f"Import exceeds maximum of {MAX_IMPORT_ALLIES} allies.", status_code=400)
+    if not isinstance(notes_in, list) or len(notes_in) > MAX_IMPORT_NOTES:
+        raise CharacterServiceError(f"Import exceeds maximum of {MAX_IMPORT_NOTES} notes.", status_code=400)
+
     character_data = migrate_character_data(character_data, version, style=style)
 
     character_data["owner_id"] = str(current_user.id)
     character_data["style"] = style.value
     character_data["name"] = name
 
-    parse_character(style, character_data)
+    # Persist the validated & normalized model dump so auto-generated UUIDs
+    # (InventoryItem.id, AnarchyWeapon.id, etc.), synced classes/levels, and
+    # stripped unknown extra keys are stored cleanly in the DB.
+    parsed = parse_character(style, character_data)
+    cleaned_data = parsed.model_dump(mode="json")
 
     # Validate addon payloads up front so we don't half-create the character.
-    ally_payloads = [AllyCreate(**a) for a in (allies or [])]
-    note_payloads = [NoteCreate(**n) for n in (notes or [])]
+    ally_payloads = [AllyCreate(**a) for a in allies_in]
+    note_payloads = [NoteCreate(**n) for n in notes_in]
 
     # Pre-assign fresh ally UUIDs so any soft `ally_id` links on Shadow Amps
     # or Inventory items can be relinked by name on import (or cleared if the
@@ -332,7 +471,7 @@ async def import_character(
         payload.name.strip().lower(): aid for aid, payload in ally_rows_to_add
     }
     for list_key in ("shadow_amps", "inventory"):
-        entries = character_data.get(list_key)
+        entries = cleaned_data.get(list_key)
         if not isinstance(entries, list):
             continue
         for entry in entries:
@@ -345,7 +484,7 @@ async def import_character(
         name=name,
         style=style,
         owner_id=current_user.id,
-        character_data=character_data,
+        character_data=cleaned_data,
     )
     session.add(new_char)
     await session.flush()

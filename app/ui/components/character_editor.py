@@ -10,18 +10,13 @@ Interactions:
 
 from nicegui import ui
 
-from app.schemas.char_sheet_global import SheetStyle
+from app.rule_systems import SheetStyle, system_spec_for
 
 
 def _ancestry_labels_for(style: SheetStyle) -> tuple[str, str]:
     """Return (primary, secondary) origin field labels for the given SheetStyle."""
-    if style == SheetStyle.DND5E_2024:
-        return ("Species", "Lineage / Subspecies")
-    if style == SheetStyle.GENEFUNK:
-        return ("Genome", "Sub-Genome / Lineage")
-    if style == SheetStyle.CARBON:
-        return ("Origin", "Sub-Origin / Notes")
-    return ("Ancestry / Race", "Culture / Subrace")
+    spec = system_spec_for(style)
+    return (spec.origin_label, spec.suborigin_label)
 
 
 async def open_character_editor(
@@ -92,12 +87,8 @@ async def open_character_editor(
 
         name_input = ui.input(label="Name", value=initial.get("name", "")).classes("w-full").props("outlined dark")
 
-        if active_style[0] == SheetStyle.GENEFUNK:
-            default_ancestry, default_bg = "Unmodified", "Technician"
-        elif active_style[0] == SheetStyle.CARBON:
-            default_ancestry, default_bg = "Regular Joe", "Criminal"
-        else:
-            default_ancestry, default_bg = "Human", "Peasant"
+        active_spec = system_spec_for(active_style[0])
+        default_ancestry, default_bg = active_spec.default_ancestry, active_spec.default_background
         with ui.row().classes("w-full gap-2 mt-2"):
             ancestry_input = ui.input(label=ancestry_label, value=initial.get("ancestry", default_ancestry)).classes("flex-1").props("outlined dark")
             culture_input = ui.input(label=culture_label, value=initial.get("culture") or "").classes("flex-1").props("outlined dark")

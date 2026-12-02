@@ -11,8 +11,6 @@ Provides a consistent look across all pages with dark mode,
 modern typography, and a responsive layout system.
 """
 
-from contextlib import contextmanager
-
 from nicegui import app, ui
 
 
@@ -266,20 +264,6 @@ def apply_global_styles():
 def role_badge_html(role: str) -> str:
     """Generate HTML for a role badge."""
     return f'<span class="role-badge role-{role}">{role}</span>'
-
-
-@contextmanager
-def page_frame(title: str = ""):
-    """Context manager providing the standard page layout with header and content area."""
-    ui.dark_mode(True)
-    apply_global_styles()
-
-    if title:
-        ui.page_title(f"{title} — DonjonDocs")
-    else:
-        ui.page_title("DonjonDocs")
-
-    yield
 
 
 def notify_error(message: str):

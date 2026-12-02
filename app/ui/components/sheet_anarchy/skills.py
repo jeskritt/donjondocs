@@ -8,8 +8,6 @@ Interactions:
 
 from __future__ import annotations
 
-import re
-
 from nicegui import ui
 
 from app.rule_systems import SheetStyle
@@ -18,20 +16,25 @@ from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
-_SPEC_TOKEN_RE = re.compile(r"^\s*([^(]+?)\s*(?:\(\+([^)]+)\))?\s*$")
-
-
 def _parse_canonical_specs(raw: str | None) -> list[tuple[str, str]]:
     """Parse 'climbing (+STR), parkour (+AGI)' -> [('climbing', 'STR'), ('parkour', 'AGI')]."""
     if not raw:
         return []
     out: list[tuple[str, str]] = []
     for part in raw.split(","):
-        m = _SPEC_TOKEN_RE.match(part.strip())
-        if not m:
+        token = part.strip()
+        if not token:
             continue
-        name = m.group(1).strip()
-        attr = (m.group(2) or "").split("/")[0].strip().upper()
+        if "(+" in token and token.endswith(")"):
+            name_part, _, rest = token.partition("(+")
+            name = name_part.strip()
+            attr_raw = rest[:-1]
+            attr = attr_raw.split("/")[0].strip().upper()
+        elif "(" in token:
+            continue
+        else:
+            name = token
+            attr = ""
         if name:
             out.append((name, attr))
     return out

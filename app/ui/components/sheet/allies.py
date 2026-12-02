@@ -26,6 +26,7 @@ from app.services.ally_service import (
 from app.services.session import service_session
 from app.services.stat_block_library import list_ally_presets
 from app.ui.async_helpers import defer_load
+from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 
@@ -298,7 +299,7 @@ def _render_allies(state, char_id, user):
                     # Shadowrun: Anarchy 2.0 sheets never use 5e PHB parchment styling.
                     use_phb = bool(app.storage.user.get("phb_style")) and state.get("vd", {}).get("style_flags", {}).get("show_phb_toggle", True)
                     color_class = "phb" if use_phb else "text-gray-200"
-                    ui.markdown(ally.body_md).classes(f"w-full px-2 py-1 {color_class}")
+                    render_markdown(ally.body_md, classes=f"w-full px-2 py-1 {color_class}")
                 else:
                     ui.label("(empty)").classes("text-gray-500 italic px-2 py-1")
 

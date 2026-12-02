@@ -5,7 +5,6 @@ Interactions:
 - `app.models.char_sheet.GlobalClass`: hydrates `CharacterClassEntry` rows from the global lookup table (filtered by style, with custom `owner_id` rows visible to the owner).
 - `app.schemas.char_sheet_specific.Character` / `CharacterClassEntry`: the schema this module emits.
 - `app.services.character_service.create_character`: primary caller.
-- `app.ui.pages.character_sheet`: also imports the `_seed_*` underscore aliases to re-seed after a class change; rename pending.
 """
 
 """Character seeding: per-rule-system defaults for fresh characters.
@@ -15,18 +14,13 @@ Public surface:
 - `prof_bonus_for` — 5e proficiency-bonus table (Shadowdark → 0)
 - `seed_saves_from_primary` / `seed_profs_from_primary` — multiclass rules
 - `build_blank_character_data` — assemble the initial `character_data` blob
-
-The leading-underscore aliases (`_seed_classes_from_db`, `_aggregate_saves`,
-`_aggregate_proficiencies`) are kept for `app/ui/pages/character_sheet.py`
-which still reaches into the seeding internals to reseed after a
-class change. A future cleanup can rename those import sites.
 """
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.char_sheet import GlobalClass
-from app.schemas.char_sheet_global import SheetStyle
+from app.rule_systems import SheetStyle, system_spec_for
 from app.schemas.char_sheet_specific import CharacterClassEntry
 from app.user_context import UserContext
 
@@ -186,30 +180,7 @@ def seed_profs_from_primary(classes: list[CharacterClassEntry]) -> dict[str, lis
 
 
 def default_money(style: SheetStyle) -> dict[str, int]:
-    if style == SheetStyle.SHADOWDARK:
-        return {"GP": 0}
-    if style == SheetStyle.UM5:
-        # Ultramodern5 uses a modern dollar economy, not fantasy coinage.
-        return {"$": 0}
-    if style == SheetStyle.VOIDRUNNER:
-        # Voidrunner's galaxy runs on credits ('cr'), not fantasy coinage.
-        return {"cr": 0}
-    if style == SheetStyle.GENEFUNK:
-        # GeneFunk 2090 uses Satoshi ('シ'), 1/100,000,000th of a bitcoin.
-        return {"シ": 0}
-    if style == SheetStyle.CARBON:
-        # Carbon 2185 uses Wonlongs ('₩').
-        return {"₩": 0}
-    return {"CP": 0, "SP": 0, "EP": 0, "GP": 0, "PP": 0}
-
-
-# Back-compat aliases — `app/ui/pages/character_sheet.py` still imports these
-# names via a function-scope import to reseed after a class change. Renaming
-# the call site is a separate cleanup; keep the aliases here so the public
-# move from `character_service` to `character_seeding` doesn't break that page.
-_seed_classes_from_db = seed_classes_from_db
-_aggregate_saves = seed_saves_from_primary
-_aggregate_proficiencies = seed_profs_from_primary
+    return dict(system_spec_for(style).default_currency)
 
 
 async def build_blank_character_data(
@@ -297,7 +268,7 @@ async def build_blank_character_data(
         "initiative": {"base": 0, "misc": 0},
         "conditions": [],
         "inspiration": False if style == SheetStyle.SHADOWDARK else True,
-        "speed": 9 if style == SheetStyle.GENEFUNK else 30,
+        "speed": system_spec_for(style).default_speed,
         "size": "Medium",
         "proficiency": {
             "weapon": prof_aggregate["weapon"],
@@ -435,3 +406,13 @@ async def build_blank_anarchy_character_data(
         "nuyen": 0,
         "bio": "",
     }
+
+
+def vigor_class_names_from(class_rows) -> set[str]:
+    """Return class names whose saving-throw grants include Vigor (``VIG``)."""
+    return {c.name for c in class_rows if "VIG" in _parse_saving_throws(c.saving_throws)}
+
+
+def normalize_attr_alias(attr: str | None) -> str:
+    """Normalize an attribute name or alias (e.g. ``'Vigor'`` -> ``'VIG'``)."""
+    return _ATTR_ALIAS.get((attr or "").strip().lower(), (attr or "").strip().upper())

@@ -15532,7 +15532,11 @@
       "type": "Vehicle",
       "value": "$500",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 100; Speed 30 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## 4-wheel ATV\\n> *Size M Vehicle — TL1 (Cost: $500)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 20\\n> - **Speed** 30 ft.\\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 100; Speed 30 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## 4-wheel ATV\n> *Size M Vehicle — TL1 (Cost: $500)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 20\n> - **Speed** 30 ft.\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 100; Speed 30 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15541,7 +15545,11 @@
       "type": "Vehicle",
       "value": "$28,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 8; Cargo 1,000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## APC\\n> *Size H Vehicle — TL1 (Cost: $28,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 100\\n> - **Speed** 30 ft.\\n> - **Capacity** 8 passengers · **Cargo** 1,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 8; Cargo 1,000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## APC\n> *Size H Vehicle — TL1 (Cost: $28,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 100\n> - **Speed** 30 ft.\n> - **Capacity** 8 passengers · **Cargo** 1,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 8; Cargo 1,000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15550,7 +15558,11 @@
       "type": "Vehicle",
       "value": "$13,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 7; Cargo 3,000; Speed 30 ft.; AC 14+ Dex/Int mod (max 2); HP 70; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Armored Truck\\n> *Size L Vehicle — TL1 (Cost: $13,000)*\\n> ___\\n> - **Armor Class** 14+ Dex/Int mod (max 2)\\n> - **Hit Points** 70\\n> - **Speed** 30 ft.\\n> - **Capacity** 7 passengers · **Cargo** 3,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 7; Cargo 3,000; Speed 30 ft.; AC 14+ Dex/Int mod (max 2); HP 70; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Armored Truck\n> *Size L Vehicle — TL1 (Cost: $13,000)*\n> ___\n> - **Armor Class** 14+ Dex/Int mod (max 2)\n> - **Hit Points** 70\n> - **Speed** 30 ft.\n> - **Capacity** 7 passengers · **Cargo** 3,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 7; Cargo 3,000; Speed 30 ft.; AC 14+ Dex/Int mod (max 2); HP 70; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15559,7 +15571,11 @@
       "type": "Vehicle",
       "value": "$300,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 50; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Hyper\\n> *Size L Vehicle — TL1 (Cost: $300,000)*\\n> ___\\n> - **Armor Class** 14+ Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 100 ft.\\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 50; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Hyper\n> *Size L Vehicle — TL1 (Cost: $300,000)*\n> ___\n> - **Armor Class** 14+ Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 100 ft.\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 50; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15568,7 +15584,11 @@
       "type": "Vehicle",
       "value": "$25,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Luxury Sedan\\n> *Size L Vehicle — TL1 (Cost: $25,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 50 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Luxury Sedan\n> *Size L Vehicle — TL1 (Cost: $25,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 50 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15577,7 +15597,11 @@
       "type": "Vehicle",
       "value": "$10,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 5; Cargo 500; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Sedan\\n> *Size L Vehicle — TL1 (Cost: $10,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 40 ft.\\n> - **Capacity** 5 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 5; Cargo 500; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Sedan\n> *Size L Vehicle — TL1 (Cost: $10,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 40 ft.\n> - **Capacity** 5 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 5; Cargo 500; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15586,7 +15610,11 @@
       "type": "Vehicle",
       "value": "$25,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 200; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Sporty\\n> *Size L Vehicle — TL1 (Cost: $25,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 35\\n> - **Speed** 50 ft.\\n> - **Capacity** 4 passengers · **Cargo** 200 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 200; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Sporty\n> *Size L Vehicle — TL1 (Cost: $25,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 35\n> - **Speed** 50 ft.\n> - **Capacity** 4 passengers · **Cargo** 200 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 200; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15595,7 +15623,11 @@
       "type": "Vehicle",
       "value": "$40,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Sports Sedan\\n> *Size L Vehicle — TL1 (Cost: $40,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 35\\n> - **Speed** 60 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Sports Sedan\n> *Size L Vehicle — TL1 (Cost: $40,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 35\n> - **Speed** 60 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15604,7 +15636,11 @@
       "type": "Vehicle",
       "value": "$60,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 200; Speed 70 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Sports\\n> *Size L Vehicle — TL1 (Cost: $60,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 35\\n> - **Speed** 70 ft.\\n> - **Capacity** 2 passengers · **Cargo** 200 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 200; Speed 70 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Sports\n> *Size L Vehicle — TL1 (Cost: $60,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 35\n> - **Speed** 70 ft.\n> - **Capacity** 2 passengers · **Cargo** 200 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 200; Speed 70 ft.; AC 13+ Dex/Int mod.; HP 35; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15613,7 +15649,11 @@
       "type": "Vehicle",
       "value": "$100,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 100; Speed 90 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Car, Super\\n> *Size L Vehicle — TL1 (Cost: $100,000)*\\n> ___\\n> - **Armor Class** 14+ Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 90 ft.\\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 100; Speed 90 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Car, Super\n> *Size L Vehicle — TL1 (Cost: $100,000)*\n> ___\n> - **Armor Class** 14+ Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 90 ft.\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 100; Speed 90 ft.; AC 14+ Dex/Int mod.; HP 40; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15622,7 +15662,11 @@
       "type": "Vehicle",
       "value": "$50,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 1,000; Speed 30 ft.; AC 15; HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Semi-Trailer Truck\\n> *Size H Vehicle — TL1 (Cost: $50,000)*\\n> ___\\n> - **Armor Class** 15\\n> - **Hit Points** 100\\n> - **Speed** 30 ft.\\n> - **Capacity** 4 passengers · **Cargo** 1,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 1,000; Speed 30 ft.; AC 15; HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Semi-Trailer Truck\n> *Size H Vehicle — TL1 (Cost: $50,000)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 100\n> - **Speed** 30 ft.\n> - **Capacity** 4 passengers · **Cargo** 1,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 1,000; Speed 30 ft.; AC 15; HP 100; Size H; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15631,7 +15675,11 @@
       "type": "Vehicle",
       "value": "$20,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 6; Cargo 500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Sport Utility Vehicle\\n> *Size L Vehicle — TL1 (Cost: $20,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 50\\n> - **Speed** 30 ft.\\n> - **Capacity** 6 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 6; Cargo 500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Sport Utility Vehicle\n> *Size L Vehicle — TL1 (Cost: $20,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 50\n> - **Speed** 30 ft.\n> - **Capacity** 6 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 6; Cargo 500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15640,7 +15688,11 @@
       "type": "Vehicle",
       "value": "$35,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 6; Cargo 500; Speed 40 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Sport Utility Vehicle, Luxury\\n> *Size L Vehicle — TL1 (Cost: $35,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 50\\n> - **Speed** 40 ft.\\n> - **Capacity** 6 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 6; Cargo 500; Speed 40 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Sport Utility Vehicle, Luxury\n> *Size L Vehicle — TL1 (Cost: $35,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 50\n> - **Speed** 40 ft.\n> - **Capacity** 6 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 6; Cargo 500; Speed 40 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15649,7 +15701,11 @@
       "type": "Vehicle",
       "value": "$8,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 3,500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Truck\\n> *Size L Vehicle — TL1 (Cost: $8,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 50\\n> - **Speed** 30 ft.\\n> - **Capacity** 4 passengers · **Cargo** 3,500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 3,500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Truck\n> *Size L Vehicle — TL1 (Cost: $8,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 50\n> - **Speed** 30 ft.\n> - **Capacity** 4 passengers · **Cargo** 3,500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 3,500; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 50; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15658,7 +15714,11 @@
       "type": "Vehicle",
       "value": "$10,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 8; Cargo 200; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 55; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Van\\n> *Size L Vehicle — TL1 (Cost: $10,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 55\\n> - **Speed** 30 ft.\\n> - **Capacity** 8 passengers · **Cargo** 200 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 8; Cargo 200; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 55; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Van\n> *Size L Vehicle — TL1 (Cost: $10,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 55\n> - **Speed** 30 ft.\n> - **Capacity** 8 passengers · **Cargo** 200 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 8; Cargo 200; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 55; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15667,7 +15727,11 @@
       "type": "Vehicle",
       "value": "$15,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 10; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Chopper\\n> *Size M Vehicle — TL1 (Cost: $15,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 25\\n> - **Speed** 40 ft.\\n> - **Capacity** 2 passengers · **Cargo** 10 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 10; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Chopper\n> *Size M Vehicle — TL1 (Cost: $15,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 25\n> - **Speed** 40 ft.\n> - **Capacity** 2 passengers · **Cargo** 10 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 10; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15676,7 +15740,11 @@
       "type": "Vehicle",
       "value": "$2,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 1; Cargo 0; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Dirt / Motorcross\\n> *Size M Vehicle — TL1 (Cost: $2,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 20\\n> - **Speed** 40 ft.\\n> - **Capacity** 1 passengers · **Cargo** 0 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 1; Cargo 0; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Dirt / Motorcross\n> *Size M Vehicle — TL1 (Cost: $2,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 20\n> - **Speed** 40 ft.\n> - **Capacity** 1 passengers · **Cargo** 0 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 1; Cargo 0; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15685,7 +15753,11 @@
       "type": "Vehicle",
       "value": "$5,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 50; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 27; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Enduro\\n> *Size M Vehicle — TL1 (Cost: $5,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 27\\n> - **Speed** 50 ft.\\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 50; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 27; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Enduro\n> *Size M Vehicle — TL1 (Cost: $5,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 27\n> - **Speed** 50 ft.\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 50; Speed 50 ft.; AC 13+ Dex/Int mod.; HP 27; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15694,7 +15766,11 @@
       "type": "Vehicle",
       "value": "$1,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 1; Cargo 5; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 10; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Scooter\\n> *Size M Vehicle — TL1 (Cost: $1,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 10\\n> - **Speed** 20 ft.\\n> - **Capacity** 1 passengers · **Cargo** 5 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 1; Cargo 5; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 10; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Scooter\n> *Size M Vehicle — TL1 (Cost: $1,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 10\n> - **Speed** 20 ft.\n> - **Capacity** 1 passengers · **Cargo** 5 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 1; Cargo 5; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 10; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15703,7 +15779,11 @@
       "type": "Vehicle",
       "value": "$50,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 1; Cargo 10; Speed 100 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Superbike\\n> *Size M Vehicle — TL1 (Cost: $50,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 25\\n> - **Speed** 100 ft.\\n> - **Capacity** 1 passengers · **Cargo** 10 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 1; Cargo 10; Speed 100 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Superbike\n> *Size M Vehicle — TL1 (Cost: $50,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 25\n> - **Speed** 100 ft.\n> - **Capacity** 1 passengers · **Cargo** 10 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 1; Cargo 10; Speed 100 ft.; AC 13+ Dex/Int mod.; HP 25; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15712,7 +15792,11 @@
       "type": "Vehicle",
       "value": "$2,500",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 30; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Touring / Dual Sports\\n> *Size M Vehicle — TL1 (Cost: $2,500)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 20\\n> - **Speed** 60 ft.\\n> - **Capacity** 2 passengers · **Cargo** 30 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 30; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Touring / Dual Sports\n> *Size M Vehicle — TL1 (Cost: $2,500)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 20\n> - **Speed** 60 ft.\n> - **Capacity** 2 passengers · **Cargo** 30 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 30; Speed 60 ft.; AC 13+ Dex/Int mod.; HP 20; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15721,7 +15805,11 @@
       "type": "Vehicle",
       "value": "$9,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Trike\\n> *Size M Vehicle — TL1 (Cost: $9,000)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 30\\n> - **Speed** 40 ft.\\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Trike\n> *Size M Vehicle — TL1 (Cost: $9,000)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 30\n> - **Speed** 40 ft.\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15730,7 +15818,11 @@
       "type": "Vehicle",
       "value": "$1,500",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size L; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Buggy, Wheeled\\n> *Size L Vehicle — TL1 (Cost: $1,500)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 30\\n> - **Speed** 40 ft.\\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size L; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Buggy, Wheeled\n> *Size L Vehicle — TL1 (Cost: $1,500)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 30\n> - **Speed** 40 ft.\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 50; Speed 40 ft.; AC 13+ Dex/Int mod.; HP 30; Size L; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15739,7 +15831,11 @@
       "type": "Vehicle",
       "value": "$105",
       "weight": "-",
-      "effects": "{'summary': 'Cap 50; Cargo 30,000; Speed 20 ft.; AC 19; HP 400; Size Titanic; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Earth Crawler\\n> *Size Titanic Vehicle — TL3 (Cost: $105)*\\n> ___\\n> - **Armor Class** 19\\n> - **Hit Points** 400\\n> - **Speed** 20 ft.\\n> - **Capacity** 50 passengers · **Cargo** 30,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 50; Cargo 30,000; Speed 20 ft.; AC 19; HP 400; Size Titanic; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Earth Crawler\n> *Size Titanic Vehicle — TL3 (Cost: $105)*\n> ___\n> - **Armor Class** 19\n> - **Hit Points** 400\n> - **Speed** 20 ft.\n> - **Capacity** 50 passengers · **Cargo** 30,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 50; Cargo 30,000; Speed 20 ft.; AC 19; HP 400; Size Titanic; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15748,7 +15844,11 @@
       "type": "Vehicle",
       "value": "$500,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 10; Cargo 20,000; Speed 20 ft.; AC 19; HP 300; Size Colossal; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Haul Truck\\n> *Size Colossal Vehicle — TL3 (Cost: $500,000)*\\n> ___\\n> - **Armor Class** 19\\n> - **Hit Points** 300\\n> - **Speed** 20 ft.\\n> - **Capacity** 10 passengers · **Cargo** 20,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 10; Cargo 20,000; Speed 20 ft.; AC 19; HP 300; Size Colossal; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Haul Truck\n> *Size Colossal Vehicle — TL3 (Cost: $500,000)*\n> ___\n> - **Armor Class** 19\n> - **Hit Points** 300\n> - **Speed** 20 ft.\n> - **Capacity** 10 passengers · **Cargo** 20,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 10; Cargo 20,000; Speed 20 ft.; AC 19; HP 300; Size Colossal; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15757,7 +15857,11 @@
       "type": "Vehicle",
       "value": "$50,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 30 ft.; AC 17+ Dex/Int mod. (max 2); HP 75; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Hot Tank\\n> *Size H Vehicle — TL3 (Cost: $50,000)*\\n> ___\\n> - **Armor Class** 17+ Dex/Int mod. (max 2)\\n> - **Hit Points** 75\\n> - **Speed** 30 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 30 ft.; AC 17+ Dex/Int mod. (max 2); HP 75; Size H; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hot Tank\n> *Size H Vehicle — TL3 (Cost: $50,000)*\n> ___\n> - **Armor Class** 17+ Dex/Int mod. (max 2)\n> - **Hit Points** 75\n> - **Speed** 30 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 30 ft.; AC 17+ Dex/Int mod. (max 2); HP 75; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15766,7 +15870,11 @@
       "type": "Vehicle",
       "value": "$70,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 50; Speed 70 ft.; AC 14+ Dex/Int mod.; HP 50; Size L; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Hovercar\\n> *Size L Vehicle — TL4 (Cost: $70,000)*\\n> ___\\n> - **Armor Class** 14+ Dex/Int mod.\\n> - **Hit Points** 50\\n> - **Speed** 70 ft.\\n> - **Capacity** 4 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 50; Speed 70 ft.; AC 14+ Dex/Int mod.; HP 50; Size L; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hovercar\n> *Size L Vehicle — TL4 (Cost: $70,000)*\n> ___\n> - **Armor Class** 14+ Dex/Int mod.\n> - **Hit Points** 50\n> - **Speed** 70 ft.\n> - **Capacity** 4 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 50; Speed 70 ft.; AC 14+ Dex/Int mod.; HP 50; Size L; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15775,7 +15883,11 @@
       "type": "Vehicle",
       "value": "$60,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 10; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 30; Size M; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Hoverbike\\n> *Size M Vehicle — TL4 (Cost: $60,000)*\\n> ___\\n> - **Armor Class** 14+ Dex/Int mod.\\n> - **Hit Points** 30\\n> - **Speed** 100 ft.\\n> - **Capacity** 2 passengers · **Cargo** 10 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 10; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 30; Size M; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hoverbike\n> *Size M Vehicle — TL4 (Cost: $60,000)*\n> ___\n> - **Armor Class** 14+ Dex/Int mod.\n> - **Hit Points** 30\n> - **Speed** 100 ft.\n> - **Capacity** 2 passengers · **Cargo** 10 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 10; Speed 100 ft.; AC 14+ Dex/Int mod.; HP 30; Size M; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15784,7 +15896,11 @@
       "type": "Vehicle",
       "value": "$40,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 6; Cargo 200; Speed 50 ft.; AC 16+ Dex/Int mod. (max 2); HP 60; Size L; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Hovertruck\\n> *Size L Vehicle — TL4 (Cost: $40,000)*\\n> ___\\n> - **Armor Class** 16+ Dex/Int mod. (max 2)\\n> - **Hit Points** 60\\n> - **Speed** 50 ft.\\n> - **Capacity** 6 passengers · **Cargo** 200 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 6; Cargo 200; Speed 50 ft.; AC 16+ Dex/Int mod. (max 2); HP 60; Size L; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hovertruck\n> *Size L Vehicle — TL4 (Cost: $40,000)*\n> ___\n> - **Armor Class** 16+ Dex/Int mod. (max 2)\n> - **Hit Points** 60\n> - **Speed** 50 ft.\n> - **Capacity** 6 passengers · **Cargo** 200 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 6; Cargo 200; Speed 50 ft.; AC 16+ Dex/Int mod. (max 2); HP 60; Size L; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15793,7 +15909,11 @@
       "type": "Vehicle",
       "value": "$400,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 20; Cargo 2000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size G; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Land Yacht / Bus\\n> *Size G Vehicle — TL3 (Cost: $400,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 100\\n> - **Speed** 30 ft.\\n> - **Capacity** 20 passengers · **Cargo** 2000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 20; Cargo 2000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size G; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Land Yacht / Bus\n> *Size G Vehicle — TL3 (Cost: $400,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 100\n> - **Speed** 30 ft.\n> - **Capacity** 20 passengers · **Cargo** 2000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 20; Cargo 2000; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 100; Size G; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15802,7 +15922,11 @@
       "type": "Vehicle",
       "value": "$500,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 10; Cargo 500; Speed 20 ft.; AC 19; HP 250; Size G; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Mobile Base\\n> *Size G Vehicle — TL4 (Cost: $500,000)*\\n> ___\\n> - **Armor Class** 19\\n> - **Hit Points** 250\\n> - **Speed** 20 ft.\\n> - **Capacity** 10 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 10; Cargo 500; Speed 20 ft.; AC 19; HP 250; Size G; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Mobile Base\n> *Size G Vehicle — TL4 (Cost: $500,000)*\n> ___\n> - **Armor Class** 19\n> - **Hit Points** 250\n> - **Speed** 20 ft.\n> - **Capacity** 10 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 10; Cargo 500; Speed 20 ft.; AC 19; HP 250; Size G; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15811,7 +15935,11 @@
       "type": "Vehicle",
       "value": "$75,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 100; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 70; Size L; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Multi-Ped Vehicle, Light\\n> *Size L Vehicle — TL3 (Cost: $75,000)*\\n> ___\\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\\n> - **Hit Points** 70\\n> - **Speed** 30 ft.\\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 100; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 70; Size L; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Multi-Ped Vehicle, Light\n> *Size L Vehicle — TL3 (Cost: $75,000)*\n> ___\n> - **Armor Class** 15+ Dex/Int mod. (max 2)\n> - **Hit Points** 70\n> - **Speed** 30 ft.\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 100; Speed 30 ft.; AC 15+ Dex/Int mod. (max 2); HP 70; Size L; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15820,7 +15948,11 @@
       "type": "Vehicle",
       "value": "$125,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 20 ft.; AC 17; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Multi-Ped Vehicle, Heavy\\n> *Size H Vehicle — TL3 (Cost: $125,000)*\\n> ___\\n> - **Armor Class** 17\\n> - **Hit Points** 100\\n> - **Speed** 20 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 20 ft.; AC 17; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Multi-Ped Vehicle, Heavy\n> *Size H Vehicle — TL3 (Cost: $125,000)*\n> ___\n> - **Armor Class** 17\n> - **Hit Points** 100\n> - **Speed** 20 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 20 ft.; AC 17; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15829,7 +15961,11 @@
       "type": "Vehicle",
       "value": "$500",
       "weight": "-",
-      "effects": "{'summary': 'Cap 1; Cargo 20; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 5; Size M; TL1. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Personal Transporter\\n> *Size M Vehicle — TL1 (Cost: $500)*\\n> ___\\n> - **Armor Class** 13+ Dex/Int mod.\\n> - **Hit Points** 5\\n> - **Speed** 20 ft.\\n> - **Capacity** 1 passengers · **Cargo** 20 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 1; Cargo 20; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 5; Size M; TL1. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Personal Transporter\n> *Size M Vehicle — TL1 (Cost: $500)*\n> ___\n> - **Armor Class** 13+ Dex/Int mod.\n> - **Hit Points** 5\n> - **Speed** 20 ft.\n> - **Capacity** 1 passengers · **Cargo** 20 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 1; Cargo 20; Speed 20 ft.; AC 13+ Dex/Int mod.; HP 5; Size M; TL1. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15838,7 +15974,11 @@
       "type": "Vehicle",
       "value": "$100,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 6; Cargo 1,500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 100; Size H; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Advanced Aerial Vehicle\\n> *Size H Vehicle — TL4 (Cost: $100,000)*\\n> ___\\n> - **Armor Class** 13 + Dex/Int mod.\\n> - **Hit Points** 100\\n> - **Speed** 60 ft.\\n> - **Capacity** 6 passengers · **Cargo** 1,500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 6; Cargo 1,500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 100; Size H; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Advanced Aerial Vehicle\n> *Size H Vehicle — TL4 (Cost: $100,000)*\n> ___\n> - **Armor Class** 13 + Dex/Int mod.\n> - **Hit Points** 100\n> - **Speed** 60 ft.\n> - **Capacity** 6 passengers · **Cargo** 1,500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 6; Cargo 1,500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 100; Size H; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15847,7 +15987,11 @@
       "type": "Vehicle",
       "value": "$80,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 500; Speed 60 ft.; AC 15 + Dex/Int mod. (max 2); HP 90; Size H; TL2. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Attack Helicopter\\n> *Size H Vehicle — TL2 (Cost: $80,000)*\\n> ___\\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\\n> - **Hit Points** 90\\n> - **Speed** 60 ft.\\n> - **Capacity** 2 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 500; Speed 60 ft.; AC 15 + Dex/Int mod. (max 2); HP 90; Size H; TL2. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Attack Helicopter\n> *Size H Vehicle — TL2 (Cost: $80,000)*\n> ___\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\n> - **Hit Points** 90\n> - **Speed** 60 ft.\n> - **Capacity** 2 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 500; Speed 60 ft.; AC 15 + Dex/Int mod. (max 2); HP 90; Size H; TL2. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15856,7 +16000,11 @@
       "type": "Vehicle",
       "value": "$25,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 5; Cargo 300; Speed 10 ft.; AC 16; HP 50; Size G; TL2. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Blimp\\n> *Size G Vehicle — TL2 (Cost: $25,000)*\\n> ___\\n> - **Armor Class** 16\\n> - **Hit Points** 50\\n> - **Speed** 10 ft.\\n> - **Capacity** 5 passengers · **Cargo** 300 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 5; Cargo 300; Speed 10 ft.; AC 16; HP 50; Size G; TL2. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Blimp\n> *Size G Vehicle — TL2 (Cost: $25,000)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 50\n> - **Speed** 10 ft.\n> - **Capacity** 5 passengers · **Cargo** 300 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 5; Cargo 300; Speed 10 ft.; AC 16; HP 50; Size G; TL2. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15865,7 +16013,11 @@
       "type": "Vehicle",
       "value": "$3,5000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 50; Speed 60 ft.; AC 14 + Dex/Int mod.; HP 40; Size H; TL5. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Flying Supercar\\n> *Size H Vehicle — TL5 (Cost: $3,5000)*\\n> ___\\n> - **Armor Class** 14 + Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 60 ft.\\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 50; Speed 60 ft.; AC 14 + Dex/Int mod.; HP 40; Size H; TL5. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Flying Supercar\n> *Size H Vehicle — TL5 (Cost: $3,5000)*\n> ___\n> - **Armor Class** 14 + Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 60 ft.\n> - **Capacity** 2 passengers · **Cargo** 50 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 50; Speed 60 ft.; AC 14 + Dex/Int mod.; HP 40; Size H; TL5. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15874,7 +16026,11 @@
       "type": "Vehicle",
       "value": "$25,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 200; Speed 40 ft.; AC 13 + Dex/Int mod.; HP 30; Size H; TL4. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Flying Car\\n> *Size H Vehicle — TL4 (Cost: $25,000)*\\n> ___\\n> - **Armor Class** 13 + Dex/Int mod.\\n> - **Hit Points** 30\\n> - **Speed** 40 ft.\\n> - **Capacity** 4 passengers · **Cargo** 200 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 200; Speed 40 ft.; AC 13 + Dex/Int mod.; HP 30; Size H; TL4. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Flying Car\n> *Size H Vehicle — TL4 (Cost: $25,000)*\n> ___\n> - **Armor Class** 13 + Dex/Int mod.\n> - **Hit Points** 30\n> - **Speed** 40 ft.\n> - **Capacity** 4 passengers · **Cargo** 200 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 200; Speed 40 ft.; AC 13 + Dex/Int mod.; HP 30; Size H; TL4. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15883,7 +16039,11 @@
       "type": "Vehicle",
       "value": "$25,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 50 ft.; AC 14 + Dex/Int mod. (max 2); HP 40; Size H; TL2. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Helicopter (TL2)\\n> *Size H Vehicle — TL2 (Cost: $25,000)*\\n> ___\\n> - **Armor Class** 14 + Dex/Int mod. (max 2)\\n> - **Hit Points** 40\\n> - **Speed** 50 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 50 ft.; AC 14 + Dex/Int mod. (max 2); HP 40; Size H; TL2. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Helicopter (TL2)\n> *Size H Vehicle — TL2 (Cost: $25,000)*\n> ___\n> - **Armor Class** 14 + Dex/Int mod. (max 2)\n> - **Hit Points** 40\n> - **Speed** 50 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 50 ft.; AC 14 + Dex/Int mod. (max 2); HP 40; Size H; TL2. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15892,7 +16052,11 @@
       "type": "Vehicle",
       "value": "$70,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 4; Cargo 500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 40; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Helicopter (TL3)\\n> *Size H Vehicle — TL3 (Cost: $70,000)*\\n> ___\\n> - **Armor Class** 13 + Dex/Int mod.\\n> - **Hit Points** 40\\n> - **Speed** 60 ft.\\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 4; Cargo 500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 40; Size H; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Helicopter (TL3)\n> *Size H Vehicle — TL3 (Cost: $70,000)*\n> ___\n> - **Armor Class** 13 + Dex/Int mod.\n> - **Hit Points** 40\n> - **Speed** 60 ft.\n> - **Capacity** 4 passengers · **Cargo** 500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 4; Cargo 500; Speed 60 ft.; AC 13 + Dex/Int mod.; HP 40; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15901,7 +16065,11 @@
       "type": "Vehicle",
       "value": "$100,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 8; Cargo 800; Speed 100 ft.; AC 15 + Dex/Int mod. (max 2); HP 50; Size H; TL5. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Rocket Yacht\\n> *Size H Vehicle — TL5 (Cost: $100,000)*\\n> ___\\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\\n> - **Hit Points** 50\\n> - **Speed** 100 ft.\\n> - **Capacity** 8 passengers · **Cargo** 800 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 8; Cargo 800; Speed 100 ft.; AC 15 + Dex/Int mod. (max 2); HP 50; Size H; TL5. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rocket Yacht\n> *Size H Vehicle — TL5 (Cost: $100,000)*\n> ___\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\n> - **Hit Points** 50\n> - **Speed** 100 ft.\n> - **Capacity** 8 passengers · **Cargo** 800 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 8; Cargo 800; Speed 100 ft.; AC 15 + Dex/Int mod. (max 2); HP 50; Size H; TL5. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15910,7 +16078,11 @@
       "type": "Vehicle",
       "value": "$20,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 2; Cargo 100; Speed 80 ft.; AC 13 + Dex/Int mod.; HP 20; Size M; TL5. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Swoosh Bike\\n> *Size M Vehicle — TL5 (Cost: $20,000)*\\n> ___\\n> - **Armor Class** 13 + Dex/Int mod.\\n> - **Hit Points** 20\\n> - **Speed** 80 ft.\\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 2; Cargo 100; Speed 80 ft.; AC 13 + Dex/Int mod.; HP 20; Size M; TL5. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Swoosh Bike\n> *Size M Vehicle — TL5 (Cost: $20,000)*\n> ___\n> - **Armor Class** 13 + Dex/Int mod.\n> - **Hit Points** 20\n> - **Speed** 80 ft.\n> - **Capacity** 2 passengers · **Cargo** 100 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 2; Cargo 100; Speed 80 ft.; AC 13 + Dex/Int mod.; HP 20; Size M; TL5. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15919,7 +16091,11 @@
       "type": "Vehicle",
       "value": "$100,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 6; Cargo 2,000; Speed 50 ft.; AC 15 + Dex/Int mod. (max 2); HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Tilt-Fan\\n> *Size H Vehicle — TL3 (Cost: $100,000)*\\n> ___\\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\\n> - **Hit Points** 100\\n> - **Speed** 50 ft.\\n> - **Capacity** 6 passengers · **Cargo** 2,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 6; Cargo 2,000; Speed 50 ft.; AC 15 + Dex/Int mod. (max 2); HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Tilt-Fan\n> *Size H Vehicle — TL3 (Cost: $100,000)*\n> ___\n> - **Armor Class** 15 + Dex/Int mod. (max 2)\n> - **Hit Points** 100\n> - **Speed** 50 ft.\n> - **Capacity** 6 passengers · **Cargo** 2,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 6; Cargo 2,000; Speed 50 ft.; AC 15 + Dex/Int mod. (max 2); HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15928,7 +16104,11 @@
       "type": "Vehicle",
       "value": "$100,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 10; Cargo 3,000; Speed 60 ft.; AC 16; HP 100; Size G; TL2. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Tilt-Rotor\\n> *Size G Vehicle — TL2 (Cost: $100,000)*\\n> ___\\n> - **Armor Class** 16\\n> - **Hit Points** 100\\n> - **Speed** 60 ft.\\n> - **Capacity** 10 passengers · **Cargo** 3,000 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 10; Cargo 3,000; Speed 60 ft.; AC 16; HP 100; Size G; TL2. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Tilt-Rotor\n> *Size G Vehicle — TL2 (Cost: $100,000)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 100\n> - **Speed** 60 ft.\n> - **Capacity** 10 passengers · **Cargo** 3,000 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 10; Cargo 3,000; Speed 60 ft.; AC 16; HP 100; Size G; TL2. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
@@ -15937,7 +16117,11 @@
       "type": "Vehicle",
       "value": "$125,000",
       "weight": "-",
-      "effects": "{'summary': 'Cap 10; Cargo 5,500; Speed 70 ft.; AC 16; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.', 'ally_type': 'Vehicle', 'stat_block_md': '___\\n> ## Tilt-Jet\\n> *Size H Vehicle — TL3 (Cost: $125,000)*\\n> ___\\n> - **Armor Class** 16\\n> - **Hit Points** 100\\n> - **Speed** 70 ft.\\n> - **Capacity** 10 passengers · **Cargo** 5,500 lb.\\n> ___\\n> ### Notes & Modifications\\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*'}",
+      "effects": {
+        "summary": "Cap 10; Cargo 5,500; Speed 70 ft.; AC 16; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Tilt-Jet\n> *Size H Vehicle — TL3 (Cost: $125,000)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 100\n> - **Speed** 70 ft.\n> - **Capacity** 10 passengers · **Cargo** 5,500 lb.\n> ___\n> ### Notes & Modifications\n> *Track hull damage, mounted weapons, upgrades, and driver notes here.*"
+      },
       "description": "Cap 10; Cargo 5,500; Speed 70 ft.; AC 16; HP 100; Size H; TL3. Full stat block in Allies & Stat Blocks.",
       "reference": "UM5 OGL"
     },
