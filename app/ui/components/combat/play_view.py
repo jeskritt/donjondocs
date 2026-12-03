@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any, Awaitable, Callable
 
 from nicegui import ui
+from nicegui.events import SortableEventArguments
 
 from app.schemas.combat import CombatEncounterState, Combatant
 from app.services.combat_conditions import is_sra2_style, show_dr_by_default
@@ -19,6 +20,7 @@ from app.services.combat_engine import (
     advance_turn,
     build_turn_slots,
     hp_status,
+    reorder_turn_slots,
     roll_initiatives,
     sra2_wound_penalty,
 )
@@ -30,6 +32,7 @@ from app.ui.components.combat.quick_modals import (
     open_stat_block_dialog,
 )
 from app.ui.components.combat.setup_view import render_source_link
+from app.ui.components.sheet.reorder_ui import render_drag_handle
 from app.ui.theme import DIALOG_CARD_STYLE, notify_success
 
 SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
@@ -96,6 +99,54 @@ def render_play_view(
         await save_state(roll_initiatives(live, reroll_all=False, die_sides=die_sides, include_hidden=False))
         notify_success("Rolled missing initiatives")
 
+    async def _execute_roll_all(reset_active: bool) -> None:
+        live = get_state()
+        rolled = roll_initiatives(live, reroll_all=True, die_sides=die_sides, include_hidden=False)
+        if reset_active:
+            rolled = rolled.model_copy(update={"active_slot_id": None})
+            ui_state["last_active_slot_id"] = None
+            expanded_ids.clear()
+        await save_state(rolled)
+        notify_success("Rerolled initiative for all visible combatants")
+
+    async def _on_roll_all_clicked() -> None:
+        live = get_state()
+        live_slots = build_turn_slots(live, include_hidden=False)
+        combat_underway = (
+            live.active_slot_id is not None
+            or live.round > 1
+            or any(s.initiative is not None for s in live_slots)
+        )
+        if not combat_underway:
+            await _execute_roll_all(reset_active=False)
+            return
+
+        with ui.context.client.content:
+            dlg = ui.dialog()
+            dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
+        with dlg, ui.card().classes("w-96").style(DIALOG_CARD_STYLE):
+            with ui.row().classes("items-center gap-2 mb-1"):
+                ui.icon("warning_amber", size="sm").classes("text-amber-400")
+                ui.label("Reroll Initiative for All?").classes("text-lg font-bold text-white")
+            ui.label(
+                "Combat is already underway. Rerolling will replace existing initiative rolls "
+                "and tie-breaker order for all visible combatants and groups."
+            ).classes("text-xs text-gray-300")
+            reset_turn_cb = ui.checkbox(
+                "Reset active turn to top of new order",
+                value=True,
+            ).props("dense").classes("mt-2 text-xs text-gray-200")
+
+            async def _confirm():
+                reset_flag = bool(reset_turn_cb.value)
+                dlg.close()
+                await _execute_roll_all(reset_active=reset_flag)
+
+            with ui.row().classes("w-full justify-end gap-2 mt-4"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+                ui.button("Reroll All", icon="casino", on_click=_confirm).props("unelevated color=amber-9")
+        dlg.open()
+
     async def _toggle_auto_expand(val: bool) -> None:
         live = get_state().model_copy(deep=True)
         live.auto_expand_active = val
@@ -147,21 +198,35 @@ def render_play_view(
         await save_state(live)
 
     def _open_inline_init_dialog(slot: TurnSlot) -> None:
-        with ui.dialog() as dlg, ui.card().classes("w-72").style(DIALOG_CARD_STYLE):
+        with ui.context.client.content:
+            dlg = ui.dialog()
+            dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
+        with dlg, ui.card().classes("w-80").style(DIALOG_CARD_STYLE):
             ui.label(f"Initiative — {slot.name}").classes("text-base font-bold text-white mb-2")
             init_in = ui.number(
                 "Initiative",
                 value=slot.initiative,
                 step=1,
             ).props("dense outlined autofocus").classes("w-full")
+            tb_in = ui.number(
+                "Tie-breaker (higher acts first)",
+                value=slot.tie_breaker,
+                min=-999,
+                max=999,
+                step=1,
+            ).props("dense outlined").classes("w-full mt-2")
 
             async def _apply():
                 val = int(init_in.value) if init_in.value not in (None, "") else None
+                raw_tb = int(tb_in.value) if tb_in.value not in (None, "") else 0
+                # If initiative changed and tie-breaker wasn't explicitly edited, reset stale tie-breaker to 0.
+                new_tb = 0 if (val != slot.initiative and raw_tb == slot.tie_breaker) else max(-999, min(999, raw_tb))
                 live = get_state().model_copy(deep=True)
                 if slot.is_group:
                     for g in live.init_groups:
                         if g.id == slot.slot_id:
                             g.initiative = val
+                            g.tie_breaker = new_tb
                     for c in live.combatants:
                         if c.group_id == slot.slot_id:
                             c.initiative = val
@@ -169,10 +234,12 @@ def render_play_view(
                     for c in live.combatants:
                         if c.id == slot.slot_id:
                             c.initiative = val
+                            c.tie_breaker = new_tb
                 await save_state(live)
                 dlg.close()
 
             init_in.on("keydown.enter", _apply)
+            tb_in.on("keydown.enter", _apply)
             with ui.row().classes("w-full justify-end gap-2 mt-3"):
                 ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
                 ui.button("Set", on_click=_apply).props("unelevated color=primary")
@@ -241,6 +308,11 @@ def render_play_view(
                 ui.button("Roll Missing", icon="casino", on_click=_roll_missing, color=None).props(
                     "flat dense"
                 ).classes("text-amber-300 text-xs")
+                ui.button("Roll All", icon="refresh", on_click=_on_roll_all_clicked, color=None).props(
+                    "flat dense"
+                ).classes("text-slate-300 text-xs").tooltip(
+                    "Reroll initiative for all visible combatants (confirms if combat is underway)"
+                )
                 ui.button("Reset", icon="restart_alt", on_click=_reset_round, color=None).props(
                     "flat dense"
                 ).classes("text-slate-400 text-xs").tooltip("Reset to Round 1")
@@ -274,8 +346,22 @@ def render_play_view(
                 ui.label("Switch to Setup Mode to add combatants.").classes("text-xs text-gray-400 mt-1")
         return
 
+    # Identify ties (2+ visible slots sharing an initiative) so we can show #1, #2, … order chips.
+    init_counts: dict[int, int] = {}
+    for s in slots:
+        if s.initiative is not None:
+            init_counts[s.initiative] = init_counts.get(s.initiative, 0) + 1
+    tie_rank_by_slot: dict[str, int] = {}
+    tie_seen: dict[int, int] = {}
+    for s in slots:
+        if s.initiative is not None and init_counts.get(s.initiative, 0) >= 2:
+            tie_seen[s.initiative] = tie_seen.get(s.initiative, 0) + 1
+            tie_rank_by_slot[s.slot_id] = tie_seen[s.initiative]
+
+    can_drag_turns = len(slots) >= 2
+
     # --- Render One Streamlined Combatant Row (+ Click-to-Expand Drawer) ---
-    def _render_combatant_row(c: Combatant, *, slot: TurnSlot, is_active: bool, in_group: bool) -> None:
+    def _render_combatant_row(c: Combatant, *, slot: TurnSlot, is_active: bool, in_group: bool):
         is_expanded = c.id in expanded_ids
         border_cls = _DISP_BORDER.get(c.disposition, "border-l-rose-500")
         status_5e = hp_status(c) if not sra2_mode else "healthy"
@@ -294,14 +380,19 @@ def render_play_view(
 
         with ui.column().classes(
             f"w-full gap-0 rounded border border-gray-800 border-l-4 {border_cls} {row_bg}{ring_cls}{down_cls}"
-        ):
+        ) as row_container:
             # Compact single-line header row (click background to expand/collapse)
             with ui.row().classes(
                 "w-full items-center justify-between gap-2 px-2.5 py-1.5 cursor-pointer flex-wrap"
             ).on("click", _toggle_expand):
-                # Left cluster: Init + Name + Source Link + Keep + Concentration
+                # Left cluster: Drag handle + Init + Tie rank + Name + Source Link + Keep + Concentration
                 with ui.row().classes("items-center gap-2 flex-1 min-w-[180px] flex-wrap"):
                     if not in_group:
+                        if can_drag_turns:
+                            render_drag_handle(
+                                handle_class="turn-drag-handle",
+                                tooltip="Drag to reorder turn order (preserves ties or delays/readies)",
+                            )
                         init_txt = str(slot.initiative) if slot.initiative is not None else "—"
                         ui.button(
                             init_txt,
@@ -309,7 +400,12 @@ def render_play_view(
                             color="indigo-9" if is_active else "grey-9",
                         ).props("unelevated dense size=sm").classes(
                             "font-mono font-bold min-w-[34px] text-xs"
-                        ).on("click.stop", lambda: None).tooltip("Click to edit initiative")
+                        ).on("click.stop", lambda: None).tooltip("Click to edit initiative & tie-breaker")
+                        if slot.slot_id in tie_rank_by_slot:
+                            rank = tie_rank_by_slot[slot.slot_id]
+                            ui.badge(f"#{rank}", color="slate-8").props("outline").classes(
+                                "text-[10px] font-mono text-slate-300"
+                            ).tooltip(f"Tied at Init {slot.initiative} — acts #{rank} (drag grip to reorder)")
                     if is_active and not in_group:
                         ui.badge("TURN", color="indigo").classes("text-[10px] font-bold")
 
@@ -521,16 +617,24 @@ def render_play_view(
                         ).props("flat dense no-caps size=xs").classes("text-slate-400 text-xs").tooltip(
                             "Move back to Hidden / Reserve Waves"
                         )
+        return row_container
 
-    # --- Render All Visible Turn Slots ---
-    with ui.column().classes("w-full gap-2"):
+    # --- Render All Visible Turn Slots (Sortable via drag-and-drop) ---
+    slot_id_by_el_id: dict[int, str] = {}
+    with ui.column().classes("w-full gap-2") as turn_list_col:
         for slot in slots:
             is_active = slot.slot_id == state.active_slot_id
             if slot.is_group:
                 ring_cls = "ring-2 ring-indigo-400 bg-indigo-950/30" if is_active else "bg-slate-900/40"
-                with ui.card().classes(f"w-full p-2.5 border border-cyan-900/70 {ring_cls}"):
+                with ui.card().classes(f"w-full p-2.5 border border-cyan-900/70 {ring_cls}") as grp_card:
+                    slot_id_by_el_id[grp_card.id] = slot.slot_id
                     with ui.row().classes("w-full items-center justify-between gap-2 mb-1.5"):
                         with ui.row().classes("items-center gap-2"):
+                            if can_drag_turns:
+                                render_drag_handle(
+                                    handle_class="turn-drag-handle",
+                                    tooltip="Drag to reorder turn order (preserves ties or delays/readies)",
+                                )
                             init_txt = str(slot.initiative) if slot.initiative is not None else "—"
                             ui.button(
                                 init_txt,
@@ -538,7 +642,12 @@ def render_play_view(
                                 color="indigo-8" if is_active else "cyan-9",
                             ).props("unelevated dense size=sm").classes(
                                 "font-mono font-bold min-w-[34px] text-xs"
-                            ).tooltip("Click to edit group initiative")
+                            ).tooltip("Click to edit group initiative & tie-breaker")
+                            if slot.slot_id in tie_rank_by_slot:
+                                rank = tie_rank_by_slot[slot.slot_id]
+                                ui.badge(f"#{rank}", color="slate-8").props("outline").classes(
+                                    "text-[10px] font-mono text-slate-300"
+                                ).tooltip(f"Tied at Init {slot.initiative} — acts #{rank} (drag grip to reorder)")
                             ui.icon("workspaces", size="xs").classes("text-cyan-400")
                             ui.label(slot.name).classes("text-sm font-bold text-white")
                             ui.badge(f"{len(slot.members)} in group", color="cyan-9").props("outline").classes("text-[10px]")
@@ -548,4 +657,30 @@ def render_play_view(
                         for member in slot.members:
                             _render_combatant_row(member, slot=slot, is_active=is_active, in_group=True)
             else:
-                _render_combatant_row(slot.members[0], slot=slot, is_active=is_active, in_group=False)
+                solo_el = _render_combatant_row(slot.members[0], slot=slot, is_active=is_active, in_group=False)
+                slot_id_by_el_id[solo_el.id] = slot.slot_id
+
+    if can_drag_turns:
+        async def _on_turn_drag(e: SortableEventArguments) -> None:
+            if e.old_index == e.new_index:
+                return
+            moved_sid = slot_id_by_el_id.get(e.item.id)
+            if not moved_sid:
+                return
+            new_order = [
+                slot_id_by_el_id[ch.id]
+                for ch in e.target.default_slot.children
+                if ch.id in slot_id_by_el_id
+            ]
+            if not new_order:
+                return
+            updated, notice = reorder_turn_slots(get_state(), new_order, moved_sid)
+            await save_state(updated)
+            if notice:
+                notify_success(notice)
+
+        turn_list_col.make_sortable(
+            handle=".turn-drag-handle",
+            animation=0.15,
+            on_end=_on_turn_drag,
+        )

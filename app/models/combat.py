@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import uuid
 
-from sqlalchemy import ForeignKey, JSON, String
+from sqlalchemy import ForeignKey, Integer, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base, TimestampMixin
@@ -20,6 +20,25 @@ from app.rule_systems import SheetStyle
 
 def _uuid() -> str:
     return str(uuid.uuid4())
+
+
+class CombatEncounterGroup(TimestampMixin, Base):
+    """Named Adventure / Encounter Group folder owned by a user (GM)."""
+
+    __tablename__ = "combat_encounter_groups"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    owner_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    name: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    def __repr__(self) -> str:
+        return f"<CombatEncounterGroup {self.name!r} owner={self.owner_id}>"
 
 
 class CombatEncounter(TimestampMixin, Base):
@@ -34,7 +53,14 @@ class CombatEncounter(TimestampMixin, Base):
         nullable=False,
         index=True,
     )
+    group_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("combat_encounter_groups.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     name: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     # Stored as plain string (`SheetStyle.value`) so adding future rule systems
     # never requires altering a Postgres enum type.
     system_style: Mapped[str] = mapped_column(

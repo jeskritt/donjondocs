@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 from playwright.sync_api import Page, expect
 
@@ -15,7 +17,7 @@ from tests.e2e.helpers import (
 
 
 def test_combat_tracker_full_workflow_e2e(
-    authed_page: Page, e2e_server: dict[str, str]
+    authed_page: Page, e2e_server: dict[str, str], tmp_path: Path
 ) -> None:
     """End-to-end verification of:
     1. Creature Catalog Shadowrun Threat template + dedicated `/creatures/{id}` single-creature viewer.
@@ -72,10 +74,27 @@ def test_combat_tracker_full_workflow_e2e(
     expect(authed_page.get_by_text("Hound Master").first).to_be_visible()
     expect(authed_page.get_by_text("Armor Class").first).to_be_visible()
 
-    # --- 2. Navigate to Combat Tracker via Sidebar ---
+    # --- 2. Navigate to Combat Encounters Landing Page via Sidebar ---
     authed_page.locator(".q-drawer").get_by_role("button", name="Combat Tracker").click()
     expect(authed_page).to_have_url(re.compile(r"/combat$"))
-    expect(authed_page.get_by_text("Combat Tracker").first).to_be_visible()
+    expect(authed_page.get_by_text("Combat Encounters").first).to_be_visible()
+
+    # Create an Adventure Group ('Death House') and a first encounter inside it.
+    authed_page.get_by_role("button", name="New Adventure").first.click()
+    adv_dlg = active_dialog(authed_page)
+    fill_field(adv_dlg, "Adventure Name", "Death House")
+    adv_dlg.get_by_role("button", name="Create").click()
+    expect(adv_dlg).to_be_hidden()
+    expect(authed_page.get_by_text("Death House").first).to_be_visible()
+
+    authed_page.get_by_role("button", name="New Encounter").first.click()
+    new_enc_dlg = active_dialog(authed_page)
+    fill_field(new_enc_dlg, "Encounter Name", "Room 1: Gatehouse")
+    select_quasar_option(authed_page, new_enc_dlg, "Adventure / Group", "Death House")
+    new_enc_dlg.get_by_role("button", name="Create").click()
+    expect(new_enc_dlg).to_be_hidden()
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    expect(authed_page.get_by_text("Room 1: Gatehouse").first).to_be_visible()
 
     # Add Keep Friendly PC (Concentrating) via Add Custom / PC.
     authed_page.get_by_role("button", name="Add Custom / PC").click()
@@ -222,13 +241,46 @@ def test_combat_tracker_full_workflow_e2e(
     expect(wd_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Wave 2 Ogre").first).to_be_visible()
 
-    # --- 4. Encounter Builder: Copy Keeps Only + Clear Non-Keeps + Reload Persistence ---
+    # Play Mode drag-and-drop reorder: drag Wave 2 Ogre (Init 8) above Pack Alpha (Init 12) -> adopts Init 12 & tie badges #1/#2!
+    authed_page.wait_for_timeout(450)
+    handles = authed_page.locator(".turn-drag-handle")
+    expect(handles).to_have_count(3)
+    # Handles order: 0=Valen(20), 1=Pack Alpha(12), 2=Wave 2 Ogre(8). Drag 2 above 1.
+    src_b = handles.nth(2).bounding_box()
+    dst_b = handles.nth(1).bounding_box()
+    assert src_b is not None and dst_b is not None
+    authed_page.mouse.move(src_b["x"] + src_b["width"] / 2, src_b["y"] + src_b["height"] / 2)
+    authed_page.mouse.down()
+    authed_page.mouse.move(dst_b["x"] + dst_b["width"] / 2, dst_b["y"] + 2, steps=15)
+    authed_page.wait_for_timeout(200)
+    authed_page.mouse.up()
+    expect(authed_page.get_by_text("Wave 2 Ogre: Initiative 8 → 12")).to_be_visible()
+    expect(authed_page.get_by_text("#1", exact=True).first).to_be_visible()
+    expect(authed_page.get_by_text("#2", exact=True).first).to_be_visible()
+
+    # Guarded Roll All in Play Mode: opens confirmation dialog when combat is underway!
+    authed_page.get_by_role("button", name="Roll All").click()
+    rdlg = active_dialog(authed_page)
+    expect(rdlg.get_by_text("Reroll Initiative for All?")).to_be_visible()
+    rdlg.get_by_role("button", name="Cancel").click()
+    expect(rdlg).to_be_hidden()
+    # Active slot Pack Alpha is still intact after cancelling!
+    expect(authed_page.get_by_text("Active: Pack Alpha")).to_be_visible()
+
+    # --- 4. Encounters Landing Page: ⋮ Menu Copy Keeps Only + Reload + Adventure Pack Import ---
     authed_page.get_by_role("button", name="Encounters").click()
+    expect(authed_page).to_have_url(re.compile(r"/combat$"))
+    expect(authed_page.get_by_text("Room 1: Gatehouse").first).to_be_visible()
+
+    # Use the 3-dot kebab menu on Room 1: Gatehouse -> Copy Keeps Only -> Fight Two!
+    enc_row = authed_page.locator(".nicegui-row", has_text="Room 1: Gatehouse").first
+    icon_button(enc_row, "more_vert").first.click()
     authed_page.locator(".q-menu .q-item", has_text="Copy Keeps Only").click()
     ndlg = active_dialog(authed_page)
     fill_field(ndlg, "Encounter Name", "Fight Two")
     ndlg.get_by_role("button", name="Create").click()
     expect(ndlg).to_be_hidden()
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
 
     # Fight Two has Valen (Keep), NOT Hound Master or Wolf or Ogre!
     expect(authed_page.get_by_text("Valen").first).to_be_visible()
@@ -237,7 +289,7 @@ def test_combat_tracker_full_workflow_e2e(
 
     # Reload and confirm persisted state survives!
     authed_page.reload()
-    expect(authed_page.get_by_text("Combat Tracker").first).to_be_visible()
+    expect(authed_page.get_by_text("Fight Two").first).to_be_visible()
     expect(authed_page.get_by_text("Valen").first).to_be_visible()
 
     # --- 5. Shadowrun: Anarchy 2.0 Play Mode check (Wound Monitor + DV Modal) ---
@@ -250,3 +302,40 @@ def test_combat_tracker_full_workflow_e2e(
     dvdlg.get_by_role("button", name="Apply DV").click()
     expect(dvdlg).to_be_hidden()
     expect(authed_page.get_by_text("-2", exact=True).first).to_be_visible()
+
+    # --- 6. Import an Adventure Pack (.json) on /combat Landing Page ---
+    authed_page.get_by_role("button", name="Encounters").click()
+    expect(authed_page).to_have_url(re.compile(r"/combat$"))
+    pack_path = tmp_path / "goblin_caves.adventure.json"
+    pack_path.write_text(
+        json.dumps(
+            {
+                "kind": "adventure_pack",
+                "version": 1,
+                "group_name": "Goblin Caves",
+                "encounters": [
+                    {
+                        "name": "Cave Entrance",
+                        "system_style": "Dungeons & Dragons 5e",
+                        "state_data": {
+                            "mode": "setup",
+                            "combatants": [{"name": "Goblin Scout", "hp_max": 7, "hp_current": 7, "ac": 15}],
+                        },
+                    },
+                    {
+                        "name": "Goblin Boss Lair",
+                        "system_style": "Dungeons & Dragons 5e",
+                        "state_data": {"mode": "setup", "combatants": []},
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    authed_page.get_by_role("button", name="Import").first.click()
+    imp_dlg = active_dialog(authed_page)
+    imp_dlg.locator("input[type='file']").set_input_files(str(pack_path))
+    expect(imp_dlg).to_be_hidden()
+    expect(authed_page.get_by_text("Goblin Caves").first).to_be_visible()
+    expect(authed_page.get_by_text("Cave Entrance").first).to_be_visible()
+    expect(authed_page.get_by_text("Goblin Boss Lair").first).to_be_visible()

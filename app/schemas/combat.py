@@ -56,6 +56,7 @@ class InitiativeGroup(BaseModel):
     name: str = Field(..., min_length=1, max_length=80)
     initiative: int | None = Field(default=None, ge=-99, le=999)
     init_mod: int = Field(default=0, ge=-50, le=50)
+    tie_breaker: int = Field(default=0, ge=-999, le=999)
 
 
 class Combatant(BaseModel):
@@ -76,7 +77,7 @@ class Combatant(BaseModel):
     group_id: str | None = None
     initiative: int | None = Field(default=None, ge=-99, le=999)
     init_mod: int = Field(default=0, ge=-50, le=50)
-    tie_breaker: int = Field(default=0, ge=-99, le=99)
+    tie_breaker: int = Field(default=0, ge=-999, le=999)
 
     # 5e-family combat stats.
     hp_max: int = Field(default=10, ge=0, le=99999)
@@ -113,11 +114,40 @@ class CombatEncounterState(BaseModel):
     encounter_notes: str = Field(default="", max_length=5000)
 
 
+class EncounterGroupCreate(BaseModel):
+    """Payload for creating an Adventure / Encounter Group folder."""
+
+    name: str = Field(..., min_length=1, max_length=120)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
+
+
+class EncounterGroupUpdate(BaseModel):
+    """Partial update payload for an Adventure / Encounter Group folder."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
+
+
+class EncounterGroupResponse(BaseModel):
+    """API representation of an Adventure / Encounter Group folder."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    owner_id: str
+    name: str
+    sort_order: int = 0
+    created_at: datetime
+    updated_at: datetime
+
+
 class EncounterCreate(BaseModel):
     """Payload for creating a new combat encounter."""
 
     name: str = Field(default="New Encounter", min_length=1, max_length=120)
     system_style: str = Field(default=SheetStyle.DND5E.value, max_length=64)
+    group_id: str | None = Field(default=None, max_length=36)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
     state_data: CombatEncounterState = Field(default_factory=CombatEncounterState)
 
 
@@ -126,6 +156,8 @@ class EncounterUpdate(BaseModel):
 
     name: str | None = Field(default=None, min_length=1, max_length=120)
     system_style: str | None = Field(default=None, max_length=64)
+    group_id: str | None = Field(default=None, max_length=36)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
     state_data: CombatEncounterState | None = None
 
 
@@ -136,18 +168,30 @@ class EncounterResponse(BaseModel):
 
     id: str
     owner_id: str
+    group_id: str | None = None
     name: str
+    sort_order: int = 0
     system_style: str
     state_data: CombatEncounterState
     created_at: datetime
     updated_at: datetime
 
 
+class EncounterReorderRequest(BaseModel):
+    """Drag-and-drop payload moving an encounter into a group and updating target order."""
+
+    encounter_id: str
+    target_group_id: str | None = None
+    ordered_ids: list[str] = Field(default_factory=list, max_length=500)
+
+
 class EncounterSummary(BaseModel):
     """Lightweight encounter summary for listing & switching."""
 
     id: str
+    group_id: str | None = None
     name: str
+    sort_order: int = 0
     system_style: str
     combatant_count: int = 0
     keep_count: int = 0
