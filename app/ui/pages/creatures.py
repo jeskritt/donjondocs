@@ -60,6 +60,7 @@ _TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "components" / "sheet"
 _TEMPLATES = {
     "monster": "stat_block_template.md",
     "vehicle": "vehicle_stat_block_template.md",
+    "shadowrun threat": "sra2_stat_block_template.md",
 }
 
 
@@ -207,9 +208,9 @@ async def creatures_page():
                 with ui.row().classes("w-full items-center gap-2 -mt-1"):
                     ui.label("Seed template:").classes("text-xs text-gray-500")
                     ui.select(
-                        options=["Monster", "Vehicle"], value="Monster",
+                        options=["Monster", "Vehicle", "Shadowrun Threat"], value="Monster",
                         on_change=_swap_template,
-                    ).props("dense options-dense").classes("w-40")
+                    ).props("dense options-dense").classes("w-44")
 
             async def _apply_parser():
                 """Run the parser against the current textarea content and
@@ -520,6 +521,10 @@ async def creatures_page():
                             ui.badge("Private", color="grey").props("outline")
 
                 with ui.row().classes("gap-1").on("click.stop", lambda: None):
+                    with ui.link(target=f"/creatures/{creature['id']}", new_tab=True).classes("no-underline"):
+                        ui.button(icon="open_in_new").props("flat round dense").classes("text-cyan-300").tooltip(
+                            "Open in new tab"
+                        )
                     if can_edit:
                         ui.button(
                             icon="edit",
@@ -556,3 +561,118 @@ async def creatures_page():
         await _reload()
 
     defer_load(_initial_load)
+
+
+@ui.page("/creatures/{creature_id}")
+async def creature_detail_page(creature_id: str):
+    """Dedicated single-creature stat-block viewer (opened in a new tab from Catalog or Combat Tracker)."""
+    user = current_user_context()
+
+    ui.dark_mode(True)
+    apply_global_styles()
+    ui.page_title("Creature Stat Block — DonjonDocs")
+
+    build_header()
+    build_sidebar()
+
+    view_state: dict = {
+        "creature": None,
+        "owner_label": "",
+        "error": None,
+        "phb_style": True,
+        "columns": 1,
+    }
+
+    @ui.refreshable
+    def _viewer():
+        if view_state["error"]:
+            with ui.card().classes("w-full max-w-2xl mx-auto mt-6 p-6"):
+                ui.label(view_state["error"]).classes("text-red-400 text-base font-semibold")
+                ui.button(
+                    "Back to Creature Catalog",
+                    icon="arrow_back",
+                    on_click=lambda: ui.navigate.to("/creatures"),
+                ).props("flat").classes("text-indigo-400 mt-3")
+            return
+
+        c = view_state["creature"]
+        if c is None:
+            with ui.row().classes("w-full justify-center py-12"):
+                ui.spinner("dots", size="lg", color="indigo")
+            return
+
+        ui.page_title(f"{c['name']} — Creature Catalog")
+
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-3"):
+            with ui.row().classes("items-center gap-2 flex-wrap"):
+                ui.button(
+                    icon="arrow_back",
+                    on_click=lambda: ui.navigate.to("/creatures"),
+                    color=None,
+                ).props("flat round dense").classes("text-slate-400").tooltip("Back to Creature Catalog")
+                ui.label(c["name"]).classes("text-2xl font-bold text-slate-200")
+                if c["size"]:
+                    ui.badge(c["size"], color="grey")
+                if c["creature_type"]:
+                    ui.badge(c["creature_type"], color="indigo")
+                if c["challenge_rating"]:
+                    ui.badge(f"CR {c['challenge_rating']}", color="amber").props("text-color=black")
+                if c["habitat"]:
+                    ui.badge(c["habitat"], color="teal-9").props("outline")
+                ui.label(f"Owned by: {view_state['owner_label']}").classes("text-xs text-gray-500 ml-1")
+
+            with ui.row().classes("items-center gap-2"):
+                ui.switch(
+                    "PHB style",
+                    value=view_state["phb_style"],
+                    on_change=lambda e: (view_state.__setitem__("phb_style", bool(e.value)), _viewer.refresh()),
+                ).props("dense")
+                if view_state["phb_style"]:
+                    ui.toggle(
+                        options={1: "1 Col", 2: "2 Col"},
+                        value=view_state["columns"],
+                        on_change=lambda e: (view_state.__setitem__("columns", int(e.value or 1)), _viewer.refresh()),
+                    ).props("dense unelevated size=sm")
+
+        with ui.card().classes("w-full"):
+            body = (c["body_md"] or "").strip()
+            if not body:
+                ui.label("(empty stat block)").classes("text-gray-500 italic p-4")
+            elif view_state["phb_style"]:
+                cls = "phb phb-cols-2" if view_state["columns"] == 2 else "phb"
+                render_markdown(body, classes=f"w-full px-2 py-1 {cls}")
+            else:
+                render_markdown(body, classes="w-full px-4 py-3 text-gray-200")
+
+    with ui.column().classes("page-content"):
+        _viewer()
+
+    async def _load_one():
+        async with service_session() as session:
+            try:
+                row = await get_creature(session, creature_id, user)
+                owners = await get_owner_username_map(session, [row])
+            except CreatureServiceError as exc:
+                view_state["error"] = exc.message
+                _viewer.refresh()
+                return
+        is_sra2_body = "wound threshold" in (row.body_md or "").lower()
+        view_state["creature"] = {
+            "id": row.id,
+            "owner_id": row.owner_id,
+            "name": row.name,
+            "body_md": row.body_md,
+            "creature_type": row.creature_type,
+            "size": row.size,
+            "challenge_rating": row.challenge_rating,
+            "habitat": row.habitat,
+            "is_public": row.is_public,
+            "columns": row.columns,
+        }
+        view_state["owner_label"] = "me" if row.owner_id == user.id else (owners.get(row.owner_id) or "another player")
+        view_state["columns"] = row.columns or 1
+        # Shadowrun stat blocks look sharper in dark mode by default; 5e/A5e default to PHB parchment.
+        view_state["phb_style"] = not is_sra2_body
+        _viewer.refresh()
+
+    defer_load(_load_one)

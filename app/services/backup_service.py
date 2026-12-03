@@ -33,6 +33,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import char_sheet as global_models
 from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
+from app.models.combat import CombatEncounter
 from app.models.creature import Creature
 from app.models.user import User
 from app.rule_systems import SheetStyle
@@ -47,12 +48,11 @@ from app.user_roles import UserRole
 LOCKED_PASSWORD_SENTINEL = "!LOCKED-PASSWORD-RESET-REQUIRED!"
 
 
-# v2 added the `character_allies` and `character_notes` buckets at envelope
-# level. v3 added the `creatures` bucket. Older backups still load — missing
-# keys default to empty lists, so nothing is destroyed by restoring an older
-# artifact. Restore compatibility is gated on `alembic_revision`, not this
-# number, so no restore-side version check keys off it.
-BACKUP_VERSION = 3
+# v2 added `character_allies`/`character_notes`. v3 added `creatures`. v4 added
+# `combat_encounters`. Older backups still load — missing keys default to empty
+# lists, so nothing is destroyed by restoring an older artifact. Restore
+# compatibility is gated on `alembic_revision`, not this number.
+BACKUP_VERSION = 4
 
 # Per-character relational addons. These tables have ON DELETE CASCADE on
 # their FK to `characters`, so REPLACE-mode restore wipes them implicitly
@@ -106,6 +106,8 @@ class BackupEnvelope(BaseModel):
     # User-owned creature catalog rows (added in BACKUP_VERSION 3). Defaulted
     # to [] so pre-v3 envelopes parse cleanly with an empty creature bucket.
     creatures: list[dict] = []
+    # User-owned combat tracker encounters (added in BACKUP_VERSION 4).
+    combat_encounters: list[dict] = []
     # False when exported via Admin UI with "Exclude password hashes" enabled.
     includes_passwords: bool = True
 
@@ -125,6 +127,8 @@ class RestoreReport(BaseModel):
     character_addons_updated: int = 0
     creatures_inserted: int = 0
     creatures_updated: int = 0
+    combat_encounters_inserted: int = 0
+    combat_encounters_updated: int = 0
 
 
 def _model_columns(model: type) -> list[str]:
@@ -220,6 +224,10 @@ async def create_backup(
     creature_rows = (await session.execute(select(Creature))).scalars().all()
     creatures = [_row_to_dict(r, creature_cols) for r in creature_rows]
 
+    combat_cols = _model_columns(CombatEncounter)
+    combat_rows = (await session.execute(select(CombatEncounter))).scalars().all()
+    combat_encounters = [_row_to_dict(r, combat_cols) for r in combat_rows]
+
     return BackupEnvelope(
         backup_version=BACKUP_VERSION,
         exported_at=datetime.now(timezone.utc).isoformat(),
@@ -230,6 +238,7 @@ async def create_backup(
         user_globals=user_globals,
         character_addons=character_addons,
         creatures=creatures,
+        combat_encounters=combat_encounters,
         includes_passwords=include_passwords,
     )
 
@@ -343,9 +352,10 @@ async def restore_backup(
             for _, model in reversed(USER_GLOBAL_MODELS):
                 await session.execute(delete(model).where(model.owner_id.isnot(None)))
             await session.execute(delete(CharacterRecord))
-            # Creatures reference only `users`; delete them before users so the
-            # FK holds without relying on cascade (portable across backends).
+            # Creatures & combat encounters reference only `users`; delete them
+            # before users so FKs hold portably across backends.
             await session.execute(delete(Creature))
+            await session.execute(delete(CombatEncounter))
             await session.execute(delete(User))
             await session.flush()
 
@@ -374,6 +384,14 @@ async def restore_backup(
                 report.creatures_inserted += 1
             else:
                 report.creatures_updated += 1
+        await session.flush()
+
+        for raw in envelope.combat_encounters:
+            inserted = await _upsert(session, CombatEncounter, _prepare_global_row(raw))
+            if inserted:
+                report.combat_encounters_inserted += 1
+            else:
+                report.combat_encounters_updated += 1
         await session.flush()
 
         for table_name, model in USER_GLOBAL_MODELS:

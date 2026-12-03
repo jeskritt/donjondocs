@@ -170,7 +170,7 @@ async def test_backup_round_trip(
     assert not any(row["name"] == "Longsword" for row in backed_items)
 
     # Sanity: addon buckets present and populated.
-    assert envelope.backup_version == 3
+    assert envelope.backup_version == 4
     assert len(envelope.character_addons["character_allies"]) == 1
     assert len(envelope.character_addons["character_notes"]) == 1
 

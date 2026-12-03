@@ -52,10 +52,11 @@ def build_sidebar():
         if not collapsed:
             ui.label("Navigation").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")
 
-        # Main nav. Order matters — Creatures sits under Characters per spec.
+        # Main nav. Order matters — Creatures & Combat Tracker sit under Characters.
         _nav_item("Dashboard", "/", "dashboard", collapsed)
         _nav_item("Characters", "/characters", "groups", collapsed)
         _nav_item("Creatures", "/creatures", "pets", collapsed)
+        _nav_item("Combat Tracker", "/combat", "sports_martial_arts", collapsed)
         _nav_item("New Character", "/sheet/new", "post_add", collapsed)
         _nav_item("Profile", "/profile", "person", collapsed)
 
