@@ -157,6 +157,8 @@ async def _backup(args):
         f"[OK] wrote {output} "
         f"({len(envelope.users)} users, {len(envelope.characters)} characters, "
         f"{len(envelope.creatures)} creatures, "
+        f"{len(envelope.combat_encounter_groups)} adventures, "
+        f"{len(envelope.combat_encounters)} encounters, "
         f"{custom_globals} custom globals, {addons} character addons)"
     )
     if include_passwords:
@@ -184,8 +186,8 @@ async def _restore(args):
     mode = RestoreMode(args.mode)
     if mode == RestoreMode.REPLACE and not args.dry_run and not args.yes:
         confirm = input(
-            "REPLACE mode wipes all users, characters, creatures, and custom "
-            "global rows. Type 'yes' to continue: "
+            "REPLACE mode wipes all users, characters, creatures, combat adventures/encounters, "
+            "and custom global rows. Type 'yes' to continue: "
         ).strip().lower()
         if confirm != "yes":
             print("[ERROR] Aborted.", file=sys.stderr)
@@ -207,6 +209,8 @@ async def _restore(args):
         f"users(+{report.users_inserted}/~{report.users_updated}) "
         f"characters(+{report.characters_inserted}/~{report.characters_updated}) "
         f"creatures(+{report.creatures_inserted}/~{report.creatures_updated}) "
+        f"adventures(+{report.combat_encounter_groups_inserted}/~{report.combat_encounter_groups_updated}) "
+        f"encounters(+{report.combat_encounters_inserted}/~{report.combat_encounters_updated}) "
         f"user_globals(+{report.user_globals_inserted}/~{report.user_globals_updated}) "
         f"addons(+{report.character_addons_inserted}/~{report.character_addons_updated})"
     )
