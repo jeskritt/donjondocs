@@ -79,6 +79,7 @@ def render_setup_view(
     user,
     get_state: Callable[[], CombatEncounterState],
     save_state: SaveStateFn,
+    on_import_keeps: Callable[[], None] | None = None,
 ) -> None:
     """Render the Setup Mode workspace (add combatants, create groups, drag-to-group, roll init)."""
     state = get_state()
@@ -246,6 +247,15 @@ def render_setup_view(
                     on_click=lambda: _open_group_dialog(None),
                     color=None,
                 ).props("outline dense").classes("text-cyan-300")
+                if on_import_keeps is not None:
+                    ui.button(
+                        "Import Keeps",
+                        icon="group_add",
+                        on_click=on_import_keeps,
+                        color=None,
+                    ).props("outline dense").classes("text-amber-300").tooltip(
+                        "Import Keep PCs / party NPCs from another saved encounter"
+                    )
 
             with ui.row().classes("items-center gap-1.5 flex-wrap"):
                 ui.button(

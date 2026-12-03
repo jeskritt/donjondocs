@@ -33,7 +33,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import char_sheet as global_models
 from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
-from app.models.combat import CombatEncounter
+from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.models.creature import Creature
 from app.models.user import User
 from app.rule_systems import SheetStyle
@@ -49,10 +49,11 @@ LOCKED_PASSWORD_SENTINEL = "!LOCKED-PASSWORD-RESET-REQUIRED!"
 
 
 # v2 added `character_allies`/`character_notes`. v3 added `creatures`. v4 added
-# `combat_encounters`. Older backups still load — missing keys default to empty
-# lists, so nothing is destroyed by restoring an older artifact. Restore
-# compatibility is gated on `alembic_revision`, not this number.
-BACKUP_VERSION = 4
+# `combat_encounters`. v5 added `combat_encounter_groups`. Older backups still
+# load — missing keys default to empty lists, so nothing is destroyed by
+# restoring an older artifact. Restore compatibility is gated on
+# `alembic_revision`, not this number.
+BACKUP_VERSION = 5
 
 # Per-character relational addons. These tables have ON DELETE CASCADE on
 # their FK to `characters`, so REPLACE-mode restore wipes them implicitly
@@ -106,6 +107,8 @@ class BackupEnvelope(BaseModel):
     # User-owned creature catalog rows (added in BACKUP_VERSION 3). Defaulted
     # to [] so pre-v3 envelopes parse cleanly with an empty creature bucket.
     creatures: list[dict] = []
+    # User-owned combat encounter adventure groups (added in BACKUP_VERSION 5).
+    combat_encounter_groups: list[dict] = []
     # User-owned combat tracker encounters (added in BACKUP_VERSION 4).
     combat_encounters: list[dict] = []
     # False when exported via Admin UI with "Exclude password hashes" enabled.
@@ -127,6 +130,8 @@ class RestoreReport(BaseModel):
     character_addons_updated: int = 0
     creatures_inserted: int = 0
     creatures_updated: int = 0
+    combat_encounter_groups_inserted: int = 0
+    combat_encounter_groups_updated: int = 0
     combat_encounters_inserted: int = 0
     combat_encounters_updated: int = 0
 
@@ -224,6 +229,10 @@ async def create_backup(
     creature_rows = (await session.execute(select(Creature))).scalars().all()
     creatures = [_row_to_dict(r, creature_cols) for r in creature_rows]
 
+    combat_group_cols = _model_columns(CombatEncounterGroup)
+    combat_group_rows = (await session.execute(select(CombatEncounterGroup))).scalars().all()
+    combat_encounter_groups = [_row_to_dict(g, combat_group_cols) for g in combat_group_rows]
+
     combat_cols = _model_columns(CombatEncounter)
     combat_rows = (await session.execute(select(CombatEncounter))).scalars().all()
     combat_encounters = [_row_to_dict(r, combat_cols) for r in combat_rows]
@@ -238,6 +247,7 @@ async def create_backup(
         user_globals=user_globals,
         character_addons=character_addons,
         creatures=creatures,
+        combat_encounter_groups=combat_encounter_groups,
         combat_encounters=combat_encounters,
         includes_passwords=include_passwords,
     )
@@ -352,10 +362,11 @@ async def restore_backup(
             for _, model in reversed(USER_GLOBAL_MODELS):
                 await session.execute(delete(model).where(model.owner_id.isnot(None)))
             await session.execute(delete(CharacterRecord))
-            # Creatures & combat encounters reference only `users`; delete them
-            # before users so FKs hold portably across backends.
+            # Creatures & combat encounters reference users/groups; delete
+            # encounters before encounter groups before users so FKs hold portably.
             await session.execute(delete(Creature))
             await session.execute(delete(CombatEncounter))
+            await session.execute(delete(CombatEncounterGroup))
             await session.execute(delete(User))
             await session.flush()
 
@@ -384,6 +395,14 @@ async def restore_backup(
                 report.creatures_inserted += 1
             else:
                 report.creatures_updated += 1
+        await session.flush()
+
+        for raw in envelope.combat_encounter_groups:
+            inserted = await _upsert(session, CombatEncounterGroup, _prepare_global_row(raw))
+            if inserted:
+                report.combat_encounter_groups_inserted += 1
+            else:
+                report.combat_encounter_groups_updated += 1
         await session.flush()
 
         for raw in envelope.combat_encounters:

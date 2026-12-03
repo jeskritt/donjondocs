@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.database import Base
-from app.models.combat import CombatEncounter
+from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.models.user import User
 from app.rule_systems import SheetStyle
 from app.schemas.combat import (
@@ -18,6 +18,8 @@ from app.schemas.combat import (
     CombatEncounterState,
     Combatant,
     EncounterCreate,
+    EncounterGroupCreate,
+    EncounterGroupUpdate,
     EncounterUpdate,
     InitiativeGroup,
     Sra2CombatWounds,
@@ -40,16 +42,26 @@ from app.services.combat_engine import (
     roll_initiatives,
     sra2_wound_penalty,
 )
+from app.services.combat_io import parse_combat_import
 from app.services.combat_parser import parse_combat_stats
 from app.services.combat_service import (
     CombatServiceError,
     create_encounter,
+    create_encounter_group,
     delete_encounter,
+    delete_encounter_group,
     duplicate_encounter,
     ensure_default_encounter,
+    export_adventure_pack,
+    export_encounter,
     get_encounter,
+    get_encounter_group,
+    import_combat_payload,
+    list_encounter_groups,
     list_encounters,
+    move_and_reorder_encounters,
     update_encounter,
+    update_encounter_group,
 )
 from app.user_context import UserContext
 from app.user_roles import UserRole
@@ -366,6 +378,25 @@ def test_play_mode_reorder_four_way_tie_delay_and_ready():
     assert all(grp.tie_breaker == 0 for grp in rerolled.init_groups)
 
 
+def test_example_hound_master_adventure_pack_validates():
+    import json
+
+    pack_path = Path(__file__).resolve().parent.parent / "examples" / "Hound_Master_Ambush.adventure.json"
+    envelope = json.loads(pack_path.read_text(encoding="utf-8"))
+    kind, group_name, entries = parse_combat_import(envelope)
+    assert kind == "adventure_pack"
+    assert group_name == "Woodland Patrol (Example)"
+    assert len(entries) == 2
+    ambush_name, _style, ambush_state = entries[0]
+    assert "2 Hound Masters + 4 Wolves" in ambush_name
+    assert len(ambush_state.init_groups) == 2
+    # 2 Keep PCs + 2 Hound Masters + 4 Wolves + 1 Hidden Wave 2 Dire Wolf = 9 combatants.
+    assert len(ambush_state.combatants) == 9
+    assert sum(1 for c in ambush_state.combatants if c.keep) == 2
+    assert sum(1 for c in ambush_state.combatants if not c.visible) == 1
+    assert sum(1 for c in ambush_state.combatants if c.name == "Wolf") == 4
+
+
 def test_system_aware_conditions_lists():
     assert "Rattled" in conditions_for_style(SheetStyle.A5E)
     assert "Rattled" not in conditions_for_style(SheetStyle.DND5E)
@@ -439,10 +470,40 @@ async def test_combat_service_crud_rbac_and_backup_v4(db_session):
     assert [c.name for c in party_st.combatants] == ["Paladin"]
     assert len(await list_encounters(db_session, gm_ctx)) == 2
 
-    # Backup v4 round-trip into a fresh DB engine.
+    # Backup v5 round-trip (including Adventure Groups + Encounters) into a fresh DB engine.
+    adv = await create_encounter_group(db_session, gm_ctx, EncounterGroupCreate(name="Death House"))
+    await update_encounter(db_session, updated.id, gm_ctx, EncounterUpdate(group_id=adv.id))
+    await update_encounter_group(db_session, adv.id, gm_ctx, EncounterGroupUpdate(name="Curse of Strahd"))
+    assert (await get_encounter_group(db_session, adv.id, gm_ctx)).name == "Curse of Strahd"
+    with pytest.raises(CombatServiceError) as grp_err:
+        await get_encounter_group(db_session, adv.id, other_ctx)
+    assert grp_err.value.status_code == 403
+
+    # Export single encounter & Adventure Pack, then re-import for another GM cleanly.
+    single_export = await export_encounter(db_session, updated.id, gm_ctx)
+    assert single_export["kind"] == "encounter"
+    pack_export = await export_adventure_pack(db_session, adv.id, gm_ctx)
+    assert pack_export["kind"] == "adventure_pack"
+    assert pack_export["group_name"] == "Curse of Strahd"
+    assert len(pack_export["encounters"]) == 1
+
+    imp_grp, imp_rows = await import_combat_payload(db_session, other_ctx, pack_export)
+    assert imp_grp is not None and imp_grp.name == "Curse of Strahd"
+    assert len(imp_rows) == 1 and imp_rows[0].group_id == imp_grp.id
+
+    # Move & reorder encounters between groups and Ungrouped.
+    second_enc = await create_encounter(
+        db_session, gm_ctx, EncounterCreate(name="Cellar", group_id=adv.id)
+    )
+    await move_and_reorder_encounters(db_session, gm_ctx, second_enc.id, adv.id, [second_enc.id, updated.id])
+    gm_encs = await list_encounters(db_session, gm_ctx)
+    adv_encs = [e for e in gm_encs if e.group_id == adv.id]
+    assert [e.id for e in adv_encs] == [second_enc.id, updated.id]
+
     envelope = await create_backup(db_session)
-    assert envelope.backup_version == BACKUP_VERSION == 4
-    assert len(envelope.combat_encounters) == 2
+    assert envelope.backup_version == BACKUP_VERSION == 5
+    assert len(envelope.combat_encounter_groups) == 2
+    assert len(envelope.combat_encounters) == 4
 
     target_engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     async with target_engine.begin() as conn:
@@ -451,12 +512,22 @@ async def test_combat_service_crud_rbac_and_backup_v4(db_session):
     try:
         async with factory() as target_db:
             report = await restore_backup(target_db, envelope, mode=RestoreMode.MERGE)
-            assert report.combat_encounters_inserted == 2
+            assert report.combat_encounter_groups_inserted == 2
+            assert report.combat_encounters_inserted == 4
+            restored_grp = await target_db.get(CombatEncounterGroup, adv.id)
+            assert restored_grp is not None and restored_grp.name == "Curse of Strahd"
             restored = await target_db.get(CombatEncounter, updated.id)
             assert restored is not None
             assert restored.name == "Bridge Fight"
+            assert restored.group_id == adv.id
     finally:
         await target_engine.dispose()
 
+    # Delete group without cascade -> ungroups encounters safely.
+    await delete_encounter_group(db_session, adv.id, gm_ctx, delete_encounters=False)
+    assert len(await list_encounter_groups(db_session, gm_ctx)) == 0
+    assert (await get_encounter(db_session, updated.id, gm_ctx)).group_id is None
+
     await delete_encounter(db_session, party_enc.id, gm_ctx)
+    await delete_encounter(db_session, second_enc.id, gm_ctx)
     assert len(await list_encounters(db_session, gm_ctx)) == 1
