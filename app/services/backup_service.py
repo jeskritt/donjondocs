@@ -37,6 +37,7 @@ from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.models.creature import Creature
 from app.models.user import User
 from app.rule_systems import SheetStyle
+from app.schemas.combat import CombatEncounterState
 from app.schemas.registry import parse_character
 from app.services.character_io import EXPORT_VERSION, migrate_character_data
 from app.user_roles import UserRole
@@ -349,6 +350,24 @@ async def restore_backup(
             ) from e
         prepared_chars.append(prepped)
 
+    # Pre-validate every combat encounter's `state_data` before any writes so
+    # a corrupt encounter JSON aborts cleanly with zero partial writes.
+    prepared_encounters: list[dict] = []
+    for idx, raw in enumerate(envelope.combat_encounters):
+        try:
+            prepped_enc = _prepare_global_row(raw)
+            raw_state = prepped_enc.get("state_data")
+            if not isinstance(raw_state, dict):
+                raise ValueError("state_data must be a JSON object")
+            validated = CombatEncounterState.model_validate(raw_state)
+            prepped_enc["state_data"] = validated.model_dump(mode="json")
+        except Exception as e:
+            raise BackupServiceError(
+                f"Invalid combat encounter state_data at combat_encounters[{idx}] "
+                f"(id={raw.get('id')!r}, name={raw.get('name')!r}): {e}"
+            ) from e
+        prepared_encounters.append(prepped_enc)
+
     report = RestoreReport(mode=mode, dry_run=dry_run)
 
     try:
@@ -405,8 +424,8 @@ async def restore_backup(
                 report.combat_encounter_groups_updated += 1
         await session.flush()
 
-        for raw in envelope.combat_encounters:
-            inserted = await _upsert(session, CombatEncounter, _prepare_global_row(raw))
+        for prepped_enc in prepared_encounters:
+            inserted = await _upsert(session, CombatEncounter, prepped_enc)
             if inserted:
                 report.combat_encounters_inserted += 1
             else:

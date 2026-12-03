@@ -192,15 +192,20 @@ async def create_verified_admin_backup(
         "users": len(envelope.users),
         "characters": len(envelope.characters),
         "creatures": len(envelope.creatures),
+        "combat_encounter_groups": len(envelope.combat_encounter_groups),
+        "combat_encounters": len(envelope.combat_encounters),
         "custom_globals": sum(len(v) for v in envelope.user_globals.values()),
         "addons": sum(len(v) for v in envelope.character_addons.values()),
     }
     logger.warning(
-        "Admin DB backup downloaded by %s (include_passwords=%s, users=%d, characters=%d, creatures=%d)",
+        "Admin DB backup downloaded by %s (include_passwords=%s, users=%d, characters=%d, "
+        "creatures=%d, adventures=%d, encounters=%d)",
         current_user.username,
         include_passwords,
         summary["users"],
         summary["characters"],
         summary["creatures"],
+        summary["combat_encounter_groups"],
+        summary["combat_encounters"],
     )
     return filename, payload, summary

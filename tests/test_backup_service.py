@@ -396,3 +396,59 @@ async def test_restore_rejects_invalid_character_data(
         chars = (await verify.execute(select(CharacterRecord))).scalars().all()
     assert users == []
     assert chars == []
+
+
+@pytest.mark.asyncio
+async def test_restore_rejects_invalid_combat_encounter_state(
+    db_session, target_engine, seed_user,
+):
+    """A corrupt combat encounter state_data blob aborts restore with zero partial writes."""
+    from app.models.combat import CombatEncounter
+    from app.schemas.combat import EncounterCreate
+    from app.services.combat_service import create_encounter
+    from app.user_context import UserContext
+
+    await create_encounter(
+        db_session,
+        UserContext.from_user(seed_user),
+        EncounterCreate(name="Ambush"),
+    )
+    envelope = await create_backup(db_session)
+    assert len(envelope.combat_encounters) == 1
+    envelope.combat_encounters[0]["state_data"] = {"mode": "not-a-valid-mode", "round": -5}
+
+    factory = async_sessionmaker(target_engine, class_=AsyncSession, expire_on_commit=False)
+    async with factory() as target:
+        with pytest.raises(BackupServiceError, match="Invalid combat encounter state_data"):
+            await restore_backup(target, envelope, mode=RestoreMode.MERGE)
+
+    async with factory() as verify:
+        users = (await verify.execute(select(User))).scalars().all()
+        encounters = (await verify.execute(select(CombatEncounter))).scalars().all()
+    assert users == []
+    assert encounters == []
+
+
+@pytest.mark.asyncio
+async def test_pre_v5_backup_envelope_loads_with_empty_combat(
+    db_session, target_engine, seed_user,
+):
+    """A v3/v4 backup envelope lacking combat buckets still restores cleanly."""
+    from app.services.backup_service import BackupEnvelope
+
+    await db_session.commit()
+    full = await create_backup(db_session)
+    raw = full.model_dump()
+    raw["backup_version"] = 3
+    raw.pop("combat_encounter_groups", None)
+    raw.pop("combat_encounters", None)
+    envelope = BackupEnvelope.model_validate(raw)
+    assert envelope.combat_encounter_groups == []
+    assert envelope.combat_encounters == []
+
+    factory = async_sessionmaker(target_engine, class_=AsyncSession, expire_on_commit=False)
+    async with factory() as target:
+        report = await restore_backup(target, envelope, mode=RestoreMode.MERGE)
+        assert report.users_inserted == 1
+        assert report.combat_encounter_groups_inserted == 0
+        assert report.combat_encounters_inserted == 0

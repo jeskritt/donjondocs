@@ -423,8 +423,9 @@ async def admin_users_page():
                     with ui.dialog().props("persistent") as dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
                         ui.label("Download Database Backup").classes("text-lg font-bold text-white mb-1")
                         ui.label(
-                            "Exports all users, characters, allies, notes, creatures, and custom global items as JSON. "
-                            "Re-enter your admin password to authorize this download (max 2/hour; restore remains CLI-only)."
+                            "Exports all users, characters, allies, notes, creatures, combat adventures & encounters, "
+                            "and custom global items as JSON. Re-enter your admin password to authorize this download "
+                            "(max 2/hour; restore remains CLI-only)."
                         ).classes("text-xs text-gray-300 mb-3")
                         pw_in = ui.input(label="Confirm Admin Password", password=True).props("outlined dark dense").classes("w-full")
                         exclude_pw = ui.checkbox(
@@ -478,7 +479,8 @@ async def admin_users_page():
                                 ui.download(payload, filename=filename)
                                 notify_success(
                                     f"Backup ready ({summary['users']} users, {summary['characters']} chars, "
-                                    f"{summary['creatures']} creatures)."
+                                    f"{summary['creatures']} creatures, {summary['combat_encounter_groups']} adventures, "
+                                    f"{summary['combat_encounters']} encounters)."
                                 )
                                 dlg.close()
 

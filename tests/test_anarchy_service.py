@@ -215,6 +215,8 @@ async def test_admin_service_reseed_stats_and_verified_backup_guardrails(
     assert "nopasswords" in fn1
     assert b"hashed_password" not in payload1
     assert summary1["users"] >= 2
+    assert "combat_encounter_groups" in summary1
+    assert "combat_encounters" in summary1
 
     fn2, payload2, _ = await create_verified_admin_backup(
         db_session, admin_ctx, "TestPass123!", include_passwords=True
