@@ -13,10 +13,9 @@ Interactions:
 
 from __future__ import annotations
 
-import asyncio
 import json
 
-from nicegui import ui
+from nicegui import context as nicegui_context, ui
 
 from app.rule_systems import SheetStyle
 from app.schemas.combat import CombatEncounterState, EncounterUpdate
@@ -33,6 +32,7 @@ from app.services.combat_service import (
     list_encounter_groups,
     list_encounters,
     move_and_reorder_encounters,
+    save_encounter_state_fast,
     update_encounter,
 )
 from app.services.creature_parser import parse_stat_block
@@ -40,6 +40,13 @@ from app.services.creature_service import create_creature
 from app.services.session import service_session
 from app.ui.async_helpers import defer_load
 from app.ui.auth import current_user_context
+from app.ui.debounced_saver import (
+    DebouncedSaver,
+    SaveStatus,
+    build_save_status_pill,
+    flush_pending_prefix,
+    flush_pending_saver,
+)
 from app.ui.components.combat.landing_dialogs import (
     open_adventure_group_dialog,
     open_delete_adventure_dialog,
@@ -111,6 +118,7 @@ async def combat_landing_page():
     }
 
     async def _reload() -> None:
+        await flush_pending_prefix("combat:")
         async with service_session() as session:
             grp_rows = await list_encounter_groups(session, user)
             enc_rows = await list_encounters(session, user)
@@ -509,14 +517,38 @@ async def combat_workspace_page(encounter_id: str):
         enc = page_state["encounter"]
         return enc["state"] if enc else CombatEncounterState()
 
+    status_updater_ref: dict = {"fn": None}
+
+    def _on_save_status(status: SaveStatus, error: str | None) -> None:
+        fn = status_updater_ref.get("fn")
+        if callable(fn):
+            fn(status, error)
+        if status == "error" and error:
+            notify_error(error)
+
+    async def _persist_combat_state(payload: CombatEncounterState) -> None:
+        async with service_session() as session:
+            await save_encounter_state_fast(session, encounter_id, user, payload)
+
+    saver = DebouncedSaver(
+        key=f"combat:{encounter_id}",
+        persist_fn=_persist_combat_state,
+        debounce_seconds=0.4,
+        max_wait_seconds=2.0,
+        on_status=_on_save_status,
+    )
+    saver.attach_client(nicegui_context.client)
+
     async def _reload() -> None:
+        await flush_pending_saver(f"combat:{encounter_id}")
         async with service_session() as session:
             try:
                 row = await get_encounter(session, encounter_id, user)
             except CombatServiceError as exc:
                 page_state["error"] = exc.message
                 page_state["loaded"] = True
-                _workspace.refresh()
+                _header.refresh()
+                _workspace_body.refresh()
                 return
             grp_rows = await list_encounter_groups(session, user)
             all_rows = await list_encounters(session, user)
@@ -530,33 +562,21 @@ async def combat_workspace_page(encounter_id: str):
         page_state["all_encounters"] = [_enc_to_meta(e) for e in all_rows]
         page_state["error"] = None
         page_state["loaded"] = True
-        _workspace.refresh()
-
-    save_lock = asyncio.Lock()
+        _header.refresh()
+        _workspace_body.refresh()
 
     async def _save_state(new_state: CombatEncounterState) -> None:
         enc = page_state["encounter"]
         if enc is None:
             return
-        # Optimistically update in-memory state so rapid clicks (conditions, wounds, duration steppers)
-        # never read stale state, while serializing DB writes via `save_lock`.
+        # Optimistic instant UI paint (~0 ms DB wait) + coalesced background single-query UPDATE.
         enc["state"] = new_state
-        async with save_lock:
-            latest_state = enc["state"]
-            async with service_session() as session:
-                try:
-                    updated = await update_encounter(
-                        session,
-                        encounter_id,
-                        user,
-                        EncounterUpdate(state_data=latest_state),
-                    )
-                except CombatServiceError as exc:
-                    notify_error(exc.message)
-                    return
-            if enc["state"] is latest_state:
-                enc["state"] = CombatEncounterState.model_validate(updated.state_data or {})
-                _workspace.refresh()
+        _workspace_body.refresh()
+        saver.schedule(new_state)
+
+    async def _go_back_to_encounters() -> None:
+        await saver.flush_now()
+        ui.navigate.to("/combat")
 
     async def _set_mode(new_mode: str) -> None:
         cur = _get_state()
@@ -568,6 +588,9 @@ async def combat_workspace_page(encounter_id: str):
         enc = page_state["encounter"]
         if enc is None or enc["system_style"] == new_style:
             return
+        enc["system_style"] = new_style
+        _workspace_body.refresh()
+        await saver.flush_now()
         async with service_session() as session:
             try:
                 updated = await update_encounter(
@@ -580,9 +603,9 @@ async def combat_workspace_page(encounter_id: str):
                 notify_error(exc.message)
                 return
         enc["system_style"] = updated.system_style
-        _workspace.refresh()
 
     async def _duplicate_full() -> None:
+        await saver.flush_now()
         async with service_session() as session:
             try:
                 created = await duplicate_encounter(session, encounter_id, user, keeps_only=False)
@@ -592,10 +615,24 @@ async def combat_workspace_page(encounter_id: str):
         notify_success(f"Duplicated as '{created.name}'")
         ui.navigate.to(f"/combat/{created.id}")
 
+    async def _open_copy_keeps() -> None:
+        enc = page_state["encounter"]
+        if enc is None:
+            return
+        await saver.flush_now()
+        open_new_encounter_dialog(
+            user,
+            page_state["groups"],
+            page_state["all_encounters"],
+            lambda _new_id: _reload(),
+            seed_keeps_from=enc,
+        )
+
     async def _export_this() -> None:
         enc = page_state["encounter"]
         if enc is None:
             return
+        await saver.flush_now()
         async with service_session() as session:
             try:
                 data = await export_encounter(session, encounter_id, user)
@@ -647,34 +684,20 @@ async def combat_workspace_page(encounter_id: str):
         dlg.open()
 
     @ui.refreshable
-    def _workspace():
-        if not page_state["loaded"]:
-            with ui.row().classes("w-full justify-center py-12"):
-                ui.spinner("dots", size="lg", color="indigo")
-            return
-
-        if page_state["error"] or page_state["encounter"] is None:
-            with ui.card().classes("w-full max-w-lg mx-auto p-6 text-center mt-8"):
-                ui.icon("error_outline", size="lg").classes("text-red-400 mx-auto mb-2")
-                ui.label(page_state["error"] or "Encounter not found.").classes("text-slate-200")
-                ui.button(
-                    "Back to Encounters",
-                    icon="arrow_back",
-                    on_click=lambda: ui.navigate.to("/combat"),
-                ).props("flat color=primary").classes("mt-3")
-            return
-
+    def _header():
         enc = page_state["encounter"]
+        if not page_state["loaded"] or page_state["error"] or enc is None:
+            return
         cur_state: CombatEncounterState = enc["state"]
         ui.page_title(f"{enc['name']} — Combat Tracker")
 
-        # --- Decluttered Encounter Workspace Header ---
+        # --- Static Encounter Workspace Header (not rebuilt on combat edits) ---
         with ui.row().classes("w-full items-center justify-between flex-wrap gap-3 mb-3"):
             with ui.row().classes("items-center gap-2 flex-wrap"):
                 ui.button(
                     "Encounters",
                     icon="arrow_back",
-                    on_click=lambda: ui.navigate.to("/combat"),
+                    on_click=_go_back_to_encounters,
                     color=None,
                 ).props("flat dense no-caps").classes("text-slate-300 text-xs")
                 ui.label(enc["name"]).classes("text-2xl font-bold text-slate-200")
@@ -685,6 +708,9 @@ async def combat_workspace_page(encounter_id: str):
                     on_click=lambda: open_rename_encounter_dialog(user, enc, _reload),
                     color=None,
                 ).props("flat round dense size=xs").classes("text-slate-400").tooltip("Rename encounter")
+                status_updater_ref["fn"] = build_save_status_pill(saver.flush_now)
+                if saver.status != "idle":
+                    status_updater_ref["fn"](saver.status, saver._last_error)
 
             with ui.row().classes("items-center gap-2 flex-wrap"):
                 ui.select(
@@ -707,16 +733,31 @@ async def combat_workspace_page(encounter_id: str):
                     with ui.menu().classes("bg-slate-900 border border-slate-700 text-white"):
                         ui.menu_item(
                             "Copy Keeps Only → New Encounter",
-                            on_click=lambda: open_new_encounter_dialog(
-                                user,
-                                page_state["groups"],
-                                page_state["all_encounters"],
-                                lambda _new_id: _reload(),
-                                seed_keeps_from=enc,
-                            ),
+                            on_click=_open_copy_keeps,
                         ).props("dense")
                         ui.menu_item("Duplicate Full Encounter", on_click=_duplicate_full).props("dense")
                         ui.menu_item("Export (.json)", on_click=_export_this).props("dense")
+
+    @ui.refreshable
+    def _workspace_body():
+        if not page_state["loaded"]:
+            with ui.row().classes("w-full justify-center py-12"):
+                ui.spinner("dots", size="lg", color="indigo")
+            return
+
+        if page_state["error"] or page_state["encounter"] is None:
+            with ui.card().classes("w-full max-w-lg mx-auto p-6 text-center mt-8"):
+                ui.icon("error_outline", size="lg").classes("text-red-400 mx-auto mb-2")
+                ui.label(page_state["error"] or "Encounter not found.").classes("text-slate-200")
+                ui.button(
+                    "Back to Encounters",
+                    icon="arrow_back",
+                    on_click=lambda: ui.navigate.to("/combat"),
+                ).props("flat color=primary").classes("mt-3")
+            return
+
+        enc = page_state["encounter"]
+        cur_state: CombatEncounterState = enc["state"]
 
         if cur_state.mode == "setup":
             render_setup_view(
@@ -735,11 +776,12 @@ async def combat_workspace_page(encounter_id: str):
                 ui_state=page_state,
                 get_state=_get_state,
                 save_state=_save_state,
-                refresh_view=_workspace.refresh,
+                refresh_view=_workspace_body.refresh,
             )
 
     with ui.column().classes("page-content"):
-        _workspace()
+        _header()
+        _workspace_body()
 
     defer_load(_reload)
 
@@ -850,6 +892,7 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
                 render_markdown(c.stat_block_md or "*No stat block text stored.*")
 
     async def _load():
+        await flush_pending_saver(f"combat:{encounter_id}")
         async with service_session() as session:
             try:
                 enc = await get_encounter(session, encounter_id, user)

@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from typing import Any, Sequence
 import uuid
 
-from sqlalchemy import select, func
+from sqlalchemy import select, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.character import CharacterRecord
@@ -283,6 +283,75 @@ async def update_character(session: AsyncSession, character_id: str, update_data
     await session.commit()
     await session.refresh(char)
     return char
+
+
+def merge_character_updates_local(
+    current_data: dict[str, Any],
+    style: SheetStyle,
+    owner_id: str,
+    update_data: dict[str, Any],
+) -> tuple[Any, str | None]:
+    """Pure in-memory merge + Pydantic validation for optimistic UI updates (non-class edits).
+
+    Returns `(parsed_character_schema, validated_name_or_none)`.
+    """
+    safe_updates = {k: v for k, v in update_data.items() if k not in _IMMUTABLE_UPDATE_KEYS}
+    new_name: str | None = None
+    if "name" in safe_updates:
+        raw_name = safe_updates["name"]
+        if not isinstance(raw_name, str) or not (1 <= len(raw_name.strip()) <= 100):
+            raise CharacterServiceError("Character name must be between 1 and 100 characters.", status_code=400)
+        new_name = raw_name.strip()
+        safe_updates["name"] = new_name
+
+    merged = dict(current_data)
+    merged.update(safe_updates)
+    merged["owner_id"] = str(owner_id)
+    merged["style"] = style.value
+    try:
+        parsed = parse_character(style, merged)
+    except Exception as exc:
+        raise CharacterServiceError(f"Invalid character update: {exc}", status_code=400) from exc
+    return parsed, new_name
+
+
+async def save_character_data_fast(
+    session: AsyncSession,
+    character_id: str,
+    current_user: UserContext,
+    *,
+    style: SheetStyle,
+    character_data: dict[str, Any],
+    name: str | None = None,
+) -> None:
+    """Single-query fast-path `UPDATE` for `character_data` (avoids SELECT + refresh round-trips)."""
+    try:
+        parsed = parse_character(style, character_data)
+    except Exception as exc:
+        raise CharacterServiceError(f"Invalid character update: {exc}", status_code=400) from exc
+
+    values: dict[str, Any] = {
+        "character_data": parsed.model_dump(mode="json"),
+        "updated_at": datetime.now(timezone.utc),
+    }
+    if name is not None:
+        clean_name = name.strip()
+        if not (1 <= len(clean_name) <= 100):
+            raise CharacterServiceError("Character name must be between 1 and 100 characters.", status_code=400)
+        values["name"] = clean_name
+
+    stmt = update(CharacterRecord).where(CharacterRecord.id == character_id)
+    if current_user.role != UserRole.ADMIN:
+        stmt = stmt.where(CharacterRecord.owner_id == current_user.id)
+    stmt = stmt.values(**values)
+
+    res = await session.execute(stmt)
+    if (res.rowcount or 0) == 0:
+        existing = await session.get(CharacterRecord, character_id)
+        if existing is None:
+            raise CharacterServiceError("Character not found.", status_code=404)
+        raise CharacterServiceError("You do not have permission to edit this character.", status_code=403)
+    await session.commit()
 
 
 async def update_character_identity(
