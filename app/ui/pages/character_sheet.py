@@ -1,7 +1,13 @@
-from nicegui import app, ui
+from nicegui import app, context as nicegui_context, ui
 
 from app.ui.auth import current_user_context
-from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_success
+from app.ui.debounced_saver import (
+    DebouncedSaver,
+    SaveStatus,
+    build_save_status_pill,
+    flush_pending_saver,
+)
+from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 from app.builders import get_builder
@@ -11,7 +17,9 @@ from app.services.session import service_session
 from app.services.character_service import (
     CharacterServiceError,
     get_character,
+    merge_character_updates_local,
     rest_character,
+    save_character_data_fast,
     update_character,
     update_character_identity,
 )
@@ -57,6 +65,9 @@ async def character_sheet_page(char_id: str):
     build_sidebar()
 
     user = current_user_context()
+
+    # Ensure any queued debounced edit from a prior tab / reload finishes before reading DB.
+    await flush_pending_saver(f"char:{char_id}")
 
     try:
         async with service_session() as session:
@@ -108,30 +119,86 @@ async def character_sheet_page(char_id: str):
     data_refresh_fns: list = []
     style_refresh_fns: list = []
 
-    async def _save(updates: dict):
+    status_updater_ref: dict = {"fn": None}
+    pending_name_ref: dict = {"name": None}
+
+    def _on_save_status(status: SaveStatus, error: str | None) -> None:
+        fn = status_updater_ref.get("fn")
+        if callable(fn):
+            fn(status, error)
+        if status == "error" and error:
+            notify_error(error)
+
+    async def _persist_char(payload: tuple[dict, str | None]) -> None:
+        char_data, new_name = payload
         async with service_session() as session:
-            rec = await update_character(session, char_id, updates, user)
-        new_schema = parse_character(rec.style, rec.character_data)
-        state["cs"] = new_schema
-        state["vd"] = get_builder(new_schema).build()
+            await save_character_data_fast(
+                session,
+                char_id,
+                user,
+                style=char_record.style,
+                character_data=char_data,
+                name=new_name,
+            )
+        if pending_name_ref["name"] == new_name:
+            pending_name_ref["name"] = None
+
+    saver = DebouncedSaver(
+        key=f"char:{char_id}",
+        persist_fn=_persist_char,
+        debounce_seconds=0.4,
+        max_wait_seconds=2.0,
+        on_status=_on_save_status,
+    )
+    saver.attach_client(nicegui_context.client)
+
+    def _refresh_data_cards() -> None:
         for fn in data_refresh_fns:
             try:
                 fn.refresh()
             except Exception:
                 pass
-        notify_success("Saved")
+
+    async def _save(updates: dict):
+        # Class changes on 5e-family sheets re-seed hit dice / saves / profs from GlobalClass in DB.
+        if "classes" in updates and not is_anarchy:
+            await saver.flush_now()
+            async with service_session() as session:
+                rec = await update_character(session, char_id, updates, user)
+            new_schema = parse_character(rec.style, rec.character_data)
+            state["cs"] = new_schema
+            state["vd"] = get_builder(new_schema).build()
+            _refresh_data_cards()
+            _on_save_status("saved", None)
+            return
+
+        # Fast optimistic path: validate & paint locally (~0 ms DB wait), coalesce DB write in background.
+        try:
+            new_schema, maybe_name = merge_character_updates_local(
+                state["cs"].model_dump(mode="json"),
+                char_record.style,
+                str(char_record.owner_id),
+                updates,
+            )
+        except CharacterServiceError as exc:
+            notify_error(exc.message)
+            return
+
+        if maybe_name is not None:
+            pending_name_ref["name"] = maybe_name
+        state["cs"] = new_schema
+        state["vd"] = get_builder(new_schema).build()
+        _refresh_data_cards()
+        saver.schedule((new_schema.model_dump(mode="json"), pending_name_ref["name"]))
 
     async def _apply_rest(kind: str, options: dict):
+        await saver.flush_now()
         async with service_session() as session:
             rec = await rest_character(session, char_id, kind, options, user)
         new_schema = parse_character(rec.style, rec.character_data)
         state["cs"] = new_schema
         state["vd"] = get_builder(new_schema).build()
-        for fn in data_refresh_fns:
-            try:
-                fn.refresh()
-            except Exception:
-                pass
+        _refresh_data_cards()
         label = {"new_run": "Edge reset for new run", "heal_all": "All wounds cleared"}.get(
             kind, f"{kind.title()} rest complete"
         )
@@ -210,6 +277,7 @@ async def character_sheet_page(char_id: str):
         )
         if form is None:
             return
+        await saver.flush_now()
         async with service_session() as session:
             rec = await update_character_identity(session, char_id, form, user)
         new_schema = parse_character(rec.style, rec.character_data)
@@ -302,11 +370,15 @@ async def character_sheet_page(char_id: str):
     # (which sits at top-[60px]). Tab content swaps via tab_panels — one URL,
     # no router. State["active_page"] mirrors the tab so a top-level _save
     # rerender doesn't snap users back to the Character tab.
-    with ui.tabs(value=state["active_page"]).classes("w-full sticky top-[140px] z-30 bg-[#1e1e2f] border-b border-gray-700") as page_tabs:
-        ui.tab(PAGE_CHARACTER)
-        ui.tab(PAGE_ALLIES)
-        ui.tab(PAGE_NOTES)
-    page_tabs.bind_value(state, "active_page")
+    with ui.row().classes(
+        "w-full sticky top-[140px] z-30 bg-[#1e1e2f] border-b border-gray-700 items-center justify-between pr-4"
+    ):
+        with ui.tabs(value=state["active_page"]).classes("bg-transparent") as page_tabs:
+            ui.tab(PAGE_CHARACTER)
+            ui.tab(PAGE_ALLIES)
+            ui.tab(PAGE_NOTES)
+        page_tabs.bind_value(state, "active_page")
+        status_updater_ref["fn"] = build_save_status_pill(saver.flush_now)
 
     with ui.tab_panels(page_tabs, value=state["active_page"]).bind_value(state, "active_page").classes("w-full bg-transparent"):
         # -------------------------------------------------------------------

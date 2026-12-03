@@ -11,10 +11,11 @@ Interactions:
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import uuid
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.combat import CombatEncounter, CombatEncounterGroup
@@ -298,6 +299,31 @@ async def update_encounter(
     await session.commit()
     await session.refresh(row)
     return row
+
+
+async def save_encounter_state_fast(
+    session: AsyncSession,
+    encounter_id: str,
+    current_user: UserContext,
+    state_data: CombatEncounterState,
+) -> None:
+    """Single-query fast-path `UPDATE` for `state_data` (avoids SELECT + refresh round-trips)."""
+    validated = CombatEncounterState.model_validate(state_data)
+    payload = validated.model_dump(mode="json")
+
+    stmt = update(CombatEncounter).where(CombatEncounter.id == encounter_id)
+    if current_user.role != UserRole.ADMIN:
+        stmt = stmt.where(CombatEncounter.owner_id == current_user.id)
+    stmt = stmt.values(state_data=payload, updated_at=datetime.now(timezone.utc))
+
+    res = await session.execute(stmt)
+    if (res.rowcount or 0) == 0:
+        # Rare failure path: distinguish 404 vs 403 accurately.
+        existing = await session.get(CombatEncounter, encounter_id)
+        if existing is None:
+            raise CombatServiceError("Encounter not found.", status_code=404)
+        raise CombatServiceError("You do not have permission to access this encounter.", status_code=403)
+    await session.commit()
 
 
 async def move_and_reorder_encounters(

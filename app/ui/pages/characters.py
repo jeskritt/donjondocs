@@ -22,6 +22,7 @@ from app.services.character_service import (
 )
 from app.services.session import service_session
 from app.ui.auth import current_user_context
+from app.ui.debounced_saver import flush_pending_prefix, flush_pending_saver
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
@@ -43,6 +44,7 @@ async def characters_page():
 
     async def load_characters():
         nonlocal characters_data
+        await flush_pending_prefix("char:")
         async with service_session() as session:
             chars = await list_user_characters(session, user.id)
             characters_data = [
@@ -86,6 +88,7 @@ async def characters_page():
     async def handle_export(e):
         char_row = e.args
         try:
+            await flush_pending_saver(f"char:{char_row['id']}")
             async with service_session() as session:
                 data = await export_character(session, char_row["id"], user)
             content = json.dumps(data, indent=2, default=str).encode()
