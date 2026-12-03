@@ -1,0 +1,445 @@
+"""
+AI Helper Docstring
+Purpose: Setup Mode view for the Combat Tracker. Lets GMs add combatants from the Creature Catalog, System Stat Blocks, My Characters, or Custom/PC forms; create named Initiative Groups; drag-and-drop combatants directly between Individual and Group cards (via `wire_cross_container_sortable`); toggle Keep pins, Wave/Hidden flags, and Dispositions; roll initiative; and Clear Non-Keeps.
+Interactions:
+- `app.services.combat_engine`: `roll_initiatives`, `move_combatant_to_group`, `clear_non_keeps`.
+- `app.ui.components.sheet.reorder_ui`: `render_drag_handle`, `wire_cross_container_sortable`.
+- `app.ui.components.combat.{picker_dialog, quick_modals}`: dialogs for adding/editing combatants and viewing stat blocks.
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import Any, Awaitable, Callable
+
+from nicegui import ui
+
+from app.schemas.combat import CombatEncounterState, Combatant, InitiativeGroup
+from app.services.combat_conditions import is_sra2_style, show_dr_by_default
+from app.services.combat_engine import (
+    clear_non_keeps,
+    move_combatant_to_group,
+    roll_initiatives,
+)
+from app.ui.components.combat.picker_dialog import (
+    open_catalog_picker_dialog,
+    open_my_characters_picker_dialog,
+)
+from app.ui.components.combat.quick_modals import (
+    open_combatant_editor_dialog,
+    open_stat_block_dialog,
+)
+from app.ui.components.sheet.reorder_ui import (
+    render_drag_handle,
+    wire_cross_container_sortable,
+)
+from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
+
+SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
+
+_DISP_CYCLE = {"friendly": "neutral", "neutral": "enemy", "enemy": "friendly"}
+_DISP_STYLE = {
+    "friendly": ("Friendly", "emerald-9", "border-l-emerald-500"),
+    "neutral": ("Neutral", "amber-9", "border-l-amber-400"),
+    "enemy": ("Enemy", "red-9", "border-l-rose-500"),
+}
+
+
+def render_source_link(
+    c: Combatant,
+    encounter_id: str,
+    system_style: str,
+    user,
+) -> None:
+    """Render the compact new-tab link / stat-block viewer button for a combatant."""
+    if c.source_kind == "creature" and c.source_id:
+        with ui.link(target=f"/creatures/{c.source_id}", new_tab=True).classes("no-underline"):
+            ui.button(icon="open_in_new", color=None).props("flat round dense size=xs").classes(
+                "text-cyan-300"
+            ).tooltip("Open Creature Catalog stat block in new tab")
+    elif c.source_kind == "character" and c.source_id:
+        with ui.link(target=f"/character/{c.source_id}", new_tab=True).classes("no-underline"):
+            ui.button(icon="open_in_new", color=None).props("flat round dense size=xs").classes(
+                "text-emerald-300"
+            ).tooltip("Open character sheet in new tab")
+    elif c.stat_block_md:
+        ui.button(
+            icon="menu_book",
+            on_click=lambda comp=c: open_stat_block_dialog(comp, encounter_id, system_style, user),
+            color=None,
+        ).props("flat round dense size=xs").classes("text-indigo-300").tooltip(
+            "View System Stat Block (with New Tab & Save to Catalog)"
+        )
+
+
+def render_setup_view(
+    *,
+    encounter_id: str,
+    system_style: str,
+    user,
+    get_state: Callable[[], CombatEncounterState],
+    save_state: SaveStateFn,
+) -> None:
+    """Render the Setup Mode workspace (add combatants, create groups, drag-to-group, roll init)."""
+    state = get_state()
+    sra2_mode = is_sra2_style(system_style)
+    show_dr = show_dr_by_default(system_style) or any(c.dr > 0 for c in state.combatants)
+    die_sides = 6 if sra2_mode else 20
+
+    def _open_group_dialog(editing: InitiativeGroup | None = None) -> None:
+        with ui.dialog() as dlg, ui.card().classes("w-80").style(DIALOG_CARD_STYLE):
+            ui.label("Edit Initiative Group" if editing else "New Initiative Group").classes(
+                "text-lg font-bold text-white mb-2"
+            )
+            gname_in = ui.input(
+                "Group Name",
+                value=editing.name if editing else "",
+                placeholder="e.g. Pack Alpha, Archers…",
+            ).props("dense outlined autofocus").classes("w-full")
+            gmod_in = ui.number(
+                "Group Init Mod",
+                value=editing.init_mod if editing else 0,
+                step=1,
+            ).props("dense outlined").classes("w-full mt-1")
+            ginit_in = ui.number(
+                "Shared Initiative (optional)",
+                value=editing.initiative if editing else None,
+                step=1,
+            ).props("dense outlined").classes("w-full mt-1")
+
+            async def _confirm():
+                nm = (gname_in.value or "").strip()
+                if not nm:
+                    notify_error("Group name is required.")
+                    return
+                live = get_state().model_copy(deep=True)
+                init_val = int(ginit_in.value) if ginit_in.value not in (None, "") else None
+                if editing is not None:
+                    for g in live.init_groups:
+                        if g.id == editing.id:
+                            g.name = nm[:80]
+                            g.init_mod = int(gmod_in.value or 0)
+                            g.initiative = init_val
+                    if init_val is not None:
+                        for c in live.combatants:
+                            if c.group_id == editing.id:
+                                c.initiative = init_val
+                else:
+                    live.init_groups.append(
+                        InitiativeGroup(
+                            id=str(uuid.uuid4()),
+                            name=nm[:80],
+                            init_mod=int(gmod_in.value or 0),
+                            initiative=init_val,
+                        )
+                    )
+                await save_state(live)
+                dlg.close()
+
+            gname_in.on("keydown.enter", _confirm)
+            with ui.row().classes("w-full justify-end gap-2 mt-3"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+                ui.button("Save" if editing else "Create", on_click=_confirm).props("unelevated color=primary")
+        dlg.open()
+
+    async def _roll_init(reroll_all: bool) -> None:
+        live = get_state()
+        rolled = roll_initiatives(live, reroll_all=reroll_all, die_sides=die_sides, include_hidden=True)
+        await save_state(rolled)
+        notify_success("Rolled initiative" + (" (all)" if reroll_all else " (missing)"))
+
+    async def _clear_non_keeps() -> None:
+        live = get_state()
+        non_keeps = sum(1 for c in live.combatants if not c.keep)
+        if non_keeps == 0:
+            notify_error("No non-Keep combatants to clear.")
+            return
+        await save_state(clear_non_keeps(live, reset_round=True))
+        notify_success(f"Cleared {non_keeps} non-Keep combatant(s)")
+
+    async def _delete_group(gid: str) -> None:
+        live = get_state().model_copy(deep=True)
+        live.init_groups = [g for g in live.init_groups if g.id != gid]
+        for c in live.combatants:
+            if c.group_id == gid:
+                c.group_id = None
+        await save_state(live)
+
+    async def _update_group_init(gid: str, val: Any) -> None:
+        live = get_state().model_copy(deep=True)
+        init_v = int(val) if val not in (None, "") else None
+        for g in live.init_groups:
+            if g.id == gid:
+                g.initiative = init_v
+        for c in live.combatants:
+            if c.group_id == gid:
+                c.initiative = init_v
+        await save_state(live)
+
+    async def _toggle_field(cid: str, field: str) -> None:
+        live = get_state().model_copy(deep=True)
+        for c in live.combatants:
+            if c.id == cid:
+                setattr(c, field, not bool(getattr(c, field)))
+        await save_state(live)
+
+    async def _cycle_disposition(cid: str) -> None:
+        live = get_state().model_copy(deep=True)
+        for c in live.combatants:
+            if c.id == cid:
+                c.disposition = _DISP_CYCLE.get(c.disposition, "enemy")  # type: ignore[assignment]
+        await save_state(live)
+
+    async def _set_combatant_init(cid: str, val: Any) -> None:
+        live = get_state().model_copy(deep=True)
+        init_v = int(val) if val not in (None, "") else None
+        for c in live.combatants:
+            if c.id == cid:
+                c.initiative = init_v
+        await save_state(live)
+
+    async def _assign_group(cid: str, gid: str | None) -> None:
+        live = get_state()
+        await save_state(move_combatant_to_group(live, cid, gid))
+
+    async def _duplicate_combatant(cid: str) -> None:
+        live = get_state().model_copy(deep=True)
+        src = next((c for c in live.combatants if c.id == cid), None)
+        if src is None:
+            return
+        idx = next(i for i, c in enumerate(live.combatants) if c.id == cid)
+        live.combatants.insert(idx + 1, src.model_copy(deep=True, update={"id": str(uuid.uuid4())}))
+        await save_state(live)
+
+    async def _delete_combatant(cid: str) -> None:
+        live = get_state().model_copy(deep=True)
+        live.combatants = [c for c in live.combatants if c.id != cid]
+        await save_state(live)
+
+    async def _on_drag_move(cid: str, target_gid: str | None, new_order: list[str]) -> None:
+        live = get_state()
+        await save_state(move_combatant_to_group(live, cid, target_gid, new_order))
+
+    # --- Setup Action Toolbar ---
+    with ui.card().classes("w-full p-3 mb-3"):
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
+            with ui.row().classes("items-center gap-2 flex-wrap"):
+                ui.button(
+                    "Add from Catalog / Stat Blocks",
+                    icon="library_add",
+                    on_click=lambda: open_catalog_picker_dialog(get_state, system_style, user, save_state),
+                ).props("unelevated dense color=primary")
+                ui.button(
+                    "Add Custom / PC",
+                    icon="person_add",
+                    on_click=lambda: open_combatant_editor_dialog(get_state, system_style, save_state),
+                ).props("unelevated dense color=indigo-8")
+                ui.button(
+                    "Add from My Characters",
+                    icon="badge",
+                    on_click=lambda: open_my_characters_picker_dialog(get_state, system_style, user, save_state),
+                    color=None,
+                ).props("outline dense").classes("text-emerald-300")
+                ui.button(
+                    "New Group",
+                    icon="workspaces",
+                    on_click=lambda: _open_group_dialog(None),
+                    color=None,
+                ).props("outline dense").classes("text-cyan-300")
+
+            with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                ui.button(
+                    f"Roll Missing (d{die_sides})",
+                    icon="casino",
+                    on_click=lambda: _roll_init(False),
+                    color=None,
+                ).props("flat dense").classes("text-amber-300 text-xs")
+                ui.button(
+                    "Roll All",
+                    icon="refresh",
+                    on_click=lambda: _roll_init(True),
+                    color=None,
+                ).props("flat dense").classes("text-slate-300 text-xs")
+                ui.button(
+                    "Clear (Skip Keeps)",
+                    icon="cleaning_services",
+                    on_click=_clear_non_keeps,
+                    color=None,
+                ).props("flat dense").classes("text-red-400 text-xs").tooltip(
+                    "Remove all combatants not marked Keep and reset to Round 1"
+                )
+
+    if not state.combatants and not state.init_groups:
+        with ui.card().classes("w-full p-8 text-center"):
+            ui.icon("sports_martial_arts", size="lg").classes("text-indigo-400 mx-auto mb-2")
+            ui.label("No combatants in this encounter yet.").classes("text-base font-semibold text-slate-200")
+            ui.label(
+                "Add monsters from the Creature Catalog / System Stat Blocks, import your PCs, "
+                "or create Initiative Groups and drag combatants into them."
+            ).classes("text-xs text-gray-400 mt-1")
+        return
+
+    # --- Render Combatant Setup Row Helper ---
+    def _render_setup_row(c: Combatant, drop_col, row_el_map: dict[int, str], in_group: bool) -> None:
+        disp_lbl, disp_col, border_cls = _DISP_STYLE.get(c.disposition, _DISP_STYLE["enemy"])
+        dim_cls = " opacity-60" if not c.visible else ""
+        with drop_col, ui.row().classes(
+            f"w-full items-center justify-between gap-2 px-2 py-1.5 mb-1 rounded bg-slate-900/70 "
+            f"border border-gray-800 border-l-4 {border_cls}{dim_cls} flex-wrap"
+        ) as row:
+            row_el_map[row.id] = c.id
+            with ui.row().classes("items-center gap-1.5 flex-1 min-w-[200px] flex-wrap"):
+                render_drag_handle(tooltip="Drag to reorder or move between initiative groups")
+                ui.button(
+                    disp_lbl,
+                    on_click=lambda cid=c.id: _cycle_disposition(cid),
+                    color=disp_col,
+                ).props("unelevated dense no-caps size=xs").classes("text-[10px] px-1.5").tooltip(
+                    "Click to cycle Friendly / Neutral / Enemy"
+                )
+                ui.label(c.name).classes("text-sm font-semibold text-white")
+                render_source_link(c, encounter_id, system_style, user)
+                if not c.visible:
+                    ui.badge("Hidden Wave", color="grey-8").props("outline").classes("text-[10px]")
+
+            # Stats summary
+            with ui.row().classes("items-center gap-2 text-xs text-gray-300 no-wrap"):
+                if sra2_mode:
+                    ui.badge(f"Arm {c.sra2.armor}", color="cyan-9").classes("text-[11px] font-mono")
+                    ui.label(f"P {'/'.join(str(x) for x in c.sra2.phys_thresholds)}").classes(
+                        "text-[11px] font-mono text-gray-400"
+                    )
+                else:
+                    hp_s = f"HP {c.hp_current}/{c.hp_max}" + (f" +{c.hp_temp}" if c.hp_temp > 0 else "")
+                    ui.badge(hp_s, color="grey-9").classes("text-[11px] font-mono")
+                    ui.badge(f"AC {c.ac}", color="indigo-9").classes("text-[11px] font-mono")
+                    if show_dr and c.dr > 0:
+                        ui.badge(f"DR {c.dr}", color="lime-9").classes("text-[11px] font-mono")
+
+                if not in_group:
+                    init_num = ui.number(
+                        value=c.initiative,
+                        placeholder=f"Init ({c.init_mod:+d})",
+                        step=1,
+                    ).props("dense outlined").classes("w-24 text-xs")
+                    init_num.on("blur", lambda _, inp=init_num, cid=c.id: _set_combatant_init(cid, inp.value))
+                else:
+                    ui.label(f"mod {c.init_mod:+d}").classes("text-[11px] text-gray-500 font-mono")
+
+            # Quick controls: Keep, Visibility, Group assign menu, Edit, Duplicate, Delete
+            with ui.row().classes("items-center gap-0.5 no-wrap"):
+                ui.button(
+                    icon="push_pin",
+                    on_click=lambda cid=c.id: _toggle_field(cid, "keep"),
+                    color=None,
+                ).props("flat round dense size=xs").classes(
+                    "text-amber-400" if c.keep else "text-gray-600"
+                ).tooltip("Keep pinned (survives Clear & Copy Keeps)" if c.keep else "Pin as Keep (PC / party NPC)")
+
+                ui.button(
+                    icon="visibility" if c.visible else "visibility_off",
+                    on_click=lambda cid=c.id: _toggle_field(cid, "visible"),
+                    color=None,
+                ).props("flat round dense size=xs").classes(
+                    "text-cyan-300" if c.visible else "text-gray-500"
+                ).tooltip("Visible in Play Mode (click to hide as Wave)" if c.visible else "Hidden Wave (click to show)")
+
+                if state.init_groups:
+                    grp_btn = ui.button(icon="workspaces", color=None).props("flat round dense size=xs").classes(
+                        "text-indigo-300"
+                    ).tooltip("Assign to Initiative Group")
+                    with grp_btn, ui.menu().classes("bg-slate-900 border border-slate-700 text-white"):
+                        ui.menu_item(
+                            "Individual (No Group)",
+                            on_click=lambda cid=c.id: _assign_group(cid, None),
+                        ).props("dense")
+                        for g in state.init_groups:
+                            ui.menu_item(
+                                g.name,
+                                on_click=lambda cid=c.id, gid=g.id: _assign_group(cid, gid),
+                            ).props("dense")
+
+                ui.button(
+                    icon="edit",
+                    on_click=lambda cid=c.id: open_combatant_editor_dialog(
+                        get_state, system_style, save_state, editing_id=cid
+                    ),
+                ).props("flat round dense size=xs color=primary").tooltip("Edit combatant")
+                ui.button(
+                    icon="content_copy",
+                    on_click=lambda cid=c.id: _duplicate_combatant(cid),
+                    color=None,
+                ).props("flat round dense size=xs").classes("text-slate-400").tooltip("Duplicate combatant")
+                ui.button(
+                    icon="delete",
+                    on_click=lambda cid=c.id: _delete_combatant(cid),
+                    color=None,
+                ).props("flat round dense size=xs").classes("text-red-400").tooltip("Remove combatant")
+
+    # --- Drag-and-Drop Group Cards + Individual Zone ---
+    zones: list[tuple[Any, str | None]] = []
+    all_row_el_map: dict[int, str] = {}
+    valid_gids = {g.id for g in state.init_groups}
+
+    if state.init_groups:
+        ui.label("Initiative Groups (drag combatants into a group to share one initiative turn)").classes(
+            "text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1"
+        )
+        for g in state.init_groups:
+            g_members = [c for c in state.combatants if c.group_id == g.id]
+            with ui.card().classes("w-full p-2.5 mb-2 border border-cyan-900/60 bg-slate-900/40"):
+                with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-1.5"):
+                    with ui.row().classes("items-center gap-2"):
+                        ui.icon("workspaces", size="xs").classes("text-cyan-400")
+                        ui.label(g.name).classes("text-sm font-bold text-white")
+                        ui.badge(f"{len(g_members)} member{'s' if len(g_members) != 1 else ''}", color="cyan-9").classes(
+                            "text-[10px]"
+                        )
+                        ui.label(f"(mod {g.init_mod:+d})").classes("text-xs text-gray-400 font-mono")
+                    with ui.row().classes("items-center gap-1"):
+                        g_init_in = ui.number(
+                            value=g.initiative,
+                            placeholder="Group Init",
+                            step=1,
+                        ).props("dense outlined").classes("w-24 text-xs")
+                        g_init_in.on("blur", lambda _, inp=g_init_in, gid=g.id: _update_group_init(gid, inp.value))
+                        ui.button(
+                            icon="edit",
+                            on_click=lambda grp=g: _open_group_dialog(grp),
+                        ).props("flat round dense size=xs color=primary").tooltip("Edit group")
+                        ui.button(
+                            icon="delete",
+                            on_click=lambda gid=g.id: _delete_group(gid),
+                            color=None,
+                        ).props("flat round dense size=xs").classes("text-red-400").tooltip(
+                            "Delete group (members become Individual)"
+                        )
+
+                drop_col = ui.column().classes("w-full gap-0 min-h-[28px]")
+                for c in g_members:
+                    _render_setup_row(c, drop_col, all_row_el_map, in_group=True)
+                if not g_members:
+                    ui.label("Empty group — drag combatants here.").classes("text-xs text-gray-500 italic py-1 pl-2")
+                zones.append((drop_col, g.id))
+
+    # Individual / Ungrouped drop zone (always shown so members can be dragged out of groups too).
+    ungrouped = [c for c in state.combatants if not c.group_id or c.group_id not in valid_gids]
+    with ui.card().classes("w-full p-2.5 mb-2 border border-gray-800 bg-slate-900/20"):
+        with ui.row().classes("w-full items-center justify-between mb-1.5"):
+            with ui.row().classes("items-center gap-2"):
+                ui.icon("person", size="xs").classes("text-gray-400")
+                ui.label("Individual Combatants").classes("text-sm font-semibold text-gray-200")
+                ui.badge(str(len(ungrouped)), color="grey-8").classes("text-[10px]")
+            if state.init_groups:
+                ui.label("Drag into any group above, or keep solo").classes("text-[11px] text-gray-500")
+
+        ind_col = ui.column().classes("w-full gap-0 min-h-[28px]")
+        for c in ungrouped:
+            _render_setup_row(c, ind_col, all_row_el_map, in_group=False)
+        if not ungrouped:
+            ui.label("All combatants are currently assigned to groups — drag here to ungroup.").classes(
+                "text-xs text-gray-500 italic py-1 pl-2"
+            )
+        zones.append((ind_col, None))
+
+    wire_cross_container_sortable(zones, all_row_el_map, "combat-setup-groups", _on_drag_move)

@@ -1,0 +1,411 @@
+"""Unit and integration tests for the Combat Tracker & Encounter Builder."""
+
+from __future__ import annotations
+
+import random
+import time
+from pathlib import Path
+
+import pytest
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.database import Base
+from app.models.combat import CombatEncounter
+from app.models.user import User
+from app.rule_systems import SheetStyle
+from app.schemas.combat import (
+    ActiveCondition,
+    CombatEncounterState,
+    Combatant,
+    EncounterCreate,
+    EncounterUpdate,
+    InitiativeGroup,
+    Sra2CombatWounds,
+)
+from app.services.backup_service import BACKUP_VERSION, RestoreMode, create_backup, restore_backup
+from app.services.combat_conditions import conditions_for_style, is_sra2_style
+from app.services.combat_engine import (
+    advance_turn,
+    apply_hp_delta,
+    apply_sra2_damage,
+    build_turn_slots,
+    clear_non_keeps,
+    copy_keeps_state,
+    generate_combatant_names,
+    hp_status,
+    import_keeps_into,
+    is_bloodied,
+    move_combatant_to_group,
+    roll_initiatives,
+    sra2_wound_penalty,
+)
+from app.services.combat_parser import parse_combat_stats
+from app.services.combat_service import (
+    CombatServiceError,
+    create_encounter,
+    delete_encounter,
+    duplicate_encounter,
+    ensure_default_encounter,
+    get_encounter,
+    list_encounters,
+    update_encounter,
+)
+from app.user_context import UserContext
+from app.user_roles import UserRole
+
+
+# ---------------------------------------------------------------------------
+# 1. Stat Block Combat Parser (5e-family + SRA2 + ReDoS safety)
+# ---------------------------------------------------------------------------
+
+def test_parse_5e_and_a5e_stat_block():
+    md = """___
+> ## Dire Wolf
+> *Large Beast (CR 1)*
+> ___
+> - **Armor Class** 14 (natural armor)
+> - **Hit Points** 37 (5d10 + 10; bloodied 18)
+> - **Damage Reduction** 2
+> - **Speed** 50 ft.
+> ___
+> |STR|DEX|CON|INT|WIS|CHA|
+> |:---:|:---:|:---:|:---:|:---:|:---:|
+> |17 (+3)|15 (+2)|15 (+2)|3 (-4)|12 (+1)|7 (-2)|
+> ___
+> *Damage Vulnerabilities* fire
+> *Damage Resistances* cold, slashing
+> *Damage Immunities* poison
+> *Condition Immunities* poisoned, charmed
+"""
+    parsed = parse_combat_stats(md, SheetStyle.A5E)
+    assert parsed["name"] == "Dire Wolf"
+    assert parsed["ac"] == 14
+    assert parsed["hp_max"] == 37
+    assert parsed["dr"] == 2
+    assert parsed["init_mod"] == 2
+    assert parsed["vulnerabilities"] == "fire"
+    assert parsed["resistances"] == "cold, slashing"
+    assert parsed["immunities"] == "poison"
+    assert parsed["condition_immunities"] == "poisoned, charmed"
+
+
+def test_parse_sra2_stat_block_and_template():
+    tmpl_path = Path("app/ui/components/sheet/sra2_stat_block_template.md")
+    md = tmpl_path.read_text(encoding="utf-8")
+    parsed = parse_combat_stats(md, SheetStyle.SHADOWRUN_ANARCHY_2)
+    assert parsed["name"] == "Threat Name"
+    assert parsed["init_mod"] == 3
+    assert parsed["armor"] == 2
+    assert parsed["phys_thresholds"] == [5, 8, 11]
+    assert parsed["mental_thresholds"] == [2, 5, 8]
+    assert parsed["light_count"] == 2
+    assert parsed["serious_count"] == 1
+
+    spirit_md = """### Spirit of Earth *(Summoned Spirit)*
+| STR | AGI | WIL | LOG | CHA |
+|:---:|:---:|:---:|:---:|:---:|
+| 5 | 2 | 3 | 2 | 2 |
+
+**Wound Thresholds:** Physical `7 / 10 / 13` *(Armor 2; immune to mundane weapons)* · Mental `3 / 6 / 9`
+**Condition Monitor:** `[ ]` `[ ]` Light · `[ ]` Serious · `[ ]` Incap.
+"""
+    sp = parse_combat_stats(spirit_md, SheetStyle.SHADOWRUN_ANARCHY_2)
+    assert sp["name"] == "Spirit of Earth"
+    assert sp["armor"] == 2
+    assert sp["phys_thresholds"] == [7, 10, 13]
+    assert sp["mental_thresholds"] == [3, 6, 9]
+    assert sp["init_mod"] == 2
+    assert "mundane weapons" in sp["immunities"]
+
+
+def test_parse_combat_stats_linear_time_on_adversarial_input():
+    adversarial = (">" + "*" * 4000 + " Armor Class " + "*" * 4000 + "\n") * 5
+    t0 = time.perf_counter()
+    parse_combat_stats(adversarial, SheetStyle.DND5E)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.25
+
+
+# ---------------------------------------------------------------------------
+# 2. Mixed-Creature Initiative Grouping & Duplicate Names
+# ---------------------------------------------------------------------------
+
+def test_hound_masters_and_wolves_mixed_groups_and_duplicate_names():
+    """2 Hound Masters + 2 Wolves each grouped into Pack Alpha & Pack Beta with duplicate names."""
+    assert generate_combatant_names("Wolf", 2, number_copies=False) == ["Wolf", "Wolf"]
+    assert generate_combatant_names("Wolf", 2, number_copies=True) == ["Wolf 1", "Wolf 2"]
+
+    pack_a = InitiativeGroup(id="grp-a", name="Pack Alpha", init_mod=2)
+    pack_b = InitiativeGroup(id="grp-b", name="Pack Beta", init_mod=1)
+
+    hm1 = Combatant(id="hm-1", name="Hound Master", init_mod=2, hp_max=32, hp_current=32)
+    w1 = Combatant(id="w-1", name="Wolf", init_mod=2, hp_max=11, hp_current=11)
+    w2 = Combatant(id="w-2", name="Wolf", init_mod=2, hp_max=11, hp_current=11)
+
+    hm2 = Combatant(id="hm-2", name="Hound Master", init_mod=1, hp_max=32, hp_current=32)
+    w3 = Combatant(id="w-3", name="Wolf", init_mod=2, hp_max=11, hp_current=11)
+    w4 = Combatant(id="w-4", name="Wolf", init_mod=2, hp_max=11, hp_current=11)
+
+    pc = Combatant(id="pc-1", name="Aria", disposition="friendly", keep=True, init_mod=3, hp_max=40, hp_current=40)
+
+    state = CombatEncounterState(
+        init_groups=[pack_a, pack_b],
+        combatants=[pc, hm1, w1, w2, hm2, w3, w4],
+    )
+    # Drag combatants into their two groups.
+    for cid in ("hm-1", "w-1", "w-2"):
+        state = move_combatant_to_group(state, cid, "grp-a")
+    for cid in ("hm-2", "w-3", "w-4"):
+        state = move_combatant_to_group(state, cid, "grp-b")
+
+    # Roll initiative deterministically: 1 roll for PC, 1 roll for Pack Alpha, 1 roll for Pack Beta.
+    rolled = roll_initiatives(state, reroll_all=True, die_sides=20, rng=random.Random(42))
+    slots = build_turn_slots(rolled, include_hidden=False)
+    assert len(slots) == 3  # Aria + Pack Alpha + Pack Beta
+    group_slots = {s.name: s for s in slots if s.is_group}
+    assert len(group_slots["Pack Alpha"].members) == 3
+    assert len(group_slots["Pack Beta"].members) == 3
+    # Every member in a group shares the group's rolled initiative.
+    for m in group_slots["Pack Alpha"].members:
+        assert m.initiative == group_slots["Pack Alpha"].initiative
+
+
+# ---------------------------------------------------------------------------
+# 3. Bloodied, HP/Temp/DR/Concentration DC, and SRA2 Wounds
+# ---------------------------------------------------------------------------
+
+def test_hp_delta_bloodied_dr_temp_and_concentration():
+    wizard = Combatant(
+        id="c1",
+        name="Wizard",
+        hp_max=40,
+        hp_current=40,
+        hp_temp=5,
+        dr=2,
+        concentrating=True,
+    )
+    assert hp_status(wizard) == "healthy"
+    assert not is_bloodied(wizard)
+
+    # 27 damage - 2 DR = 25 -> absorbs 5 temp, 20 to HP -> 20/40 (Bloodied!), Conc DC = max(10, 25//2) = 12.
+    after_hit, conc_dc = apply_hp_delta(wizard, 27, mode="damage", apply_dr=True)
+    assert after_hit.hp_temp == 0
+    assert after_hit.hp_current == 20
+    assert is_bloodied(after_hit)
+    assert hp_status(after_hit) == "bloodied"
+    assert conc_dc == 12
+
+    # Half damage (Resistance) of 10 = 5 -> 15/40, Conc DC = max(10, 5//2) = 10.
+    after_res, conc_dc2 = apply_hp_delta(after_hit, 10, mode="damage", modifier="half")
+    assert after_res.hp_current == 15
+    assert conc_dc2 == 10
+
+    # Double damage (Vulnerability) of 10 = 20 -> drops to 0 HP (Down).
+    down, _ = apply_hp_delta(after_res, 10, mode="damage", modifier="double")
+    assert down.hp_current == 0
+    assert hp_status(down) == "down"
+
+    # Heal caps at hp_max.
+    healed, dc_none = apply_hp_delta(down, 999, mode="heal")
+    assert healed.hp_current == 40
+    assert dc_none is None
+
+
+def test_sra2_damage_thresholds_escalation_and_stim_patch():
+    w = Sra2CombatWounds(armor=3, phys_thresholds=[6, 9, 12], mental_thresholds=[3, 6, 9])
+    assert sra2_wound_penalty(w) == (0, "")
+
+    # DV 5 < 6 -> no wound
+    w, msg = apply_sra2_damage(w, 5, track="physical")
+    assert "No wound" in msg
+    assert w.light == [False, False]
+
+    # DV 6 -> Light 1 (-1)
+    w, msg = apply_sra2_damage(w, 6, track="physical")
+    assert "Light" in msg
+    assert sra2_wound_penalty(w) == (-1, "-1")
+
+    # DV 7 -> Light 2
+    w, _ = apply_sra2_damage(w, 7, track="physical")
+    assert w.light == [True, True]
+
+    # DV 6 again -> Light full -> escalates to Serious (-2)
+    w, msg = apply_sra2_damage(w, 6, track="physical")
+    assert "Serious" in msg
+    assert sra2_wound_penalty(w) == (-2, "-2")
+
+    # Stim patch suppresses wound penalty while active
+    w_stim = w.model_copy(update={"stim_patch_active": True})
+    assert sra2_wound_penalty(w_stim) == (0, "Stim")
+
+    # DV 6 again -> Serious full -> Incapacitated
+    w, msg = apply_sra2_damage(w, 6, track="physical")
+    assert w.incapacitated is True
+    assert sra2_wound_penalty(w) == (-99, "Incap")
+
+
+# ---------------------------------------------------------------------------
+# 4. Turn Advancement, Hidden Waves, Timed Conditions, Clear & Copy Keeps
+# ---------------------------------------------------------------------------
+
+def test_turn_advance_hidden_waves_and_condition_expiry():
+    c1 = Combatant(
+        id="c1",
+        name="Fighter",
+        initiative=18,
+        visible=True,
+        keep=True,
+        conditions=[ActiveCondition(name="Poisoned", rounds_remaining=1, tick_on="end")],
+    )
+    c2 = Combatant(
+        id="c2",
+        name="Goblin",
+        initiative=12,
+        visible=True,
+        conditions=[ActiveCondition(name="Frightened", rounds_remaining=1, tick_on="start")],
+    )
+    wave2 = Combatant(id="c3", name="Reinforcement", initiative=25, visible=False)
+
+    st = CombatEncounterState(combatants=[c1, c2, wave2], mode="play")
+    # First Next Turn -> enters Fighter (c1); hidden wave2 is skipped.
+    st, notices = advance_turn(st, 1)
+    assert st.active_slot_id == "c1"
+    assert st.round == 1
+    assert notices == []
+
+    # Second Next Turn -> leaves Fighter (Poisoned expires at end!), enters Goblin (Frightened expires at start!).
+    st, notices = advance_turn(st, 1)
+    assert st.active_slot_id == "c2"
+    assert "Fighter: Poisoned expired" in notices
+    assert "Goblin: Frightened expired" in notices
+    assert next(c for c in st.combatants if c.id == "c1").conditions == []
+    assert next(c for c in st.combatants if c.id == "c2").conditions == []
+
+    # Third Next Turn -> wraps to Round 2 on Fighter.
+    st, _ = advance_turn(st, 1)
+    assert st.round == 2
+    assert st.active_slot_id == "c1"
+
+
+def test_clear_non_keeps_and_copy_keeps_and_import_keeps():
+    grp_enemy = InitiativeGroup(id="g-e", name="Goblins", initiative=10)
+    pc = Combatant(id="pc", name="Hero", disposition="friendly", keep=True, initiative=15)
+    npc = Combatant(id="npc", name="Guide", disposition="friendly", keep=True, initiative=12)
+    foe = Combatant(id="foe", name="Goblin", disposition="enemy", keep=False, group_id="g-e", initiative=10)
+
+    st = CombatEncounterState(round=4, active_slot_id="pc", init_groups=[grp_enemy], combatants=[pc, npc, foe])
+
+    cleared = clear_non_keeps(st)
+    assert [c.name for c in cleared.combatants] == ["Hero", "Guide"]
+    assert cleared.init_groups == []
+    assert cleared.round == 1
+    assert cleared.active_slot_id is None
+
+    copied = copy_keeps_state(st)
+    assert [c.name for c in copied.combatants] == ["Hero", "Guide"]
+    assert all(c.initiative is None for c in copied.combatants)
+    assert copied.combatants[0].id != pc.id
+
+    target = CombatEncounterState(combatants=[Combatant(name="Boss", keep=False)])
+    merged, added = import_keeps_into(st, target)
+    assert added == 2
+    assert [c.name for c in merged.combatants] == ["Boss", "Hero", "Guide"]
+    # Re-importing doesn't double up existing keeps.
+    _, added_again = import_keeps_into(st, merged)
+    assert added_again == 0
+
+
+def test_system_aware_conditions_lists():
+    assert "Rattled" in conditions_for_style(SheetStyle.A5E)
+    assert "Rattled" not in conditions_for_style(SheetStyle.DND5E)
+    assert "Glitching / Hacked" in conditions_for_style(SheetStyle.GENEFUNK)
+    assert "Suppressed" in conditions_for_style(SheetStyle.SHADOWRUN_ANARCHY_2)
+    assert is_sra2_style(SheetStyle.SHADOWRUN_ANARCHY_2)
+    assert not is_sra2_style(SheetStyle.DND5E)
+
+
+# ---------------------------------------------------------------------------
+# 5. Async Service CRUD, RBAC & Backup v4 Round-Trip
+# ---------------------------------------------------------------------------
+
+@pytest.mark.asyncio
+async def test_combat_service_crud_rbac_and_backup_v4(db_session):
+    gm = User(
+        id="gm-1",
+        username="gm_one",
+        email="gm1@example.com",
+        hashed_password="$argon2id$v=19$m=65536,t=3,p=4$fake$fake",
+        role=UserRole.STANDARD,
+    )
+    other = User(
+        id="gm-2",
+        username="gm_two",
+        email="gm2@example.com",
+        hashed_password="$argon2id$v=19$m=65536,t=3,p=4$fake$fake",
+        role=UserRole.STANDARD,
+    )
+    admin = User(
+        id="admin-1",
+        username="boss_admin",
+        email="admin@example.com",
+        hashed_password="$argon2id$v=19$m=65536,t=3,p=4$fake$fake",
+        role=UserRole.ADMIN,
+    )
+    db_session.add_all([gm, other, admin])
+    await db_session.commit()
+
+    gm_ctx = UserContext.from_user(gm)
+    other_ctx = UserContext.from_user(other)
+    admin_ctx = UserContext.from_user(admin)
+
+    default_enc = await ensure_default_encounter(db_session, gm_ctx)
+    assert default_enc.name == "Active Combat"
+
+    # Update with 1 Keep PC + 1 Enemy.
+    st = CombatEncounterState(
+        combatants=[
+            Combatant(name="Paladin", disposition="friendly", keep=True, hp_max=50, hp_current=50),
+            Combatant(name="Orc", disposition="enemy", keep=False, hp_max=15, hp_current=15),
+        ]
+    )
+    updated = await update_encounter(
+        db_session,
+        default_enc.id,
+        gm_ctx,
+        EncounterUpdate(name="Bridge Fight", state_data=st),
+    )
+    assert updated.name == "Bridge Fight"
+
+    # Non-owner gets 403; Admin succeeds.
+    with pytest.raises(CombatServiceError) as exc_info:
+        await get_encounter(db_session, updated.id, other_ctx)
+    assert exc_info.value.status_code == 403
+    assert (await get_encounter(db_session, updated.id, admin_ctx)).id == updated.id
+
+    # Copy Keeps Only produces a fresh encounter with only the Keep PC.
+    party_enc = await duplicate_encounter(db_session, updated.id, gm_ctx, keeps_only=True, new_name="Boss Room")
+    party_st = CombatEncounterState.model_validate(party_enc.state_data)
+    assert [c.name for c in party_st.combatants] == ["Paladin"]
+    assert len(await list_encounters(db_session, gm_ctx)) == 2
+
+    # Backup v4 round-trip into a fresh DB engine.
+    envelope = await create_backup(db_session)
+    assert envelope.backup_version == BACKUP_VERSION == 4
+    assert len(envelope.combat_encounters) == 2
+
+    target_engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+    async with target_engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(target_engine, class_=AsyncSession, expire_on_commit=False)
+    try:
+        async with factory() as target_db:
+            report = await restore_backup(target_db, envelope, mode=RestoreMode.MERGE)
+            assert report.combat_encounters_inserted == 2
+            restored = await target_db.get(CombatEncounter, updated.id)
+            assert restored is not None
+            assert restored.name == "Bridge Fight"
+    finally:
+        await target_engine.dispose()
+
+    await delete_encounter(db_session, party_enc.id, gm_ctx)
+    assert len(await list_encounters(db_session, gm_ctx)) == 1

@@ -45,6 +45,13 @@ class CreatureServiceError(ServiceError):
         super().__init__(message, status_code=status_code)
 
 
+class CombatServiceError(ServiceError):
+    """Combat tracker service error with a user-safe message."""
+
+    def __init__(self, message: str, status_code: int = 400):
+        super().__init__(message, status_code=status_code)
+
+
 async def service_error_handler(_request: Request, exc: ServiceError) -> JSONResponse:
     return JSONResponse(
         status_code=exc.status_code,

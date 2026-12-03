@@ -41,7 +41,7 @@ STAT_BLOCK_ITEM_TYPES: dict[str, str] = {
 
 @dataclass(frozen=True)
 class StatBlockPreset:
-    """One selectable entry in the Allies & Stat Blocks library picker."""
+    """One selectable entry in the Allies & Stat Blocks / Combat Tracker library picker."""
 
     key: str
     label: str
@@ -49,6 +49,7 @@ class StatBlockPreset:
     ally_type: str
     body_md: str
     source_group: str  # "Library" | "Creature Catalog"
+    creature_id: str | None = None
 
 
 def _parse_json_dict(raw: str | None) -> dict | None:
@@ -218,6 +219,7 @@ async def list_ally_presets(
                 ally_type=inferred_ally_type,
                 body_md=cr.body_md or "",
                 source_group="Creature Catalog",
+                creature_id=cr.id,
             )
         )
 
