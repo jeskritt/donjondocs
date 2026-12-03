@@ -56,6 +56,7 @@ class InitiativeGroup(BaseModel):
     name: str = Field(..., min_length=1, max_length=80)
     initiative: int | None = Field(default=None, ge=-99, le=999)
     init_mod: int = Field(default=0, ge=-50, le=50)
+    tie_breaker: int = Field(default=0, ge=-999, le=999)
 
 
 class Combatant(BaseModel):
@@ -76,7 +77,7 @@ class Combatant(BaseModel):
     group_id: str | None = None
     initiative: int | None = Field(default=None, ge=-99, le=999)
     init_mod: int = Field(default=0, ge=-50, le=50)
-    tie_breaker: int = Field(default=0, ge=-99, le=99)
+    tie_breaker: int = Field(default=0, ge=-999, le=999)
 
     # 5e-family combat stats.
     hp_max: int = Field(default=10, ge=0, le=99999)

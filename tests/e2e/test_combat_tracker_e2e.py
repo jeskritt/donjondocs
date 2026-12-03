@@ -222,6 +222,32 @@ def test_combat_tracker_full_workflow_e2e(
     expect(wd_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Wave 2 Ogre").first).to_be_visible()
 
+    # Play Mode drag-and-drop reorder: drag Wave 2 Ogre (Init 8) above Pack Alpha (Init 12) -> adopts Init 12 & tie badges #1/#2!
+    authed_page.wait_for_timeout(450)
+    handles = authed_page.locator(".turn-drag-handle")
+    expect(handles).to_have_count(3)
+    # Handles order: 0=Valen(20), 1=Pack Alpha(12), 2=Wave 2 Ogre(8). Drag 2 above 1.
+    src_b = handles.nth(2).bounding_box()
+    dst_b = handles.nth(1).bounding_box()
+    assert src_b is not None and dst_b is not None
+    authed_page.mouse.move(src_b["x"] + src_b["width"] / 2, src_b["y"] + src_b["height"] / 2)
+    authed_page.mouse.down()
+    authed_page.mouse.move(dst_b["x"] + dst_b["width"] / 2, dst_b["y"] + 2, steps=15)
+    authed_page.wait_for_timeout(200)
+    authed_page.mouse.up()
+    expect(authed_page.get_by_text("Wave 2 Ogre: Initiative 8 → 12")).to_be_visible()
+    expect(authed_page.get_by_text("#1", exact=True).first).to_be_visible()
+    expect(authed_page.get_by_text("#2", exact=True).first).to_be_visible()
+
+    # Guarded Roll All in Play Mode: opens confirmation dialog when combat is underway!
+    authed_page.get_by_role("button", name="Roll All").click()
+    rdlg = active_dialog(authed_page)
+    expect(rdlg.get_by_text("Reroll Initiative for All?")).to_be_visible()
+    rdlg.get_by_role("button", name="Cancel").click()
+    expect(rdlg).to_be_hidden()
+    # Active slot Pack Alpha is still intact after cancelling!
+    expect(authed_page.get_by_text("Active: Pack Alpha")).to_be_visible()
+
     # --- 4. Encounter Builder: Copy Keeps Only + Clear Non-Keeps + Reload Persistence ---
     authed_page.get_by_role("button", name="Encounters").click()
     authed_page.locator(".q-menu .q-item", has_text="Copy Keeps Only").click()

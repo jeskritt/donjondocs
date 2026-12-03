@@ -38,6 +38,7 @@ class TurnSlot:
     tie_breaker: int
     members: tuple[Combatant, ...]
     group: InitiativeGroup | None = None
+    init_mod: int = 0
 
 
 def is_bloodied(combatant: Combatant) -> bool:
@@ -107,9 +108,10 @@ def build_turn_slots(
                     is_group=False,
                     name=c.name,
                     initiative=c.initiative,
-                    tie_breaker=c.init_mod + c.tie_breaker,
+                    tie_breaker=c.tie_breaker,
                     members=(c,),
                     group=None,
+                    init_mod=c.init_mod,
                 )
             )
 
@@ -123,18 +125,21 @@ def build_turn_slots(
                 is_group=True,
                 name=g.name,
                 initiative=g.initiative,
-                tie_breaker=g.init_mod,
+                tie_breaker=g.tie_breaker,
                 members=tuple(members),
                 group=g,
+                init_mod=g.init_mod,
             )
         )
 
-    # Higher initiative first; unrolled (`None`) sort cleanly after rolled slots.
+    # Higher initiative first; ties break by explicit integer tie_breaker, then init_mod, then name.
+    # Unrolled (`None`) slots sort cleanly after rolled slots.
     slots.sort(
         key=lambda s: (
             0 if s.initiative is not None else 1,
             -(s.initiative if s.initiative is not None else 0),
             -s.tie_breaker,
+            -s.init_mod,
             s.name.lower(),
             s.slot_id,
         )
@@ -164,6 +169,7 @@ def roll_initiatives(
             continue
         if reroll_all or g.initiative is None:
             g.initiative = r.randint(1, die_sides) + g.init_mod
+            g.tie_breaker = 0
 
     groups_by_id = {g.id: g for g in out.init_groups}
     for c in out.combatants:
@@ -172,10 +178,145 @@ def roll_initiatives(
         if c.group_id and c.group_id in groups_by_id:
             # Mirror group initiative onto member for convenience while keeping group authoritative.
             c.initiative = groups_by_id[c.group_id].initiative
+            if reroll_all:
+                c.tie_breaker = 0
         elif reroll_all or c.initiative is None:
             c.initiative = r.randint(1, die_sides) + c.init_mod
+            c.tie_breaker = 0
 
     return out
+
+
+def reorder_turn_slots(
+    state: CombatEncounterState,
+    new_slot_order_ids: Sequence[str],
+    moved_slot_id: str,
+) -> tuple[CombatEncounterState, str]:
+    """Reorder visible turn slots in Play Mode via drag-and-drop.
+
+    - Reordering within a tie preserves the original initiative number and normalizes
+      integer `tie_breaker` values (`k, k-1, ..., 1`) across all slots sharing that
+      initiative so even 4+ way ties stay in the exact chosen order.
+    - Dragging across different initiatives adopts the neighbor's initiative (neighbor
+      above when delaying downward, neighbor below when moving upward) and normalizes
+      tie-breakers for the target initiative cluster.
+    Returns `(new_state, summary_notice)`.
+    """
+    old_slots = build_turn_slots(state, include_hidden=False)
+    old_ids = [s.slot_id for s in old_slots]
+    slot_by_id = {s.slot_id: s for s in old_slots}
+
+    if moved_slot_id not in slot_by_id:
+        return state, ""
+
+    # Deduplicate and keep only valid visible slot IDs; append any omitted visible slots cleanly.
+    seen: set[str] = set()
+    new_ids: list[str] = []
+    for sid in new_slot_order_ids:
+        if sid in slot_by_id and sid not in seen:
+            seen.add(sid)
+            new_ids.append(sid)
+    for sid in old_ids:
+        if sid not in seen:
+            seen.add(sid)
+            new_ids.append(sid)
+
+    if new_ids == old_ids:
+        return state, ""
+
+    old_idx = old_ids.index(moved_slot_id)
+    new_idx = new_ids.index(moved_slot_id)
+    moved = slot_by_id[moved_slot_id]
+    above = slot_by_id[new_ids[new_idx - 1]] if new_idx > 0 else None
+    below = slot_by_id[new_ids[new_idx + 1]] if new_idx + 1 < len(new_ids) else None
+
+    old_init = moved.initiative
+    hi = above.initiative if above is not None else None
+    lo = below.initiative if below is not None else None
+
+    # Keep original initiative whenever it already respects descending order relative to neighbors.
+    if old_init is not None:
+        fits_above = above is None or (hi is not None and hi >= old_init)
+        fits_below = below is None or lo is None or old_init >= lo
+        keep_init = fits_above and fits_below
+    else:
+        keep_init = below is None or lo is None
+
+    if keep_init:
+        target_init = old_init
+    elif new_idx > old_idx:
+        # Dragged downward (Delay): act after `above` at `above`'s initiative.
+        target_init = above.initiative if above is not None else None
+    else:
+        # Dragged upward (Ready / move ahead): act before `below` at `below`'s initiative.
+        if below is not None and below.initiative is not None:
+            target_init = below.initiative
+        else:
+            target_init = above.initiative if above is not None else None
+
+    out = state.model_copy(deep=True)
+    groups_by_id = {g.id: g for g in out.init_groups}
+    combatants_by_id = {c.id: c for c in out.combatants}
+
+    def _set_slot_init(sid: str, val: int | None) -> None:
+        sl = slot_by_id[sid]
+        if sl.is_group:
+            if sid in groups_by_id:
+                groups_by_id[sid].initiative = val
+            for c in out.combatants:
+                if c.group_id == sid:
+                    c.initiative = val
+        elif sid in combatants_by_id:
+            combatants_by_id[sid].initiative = val
+
+    def _set_slot_tie(sid: str, tb: int) -> None:
+        sl = slot_by_id[sid]
+        if sl.is_group:
+            if sid in groups_by_id:
+                groups_by_id[sid].tie_breaker = tb
+        elif sid in combatants_by_id:
+            combatants_by_id[sid].tie_breaker = tb
+
+    _set_slot_init(moved_slot_id, target_init)
+
+    # Effective initiative per visible slot after applying `target_init`.
+    eff_init = {sid: (target_init if sid == moved_slot_id else slot_by_id[sid].initiative) for sid in new_ids}
+
+    # Assign clean descending integer tie-breakers (k, k-1, ..., 1) for every slot at `target_init`.
+    if target_init is not None:
+        tied_ids = [sid for sid in new_ids if eff_init[sid] == target_init]
+        if len(tied_ids) <= 1:
+            for sid in tied_ids:
+                _set_slot_tie(sid, 0)
+        else:
+            total = len(tied_ids)
+            for pos, sid in enumerate(tied_ids):
+                _set_slot_tie(sid, total - pos)
+    else:
+        _set_slot_tie(moved_slot_id, 0)
+
+    # If `moved` left another initiative value behind and only 1 slot remains there, reset its tie_breaker.
+    if old_init is not None and old_init != target_init:
+        remaining_old = [sid for sid in new_ids if eff_init[sid] == old_init]
+        if len(remaining_old) == 1:
+            _set_slot_tie(remaining_old[0], 0)
+
+    if target_init == old_init:
+        if target_init is not None:
+            notice = f"{moved.name}: tie order updated (Init {target_init})"
+        else:
+            notice = f"{moved.name}: order updated"
+    else:
+        old_s = str(old_init) if old_init is not None else "—"
+        new_s = str(target_init) if target_init is not None else "—"
+        if new_idx > old_idx and above is not None:
+            notice = f"{moved.name}: Initiative {old_s} → {new_s} (after {above.name})"
+        elif new_idx < old_idx and below is not None:
+            notice = f"{moved.name}: Initiative {old_s} → {new_s} (before {below.name})"
+        else:
+            notice = f"{moved.name}: Initiative {old_s} → {new_s}"
+
+    return out, notice
 
 
 def _tick_conditions_for_members(

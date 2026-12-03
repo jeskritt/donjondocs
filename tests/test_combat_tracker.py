@@ -36,6 +36,7 @@ from app.services.combat_engine import (
     import_keeps_into,
     is_bloodied,
     move_combatant_to_group,
+    reorder_turn_slots,
     roll_initiatives,
     sra2_wound_penalty,
 )
@@ -313,6 +314,56 @@ def test_clear_non_keeps_and_copy_keeps_and_import_keeps():
     # Re-importing doesn't double up existing keeps.
     _, added_again = import_keeps_into(st, merged)
     assert added_again == 0
+
+
+def test_play_mode_reorder_four_way_tie_delay_and_ready():
+    # 4 slots tied on Init 15 (3 solos + 1 group) with differing init_mods.
+    g = InitiativeGroup(id="grp-1", name="Pack Alpha", initiative=15, init_mod=1)
+    a = Combatant(id="c-a", name="Alpha", initiative=15, init_mod=4)
+    b = Combatant(id="c-b", name="Bravo", initiative=15, init_mod=2)
+    d = Combatant(id="c-d", name="Delta", initiative=15, init_mod=-1)
+    wolf = Combatant(id="c-w", name="Wolf", group_id="grp-1", initiative=15, init_mod=2)
+    fast = Combatant(id="c-f", name="Fast", initiative=20, init_mod=3)
+    slow = Combatant(id="c-s", name="Slow", initiative=8, init_mod=0)
+
+    state = CombatEncounterState(init_groups=[g], combatants=[a, b, d, wolf, fast, slow])
+    # Default tie order breaks by init_mod DESC: Fast(20), Alpha(15,+4), Bravo(15,+2), Pack Alpha(15,+1), Delta(15,-1), Slow(8)
+    slots = build_turn_slots(state)
+    assert [s.slot_id for s in slots] == ["c-f", "c-a", "c-b", "grp-1", "c-d", "c-s"]
+
+    # 1. Reorder inside 4-way tie: move Delta (init_mod -1!) to top of the Init 15 tie cluster!
+    state, msg = reorder_turn_slots(state, ["c-f", "c-d", "c-a", "c-b", "grp-1", "c-s"], "c-d")
+    assert "tie order updated" in msg
+    slots = build_turn_slots(state)
+    assert [s.slot_id for s in slots] == ["c-f", "c-d", "c-a", "c-b", "grp-1", "c-s"]
+    # All 4 stay at Init 15 with strictly descending integer tie-breakers (4, 3, 2, 1).
+    tied = [s for s in slots if s.initiative == 15]
+    assert [s.tie_breaker for s in tied] == [4, 3, 2, 1]
+
+    # 2. Move Pack Alpha above Alpha inside the same 4-way tie -> persists exact group-vs-solo order.
+    state, msg = reorder_turn_slots(state, ["c-f", "c-d", "grp-1", "c-a", "c-b", "c-s"], "grp-1")
+    slots = build_turn_slots(state)
+    assert [s.slot_id for s in slots] == ["c-f", "c-d", "grp-1", "c-a", "c-b", "c-s"]
+    assert [s.tie_breaker for s in slots if s.initiative == 15] == [4, 3, 2, 1]
+
+    # 3. Delay (drag down across initiatives): Fast (20) dragged below Delta (15) -> adopts 15 after Delta.
+    state, msg = reorder_turn_slots(state, ["c-d", "c-f", "grp-1", "c-a", "c-b", "c-s"], "c-f")
+    assert "20 → 15" in msg
+    slots = build_turn_slots(state)
+    assert [s.slot_id for s in slots] == ["c-d", "c-f", "grp-1", "c-a", "c-b", "c-s"]
+    assert next(s for s in slots if s.slot_id == "c-f").initiative == 15
+
+    # 4. Ready (drag up across initiatives): Slow (8) dragged to very top above Delta (15) -> adopts 15 before Delta.
+    state, msg = reorder_turn_slots(state, ["c-s", "c-d", "c-f", "grp-1", "c-a", "c-b"], "c-s")
+    assert "8 → 15" in msg
+    slots = build_turn_slots(state)
+    assert [s.slot_id for s in slots] == ["c-s", "c-d", "c-f", "grp-1", "c-a", "c-b"]
+    assert [s.tie_breaker for s in slots] == [6, 5, 4, 3, 2, 1]
+
+    # 5. Roll All resets tie_breakers back to 0 cleanly.
+    rerolled = roll_initiatives(state, reroll_all=True, rng=random.Random(7))
+    assert all(c.tie_breaker == 0 for c in rerolled.combatants)
+    assert all(grp.tie_breaker == 0 for grp in rerolled.init_groups)
 
 
 def test_system_aware_conditions_lists():
