@@ -43,7 +43,7 @@ from app.services.combat_engine import (
     sra2_wound_penalty,
 )
 from app.services.combat_io import parse_combat_import
-from app.services.combat_parser import parse_combat_stats
+from app.services.combat_parser import extract_character_combat_stats, parse_combat_stats
 from app.services.combat_service import (
     CombatServiceError,
     create_encounter,
@@ -376,6 +376,81 @@ def test_play_mode_reorder_four_way_tie_delay_and_ready():
     rerolled = roll_initiatives(state, reroll_all=True, rng=random.Random(7))
     assert all(c.tie_breaker == 0 for c in rerolled.combatants)
     assert all(grp.tie_breaker == 0 for grp in rerolled.init_groups)
+
+
+@pytest.mark.asyncio
+async def test_extract_character_combat_stats_5e_and_sra2(db_session):
+    from app.schemas.char_sheet_specific import CharacterClassEntry
+    from app.security import hash_password
+    from app.services.character_service import create_character, update_character
+
+    u = User(
+        id="pc-extract-u1",
+        username="pc_extract_gm",
+        email="pc_extract@example.com",
+        hashed_password=hash_password("Pass123!"),
+        role=UserRole.STANDARD,
+    )
+    db_session.add(u)
+    await db_session.commit()
+    u_ctx = UserContext.from_user(u)
+
+    # 1. 5e character with custom HP, Temp HP, DEX, and resistance.
+    rec_5e = await create_character(
+        db_session,
+        "Torak Hero",
+        SheetStyle.DND5E,
+        u,
+        classes=[CharacterClassEntry(name="Fighter", level=3)],
+    )
+    rec_5e = await update_character(
+        db_session,
+        rec_5e.id,
+        {
+            "hp_max": 32,
+            "hp_current": 25,
+            "hp_temp": 5,
+            "dex_score": {"base": 16, "racial": 0, "level": 0, "misc": 0},
+            "resistances": "fire, poison",
+        },
+        u_ctx,
+    )
+    stats_5e = extract_character_combat_stats(rec_5e)
+    assert stats_5e["name"] == "Torak Hero"
+    assert stats_5e["hp_max"] == 32
+    assert stats_5e["hp_current"] == 25
+    assert stats_5e["hp_temp"] == 5
+    assert stats_5e["init_mod"] == 3
+    assert stats_5e["ac"] >= 13
+    assert "fire" in stats_5e["resistances"]
+
+    # 2. Shadowrun: Anarchy 2.0 character with main armor, thresholds, and checked wound.
+    rec_sra2 = await create_character(
+        db_session,
+        "Kestrel",
+        SheetStyle.SHADOWRUN_ANARCHY_2,
+        u,
+    )
+    rec_sra2 = await update_character(
+        db_session,
+        rec_sra2.id,
+        {
+            "strength": 4,
+            "agility": 5,
+            "willpower": 3,
+            "armor": [{"name": "Armor Jacket", "rating": 3, "slot": "main"}],
+            "wounds": {"light": [True, False], "serious": [False], "incapacitated": False, "stim_patch_active": True},
+        },
+        u_ctx,
+    )
+    stats_sra2 = extract_character_combat_stats(rec_sra2)
+    assert stats_sra2["name"] == "Kestrel"
+    assert stats_sra2["init_mod"] == 5
+    assert stats_sra2["armor"] == 3
+    assert stats_sra2["phys_thresholds"] == [7, 10, 13]  # STR 4 + Armor 3 = 7 / 10 / 13
+    assert stats_sra2["mental_thresholds"] == [3, 6, 9]  # WIL 3 = 3 / 6 / 9
+    assert stats_sra2["light"] == [True, False]
+    assert stats_sra2["stim_patch_active"] is True
 
 
 def test_example_hound_master_adventure_pack_validates():
