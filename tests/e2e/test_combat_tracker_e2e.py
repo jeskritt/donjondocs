@@ -339,3 +339,23 @@ def test_combat_tracker_full_workflow_e2e(
     expect(authed_page.get_by_text("Goblin Caves").first).to_be_visible()
     expect(authed_page.get_by_text("Cave Entrance").first).to_be_visible()
     expect(authed_page.get_by_text("Goblin Boss Lair").first).to_be_visible()
+
+    # --- 7. Add from My Characters into an Encounter (regression test) ---
+    torak_json = Path(__file__).resolve().parent.parent.parent / "examples" / "Torak Vermil.json"
+    authed_page.goto(f"{base}/characters")
+    authed_page.get_by_role("button", name="Import").click()
+    cimp_dlg = active_dialog(authed_page)
+    cimp_dlg.locator("input[type='file']").set_input_files(str(torak_json))
+    expect(cimp_dlg).to_be_hidden()
+    expect(authed_page.get_by_text("Torak Vermil").first).to_be_visible()
+
+    authed_page.goto(f"{base}/combat")
+    authed_page.get_by_role("link", name="Goblin Boss Lair").click()
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    authed_page.get_by_role("button", name="Add from My Characters").click()
+    my_dlg = active_dialog(authed_page)
+    my_dlg.locator(".q-checkbox", has_text="Torak Vermil").click()
+    my_dlg.get_by_role("button", name="Add Selected").click()
+    expect(my_dlg).to_be_hidden()
+    expect(authed_page.get_by_text("Torak Vermil").first).to_be_visible()
+    expect(authed_page.locator("a[href^='/character/']").first).to_be_visible()

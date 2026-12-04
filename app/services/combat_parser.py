@@ -237,39 +237,107 @@ def parse_combat_stats(
     return out
 
 
+def _parse_signed_mod(val: Any, default: int = 0) -> int:
+    """Parse an integer or signed modifier string like `'+3'`, `'-1'`, `'0'` cleanly."""
+    if val is None or isinstance(val, bool):
+        return default
+    if isinstance(val, (int, float)):
+        return int(val)
+    m = _SIGNED_INT.search(str(val))
+    return int(m.group(1)) if m else default
+
+
+def _stringify_mods(val: Any) -> str:
+    """Convert a character defense list (`['fire', 'cold']`) or string into a compact string."""
+    if not val:
+        return ""
+    if isinstance(val, str):
+        return val.strip()[:500]
+    if isinstance(val, (list, tuple, set)):
+        parts = [str(x).strip() for x in val if str(x).strip()]
+        return ", ".join(parts)[:500]
+    return str(val).strip()[:500]
+
+
 def extract_character_combat_stats(record: Any) -> dict[str, Any]:
     """Compute live combat-tracker stats from a saved `CharacterRecord` via its builder."""
     style = resolve_style(record.style)
     parsed = parse_character(style, record.character_data or {})
-    vd = get_builder(style)(parsed).build()
+    vd = get_builder(parsed).build()
 
     if is_sra2_style(style):
         wounds = vd.get("wounds") or {}
-        phys = wounds.get("physical_thresholds") or [3, 6, 9]
-        ment = wounds.get("mental_thresholds") or [3, 6, 9]
-        light_boxes = list(wounds.get("light") or [False, False])
-        serious_boxes = list(wounds.get("serious") or [False])
-        attrs = vd.get("attributes") or {}
-        agi = int(attrs.get("AGI", 2)) if isinstance(attrs, dict) else 2
+        light_boxes = [bool(x) for x in (wounds.get("light_boxes") or [False, False])]
+        serious_boxes = [bool(x) for x in (wounds.get("serious_boxes") or [False])]
+        thresholds = wounds.get("thresholds") or []
+
+        # Prefer Main armor thresholds when equipped, otherwise first (No armor) row.
+        phys_row = next(
+            (r for r in thresholds if str(r.get("label", "")).lower().startswith("main armor")),
+            thresholds[0] if thresholds else None,
+        )
+        ment_row = next(
+            (r for r in thresholds if str(r.get("label", "")).lower().startswith("mental")),
+            None,
+        )
+        phys_t = (
+            [int(phys_row["light"]), int(phys_row["serious"]), int(phys_row["incap"])]
+            if isinstance(phys_row, dict)
+            else [3, 6, 9]
+        )
+        ment_t = (
+            [int(ment_row["light"]), int(ment_row["serious"]), int(ment_row["incap"])]
+            if isinstance(ment_row, dict)
+            else [3, 6, 9]
+        )
+
+        main_armor = next((a for a in (getattr(parsed, "armor", None) or []) if a.slot == "main"), None)
+        armor_total = (int(main_armor.rating) if main_armor is not None else 0) + int(
+            wounds.get("amp_armor_bonus") or 0
+        )
+        agi = int(getattr(parsed, "agility", 2) or 2)
         return {
             "name": record.name,
             "init_mod": agi,
-            "armor": int(vd.get("armor_total") or 0),
-            "phys_thresholds": [int(x) for x in phys[:3]] if len(phys) >= 3 else [3, 6, 9],
-            "mental_thresholds": [int(x) for x in ment[:3]] if len(ment) >= 3 else [3, 6, 9],
-            "light": [bool(x) for x in light_boxes],
-            "serious": [bool(x) for x in serious_boxes],
+            "armor": max(0, armor_total),
+            "phys_thresholds": phys_t,
+            "mental_thresholds": ment_t,
+            "light": light_boxes,
+            "serious": serious_boxes,
             "incapacitated": bool(wounds.get("incapacitated", False)),
             "stim_patch_active": bool(wounds.get("stim_patch_active", False)),
         }
 
-    hp = vd.get("hp") or {}
+    top_bar = vd.get("top_bar") or {}
+    combat = vd.get("combat") or {}
+    hp_max_raw = top_bar.get("hp_max")
+    if hp_max_raw is None:
+        hp_max_raw = getattr(parsed, "hp_max", 10)
+    hp_max = max(0, int(hp_max_raw or 0))
+
+    hp_cur_raw = top_bar.get("hp_current")
+    if hp_cur_raw is None:
+        hp_cur_raw = getattr(parsed, "hp_current", hp_max)
+    hp_cur = max(0, int(hp_cur_raw if hp_cur_raw is not None else hp_max))
+
+    hp_temp_raw = combat.get("hp_temp")
+    if hp_temp_raw is None:
+        hp_temp_raw = getattr(parsed, "hp_temp", 0)
+
+    ac_raw = top_bar.get("ac")
+    dr_raw = top_bar.get("dr")
+    if dr_raw is None and isinstance(vd.get("dr_breakdown"), dict):
+        dr_raw = vd["dr_breakdown"].get("total")
+
     return {
         "name": record.name,
-        "hp_max": max(0, int(hp.get("maximum") or 10)),
-        "hp_current": max(0, int(hp.get("current") if hp.get("current") is not None else (hp.get("maximum") or 10))),
-        "hp_temp": max(0, int(hp.get("temp") or 0)),
-        "ac": max(0, int(vd.get("ac") or 10)),
-        "dr": max(0, int(vd.get("damage_reduction") or 0)),
-        "init_mod": int(vd.get("initiative") or 0),
+        "hp_max": hp_max,
+        "hp_current": hp_cur,
+        "hp_temp": max(0, int(hp_temp_raw or 0)),
+        "ac": max(0, int(ac_raw if ac_raw is not None else 10)),
+        "dr": max(0, int(dr_raw or 0)),
+        "init_mod": _parse_signed_mod(top_bar.get("initiative"), default=0),
+        "vulnerabilities": _stringify_mods(combat.get("vulnerabilities")),
+        "resistances": _stringify_mods(combat.get("resistances")),
+        "immunities": _stringify_mods(combat.get("immunities")),
     }

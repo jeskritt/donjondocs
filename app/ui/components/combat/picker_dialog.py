@@ -9,10 +9,13 @@ Interactions:
 
 from __future__ import annotations
 
+import logging
 import uuid
 from typing import Awaitable, Callable
 
 from nicegui import ui
+
+logger = logging.getLogger(__name__)
 
 from app.schemas.combat import (
     CombatEncounterState,
@@ -46,7 +49,10 @@ async def open_catalog_picker_dialog(
 
     cur_state = get_state()
 
-    with ui.dialog() as dlg, ui.card().classes("w-full max-w-xl max-h-[88vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
+    with ui.context.client.content:
+        dlg = ui.dialog()
+        dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
+    with dlg, ui.card().classes("w-full max-w-xl max-h-[88vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
         ui.label("Add from Creature Catalog & System Stat Blocks").classes("text-lg font-bold text-white mb-1")
 
         if not presets:
@@ -284,7 +290,10 @@ async def open_my_characters_picker_dialog(
     async with service_session() as session:
         chars = await list_user_characters(session, user.id)
 
-    with ui.dialog() as dlg, ui.card().classes("w-full max-w-md max-h-[80vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
+    with ui.context.client.content:
+        dlg = ui.dialog()
+        dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
+    with dlg, ui.card().classes("w-full max-w-md max-h-[80vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
         ui.label("Add from My Characters").classes("text-lg font-bold text-white mb-1")
         if not chars:
             ui.label("You don't have any saved characters yet.").classes("text-sm text-gray-400 italic py-2")
@@ -306,47 +315,55 @@ async def open_my_characters_picker_dialog(
             if not chosen:
                 notify_error("Select at least one character.")
                 return
-            live_state = get_state().model_copy(deep=True)
-            for ch in chosen:
-                stats = extract_character_combat_stats(ch)
-                if is_sra2_style(ch.style):
-                    c_obj = Combatant(
-                        id=str(uuid.uuid4()),
-                        name=stats["name"][:100],
-                        disposition="friendly",
-                        keep=True,
-                        visible=True,
-                        source_kind="character",
-                        source_id=ch.id,
-                        init_mod=int(stats.get("init_mod", 0)),
-                        sra2=Sra2CombatWounds(
-                            armor=int(stats.get("armor", 0)),
-                            phys_thresholds=stats.get("phys_thresholds", [3, 6, 9]),
-                            mental_thresholds=stats.get("mental_thresholds", [3, 6, 9]),
-                            light=stats.get("light", [False, False]),
-                            serious=stats.get("serious", [False]),
-                            incapacitated=bool(stats.get("incapacitated", False)),
-                            stim_patch_active=bool(stats.get("stim_patch_active", False)),
-                        ),
-                    )
-                else:
-                    c_obj = Combatant(
-                        id=str(uuid.uuid4()),
-                        name=stats["name"][:100],
-                        disposition="friendly",
-                        keep=True,
-                        visible=True,
-                        source_kind="character",
-                        source_id=ch.id,
-                        init_mod=int(stats.get("init_mod", 0)),
-                        hp_max=int(stats.get("hp_max", 10)),
-                        hp_current=int(stats.get("hp_current", 10)),
-                        hp_temp=int(stats.get("hp_temp", 0)),
-                        ac=int(stats.get("ac", 10)),
-                        dr=int(stats.get("dr", 0)),
-                    )
-                live_state.combatants.append(c_obj)
-            await save_state(live_state)
+            try:
+                live_state = get_state().model_copy(deep=True)
+                for ch in chosen:
+                    stats = extract_character_combat_stats(ch)
+                    if is_sra2_style(ch.style):
+                        c_obj = Combatant(
+                            id=str(uuid.uuid4()),
+                            name=stats["name"][:100],
+                            disposition="friendly",
+                            keep=True,
+                            visible=True,
+                            source_kind="character",
+                            source_id=ch.id,
+                            init_mod=int(stats.get("init_mod", 0)),
+                            sra2=Sra2CombatWounds(
+                                armor=int(stats.get("armor", 0)),
+                                phys_thresholds=stats.get("phys_thresholds", [3, 6, 9]),
+                                mental_thresholds=stats.get("mental_thresholds", [3, 6, 9]),
+                                light=stats.get("light", [False, False]),
+                                serious=stats.get("serious", [False]),
+                                incapacitated=bool(stats.get("incapacitated", False)),
+                                stim_patch_active=bool(stats.get("stim_patch_active", False)),
+                            ),
+                        )
+                    else:
+                        c_obj = Combatant(
+                            id=str(uuid.uuid4()),
+                            name=stats["name"][:100],
+                            disposition="friendly",
+                            keep=True,
+                            visible=True,
+                            source_kind="character",
+                            source_id=ch.id,
+                            init_mod=int(stats.get("init_mod", 0)),
+                            hp_max=int(stats.get("hp_max", 10)),
+                            hp_current=int(stats.get("hp_current", 10)),
+                            hp_temp=int(stats.get("hp_temp", 0)),
+                            ac=int(stats.get("ac", 10)),
+                            dr=int(stats.get("dr", 0)),
+                            vulnerabilities=str(stats.get("vulnerabilities") or "")[:500],
+                            resistances=str(stats.get("resistances") or "")[:500],
+                            immunities=str(stats.get("immunities") or "")[:500],
+                        )
+                    live_state.combatants.append(c_obj)
+                await save_state(live_state)
+            except Exception as exc:
+                logger.exception("Failed to add characters to encounter")
+                notify_error(f"Could not add character(s): {exc}")
+                return
             notify_success(f"Added {len(chosen)} character(s)")
             dlg.close()
 
