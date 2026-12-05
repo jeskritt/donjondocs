@@ -12,6 +12,7 @@ from nicegui import app, ui
 from app.config import get_settings
 from app.user_roles import UserRole
 from app.ui.auth import current_user_context
+from app.ui.components.brand_icon import render_brand_icon
 
 
 def build_header():
@@ -24,8 +25,10 @@ def build_header():
         "border-bottom: 1px solid rgba(79, 70, 229, 0.2);"
     ):
         # Left: App name
-        with ui.row().classes("items-center gap-3 cursor-pointer no-wrap"):
-            ui.icon("shield", size="sm").classes("text-indigo-600")
+        with ui.row().classes("items-center gap-2.5 cursor-pointer no-wrap").on(
+            "click", lambda: ui.navigate.to("/")
+        ):
+            render_brand_icon(size_px=28)
             ui.label(settings.APP_NAME).classes("text-lg font-semibold text-slate-200 tracking-tight")
 
         # Center: Nav links

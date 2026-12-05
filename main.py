@@ -142,12 +142,14 @@ async def startup():
 
 if __name__ in {"__main__", "__mp_main__"}:
     import os
+    from app.ui.components.brand_icon import FAVICON_PATH
 
     # PORT is a deploy-platform convention (Render, Heroku, Fly) — not
     # app config — so it's read directly from the environment rather
     # than going through Settings. Defaults to 8080 for local dev.
     ui.run(
         title=settings.APP_NAME,
+        favicon=FAVICON_PATH,
         storage_secret=settings.STORAGE_SECRET,
         reload=False,  # temporarily disabled for stability
         host="0.0.0.0",

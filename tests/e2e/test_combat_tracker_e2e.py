@@ -87,13 +87,16 @@ def test_combat_tracker_full_workflow_e2e(
     expect(adv_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Death House").first).to_be_visible()
 
+    # Confirm new DonjonDocs crenulated tower SVG renders in header.
+    expect(authed_page.locator("header svg[aria-label='DonjonDocs']")).to_be_visible()
+
     authed_page.get_by_role("button", name="New Encounter").first.click()
     new_enc_dlg = active_dialog(authed_page)
     fill_field(new_enc_dlg, "Encounter Name", "Room 1: Gatehouse")
     select_quasar_option(authed_page, new_enc_dlg, "Adventure / Group", "Death House")
     new_enc_dlg.get_by_role("button", name="Create").click()
     expect(new_enc_dlg).to_be_hidden()
-    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+\?mode=setup$"))
     expect(authed_page.get_by_text("Room 1: Gatehouse").first).to_be_visible()
 
     # Add Keep Friendly PC (Concentrating) via Add Custom / PC.
@@ -280,7 +283,7 @@ def test_combat_tracker_full_workflow_e2e(
     fill_field(ndlg, "Encounter Name", "Fight Two")
     ndlg.get_by_role("button", name="Create").click()
     expect(ndlg).to_be_hidden()
-    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+\?mode=setup$"))
 
     # Fight Two has Valen (Keep), NOT Hound Master or Wolf or Ogre!
     expect(authed_page.get_by_text("Valen").first).to_be_visible()
@@ -340,7 +343,7 @@ def test_combat_tracker_full_workflow_e2e(
     expect(authed_page.get_by_text("Cave Entrance").first).to_be_visible()
     expect(authed_page.get_by_text("Goblin Boss Lair").first).to_be_visible()
 
-    # --- 7. Add from My Characters into an Encounter (regression test) ---
+    # --- 7. Opening Existing Encounters Defaults to Play Mode + Add from My Characters ---
     torak_json = Path(__file__).resolve().parent.parent.parent / "examples" / "Torak Vermil.json"
     authed_page.goto(f"{base}/characters")
     authed_page.get_by_role("button", name="Import").click()
@@ -349,9 +352,31 @@ def test_combat_tracker_full_workflow_e2e(
     expect(cimp_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Torak Vermil").first).to_be_visible()
 
+    # Open Torak's character sheet and verify page tabs are horizontally centered!
+    authed_page.locator("tr", has_text="Torak Vermil").get_by_role("button", name="Open").click()
+    expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
+    allies_tab = authed_page.get_by_role("tab", name="Allies & Stat Blocks")
+    expect(allies_tab).to_be_visible()
+    tabs_wrap_box = authed_page.locator(".q-tabs").first.bounding_box()
+    tab_box = allies_tab.bounding_box()
+    assert tabs_wrap_box is not None and tab_box is not None
+    # Middle tab center should sit close to the full-width q-tabs center (not left-aligned).
+    wrap_center = tabs_wrap_box["x"] + tabs_wrap_box["width"] / 2
+    tab_center = tab_box["x"] + tab_box["width"] / 2
+    assert abs(tab_center - wrap_center) < 60, f"Tabs not centered: tab={tab_center} vs wrap={wrap_center}"
+
+    # Opening existing Cave Entrance (saved in setup) defaults directly to Play Mode!
+    authed_page.goto(f"{base}/combat")
+    authed_page.get_by_role("link", name="Cave Entrance").click()
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    expect(authed_page.get_by_text("Round 1")).to_be_visible()
+    expect(authed_page.get_by_text("Goblin Scout").first).to_be_visible()
+
+    # Opening existing empty Goblin Boss Lair defaults to Play Mode with 1-click Switch to Setup Mode.
     authed_page.goto(f"{base}/combat")
     authed_page.get_by_role("link", name="Goblin Boss Lair").click()
     expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+$"))
+    authed_page.get_by_role("button", name="Switch to Setup Mode").click()
     authed_page.get_by_role("button", name="Add from My Characters").click()
     my_dlg = active_dialog(authed_page)
     my_dlg.locator(".q-checkbox", has_text="Torak Vermil").click()

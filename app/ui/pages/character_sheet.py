@@ -370,15 +370,16 @@ async def character_sheet_page(char_id: str):
     # (which sits at top-[60px]). Tab content swaps via tab_panels — one URL,
     # no router. State["active_page"] mirrors the tab so a top-level _save
     # rerender doesn't snap users back to the Character tab.
-    with ui.row().classes(
-        "w-full sticky top-[140px] z-30 bg-[#1e1e2f] border-b border-gray-700 items-center justify-between pr-4"
+    with ui.element("div").classes(
+        "relative w-full sticky top-[140px] z-30 bg-[#1e1e2f] border-b border-gray-700"
     ):
-        with ui.tabs(value=state["active_page"]).classes("bg-transparent") as page_tabs:
+        with ui.tabs(value=state["active_page"]).classes("w-full bg-transparent") as page_tabs:
             ui.tab(PAGE_CHARACTER)
             ui.tab(PAGE_ALLIES)
             ui.tab(PAGE_NOTES)
         page_tabs.bind_value(state, "active_page")
-        status_updater_ref["fn"] = build_save_status_pill(saver.flush_now)
+        with ui.element("div").classes("absolute right-4 top-1/2 -translate-y-1/2 z-10"):
+            status_updater_ref["fn"] = build_save_status_pill(saver.flush_now)
 
     with ui.tab_panels(page_tabs, value=state["active_page"]).bind_value(state, "active_page").classes("w-full bg-transparent"):
         # -------------------------------------------------------------------

@@ -20,6 +20,7 @@ from nicegui import context, ui
 from app.config import get_settings
 from app.ui.auth import sanitize_redirect_target
 from app.ui.theme import apply_auth_background, apply_global_styles, notify_error
+from app.ui.components.brand_icon import render_brand_icon
 
 
 @ui.page("/login")
@@ -46,7 +47,7 @@ async def login_page(redirect_to: str = "/"):
         with ui.card().classes("auth-card"):
             # Logo / Title
             with ui.column().classes("items-center mb-6 gap-2"):
-                ui.icon("shield", size="xl").classes("text-indigo-600")
+                render_brand_icon(size_px=52)
                 ui.label(settings.APP_NAME).classes("text-2xl font-bold text-slate-200 tracking-tight")
                 ui.label("Sign in to your account").classes("text-sm text-slate-400")
 
