@@ -576,7 +576,8 @@ async def test_combat_service_crud_rbac_and_backup_v4(db_session):
     assert [e.id for e in adv_encs] == [second_enc.id, updated.id]
 
     envelope = await create_backup(db_session)
-    assert envelope.backup_version == BACKUP_VERSION == 5
+    assert envelope.backup_version == BACKUP_VERSION
+    assert BACKUP_VERSION >= 5
     assert len(envelope.combat_encounter_groups) == 2
     assert len(envelope.combat_encounters) == 4
 

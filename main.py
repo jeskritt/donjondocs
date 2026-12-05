@@ -21,7 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from nicegui import app, ui
 
 from app.config import get_settings
-from app.api import auth_routes, user_routes, character_routes, character_addons_routes, creature_routes, combat_routes
+from app.api import auth_routes, user_routes, character_routes, character_addons_routes, creature_routes, combat_routes, domain_routes
 from app.rate_limit import limiter
 from app.security_headers import SecurityHeadersMiddleware
 from app.services._errors import ServiceError, service_error_handler
@@ -86,12 +86,13 @@ app.include_router(character_addons_routes.allies_router, prefix="/api/allies", 
 app.include_router(character_addons_routes.notes_router, prefix="/api/notes", tags=["notes"])
 app.include_router(creature_routes.router, prefix="/api/creatures", tags=["creatures"])
 app.include_router(combat_routes.router, prefix="/api/combat", tags=["combat"])
+app.include_router(domain_routes.router, prefix="/api/domains", tags=["domains"])
 
 # ---------------------------------------------------------------------------
 # Import NiceGUI pages (registering @ui.page routes)
 # ---------------------------------------------------------------------------
 
-from app.ui.pages import login, register, dashboard, profile, admin, character_sheet, characters, creatures, combat  # noqa: F401, E402
+from app.ui.pages import login, register, dashboard, profile, admin, character_sheet, characters, creatures, combat, domains  # noqa: F401, E402
 
 
 # ---------------------------------------------------------------------------

@@ -1,68 +1,71 @@
-# RBAC
+# RBAC & Authorization
 
 - [Roles](#roles)
 - [Authentication](#authentication)
 - [Authorization rules](#authorization-rules)
+- [Domains 4-tier sharing matrix](#domains-4-tier-sharing-matrix)
 - [Custom global content](#custom-global-content)
 
 ## Roles
 
-Defined in `app/models/user.py` as `UserRole`:
+Defined in `app/user_roles.py` (`UserRole`, re-exported by `app/models/user.py`):
 
 | Role | Capabilities |
 | --- | --- |
-| `admin` | Full access. Read/write any character; manage all users, reseed global rule data, and export password-verified backups (`/admin/users`) |
-| `premium` | Standard rights + reserved for future quota expansion |
-| `standard` | Own characters only. Hard cap of 25 characters per `create_character` |
+| `admin` | Full access to all characters, creatures, combat encounters, and domains; user CRUD, global data reseed, and password-reauthenticated backup downloads at `/admin/users` |
+| `premium` | Unlimited own characters, creatures, combat encounters, and domains |
+| `standard` | Own resources only; hard cap of 25 characters per `create_character` |
 
-### Promoting an existing user to Admin via CLI
-
-To promote an existing `standard` or `premium` account to `admin` (for example on a local DB or Render shell):
+### Promoting a user to Admin via CLI
 
 ```bash
 python cli.py set-role --email you@example.com --role admin
 ```
 
-Verify with `python cli.py list-users`. The user should sign out and back in if their active browser session cached an older role.
+Verify with `python cli.py list-users`. Sign out and back in if an active browser session cached the old role.
 
 ## Authentication
 
-Two parallel mechanisms — both backed by the same `users` table:
+Two parallel mechanisms backed by the same `users` table:
 
-1. **NiceGUI session** — `app.storage.user["authenticated"]` is set after a successful login. `app/ui/middleware.py:AuthMiddleware` redirects unauthenticated requests for any non-public path to `/login?redirect_to=...`.
-2. **JWT cookie** — `/api/auth/login` returns an HttpOnly `access_token` cookie. `app/api/deps.py:get_current_user` decodes the JWT and loads the `User`. Used by every `/api/*` route.
+1. **NiceGUI UI session** — `app.storage.user["authenticated"]` is set on login. `app/ui/middleware.py::AuthMiddleware` redirects unauthenticated requests on non-public routes to `/login?redirect_to=...`.
+2. **JWT HttpOnly cookie** — `/api/auth/login` sets an HttpOnly `access_token` cookie. `app/api/deps.py::get_current_user` decodes the JWT and loads the active `User` on every `/api/*` endpoint.
 
-Public allow-list (in middleware): `/login`, `/register`, plus the prefixes `/_nicegui`, `/api/`, `/_static`. Adding a new public route requires explicitly editing this list.
+Public allow-list (`app/ui/middleware.py`): `/login`, `/register`, plus prefixes `/_nicegui`, `/api/`, `/_static`.
 
 ## Authorization rules
 
-All authorization lives in services, not routes. The pattern is:
+All authorization is enforced in `app/services/*` using `UserContext` (`app/user_context.py`). Services raise `ServiceError` subclasses (`CharacterServiceError`, `CreatureServiceError`, `CombatServiceError`, `DomainServiceError`, `DomainConflictError`, `UserServiceError`) carrying an explicit HTTP `status_code` (`400`, `403`, `404`, `409`), translated centrally by `service_error_handler` in `app/services/_errors.py`.
 
-```python
-char = await get_character(session, character_id, current_user)
-# get_character raises CharacterServiceError if:
-#  - the character doesn't exist
-#  - current_user is not the owner AND not admin
-```
-
-Routes translate `CharacterServiceError` to HTTP status: 404 if the message contains "not found", 403 otherwise (see `app/api/character_routes.py:38`).
-
-Matrix:
-
-| Actor | Own character | Other user's character | Notes |
+| Resource | Owner | Other standard/premium | Admin |
 | --- | --- | --- | --- |
-| owner | full CRUD | — | — |
-| other standard/premium | — | 403 | — |
-| admin | full CRUD | full CRUD | Can also reset user passwords via `cli.py reset-password` or `/admin/users` |
-| unauthenticated | redirect to `/login` (UI) or 401 (API) | same | — |
+| **Characters, Allies & Notes** | Full CRUD | `403` | Full CRUD |
+| **Creature Catalog** | Full CRUD + `is_public` toggle | Read / Copy / Export if `is_public=True`, else `403` | Full CRUD |
+| **Combat Tracker & Adventures** | Full CRUD | `403` | Full CRUD |
+| **Domains (Bastions/Strongholds/Towns)** | Full CRUD + sharing | See 4-tier matrix below | Full CRUD |
+| **Admin Panel (`/admin/users`)** | — | `403` | Full access |
 
-User management routes (`/admin/users/*`) check `current_user.role == UserRole.ADMIN`; non-admins get 403.
+## Domains 4-tier sharing matrix
+
+Domains (`app/services/domain_service.py::resolve_domain_access`) combine sheet-level `visibility` (`private` | `public_view`) with per-user `domain_shares` rows (`view` | `edit`):
+
+| Access Level | Condition | View / Copy / Export | Edit Header, Stats & Cards | Manage Shares / Visibility / Delete Domain |
+| --- | --- | --- | --- | --- |
+| **Owner / Admin** | `owner_id == user.id` or `ADMIN` | Yes | Yes | Yes |
+| **Editable by Invite** | `domain_shares.permission == "edit"` | Yes | Yes | No (`403`) |
+| **Viewable by Invite** | `domain_shares.permission == "view"` | Yes | No (`403`) | No (`403`) |
+| **Viewable by All** | `visibility == "public_view"` | Yes | No (`403`) | No (`403`) |
+| **Private (Uninvited)** | `visibility == "private"` and no share row | No (`403`) | No (`403`) | No (`403`) |
+
+Security invariants:
+- Collaborator invites resolve users by exact case-insensitive username — user emails and account rosters are never exposed to non-admins.
+- `shares` lists are only returned to owners/admins.
+- Copying or importing a Creature or Domain always assigns `owner_id = caller`, resets visibility to private, and strips prior shares.
 
 ## Custom global content
 
-`global_class`, `global_skill`, `global_weapon`, `global_armor`, `global_item`, `global_attribute`:
-
+All ten `global_*` tables scope user-created records cleanly:
 - `owner_id IS NULL` → seeded from `data/`, visible to all users.
-- `owner_id = <user.id>` → user-defined custom entry, visible only to that user (and admins).
+- `owner_id = <user.id>` → custom entry visible only to that user (and admins).
 
-The `list_*` helpers in `app/services/global_items_service.py` filter by `(owner_id IS NULL OR owner_id = :user_id)` so user-scoping is automatic at the query layer.
+Lookup helpers in `app/services/global_items_service.py` filter `(owner_id IS NULL OR owner_id = :user_id)`.

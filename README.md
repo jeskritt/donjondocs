@@ -1,20 +1,23 @@
 # DonjonDocs
 
-**A home for your tabletop characters, and your monsters too.**
+**A home for your tabletop characters, monsters, encounters, and campaign domains.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, and **Shadowrun: Anarchy 2.0** characters in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, and **Shadowrun: Anarchy 2.0** characters — plus your **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
-*Explore more views in the **[Screenshot Gallery](docs/gallery.md)** — D&D 2024 Weapon Mastery, 2-column PHB Creature Catalog, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Combat Maneuvers, and the Admin Panel.*
+*Explore more views in the **[Screenshot Gallery](docs/gallery.md)** — Combat Tracker, Domains Tracker, D&D 2024 Weapon Mastery, 2-column PHB Creature Catalog, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Combat Maneuvers, and the Admin Panel.*
 
 ## What it is
 
-A *living* digital character sheet. Update an attribute and your skills, saves, AC, attack bonuses, spell DCs, dice pools, or wound thresholds recalculate in front of you. Click a checkbox and a spell slot or wound box is marked. Hit **Short Rest**, **Long Rest**, or **New Run** and the right things refresh.
+A *living* digital tabletop workspace. Update an attribute and your skills, saves, AC, attack bonuses, spell DCs, dice pools, or wound thresholds recalculate immediately in memory while coalesced background saves keep the UI snappy even over remote databases. Click a checkbox and a spell slot or wound box is marked. Drag handles let you reorder sheet lists, inventory containers, encounter rosters, and domain cards. Hit **Short Rest**, **Long Rest**, or **New Run** and the right things refresh.
 
 Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, companions, wildshape forms, vehicles, drones, spirits, contacts) and **Notes** (session logs, plot hooks, backstory). Both panes accept Markdown — 5e-family sheets even include a **PHB style** switch that redraws them like an open Player's Handbook (parchment, serif body, small-caps headings).
 
-A **Creature Catalog** sits next to your characters: your private bestiary, with one-click sharing for the rest of your group.
+Next to your characters sit three campaign tools:
+- **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
+- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, stage hidden waves and Keep PC rosters, roll initiative, and run turn-by-turn combat with auto-expiring conditions, Bloodied/Concentration DC alerts, and pop-out stat blocks.
+- **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and custom holdings with template-seeded stat pills, sortable Markdown feature/building cards, 4-tier sharing, and live conflict-free collaborative editing.
 
 ## What it's not
 
@@ -136,11 +139,15 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 
 ## Supported Game Systems & Highlights
 
+| Combat Tracker (Play Mode) | Domains Tracker (Organic Towns / Bastions / Strongholds) |
+| :---: | :---: |
+| ![Combat Tracker Play Mode](docs/images/combat_tracker.png) | ![Domains Tracker](docs/images/domains_town.png) |
+
 | D&D 5e (2024) Weapon Mastery & Tooltips | 2-Column PHB Creature Catalog |
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 11 screenshots — including Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 13 screenshots — including Combat Tracker, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Nine rulesets across eight system cards
 
@@ -166,11 +173,23 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 - Adding an Ally seeds a ready-to-edit stat-block template tailored to the system: Monster & Vehicle/Mech templates on 5e-family sheets (Vehicle hidden on Shadowdark), and Contact, Spirit, Drone, Vehicle, and NPC/Threat templates on Shadowrun: Anarchy 2.0 sheets.
 - Toggle **PHB style** on 5e-family sheets to render Allies and Notes in Player's Handbook typography.
 
-### Creature Catalog
-- Build your own bestiary with **Monster** or **Vehicle** stat-block templates, PHB styling, and a 1-column / 2-column layout toggle.
+### Creature Catalog (`/creatures`)
+- Build your own bestiary with **Monster**, **Vehicle**, or **Shadowrun Threat** stat-block templates, PHB styling, dedicated single-creature viewer pages (`/creatures/{id}`), and a 1-column / 2-column layout toggle.
 - Keep creatures private or flip **Public** to share read-only with your group (anyone can one-click **Copy** a public creature into their own editable catalog).
 - Paste a stat block and click **Update from stat block** to auto-extract name, size, type, and CR.
 - Search/filter by name, type, or size, and export/import single creatures as JSON.
+
+### Combat Tracker & Encounter Builder (`/combat`)
+- Organize encounters into collapsible **Adventure Groups** with cross-group drag-and-drop ordering and single-encounter or full **Adventure Pack** JSON export/import.
+- New, copied, and duplicated encounters open in **Setup Mode** (`?mode=setup`) to import player characters, add Creature Catalog monsters, group enemies into shared initiative packs, mark persistent **Keep** combatants (for **Copy Keeps Only → New Encounter**), and stage hidden waves.
+- Opening an existing encounter defaults straight to **Play Mode** with drag-to-reorder turn order, **Roll Missing** / guarded **Roll All** initiative, Quick HP with Bloodied & **Concentration DC** alerts (or discrete SRA2 wound monitors), auto-expiring timed conditions, and standalone pop-out stat blocks (`/combat/statblock/{encounter_id}/{combatant_id}`).
+- Optimistic debounced saves keep turn-by-turn clicks instantaneous even over remote Postgres databases.
+
+### Domains Tracker — Bastions, Strongholds & Towns (`/domains`)
+- Track **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and **Custom Domains** using starter sheet templates and quick-add Markdown card templates.
+- Each domain pairs static details (Name, Type, Location, Owner/Ruler, collapsible Markdown Chronicle) with **customizable header stat pills** (supporting quick `+/-` counters for Population, Monthly SP, Morale, Bastion Defenders, Treasury, Stronghold Grade, etc.) and drag-to-reorder feature/building cards (`Category`, `Level`, `Cost`, `Upkeep`, `Qty`, `Status`, Markdown notes).
+- **4-tier sharing:** Keep domains **Private**, make them **Viewable by All**, or invite teammates by username as **Can View** or **Can Edit** (with one-click **Copy to My Domains** and JSON export/import).
+- **Conflict-free collaborative editing:** Per-card database rows let teammates edit different cards simultaneously with zero collisions; live in-process sync pushes updates across open tabs with `"Live:"` and `"Editing:"` presence badges; atomic `version` checks catch same-card collisions (`409 Conflict`) and open a side-by-side **Conflict Resolution Dialog** so no edits are silently overwritten.
 
 ### Yours to host
 - Single SQLite file (`donjondocs.db`) locally, or PostgreSQL in production (e.g. Render).
@@ -206,7 +225,7 @@ python cli.py reset-password --email alice@example.com --new-password "NewPass12
 
 ### Backups & Restore (CLI)
 
-Snapshot user-owned data (users, characters, allies, notes, creatures, and custom global items) to a portable JSON file:
+Snapshot all user-owned data (users, characters, allies, notes, creatures, combat adventures/encounters, domains/cards/shares, and custom global items) to a portable JSON file (`BACKUP_VERSION = 6`):
 
 ```bash
 python cli.py backup                                            # writes to ./backups/donjondocs-<UTC>.json
@@ -239,15 +258,15 @@ Detailed docs live in [`docs/`](docs/):
 
 | Document | Contents |
 |----------|----------|
-| [Architecture](docs/architecture.md) | Stack, layer diagram, request lifecycle, character-sheet rendering, Creature Catalog |
-| [Database](docs/database.md) | Tables, ER diagram, character data blob structure |
-| [Dependencies](docs/dependencies.md) | Lockfile workflow and dependency notes |
-| [Deployment](docs/deployment.md) | Environment variables, production setup, systemd/Render notes |
-| [Development](docs/development.md) | CLI reference, running tests, data ingestion, migrations |
-| [NiceGUI](docs/nicegui.md) | NiceGUI patterns and sanctioned exceptions |
-| [Operations](docs/operations.md) | Backup & restore CLI, file format, schema-version safety |
-| [RBAC](docs/rbac.md) | Roles, CLI admin promotion, auth flow, authorization rules |
-| [Screenshot Gallery](docs/gallery.md) | Full visual tour across all rule systems, PHB stat blocks, and Admin Panel |
+| [Architecture](docs/architecture.md) | Stack, layer diagram, character sheets, Creature Catalog, Combat Tracker, Domains, DebouncedSaver |
+| [Database](docs/database.md) | Tables, ER diagram, character/combat/domain schemas |
+| [Dependencies](docs/dependencies.md) | Module graph & pip-tools lockfile workflow |
+| [Deployment](docs/deployment.md) | Env vars, Alembic migrations, Render + Supabase guide, self-hosting |
+| [Development](docs/development.md) | CLI reference, running tests, JSON catalog ingestion, migrations |
+| [NiceGUI](docs/nicegui.md) | NiceGUI 4 patterns, `DebouncedSaver`, `DomainSyncHub`, sanctioned exceptions |
+| [Operations](docs/operations.md) | Backup & restore CLI (v6), Admin Panel backups, schema-version safety |
+| [RBAC](docs/rbac.md) | Roles, auth flow, service-layer authorization, Domains 4-tier sharing matrix |
+| [Screenshot Gallery](docs/gallery.md) | Visual tour across all 9 rulesets, Combat Tracker, Domains, and Admin Panel |
 
 ## License
 

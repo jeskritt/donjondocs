@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -243,6 +244,11 @@ def test_combat_tracker_full_workflow_e2e(
     wd_dlg.get_by_role("button", name="Reveal", exact=True).click()
     expect(wd_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Wave 2 Ogre").first).to_be_visible()
+
+    if os.environ.get("CAPTURE_GALLERY_SCREENSHOTS") == "1":
+        authed_page.set_viewport_size({"width": 1440, "height": 900})
+        authed_page.wait_for_timeout(350)
+        authed_page.screenshot(path="docs/images/combat_tracker.png", full_page=False)
 
     # Play Mode drag-and-drop reorder: drag Wave 2 Ogre (Init 8) above Pack Alpha (Init 12) -> adopts Init 12 & tie badges #1/#2!
     authed_page.wait_for_timeout(450)

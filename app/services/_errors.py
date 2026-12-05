@@ -52,8 +52,27 @@ class CombatServiceError(ServiceError):
         super().__init__(message, status_code=status_code)
 
 
+class DomainServiceError(ServiceError):
+    """Domains tracker service error with a user-safe message."""
+
+    def __init__(self, message: str, status_code: int = 400):
+        super().__init__(message, status_code=status_code)
+
+
+class DomainConflictError(DomainServiceError):
+    """Optimistic concurrency conflict (HTTP 409) carrying the latest server state."""
+
+    def __init__(self, message: str, *, latest: dict):
+        self.latest = latest
+        super().__init__(message, status_code=409)
+
+
 async def service_error_handler(_request: Request, exc: ServiceError) -> JSONResponse:
+    body: dict = {"detail": exc.message}
+    latest = getattr(exc, "latest", None)
+    if latest is not None:
+        body["latest"] = latest
     return JSONResponse(
         status_code=exc.status_code,
-        content={"detail": exc.message},
+        content=body,
     )

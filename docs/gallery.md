@@ -1,6 +1,6 @@
 # DonjonDocs Screenshot Gallery
 
-A visual tour of DonjonDocs across its supported game systems, play-time sheet controls, PHB parchment styling, Creature Catalog, and self-hosted Admin Panel.
+A visual tour of DonjonDocs across its supported game systems, play-time sheet controls, PHB parchment styling, Creature Catalog, Combat Tracker, Domains Tracker, and self-hosted Admin Panel.
 
 ← Back to [README](../README.md)
 
@@ -8,9 +8,25 @@ A visual tour of DonjonDocs across its supported game systems, play-time sheet c
 
 ## Multi-System Character Creation
 
-Six game system cards on `/sheet/new` — clicking **Dungeons & Dragons 5e** opens a unified ruleset picker for **2024 Rules (SRD 5.2)** and **2014 Rules (SRD 5.1)** alongside Level Up: Advanced 5e, Shadowdark RPG, Ultramodern5, Voidrunner, and Shadowrun: Anarchy 2.0.
+Eight game system cards covering **nine rulesets** on `/sheet/new` — clicking **Dungeons & Dragons 5e** opens a unified ruleset picker for **2024 Rules (SRD 5.2)** and **2014 Rules (SRD 5.1)** alongside Level Up: Advanced 5e, Shadowdark RPG, Ultramodern5, Voidrunner, GeneFunk 2090, Carbon 2185, and Shadowrun: Anarchy 2.0.
 
 ![Select Game System](images/game_select.png)
+
+---
+
+## Combat Tracker & Encounter Builder
+
+Organize encounters into collapsible Adventure Groups, stage hidden waves and Keep PC rosters in **Setup Mode**, and run fast turn-by-turn encounters in **Play Mode** with initiative groups, drag-to-reorder turns, Quick HP / Bloodied / Concentration DC alerts, auto-expiring condition durations, and pop-out stat blocks.
+
+![Combat Tracker Play Mode](images/combat_tracker.png)
+
+---
+
+## Domains Tracker (Bastions, Strongholds & Towns)
+
+Track **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and custom holdings with template-seeded header stat pills (`+/-` quick counters), sortable Markdown feature/building cards, 4-tier sharing (*Private*, *Viewable by All*, *Viewable by Invite*, *Editable by Invite*), and live conflict-free collaborative editing.
+
+![Organic Towns Settlement Domain Tracker](images/domains_town.png)
 
 ---
 
@@ -49,7 +65,7 @@ Toggle **PHB style** on any 5e-family sheet to render Markdown Allies, Companion
 
 ## Creature Catalog (2-Column PHB Layout)
 
-Build a private or group-shared bestiary with 1-column or balanced **2-column** Homebrewery stat-block rendering, automatic stat-block metadata parsing, public/private sharing, and one-click copy/export.
+Build a private or group-shared bestiary with 1-column or balanced **2-column** Homebrewery stat-block rendering, automatic stat-block metadata parsing, public/private sharing, dedicated single-creature viewer pages, and one-click copy/export.
 
 ![Creature Catalog 2-Column PHB Stat Block](images/creature_catalog_2col.png)
 
@@ -65,6 +81,6 @@ Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Ru
 
 ## Admin Panel
 
-Self-hosted group management in one place: user creation & roles, per-system seeded rulebook counts across all 7 rulesets with one-click **Reseed Global Data**, and password-verified JSON **Database Backup** downloads.
+Self-hosted group management in one place: user creation & roles, per-system seeded rulebook counts across all 9 rulesets with one-click **Reseed Global Data**, and password-verified JSON **Database Backup** downloads.
 
 ![Admin Panel with User Management, Rule Data Stats, and Backup](images/admin.png)

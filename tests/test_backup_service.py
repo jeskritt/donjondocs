@@ -170,7 +170,7 @@ async def test_backup_round_trip(
     assert not any(row["name"] == "Longsword" for row in backed_items)
 
     # Sanity: addon buckets present and populated.
-    assert envelope.backup_version == 5
+    assert envelope.backup_version == 6
     assert len(envelope.character_addons["character_allies"]) == 1
     assert len(envelope.character_addons["character_notes"]) == 1
 
@@ -452,3 +452,76 @@ async def test_pre_v5_backup_envelope_loads_with_empty_combat(
         assert report.users_inserted == 1
         assert report.combat_encounter_groups_inserted == 0
         assert report.combat_encounters_inserted == 0
+
+
+@pytest.mark.asyncio
+async def test_backup_and_restore_domains_round_trip(
+    db_session, target_engine, seed_user, create_test_user
+):
+    """BACKUP_VERSION 6 snapshots and restores domains, domain_cards, and domain_shares."""
+    from app.models.domain import DomainCard, DomainShare, DomainSheet
+    from app.schemas.domain import DomainCreate, DomainShareUpsert
+    from app.services.backup_service import BACKUP_VERSION, BackupEnvelope
+    from app.services.domain_service import create_domain, upsert_domain_share
+    from app.user_context import UserContext
+
+    assert BACKUP_VERSION == 6
+    collab = await create_test_user(username="dom_collab", email="dom_collab@test.com")
+    owner_ctx = UserContext.from_user(seed_user)
+
+    dom = await create_domain(
+        db_session,
+        owner_ctx,
+        DomainCreate(
+            name="Pinecaller Keep",
+            domain_type="town",
+            location="Foolshope",
+            visibility="public_view",
+        ),
+    )
+    await upsert_domain_share(
+        db_session,
+        dom.id,
+        DomainShareUpsert(username="dom_collab", permission="edit"),
+        owner_ctx,
+    )
+
+    envelope = await create_backup(db_session)
+    assert envelope.backup_version == 6
+    assert len(envelope.domains) == 1
+    assert len(envelope.domain_cards) == len(dom.cards)
+    assert len(envelope.domain_shares) == 1
+
+    factory = async_sessionmaker(target_engine, class_=AsyncSession, expire_on_commit=False)
+    async with factory() as target:
+        report = await restore_backup(target, envelope, mode=RestoreMode.MERGE)
+        assert report.domains_inserted == 1
+        assert report.domain_cards_inserted == len(dom.cards)
+        assert report.domain_shares_inserted == 1
+
+    # REPLACE mode wipes and restores cleanly without FK errors.
+    async with factory() as target:
+        report2 = await restore_backup(target, envelope, mode=RestoreMode.REPLACE)
+        assert report2.domains_inserted == 1
+        assert report2.domain_cards_inserted == len(dom.cards)
+        assert report2.domain_shares_inserted == 1
+
+    async with factory() as verify:
+        doms = (await verify.execute(select(DomainSheet))).scalars().all()
+        cards = (await verify.execute(select(DomainCard))).scalars().all()
+        shares = (await verify.execute(select(DomainShare))).scalars().all()
+    assert len(doms) == 1 and doms[0].visibility == "public_view"
+    assert len(cards) == len(dom.cards)
+    assert len(shares) == 1 and shares[0].permission == "edit"
+
+    # Backward compatibility: v5 envelope lacking domain buckets still restores cleanly.
+    raw_v5 = envelope.model_dump()
+    raw_v5["backup_version"] = 5
+    raw_v5.pop("domains", None)
+    raw_v5.pop("domain_cards", None)
+    raw_v5.pop("domain_shares", None)
+    v5_env = BackupEnvelope.model_validate(raw_v5)
+    assert v5_env.domains == []
+    assert v5_env.domain_cards == []
+    assert v5_env.domain_shares == []
+

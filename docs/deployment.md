@@ -2,116 +2,116 @@
 
 - [Local development](#local-development)
 - [Environment variables](#environment-variables)
-- [Database setup](#database-setup)
-- [Production sketch](#production-sketch)
+- [Database migrations & seeding](#database-migrations--seeding)
+- [Deploying to Render + Supabase (Free Tier)](#deploying-to-render--supabase-free-tier)
+- [Self-hosting notes (systemd / reverse proxy)](#self-hosting-notes-systemd--reverse-proxy)
+- [Updating content after launch](#updating-content-after-launch)
 
 ## Local development
 
 ```bash
 pip install -r requirements.txt
 pip install -r requirements-dev.txt   # for testing
-cp .env.example .env                  # then edit SECRET_KEY
+cp .env.example .env                  # then set SECRET_KEY and STORAGE_SECRET
+alembic upgrade head
 python main.py                        # http://localhost:8080
 ```
 
-Tests:
-
-```bash
-python -m pytest tests/ -v
-python -m pytest tests/ -v --cov
-```
+> **Important:** Always launch DonjonDocs with `python main.py` (never bare `uvicorn main:app`), because NiceGUI starts uvicorn internally and wires its startup hook and static assets inside `ui.run()`.
 
 ## Environment variables
 
-Required:
+Required in production:
 
 - `SECRET_KEY` — JWT signing key. Generate with `python -c "import secrets; print(secrets.token_urlsafe(64))"`.
+- `STORAGE_SECRET` — Independent random string used for NiceGUI `app.storage.user` cookie signing. Must differ from `SECRET_KEY`; the app refuses to boot without it.
+- `ALLOWED_HOSTS` — Comma-separated list of valid hostnames (e.g., `donjondocs.onrender.com,donjondocs.example.com`). When `DEBUG=false`, the app refuses to boot if empty or wildcarded (`*`).
 
 Optional (have sane defaults):
 
-- `DATABASE_URL` — default `sqlite+aiosqlite:///./donjondocs.db`. Set to `postgresql+asyncpg://user:pw@host/db` for prod.
-- `ALLOW_REGISTRATION` — default `true`. Set `false` to lock down `/register`.
+- `DATABASE_URL` — default `sqlite+aiosqlite:///./donjondocs.db`. Set to `postgresql+asyncpg://user:pw@host:port/db` for PostgreSQL/Supabase.
+- `DEBUG` — default `true` in `.env.example`; set `false` in production.
+- `HSTS_ENABLED` — default `false`; set `true` behind HTTPS in production.
+- `ALLOW_REGISTRATION` — default `true`. Set `false` to disable `/register`.
 - `ACCESS_TOKEN_EXPIRE_MINUTES` — default `30`.
 - `APP_NAME` — default `DonjonDocs`.
+- `PORT` — HTTP listening port (default `8080`; Render sets this automatically).
 
-## Database setup
+## Database migrations & seeding
 
-Dev: tables auto-create on startup via `Base.metadata.create_all`. The `data/` CSVs auto-ingest if any global table is empty.
-
-Prod (PostgreSQL): manage schema through Alembic when migrations exist:
+Alembic (`alembic/versions/`) owns the database schema for both SQLite and PostgreSQL. Always run migrations before booting a new version:
 
 ```bash
 alembic upgrade head
-python -m app.cli.ingest data/        # one-time global content seed
 ```
 
-Alembic owns the schema — a baseline migration lives under `alembic/versions/`. Run `alembic upgrade head` before the first prod boot; generate new migrations with `alembic revision --autogenerate -m "..."` only when you change table columns.
+On startup (`main.py`), if any of the six core global lookup tables (`global_class`, `global_skill`, `global_attribute`, `global_weapon`, `global_armor`, `global_item`) is empty, DonjonDocs automatically ingests the bundled `data/` JSON catalogs. For subsequent rulebook updates on an already-populated database, use the Admin Panel **Reseed Global Data** button or run `python -m app.cli.ingest data/`.
 
-### Adding or updating bundled content (a new rule system, gear, etc.)
+---
 
-The startup auto-ingest is an **empty-database bootstrap only**: `main.py` runs the equivalent of
-`python -m app.cli.ingest data/` automatically *if and only if* at least one of the six core
-global tables (`global_class`, `global_skill`, `global_attribute`, `global_weapon`,
-`global_armor`, `global_item`) is empty. Consequently:
+## Deploying to Render + Supabase (Free Tier)
 
-- The **first** deploy against a fresh database auto-populates everything in `data/` — no manual step.
-- Adding new `data/*.csv` (or new rows/sources — e.g. a new rule system) to a database that is
-  **already populated** is **not** picked up automatically. You must run the ingest yourself.
+### 1. Provision PostgreSQL on Supabase
 
-Ingest is idempotent (upsert on `(name, source, owner_id)`), so re-running it is always safe and
-never duplicates rows.
+1. Create a free project at [Supabase](https://supabase.com/) in the region closest to your Render service (matching regions dramatically reduces DB latency).
+2. Open **Project Settings → Database → Connection string → URI**.
+3. Check **Use connection pooling** (transaction pooler, port `6543`) and copy the URI.
+4. Replace `postgresql://` with `postgresql+asyncpg://` and insert your database password:
+   ```text
+   postgresql+asyncpg://postgres.<project-ref>:<password>@aws-0-us-east-1.pooler.supabase.com:6543/postgres
+   ```
+   *(Note: `app/database.py` automatically disables asyncpg's prepared-statement cache when `asyncpg` is in `DATABASE_URL`, making it safe with Supabase PgBouncer transaction pooling out of the box.)*
 
-**Local dev (SQLite):**
+### 2. Deploy the Web Service on Render
 
-```bash
-python -m app.cli.ingest data/
-```
+1. Connect your repository in [Render](https://render.com/) via **New + → Web Service**.
+2. Configure:
+   - **Region:** Same region as your Supabase project.
+   - **Runtime:** Python 3 (Python 3.14 recommended).
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `alembic upgrade head && python main.py`
+3. Set environment variables:
+   - `DATABASE_URL` = your `postgresql+asyncpg://...` Supabase URI
+   - `SECRET_KEY` = 64-byte random secret
+   - `STORAGE_SECRET` = a **different** 64-byte random secret
+   - `ALLOWED_HOSTS` = your Render hostname (e.g., `donjondocs-abcd.onrender.com`)
+   - `DEBUG` = `false`
+   - `HSTS_ENABLED` = `true`
 
-**Render production (Supabase Postgres):** run the ingest once against the production database.
-Which command you use depends on *where you run it* — the CLI reads `DATABASE_URL` from the
-environment:
+> **Free-tier notes:** Render free instances sleep after 15 minutes of inactivity (first request takes ~30–50s to wake). Supabase free databases pause after 7 days of zero traffic.
 
-- **Inside the Render environment** (the **Shell** tab, if your instance tier provides one) — the
-  service already has `DATABASE_URL` set, so **no prefix**:
+---
 
-  ```bash
-  python -m app.cli.ingest data/
-  ```
+## Self-hosting notes (systemd / reverse proxy)
 
-- **From your local machine**, targeting prod — your local shell defaults to the local SQLite DB,
-  so you **must** point it at prod with the connection string prefix (the same pattern used for
-  restore rehearsals in `operations.md`). This is the free-tier-friendly option, since the free
-  tier has no Shell:
+- **Single worker only (`1` process):** NiceGUI's `app.storage.user`, SlowAPI rate limiting, `DebouncedSaver` pending-write barriers, and `DomainSyncHub` live collaboration broadcasts are in-process. Keep a single worker process unless those stores are moved to Redis.
+- **Reverse proxy (nginx / Caddy):** Terminate TLS at the proxy and forward WebSocket `Upgrade` / `Connection` headers for NiceGUI.
+- **Persistence:** Mount `donjondocs.db` (if using SQLite) and `backups/` on a persistent volume.
 
-  ```bash
-  DATABASE_URL='postgresql+asyncpg://…your-supabase-uri…' python -m app.cli.ingest data/
-  ```
-
-> **Supabase tip:** for one-off migrations/ingest, prefer the **direct** connection (port `5432`)
-> over the transaction **pooler** (port `6543`) if you hit pooler-related errors. The running web
-> service can keep using the pooler.
-
-## Production sketch
-
-Single-process uvicorn behind a reverse proxy is the simplest viable target:
-
-```bash
-uvicorn main:app --host 0.0.0.0 --port 8080 --workers 1
-```
-
-Notes:
-
-- `--workers > 1` does not work today: NiceGUI's `app.storage.user` is per-process and the rate limiter holds in-process state. To horizontally scale, swap the storage backend and rate limiter to a shared store (Redis) first.
-- Tighten `TrustedHostMiddleware` `allowed_hosts` from `["*"]` to your actual hostnames in `main.py` (the `add_middleware(TrustedHostMiddleware, ...)` call).
-- Run behind a reverse proxy (nginx/Caddy) terminating TLS. NiceGUI uses WebSockets — proxy must forward `Upgrade` headers.
-- Mount `data/` and the SQLite file as persistent volumes if running in a container.
-
-A minimal systemd unit:
+Minimal systemd unit:
 
 ```ini
 [Service]
 WorkingDirectory=/opt/donjondocs
 EnvironmentFile=/opt/donjondocs/.env
-ExecStart=/opt/donjondocs/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8080
+ExecStart=/opt/donjondocs/.venv/bin/python /opt/donjondocs/main.py
 Restart=always
 ```
+
+---
+
+## Updating content after launch
+
+Startup auto-ingest only fires on an empty database. When a new release adds rulebook catalogs under `data/`:
+
+1. **Recommended (Web UI):** Sign in as an admin, open **Admin → Admin Panel** (`/admin/users`), and click **Reseed Global Data**. This upserts all bundled `data/` JSON catalogs idempotently without touching any user-owned characters, creatures, encounters, or domains.
+2. **CLI alternative:**
+   - Inside Render Shell (when `DATABASE_URL` is already in env):
+     ```bash
+     python -m app.cli.ingest data/
+     ```
+   - From a local workstation targeting production (prefer Supabase's direct/session port `5432` if a bulk run ever hits pooler timeouts):
+     ```powershell
+     $env:DATABASE_URL = 'postgresql+asyncpg://...your-supabase-uri...'
+     python -m app.cli.ingest data/
+     ```

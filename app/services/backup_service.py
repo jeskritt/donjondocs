@@ -35,9 +35,11 @@ from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
 from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.models.creature import Creature
+from app.models.domain import DomainCard, DomainShare, DomainSheet
 from app.models.user import User
 from app.rule_systems import SheetStyle
 from app.schemas.combat import CombatEncounterState
+from app.schemas.domain import DomainStatPill
 from app.schemas.registry import parse_character
 from app.services.character_io import EXPORT_VERSION, migrate_character_data
 from app.user_roles import UserRole
@@ -50,11 +52,11 @@ LOCKED_PASSWORD_SENTINEL = "!LOCKED-PASSWORD-RESET-REQUIRED!"
 
 
 # v2 added `character_allies`/`character_notes`. v3 added `creatures`. v4 added
-# `combat_encounters`. v5 added `combat_encounter_groups`. Older backups still
-# load — missing keys default to empty lists, so nothing is destroyed by
-# restoring an older artifact. Restore compatibility is gated on
-# `alembic_revision`, not this number.
-BACKUP_VERSION = 5
+# `combat_encounters`. v5 added `combat_encounter_groups`. v6 added `domains`,
+# `domain_cards`, and `domain_shares`. Older backups still load — missing keys
+# default to empty lists, so nothing is destroyed by restoring an older
+# artifact. Restore compatibility is gated on `alembic_revision`, not this number.
+BACKUP_VERSION = 6
 
 # Per-character relational addons. These tables have ON DELETE CASCADE on
 # their FK to `characters`, so REPLACE-mode restore wipes them implicitly
@@ -112,6 +114,10 @@ class BackupEnvelope(BaseModel):
     combat_encounter_groups: list[dict] = []
     # User-owned combat tracker encounters (added in BACKUP_VERSION 4).
     combat_encounters: list[dict] = []
+    # Domains tracker sheets, cards, and collaborator shares (added in BACKUP_VERSION 6).
+    domains: list[dict] = []
+    domain_cards: list[dict] = []
+    domain_shares: list[dict] = []
     # False when exported via Admin UI with "Exclude password hashes" enabled.
     includes_passwords: bool = True
 
@@ -135,6 +141,12 @@ class RestoreReport(BaseModel):
     combat_encounter_groups_updated: int = 0
     combat_encounters_inserted: int = 0
     combat_encounters_updated: int = 0
+    domains_inserted: int = 0
+    domains_updated: int = 0
+    domain_cards_inserted: int = 0
+    domain_cards_updated: int = 0
+    domain_shares_inserted: int = 0
+    domain_shares_updated: int = 0
 
 
 def _model_columns(model: type) -> list[str]:
@@ -238,6 +250,18 @@ async def create_backup(
     combat_rows = (await session.execute(select(CombatEncounter))).scalars().all()
     combat_encounters = [_row_to_dict(r, combat_cols) for r in combat_rows]
 
+    domain_cols = _model_columns(DomainSheet)
+    domain_rows = (await session.execute(select(DomainSheet))).scalars().all()
+    domains = [_row_to_dict(r, domain_cols) for r in domain_rows]
+
+    domain_card_cols = _model_columns(DomainCard)
+    domain_card_rows = (await session.execute(select(DomainCard))).scalars().all()
+    domain_cards = [_row_to_dict(r, domain_card_cols) for r in domain_card_rows]
+
+    domain_share_cols = _model_columns(DomainShare)
+    domain_share_rows = (await session.execute(select(DomainShare))).scalars().all()
+    domain_shares = [_row_to_dict(r, domain_share_cols) for r in domain_share_rows]
+
     return BackupEnvelope(
         backup_version=BACKUP_VERSION,
         exported_at=datetime.now(timezone.utc).isoformat(),
@@ -250,6 +274,9 @@ async def create_backup(
         creatures=creatures,
         combat_encounter_groups=combat_encounter_groups,
         combat_encounters=combat_encounters,
+        domains=domains,
+        domain_cards=domain_cards,
+        domain_shares=domain_shares,
         includes_passwords=include_passwords,
     )
 
@@ -368,11 +395,29 @@ async def restore_backup(
             ) from e
         prepared_encounters.append(prepped_enc)
 
+    # Pre-validate every domain's `header_stats` before any writes.
+    prepared_domains: list[dict] = []
+    for idx, raw in enumerate(envelope.domains):
+        try:
+            prepped_dom = _prepare_global_row(raw)
+            raw_stats = prepped_dom.get("header_stats", [])
+            if not isinstance(raw_stats, list):
+                raise ValueError("header_stats must be a JSON list")
+            prepped_dom["header_stats"] = [
+                DomainStatPill.model_validate(s).model_dump() for s in raw_stats
+            ]
+        except Exception as e:
+            raise BackupServiceError(
+                f"Invalid domain header_stats at domains[{idx}] "
+                f"(id={raw.get('id')!r}, name={raw.get('name')!r}): {e}"
+            ) from e
+        prepared_domains.append(prepped_dom)
+
     report = RestoreReport(mode=mode, dry_run=dry_run)
 
     try:
         if mode == RestoreMode.REPLACE:
-            # FK-safe wipe: addons → globals → characters → users.
+            # FK-safe wipe: addons → globals → characters → domains/creatures/combat → users.
             # Character addons must go before characters because their FK
             # cascade may not be honored by SQLite without PRAGMA enabled,
             # and explicit deletes are portable across backends.
@@ -381,6 +426,10 @@ async def restore_backup(
             for _, model in reversed(USER_GLOBAL_MODELS):
                 await session.execute(delete(model).where(model.owner_id.isnot(None)))
             await session.execute(delete(CharacterRecord))
+            # Delete domain children before domains before users.
+            await session.execute(delete(DomainShare))
+            await session.execute(delete(DomainCard))
+            await session.execute(delete(DomainSheet))
             # Creatures & combat encounters reference users/groups; delete
             # encounters before encounter groups before users so FKs hold portably.
             await session.execute(delete(Creature))
@@ -430,6 +479,30 @@ async def restore_backup(
                 report.combat_encounters_inserted += 1
             else:
                 report.combat_encounters_updated += 1
+        await session.flush()
+
+        for prepped_dom in prepared_domains:
+            inserted = await _upsert(session, DomainSheet, prepped_dom)
+            if inserted:
+                report.domains_inserted += 1
+            else:
+                report.domains_updated += 1
+        await session.flush()
+
+        for raw in envelope.domain_cards:
+            inserted = await _upsert(session, DomainCard, _prepare_global_row(raw))
+            if inserted:
+                report.domain_cards_inserted += 1
+            else:
+                report.domain_cards_updated += 1
+        await session.flush()
+
+        for raw in envelope.domain_shares:
+            inserted = await _upsert(session, DomainShare, _prepare_global_row(raw))
+            if inserted:
+                report.domain_shares_inserted += 1
+            else:
+                report.domain_shares_updated += 1
         await session.flush()
 
         for table_name, model in USER_GLOBAL_MODELS:
