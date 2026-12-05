@@ -3,34 +3,38 @@
 - [Stack](#stack)
 - [Layer overview](#layer-overview)
 - [Request lifecycle](#request-lifecycle)
-- [Character-sheet rendering](#character-sheet-rendering)
-- [State of the database](#state-of-the-database)
+- [Character-sheet rendering & optimistic persistence](#character-sheet-rendering--optimistic-persistence)
+- [Creature Catalog](#creature-catalog)
+- [Combat Tracker & Encounter Builder](#combat-tracker--encounter-builder)
+- [Domains Tracker (Bastions, Strongholds & Towns)](#domains-tracker-bastions-strongholds--towns)
+- [Markdown sanitization & static assets](#markdown-sanitization--static-assets)
+- [Database migrations & seeding](#database-migrations--seeding)
 
 ## Stack
 
-- FastAPI — REST API surface (`/api/*`)
-- NiceGUI — server-rendered reactive UI (`/login`, `/`, `/character/{id}`, ...)
-- SQLAlchemy async ORM — SQLite in dev, PostgreSQL-ready
-- JWT HttpOnly cookie — auth for API; NiceGUI's `app.storage.user` for page session
+- **FastAPI** — REST API surface (`/api/*`)
+- **NiceGUI 4** — server-rendered reactive UI (`/`, `/characters`, `/character/{id}`, `/creatures`, `/combat`, `/domains`, `/admin/users`)
+- **SQLAlchemy 2 async ORM + Alembic** — SQLite (`aiosqlite`) in dev, PostgreSQL (`asyncpg` / Supabase PgBouncer) in production
+- **Pydantic v2** — schema validation for character blobs, combat state, domain stat pills, and API payloads
+- **JWT HttpOnly cookie + NiceGUI `app.storage.user`** — dual auth backed by the same `users` table
 
 ## Layer overview
 
 ```mermaid
 flowchart LR
-  M[app/models<br/>SQLAlchemy ORM] --> S[app/schemas<br/>Pydantic]
-  S --> SV[app/services<br/>business logic]
-  SV --> A[app/api<br/>REST routes]
-  SV --> U[app/ui/pages<br/>NiceGUI pages]
-  S --> B[app/builders<br/>per-style view models]
+  M["app/models\n(SQLAlchemy ORM)"] --> S["app/schemas\n(Pydantic v2)"]
+  S --> SV["app/services\n(Business logic & RBAC)"]
+  SV --> A["app/api\n(Thin REST routes)"]
+  SV --> U["app/ui/pages & components\n(NiceGUI 4)"]
+  S --> B["app/builders\n(Pure view models)"]
   U --> B
 ```
 
-Rules:
-
+Enforced by `tests/test_phase2_layering.py`:
 - Models never import from services or schemas.
 - Schemas never import from services.
-- Services own all DB writes and authorization checks.
-- UI pages and API routes both go through services — never query the ORM directly.
+- Services own all DB writes and authorization (`UserContext`), raising `ServiceError` subclasses mapped centrally by `service_error_handler` (`app/services/_errors.py`).
+- `app/ui/` never imports `sqlalchemy`, `app.cli`, or private `app.services._*` symbols.
 
 ## Request lifecycle
 
@@ -41,108 +45,76 @@ sequenceDiagram
   participant RL as SlowAPI (rate limit)
   participant AM as AuthMiddleware
   participant SH as SecurityHeadersMiddleware
-  participant R as Route handler
+  participant R as Route / UI handler
   participant SV as Service
   participant DB as DB
 
   C->>TH: HTTP request
-  TH->>RL: passes Host check
-  RL->>AM: under rate limit
-  AM-->>C: 302 /login if NiceGUI page<br/>and not authenticated
-  AM->>SH: passes (API has its own JWT dep)
-  SH->>R: forward
-  R->>SV: call service fn (with current_user)
-  SV->>DB: query / mutate (filtered by owner_id)
-  DB-->>SV: rows
-  SV-->>R: domain object
-  R-->>SH: response
-  SH-->>C: response with security headers (CSP/HSTS/etc.)
+  TH->>RL: Host check passes
+  RL->>AM: Under rate limit
+  AM-->>C: 302 /login if NiceGUI page & unauthenticated
+  AM->>SH: Passes (API uses JWT Depends)
+  SH->>R: Forward
+  R->>SV: Call service fn with UserContext
+  SV->>DB: Authorized query / mutation
+  DB-->>SV: Rows
+  SV-->>R: Domain DTO / ORM object
+  R-->>SH: Response
+  SH-->>C: Response + CSP/HSTS/security headers
 ```
 
-Public allow-list (in `app/ui/middleware.py`): `/login`, `/register`, plus prefixes `/_nicegui`, `/api/`, `/_static`.
-API routes are exempt from the NiceGUI session check because they carry their own JWT cookie verified by `get_current_user` in `app/api/deps.py`. `SecurityHeadersMiddleware` is registered last in `main.py` so it stamps headers on every response — including auth redirects and rate-limit 429s.
+Public allow-list (`app/ui/middleware.py`): `/login`, `/register`, plus prefixes `/_nicegui`, `/api/`, `/_static`.
 
-### Static assets
+## Character-sheet rendering & optimistic persistence
 
-`main.py` mounts `app/static/` at `/_static` via `app.add_static_files('/_static', 'app/static')`. The path falls under the public allow-list above so vendored CSS / fonts load without auth. Vendored third-party content (currently the homebrewery PHB CSS used to PHB-style the Allies and Notes markdown) lives at `app/static/vendor/<project>/`, with its upstream `LICENSE` next to it; see `THIRD_PARTY_LICENSES.md` at the repo root for the project-level summary. The file actually served is `phb.scoped.css` — a derivative produced by `app/static/vendor/homebrewery/scope_phb_css.py` that wraps every selector under a `.phb` ancestor (the upstream `phb.standalone.css` ships an unscoped Eric Meyer reset that would otherwise leak globally). The standalone original is kept in-tree as the source of truth so the scoper can be re-run on future upstream updates. The `<link>` is emitted from `app/ui/theme.py::apply_global_styles()`, where a small donjondocs-specific override block also relaxes PHB's printed-page geometry (column count, fixed page height) so markdown flows naturally inside our cards. The toggle that adds `.phb` to the markdown elements is on the character sheet top bar, persisted per logged-in user via `app.storage.user["phb_style"]`.
-
-## Character-sheet rendering
-
-The `Character` Pydantic schema is the source of truth for a character. The page renders a per-style **view model** rather than the raw schema:
+A character's core state lives in `characters.character_data` (JSON), validated via `app/schemas/registry.py::parse_character(style, data)`:
+- **5e family** (`DND5E`, `DND5E_2024`, `A5E`, `UM5`, `VOIDRUNNER`, `SHADOWDARK`, `GENEFUNK`, `CARBON`) shares `Character` (`app/schemas/char_sheet_specific.py`), `BaseSheetBuilder` subclasses (`app/builders/`), and `app/ui/components/sheet/*`.
+- **Shadowrun: Anarchy 2.0** (`SHADOWRUN_ANARCHY_2`) uses its own dedicated schema (`app/schemas/shadowrun_anarchy.py::AnarchyCharacter`), pure builder (`ShadowrunAnarchyBuilder`), and cards (`app/ui/components/sheet_anarchy/*`).
 
 ```mermaid
 flowchart LR
-  CR[CharacterRecord<br/>character_data: JSON] -->|Character&#40;**dict&#41;| CS[Character schema]
-  CS --> GB[get_builder&#40;cs&#41;]
-  GB -->|All 9 SheetStyles| VD[view_data dict]
-  VD --> R[card renderers<br/>app/ui/components/sheet/*]
-  R --> UI[NiceGUI tree]
+  CR["CharacterRecord\n(character_data JSON)"] -->|parse_character| CS["Character / AnarchyCharacter"]
+  CS --> GB["get_builder(cs)"]
+  GB --> VD["view_data dict"]
+  VD --> R["@ui.refreshable cards"]
 ```
 
-- `app/builders/base.py` defines `BaseSheetBuilder` and the default `build_*` methods. Style-specific builders override only what they need (e.g. Shadowdark suppresses combat maneuvers). `app/builders/__init__.py` provides a `get_builder()` registry that maps every `SheetStyle` value (`DND5E`, `DND5E_2024`, `A5E`, `UM5`, `VOIDRUNNER`, `SHADOWDARK`, `GENEFUNK`, `CARBON`, `SHADOWRUN_ANARCHY_2`) to a concrete builder (`Um5Builder`, `GeneFunkBuilder`, and `CarbonBuilder` extend `DnD2014Builder`; `VoidrunnerBuilder` extends `A5eBuilder`; `ShadowrunAnarchyBuilder` drives the dedicated Anarchy 2.0 layout).
-- **Ultramodern5 specifics** live in the builder/schema, not the UI: an optional **Vigor** 7th attribute (`vig_score`, gated by `vigor_enabled`, surfaced via `view_data['vigor_enabled']`) and the **DARK** magic system (`MagicType.DARK`). `build_magic` derives spell attack/DC from the resource's `attribute` (which may be `VIG`), and for a DARK resource also derives the `dark` pool's vessel/river/VR totals (base + misc). Spell tier reuses `CharacterSpell.level`.
-- Card renderers live in `app/ui/components/sheet/` (abilities, actions, skills, hp, defenses, proficiencies, description, equipment, plus the `features` dispatcher that routes to `features_abilities`, `features_magic`, and `features_maneuvers`). Each is wrapped in `@ui.refreshable`. The orchestrator in `app/ui/pages/character_sheet.py` collects every refresh handle into `refresh_fns`. The single write path `_save(updates)` calls `update_character` then iterates `refresh_fns` to re-render every card — this is how attribute edits propagate to dependent cards (skills, defenses, magic DC, actions, etc.) without per-card wiring.
-- `_compute_ac(character)` in `base.py` derives total AC from equipped inventory. An equipped armor item's `base_ac` replaces the manual AC base and its `dex_cap` clamps DEX contribution. Shields stack their `base_ac` on top. The breakdown is emitted as `view_data['ac_breakdown']`.
-- Features and Equipment tabs bind their active-tab value to the page `state` dict via `bind_value()`, so the selected tab survives save-triggered re-renders.
-- Cards with variable-length content (Features, Equipment, Actions) are height-capped at 400px with `overflow-y: auto` so the overall sheet layout stays compact.
-
-### Page tabs (Character / Allies / Notes)
-
-The character sheet hosts three sibling pages under one URL (`/character/{id}`):
-
-- **Character** — the existing card grid (abilities, HP, equipment, etc.).
-- **Allies & Stat Blocks** — `app/ui/components/sheet/allies.py`.
-- **Notes** — `app/ui/components/sheet/notes.py`.
-
-Switching is implemented with `ui.tabs` + `ui.tab_panels` mounted just below the sticky top-bar — no router changes, no new URLs. The active tab is stored in `state["active_page"]` so a top-level `_save()` re-render can't snap users back to the Character tab.
-
-Allies and notes are persisted in their own tables (`character_allies`, `character_notes`) rather than inside the `character_data` JSON blob, so each row is independently sortable, edited one-at-a-time, and gets DB-side `created_at` / `updated_at`. Both bodies are Markdown — rendered via `ui.markdown` on expand, edited in a `ui.textarea` with a "Markdown supported" hint. Writes go through `app/services/ally_service.py` and `app/services/note_service.py`, which both gate on `character_service.get_character` for ownership/admin RBAC.
+- **Refresh-all save path (`app/ui/pages/character_sheet.py`):** `@ui.refreshable` handles register via `_track()` into `data_refresh_fns` and `style_refresh_fns`. Mutations go through `_save(updates)`, which updates memory immediately, refreshes dependent cards, and queues a coalesced write through **`DebouncedSaver`** (`app/ui/debounced_saver.py` — 400 ms debounce, 2 s max wait, disconnect flush, inline `Saving… / Saved / Retry` pill, and `flush_pending_saver` barrier so immediate `F5` reloads never see stale DB rows).
+- **Page tabs (Character / Allies & Stat Blocks / Notes):** Allies (`character_allies`) and Notes (`character_notes`) live in their own relational tables (`ally_service.py`, `note_service.py`) and render Markdown with an optional `.phb` parchment toggle persisted in `app.storage.user["phb_style"]`.
+- **Import / Export:** Versioned JSON envelope (`EXPORT_VERSION = 7` in `app/services/character_io.py`) including `character_data`, `allies`, and `notes` with an automatic migration chain for v3–v6 exports.
 
 ## Creature Catalog
 
-A second markdown-authored domain object — the **Creature Catalog** — lives independently of any character. The page at `/creatures` lists every creature visible to the current user; visibility = `is_public OR owner_id == me` (same filter shape the global-items service uses for vendor-vs-user-owned globals). Each row carries denormalised search metadata (size, comma-joined creature types, CR, habitat, `columns` for 1- vs 2-column display) alongside a PHB-style markdown `body_md`.
+Independent user-owned stat blocks at `/creatures` and `/creatures/{id}` (`app/models/creature.py`, `app/services/creature_service.py`, `app/services/creature_parser.py`, `app/services/creature_io.py`):
+- Visibility predicate: `(is_public == True) OR (owner_id == me)` — public creatures are read-only for peers, editable only by owner/admin.
+- Supports Monster, Vehicle, and Shadowrun Threat templates, 1- or 2-column `.phb` rendering, stat-block metadata parsing, and copy/import (both always reset `is_public = False`).
 
-Pipeline:
+## Combat Tracker & Encounter Builder
 
-```
-POST /api/creatures (form / import / copy)
-  → CreatureCreate                     # validated payload
-  → creature_service.create_creature  # sets owner_id, returns ORM row
-  → GET /api/creatures                 # visible-to-me query, owner_username denormalised
-  → ui/pages/creatures.py              # flex-wrap grid, click-to-expand, .phb markdown
-```
+GM-owned encounter management at `/combat`, `/combat/{id}`, and `/combat/statblock/{encounter_id}/{combatant_id}`:
+- **Tables:** `combat_encounter_groups` (Adventure folders) and `combat_encounters` (`state_data` JSON validated by `CombatEncounterState` in `app/schemas/combat.py`).
+- **Landing (`/combat`):** Collapsible Adventure Groups, cross-group drag-and-drop reordering, search/system filters, and single-encounter or full Adventure Pack JSON export/import (`combat_io.py`).
+- **Workspace (`/combat/{id}`):** New/copied/duplicated encounters default to **Setup Mode** (`?mode=setup`); opening existing encounters defaults to **Play Mode**. Supports Keep rosters & **Copy Keeps Only**, hidden wave staging, grouped initiative turns, auto-expiring conditions, Bloodied/Concentration DC alerts, 5e HP and SRA2 wound monitors, drag-to-reorder turn list, and `DebouncedSaver` persistence.
 
-Files: `app/models/creature.py` (one table, FK `users.id` with `ondelete=CASCADE`), `app/schemas/creature.py`, `app/services/creature_service.py` (CRUD + visibility + copy-resets-public), `app/services/creature_io.py` (versioned envelope, `EXPORT_VERSION = 1`, fresh chain — never crosses with the character envelope), `app/services/creature_parser.py` (tolerant homebrewery-style stat-block parser that the "Update from stat block" button calls), `app/api/creature_routes.py` (REST surface at `/api/creatures`), `app/ui/pages/creatures.py` (the grid page).
+## Domains Tracker (Bastions, Strongholds & Towns)
 
-Two design rules:
+Shared campaign-asset tracking sheets at `/domains` and `/domains/{domain_id}` supporting **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and **Custom Domains**:
+- **Normalized tables (`app/models/domain.py`):** `domains` (header + customizable `header_stats` pills + `visibility` + `version`), `domain_cards` (individual feature/building rows with `category`, `level`, `cost`, `upkeep`, `quantity`, `status`, `body_md`, `sort_order`, `version`), and `domain_shares` (per-user `view`/`edit` invites).
+- **4-tier permissions (`app/services/domain_service.py`):** Orthogonal `visibility` (`private` | `public_view`) + per-user `domain_shares` (`view` | `edit`), resolving cleanly to `owner` / `edit` / `view` / `none`.
+- **3-layer conflict-free collaboration:**
+  1. **Row-level isolation:** Separate `domain_cards` rows mean concurrent editors working on different cards never collide.
+  2. **Atomic Optimistic Concurrency Control (`version`):** Conditional `UPDATE ... WHERE id = :id AND version = :expected_version` raises `DomainConflictError` (`HTTP 409`) with the latest server row, opening a side-by-side **Conflict Resolution Dialog** (`conflict_dialog.py`). Counter stat `+/-` adjustments use targeted retry-safe updates (`adjust_domain_stat`).
+  3. **Live in-process sync & soft presence (`app/ui/domain_sync.py`):** Broadcasts mutations to other open NiceGUI tabs and shows live `"Live: <users>"` and per-card `"Editing: <user>"` badges, automatically cleaned up on `client.on_disconnect`.
+- **Templates & I/O:** Starter sheets & quick-add Markdown card templates live in `app/services/domain_templates.py`; single-domain export/import lives in `app/services/domain_io.py` (`DOMAIN_EXPORT_VERSION = 1`).
 
-- **`is_public` is never trusted from an envelope or copy.** Both `import` and `copy_creature` force the new row to `is_public = False` so the importer / copier opts into sharing explicitly.
-- **Edit-only-if-owner** (or admin). The catalog page hides the edit/delete buttons on rows the current user doesn't own; the service layer enforces the same constraint server-side, so a hand-crafted PATCH from a non-owner returns 403.
+## Markdown sanitization & static assets
 
-The catalog reuses the homebrewery PHB CSS (see "Static assets" above) for stat-block rendering. The per-creature `columns` field decorates the markdown wrapper with `.phb.phb-cols-2`, which unmasks the upstream two-column layout that the donjondocs override otherwise pins to a single column.
+- **Server-side Markdown sanitization (`app/services/markdown_sanitize.py`):** Every user-authored Markdown block passes `sanitize=sanitize_markdown_html` (`nh3` strict tag/attribute allowlist) via `render_markdown` / `render_plain_markdown`, stripping `<script>`, `<form>`, `<input>`, `<svg>`, and external `<img>` beacons on shared surfaces.
+- **Static assets (`app/static/`, mounted at `/_static`):**
+  - `app/static/donjon-tower.svg` + `app/ui/components/brand_icon.py` — custom crenulated tower brand mark & browser favicon.
+  - `app/static/vendor/homebrewery/phb.scoped.css` — `.phb`-scoped derivative of `phb.standalone.css` generated by `scope_phb_css.py` so upstream CSS resets never leak globally (see `THIRD_PARTY_LICENSES.md`).
 
-## Character Import / Export
+## Database migrations & seeding
 
-Characters can be exported as JSON from the character management page (`/characters`). The export envelope is versioned:
-
-```json
-{
-  "version": 6,
-  "exported_at": "...",
-  "name": "...",
-  "style": "Dungeons & Dragons 5e",
-  "character_data": {...},
-  "allies": [{"name": "...", "ally_type": "...", "body_md": "..."}],
-  "notes":  [{"title": "...", "body_md": "..."}]
-}
-```
-
-Import reads the envelope, validates `character_data` against the `Character` Pydantic schema, overrides `owner_id` for security, and creates a new `CharacterRecord` with a fresh UUID. Allies and notes are validated against `AllyCreate` / `NoteCreate` and inserted with the new character's id. The `version` field walks the migration chain in `app/services/character_io.py::_MIGRATIONS` so older exports (v3, v4, v5) still import cleanly; v3-v5 envelopes simply land with empty `allies` / `notes` lists.
-
-API endpoints: `GET /api/characters/{id}/export`, `POST /api/characters/import`. Service functions: `export_character()`, `import_character()` in `character_service.py`.
-
-## State of the database
-
-Tables are created lazily at startup via `Base.metadata.create_all` in `main.py`. The Alembic versions directory is empty — the SQLite dev DB can be deleted and rebuilt at any time. The `alembic.ini` is configured for the future move to PostgreSQL, where migrations will become the system of record.
-
-On startup, if any of the six core global lookup tables (`global_class`, `global_skill`, `global_attribute`, `global_weapon`, `global_armor`, `global_item`) is empty, `app/cli/ingest.py` is invoked against `data/` to populate them — keeping the app usable out-of-the-box on a fresh DB. Four newer tables (`global_ability`, `global_combat_maneuver`, `global_spell`, `global_destiny`) have ORM definitions but no CSV loader yet; they remain empty until populated manually.
+- **Alembic (`alembic/versions/`):** Owns schema creation and upgrades across SQLite and PostgreSQL (`alembic upgrade head`). Only the unit test suite (`tests/conftest.py`) uses `Base.metadata.create_all`.
+- **Rulebook catalog seeding (`app/cli/ingest.py`):** All ten `global_*` lookup tables load from JSON catalogs in `data/`. Startup auto-ingest runs only on an empty database; subsequent updates use **Admin → Admin Panel → Reseed Global Data** or `python -m app.cli.ingest data/`.
