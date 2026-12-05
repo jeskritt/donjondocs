@@ -242,7 +242,7 @@ def open_new_encounter_dialog(
             should_open = bool(open_after_cb.value)
             dlg.close()
             if should_open:
-                ui.navigate.to(f"/combat/{created.id}")
+                ui.navigate.to(f"/combat/{created.id}?mode=setup")
             else:
                 await on_created(created.id)
 

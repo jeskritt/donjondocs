@@ -55,6 +55,7 @@ def render_play_view(
     get_state: Callable[[], CombatEncounterState],
     save_state: SaveStateFn,
     refresh_view: Callable[[], None],
+    on_switch_to_setup: Callable[[], Awaitable[None]] | None = None,
 ) -> None:
     """Render Play Mode: Turn control bar, hidden waves drawer, and streamlined turn list."""
     state = get_state()
@@ -344,6 +345,12 @@ def render_play_view(
                 ).classes("text-xs text-cyan-300 mt-1")
             else:
                 ui.label("Switch to Setup Mode to add combatants.").classes("text-xs text-gray-400 mt-1")
+                if on_switch_to_setup is not None:
+                    ui.button(
+                        "Switch to Setup Mode",
+                        icon="tune",
+                        on_click=on_switch_to_setup,
+                    ).props("unelevated dense color=primary").classes("mt-3")
         return
 
     # Identify ties (2+ visible slots sharing an initiative) so we can show #1, #2, … order chips.

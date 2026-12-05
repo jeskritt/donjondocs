@@ -231,8 +231,12 @@ async def combat_landing_page():
                     with kebab:
                         with ui.menu().classes("bg-slate-900 border border-slate-700 text-white"):
                             ui.menu_item(
-                                "Open",
+                                "Open (Play Mode)",
                                 on_click=lambda eid=enc["id"]: ui.navigate.to(f"/combat/{eid}"),
+                            ).props("dense")
+                            ui.menu_item(
+                                "Edit in Setup Mode",
+                                on_click=lambda eid=enc["id"]: ui.navigate.to(f"/combat/{eid}?mode=setup"),
                             ).props("dense")
                             ui.menu_item(
                                 "Open in New Tab",
@@ -491,8 +495,12 @@ async def combat_landing_page():
 # ---------------------------------------------------------------------------
 
 @ui.page("/combat/{encounter_id}")
-async def combat_workspace_page(encounter_id: str):
-    """Focused Setup/Play Combat Tracker workspace for a single saved encounter."""
+async def combat_workspace_page(encounter_id: str, mode: str | None = None):
+    """Focused Setup/Play Combat Tracker workspace for a single saved encounter.
+
+    Opening an existing encounter defaults to Play Mode; newly created or duplicated
+    encounters pass `?mode=setup` to open in Setup Mode.
+    """
     user = current_user_context()
 
     ui.dark_mode(True)
@@ -556,6 +564,14 @@ async def combat_workspace_page(encounter_id: str):
         groups = [_grp_to_meta(g) for g in grp_rows]
         grp_map = {g["id"]: g["name"] for g in groups}
         enc_meta = _enc_to_meta(row)
+        was_loaded = page_state["loaded"]
+        prev_mode = page_state["encounter"]["state"].mode if page_state["encounter"] else None
+        if not was_loaded:
+            target_mode = mode if mode in ("setup", "play") else "play"
+        else:
+            target_mode = prev_mode or enc_meta["state"].mode
+        if enc_meta["state"].mode != target_mode:
+            enc_meta["state"] = enc_meta["state"].model_copy(update={"mode": target_mode})
         page_state["encounter"] = enc_meta
         page_state["group_name"] = grp_map.get(enc_meta["group_id"]) if enc_meta["group_id"] else None
         page_state["groups"] = groups
@@ -578,11 +594,13 @@ async def combat_workspace_page(encounter_id: str):
         await saver.flush_now()
         ui.navigate.to("/combat")
 
-    async def _set_mode(new_mode: str) -> None:
+    async def _set_mode(new_mode: str, *, sync_header: bool = False) -> None:
         cur = _get_state()
         if cur.mode == new_mode:
             return
         await _save_state(cur.model_copy(update={"mode": new_mode}))
+        if sync_header:
+            _header.refresh()
 
     async def _set_system_style(new_style: str) -> None:
         enc = page_state["encounter"]
@@ -613,7 +631,7 @@ async def combat_workspace_page(encounter_id: str):
                 notify_error(exc.message)
                 return
         notify_success(f"Duplicated as '{created.name}'")
-        ui.navigate.to(f"/combat/{created.id}")
+        ui.navigate.to(f"/combat/{created.id}?mode=setup")
 
     async def _open_copy_keeps() -> None:
         enc = page_state["encounter"]
@@ -777,6 +795,7 @@ async def combat_workspace_page(encounter_id: str):
                 get_state=_get_state,
                 save_state=_save_state,
                 refresh_view=_workspace_body.refresh,
+                on_switch_to_setup=lambda: _set_mode("setup", sync_header=True),
             )
 
     with ui.column().classes("page-content"):
