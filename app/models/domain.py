@@ -66,6 +66,26 @@ class DomainSheet(TimestampMixin, Base):
         )
 
 
+class DomainCardGroup(TimestampMixin, Base):
+    """Named collapsible card group inside a Domain (e.g. Buildings, Followers, Warfare Units)."""
+
+    __tablename__ = "domain_card_groups"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    domain_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("domains.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    icon: Mapped[str] = mapped_column(String(40), nullable=False, default="folder")
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    def __repr__(self) -> str:
+        return f"<DomainCardGroup {self.name!r} domain={self.domain_id}>"
+
+
 class DomainCard(TimestampMixin, Base):
     """An individual facility, building, upgrade, follower, unit, or note card."""
 
@@ -76,6 +96,12 @@ class DomainCard(TimestampMixin, Base):
         String(36),
         ForeignKey("domains.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
+    )
+    group_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("domain_card_groups.id", ondelete="SET NULL"),
+        nullable=True,
         index=True,
     )
     title: Mapped[str] = mapped_column(String(140), nullable=False)

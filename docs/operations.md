@@ -24,16 +24,16 @@ DonjonDocs provides full JSON snapshotting and atomic restore for all **user-own
 | All rows of `character_allies` and `character_notes` (`BACKUP_VERSION >= 2`) | — |
 | All rows of `creatures` including `is_public` & `columns` (`BACKUP_VERSION >= 3`) | — |
 | All rows of `combat_encounters` (`BACKUP_VERSION >= 4`) and `combat_encounter_groups` (`BACKUP_VERSION >= 5`) | — |
-| All rows of `domains`, `domain_cards`, and `domain_shares` (`BACKUP_VERSION >= 6`) | — |
+| All rows of `domains`, `domain_cards`, and `domain_shares` (`BACKUP_VERSION >= 6`) plus `domain_card_groups` (`BACKUP_VERSION >= 7`) | — |
 | User-owned rows in all ten `global_*` tables (`owner_id IS NOT NULL`) | Seeded rulebook data (`owner_id IS NULL`) — reproducible from `data/` via **Admin → Reseed Global Data** or `python -m app.cli.ingest data/`. |
 
 ### Backup file format
 
 ```json
 {
-  "backup_version": 6,
-  "exported_at": "2026-12-05T14:00:00+00:00",
-  "alembic_revision": "c3d4e5f6a7b8",
+  "backup_version": 7,
+  "exported_at": "2026-12-06T12:00:00+00:00",
+  "alembic_revision": "d4e5f6a7b8c9",
   "character_data_version": 7,
   "includes_passwords": true,
   "users":      [ /* User rows */ ],
@@ -52,12 +52,13 @@ DonjonDocs provides full JSON snapshotting and atomic restore for all **user-own
   "combat_encounter_groups": [ /* CombatEncounterGroup rows */ ],
   "combat_encounters": [ /* CombatEncounter rows */ ],
   "domains": [ /* DomainSheet rows */ ],
+  "domain_card_groups": [ /* DomainCardGroup rows */ ],
   "domain_cards": [ /* DomainCard rows */ ],
   "domain_shares": [ /* DomainShare rows */ ]
 }
 ```
 
-Older backups (v1–v5) remain backward-compatible — missing buckets default to empty lists.
+Older backups (v1–v6) remain backward-compatible — missing buckets default to empty lists.
 
 - `alembic_revision` is read from `alembic_version`. Restore rejects mismatched revisions unless `--force` is passed.
 - `character_data_version` is the character JSON schema version (currently `7`). All character blobs, combat `state_data`, and domain `header_stats` are pre-validated before any DB writes occur.

@@ -1,11 +1,11 @@
 """
 AI Helper Docstring
-Purpose: Async DB service for the Domains Tracker (`domains`, `domain_cards`, `domain_shares`). Enforces 4-tier RBAC (`owner` / `edit` / `view` / `none`), row-level card CRUD, atomic Optimistic Concurrency Control (`version` checks raising `DomainConflictError` on HTTP 409), conflict-safe header stat `+/-` counters, private copying, collaborator invite management, and JSON export/import.
+Purpose: Async DB service for the Domains Tracker (`domains`, `domain_card_groups`, `domain_cards`, `domain_shares`). Enforces 4-tier RBAC (`owner` / `edit` / `view` / `none`), collapsible/custom card group CRUD, row-level card CRUD & cross-group moves, atomic Optimistic Concurrency Control (`version` checks raising `DomainConflictError` on HTTP 409), conflict-safe header stat `+/-` counters, private copying, collaborator invite management, and JSON export/import.
 Interactions:
-- `app.models.domain.{DomainSheet, DomainCard, DomainShare}`: ORM targets.
+- `app.models.domain.{DomainSheet, DomainCardGroup, DomainCard, DomainShare}`: ORM targets.
 - `app.schemas.domain`: Pydantic validation and response DTOs.
-- `app.services.domain_templates`: starter header stats & starter cards on create.
-- `app.services.domain_io`: portable JSON export/import envelopes.
+- `app.services.domain_templates`: starter header stats, starter card groups & starter cards on create.
+- `app.services.domain_io`: portable v2 JSON export/import envelopes.
 - `app.api.domain_routes` & `app.ui.pages.domains`: sole callers.
 """
 
@@ -17,10 +17,13 @@ from typing import Iterable, Literal
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.domain import DomainCard, DomainShare, DomainSheet
+from app.models.domain import DomainCard, DomainCardGroup, DomainShare, DomainSheet
 from app.models.user import User
 from app.schemas.domain import (
     DomainCardCreate,
+    DomainCardGroupCreate,
+    DomainCardGroupOut,
+    DomainCardGroupUpdate,
     DomainCardOut,
     DomainCardUpdate,
     DomainCreate,
@@ -40,6 +43,7 @@ from app.services._errors import (  # noqa: F401 (re-exported for UI callers)
 from app.services.domain_io import build_domain_export, parse_domain_import
 from app.services.domain_templates import (
     build_starter_cards,
+    build_starter_groups,
     build_starter_stats,
     get_domain_template,
 )
@@ -55,13 +59,7 @@ def resolve_domain_access(
     share_permission: str | None,
     user: UserContext,
 ) -> AccessLevel:
-    """Resolve effective permission for `user` on `domain`.
-
-    - Owner or Admin → `owner` (full control, including shares/visibility/delete).
-    - Invited collaborator with `permission == "edit"` → `edit` (edit header & cards).
-    - Invited collaborator with `permission == "view"` OR `visibility == "public_view"` → `view`.
-    - Otherwise → `none`.
-    """
+    """Resolve effective permission for `user` on `domain`."""
     if domain.owner_id == user.id or user.role == UserRole.ADMIN:
         return "owner"
     if share_permission == "edit":
@@ -115,10 +113,32 @@ async def _load_domain_with_access(
     return domain, access
 
 
+async def _validate_group_id(
+    session: AsyncSession, domain_id: str, group_id: str | None
+) -> str | None:
+    if group_id is None or not str(group_id).strip():
+        return None
+    grp = await session.get(DomainCardGroup, group_id)
+    if grp is None or grp.domain_id != domain_id:
+        raise DomainServiceError("Card group not found in this domain.", status_code=404)
+    return grp.id
+
+
+def _serialize_group(group: DomainCardGroup) -> DomainCardGroupOut:
+    return DomainCardGroupOut(
+        id=group.id,
+        domain_id=group.domain_id,
+        name=group.name,
+        icon=group.icon,
+        sort_order=group.sort_order,
+    )
+
+
 def _serialize_card(card: DomainCard, umap: dict[str, str]) -> DomainCardOut:
     return DomainCardOut(
         id=card.id,
         domain_id=card.domain_id,
+        group_id=card.group_id,
         title=card.title,
         category=card.category,
         level=card.level,
@@ -159,6 +179,13 @@ async def _build_detail(
     domain: DomainSheet,
     access: DomainEffectiveAccess,
 ) -> DomainDetailOut:
+    groups_stmt = (
+        select(DomainCardGroup)
+        .where(DomainCardGroup.domain_id == domain.id)
+        .order_by(DomainCardGroup.sort_order.asc(), DomainCardGroup.created_at.asc())
+    )
+    groups = list((await session.execute(groups_stmt)).scalars().all())
+
     cards_stmt = (
         select(DomainCard)
         .where(DomainCard.domain_id == domain.id)
@@ -202,6 +229,7 @@ async def _build_detail(
         updated_by_username=umap.get(domain.updated_by_id) if domain.updated_by_id else None,
         created_at=domain.created_at,
         updated_at=domain.updated_at,
+        groups=[_serialize_group(g) for g in groups],
         cards=[_serialize_card(c, umap) for c in cards],
         shares=[
             DomainShareOut(
@@ -298,7 +326,7 @@ async def list_domains_visible_to(
 async def get_domain_detail(
     session: AsyncSession, domain_id: str, user: UserContext
 ) -> DomainDetailOut:
-    """Fetch a single Domain with ordered cards and (for owners/admins) shares."""
+    """Fetch a single Domain with ordered card groups, ordered cards, and (for owners/admins) shares."""
     domain, access = await _load_domain_with_access(session, domain_id, user, required="view")
     return await _build_detail(session, domain, access)
 
@@ -308,9 +336,10 @@ async def create_domain(
     user: UserContext,
     payload: DomainCreate,
     *,
-    initial_cards: list[DomainCardCreate] | None = None,
+    initial_groups: list[DomainCardGroupCreate] | None = None,
+    initial_cards: list[tuple[DomainCardCreate, str | None]] | None = None,
 ) -> DomainDetailOut:
-    """Create a new Domain owned by `user`, optionally seeding starter stats & cards."""
+    """Create a new Domain owned by `user`, optionally seeding starter stats, groups & cards."""
     tpl = get_domain_template(payload.domain_type)
 
     if payload.header_stats is not None:
@@ -339,15 +368,34 @@ async def create_domain(
     session.add(domain)
     await session.flush()
 
+    groups_to_seed = (
+        initial_groups
+        if initial_groups is not None
+        else (build_starter_groups(payload.domain_type) if payload.seed_template else [])
+    )
+    group_id_by_name: dict[str, str] = {}
+    for gidx, g in enumerate(groups_to_seed):
+        grp_row = DomainCardGroup(
+            domain_id=domain.id,
+            name=g.name,
+            icon=g.icon,
+            sort_order=gidx,
+        )
+        session.add(grp_row)
+        await session.flush()
+        group_id_by_name[g.name] = grp_row.id
+
     cards_to_seed = (
         initial_cards
         if initial_cards is not None
         else (build_starter_cards(payload.domain_type) if payload.seed_template else [])
     )
-    for idx, c in enumerate(cards_to_seed):
+    for idx, (c, gname) in enumerate(cards_to_seed):
+        resolved_gid = group_id_by_name.get(gname) if gname else None
         session.add(
             DomainCard(
                 domain_id=domain.id,
+                group_id=resolved_gid,
                 title=c.title,
                 category=c.category,
                 level=c.level,
@@ -480,7 +528,7 @@ async def adjust_domain_stat(
 async def delete_domain(
     session: AsyncSession, domain_id: str, user: UserContext
 ) -> None:
-    """Delete a Domain and all of its cards/shares (owner/admin only)."""
+    """Delete a Domain and all of its groups/cards/shares (owner/admin only)."""
     domain, _ = await _load_domain_with_access(session, domain_id, user, required="owner")
     await session.delete(domain)
     await session.commit()
@@ -489,8 +537,17 @@ async def delete_domain(
 async def copy_domain(
     session: AsyncSession, source_id: str, user: UserContext
 ) -> DomainDetailOut:
-    """Fork any visible Domain into a private copy owned by `user`."""
+    """Fork any visible Domain (preserving card groups & cards) into a private copy owned by `user`."""
     source, _ = await _load_domain_with_access(session, source_id, user, required="view")
+
+    groups_stmt = (
+        select(DomainCardGroup)
+        .where(DomainCardGroup.domain_id == source.id)
+        .order_by(DomainCardGroup.sort_order.asc(), DomainCardGroup.created_at.asc())
+    )
+    source_groups = list((await session.execute(groups_stmt)).scalars().all())
+    group_name_by_id = {g.id: g.name for g in source_groups}
+
     cards_stmt = (
         select(DomainCard)
         .where(DomainCard.domain_id == source.id)
@@ -518,28 +575,155 @@ async def copy_domain(
         visibility="private",  # always reset on copy
         seed_template=False,
     )
+    group_payloads = [
+        DomainCardGroupCreate(name=g.name, icon=g.icon) for g in source_groups
+    ]
     card_payloads = [
-        DomainCardCreate(
-            title=c.title,
-            category=c.category,
-            level=c.level,
-            cost=c.cost,
-            upkeep=c.upkeep,
-            quantity=c.quantity,
-            status=c.status,  # type: ignore[arg-type]
-            body_md=c.body_md,
+        (
+            DomainCardCreate(
+                title=c.title,
+                category=c.category,
+                level=c.level,
+                cost=c.cost,
+                upkeep=c.upkeep,
+                quantity=c.quantity,
+                status=c.status,  # type: ignore[arg-type]
+                body_md=c.body_md,
+            ),
+            group_name_by_id.get(c.group_id) if c.group_id else None,
         )
         for c in source_cards
     ]
-    return await create_domain(session, user, create_payload, initial_cards=card_payloads)
+    return await create_domain(
+        session,
+        user,
+        create_payload,
+        initial_groups=group_payloads,
+        initial_cards=card_payloads,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Card Group CRUD
+# ---------------------------------------------------------------------------
+
+async def _next_group_sort_order(session: AsyncSession, domain_id: str) -> int:
+    stmt = select(func.max(DomainCardGroup.sort_order)).where(
+        DomainCardGroup.domain_id == domain_id
+    )
+    cur_max = (await session.execute(stmt)).scalar()
+    return 0 if cur_max is None else int(cur_max) + 1
+
+
+async def create_domain_group(
+    session: AsyncSession,
+    domain_id: str,
+    payload: DomainCardGroupCreate,
+    user: UserContext,
+) -> DomainCardGroupOut:
+    """Create a collapsible card group inside a Domain (owner/admin/edit)."""
+    await _load_domain_with_access(session, domain_id, user, required="edit")
+    next_order = await _next_group_sort_order(session, domain_id)
+    grp = DomainCardGroup(
+        domain_id=domain_id,
+        name=payload.name,
+        icon=payload.icon,
+        sort_order=next_order,
+    )
+    session.add(grp)
+    await session.commit()
+    await session.refresh(grp)
+    return _serialize_group(grp)
+
+
+async def update_domain_group(
+    session: AsyncSession,
+    domain_id: str,
+    group_id: str,
+    payload: DomainCardGroupUpdate,
+    user: UserContext,
+) -> DomainCardGroupOut:
+    """Rename or change the icon of a card group (owner/admin/edit)."""
+    await _load_domain_with_access(session, domain_id, user, required="edit")
+    grp = await session.get(DomainCardGroup, group_id)
+    if grp is None or grp.domain_id != domain_id:
+        raise DomainServiceError("Card group not found.", status_code=404)
+    diff = payload.model_dump(exclude_unset=True)
+    for k, v in diff.items():
+        if v is not None:
+            setattr(grp, k, v)
+    await session.commit()
+    await session.refresh(grp)
+    return _serialize_group(grp)
+
+
+async def delete_domain_group(
+    session: AsyncSession,
+    domain_id: str,
+    group_id: str,
+    user: UserContext,
+) -> None:
+    """Delete a card group, moving any member cards cleanly to Ungrouped (`group_id = None`)."""
+    await _load_domain_with_access(session, domain_id, user, required="edit")
+    grp = await session.get(DomainCardGroup, group_id)
+    if grp is None or grp.domain_id != domain_id:
+        raise DomainServiceError("Card group not found.", status_code=404)
+    # Explicitly clear group_id so SQLite without PRAGMA foreign_keys behaves identically to Postgres.
+    await session.execute(
+        update(DomainCard)
+        .where(DomainCard.domain_id == domain_id, DomainCard.group_id == group_id)
+        .values(group_id=None)
+    )
+    await session.delete(grp)
+    await session.commit()
+
+
+async def reorder_domain_groups(
+    session: AsyncSession,
+    domain_id: str,
+    group_ids: list[str],
+    user: UserContext,
+) -> list[DomainCardGroupOut]:
+    """Persist display ordering for a Domain's card groups (owner/admin/edit)."""
+    await _load_domain_with_access(session, domain_id, user, required="edit")
+    stmt = (
+        select(DomainCardGroup)
+        .where(DomainCardGroup.domain_id == domain_id)
+        .order_by(DomainCardGroup.sort_order.asc(), DomainCardGroup.created_at.asc())
+    )
+    existing = list((await session.execute(stmt)).scalars().all())
+    by_id = {g.id: g for g in existing}
+
+    ordered_ids: list[str] = []
+    seen: set[str] = set()
+    for gid in group_ids:
+        if gid in by_id and gid not in seen:
+            ordered_ids.append(gid)
+            seen.add(gid)
+    for g in existing:
+        if g.id not in seen:
+            ordered_ids.append(g.id)
+
+    for idx, gid in enumerate(ordered_ids):
+        if by_id[gid].sort_order != idx:
+            by_id[gid].sort_order = idx
+
+    await session.commit()
+    return [_serialize_group(by_id[gid]) for gid in ordered_ids]
 
 
 # ---------------------------------------------------------------------------
 # Card CRUD (row-level isolation + per-card OCC)
 # ---------------------------------------------------------------------------
 
-async def _next_card_sort_order(session: AsyncSession, domain_id: str) -> int:
+async def _next_card_sort_order(
+    session: AsyncSession, domain_id: str, group_id: str | None = None
+) -> int:
     stmt = select(func.max(DomainCard.sort_order)).where(DomainCard.domain_id == domain_id)
+    if group_id is None:
+        stmt = stmt.where(DomainCard.group_id.is_(None))
+    else:
+        stmt = stmt.where(DomainCard.group_id == group_id)
     cur_max = (await session.execute(stmt)).scalar()
     return 0 if cur_max is None else int(cur_max) + 1
 
@@ -550,12 +734,14 @@ async def create_domain_card(
     payload: DomainCardCreate,
     user: UserContext,
 ) -> DomainCardOut:
-    """Append a new card to a Domain (owner/admin/edit)."""
+    """Append a new card to a Domain (optionally inside a card group)."""
     await _load_domain_with_access(session, domain_id, user, required="edit")
-    next_order = await _next_card_sort_order(session, domain_id)
+    valid_gid = await _validate_group_id(session, domain_id, payload.group_id)
+    next_order = await _next_card_sort_order(session, domain_id, valid_gid)
 
     card = DomainCard(
         domain_id=domain_id,
+        group_id=valid_gid,
         title=payload.title,
         category=payload.category,
         level=payload.level,
@@ -590,6 +776,9 @@ async def update_domain_card(
         raise DomainServiceError("Card not found.", status_code=404)
 
     diff = payload.model_dump(exclude_unset=True, exclude={"expected_version"})
+    if "group_id" in diff:
+        diff["group_id"] = await _validate_group_id(session, domain_id, diff["group_id"])
+
     now = datetime.now(timezone.utc)
     stmt = (
         update(DomainCard)
@@ -668,6 +857,66 @@ async def reorder_domain_cards(
     for idx, cid in enumerate(ordered_ids):
         if by_id[cid].sort_order != idx:
             by_id[cid].sort_order = idx
+
+    await session.commit()
+    ordered = [by_id[cid] for cid in ordered_ids]
+    umap = await _username_map(session, [c.updated_by_id for c in ordered])
+    return [_serialize_card(c, umap) for c in ordered]
+
+
+async def move_domain_card(
+    session: AsyncSession,
+    domain_id: str,
+    card_id: str,
+    target_group_id: str | None,
+    target_card_ids: list[str],
+    user: UserContext,
+) -> list[DomainCardOut]:
+    """Move a card into `target_group_id` (or None) and persist target group sort_order.
+
+    Does not bump card content `version`, so dragging cards between groups never
+    triggers text-edit conflicts for another collaborator.
+    """
+    await _load_domain_with_access(session, domain_id, user, required="edit")
+    valid_gid = await _validate_group_id(session, domain_id, target_group_id)
+
+    card = await session.get(DomainCard, card_id)
+    if card is None or card.domain_id != domain_id:
+        raise DomainServiceError("Card not found.", status_code=404)
+    card.group_id = valid_gid
+
+    # Load all cards currently in the target group (plus the moved card).
+    if valid_gid is None:
+        grp_stmt = (
+            select(DomainCard)
+            .where(DomainCard.domain_id == domain_id, DomainCard.group_id.is_(None))
+            .order_by(DomainCard.sort_order.asc(), DomainCard.created_at.asc())
+        )
+    else:
+        grp_stmt = (
+            select(DomainCard)
+            .where(DomainCard.domain_id == domain_id, DomainCard.group_id == valid_gid)
+            .order_by(DomainCard.sort_order.asc(), DomainCard.created_at.asc())
+        )
+    members = list((await session.execute(grp_stmt)).scalars().all())
+    by_id = {c.id: c for c in members}
+    by_id[card.id] = card
+
+    ordered_ids: list[str] = []
+    seen: set[str] = set()
+    for cid in target_card_ids:
+        if cid in by_id and cid not in seen:
+            ordered_ids.append(cid)
+            seen.add(cid)
+    for c in members:
+        if c.id not in seen:
+            ordered_ids.append(c.id)
+            seen.add(c.id)
+    if card.id not in seen:
+        ordered_ids.append(card.id)
+
+    for idx, cid in enumerate(ordered_ids):
+        by_id[cid].sort_order = idx
 
     await session.commit()
     ordered = [by_id[cid] for cid in ordered_ids]
@@ -788,20 +1037,29 @@ async def remove_domain_share(
 async def export_domain(
     session: AsyncSession, domain_id: str, user: UserContext
 ) -> dict:
-    """Build a portable JSON export envelope for any visible Domain."""
+    """Build a portable v2 JSON export envelope (including card groups) for any visible Domain."""
     domain, _ = await _load_domain_with_access(session, domain_id, user, required="view")
+    groups_stmt = (
+        select(DomainCardGroup)
+        .where(DomainCardGroup.domain_id == domain.id)
+        .order_by(DomainCardGroup.sort_order.asc(), DomainCardGroup.created_at.asc())
+    )
+    groups = list((await session.execute(groups_stmt)).scalars().all())
+
     cards_stmt = (
         select(DomainCard)
         .where(DomainCard.domain_id == domain.id)
         .order_by(DomainCard.sort_order.asc(), DomainCard.created_at.asc())
     )
     cards = list((await session.execute(cards_stmt)).scalars().all())
-    return build_domain_export(domain, cards)
+    return build_domain_export(domain, cards, groups)
 
 
 async def import_domain(
     session: AsyncSession, raw_envelope: dict, user: UserContext
 ) -> DomainDetailOut:
-    """Validate and import a Domain JSON envelope as a new private Domain owned by `user`."""
-    domain_create, cards = parse_domain_import(raw_envelope)
-    return await create_domain(session, user, domain_create, initial_cards=cards)
+    """Validate and import a v1 or v2 Domain JSON envelope as a new private Domain owned by `user`."""
+    domain_create, groups, cards = parse_domain_import(raw_envelope)
+    return await create_domain(
+        session, user, domain_create, initial_groups=groups, initial_cards=cards
+    )

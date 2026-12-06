@@ -16,7 +16,14 @@ import uuid
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
-DomainType = Literal["bastion", "stronghold", "town", "custom"]
+DomainType = Literal[
+    "bastion",
+    "stronghold",
+    "town",
+    "mcdm_stronghold",
+    "mcdm_kingdom",
+    "custom",
+]
 DomainVisibility = Literal["private", "public_view"]
 DomainSharePermission = Literal["view", "edit"]
 DomainEffectiveAccess = Literal["owner", "edit", "view"]
@@ -27,15 +34,31 @@ DOMAIN_TYPE_LABELS: dict[str, str] = {
     "bastion": "D&D 2024 Bastion",
     "stronghold": "Level Up A5e Stronghold",
     "town": "Organic Towns Settlement",
+    "mcdm_stronghold": "MCDM: Strongholds & Followers",
+    "mcdm_kingdom": "MCDM: Kingdoms & Warfare",
     "custom": "Custom Domain",
 }
 
 DOMAIN_TYPE_SHORT_LABELS: dict[str, str] = {
     "bastion": "Bastion",
-    "stronghold": "Stronghold",
+    "stronghold": "A5e Stronghold",
     "town": "Town",
+    "mcdm_stronghold": "S&F Stronghold",
+    "mcdm_kingdom": "K&W Domain",
     "custom": "Custom",
 }
+
+DOMAIN_CARD_GROUP_PRESETS: tuple[tuple[str, str], ...] = (
+    ("Facilities", "apartment"),
+    ("Buildings", "location_city"),
+    ("Upgrades", "upgrade"),
+    ("Followers & Retainers", "groups"),
+    ("Units (Warfare)", "military_tech"),
+    ("Officers & Titles", "workspace_premium"),
+    ("Domain Powers & Features", "bolt"),
+    ("Factions & Intrigue", "handshake"),
+    ("Notes & Events", "menu_book"),
+)
 
 DOMAIN_CARD_STATUS_LABELS: dict[str, str] = {
     "active": "Active",
@@ -130,9 +153,54 @@ class DomainStatAdjust(BaseModel):
     delta: int = Field(ge=-1000000, le=1000000)
 
 
+class DomainCardGroupCreate(BaseModel):
+    """Payload for creating a named card group inside a Domain."""
+
+    name: str = Field(min_length=1, max_length=80)
+    icon: str = Field(default="folder", max_length=40)
+
+    @field_validator("name", "icon", mode="before")
+    @classmethod
+    def _strip_group_fields(cls, v: object) -> str:
+        return _clean_text(str(v) if v is not None else "") or "folder"
+
+
+class DomainCardGroupUpdate(BaseModel):
+    """Payload for renaming or changing the icon of a Domain card group."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=80)
+    icon: str | None = Field(default=None, max_length=40)
+
+    @field_validator("name", "icon", mode="before")
+    @classmethod
+    def _strip_opt_group(cls, v: object) -> str | None:
+        if v is None:
+            return None
+        return _clean_text(str(v))
+
+
+class DomainCardGroupReorder(BaseModel):
+    """Ordered list of group IDs for persisting group display order."""
+
+    group_ids: list[str] = Field(default_factory=list)
+
+
+class DomainCardGroupOut(BaseModel):
+    """Serialized card group returned by services and REST routes."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    domain_id: str
+    name: str
+    icon: str
+    sort_order: int
+
+
 class DomainCardCreate(BaseModel):
     """Payload for adding a card to a Domain."""
 
+    group_id: str | None = None
     title: str = Field(min_length=1, max_length=140)
     category: str = Field(default="", max_length=60)
     level: str = Field(default="", max_length=40)
@@ -152,6 +220,7 @@ class DomainCardUpdate(BaseModel):
     """Optimistically locked update for an existing Domain card."""
 
     expected_version: int = Field(ge=1)
+    group_id: str | None = None
     title: str | None = Field(default=None, min_length=1, max_length=140)
     category: str | None = Field(default=None, max_length=60)
     level: str | None = Field(default=None, max_length=40)
@@ -173,6 +242,14 @@ class DomainCardReorder(BaseModel):
     """Ordered list of card IDs to persist drag-and-drop or preset sort order."""
 
     card_ids: list[str] = Field(default_factory=list)
+
+
+class DomainCardMove(BaseModel):
+    """Move a card into a target group (or None for Ungrouped) and persist target group order."""
+
+    card_id: str
+    target_group_id: str | None = None
+    target_card_ids: list[str] = Field(default_factory=list)
 
 
 class DomainShareUpsert(BaseModel):
@@ -206,6 +283,7 @@ class DomainCardOut(BaseModel):
 
     id: str
     domain_id: str
+    group_id: str | None = None
     title: str
     category: str
     level: str
@@ -265,5 +343,6 @@ class DomainDetailOut(BaseModel):
     updated_by_username: str | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None
+    groups: list[DomainCardGroupOut] = Field(default_factory=list)
     cards: list[DomainCardOut] = Field(default_factory=list)
     shares: list[DomainShareOut] = Field(default_factory=list)

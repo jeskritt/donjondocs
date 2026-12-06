@@ -55,6 +55,8 @@ _TYPE_BADGE_STYLE: dict[str, str] = {
     "bastion": "bg-indigo-900/70 text-indigo-200 border-indigo-600/50",
     "stronghold": "bg-amber-900/60 text-amber-200 border-amber-600/50",
     "town": "bg-emerald-900/60 text-emerald-200 border-emerald-600/50",
+    "mcdm_stronghold": "bg-rose-900/60 text-rose-200 border-rose-600/50",
+    "mcdm_kingdom": "bg-purple-900/70 text-purple-200 border-purple-600/50",
     "custom": "bg-slate-800 text-slate-300 border-slate-600/60",
 }
 
@@ -144,7 +146,7 @@ async def domains_landing_page():
                     ui.icon("fort", size="md").classes("text-indigo-400")
                     ui.label("Domains").classes("text-3xl font-bold text-slate-100")
                 ui.label(
-                    "Track D&D 2024 Bastions, Level Up A5e Strongholds, Organic Towns settlements, and custom holdings."
+                    "Track D&D 2024 Bastions, Level Up A5e Strongholds, Organic Towns, MCDM Strongholds & Followers, Kingdoms & Warfare, and custom holdings."
                 ).classes("text-sm text-slate-400")
 
             with ui.row().classes("items-center gap-2"):
@@ -367,7 +369,7 @@ def _open_new_domain_dialog(*, user: UserContext) -> None:
         ).props("outlined dense dark").classes("w-full")
 
         seed_cb = ui.checkbox(
-            "Seed starter header stats & example cards from template", value=True
+            "Seed starter header stats, card groups & example cards from template", value=True
         ).props("dark dense").classes("text-sm text-slate-300")
 
         async def _create() -> None:
@@ -502,7 +504,7 @@ async def domain_workspace_page(domain_id: str):
         "detail": None,
         "client_id": str(getattr(client, "id", id(client))),
         "summary_expanded": {"open": True},
-        "filters": {"q": "", "category": "", "status": ""},
+        "filters": {"q": "", "group": "", "category": "", "status": "", "collapsed_groups": set()},
     }
 
     async def _reload() -> None:

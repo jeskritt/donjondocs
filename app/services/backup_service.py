@@ -35,7 +35,7 @@ from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
 from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.models.creature import Creature
-from app.models.domain import DomainCard, DomainShare, DomainSheet
+from app.models.domain import DomainCard, DomainCardGroup, DomainShare, DomainSheet
 from app.models.user import User
 from app.rule_systems import SheetStyle
 from app.schemas.combat import CombatEncounterState
@@ -53,10 +53,11 @@ LOCKED_PASSWORD_SENTINEL = "!LOCKED-PASSWORD-RESET-REQUIRED!"
 
 # v2 added `character_allies`/`character_notes`. v3 added `creatures`. v4 added
 # `combat_encounters`. v5 added `combat_encounter_groups`. v6 added `domains`,
-# `domain_cards`, and `domain_shares`. Older backups still load — missing keys
-# default to empty lists, so nothing is destroyed by restoring an older
-# artifact. Restore compatibility is gated on `alembic_revision`, not this number.
-BACKUP_VERSION = 6
+# `domain_cards`, and `domain_shares`. v7 added `domain_card_groups`. Older
+# backups still load — missing keys default to empty lists, so nothing is
+# destroyed by restoring an older artifact. Restore compatibility is gated on
+# `alembic_revision`, not this number.
+BACKUP_VERSION = 7
 
 # Per-character relational addons. These tables have ON DELETE CASCADE on
 # their FK to `characters`, so REPLACE-mode restore wipes them implicitly
@@ -114,8 +115,9 @@ class BackupEnvelope(BaseModel):
     combat_encounter_groups: list[dict] = []
     # User-owned combat tracker encounters (added in BACKUP_VERSION 4).
     combat_encounters: list[dict] = []
-    # Domains tracker sheets, cards, and collaborator shares (added in BACKUP_VERSION 6).
+    # Domains tracker sheets, card groups, cards, and collaborator shares (v6/v7).
     domains: list[dict] = []
+    domain_card_groups: list[dict] = []
     domain_cards: list[dict] = []
     domain_shares: list[dict] = []
     # False when exported via Admin UI with "Exclude password hashes" enabled.
@@ -143,6 +145,8 @@ class RestoreReport(BaseModel):
     combat_encounters_updated: int = 0
     domains_inserted: int = 0
     domains_updated: int = 0
+    domain_card_groups_inserted: int = 0
+    domain_card_groups_updated: int = 0
     domain_cards_inserted: int = 0
     domain_cards_updated: int = 0
     domain_shares_inserted: int = 0
@@ -254,6 +258,10 @@ async def create_backup(
     domain_rows = (await session.execute(select(DomainSheet))).scalars().all()
     domains = [_row_to_dict(r, domain_cols) for r in domain_rows]
 
+    domain_group_cols = _model_columns(DomainCardGroup)
+    domain_group_rows = (await session.execute(select(DomainCardGroup))).scalars().all()
+    domain_card_groups = [_row_to_dict(g, domain_group_cols) for g in domain_group_rows]
+
     domain_card_cols = _model_columns(DomainCard)
     domain_card_rows = (await session.execute(select(DomainCard))).scalars().all()
     domain_cards = [_row_to_dict(r, domain_card_cols) for r in domain_card_rows]
@@ -275,6 +283,7 @@ async def create_backup(
         combat_encounter_groups=combat_encounter_groups,
         combat_encounters=combat_encounters,
         domains=domains,
+        domain_card_groups=domain_card_groups,
         domain_cards=domain_cards,
         domain_shares=domain_shares,
         includes_passwords=include_passwords,
@@ -429,6 +438,7 @@ async def restore_backup(
             # Delete domain children before domains before users.
             await session.execute(delete(DomainShare))
             await session.execute(delete(DomainCard))
+            await session.execute(delete(DomainCardGroup))
             await session.execute(delete(DomainSheet))
             # Creatures & combat encounters reference users/groups; delete
             # encounters before encounter groups before users so FKs hold portably.
@@ -487,6 +497,14 @@ async def restore_backup(
                 report.domains_inserted += 1
             else:
                 report.domains_updated += 1
+        await session.flush()
+
+        for raw in envelope.domain_card_groups:
+            inserted = await _upsert(session, DomainCardGroup, _prepare_global_row(raw))
+            if inserted:
+                report.domain_card_groups_inserted += 1
+            else:
+                report.domain_card_groups_updated += 1
         await session.flush()
 
         for raw in envelope.domain_cards:

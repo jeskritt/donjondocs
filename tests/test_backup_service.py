@@ -170,7 +170,7 @@ async def test_backup_round_trip(
     assert not any(row["name"] == "Longsword" for row in backed_items)
 
     # Sanity: addon buckets present and populated.
-    assert envelope.backup_version == 6
+    assert envelope.backup_version == 7
     assert len(envelope.character_addons["character_allies"]) == 1
     assert len(envelope.character_addons["character_notes"]) == 1
 
@@ -458,14 +458,14 @@ async def test_pre_v5_backup_envelope_loads_with_empty_combat(
 async def test_backup_and_restore_domains_round_trip(
     db_session, target_engine, seed_user, create_test_user
 ):
-    """BACKUP_VERSION 6 snapshots and restores domains, domain_cards, and domain_shares."""
-    from app.models.domain import DomainCard, DomainShare, DomainSheet
+    """BACKUP_VERSION 7 snapshots and restores domains, domain_card_groups, domain_cards, and domain_shares."""
+    from app.models.domain import DomainCard, DomainCardGroup, DomainShare, DomainSheet
     from app.schemas.domain import DomainCreate, DomainShareUpsert
     from app.services.backup_service import BACKUP_VERSION, BackupEnvelope
     from app.services.domain_service import create_domain, upsert_domain_share
     from app.user_context import UserContext
 
-    assert BACKUP_VERSION == 6
+    assert BACKUP_VERSION == 7
     collab = await create_test_user(username="dom_collab", email="dom_collab@test.com")
     owner_ctx = UserContext.from_user(seed_user)
 
@@ -474,7 +474,7 @@ async def test_backup_and_restore_domains_round_trip(
         owner_ctx,
         DomainCreate(
             name="Pinecaller Keep",
-            domain_type="town",
+            domain_type="mcdm_kingdom",
             location="Foolshope",
             visibility="public_view",
         ),
@@ -487,8 +487,9 @@ async def test_backup_and_restore_domains_round_trip(
     )
 
     envelope = await create_backup(db_session)
-    assert envelope.backup_version == 6
+    assert envelope.backup_version == 7
     assert len(envelope.domains) == 1
+    assert len(envelope.domain_card_groups) == len(dom.groups)
     assert len(envelope.domain_cards) == len(dom.cards)
     assert len(envelope.domain_shares) == 1
 
@@ -496,6 +497,7 @@ async def test_backup_and_restore_domains_round_trip(
     async with factory() as target:
         report = await restore_backup(target, envelope, mode=RestoreMode.MERGE)
         assert report.domains_inserted == 1
+        assert report.domain_card_groups_inserted == len(dom.groups)
         assert report.domain_cards_inserted == len(dom.cards)
         assert report.domain_shares_inserted == 1
 
@@ -503,25 +505,24 @@ async def test_backup_and_restore_domains_round_trip(
     async with factory() as target:
         report2 = await restore_backup(target, envelope, mode=RestoreMode.REPLACE)
         assert report2.domains_inserted == 1
+        assert report2.domain_card_groups_inserted == len(dom.groups)
         assert report2.domain_cards_inserted == len(dom.cards)
         assert report2.domain_shares_inserted == 1
 
     async with factory() as verify:
         doms = (await verify.execute(select(DomainSheet))).scalars().all()
+        grps = (await verify.execute(select(DomainCardGroup))).scalars().all()
         cards = (await verify.execute(select(DomainCard))).scalars().all()
         shares = (await verify.execute(select(DomainShare))).scalars().all()
     assert len(doms) == 1 and doms[0].visibility == "public_view"
+    assert len(grps) == len(dom.groups)
     assert len(cards) == len(dom.cards)
     assert len(shares) == 1 and shares[0].permission == "edit"
 
-    # Backward compatibility: v5 envelope lacking domain buckets still restores cleanly.
-    raw_v5 = envelope.model_dump()
-    raw_v5["backup_version"] = 5
-    raw_v5.pop("domains", None)
-    raw_v5.pop("domain_cards", None)
-    raw_v5.pop("domain_shares", None)
-    v5_env = BackupEnvelope.model_validate(raw_v5)
-    assert v5_env.domains == []
-    assert v5_env.domain_cards == []
-    assert v5_env.domain_shares == []
+    # Backward compatibility: v6 envelope lacking domain_card_groups still restores cleanly.
+    raw_v6 = envelope.model_dump()
+    raw_v6["backup_version"] = 6
+    raw_v6.pop("domain_card_groups", None)
+    v6_env = BackupEnvelope.model_validate(raw_v6)
+    assert v6_env.domain_card_groups == []
 

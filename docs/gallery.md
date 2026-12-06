@@ -22,9 +22,9 @@ Organize encounters into collapsible Adventure Groups, stage hidden waves and Ke
 
 ---
 
-## Domains Tracker (Bastions, Strongholds & Towns)
+## Domains Tracker (Bastions, Strongholds, Towns & MCDM)
 
-Track **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and custom holdings with template-seeded header stat pills (`+/-` quick counters), sortable Markdown feature/building cards, 4-tier sharing (*Private*, *Viewable by All*, *Viewable by Invite*, *Editable by Invite*), and live conflict-free collaborative editing.
+Track **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded header stat pills (`+/-` quick counters), collapsible preset/custom card groups with cross-group drag-and-drop, 4-tier sharing (*Private*, *Viewable by All*, *Viewable by Invite*, *Editable by Invite*), and live conflict-free collaborative editing.
 
 ![Organic Towns Settlement Domain Tracker](images/domains_town.png)
 
