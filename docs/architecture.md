@@ -96,16 +96,16 @@ GM-owned encounter management at `/combat`, `/combat/{id}`, and `/combat/statblo
 - **Landing (`/combat`):** Collapsible Adventure Groups, cross-group drag-and-drop reordering, search/system filters, and single-encounter or full Adventure Pack JSON export/import (`combat_io.py`).
 - **Workspace (`/combat/{id}`):** New/copied/duplicated encounters default to **Setup Mode** (`?mode=setup`); opening existing encounters defaults to **Play Mode**. Supports Keep rosters & **Copy Keeps Only**, hidden wave staging, grouped initiative turns, auto-expiring conditions, Bloodied/Concentration DC alerts, 5e HP and SRA2 wound monitors, drag-to-reorder turn list, and `DebouncedSaver` persistence.
 
-## Domains Tracker (Bastions, Strongholds & Towns)
+## Domains Tracker (Bastions, Strongholds, Towns & MCDM)
 
-Shared campaign-asset tracking sheets at `/domains` and `/domains/{domain_id}` supporting **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, and **Custom Domains**:
-- **Normalized tables (`app/models/domain.py`):** `domains` (header + customizable `header_stats` pills + `visibility` + `version`), `domain_cards` (individual feature/building rows with `category`, `level`, `cost`, `upkeep`, `quantity`, `status`, `body_md`, `sort_order`, `version`), and `domain_shares` (per-user `view`/`edit` invites).
+Shared campaign-asset tracking sheets at `/domains` and `/domains/{domain_id}` supporting **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM: Strongholds & Followers**, **MCDM: Kingdoms & Warfare**, and **Custom Domains**:
+- **Normalized tables (`app/models/domain.py`):** `domains` (header + customizable `header_stats` pills + `visibility` + `version`), `domain_card_groups` (collapsible & custom card groups with `name`, `icon`, `sort_order`), `domain_cards` (individual feature/building/follower/unit rows with nullable `group_id` FK `ON DELETE SET NULL`, `category`, `level`, `cost`, `upkeep`, `quantity`, `status`, `body_md`, `sort_order`, `version`), and `domain_shares` (per-user `view`/`edit` invites).
 - **4-tier permissions (`app/services/domain_service.py`):** Orthogonal `visibility` (`private` | `public_view`) + per-user `domain_shares` (`view` | `edit`), resolving cleanly to `owner` / `edit` / `view` / `none`.
 - **3-layer conflict-free collaboration:**
-  1. **Row-level isolation:** Separate `domain_cards` rows mean concurrent editors working on different cards never collide.
+  1. **Row-level isolation:** Separate `domain_cards` and `domain_card_groups` rows mean concurrent editors working on different cards or moving cards between groups never collide.
   2. **Atomic Optimistic Concurrency Control (`version`):** Conditional `UPDATE ... WHERE id = :id AND version = :expected_version` raises `DomainConflictError` (`HTTP 409`) with the latest server row, opening a side-by-side **Conflict Resolution Dialog** (`conflict_dialog.py`). Counter stat `+/-` adjustments use targeted retry-safe updates (`adjust_domain_stat`).
-  3. **Live in-process sync & soft presence (`app/ui/domain_sync.py`):** Broadcasts mutations to other open NiceGUI tabs and shows live `"Live: <users>"` and per-card `"Editing: <user>"` badges, automatically cleaned up on `client.on_disconnect`.
-- **Templates & I/O:** Starter sheets & quick-add Markdown card templates live in `app/services/domain_templates.py`; single-domain export/import lives in `app/services/domain_io.py` (`DOMAIN_EXPORT_VERSION = 1`).
+  3. **Live in-process sync & soft presence (`app/ui/domain_sync.py`):** Broadcasts card and group mutations to other open NiceGUI tabs and shows live `"Live: <users>"` and per-card `"Editing: <user>"` badges, automatically cleaned up on `client.on_disconnect`.
+- **Templates & I/O:** Starter sheets (including seeded card groups) & quick-add Markdown card templates (including MCDM Warfare Unit stat tables) live in `app/services/domain_templates.py`; single-domain export/import lives in `app/services/domain_io.py` (`DOMAIN_EXPORT_VERSION = 2`, backward-compatible with v1).
 
 ## Markdown sanitization & static assets
 

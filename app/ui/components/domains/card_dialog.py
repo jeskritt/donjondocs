@@ -1,6 +1,6 @@
 """
 AI Helper Docstring
-Purpose: Add/Edit Card modal for the Domains Tracker. Supports Quick-Add Card Templates (Bastion, A5e, Organic Towns, Faction/Note), structured fields (Title, Category, Level, Cost, Upkeep, Qty, Status), Write | Preview Markdown tabs, soft presence indicators via `domain_sync_hub`, and HTTP 409 OCC conflict resolution.
+Purpose: Add/Edit Card modal for the Domains Tracker. Supports Card Group selection, smart Quick-Add Card Templates (Bastion, A5e, Organic Towns, MCDM Strongholds & Followers, MCDM Kingdoms & Warfare, Warfare Unit Cards, Faction/Note), structured fields (Title, Category, Level, Cost, Upkeep, Qty, Status), Write | Preview Markdown tabs, soft presence indicators via `domain_sync_hub`, and HTTP 409 OCC conflict resolution.
 Interactions:
 - `app.services.domain_service`: `create_domain_card`, `update_domain_card`.
 - `app.services.domain_templates`: `CARD_TEMPLATES`, `CARD_TEMPLATE_MAP`.
@@ -17,6 +17,7 @@ from nicegui import context as nicegui_context, ui
 from app.schemas.domain import (
     DOMAIN_CARD_STATUS_LABELS,
     DomainCardCreate,
+    DomainCardGroupOut,
     DomainCardOut,
     DomainCardUpdate,
 )
@@ -35,18 +36,55 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.user_context import UserContext
 
 
+def _smart_default_template(domain_type: str, group_name: str | None) -> str:
+    """Pick the most helpful quick-add template given the domain type and target group."""
+    g = (group_name or "").strip().lower()
+    if "unit" in g or "warfare" in g or "ship" in g or "army" in g:
+        return "town_unit" if domain_type == "town" else "mcdm_warfare_unit"
+    if "officer" in g or "title" in g:
+        return "mcdm_officer_title"
+    if "power" in g or "intrigue" in g:
+        return "mcdm_domain_power"
+    if "follower" in g or "retainer" in g or "artisan" in g:
+        if domain_type == "stronghold":
+            return "a5e_follower"
+        return "mcdm_retainer"
+    if "basic" in g and domain_type == "bastion":
+        return "bastion_basic"
+    if "special" in g and domain_type == "bastion":
+        return "bastion_special"
+    if "faction" in g or "guild" in g or "event" in g:
+        return "faction_note"
+    if "building" in g and domain_type == "town":
+        return "town_building"
+    if "upgrade" in g or "structure" in g or "stronghold" in g:
+        if domain_type == "mcdm_stronghold":
+            return "mcdm_stronghold_feature"
+        if domain_type == "stronghold":
+            return "a5e_upgrade"
+    for t in CARD_TEMPLATES:
+        if t.domain_hint == domain_type:
+            return t.key
+    return "blank"
+
+
 def open_card_dialog(
     *,
     domain_id: str,
     domain_type: str,
+    groups: list[DomainCardGroupOut],
     user: UserContext,
     client_id: str,
     existing: DomainCardOut | None = None,
+    default_group_id: str | None = None,
     on_saved: Callable[[], Awaitable[None]],
 ) -> None:
     """Open the Add Card or Edit Card modal."""
     is_edit = existing is not None
     expected_version = existing.version if existing is not None else 1
+    initial_group_id = existing.group_id if existing is not None else default_group_id
+    group_name_map = {g.id: g.name for g in groups}
+    initial_group_name = group_name_map.get(initial_group_id) if initial_group_id else None
 
     if is_edit and existing is not None:
         domain_sync_hub.set_editing_card(domain_id, client_id, existing.id)
@@ -68,12 +106,9 @@ def open_card_dialog(
 
         # Quick-add template selector (especially helpful when creating a new card)
         template_options = {t.key: t.label for t in CARD_TEMPLATES}
-        default_tpl = "blank"
-        if not is_edit:
-            for t in CARD_TEMPLATES:
-                if t.domain_hint == domain_type:
-                    default_tpl = t.key
-                    break
+        default_tpl = (
+            _smart_default_template(domain_type, initial_group_name) if not is_edit else "blank"
+        )
 
         tpl_select = None
         if not is_edit:
@@ -89,23 +124,33 @@ def open_card_dialog(
 
         seed = CARD_TEMPLATE_MAP.get(default_tpl) if not is_edit else None
 
-        title_in = ui.input(
-            label="Feature / Building Name *",
-            value=existing.title if existing else "",
-            placeholder="e.g. Arcane Study, Town Hall, Guardhouse, Steward",
-        ).props("outlined dense dark").classes("w-full")
+        with ui.row().classes("w-full gap-2 flex-wrap"):
+            title_in = ui.input(
+                label="Feature / Building / Unit Name *",
+                value=existing.title if existing else "",
+                placeholder="e.g. Arcane Study, Town Hall, Garrison Infantry, Steward",
+            ).props("outlined dense dark").classes("flex-1 min-w-[220px]")
+
+            group_options: dict[str, str] = {"": "Ungrouped"}
+            for g in groups:
+                group_options[g.id] = g.name
+            group_sel = ui.select(
+                group_options,
+                value=initial_group_id or "",
+                label="Card Group",
+            ).props("outlined dense dark").classes("w-52")
 
         with ui.row().classes("w-full gap-2 flex-wrap"):
             category_in = ui.input(
-                label="Category",
+                label="Category / Subtype",
                 value=existing.category if existing else (seed.category if seed else ""),
-                placeholder="Facility, Building, Upgrade, Follower…",
+                placeholder="Facility, Building, Retainer, Infantry…",
             ).props("outlined dense dark").classes("flex-1 min-w-[160px]")
 
             level_in = ui.input(
                 label="Level / Tier",
                 value=existing.level if existing else (seed.level if seed else ""),
-                placeholder="Level II, Lv 5, Grade 2…",
+                placeholder="Tier II, Level 1, Grade 2…",
             ).props("outlined dense dark").classes("w-32")
 
             status_sel = ui.select(
@@ -118,7 +163,7 @@ def open_card_dialog(
             cost_in = ui.input(
                 label="Cost / Build Time",
                 value=existing.cost if existing else (seed.cost if seed else ""),
-                placeholder="500 gp, 15 SP / 2 mo…",
+                placeholder="500 gp, 15 SP / 2 mo, Muster…",
             ).props("outlined dense dark").classes("flex-1 min-w-[150px]")
 
             upkeep_in = ui.input(
@@ -146,7 +191,7 @@ def open_card_dialog(
         with ui.tab_panels(tabs, value="write").classes("w-full bg-transparent"):
             with ui.tab_panel(write_tab).classes("p-0 pt-2"):
                 body_in = ui.textarea(
-                    placeholder="Add prerequisites, benefits, hirelings, NPCs, or event notes (Markdown supported)...",
+                    placeholder="Add unit stats, prerequisites, benefits, hirelings, NPCs, or event notes (Markdown tables supported)...",
                     value=existing.body_md if existing else (seed.body_md if seed else ""),
                 ).props("outlined dark rows=8").classes("w-full font-mono text-sm")
             with ui.tab_panel(preview_tab).classes("p-0 pt-2"):
@@ -186,12 +231,14 @@ def open_card_dialog(
                 return
             qty = max(0, int(qty_in.value or 0))
             ver = override_version if override_version is not None else expected_version
+            selected_gid = (group_sel.value or "").strip() or None
 
             try:
                 async with service_session() as session:
                     if is_edit and existing is not None:
                         payload = DomainCardUpdate(
                             expected_version=ver,
+                            group_id=selected_gid,
                             title=title,
                             category=category_in.value or "",
                             level=level_in.value or "",
@@ -204,6 +251,7 @@ def open_card_dialog(
                         await update_domain_card(session, domain_id, existing.id, payload, user)
                     else:
                         payload_new = DomainCardCreate(
+                            group_id=selected_gid,
                             title=title,
                             category=category_in.value or "",
                             level=level_in.value or "",

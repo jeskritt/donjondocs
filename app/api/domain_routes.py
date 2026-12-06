@@ -20,6 +20,11 @@ from app.api.deps import get_current_user, get_db, read_json_upload
 from app.models.user import User
 from app.schemas.domain import (
     DomainCardCreate,
+    DomainCardGroupCreate,
+    DomainCardGroupOut,
+    DomainCardGroupReorder,
+    DomainCardGroupUpdate,
+    DomainCardMove,
     DomainCardOut,
     DomainCardReorder,
     DomainCardUpdate,
@@ -38,17 +43,22 @@ from app.services.domain_service import (
     copy_domain,
     create_domain,
     create_domain_card,
+    create_domain_group,
     delete_domain,
     delete_domain_card,
+    delete_domain_group,
     export_domain,
     get_domain_detail,
     import_domain,
     list_domain_shares,
     list_domains_visible_to,
+    move_domain_card,
     remove_domain_share,
     reorder_domain_cards,
+    reorder_domain_groups,
     set_domain_visibility,
     update_domain_card,
+    update_domain_group,
     update_domain_header,
     upsert_domain_share,
 )
@@ -186,6 +196,56 @@ async def export_domain_endpoint(
 
 
 # ---------------------------------------------------------------------------
+# Card Groups
+# ---------------------------------------------------------------------------
+
+@router.post("/{domain_id}/groups", response_model=DomainCardGroupOut, status_code=201)
+async def create_group_endpoint(
+    domain_id: str,
+    payload: DomainCardGroupCreate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    return await create_domain_group(db, domain_id, payload, UserContext.from_user(current_user))
+
+
+@router.put("/{domain_id}/groups/reorder", response_model=list[DomainCardGroupOut])
+async def reorder_groups_endpoint(
+    domain_id: str,
+    payload: DomainCardGroupReorder,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    return await reorder_domain_groups(
+        db, domain_id, payload.group_ids, UserContext.from_user(current_user)
+    )
+
+
+@router.patch("/{domain_id}/groups/{group_id}", response_model=DomainCardGroupOut)
+async def update_group_endpoint(
+    domain_id: str,
+    group_id: str,
+    payload: DomainCardGroupUpdate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    return await update_domain_group(
+        db, domain_id, group_id, payload, UserContext.from_user(current_user)
+    )
+
+
+@router.delete("/{domain_id}/groups/{group_id}", status_code=204)
+async def delete_group_endpoint(
+    domain_id: str,
+    group_id: str,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    await delete_domain_group(db, domain_id, group_id, UserContext.from_user(current_user))
+    return Response(status_code=204)
+
+
+# ---------------------------------------------------------------------------
 # Cards
 # ---------------------------------------------------------------------------
 
@@ -208,6 +268,23 @@ async def reorder_cards_endpoint(
 ):
     return await reorder_domain_cards(
         db, domain_id, payload.card_ids, UserContext.from_user(current_user)
+    )
+
+
+@router.put("/{domain_id}/cards/move", response_model=list[DomainCardOut])
+async def move_card_endpoint(
+    domain_id: str,
+    payload: DomainCardMove,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    return await move_domain_card(
+        db,
+        domain_id,
+        payload.card_id,
+        payload.target_group_id,
+        payload.target_card_ids,
+        UserContext.from_user(current_user),
     )
 
 

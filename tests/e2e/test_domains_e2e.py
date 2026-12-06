@@ -68,10 +68,21 @@ def test_domains_tracker_and_collaboration_e2e(
         expect(authed_page.get_by_text("Monthly SP").first).to_be_visible()
         expect(authed_page.get_by_text("Town Hall").first).to_be_visible()
 
-        # 3. Add a custom Building card
+        # 3. Verify seeded card groups + create a custom group + add a Building card into Buildings
+        expect(authed_page.get_by_text("Buildings").first).to_be_visible()
+        expect(authed_page.get_by_text("Units & Ships").first).to_be_visible()
+
+        authed_page.get_by_role("button", name="New Group").click()
+        grp_dlg = active_dialog(authed_page)
+        fill_field(grp_dlg, "Group Name *", "Harbor Guilds")
+        grp_dlg.get_by_role("button", name="Create Group").click()
+        expect(grp_dlg).to_be_hidden()
+        expect(authed_page.get_by_text("Harbor Guilds").first).to_be_visible()
+
         authed_page.get_by_role("button", name="Add Card").click()
         card_dlg = active_dialog(authed_page)
-        fill_field(card_dlg, "Feature / Building Name *", "Harbor Dry Docks")
+        fill_field(card_dlg, "Feature / Building / Unit Name *", "Harbor Dry Docks")
+        select_quasar_option(authed_page, card_dlg, "Card Group", "Buildings")
         card_dlg.locator("textarea").fill(
             "**Resources:** Lumber, Metal\n\n- **Benefit:** Enables ship construction and fleet repair."
         )
@@ -107,7 +118,7 @@ def test_domains_tracker_and_collaboration_e2e(
         # Bob adds a card -> syncs live onto Owner's page without Owner reloading!
         bob_page.get_by_role("button", name="Add Card").click()
         bob_card_dlg = active_dialog(bob_page)
-        fill_field(bob_card_dlg, "Feature / Building Name *", "Coastal Lighthouse")
+        fill_field(bob_card_dlg, "Feature / Building / Unit Name *", "Coastal Lighthouse")
         bob_card_dlg.get_by_role("button", name="Add Card").click()
         expect(bob_card_dlg).to_be_hidden()
         expect(authed_page.get_by_text("Coastal Lighthouse").first).to_be_visible(timeout=10000)
@@ -134,5 +145,21 @@ def test_domains_tracker_and_collaboration_e2e(
         expect(bob_page.get_by_text("Owner updated dry docks capacity to 3 ships.").first).to_be_visible(
             timeout=10000
         )
+
+        # 7. Create an MCDM: Kingdoms & Warfare Domain and verify its seeded Domain Skills, Defenses & Warfare Unit card
+        authed_page.goto(f"{base}/domains")
+        authed_page.get_by_role("button", name="New Domain").click()
+        kw_dlg = active_dialog(authed_page)
+        select_quasar_option(authed_page, kw_dlg, "Template / Domain Type", "MCDM: Kingdoms & Warfare")
+        fill_field(kw_dlg, "Domain Name *", "Barony of Bedegar")
+        fill_field(kw_dlg, "Location / Region", "Vasloria")
+        fill_field(kw_dlg, "In-World Owner / Ruler / Faction", "The Regent's Court")
+        kw_dlg.get_by_role("button", name="Create Domain").click()
+        expect(authed_page).to_have_url(re.compile(r"/domains/[0-9a-f-]+$"), timeout=15000)
+        expect(authed_page.get_by_text("Barony of Bedegar").first).to_be_visible()
+        expect(authed_page.get_by_text("Power Die").first).to_be_visible()
+        expect(authed_page.get_by_text("Officers & Titles").first).to_be_visible()
+        expect(authed_page.get_by_text("Units (Warfare)").first).to_be_visible()
+        expect(authed_page.get_by_text("Regular Heavy Infantry").first).to_be_visible()
     finally:
         bob_ctx.close()

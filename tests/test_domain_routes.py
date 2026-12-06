@@ -126,6 +126,41 @@ async def test_domain_rest_crud_sharing_occ_and_export_import(
     assert res.status_code == 200
     assert [c["id"] for c in res.json()] == card_ids
 
+    # Card group CRUD + cross-group move via REST
+    res = await client.post(
+        f"/api/domains/{imported['id']}/groups",
+        json={"name": "Units (Warfare)", "icon": "military_tech"},
+        cookies=bob_c,
+    )
+    assert res.status_code == 201
+    war_grp = res.json()
+
+    res = await client.patch(
+        f"/api/domains/{imported['id']}/groups/{war_grp['id']}",
+        json={"name": "Warfare Units"},
+        cookies=bob_c,
+    )
+    assert res.status_code == 200
+    assert res.json()["name"] == "Warfare Units"
+
+    res = await client.put(
+        f"/api/domains/{imported['id']}/cards/move",
+        json={
+            "card_id": card_ids[0],
+            "target_group_id": war_grp["id"],
+            "target_card_ids": [card_ids[0]],
+        },
+        cookies=bob_c,
+    )
+    assert res.status_code == 200
+    assert res.json()[0]["group_id"] == war_grp["id"]
+
+    res = await client.delete(
+        f"/api/domains/{imported['id']}/groups/{war_grp['id']}",
+        cookies=bob_c,
+    )
+    assert res.status_code == 204
+
     # Bob cannot delete Alice's domain, Alice can
     res = await client.delete(f"/api/domains/{dom_id}", cookies=bob_c)
     assert res.status_code == 403

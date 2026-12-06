@@ -25,8 +25,9 @@ Tables mixing in `TimestampMixin` also carry `created_at` and `updated_at` (`Dat
 | `creatures` | Shared/private bestiary catalog | `id`, `owner_id` (FK users, CASCADE), `name`, `body_md`, `creature_type`, `size`, `challenge_rating`, `habitat`, `is_public`, `columns` (1 or 2) |
 | `combat_encounter_groups` | Adventure folders grouping combat encounters | `id`, `owner_id` (FK users, CASCADE), `name`, `sort_order` |
 | `combat_encounters` | Saved combat tracker encounters | `id`, `owner_id` (FK users, CASCADE), `group_id` (FK groups, SET NULL), `name`, `sort_order`, `system_style` (string), `state_data` (JSON) |
-| `domains` | Bastion, Stronghold, Town & Custom Domain headers | `id`, `owner_id` (FK users, CASCADE), `name`, `domain_type`, `location`, `owner_display`, `summary_md`, `header_stats` (JSON), `visibility` (`private`/`public_view`), `version` (OCC), `updated_by_id` (FK users, SET NULL) |
-| `domain_cards` | Individual feature/facility/building/follower cards | `id`, `domain_id` (FK domains, CASCADE), `title`, `category`, `level`, `cost`, `upkeep`, `quantity`, `status`, `body_md`, `sort_order`, `version` (OCC), `updated_by_id` (FK users, SET NULL) |
+| `domains` | Bastion, Stronghold, Town, MCDM & Custom Domain headers | `id`, `owner_id` (FK users, CASCADE), `name`, `domain_type`, `location`, `owner_display`, `summary_md`, `header_stats` (JSON), `visibility` (`private`/`public_view`), `version` (OCC), `updated_by_id` (FK users, SET NULL) |
+| `domain_card_groups` | Collapsible & custom card groups per Domain | `id`, `domain_id` (FK domains, CASCADE), `name`, `icon`, `sort_order` |
+| `domain_cards` | Individual feature/facility/building/follower/unit cards | `id`, `domain_id` (FK domains, CASCADE), `group_id` (FK domain_card_groups, SET NULL), `title`, `category`, `level`, `cost`, `upkeep`, `quantity`, `status`, `body_md`, `sort_order`, `version` (OCC), `updated_by_id` (FK users, SET NULL) |
 | `domain_shares` | Per-user collaborator invites on Domains | `id`, `domain_id` (FK domains, CASCADE), `user_id` (FK users, CASCADE), `permission` (`view`/`edit`), unique `(domain_id, user_id)` |
 | `global_class` | Seeded & custom classes | `id`, `name`, `hit_dice`, `primary_ability`, `saving_throws`, `proficiencies`, `source`, `owner_id` (`NULL` = seeded) |
 | `global_skill` | Seeded & custom skills | `id`, `name`, `attribute`, `example_uses`, `specialties`, `source`, `owner_id` |
@@ -53,6 +54,8 @@ erDiagram
   USER ||--o{ COMBAT_ENCOUNTER : owns
   COMBAT_ENCOUNTER_GROUP ||--o{ COMBAT_ENCOUNTER : groups
   USER ||--o{ DOMAIN : owns
+  DOMAIN ||--o{ DOMAIN_CARD_GROUP : organizes
+  DOMAIN_CARD_GROUP ||--o{ DOMAIN_CARD : groups
   DOMAIN ||--o{ DOMAIN_CARD : contains
   DOMAIN ||--o{ DOMAIN_SHARE : shared_with
   USER ||--o{ DOMAIN_SHARE : invited_to
@@ -67,9 +70,17 @@ erDiagram
     int version
     json header_stats
   }
+  DOMAIN_CARD_GROUP {
+    string id PK
+    string domain_id FK
+    string name
+    string icon
+    int sort_order
+  }
   DOMAIN_CARD {
     string id PK
     string domain_id FK
+    string group_id FK "nullable"
     string title
     string category
     string level

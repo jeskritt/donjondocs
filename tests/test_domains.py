@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.domain import (
     DomainCardCreate,
+    DomainCardGroupCreate,
+    DomainCardGroupUpdate,
     DomainCardUpdate,
     DomainCreate,
     DomainShareUpsert,
@@ -21,17 +23,22 @@ from app.services.domain_service import (
     copy_domain,
     create_domain,
     create_domain_card,
+    create_domain_group,
     delete_domain,
     delete_domain_card,
+    delete_domain_group,
     export_domain,
     get_domain_detail,
     import_domain,
     list_domain_shares,
     list_domains_visible_to,
+    move_domain_card,
     remove_domain_share,
     reorder_domain_cards,
+    reorder_domain_groups,
     set_domain_visibility,
     update_domain_card,
+    update_domain_group,
     update_domain_header,
     upsert_domain_share,
 )
@@ -79,7 +86,117 @@ async def test_template_seeding_for_all_domain_types(db_session: AsyncSession, t
         DomainCreate(name="Blank Outpost", domain_type="town", seed_template=False),
     )
     assert blank.header_stats == []
+    assert blank.groups == []
     assert blank.cards == []
+
+    # MCDM: Strongholds & Followers
+    sf = await create_domain(
+        db_session,
+        u,
+        DomainCreate(name="Castle Rend", domain_type="mcdm_stronghold", location="Bedegar"),
+    )
+    sf_stats = {s.label for s in sf.header_stats}
+    assert {"Stronghold Type", "Level", "Size Die", "Toughness", "Fortification"}.issubset(sf_stats)
+    sf_groups = {g.name for g in sf.groups}
+    assert {"Stronghold & Upgrades", "Followers & Retainers", "Units (Warfare)"} == sf_groups
+    assert all(c.group_id is not None for c in sf.cards)
+
+    # MCDM: Kingdoms & Warfare
+    kw = await create_domain(
+        db_session,
+        u,
+        DomainCreate(name="Barony of Bedegar", domain_type="mcdm_kingdom", location="Vasloria"),
+    )
+    kw_stats = {s.label for s in kw.header_stats}
+    assert {
+        "Organization",
+        "Size",
+        "Power Die",
+        "Dev Points",
+        "Diplomacy",
+        "Espionage",
+        "Lore",
+        "Operations",
+        "Communications",
+        "Resolve",
+        "Resources",
+    }.issubset(kw_stats)
+    kw_groups = {g.name for g in kw.groups}
+    assert {
+        "Officers & Titles",
+        "Domain Powers & Features",
+        "Strongholds & Upgrades",
+        "Units (Warfare)",
+    } == kw_groups
+    assert any("ATK" in c.body_md and "TOU" in c.body_md for c in kw.cards)
+
+
+@pytest.mark.asyncio
+async def test_card_groups_crud_cross_move_copy_and_export_v2(
+    db_session: AsyncSession, create_test_user
+):
+    alice = UserContext.from_user(
+        await create_test_user(username="grp_alice", email="grp_alice@example.com")
+    )
+    bob = UserContext.from_user(
+        await create_test_user(username="grp_bob", email="grp_bob@example.com")
+    )
+
+    dom = await create_domain(
+        db_session,
+        alice,
+        DomainCreate(name="Castle Rend", domain_type="mcdm_stronghold", visibility="public_view"),
+    )
+    # Create a custom card group, rename it, reorder groups, and move a card across groups
+    custom_grp = await create_domain_group(
+        db_session,
+        dom.id,
+        DomainCardGroupCreate(name="Siege Engines", icon="military_tech"),
+        alice,
+    )
+    renamed = await update_domain_group(
+        db_session,
+        dom.id,
+        custom_grp.id,
+        DomainCardGroupUpdate(name="Siege & Naval"),
+        alice,
+    )
+    assert renamed.name == "Siege & Naval"
+
+    new_order = [custom_grp.id] + [g.id for g in dom.groups]
+    reordered_grps = await reorder_domain_groups(db_session, dom.id, new_order, alice)
+    assert reordered_grps[0].id == custom_grp.id
+
+    unit_card = next(c for c in dom.cards if c.title == "Garrison Infantry")
+    orig_ver = unit_card.version
+    moved_members = await move_domain_card(
+        db_session, dom.id, unit_card.id, custom_grp.id, [unit_card.id], alice
+    )
+    assert len(moved_members) == 1
+    assert moved_members[0].group_id == custom_grp.id
+    assert moved_members[0].version == orig_ver  # moving groups does not bump content version
+
+    # Copy preserves groups and card assignments
+    copied = await copy_domain(db_session, dom.id, bob)
+    copied_grp_names = {g.id: g.name for g in copied.groups}
+    assert "Siege & Naval" in copied_grp_names.values()
+    copied_unit = next(c for c in copied.cards if c.title == "Garrison Infantry")
+    assert copied_grp_names[copied_unit.group_id] == "Siege & Naval"
+
+    # Export v2 & import preserves groups and card assignments
+    env = await export_domain(db_session, dom.id, alice)
+    assert env["version"] == 2
+    assert any(g["name"] == "Siege & Naval" for g in env["groups"])
+    imported = await import_domain(db_session, env, bob)
+    imp_grp_names = {g.id: g.name for g in imported.groups}
+    imp_unit = next(c for c in imported.cards if c.title == "Garrison Infantry")
+    assert imp_grp_names[imp_unit.group_id] == "Siege & Naval"
+
+    # Deleting a group keeps its cards and moves them to Ungrouped (`group_id=None`)
+    await delete_domain_group(db_session, dom.id, custom_grp.id, alice)
+    refreshed = await get_domain_detail(db_session, dom.id, alice)
+    refreshed_unit = next(c for c in refreshed.cards if c.id == unit_card.id)
+    assert refreshed_unit.group_id is None
 
 
 @pytest.mark.asyncio
@@ -289,7 +406,7 @@ async def test_export_import_sanitizes_and_resets_visibility(
         ),
     )
     envelope = await export_domain(db_session, dom.id, u1)
-    assert envelope["version"] == 1
+    assert envelope["version"] == 2
     assert "owner_id" not in envelope["domain"]
     assert "visibility" not in envelope["domain"]
     assert export_domain_filename(dom.name) == "Foolshope_Port.domain.json"

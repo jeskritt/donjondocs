@@ -159,7 +159,7 @@ async def _backup(args):
         f"{len(envelope.creatures)} creatures, "
         f"{len(envelope.combat_encounter_groups)} adventures, "
         f"{len(envelope.combat_encounters)} encounters, "
-        f"{len(envelope.domains)} domains ({len(envelope.domain_cards)} cards), "
+        f"{len(envelope.domains)} domains ({len(envelope.domain_card_groups)} groups, {len(envelope.domain_cards)} cards), "
         f"{custom_globals} custom globals, {addons} character addons)"
     )
     if include_passwords:
@@ -213,6 +213,7 @@ async def _restore(args):
         f"adventures(+{report.combat_encounter_groups_inserted}/~{report.combat_encounter_groups_updated}) "
         f"encounters(+{report.combat_encounters_inserted}/~{report.combat_encounters_updated}) "
         f"domains(+{report.domains_inserted}/~{report.domains_updated}) "
+        f"domain_groups(+{report.domain_card_groups_inserted}/~{report.domain_card_groups_updated}) "
         f"domain_cards(+{report.domain_cards_inserted}/~{report.domain_cards_updated}) "
         f"domain_shares(+{report.domain_shares_inserted}/~{report.domain_shares_updated}) "
         f"user_globals(+{report.user_globals_inserted}/~{report.user_globals_updated}) "
