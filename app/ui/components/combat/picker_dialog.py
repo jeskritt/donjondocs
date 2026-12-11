@@ -25,6 +25,13 @@ from app.schemas.combat import (
 )
 from app.services.character_service import list_user_characters
 from app.services.combat_conditions import is_sra2_style, resolve_style
+from app.services.combat_difficulty import (
+    CR_OPTIONS,
+    is_a5e_style,
+    is_shadowdark_style,
+    normalize_cr,
+    resolve_calculator_id,
+)
 from app.services.combat_engine import generate_combatant_names
 from app.services.combat_parser import extract_character_combat_stats, parse_combat_stats
 from app.services.session import service_session
@@ -43,11 +50,13 @@ async def open_catalog_picker_dialog(
     """Open searchable Creature Catalog & System Stat Blocks picker with auto-parsed preview."""
     style = resolve_style(system_style)
     sra2_mode = is_sra2_style(style)
+    shadowdark_mode = is_shadowdark_style(style)
+    cur_state = get_state()
+    active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
+    show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
     async with service_session() as session:
         presets = await list_ally_presets(session, style, user)
-
-    cur_state = get_state()
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -125,6 +134,7 @@ async def open_catalog_picker_dialog(
 
         # Preview fields (5e vs SRA2).
         hp_in = ac_in = dr_in = mod_in = None
+        cr_in = lv_in = role_in = heroic_lv_in = None
         armor_in = phys_in = ment_in = None
         if sra2_mode:
             with ui.row().classes("w-full gap-2 mt-1"):
@@ -138,6 +148,33 @@ async def open_catalog_picker_dialog(
                 ac_in = ui.number("AC", value=10, min=0, step=1).props("dense outlined").classes("flex-1")
                 dr_in = ui.number("DR", value=0, min=0, step=1).props("dense outlined").classes("flex-1")
                 mod_in = ui.number("Init Mod", value=0, step=1).props("dense outlined").classes("flex-1")
+            with ui.row().classes("w-full gap-2 mt-1 items-center"):
+                if shadowdark_mode:
+                    lv_in = ui.number("Monster LV", value=None, min=0, max=20, step=1).props(
+                        "dense outlined"
+                    ).classes("flex-1")
+                else:
+                    cr_opts = {"": "Unset", **{c: f"CR {c}" for c in CR_OPTIONS}}
+                    cr_in = ui.select(
+                        options=cr_opts,
+                        value="",
+                        label="Challenge Rating (CR)",
+                    ).props("dense outlined options-dense").classes("flex-1")
+                if show_a5e_roles:
+                    role_in = ui.select(
+                        options={
+                            "standard": "Standard",
+                            "elite": "Elite (×2 CR)",
+                            "horde": "Horde (40%/20%)",
+                            "heroic": "Heroic (+Lv)",
+                        },
+                        value="standard",
+                        label="A5e Monster Type",
+                    ).props("dense outlined options-dense").classes("flex-1")
+                    heroic_lv_in = ui.number("Heroic Lv", value=0, min=0, max=20, step=1).props(
+                        "dense outlined"
+                    ).classes("w-24")
+                    heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
         vuln_in = ui.input("Vulnerabilities", value="").props("dense outlined").classes("w-full mt-1")
         res_in = ui.input("Resistances", value="").props("dense outlined").classes("w-full mt-1")
@@ -171,6 +208,16 @@ async def open_catalog_picker_dialog(
                 hp_in.set_value(parsed.get("hp_max", 10))
                 ac_in.set_value(parsed.get("ac", 10))
                 dr_in.set_value(parsed.get("dr", 0))
+                if shadowdark_mode and lv_in is not None:
+                    lv_in.set_value(parsed.get("level"))
+                elif cr_in is not None:
+                    detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr"))
+                    cr_in.set_value(detected_cr or "")
+                if role_in is not None:
+                    detected_role = parsed.get("monster_role", "standard")
+                    role_in.set_value(detected_role if detected_role in ("standard", "elite", "horde", "heroic") else "standard")
+                if heroic_lv_in is not None:
+                    heroic_lv_in.set_value(0)
 
         def _apply_source_filter(_=None):
             want = source_filter.value
@@ -248,6 +295,18 @@ async def open_catalog_picker_dialog(
                     )
                 else:
                     hp_val = max(0, int(hp_in.value or 10))
+                    cr_val = normalize_cr(cr_in.value) if cr_in is not None else None
+                    lv_val = (
+                        max(0, min(20, int(lv_in.value)))
+                        if (lv_in is not None and lv_in.value not in (None, ""))
+                        else None
+                    )
+                    role_val = (role_in.value or "standard") if role_in is not None else "standard"
+                    heroic_val = (
+                        max(0, min(20, int(heroic_lv_in.value or 0)))
+                        if (heroic_lv_in is not None and role_val == "heroic")
+                        else 0
+                    )
                     c_obj = Combatant(
                         id=str(uuid.uuid4()),
                         name=nm[:100],
@@ -263,6 +322,10 @@ async def open_catalog_picker_dialog(
                         hp_current=hp_val,
                         ac=max(0, int(ac_in.value or 10)),
                         dr=max(0, int(dr_in.value or 0)),
+                        cr=cr_val,
+                        level=lv_val,
+                        monster_role=role_val,  # type: ignore[arg-type]
+                        heroic_level=heroic_val,
                         vulnerabilities=(vuln_in.value or "").strip()[:500],
                         resistances=(res_in.value or "").strip()[:500],
                         immunities=(imm_in.value or "").strip()[:500],
@@ -349,6 +412,7 @@ async def open_my_characters_picker_dialog(
                             source_kind="character",
                             source_id=ch.id,
                             init_mod=int(stats.get("init_mod", 0)),
+                            level=stats.get("level"),
                             hp_max=int(stats.get("hp_max", 10)),
                             hp_current=int(stats.get("hp_current", 10)),
                             hp_temp=int(stats.get("hp_temp", 0)),

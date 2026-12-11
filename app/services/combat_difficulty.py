@@ -1,0 +1,1947 @@
+"""
+AI Helper Docstring
+Purpose: Pure domain engine for multi-system Combat Encounter Difficulty calculation (zero DB or UI dependencies). Implements 6 calculators across all supported rule systems:
+- `dnd2014_dmg`: D&D 5e (2014) DMG XP Thresholds, Encounter Multipliers (with <3 / >=6 party-size shifts), and Adventuring Day XP.
+- `dnd2014_xanathar`: D&D 5e (2014) Xanathar's Guide Solo Monster CR and Multiple Monsters character-to-monster ratio tables.
+- `dnd2024`: D&D 5e (2024 / SRD 5.2) Low / Moderate / High XP Budgets (no multiplier) and troubleshooting warnings.
+- `a5e`: Level Up: Advanced 5e (Monstrous Menagerie Appendix D + Monstrous Menagerie II Appendices A & B — Tier 1 fractional CR step-up, Elite 2x CR / un-doubled max-CR cap, Horde 40%/20% CR & XP, Heroic advancement CR modifier, Friendly Ally CR x 3, Max Monster CR cap, and Encounter Points).
+- `forge_of_foes`: Forge of Foes Lazy Encounter Benchmark (1/4 T1 or 1/2 T2+, optional Tier 3/4 scaling, analog tachometer gauge, and single-monster CR cap).
+- `shadowdark`: Shadowdark RPG 1:1 Monster Level guideline by average party level with swarm/solo warnings.
+Supports per-combatant `calc_inclusion` overrides (`auto`, `party`, `enemy`, `exclude`), Hidden Wave toggling, and automatic PC-roster detection with manual party fallback.
+Interactions:
+- `app.rule_systems.SheetStyle`: drives default calculator & allowed 5e cross-system options.
+- `app.schemas.combat`: reads `CombatEncounterState`, `Combatant`, and `EncounterDifficultyConfig`.
+- `app.ui.components.combat.difficulty_panel`: renders `DifficultyAssessment` in Setup Mode.
+- `app.api.combat_routes`: serves `GET /api/combat/{encounter_id}/difficulty`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+import math
+from typing import Any, Literal
+
+from app.rule_systems import SheetStyle
+from app.schemas.combat import (
+    CombatEncounterState,
+    Combatant,
+    DifficultyCalculatorId,
+    EncounterDifficultyConfig,
+    MonsterRole,
+)
+from app.services.combat_conditions import resolve_style
+
+DifficultySeverity = Literal[
+    "none",
+    "trivial",
+    "easy",
+    "medium",
+    "hard",
+    "deadly",
+    "impossible",
+]
+
+# ---------------------------------------------------------------------------
+# 1. Calculator Registry & System Mapping
+# ---------------------------------------------------------------------------
+
+CALCULATOR_LABELS: dict[DifficultyCalculatorId, str] = {
+    "dnd2014_dmg": "D&D 2014 — DMG (XP & Multipliers)",
+    "dnd2014_xanathar": "D&D 2014 — Xanathar's Guide",
+    "dnd2024": "D&D 2024 — XP Budget",
+    "a5e": "Level Up: A5e (MoMe + MoMe II)",
+    "forge_of_foes": "Forge of Foes (Lazy Benchmark)",
+    "shadowdark": "Shadowdark (1:1 Monster LV)",
+}
+
+FIVE_E_CALCULATORS: tuple[DifficultyCalculatorId, ...] = (
+    "dnd2014_dmg",
+    "dnd2014_xanathar",
+    "dnd2024",
+    "a5e",
+    "forge_of_foes",
+)
+
+_DEFAULT_CALCULATOR_BY_STYLE: dict[SheetStyle, DifficultyCalculatorId | None] = {
+    SheetStyle.DND5E: "dnd2014_dmg",
+    SheetStyle.DND5E_2024: "dnd2024",
+    SheetStyle.A5E: "a5e",
+    SheetStyle.VOIDRUNNER: "a5e",
+    SheetStyle.UM5: "dnd2014_dmg",
+    SheetStyle.CARBON: "dnd2014_dmg",
+    SheetStyle.GENEFUNK: "dnd2014_dmg",
+    SheetStyle.SHADOWDARK: "shadowdark",
+    SheetStyle.SHADOWRUN_ANARCHY_2: None,
+}
+
+_ALLOWED_CALCULATORS_BY_STYLE: dict[SheetStyle, tuple[DifficultyCalculatorId, ...]] = {
+    SheetStyle.DND5E: FIVE_E_CALCULATORS,
+    SheetStyle.DND5E_2024: FIVE_E_CALCULATORS,
+    SheetStyle.A5E: FIVE_E_CALCULATORS,
+    SheetStyle.VOIDRUNNER: FIVE_E_CALCULATORS,
+    SheetStyle.UM5: FIVE_E_CALCULATORS,
+    SheetStyle.CARBON: FIVE_E_CALCULATORS,
+    SheetStyle.GENEFUNK: FIVE_E_CALCULATORS,
+    SheetStyle.SHADOWDARK: ("shadowdark",),
+    SheetStyle.SHADOWRUN_ANARCHY_2: (),
+}
+
+
+def default_calculator_for_style(style_or_str: SheetStyle | str | None) -> DifficultyCalculatorId | None:
+    """Return the default difficulty calculator for `style_or_str`, or `None` if unsupported."""
+    return _DEFAULT_CALCULATOR_BY_STYLE.get(resolve_style(style_or_str))
+
+
+def calculators_for_style(style_or_str: SheetStyle | str | None) -> tuple[DifficultyCalculatorId, ...]:
+    """Return all allowed difficulty calculators for `style_or_str`."""
+    return _ALLOWED_CALCULATORS_BY_STYLE.get(resolve_style(style_or_str), ())
+
+
+def supports_difficulty_calculator(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if `style_or_str` supports an encounter difficulty calculator."""
+    return default_calculator_for_style(style_or_str) is not None
+
+
+def is_shadowdark_style(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Shadowdark RPG rules."""
+    return resolve_style(style_or_str) == SheetStyle.SHADOWDARK
+
+
+def is_a5e_style(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Level Up: A5e or Voidrunner rules."""
+    return resolve_style(style_or_str) in (SheetStyle.A5E, SheetStyle.VOIDRUNNER)
+
+
+def resolve_calculator_id(
+    style_or_str: SheetStyle | str | None,
+    requested: DifficultyCalculatorId | None = None,
+) -> DifficultyCalculatorId | None:
+    """Resolve the active calculator ID for `style_or_str`, validating cross-system compatibility."""
+    allowed = calculators_for_style(style_or_str)
+    if not allowed:
+        return None
+    if requested is not None and requested in allowed:
+        return requested
+    return default_calculator_for_style(style_or_str)
+
+
+# ---------------------------------------------------------------------------
+# 2. Canonical CR, XP & Rulebook Lookup Tables
+# ---------------------------------------------------------------------------
+
+CR_OPTIONS: tuple[str, ...] = (
+    "0",
+    "1/8",
+    "1/4",
+    "1/2",
+    *(str(i) for i in range(1, 31)),
+)
+
+CR_TO_FLOAT: dict[str, float] = {
+    "0": 0.0,
+    "1/8": 0.125,
+    "1/4": 0.25,
+    "1/2": 0.5,
+    **{str(i): float(i) for i in range(1, 31)},
+}
+
+CR_TO_XP: dict[str, int] = {
+    "0": 10,
+    "1/8": 25,
+    "1/4": 50,
+    "1/2": 100,
+    "1": 200,
+    "2": 450,
+    "3": 700,
+    "4": 1100,
+    "5": 1800,
+    "6": 2300,
+    "7": 2900,
+    "8": 3900,
+    "9": 5000,
+    "10": 5900,
+    "11": 7200,
+    "12": 8400,
+    "13": 10000,
+    "14": 11500,
+    "15": 13000,
+    "16": 15000,
+    "17": 18000,
+    "18": 20000,
+    "19": 22000,
+    "20": 25000,
+    "21": 33000,
+    "22": 41000,
+    "23": 50000,
+    "24": 62000,
+    "25": 75000,
+    "26": 90000,
+    "27": 105000,
+    "28": 120000,
+    "29": 135000,
+    "30": 155000,
+}
+
+_FLOAT_TO_CANONICAL_CR: tuple[tuple[float, str], ...] = tuple(
+    (v, k) for k, v in CR_TO_FLOAT.items()
+)
+
+# D&D 2014 DMG (p.82) — XP Thresholds per Character Level: (Easy, Medium, Hard, Deadly)
+DMG_2014_THRESHOLDS: dict[int, tuple[int, int, int, int]] = {
+    1: (25, 50, 75, 100),
+    2: (50, 100, 150, 200),
+    3: (75, 150, 225, 400),
+    4: (125, 250, 375, 500),
+    5: (250, 500, 750, 1100),
+    6: (300, 600, 900, 1400),
+    7: (350, 750, 1100, 1700),
+    8: (450, 900, 1400, 2100),
+    9: (550, 1100, 1600, 2400),
+    10: (600, 1200, 1900, 2800),
+    11: (800, 1600, 2400, 3600),
+    12: (1000, 2000, 3000, 4500),
+    13: (1100, 2200, 3400, 5100),
+    14: (1250, 2500, 3800, 5700),
+    15: (1400, 2800, 4300, 6400),
+    16: (1600, 3200, 4800, 7200),
+    17: (2000, 3900, 5900, 8800),
+    18: (2100, 4200, 6300, 9500),
+    19: (2400, 4900, 7300, 10900),
+    20: (2800, 5700, 8500, 12700),
+}
+
+# D&D 2014 DMG (p.84) — Adjusted XP per Adventuring Day per Character Level
+DMG_2014_DAILY_XP: dict[int, int] = {
+    1: 300,
+    2: 600,
+    3: 1200,
+    4: 1700,
+    5: 3500,
+    6: 4000,
+    7: 5000,
+    8: 6000,
+    9: 7500,
+    10: 9000,
+    11: 10500,
+    12: 11500,
+    13: 13500,
+    14: 15000,
+    15: 18000,
+    16: 20000,
+    17: 25000,
+    18: 27000,
+    19: 30000,
+    20: 40000,
+}
+
+# D&D 2014 DMG (p.82-83) — Encounter Multipliers Ladder
+_DMG_2014_MULT_LADDER: tuple[float, ...] = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
+
+# D&D 2024 / SRD 5.2 (p.202) — XP Budget per Character Level: (Low, Moderate, High)
+DND_2024_BUDGETS: dict[int, tuple[int, int, int]] = {
+    1: (50, 75, 100),
+    2: (100, 150, 200),
+    3: (150, 225, 400),
+    4: (250, 375, 500),
+    5: (500, 750, 1100),
+    6: (600, 1000, 1400),
+    7: (750, 1300, 1700),
+    8: (1000, 1700, 2100),
+    9: (1300, 2000, 2600),
+    10: (1600, 2300, 3100),
+    11: (1900, 2900, 4100),
+    12: (2200, 3700, 4700),
+    13: (2600, 4200, 5400),
+    14: (2900, 4900, 6200),
+    15: (3300, 5400, 7800),
+    16: (3800, 6100, 9800),
+    17: (4500, 7200, 11700),
+    18: (5000, 8700, 14200),
+    19: (5500, 10700, 17200),
+    20: (6400, 13200, 22000),
+}
+
+# Xanathar's Guide (p.89) — Solo Monster Optimal CR by Character Level: {party_size: cr}
+XGE_SOLO_CR: dict[int, tuple[int, int, int]] = {
+    # level: (4_chars, 5_chars, 6_chars)
+    1: (1, 2, 2),
+    2: (2, 3, 4),
+    3: (3, 4, 5),
+    4: (4, 5, 6),
+    5: (7, 8, 9),
+    6: (8, 9, 10),
+    7: (9, 10, 11),
+    8: (10, 11, 12),
+    9: (11, 12, 13),
+    10: (12, 13, 14),
+    11: (13, 14, 15),
+    12: (15, 16, 17),
+    13: (16, 17, 18),
+    14: (17, 18, 19),
+    15: (18, 19, 20),
+    16: (19, 20, 21),
+    17: (20, 21, 22),
+    18: (20, 21, 22),
+    19: (21, 22, 23),
+    20: (22, 23, 24),
+}
+
+# Xanathar's Guide (p.91) — Multiple Monsters Ratio Tables
+# Stored as `{pc_level: {cr_str: pc_equivalents_per_single_monster}}`
+# Ratio `A:B` (A characters : B monsters) => 1 monster = A / B PC-equivalents.
+XGE_MULTI_RATIOS: dict[int, dict[str, float]] = {
+    # 1st–5th Level
+    1: {"1/8": 1 / 2, "1/4": 1.0, "1/2": 3.0, "1": 5.0},
+    2: {"1/8": 1 / 3, "1/4": 1 / 2, "1/2": 1.0, "1": 3.0, "2": 6.0},
+    3: {"1/8": 1 / 5, "1/4": 1 / 2, "1/2": 1.0, "1": 2.0, "2": 4.0, "3": 6.0},
+    4: {"1/8": 1 / 8, "1/4": 1 / 4, "1/2": 1 / 2, "1": 1.0, "2": 2.0, "3": 4.0, "4": 6.0},
+    5: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 8,
+        "1/2": 1 / 4,
+        "1": 1 / 2,
+        "2": 1.0,
+        "3": 2.0,
+        "4": 3.0,
+        "5": 5.0,
+        "6": 6.0,
+    },
+    # 6th–10th Level
+    6: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 9,
+        "1/2": 1 / 5,
+        "1": 1 / 2,
+        "2": 1.0,
+        "3": 2.0,
+        "4": 2.0,
+        "5": 4.0,
+        "6": 5.0,
+        "7": 6.0,
+    },
+    7: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 12,
+        "1/2": 1 / 6,
+        "1": 1 / 3,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 2.0,
+        "5": 3.0,
+        "6": 4.0,
+        "7": 5.0,
+    },
+    8: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 12,
+        "1/2": 1 / 7,
+        "1": 1 / 4,
+        "2": 1 / 2,
+        "3": 1.0,
+        "4": 2.0,
+        "5": 3.0,
+        "6": 3.0,
+        "7": 4.0,
+        "8": 6.0,
+    },
+    9: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 12,
+        "1/2": 1 / 8,
+        "1": 1 / 4,
+        "2": 1 / 2,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 2.0,
+        "6": 3.0,
+        "7": 4.0,
+        "8": 5.0,
+        "9": 6.0,
+    },
+    10: {
+        "1/8": 1 / 12,
+        "1/4": 1 / 12,
+        "1/2": 1 / 10,
+        "1": 1 / 5,
+        "2": 1 / 2,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 2.0,
+        "6": 2.0,
+        "7": 3.0,
+        "8": 4.0,
+        "9": 5.0,
+        "10": 6.0,
+    },
+    # 11th–15th Level
+    11: {
+        "1": 1 / 6,
+        "2": 1 / 3,
+        "3": 1 / 2,
+        "4": 1.0,
+        "5": 2.0,
+        "6": 2.0,
+        "7": 2.0,
+        "8": 3.0,
+        "9": 4.0,
+        "10": 5.0,
+        "11": 6.0,
+    },
+    12: {
+        "1": 1 / 8,
+        "2": 1 / 3,
+        "3": 1 / 2,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 2.0,
+        "7": 2.0,
+        "8": 3.0,
+        "9": 3.0,
+        "10": 4.0,
+        "11": 5.0,
+        "12": 6.0,
+    },
+    13: {
+        "1": 1 / 9,
+        "2": 1 / 4,
+        "3": 1 / 2,
+        "4": 1 / 2,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 2.0,
+        "8": 2.0,
+        "9": 3.0,
+        "10": 3.0,
+        "11": 4.0,
+        "12": 5.0,
+        "13": 6.0,
+    },
+    14: {
+        "1": 1 / 10,
+        "2": 1 / 4,
+        "3": 1 / 3,
+        "4": 1 / 2,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 2.0,
+        "8": 2.0,
+        "9": 3.0,
+        "10": 3.0,
+        "11": 4.0,
+        "12": 4.0,
+        "13": 5.0,
+        "14": 6.0,
+    },
+    15: {
+        "1": 1 / 12,
+        "2": 1 / 5,
+        "3": 1 / 3,
+        "4": 1 / 2,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 2.0,
+        "9": 2.0,
+        "10": 3.0,
+        "11": 3.0,
+        "12": 4.0,
+        "13": 5.0,
+        "14": 5.0,
+        "15": 6.0,
+    },
+    # 16th–20th Level
+    16: {
+        "2": 1 / 5,
+        "3": 1 / 3,
+        "4": 1 / 2,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 2.0,
+        "9": 2.0,
+        "10": 2.0,
+        "11": 3.0,
+        "12": 4.0,
+        "13": 4.0,
+        "14": 5.0,
+        "15": 5.0,
+        "16": 6.0,
+    },
+    17: {
+        "2": 1 / 7,
+        "3": 1 / 4,
+        "4": 1 / 3,
+        "5": 1 / 2,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 2.0,
+        "10": 2.0,
+        "11": 2.0,
+        "12": 3.0,
+        "13": 3.0,
+        "14": 4.0,
+        "15": 4.0,
+        "16": 5.0,
+        "17": 6.0,
+    },
+    18: {
+        "2": 1 / 7,
+        "3": 1 / 5,
+        "4": 1 / 3,
+        "5": 1 / 2,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 2.0,
+        "10": 2.0,
+        "11": 2.0,
+        "12": 3.0,
+        "13": 3.0,
+        "14": 4.0,
+        "15": 4.0,
+        "16": 5.0,
+        "17": 6.0,
+        "18": 6.0,
+    },
+    19: {
+        "2": 1 / 8,
+        "3": 1 / 5,
+        "4": 1 / 3,
+        "5": 1 / 2,
+        "6": 1 / 2,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 2.0,
+        "11": 2.0,
+        "12": 2.0,
+        "13": 3.0,
+        "14": 3.0,
+        "15": 4.0,
+        "16": 4.0,
+        "17": 5.0,
+        "18": 6.0,
+        "19": 6.0,
+    },
+    20: {
+        "2": 1 / 9,
+        "3": 1 / 6,
+        "4": 1 / 4,
+        "5": 1 / 2,
+        "6": 1 / 2,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 2.0,
+        "12": 2.0,
+        "13": 2.0,
+        "14": 3.0,
+        "15": 3.0,
+        "16": 4.0,
+        "17": 4.0,
+        "18": 5.0,
+        "19": 5.0,
+        "20": 6.0,
+    },
+}
+
+# A5e MoMe (p.508) — Tier 1 (avg party level <= 4) Effective Encounter CR step-up
+_A5E_TIER1_CR_STEP_UP: dict[str, float] = {
+    "0": 0.125,
+    "1/8": 0.25,
+    "1/4": 0.5,
+    "1/2": 1.0,
+}
+
+
+# ---------------------------------------------------------------------------
+# 3. CR / Level Parsing & Formatting Helpers
+# ---------------------------------------------------------------------------
+
+def normalize_cr(raw: str | int | float | None) -> str | None:
+    """Normalize a raw CR value (`'CR 1/2'`, `'0.25'`, `2`, `' 10 '`) to canonical `CR_OPTIONS`."""
+    if raw is None or isinstance(raw, bool):
+        return None
+    if isinstance(raw, (int, float)):
+        val = float(raw)
+        if val < 0:
+            return None
+        if abs(val - 0.125) < 0.01:
+            return "1/8"
+        if abs(val - 0.25) < 0.01:
+            return "1/4"
+        if abs(val - 0.5) < 0.01:
+            return "1/2"
+        ival = max(0, min(30, int(round(val))))
+        return str(ival)
+
+    s = str(raw).strip().upper()
+    if not s or s in {"-", "—", "N/A", "NONE"}:
+        return None
+    if s.startswith("CR"):
+        s = s[2:].strip(" :()")
+    # Strip trailing parenthetical XP like "1/4 (50 XP)"
+    if "(" in s:
+        s = s[: s.index("(")].strip()
+    if s in CR_TO_FLOAT:
+        return s
+    # Tolerate whitespace inside fractions like "1 / 4"
+    compact = s.replace(" ", "")
+    if compact in CR_TO_FLOAT:
+        return compact
+    # Decimal fallback ("0.125", "0.25", "0.5", "2.0")
+    try:
+        return normalize_cr(float(compact))
+    except ValueError:
+        return None
+
+
+def cr_to_float(cr_str: str | None) -> float | None:
+    """Convert a CR string to its numeric float value (`0.0`..`30.0`), or `None` if invalid."""
+    norm = normalize_cr(cr_str)
+    if norm is None:
+        return None
+    return CR_TO_FLOAT.get(norm)
+
+
+def cr_to_xp(cr_str: str | None) -> int:
+    """Return the standard 5e/A5e/2024 XP value for a CR string (0 if unset/invalid)."""
+    norm = normalize_cr(cr_str)
+    if norm is None:
+        return 0
+    return CR_TO_XP.get(norm, 0)
+
+
+def float_to_nearest_cr_str(val: float) -> str:
+    """Map a numeric CR (e.g. from Heroic advancement) to the closest canonical CR string."""
+    if val <= 0:
+        return "0"
+    if val >= 30:
+        return "30"
+    best = min(_FLOAT_TO_CANONICAL_CR, key=lambda pair: abs(pair[0] - val))
+    return best[1]
+
+
+def format_cr_value(val: float) -> str:
+    """Format a CR float cleanly (`0.125 -> '1/8'`, `2.0 -> '2'`, `2.4 -> '2.4'`)."""
+    if abs(val) < 1e-6:
+        return "0"
+    if abs(val - 0.125) < 1e-4:
+        return "1/8"
+    if abs(val - 0.25) < 1e-4:
+        return "1/4"
+    if abs(val - 0.5) < 1e-4:
+        return "1/2"
+    if abs(val - 0.75) < 1e-4:
+        return "3/4"
+    if abs(val - round(val)) < 1e-4:
+        return str(int(round(val)))
+    return f"{val:.2f}".rstrip("0").rstrip(".")
+
+
+def heroic_cr_modifier(heroic_level: int) -> int:
+    """Return the A5e MoMe II (p.283) Challenge Modifier for `heroic_level` (`1..20`).
+
+    Lv 1-2: +1, Lv 3-4: +2, ..., Lv 19-20: +10.
+    """
+    lv = max(0, min(20, int(heroic_level)))
+    return 0 if lv <= 0 else (lv + 1) // 2
+
+
+def compute_monster_effective_rating(
+    cr_str: str | None,
+    *,
+    role: MonsterRole = "standard",
+    heroic_level: int = 0,
+    a5e_tier1: bool = False,
+) -> tuple[float | None, float | None, int, str]:
+    """Compute `(effective_cr, actual_cap_cr, xp, role_note)` for one 5e/A5e monster.
+
+    - `effective_cr`: CR used for Encounter CR totals (doubled for Elite, 0.4x/0.2x for Horde,
+      stepped up in A5e Tier 1, or `floor(base_cr + mod)` for Heroic).
+    - `actual_cap_cr`: CR used for single-monster Max CR cap checks (un-doubled for Elite per
+      A5e MoMe p.510; leveled CR for Heroic).
+    - `xp`: XP adjusted for Elite (2x), Horde (40%/20%), or Heroic (XP of adjusted CR).
+    """
+    norm = normalize_cr(cr_str)
+    if norm is None:
+        return None, None, 0, ""
+
+    base_cr = CR_TO_FLOAT[norm]
+    base_xp = CR_TO_XP[norm]
+
+    if role == "elite":
+        return base_cr * 2.0, base_cr, base_xp * 2, "Elite (×2 CR/XP; base CR for cap)"
+
+    if role == "horde":
+        if 1.0 <= base_cr <= 4.0:
+            return base_cr * 0.4, base_cr, int(round(base_xp * 0.4)), "Horde CR 1–4 (40% / 2:5)"
+        if 5.0 <= base_cr <= 20.0:
+            return base_cr * 0.2, base_cr, int(round(base_xp * 0.2)), "Horde CR 5–20 (20% / 1:5)"
+        if base_cr < 1.0:
+            eff = _A5E_TIER1_CR_STEP_UP.get(norm, base_cr) if a5e_tier1 else base_cr
+            return eff, base_cr, base_xp, "Horde < CR 1 (treated as Standard)"
+        return base_cr * 0.2, base_cr, int(round(base_xp * 0.2)), "Horde CR 20+ (20%)"
+
+    if role == "heroic" and heroic_level > 0:
+        mod = heroic_cr_modifier(heroic_level)
+        # MoMe II p.282: "The adjusted Challenge Rating is rounded down (e.g. CR 1/2 + 1 = CR 1)."
+        adj_cr = float(math.floor(base_cr + mod))
+        adj_key = float_to_nearest_cr_str(adj_cr)
+        adj_xp = CR_TO_XP.get(adj_key, base_xp)
+        note = f"Heroic Lv {heroic_level} (+{mod} CR → CR {format_cr_value(adj_cr)})"
+        return adj_cr, adj_cr, adj_xp, note
+
+    if a5e_tier1 and norm in _A5E_TIER1_CR_STEP_UP:
+        stepped = _A5E_TIER1_CR_STEP_UP[norm]
+        return stepped, base_cr, base_xp, f"Tier 1 step-up → CR {format_cr_value(stepped)}"
+
+    return base_cr, base_cr, base_xp, ""
+
+
+# ---------------------------------------------------------------------------
+# 4. Assessment Output Dataclasses
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class DifficultyThreshold:
+    """One labeled tier marker along a calculator's difficulty scale."""
+
+    label: str
+    value: float
+    unit: str
+    severity: DifficultySeverity
+    reached: bool = False
+
+
+@dataclass(frozen=True)
+class CombatantContribution:
+    """Row in the expandable breakdown drawer showing how a combatant affects the score."""
+
+    combatant_id: str
+    name: str
+    disposition: str
+    visible: bool
+    calc_inclusion: str
+    resolved_side: Literal["party_pc", "party_ally", "enemy", "hidden", "excluded"]
+    raw_rating: str
+    role: str = "standard"
+    heroic_level: int = 0
+    effective_value: float = 0.0
+    effective_label: str = "—"
+    xp: int = 0
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class DifficultyAssessment:
+    """Complete structured encounter difficulty evaluation for UI and REST API."""
+
+    supported: bool
+    calculator_id: DifficultyCalculatorId | None = None
+    calculator_label: str = ""
+    default_calculator_id: DifficultyCalculatorId | None = None
+    available_calculators: tuple[DifficultyCalculatorId, ...] = ()
+
+    # Party context
+    party_source: Literal["auto", "manual_fallback", "manual"] = "manual_fallback"
+    party_levels: tuple[int, ...] = ()
+    party_summary: str = ""
+    ally_count: int = 0
+
+    # Enemy context
+    enemy_count: int = 0
+    rated_enemy_count: int = 0
+    hidden_enemy_count: int = 0
+    unrated_enemy_names: tuple[str, ...] = ()
+    unrated_pc_names: tuple[str, ...] = ()
+
+    # Headline result
+    difficulty_label: str = "No Enemies"
+    severity: DifficultySeverity = "none"
+    primary_metric_label: str = ""
+    primary_value: float = 0.0
+    primary_target: float = 0.0
+    gauge_pct: float = 0.0  # 0..100+ visual fill percentage
+
+    thresholds: tuple[DifficultyThreshold, ...] = ()
+    secondary_metrics: tuple[tuple[str, str], ...] = ()
+    warnings: tuple[str, ...] = ()
+    contributions: tuple[CombatantContribution, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize to a JSON-safe dictionary for REST API responses."""
+        return asdict(self)
+
+
+# ---------------------------------------------------------------------------
+# 5. Combatant Side Resolution
+# ---------------------------------------------------------------------------
+
+@dataclass
+class _ResolvedRoster:
+    party_pcs: list[Combatant] = field(default_factory=list)
+    party_allies: list[Combatant] = field(default_factory=list)
+    enemies: list[Combatant] = field(default_factory=list)
+    hidden_enemies: list[Combatant] = field(default_factory=list)
+    excluded: list[Combatant] = field(default_factory=list)
+    unrated_pcs: list[Combatant] = field(default_factory=list)
+    unrated_enemies: list[Combatant] = field(default_factory=list)
+
+
+def _classify_combatants(
+    state: CombatEncounterState,
+    *,
+    calc_id: DifficultyCalculatorId,
+    include_hidden: bool,
+) -> _ResolvedRoster:
+    roster = _ResolvedRoster()
+    shadowdark = calc_id == "shadowdark"
+    a5e = calc_id == "a5e"
+
+    for c in state.combatants:
+        inc = c.calc_inclusion
+        if inc == "exclude":
+            roster.excluded.append(c)
+            continue
+
+        if inc == "party" or (inc == "auto" and c.disposition == "friendly"):
+            if c.level is not None:
+                roster.party_pcs.append(c)
+            elif not shadowdark and normalize_cr(c.cr) is not None:
+                if a5e or inc == "party":
+                    roster.party_allies.append(c)
+                else:
+                    # Friendly CR-only pets/familiars in non-A5e auto mode don't inflate PC count.
+                    roster.excluded.append(c)
+            else:
+                roster.unrated_pcs.append(c)
+            continue
+
+        if inc == "enemy" or (inc == "auto" and c.disposition == "enemy"):
+            if not c.visible and not include_hidden:
+                roster.hidden_enemies.append(c)
+                continue
+            has_rating = (c.level is not None) if shadowdark else (normalize_cr(c.cr) is not None)
+            if has_rating:
+                roster.enemies.append(c)
+            else:
+                roster.unrated_enemies.append(c)
+            continue
+
+        # Neutral in "auto" mode -> excluded by default.
+        roster.excluded.append(c)
+
+    return roster
+
+
+def _resolve_party_levels(
+    roster: _ResolvedRoster,
+    cfg: EncounterDifficultyConfig,
+    *,
+    calc_id: DifficultyCalculatorId,
+) -> tuple[list[int], Literal["auto", "manual_fallback", "manual"], list[tuple[Combatant, int]]]:
+    """Return `(pc_levels, party_source, explicit_non_a5e_allies)`."""
+    if cfg.party_mode == "manual":
+        lv = max(1 if calc_id != "shadowdark" else 0, min(20, int(cfg.manual_party_level)))
+        sz = max(1, min(20, int(cfg.manual_party_size)))
+        return [lv] * sz, "manual", []
+
+    levels: list[int] = [max(0 if calc_id == "shadowdark" else 1, min(20, int(c.level or 0))) for c in roster.party_pcs]
+    explicit_allies: list[tuple[Combatant, int]] = []
+    if calc_id != "a5e" and calc_id != "shadowdark":
+        for ally in roster.party_allies:
+            eff_cr, _, _, _ = compute_monster_effective_rating(
+                ally.cr, role=ally.monster_role, heroic_level=ally.heroic_level
+            )
+            approx_lv = max(1, min(20, int(round(eff_cr or 1.0))))
+            levels.append(approx_lv)
+            explicit_allies.append((ally, approx_lv))
+
+    if levels or (calc_id == "a5e" and roster.party_allies):
+        return levels, "auto", explicit_allies
+
+    lv = max(1 if calc_id != "shadowdark" else 0, min(20, int(cfg.manual_party_level)))
+    sz = max(1, min(20, int(cfg.manual_party_size)))
+    return [lv] * sz, "manual_fallback", []
+
+
+def _format_party_summary(
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    *,
+    ally_count: int = 0,
+    a5e_ally_tpl: float = 0.0,
+) -> str:
+    n = len(party_levels)
+    if n == 0:
+        base = "0 PCs"
+    elif len(set(party_levels)) == 1:
+        base = f"{n} PC{'s' if n != 1 else ''} (Lv {party_levels[0]})"
+    else:
+        lv_txt = ", ".join(str(x) for x in party_levels[:6])
+        if n > 6:
+            lv_txt += ", …"
+        base = f"{n} PCs (Lv {lv_txt})"
+
+    if ally_count > 0 and a5e_ally_tpl > 0:
+        base += f" + {ally_count} Ally (+{format_cr_value(a5e_ally_tpl)} TPL)"
+    elif ally_count > 0:
+        base += f" (incl. {ally_count} Ally)"
+
+    if party_source == "manual":
+        return f"Custom: {base}"
+    if party_source == "manual_fallback":
+        return f"Default: {base}"
+    return f"Roster: {base}"
+
+
+def _build_base_contributions(
+    roster: _ResolvedRoster,
+    *,
+    calc_id: DifficultyCalculatorId,
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    a5e_tier1: bool = False,
+) -> list[CombatantContribution]:
+    """Build non-enemy contribution rows (PCs, allies, hidden, excluded, unrated)."""
+    rows: list[CombatantContribution] = []
+    shadowdark = calc_id == "shadowdark"
+    a5e = calc_id == "a5e"
+
+    for c in roster.party_pcs:
+        note = "Ignored (Custom party active)" if party_source == "manual" else "Party PC"
+        rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="party_pc",
+                raw_rating=f"Lv {c.level}",
+                effective_value=float(c.level or 0),
+                effective_label=f"Lv {c.level}",
+                note=note,
+            )
+        )
+
+    for c in roster.party_allies:
+        eff_cr, _, xp, role_note = compute_monster_effective_rating(
+            c.cr, role=c.monster_role, heroic_level=c.heroic_level, a5e_tier1=False
+        )
+        if a5e:
+            tpl_add = (eff_cr or 0.0) * 3.0
+            note = f"A5e Ally (CR × 3 = +{format_cr_value(tpl_add)} TPL)"
+            if role_note:
+                note = f"{role_note}; {note}"
+            rows.append(
+                CombatantContribution(
+                    combatant_id=c.id,
+                    name=c.name,
+                    disposition=c.disposition,
+                    visible=c.visible,
+                    calc_inclusion=c.calc_inclusion,
+                    resolved_side="party_ally",
+                    raw_rating=f"CR {normalize_cr(c.cr)}",
+                    role=c.monster_role,
+                    heroic_level=c.heroic_level,
+                    effective_value=tpl_add,
+                    effective_label=f"+{format_cr_value(tpl_add)} TPL",
+                    xp=xp,
+                    note="Ignored (Custom party active)" if party_source == "manual" else note,
+                )
+            )
+        else:
+            approx_lv = max(1, min(20, int(round(eff_cr or 1.0))))
+            rows.append(
+                CombatantContribution(
+                    combatant_id=c.id,
+                    name=c.name,
+                    disposition=c.disposition,
+                    visible=c.visible,
+                    calc_inclusion=c.calc_inclusion,
+                    resolved_side="party_ally",
+                    raw_rating=f"CR {normalize_cr(c.cr)}",
+                    role=c.monster_role,
+                    heroic_level=c.heroic_level,
+                    effective_value=float(approx_lv),
+                    effective_label=f"≈ Lv {approx_lv}",
+                    xp=xp,
+                    note="Ignored (Custom party active)" if party_source == "manual" else f"Ally CR → approx. Lv {approx_lv}",
+                )
+            )
+
+    for c in roster.unrated_pcs:
+        rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="party_pc",
+                raw_rating="Unset",
+                note="Missing PC Level (set in Edit to include)",
+            )
+        )
+
+    for c in roster.unrated_enemies:
+        rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating="LV ?" if shadowdark else "CR ?",
+                note="Missing LV (not counted)" if shadowdark else "Missing CR (not counted)",
+            )
+        )
+
+    for c in roster.hidden_enemies:
+        rating_s = (
+            f"LV {c.level}" if (shadowdark and c.level is not None)
+            else (f"CR {normalize_cr(c.cr)}" if normalize_cr(c.cr) is not None else "Unset")
+        )
+        rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="hidden",
+                raw_rating=rating_s,
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                note="Hidden Wave (excluded)",
+            )
+        )
+
+    for c in roster.excluded:
+        rating_s = (
+            f"LV {c.level}" if (shadowdark and c.level is not None)
+            else (
+                f"CR {normalize_cr(c.cr)}"
+                if normalize_cr(c.cr) is not None
+                else (f"Lv {c.level}" if c.level is not None else "—")
+            )
+        )
+        if c.calc_inclusion == "exclude":
+            note = "Excluded manually"
+        elif c.disposition == "friendly" and normalize_cr(c.cr) is not None:
+            note = "Friendly ally/pet (set to Party to count)"
+        else:
+            note = "Neutral (excluded by default)"
+        rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="excluded",
+                raw_rating=rating_s,
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                note=note,
+            )
+        )
+
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# 6. Individual Calculator Implementations
+# ---------------------------------------------------------------------------
+
+def _dmg2014_multiplier(enemy_count: int, party_size: int) -> float:
+    if enemy_count <= 0:
+        return 1.0
+    if enemy_count == 1:
+        idx = 1  # 1.0
+    elif enemy_count == 2:
+        idx = 2  # 1.5
+    elif enemy_count <= 6:
+        idx = 3  # 2.0
+    elif enemy_count <= 10:
+        idx = 4  # 2.5
+    elif enemy_count <= 14:
+        idx = 5  # 3.0
+    else:
+        idx = 6  # 4.0
+
+    if party_size < 3:
+        idx = min(len(_DMG_2014_MULT_LADDER) - 1, idx + 1)
+    elif party_size >= 6:
+        idx = max(0, idx - 1)
+    return _DMG_2014_MULT_LADDER[idx]
+
+
+def _eval_dnd2014_dmg(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(1, min(20, lv)) for lv in party_levels] or [1]
+    easy = sum(DMG_2014_THRESHOLDS[lv][0] for lv in clamped)
+    medium = sum(DMG_2014_THRESHOLDS[lv][1] for lv in clamped)
+    hard = sum(DMG_2014_THRESHOLDS[lv][2] for lv in clamped)
+    deadly = sum(DMG_2014_THRESHOLDS[lv][3] for lv in clamped)
+    daily = sum(DMG_2014_DAILY_XP[lv] for lv in clamped)
+    avg_level = sum(clamped) / len(clamped)
+
+    enemy_rows: list[CombatantContribution] = []
+    raw_xp = 0
+    warnings: list[str] = []
+    high_cr_names: list[str] = []
+
+    for c in roster.enemies:
+        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+            c.cr, role=c.monster_role, heroic_level=c.heroic_level
+        )
+        raw_xp += xp
+        if cap_cr is not None and cap_cr > avg_level:
+            high_cr_names.append(f"{c.name} (CR {format_cr_value(cap_cr)})")
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {normalize_cr(c.cr)}",
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                effective_value=float(xp),
+                effective_label=f"{xp:,} XP",
+                xp=xp,
+                note=role_note,
+            )
+        )
+
+    mult = _dmg2014_multiplier(len(roster.enemies), len(clamped))
+    adj_xp = int(round(raw_xp * mult))
+
+    if not roster.enemies:
+        label, sev = "No Enemies", "none"
+    elif adj_xp >= deadly:
+        label, sev = "Deadly", "deadly"
+    elif adj_xp >= hard:
+        label, sev = "Hard", "hard"
+    elif adj_xp >= medium:
+        label, sev = "Medium", "medium"
+    elif adj_xp >= easy:
+        label, sev = "Easy", "easy"
+    else:
+        label, sev = "Trivial", "trivial"
+
+    if high_cr_names:
+        warnings.append(
+            f"Monster CR exceeds avg party level ({avg_level:.1f}): {', '.join(high_cr_names[:3])}"
+            + ("…" if len(high_cr_names) > 3 else "")
+            + " — risk of one-shotting a PC."
+        )
+
+    thresholds = (
+        DifficultyThreshold("Easy", float(easy), "XP", "easy", adj_xp >= easy),
+        DifficultyThreshold("Medium", float(medium), "XP", "medium", adj_xp >= medium),
+        DifficultyThreshold("Hard", float(hard), "XP", "hard", adj_xp >= hard),
+        DifficultyThreshold("Deadly", float(deadly), "XP", "deadly", adj_xp >= deadly),
+    )
+    daily_pct = (adj_xp / daily * 100.0) if daily > 0 else 0.0
+    gauge_pct = min(130.0, (adj_xp / deadly * 100.0)) if deadly > 0 else 0.0
+
+    secondary = (
+        ("Raw XP", f"{raw_xp:,} XP ({raw_xp // len(clamped):,}/PC)"),
+        ("Multiplier", f"×{mult:g} ({len(roster.enemies)} foe{'s' if len(roster.enemies) != 1 else ''}, {len(clamped)} PCs)"),
+        ("Daily Budget", f"{daily_pct:.0f}% of {daily:,} XP"),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="dnd2014_dmg", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{adj_xp:,} Adj XP (Deadly: {deadly:,})",
+        primary_value=float(adj_xp),
+        primary_target=float(deadly),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+def _xge_multi_pc_equiv(pc_level: int, cr_val: float, cr_norm: str) -> tuple[float, bool]:
+    """Return `(pc_equivalents, extrapolated_above_table)` for one monster at `pc_level`."""
+    row = XGE_MULTI_RATIOS[max(1, min(20, pc_level))]
+    if cr_norm in row:
+        return row[cr_norm], False
+    min_cr = min(CR_TO_FLOAT[k] for k in row)
+    if cr_val < min_cr:
+        # XGE p.90: low CRs not appearing on higher-level tables assume a 1:12 ratio.
+        return 1.0 / 12.0, False
+    # Above table's max (6:1): scale from the highest listed CR by XP ratio.
+    max_key = max(row, key=lambda k: CR_TO_FLOAT[k])
+    max_xp = max(1, CR_TO_XP[max_key])
+    cur_xp = max(1, CR_TO_XP.get(cr_norm, max_xp))
+    return row[max_key] * (cur_xp / max_xp), True
+
+
+def _eval_dnd2014_xanathar(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(1, min(20, lv)) for lv in party_levels] or [1]
+    party_size = len(clamped)
+    avg_level = sum(clamped) / party_size
+    rounded_lv = max(1, min(20, int(round(avg_level))))
+    warnings: list[str] = []
+    enemy_rows: list[CombatantContribution] = []
+
+    if not roster.enemies:
+        all_rows = tuple(
+            _build_base_contributions(roster, calc_id="dnd2014_xanathar", party_source=party_source)
+        )
+        return DifficultyAssessment(
+            **base_kwargs,
+            difficulty_label="No Enemies",
+            severity="none",
+            primary_metric_label=f"0 / {party_size} PC-equiv",
+            primary_value=0.0,
+            primary_target=float(party_size),
+            gauge_pct=0.0,
+            thresholds=(),
+            secondary_metrics=(("Avg Party Level", f"Lv {rounded_lv}"),),
+            warnings=(),
+            contributions=all_rows,
+        )
+
+    # Branch 1: Solo Enemy (Xanathar's p.89 Solo Monster Challenge Rating table)
+    if len(roster.enemies) == 1:
+        boss = roster.enemies[0]
+        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+            boss.cr, role=boss.monster_role, heroic_level=boss.heroic_level
+        )
+        boss_cr = eff_cr or 0.0
+        c4, c5, c6 = XGE_SOLO_CR[rounded_lv]
+        if party_size == 4:
+            opt_cr = float(c4)
+        elif party_size == 5:
+            opt_cr = float(c5)
+        elif party_size == 6:
+            opt_cr = float(c6)
+        elif party_size < 4:
+            opt_cr = max(0.5, float(c4) - (4 - party_size))
+            warnings.append(
+                f"Xanathar's Solo table covers 4–6 PCs; optimal CR adjusted for {party_size} PCs."
+            )
+        else:
+            opt_cr = min(30.0, float(c6) + (party_size - 6))
+            warnings.append(
+                f"Xanathar's Solo table covers 4–6 PCs; optimal CR adjusted for {party_size} PCs."
+            )
+
+        diff = boss_cr - opt_cr
+        if diff <= -3.0:
+            label, sev = "Easy", "easy"
+        elif diff <= 0.0:
+            label, sev = "Challenging (Optimal)", "medium"
+        elif diff <= 2.0:
+            label, sev = "Perilous", "hard" if diff <= 1.0 else "deadly"
+        else:
+            label, sev = "Overwhelming", "impossible"
+
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=boss.id,
+                name=boss.name,
+                disposition=boss.disposition,
+                visible=boss.visible,
+                calc_inclusion=boss.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {normalize_cr(boss.cr)}",
+                role=boss.monster_role,
+                heroic_level=boss.heroic_level,
+                effective_value=boss_cr,
+                effective_label=f"CR {format_cr_value(boss_cr)} (Opt {format_cr_value(opt_cr)})",
+                xp=xp,
+                note=role_note or "Solo Legendary benchmark",
+            )
+        )
+
+        easy_t = max(0.0, opt_cr - 3.0)
+        peril_t = opt_cr + 1.0
+        over_t = opt_cr + 3.0
+        thresholds = (
+            DifficultyThreshold("Easy", easy_t, "CR", "easy", boss_cr >= easy_t),
+            DifficultyThreshold("Optimal", opt_cr, "CR", "medium", boss_cr >= opt_cr - 2.0),
+            DifficultyThreshold("Perilous", peril_t, "CR", "deadly", boss_cr >= peril_t),
+            DifficultyThreshold("Overwhelming", over_t, "CR", "impossible", boss_cr >= over_t),
+        )
+        gauge_pct = min(130.0, (boss_cr / max(1.0, peril_t + 1.0)) * 100.0)
+        secondary = (
+            ("Mode", "Solo Monster Table (Legendary recommended)"),
+            ("Optimal Solo CR", f"CR {format_cr_value(opt_cr)} (Lv {rounded_lv}, {party_size} PCs)"),
+            ("Raw XP", f"{xp:,} XP"),
+        )
+        all_rows = tuple(
+            enemy_rows
+            + _build_base_contributions(roster, calc_id="dnd2014_xanathar", party_source=party_source)
+        )
+        return DifficultyAssessment(
+            **base_kwargs,
+            difficulty_label=label,
+            severity=sev,
+            primary_metric_label=f"CR {format_cr_value(boss_cr)} vs Optimal Solo CR {format_cr_value(opt_cr)}",
+            primary_value=boss_cr,
+            primary_target=opt_cr,
+            gauge_pct=gauge_pct,
+            thresholds=thresholds,
+            secondary_metrics=secondary,
+            warnings=tuple(warnings),
+            contributions=all_rows,
+        )
+
+    # Branch 2: Multiple Monsters (Xanathar's p.90-91 Ratio Tables)
+    total_pc_equiv = 0.0
+    total_xp = 0
+    over_table_names: list[str] = []
+
+    for c in roster.enemies:
+        eff_cr, _, xp, role_note = compute_monster_effective_rating(
+            c.cr, role=c.monster_role, heroic_level=c.heroic_level
+        )
+        total_xp += xp
+        norm_base = normalize_cr(c.cr) or "0"
+        if c.monster_role == "elite":
+            base_eq, over = _xge_multi_pc_equiv(rounded_lv, CR_TO_FLOAT[norm_base], norm_base)
+            eq = base_eq * 2.0
+        elif c.monster_role == "horde" and 1.0 <= CR_TO_FLOAT[norm_base] <= 20.0:
+            base_eq, over = _xge_multi_pc_equiv(rounded_lv, CR_TO_FLOAT[norm_base], norm_base)
+            factor = 0.4 if CR_TO_FLOAT[norm_base] <= 4.0 else 0.2
+            eq = base_eq * factor
+        else:
+            adj_key = float_to_nearest_cr_str(eff_cr or 0.0)
+            eq, over = _xge_multi_pc_equiv(rounded_lv, eff_cr or 0.0, adj_key)
+
+        if over:
+            over_table_names.append(f"{c.name} (CR {format_cr_value(eff_cr or 0.0)})")
+        total_pc_equiv += eq
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {norm_base}",
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                effective_value=eq,
+                effective_label=f"{eq:.2f} PCs",
+                xp=xp,
+                note=role_note,
+            )
+        )
+
+    if over_table_names:
+        warnings.append(
+            f"CR exceeds Xanathar's Multiple Monsters table for Lv {rounded_lv}: "
+            + ", ".join(over_table_names[:3])
+            + " (extrapolated by XP)."
+        )
+
+    easy_cap = party_size * (2.0 / 3.0)
+    std_target = float(party_size)
+    deadly_cap = party_size * 1.5
+    ratio = total_pc_equiv / party_size
+
+    if ratio < 0.35:
+        label, sev = "Trivial", "trivial"
+    elif ratio <= (2.0 / 3.0) + 1e-6:
+        label, sev = "Easy", "easy"
+    elif ratio <= 1.15:
+        label, sev = "Challenging", "medium"
+    elif ratio <= 1.35:
+        label, sev = "Hard", "hard"
+    elif ratio <= 1.50 + 1e-6:
+        label, sev = "Deadly", "deadly"
+    else:
+        label, sev = "Overwhelming", "impossible"
+
+    thresholds = (
+        DifficultyThreshold("Easy (2/3)", round(easy_cap, 2), "PCs", "easy", total_pc_equiv >= easy_cap * 0.5),
+        DifficultyThreshold("Standard (1×)", round(std_target, 2), "PCs", "medium", total_pc_equiv > easy_cap),
+        DifficultyThreshold("Deadly (1.5×)", round(deadly_cap, 2), "PCs", "deadly", total_pc_equiv > std_target * 1.15),
+    )
+    gauge_pct = min(130.0, (total_pc_equiv / deadly_cap) * 100.0) if deadly_cap > 0 else 0.0
+    secondary = (
+        ("Mode", f"Multiple Monsters Table (Avg Lv {rounded_lv})"),
+        ("Budget Ratio", f"{total_pc_equiv:.2f} / {party_size} PCs ({ratio * 100:.0f}%)"),
+        ("Raw XP", f"{total_xp:,} XP"),
+    )
+    all_rows = tuple(
+        enemy_rows
+        + _build_base_contributions(roster, calc_id="dnd2014_xanathar", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{total_pc_equiv:.2f} / {party_size} PC-equiv ({label})",
+        primary_value=round(total_pc_equiv, 2),
+        primary_target=round(deadly_cap, 2),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+def _eval_dnd2024(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(1, min(20, lv)) for lv in party_levels] or [1]
+    party_size = len(clamped)
+    avg_level = sum(clamped) / party_size
+    low_b = sum(DND_2024_BUDGETS[lv][0] for lv in clamped)
+    mod_b = sum(DND_2024_BUDGETS[lv][1] for lv in clamped)
+    high_b = sum(DND_2024_BUDGETS[lv][2] for lv in clamped)
+
+    enemy_rows: list[CombatantContribution] = []
+    total_xp = 0
+    high_cr_names: list[str] = []
+    cr0_count = 0
+
+    for c in roster.enemies:
+        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+            c.cr, role=c.monster_role, heroic_level=c.heroic_level
+        )
+        total_xp += xp
+        if normalize_cr(c.cr) == "0":
+            cr0_count += 1
+        if cap_cr is not None and cap_cr > avg_level:
+            high_cr_names.append(f"{c.name} (CR {format_cr_value(cap_cr)})")
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {normalize_cr(c.cr)}",
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                effective_value=float(xp),
+                effective_label=f"{xp:,} XP",
+                xp=xp,
+                note=role_note,
+            )
+        )
+
+    if not roster.enemies:
+        label, sev = "No Enemies", "none"
+    elif total_xp > high_b:
+        label, sev = "Over High Budget", "impossible"
+    elif total_xp > mod_b:
+        label, sev = "High", "deadly"
+    elif total_xp > low_b:
+        label, sev = "Moderate", "medium"
+    elif total_xp >= low_b * 0.5:
+        label, sev = "Low", "easy"
+    else:
+        label, sev = "Trivial (< Low)", "trivial"
+
+    warnings: list[str] = []
+    if len(roster.enemies) > 2 * party_size:
+        extra = " (especially dangerous at levels 1–2)" if avg_level <= 2 else ""
+        warnings.append(
+            f"More than 2 creatures per character ({len(roster.enemies)} vs {party_size} PCs){extra} — prefer fragile foes."
+        )
+    if high_cr_names:
+        warnings.append(
+            f"Creature CR exceeds party level ({avg_level:.1f}): {', '.join(high_cr_names[:3])}"
+            + ("…" if len(high_cr_names) > 3 else "")
+            + " — could drop a PC in one action."
+        )
+    if cr0_count >= 4:
+        warnings.append(f"{cr0_count} CR 0 creatures — SRD 5.2 recommends using swarms instead.")
+
+    thresholds = (
+        DifficultyThreshold("Low", float(low_b), "XP", "easy", total_xp >= low_b * 0.5 and total_xp > 0),
+        DifficultyThreshold("Moderate", float(mod_b), "XP", "medium", total_xp > low_b),
+        DifficultyThreshold("High", float(high_b), "XP", "deadly", total_xp > mod_b),
+    )
+    gauge_pct = min(130.0, (total_xp / high_b * 100.0)) if high_b > 0 else 0.0
+    secondary = (
+        ("XP per PC", f"{total_xp // party_size:,} XP (no group multiplier)"),
+        ("Budget Remaining (High)", f"{max(0, high_b - total_xp):,} XP" if total_xp <= high_b else f"+{total_xp - high_b:,} XP over"),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="dnd2024", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{total_xp:,} / {high_b:,} XP ({label})",
+        primary_value=float(total_xp),
+        primary_target=float(high_b),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+def _a5e_daily_encounter_points(avg_level: float) -> tuple[str, int]:
+    """A5e MoMe p.511 daily encounter points by tier."""
+    if avg_level <= 2.0:
+        return "Tier 0", 1
+    if avg_level <= 4.0:
+        return "Tier 1", 2
+    if avg_level <= 10.0:
+        return "Tier 2", 4
+    if avg_level <= 16.0:
+        return "Tier 3", 6
+    return "Tier 4", 8
+
+
+def _eval_a5e(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(1, min(20, lv)) for lv in party_levels]
+    pc_tpl = float(sum(clamped))
+
+    # A5e MoMe p.507: Friendly monster/NPC allies add CR * 3 to Total Party Level.
+    ally_tpl = 0.0
+    if party_source != "manual":
+        for ally in roster.party_allies:
+            eff_cr, _, _, _ = compute_monster_effective_rating(
+                ally.cr, role=ally.monster_role, heroic_level=ally.heroic_level, a5e_tier1=False
+            )
+            ally_tpl += (eff_cr or 0.0) * 3.0
+
+    total_party_level = max(1.0, pc_tpl + ally_tpl)
+    avg_level = (sum(clamped) / len(clamped)) if clamped else max(1.0, total_party_level / 4.0)
+    is_tier1 = avg_level <= 4.0
+    # MoMe p.508-509: Max Monster CR = floor(1.5 * avg_party_level) (min 1 at Lv 1).
+    max_monster_cr = max(1.0, float(math.floor(1.5 * avg_level)))
+
+    enemy_rows: list[CombatantContribution] = []
+    encounter_cr = 0.0
+    total_xp = 0
+    max_cap_cr = 0.0
+    over_cap_names: list[str] = []
+    warnings: list[str] = []
+
+    for c in roster.enemies:
+        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+            c.cr,
+            role=c.monster_role,
+            heroic_level=c.heroic_level,
+            a5e_tier1=is_tier1,
+        )
+        ec = eff_cr or 0.0
+        cc = cap_cr or 0.0
+        encounter_cr += ec
+        total_xp += xp
+        if cc > max_cap_cr:
+            max_cap_cr = cc
+        if cc > max_monster_cr + 1e-6:
+            over_cap_names.append(f"{c.name} (CR {format_cr_value(cc)})")
+
+        if c.monster_role == "horde" and (cr_to_float(c.cr) or 0.0) < 1.0:
+            warnings.append(
+                f"{c.name}: Horde template is intended for CR 1–20 (MoMe II p.269); counted as Standard."
+            )
+
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {normalize_cr(c.cr)}",
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                effective_value=ec,
+                effective_label=f"CR {format_cr_value(ec)}",
+                xp=xp,
+                note=role_note,
+            )
+        )
+
+    easy_t = total_party_level / 6.0
+    med_t = total_party_level / 3.0
+    hard_t = total_party_level / 2.0
+    deadly_t = total_party_level * (2.0 / 3.0)
+    imp_t = total_party_level
+
+    ratio = encounter_cr / total_party_level
+
+    if not roster.enemies:
+        label, sev, enc_pts = "No Enemies", "none", 0.0
+    elif over_cap_names:
+        label, sev, enc_pts = "Impossible (CR Cap)", "impossible", 4.0
+        warnings.append(
+            f"Max Monster CR ({format_cr_value(max_monster_cr)} for Avg Lv {avg_level:.1f}) exceeded by "
+            + ", ".join(over_cap_names[:3])
+            + ("…" if len(over_cap_names) > 3 else "")
+            + "."
+        )
+    elif ratio >= 1.0 - 1e-6:
+        label, sev, enc_pts = "Impossible", "impossible", 4.0
+    elif ratio >= (7.0 / 12.0):  # midpoint between 1/2 (Hard) and 2/3 (Deadly)
+        label, sev, enc_pts = "Deadly", "deadly", 4.0
+    elif ratio >= (5.0 / 12.0):  # midpoint between 1/3 (Medium) and 1/2 (Hard)
+        label, sev, enc_pts = "Hard", "hard", 2.0
+    elif ratio >= 0.25:  # midpoint between 1/6 (Easy) and 1/3 (Medium)
+        label, sev, enc_pts = "Medium", "medium", 1.0
+    elif ratio >= (1.0 / 12.0):
+        label, sev, enc_pts = "Easy", "easy", 0.5
+    else:
+        label, sev, enc_pts = "Trivial", "trivial", 0.0
+
+    if is_tier1 and sev in ("hard", "deadly"):
+        warnings.append("Tier 1 party (Lv 1–4): Hard/Deadly encounters can turn lethal quickly.")
+
+    tier_name, daily_pts = _a5e_daily_encounter_points(avg_level)
+    thresholds = (
+        DifficultyThreshold("Easy (1/6)", round(easy_t, 2), "CR", "easy", encounter_cr >= easy_t * 0.5 and encounter_cr > 0),
+        DifficultyThreshold("Medium (1/3)", round(med_t, 2), "CR", "medium", ratio >= 0.25),
+        DifficultyThreshold("Hard (1/2)", round(hard_t, 2), "CR", "hard", ratio >= 5.0 / 12.0),
+        DifficultyThreshold("Deadly (2/3)", round(deadly_t, 2), "CR", "deadly", ratio >= 7.0 / 12.0),
+        DifficultyThreshold("Impossible (1×)", round(imp_t, 2), "CR", "impossible", ratio >= 1.0 - 1e-6 or bool(over_cap_names)),
+    )
+    gauge_pct = min(130.0, (encounter_cr / imp_t) * 100.0) if imp_t > 0 else 0.0
+    if over_cap_names:
+        gauge_pct = max(gauge_pct, 100.0)
+
+    # Refresh party summary with A5e ally TPL breakdown.
+    updated_kwargs = dict(base_kwargs)
+    updated_kwargs["party_summary"] = _format_party_summary(
+        clamped,
+        party_source,
+        ally_count=len(roster.party_allies) if party_source != "manual" else 0,
+        a5e_ally_tpl=ally_tpl,
+    )
+    secondary = (
+        ("Total Party Level", f"{format_cr_value(total_party_level)} (Max Monster CR {format_cr_value(max_monster_cr)})"),
+        ("Encounter Points", f"{enc_pts:g} / {daily_pts} daily ({tier_name})"),
+        ("Total XP", f"{total_xp:,} XP"),
+    )
+    if is_tier1:
+        secondary = secondary + (("Tier 1 Rule", "CR < 1 stepped up 1 notch"),)
+
+    all_rows = tuple(
+        enemy_rows
+        + _build_base_contributions(roster, calc_id="a5e", party_source=party_source, a5e_tier1=is_tier1)
+    )
+    return DifficultyAssessment(
+        **updated_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"CR {format_cr_value(encounter_cr)} / {format_cr_value(total_party_level)} TPL ({ratio * 100:.0f}%)",
+        primary_value=round(encounter_cr, 3),
+        primary_target=round(total_party_level, 2),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+def _eval_forge_of_foes(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    cfg: EncounterDifficultyConfig,
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(1, min(20, lv)) for lv in party_levels] or [1]
+    total_levels = sum(clamped)
+    avg_level = total_levels / len(clamped)
+
+    if cfg.fof_tier_scaling:
+        if avg_level <= 4.0:
+            mult, tier_txt = 0.25, "Tier 1 (÷4)"
+        elif avg_level <= 10.0:
+            mult, tier_txt = 0.50, "Tier 2 (÷2)"
+        elif avg_level <= 16.0:
+            mult, tier_txt = 0.75, "Tier 3 (×3/4)"
+        else:
+            mult, tier_txt = 1.00, "Tier 4 (×1)"
+    else:
+        if avg_level <= 4.0:
+            mult, tier_txt = 0.25, "Lv 1–4 (÷4)"
+        else:
+            mult, tier_txt = 0.50, "Lv 5+ (÷2)"
+
+    benchmark = total_levels * mult
+    single_cap = avg_level if avg_level <= 4.0 else (1.5 * avg_level)
+
+    enemy_rows: list[CombatantContribution] = []
+    total_cr = 0.0
+    total_xp = 0
+    over_cap_names: list[str] = []
+
+    for c in roster.enemies:
+        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+            c.cr, role=c.monster_role, heroic_level=c.heroic_level
+        )
+        ec = eff_cr or 0.0
+        cc = cap_cr or 0.0
+        total_cr += ec
+        total_xp += xp
+        if cc >= single_cap - 1e-6 and cc > 0:
+            over_cap_names.append(f"{c.name} (CR {format_cr_value(cc)})")
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"CR {normalize_cr(c.cr)}",
+                role=c.monster_role,
+                heroic_level=c.heroic_level,
+                effective_value=ec,
+                effective_label=f"CR {format_cr_value(ec)}",
+                xp=xp,
+                note=role_note,
+            )
+        )
+
+    ratio = (total_cr / benchmark) if benchmark > 0 else 0.0
+    warnings: list[str] = []
+    if over_cap_names:
+        warnings.append(
+            f"Single-Monster CR Cap (CR ≥ {format_cr_value(single_cap)}): "
+            + ", ".join(over_cap_names[:3])
+            + ("…" if len(over_cap_names) > 3 else "")
+            + " — potentially deadly on its own."
+        )
+
+    if not roster.enemies:
+        label, sev = "No Enemies", "none"
+    elif total_cr > benchmark + 1e-6:
+        label, sev = "Potentially Deadly", "deadly"
+    elif ratio >= 0.75:
+        label, sev = "Hard (Near Redline)", "hard"
+    elif ratio >= 0.50:
+        label, sev = "Moderate", "medium"
+    else:
+        label, sev = "Light / Safe", "easy"
+
+    thresholds = (
+        DifficultyThreshold("Light (<50%)", round(benchmark * 0.5, 2), "CR", "easy", ratio > 0),
+        DifficultyThreshold("Moderate (50%)", round(benchmark * 0.5, 2), "CR", "medium", ratio >= 0.5),
+        DifficultyThreshold("Hard (75%)", round(benchmark * 0.75, 2), "CR", "hard", ratio >= 0.75),
+        DifficultyThreshold("Deadly Redline", round(benchmark, 2), "CR", "deadly", total_cr > benchmark + 1e-6),
+    )
+    gauge_pct = min(130.0, ratio * 100.0)
+    secondary = (
+        ("Deadly Benchmark", f"CR {format_cr_value(benchmark)} ({tier_txt})"),
+        ("Single-Foe Cap", f"CR < {format_cr_value(single_cap)}"),
+        ("Total XP", f"{total_xp:,} XP"),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="forge_of_foes", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"CR {format_cr_value(total_cr)} / {format_cr_value(benchmark)} Benchmark ({ratio * 100:.0f}%)",
+        primary_value=round(total_cr, 3),
+        primary_target=round(benchmark, 2),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+def _shadowdark_lv_per_pc(avg_level: float) -> int:
+    """Shadowdark Core p.197 — 1:1 Monsters table."""
+    if avg_level <= 3.0:
+        return 1
+    if avg_level <= 6.0:
+        return 3
+    if avg_level <= 9.0:
+        return 5
+    return 7
+
+
+def _eval_shadowdark(
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: Literal["auto", "manual_fallback", "manual"],
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    clamped = [max(0, min(10, lv)) for lv in party_levels] or [1]
+    party_size = len(clamped)
+    avg_level = sum(clamped) / party_size
+    lv_per_pc = _shadowdark_lv_per_pc(avg_level)
+    target_lv = float(party_size * lv_per_pc)
+
+    enemy_rows: list[CombatantContribution] = []
+    total_enemy_lv = 0
+    for c in roster.enemies:
+        lv = max(0, int(c.level or 0))
+        total_enemy_lv += lv
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=f"LV {lv}",
+                effective_value=float(lv),
+                effective_label=f"LV {lv}",
+            )
+        )
+
+    ratio = (total_enemy_lv / target_lv) if target_lv > 0 else 0.0
+    if not roster.enemies:
+        label, sev = "No Enemies", "none"
+    elif ratio > 1.50 + 1e-6:
+        label, sev = "Deadly", "deadly"
+    elif ratio > 1.15 + 1e-6:
+        label, sev = "Hard", "hard"
+    elif ratio >= 0.65 - 1e-6:
+        label, sev = "Average", "medium"
+    else:
+        label, sev = "Easy", "easy"
+
+    warnings: list[str] = []
+    if len(roster.enemies) > party_size * 1.5:
+        warnings.append(
+            f"Large group ({len(roster.enemies)} foes vs {party_size} PCs) — extra enemy actions can make this deadlier than total LV suggests."
+        )
+    elif len(roster.enemies) == 1 and party_size >= 3:
+        warnings.append(
+            "Solo monster — Shadowdark notes a single foe can be swarmed easily unless given terrain or tactical edge."
+        )
+
+    easy_t = round(target_lv * 0.65, 1)
+    hard_t = round(target_lv * 1.15, 1)
+    deadly_t = round(target_lv * 1.50, 1)
+    thresholds = (
+        DifficultyThreshold("Easy", easy_t, "LV", "easy", total_enemy_lv > 0),
+        DifficultyThreshold("Average (1:1)", target_lv, "LV", "medium", ratio >= 0.65 - 1e-6),
+        DifficultyThreshold("Hard", hard_t, "LV", "hard", ratio > 1.15 + 1e-6),
+        DifficultyThreshold("Deadly", deadly_t, "LV", "deadly", ratio > 1.50 + 1e-6),
+    )
+    gauge_pct = min(130.0, (total_enemy_lv / deadly_t) * 100.0) if deadly_t > 0 else 0.0
+    secondary = (
+        ("1:1 Target", f"{lv_per_pc} LV / PC × {party_size} = {int(target_lv)} LV"),
+        ("Avg Party Level", f"Lv {avg_level:.1f}"),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="shadowdark", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{total_enemy_lv} / {int(target_lv)} Monster LV ({label})",
+        primary_value=float(total_enemy_lv),
+        primary_target=target_lv,
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 7. Public Entrypoint
+# ---------------------------------------------------------------------------
+
+def evaluate_encounter_difficulty(
+    state: CombatEncounterState,
+    system_style: SheetStyle | str | None,
+    *,
+    calculator_override: DifficultyCalculatorId | None = None,
+) -> DifficultyAssessment:
+    """Evaluate combat difficulty for `state` under `system_style` (with optional calculator override)."""
+    style = resolve_style(system_style)
+    default_id = default_calculator_for_style(style)
+    allowed = calculators_for_style(style)
+    if default_id is None or not allowed:
+        return DifficultyAssessment(supported=False)
+
+    cfg = state.difficulty or EncounterDifficultyConfig()
+    calc_id = resolve_calculator_id(style, calculator_override or cfg.calculator)
+    if calc_id is None:
+        return DifficultyAssessment(supported=False)
+
+    roster = _classify_combatants(state, calc_id=calc_id, include_hidden=bool(cfg.include_hidden))
+    party_levels, party_source, explicit_allies = _resolve_party_levels(roster, cfg, calc_id=calc_id)
+    party_summary = _format_party_summary(
+        party_levels,
+        party_source,
+        ally_count=len(explicit_allies),
+    )
+
+    base_kwargs: dict[str, Any] = {
+        "supported": True,
+        "calculator_id": calc_id,
+        "calculator_label": CALCULATOR_LABELS[calc_id],
+        "default_calculator_id": default_id,
+        "available_calculators": allowed,
+        "party_source": party_source,
+        "party_levels": tuple(party_levels),
+        "party_summary": party_summary,
+        "ally_count": len(roster.party_allies) if party_source != "manual" else 0,
+        "enemy_count": len(roster.enemies) + len(roster.unrated_enemies),
+        "rated_enemy_count": len(roster.enemies),
+        "hidden_enemy_count": len(roster.hidden_enemies),
+        "unrated_enemy_names": tuple(c.name for c in roster.unrated_enemies),
+        "unrated_pc_names": tuple(c.name for c in roster.unrated_pcs),
+    }
+
+    if calc_id == "dnd2014_dmg":
+        return _eval_dnd2014_dmg(roster, party_levels, party_source, base_kwargs)
+    if calc_id == "dnd2014_xanathar":
+        return _eval_dnd2014_xanathar(roster, party_levels, party_source, base_kwargs)
+    if calc_id == "dnd2024":
+        return _eval_dnd2024(roster, party_levels, party_source, base_kwargs)
+    if calc_id == "a5e":
+        return _eval_a5e(roster, party_levels, party_source, base_kwargs)
+    if calc_id == "forge_of_foes":
+        return _eval_forge_of_foes(roster, party_levels, party_source, cfg, base_kwargs)
+    if calc_id == "shadowdark":
+        return _eval_shadowdark(roster, party_levels, party_source, base_kwargs)
+    return DifficultyAssessment(supported=False)

@@ -390,3 +390,106 @@ def test_combat_tracker_full_workflow_e2e(
     expect(my_dlg).to_be_hidden()
     expect(authed_page.get_by_text("Torak Vermil").first).to_be_visible()
     expect(authed_page.locator("a[href^='/character/']").first).to_be_visible()
+
+
+def test_combat_difficulty_calculator_e2e(
+    authed_page: Page, e2e_server: dict[str, str]
+) -> None:
+    """Setup Mode Combat Difficulty Calculator: 5e switcher, overrides, A5e Heroic/Horde, and SRA2 hiding."""
+    base = e2e_server["base_url"]
+    authed_page.goto(f"{base}/combat")
+    authed_page.get_by_role("button", name="New Encounter").first.click()
+    dlg = active_dialog(authed_page)
+    fill_field(dlg, "Encounter Name", "Difficulty Test Fight")
+    dlg.get_by_role("button", name="Create").click()
+    expect(dlg).to_be_hidden()
+    expect(authed_page).to_have_url(re.compile(r"/combat/[0-9a-f-]+\?mode=setup$"))
+
+    # Encounter Difficulty card is visible for D&D 5e (2014) with DMG default.
+    calc_card = authed_page.locator(".q-card", has_text="Encounter Difficulty").first
+    expect(calc_card).to_be_visible()
+    expect(calc_card.get_by_text("No Enemies")).to_be_visible()
+
+    # Add two Lv 3 PCs.
+    for pc_name in ("Aldric", "Bryn"):
+        authed_page.get_by_role("button", name="Add Custom / PC").click()
+        cdlg = active_dialog(authed_page)
+        fill_field(cdlg, "Name", pc_name)
+        fill_field(cdlg, "PC Level (optional)", "3")
+        cdlg.get_by_role("button", name="Add").click()
+        expect(cdlg).to_be_hidden()
+
+    # Add a Neutral Lv 3 Town Guard (initially excluded by auto disposition).
+    authed_page.get_by_role("button", name="Add Custom / PC").click()
+    ndlg = active_dialog(authed_page)
+    fill_field(ndlg, "Name", "Town Guard")
+    select_quasar_option(authed_page, ndlg, "Disposition", "Neutral")
+    fill_field(ndlg, "PC Level (optional)", "3")
+    ndlg.get_by_role("button", name="Add").click()
+    expect(ndlg).to_be_hidden()
+
+    # Add two CR 2 Ogres as Enemies.
+    for foe_name in ("Ogre A", "Ogre B"):
+        authed_page.get_by_role("button", name="Add Custom / PC").click()
+        edlg = active_dialog(authed_page)
+        fill_field(edlg, "Name", foe_name)
+        select_quasar_option(authed_page, edlg, "Disposition", "Enemy")
+        select_quasar_option(authed_page, edlg, "Challenge Rating (CR)", "CR 2")
+        edlg.get_by_role("button", name="Add").click()
+        expect(edlg).to_be_hidden()
+
+    # 2 Lv 3 PCs (<3 PCs shifts 2-monster multiplier 1.5 -> 2.0): 900 * 2 = 1,800 Adj XP -> Deadly!
+    expect(calc_card.get_by_text("Deadly", exact=True)).to_be_visible()
+    expect(calc_card.get_by_text("1,800 Adj XP")).to_be_visible()
+
+    # Expand Breakdown & Overrides -> include Neutral Guard as Party & exclude Ogre B (monsters fighting each other).
+    calc_card.get_by_role("button", name="Breakdown & Overrides").click()
+    expect(calc_card.get_by_text("Combatant Breakdown & Difficulty Inclusion")).to_be_visible()
+
+    guard_row = calc_card.locator(".nicegui-row", has_text="Town Guard").first
+    guard_row.locator(".q-select").click()
+    authed_page.locator(".q-menu .q-item", has_text=re.compile(r"^Party$")).first.click()
+
+    ogre_b_row = calc_card.locator(".nicegui-row", has_text="Ogre B").first
+    ogre_b_row.locator(".q-select").click()
+    authed_page.locator(".q-menu .q-item", has_text=re.compile(r"^Exclude$")).first.click()
+
+    # Now 3 Lv 3 PCs vs 1 CR 2 Ogre -> 450 Adj XP (Medium: 450) -> Medium!
+    expect(calc_card.get_by_text("450 Adj XP")).to_be_visible()
+    expect(calc_card.get_by_text("Medium", exact=True)).to_be_visible()
+
+    # Switch 5e Calculator selector to Xanathar's, D&D 2024, and Forge of Foes!
+    select_quasar_option(authed_page, calc_card, "Calculator", "D&D 2014 — Xanathar's Guide")
+    expect(calc_card.get_by_text("Optimal Solo CR").first).to_be_visible()
+
+    select_quasar_option(authed_page, calc_card, "Calculator", "D&D 2024 — XP Budget")
+    expect(calc_card.get_by_text("no group multiplier").first).to_be_visible()
+
+    select_quasar_option(authed_page, calc_card, "Calculator", "Forge of Foes (Lazy Benchmark)")
+    expect(calc_card.get_by_text("Deadly Benchmark").first).to_be_visible()
+
+    # Switch Encounter System to Level Up: Advanced 5e & set Ogre A to Heroic Lv 4!
+    header_sys = authed_page.locator(".q-select", has_text="System").first
+    header_sys.click()
+    authed_page.locator(".q-menu .q-item", has_text="Level Up: Advanced 5e").first.click()
+    # Select A5e calculator explicitly (since we had manually selected Forge of Foes).
+    select_quasar_option(authed_page, calc_card, "Calculator", "Level Up: A5e (MoMe + MoMe II) (Default)")
+    expect(calc_card.get_by_text("Encounter Points").first).to_be_visible()
+
+    # Edit Ogre A to Heroic Lv 4 -> CR 2 + 2 = CR 4.
+    ogre_a_setup = authed_page.locator(".q-card", has_text="Individual Combatants").locator(
+        ".nicegui-row", has_text="Ogre A"
+    ).first
+    icon_button(ogre_a_setup, "edit").first.click()
+    mdlg = active_dialog(authed_page)
+    select_quasar_option(authed_page, mdlg, "A5e Monster Type", "Heroic (+Lv)")
+    fill_field(mdlg, "Heroic Monster Level (1–20)", "4")
+    mdlg.get_by_role("button", name="Save").click()
+    expect(mdlg).to_be_hidden()
+    expect(authed_page.get_by_text("CR 2 Heroic +4")).to_be_visible()
+
+    # Switch Encounter System to Shadowrun: Anarchy 2.0 -> Encounter Difficulty card is hidden!
+    header_sys = authed_page.locator(".q-select", has_text="System").first
+    header_sys.click()
+    authed_page.locator(".q-menu .q-item", has_text="Shadowrun: Anarchy 2.0").first.click()
+    expect(authed_page.get_by_text("Encounter Difficulty")).to_have_count(0)
