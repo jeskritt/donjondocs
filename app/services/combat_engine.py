@@ -597,6 +597,7 @@ def copy_keeps_state(source_state: CombatEncounterState) -> CombatEncounterState
         init_groups=kept_groups,
         combatants=kept_combatants,
         encounter_notes="",
+        difficulty=source_state.difficulty.model_copy(deep=True),
     )
 
 

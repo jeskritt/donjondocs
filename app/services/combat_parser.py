@@ -15,6 +15,7 @@ from app.builders import get_builder
 from app.rule_systems import SheetStyle
 from app.schemas.registry import parse_character
 from app.services.combat_conditions import is_sra2_style, resolve_style
+from app.services.combat_difficulty import normalize_cr
 
 # Strictly linear patterns (no nested unbounded quantifiers).
 _QUOTE_PREFIX = re.compile(r"^\s*>?\s*")
@@ -26,6 +27,13 @@ _PARENS_MOD = re.compile(r"\(([+-]?\d+)\)")
 _THRESHOLDS_RE = re.compile(r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)")
 _ARMOR_NUM_RE = re.compile(r"\bArmor\s*:?\s*(\d+)", re.IGNORECASE)
 _DR_INLINE_RE = re.compile(r"\b(?:Damage\s+Reduction|DR)\s*:?\s*(\d+)", re.IGNORECASE)
+_PAREN_CR_RE = re.compile(r"\(\s*(?:BASE\s+)?CR\s*([0-9]+(?:/[0-9]+)?)\s*\)", re.IGNORECASE)
+_CHALLENGE_INLINE_RE = re.compile(
+    r"\b(?:BASE\s+CHALLENGE|CHALLENGE\s+RATING|CHALLENGE|CR)\b\s*[:.]?\s*([0-9]+(?:/[0-9]+)?)",
+    re.IGNORECASE,
+)
+_SD_LEVEL_RE = re.compile(r"\b(?:LV|LEVEL)\s*[:.]?\s*(\d{1,2})\b", re.IGNORECASE)
+_A5E_ROLE_RE = re.compile(r"\b(elite|horde|heroic)\b", re.IGNORECASE)
 
 
 def _clean_line(line: str) -> str:
@@ -98,7 +106,8 @@ def parse_combat_stats(
     out: dict[str, Any] = {}
 
     # 1. Name from first Markdown heading.
-    for ln in lines:
+    heading_idx: int | None = None
+    for idx, ln in enumerate(lines):
         m = _HEADING.match(ln)
         if m:
             raw_name = _strip_md_emphasis(m.group(1))
@@ -109,6 +118,7 @@ def parse_combat_stats(
                     raw_name = base
             if raw_name:
                 out["name"] = raw_name
+            heading_idx = idx
             break
 
     # 2. Parse attribute table (DEX for 5e init mod; AGI for SRA2 init mod).
@@ -173,15 +183,65 @@ def parse_combat_stats(
 
         return out
 
-    # 3. 5e-family extraction.
+    # 3. 5e-family / Shadowdark extraction.
+    resolved_style = resolve_style(style) if style is not None else None
     if "DEX" in table:
         dex_mod = _parse_5e_ability_mod(table["DEX"])
         if dex_mod is not None:
             out["init_mod"] = dex_mod
 
+    # Inspect header/subtitle lines immediately following heading for A5e role tags
+    # (`*Elite Medium Humanoid (CR 5)*`, `HORDE SMALL HUMANOID`, `HEROIC LARGE BEAST`)
+    # and inline `(CR X)` markers without false-matching action text further down.
+    header_window = lines[(heading_idx + 1 if heading_idx is not None else 0) : (heading_idx + 6 if heading_idx is not None else 5)]
+    for hln in header_window:
+        plain_h = _strip_md_emphasis(hln)
+        if not plain_h or set(plain_h) <= {"_", "-", "*", " "}:
+            continue
+        low_h = plain_h.lower()
+        if low_h.startswith(("armor class", "ac ", "hit points", "hp ")):
+            break
+        if "monster_role" not in out:
+            m_role = _A5E_ROLE_RE.search(plain_h)
+            if m_role:
+                out["monster_role"] = m_role.group(1).lower()
+        if "cr" not in out:
+            m_pcr = _PAREN_CR_RE.search(plain_h)
+            if m_pcr:
+                norm = normalize_cr(m_pcr.group(1))
+                if norm is not None:
+                    out["cr"] = norm
+
     for ln in lines:
         if not ln:
             continue
+        plain_ln = _strip_md_emphasis(ln)
+
+        if "cr" not in out:
+            cr_val = _extract_labeled_value(ln, ("base challenge", "challenge rating", "challenge", "cr"))
+            if cr_val is not None:
+                norm = normalize_cr(cr_val.split()[0] if cr_val.split() else cr_val)
+                if norm is not None:
+                    out["cr"] = norm
+            elif "(cr " in plain_ln.lower():
+                m_pcr = _PAREN_CR_RE.search(plain_ln)
+                if m_pcr:
+                    norm = normalize_cr(m_pcr.group(1))
+                    if norm is not None:
+                        out["cr"] = norm
+            elif "base challenge" in plain_ln.lower():
+                m_ch = _CHALLENGE_INLINE_RE.search(plain_ln)
+                if m_ch:
+                    norm = normalize_cr(m_ch.group(1))
+                    if norm is not None:
+                        out["cr"] = norm
+
+        if resolved_style == SheetStyle.SHADOWDARK and "level" not in out:
+            m_lv = _SD_LEVEL_RE.search(plain_ln)
+            if m_lv:
+                lv_num = int(m_lv.group(1))
+                if 0 <= lv_num <= 20:
+                    out["level"] = lv_num
 
         if "ac" not in out:
             val = _extract_labeled_value(ln, ("armor class", "ac"))
@@ -329,8 +389,15 @@ def extract_character_combat_stats(record: Any) -> dict[str, Any]:
     if dr_raw is None and isinstance(vd.get("dr_breakdown"), dict):
         dr_raw = vd["dr_breakdown"].get("total")
 
+    lv_raw = top_bar.get("level")
+    if lv_raw is None:
+        lv_raw = getattr(parsed, "level", 1)
+    min_lv = 0 if style == SheetStyle.SHADOWDARK else 1
+    char_level = max(min_lv, min(20, int(lv_raw if lv_raw is not None else 1)))
+
     return {
         "name": record.name,
+        "level": char_level,
         "hp_max": hp_max,
         "hp_current": hp_cur,
         "hp_temp": max(0, int(hp_temp_raw or 0)),

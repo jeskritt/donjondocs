@@ -16,7 +16,7 @@ Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, c
 
 Next to your characters sit three campaign tools:
 - **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
-- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, stage hidden waves and Keep PC rosters, roll initiative, and run turn-by-turn combat with auto-expiring conditions, Bloodied/Concentration DC alerts, and pop-out stat blocks.
+- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator**, stage hidden waves and Keep PC rosters, roll initiative, and run turn-by-turn combat with auto-expiring conditions, Bloodied/Concentration DC alerts, and pop-out stat blocks.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
 
 ## What it's not
@@ -181,7 +181,8 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 
 ### Combat Tracker & Encounter Builder (`/combat`)
 - Organize encounters into collapsible **Adventure Groups** with cross-group drag-and-drop ordering and single-encounter or full **Adventure Pack** JSON export/import.
-- New, copied, and duplicated encounters open in **Setup Mode** (`?mode=setup`) to import player characters, add Creature Catalog monsters, group enemies into shared initiative packs, mark persistent **Keep** combatants (for **Copy Keeps Only → New Encounter**), and stage hidden waves.
+- New, copied, and duplicated encounters open in **Setup Mode** (`?mode=setup`) to import player characters (auto-extracting PC levels), add Creature Catalog / System Stat Block monsters (auto-extracting CR/LV and A5e roles), group enemies into shared initiative packs, mark persistent **Keep** combatants (for **Copy Keeps Only → New Encounter**), and stage hidden waves.
+- **Multi-System Combat Difficulty Calculator** (Setup Mode & `GET /api/combat/{id}/difficulty`): defaults to each encounter's rule system while letting 5e-family systems switch live among **D&D 2014 (DMG XP & Multipliers)**, **D&D 2014 (Xanathar's Solo & Multiple Monsters)**, **D&D 2024 (SRD 5.2 XP Budget)**, **Level Up: A5e / Voidrunner** (MoMe Appendix D + MoMe II **Elite**, **Horde**, and **Heroic** monster rules & Ally `CR × 3`), and **Forge of Foes (Lazy Encounter Benchmark)**. Also includes **Shadowdark RPG**'s 1:1 Monster Level calculator, automatic roster vs. custom party controls, Hidden Waves toggle, and per-combatant **Party / Enemy / Exclude** overrides (e.g. counting a neutral guard on the party's side or excluding monsters fighting each other). Shadowrun: Anarchy 2.0 hides the calculator cleanly.
 - Opening an existing encounter defaults straight to **Play Mode** with drag-to-reorder turn order, **Roll Missing** / guarded **Roll All** initiative, Quick HP with Bloodied & **Concentration DC** alerts (or discrete SRA2 wound monitors), auto-expiring timed conditions, and standalone pop-out stat blocks (`/combat/statblock/{encounter_id}/{combatant_id}`).
 - Optimistic debounced saves keep turn-by-turn clicks instantaneous even over remote Postgres databases.
 

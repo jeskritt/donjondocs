@@ -16,11 +16,17 @@ from nicegui import ui
 
 from app.schemas.combat import CombatEncounterState, Combatant, InitiativeGroup
 from app.services.combat_conditions import is_sra2_style, show_dr_by_default
+from app.services.combat_difficulty import (
+    is_shadowdark_style,
+    normalize_cr,
+    supports_difficulty_calculator,
+)
 from app.services.combat_engine import (
     clear_non_keeps,
     move_combatant_to_group,
     roll_initiatives,
 )
+from app.ui.components.combat.difficulty_panel import render_difficulty_panel
 from app.ui.components.combat.picker_dialog import (
     open_catalog_picker_dialog,
     open_my_characters_picker_dialog,
@@ -84,6 +90,8 @@ def render_setup_view(
     """Render the Setup Mode workspace (add combatants, create groups, drag-to-group, roll init)."""
     state = get_state()
     sra2_mode = is_sra2_style(system_style)
+    shadowdark_mode = is_shadowdark_style(system_style)
+    show_calc = supports_difficulty_calculator(system_style)
     show_dr = show_dr_by_default(system_style) or any(c.dr > 0 for c in state.combatants)
     die_sides = 6 if sra2_mode else 20
 
@@ -279,6 +287,17 @@ def render_setup_view(
                     "Remove all combatants not marked Keep and reset to Round 1"
                 )
 
+    # --- Live Combat Difficulty Calculator Panel (hidden for unsupported systems like SRA2) ---
+    if show_calc:
+        render_difficulty_panel(
+            system_style=system_style,
+            get_state=get_state,
+            save_state=save_state,
+            on_edit_combatant=lambda cid: open_combatant_editor_dialog(
+                get_state, system_style, save_state, editing_id=cid
+            ),
+        )
+
     if not state.combatants and not state.init_groups:
         with ui.card().classes("w-full p-8 text-center"):
             ui.icon("sports_martial_arts", size="lg").classes("text-indigo-400 mx-auto mb-2")
@@ -309,6 +328,60 @@ def render_setup_view(
                 )
                 ui.label(c.name).classes("text-sm font-semibold text-white")
                 render_source_link(c, encounter_id, system_style, user)
+                if show_calc:
+                    norm_cr = normalize_cr(c.cr)
+                    if shadowdark_mode:
+                        if c.level is not None:
+                            lv_lbl = f"Lv {c.level}" if c.disposition == "friendly" else f"LV {c.level}"
+                            ui.badge(lv_lbl, color="purple-9").props("outline").classes("text-[10px] font-mono")
+                        elif c.disposition == "enemy" or c.calc_inclusion == "enemy":
+                            ui.button(
+                                "LV ?",
+                                on_click=lambda cid=c.id: open_combatant_editor_dialog(
+                                    get_state, system_style, save_state, editing_id=cid
+                                ),
+                                color=None,
+                            ).props("flat dense no-caps size=xs").classes(
+                                "text-[10px] font-mono text-amber-400 px-1"
+                            ).tooltip("Monster LV missing — click to set for difficulty calculator")
+                    else:
+                        if c.level is not None and (c.disposition == "friendly" or c.calc_inclusion == "party"):
+                            ui.badge(f"Lv {c.level}", color="emerald-9").props("outline").classes(
+                                "text-[10px] font-mono text-emerald-300"
+                            )
+                        elif norm_cr is not None:
+                            cr_txt = f"CR {norm_cr}"
+                            if c.monster_role == "elite":
+                                cr_txt += " Elite"
+                            elif c.monster_role == "horde":
+                                cr_txt += " Horde"
+                            elif c.monster_role == "heroic":
+                                cr_txt += f" Heroic +{c.heroic_level}" if c.heroic_level > 0 else " Heroic"
+                            cr_col = "amber-9" if c.monster_role != "standard" else "slate-8"
+                            ui.badge(cr_txt, color=cr_col).props("outline").classes("text-[10px] font-mono text-slate-200")
+                        elif c.disposition == "enemy" or c.calc_inclusion == "enemy":
+                            ui.button(
+                                "CR ?",
+                                on_click=lambda cid=c.id: open_combatant_editor_dialog(
+                                    get_state, system_style, save_state, editing_id=cid
+                                ),
+                                color=None,
+                            ).props("flat dense no-caps size=xs").classes(
+                                "text-[10px] font-mono text-amber-400 px-1"
+                            ).tooltip("CR missing — click to set for difficulty calculator")
+
+                    if c.calc_inclusion == "party":
+                        ui.badge("+Party", color="emerald-9").classes("text-[10px]").tooltip(
+                            "Included on Party side in difficulty calculator"
+                        )
+                    elif c.calc_inclusion == "enemy":
+                        ui.badge("+Enemy", color="red-9").classes("text-[10px]").tooltip(
+                            "Included on Enemy side in difficulty calculator"
+                        )
+                    elif c.calc_inclusion == "exclude":
+                        ui.badge("Excluded", color="grey-8").props("outline").classes("text-[10px] text-gray-400").tooltip(
+                            "Excluded from difficulty calculator"
+                        )
                 if not c.visible:
                     ui.badge("Hidden Wave", color="grey-8").props("outline").classes("text-[10px]")
 

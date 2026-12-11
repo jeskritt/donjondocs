@@ -18,6 +18,7 @@ from app.api.deps import get_current_user, get_db
 from app.models.combat import CombatEncounter, CombatEncounterGroup
 from app.schemas.combat import (
     CombatEncounterState,
+    DifficultyCalculatorId,
     EncounterCreate,
     EncounterGroupCreate,
     EncounterGroupResponse,
@@ -26,6 +27,7 @@ from app.schemas.combat import (
     EncounterResponse,
     EncounterUpdate,
 )
+from app.services.combat_difficulty import evaluate_encounter_difficulty
 from app.services.combat_service import (
     create_encounter,
     create_encounter_group,
@@ -201,6 +203,24 @@ async def api_get_encounter(
 ):
     row = await get_encounter(db, encounter_id, current_user)
     return _to_response(row)
+
+
+@router.get("/{encounter_id}/difficulty")
+async def api_get_encounter_difficulty(
+    encounter_id: str,
+    calculator: DifficultyCalculatorId | None = Query(default=None),
+    db: AsyncSession = Depends(get_db),
+    current_user: UserContext = Depends(get_current_user),
+):
+    """Evaluate combat difficulty for a saved encounter (with optional calculator override)."""
+    row = await get_encounter(db, encounter_id, current_user)
+    state = CombatEncounterState.model_validate(row.state_data or {})
+    assessment = evaluate_encounter_difficulty(
+        state,
+        row.system_style,
+        calculator_override=calculator,
+    )
+    return assessment.to_dict()
 
 
 @router.get("/{encounter_id}/export")
