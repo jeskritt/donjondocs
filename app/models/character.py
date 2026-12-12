@@ -59,6 +59,9 @@ class CharacterRecord(TimestampMixin, Base):
     notes: Mapped[list["CharacterNote"]] = relationship(
         "CharacterNote", back_populates="character", cascade="all, delete-orphan",
     )
+    cards: Mapped[list["CharacterCard"]] = relationship(
+        "CharacterCard", back_populates="character", cascade="all, delete-orphan",
+    )
 
     def __repr__(self) -> str:
         return f"<Character '{self.name}' ({self.style.value})>"

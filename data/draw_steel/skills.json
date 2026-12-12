@@ -1,0 +1,405 @@
+{
+  "style": "Draw Steel",
+  "kind": "skills",
+  "items": [
+    {
+      "name": "Alchemy",
+      "example_uses": "Make bombs and potions.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Alertness",
+      "example_uses": "Intuitively sense the details of your surroundings.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Architecture",
+      "example_uses": "Create buildings and vehicles.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Blacksmithing",
+      "example_uses": "Forge metal armor and weapons.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Brag",
+      "example_uses": "Impress others with stories of your deeds.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Carpentry",
+      "example_uses": "Create items out of wood.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Climb",
+      "example_uses": "Move up vertical surfaces.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Conceal Object",
+      "example_uses": "Hide an object on your person or in your environment.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Cooking",
+      "example_uses": "Create delicious dishes.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Criminal Underworld",
+      "example_uses": "Knowing about criminal organizations, their crimes, their relationships, and their leaders.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Culture",
+      "example_uses": "Knowing about a culture's customs, folktales, and taboos.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Disguise",
+      "example_uses": "Change your appearance to look like a different person.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Drive",
+      "example_uses": "Control vehicles.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Eavesdrop",
+      "example_uses": "Actively listen to something that is hard to hear, such as a whispered conversation through a door.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Empathize",
+      "example_uses": "Relate to someone on a personal level.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Endurance",
+      "example_uses": "Remain engaged in strenuous activity over a long period of time.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Escape Artist",
+      "example_uses": "Escape from bonds such as rope or manacles.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Fletching",
+      "example_uses": "Make ranged weapons and ammunition.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Flirt",
+      "example_uses": "Attract romantic attention from someone.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Forgery",
+      "example_uses": "Create false badges, documents, and other items.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Gamble",
+      "example_uses": "Make bets with others.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Gymnastics",
+      "example_uses": "Move across unsteady or narrow surfaces; tumble.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Handle Animals",
+      "example_uses": "Interact with nonsapient animal wildlife.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Heal",
+      "example_uses": "Use mundane first aid.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Hide",
+      "example_uses": "Conceal yourself from others' observation.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "History",
+      "example_uses": "Knowing about significant past events.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Interrogate",
+      "example_uses": "Obtain information from a creature withholding it.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Intimidate",
+      "example_uses": "Awe or scare a creature.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Jewelry",
+      "example_uses": "Create bracelets, crowns, rings, and other jewelry.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Jump",
+      "example_uses": "Leap vertical and horizontal distances.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Lead",
+      "example_uses": "Inspire people to action.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Lie",
+      "example_uses": "Convince someone that a falsehood is true.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Lift",
+      "example_uses": "Pick up, carry, and throw heavy objects.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Magic",
+      "example_uses": "Knowing about magical places, spells, rituals, items, and phenomena.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Mechanics",
+      "example_uses": "Build machines and clockwork items.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Monsters",
+      "example_uses": "Knowing monster ecology, strengths, and weaknesses.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Music",
+      "example_uses": "Perform music vocally or with an instrument.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Nature",
+      "example_uses": "Knowing about natural flora, fauna, and weather.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Navigate",
+      "example_uses": "Read a map and travel without becoming lost.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Perform",
+      "example_uses": "Engage in dance, oratory, acting, or some other physical performance.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Persuade",
+      "example_uses": "Convince someone to agree with you through use of your charms and grace.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Pick Lock",
+      "example_uses": "Open a lock without using the key.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Pick Pocket",
+      "example_uses": "Steal an item that another person wears or carries without them noticing.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Psionics",
+      "example_uses": "Knowing about psionic places, spells, rituals, items, and phenomena.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Read Person",
+      "example_uses": "Read the emotions and body language of other creatures.",
+      "specialties": "",
+      "attribute": "Interpersonal",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Religion",
+      "example_uses": "Knowing about religious mythology, practices, and rituals.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Ride",
+      "example_uses": "Ride and control a nonsapient mount, such as a horse.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Rumors",
+      "example_uses": "Knowing gossip, legends, and uncertain truths.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Sabotage",
+      "example_uses": "Disable a mechanical device such as a trap.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Search",
+      "example_uses": "Actively search an environment for important details and items.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Sneak",
+      "example_uses": "Move silently.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Society",
+      "example_uses": "Knowing noble etiquette and the leadership and power dynamics of noble families.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Strategy",
+      "example_uses": "Knowing about battle tactics and logistics.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Swim",
+      "example_uses": "Move through deep liquid.",
+      "specialties": "",
+      "attribute": "Exploration",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Tailoring",
+      "example_uses": "Craft clothing of cloth or leather.",
+      "specialties": "",
+      "attribute": "Crafting",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Timescape",
+      "example_uses": "Knowing about the many worlds of the timescape.\n\n\n> **For the Director: Make Your Own Skills**\n>\n> Directors should feel free to make their own skills that they feel are relevant and useful to their campaigns and adventures. For instance, the game doesn't have a Brewing skill for brewing ale or a Painting skill for making art because those aren't tasks that typically come up in a game about fighting monsters and saving the world. However, a Director could decide that their campaign involves poisoned barrels of ale and large amounts of counterfeit art, and that adding these two new skills to the game would make it more fun for the players. The Director simply needs to pick a group for these new skills—in this case, crafting makes sense. They then let the players know that they can swap out any crafting skill they have for these new skills.",
+      "specialties": "",
+      "attribute": "Lore",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "name": "Track",
+      "example_uses": "Follow a trail that another creature has left behind.",
+      "specialties": "",
+      "attribute": "Intrigue",
+      "reference": "Draw Steel: Heroes"
+    }
+  ]
+}

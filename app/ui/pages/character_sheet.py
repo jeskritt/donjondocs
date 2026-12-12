@@ -12,6 +12,7 @@ from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 from app.builders import get_builder
 from app.rule_systems import SystemFamily, system_family_for
+from app.schemas.card_systems import card_system_for
 from app.schemas.registry import parse_character
 from app.services.session import service_session
 from app.services.character_service import (
@@ -46,6 +47,20 @@ from app.ui.components.sheet_anarchy.skills import _render_anarchy_skills
 from app.ui.components.sheet_anarchy.shadow_amps import _render_anarchy_shadow_amps
 from app.ui.components.sheet_anarchy.weapons_spells import _render_anarchy_weapons_spells
 from app.ui.components.sheet_anarchy.identity_gear import _render_anarchy_identity_gear
+
+from app.ui.components.cards.deck_panel import _render_cards_tab
+from app.ui.components.cards.pinned_strip import _render_pinned_cards_strip
+from app.ui.components.sheet_draw_steel.top_bar import _render_draw_steel_top_bar
+from app.ui.components.sheet_draw_steel.characteristics_vitals import (
+    _render_draw_steel_characteristics_and_vitals,
+)
+from app.ui.components.sheet_draw_steel.kit_modifiers import _render_draw_steel_kits
+from app.ui.components.sheet_draw_steel.skills_background import (
+    _render_draw_steel_skills_and_background,
+)
+from app.ui.components.sheet_draw_steel.projects_gear import (
+    _render_draw_steel_projects_and_gear,
+)
 
 
 # Tab labels are constants so the panel-name lookup never silently desyncs
@@ -85,6 +100,9 @@ async def character_sheet_page(char_id: str):
 
     family = system_family_for(char_record.style)
     is_anarchy = family == SystemFamily.SHADOWRUN_ANARCHY_2
+    is_draw_steel = family == SystemFamily.DRAW_STEEL
+    card_config = card_system_for(char_record.style)
+    page_cards_label = card_config.tab_label if card_config is not None else None
 
     state = {
         "vd": view_data,
@@ -161,7 +179,7 @@ async def character_sheet_page(char_id: str):
 
     async def _save(updates: dict):
         # Class changes on 5e-family sheets re-seed hit dice / saves / profs from GlobalClass in DB.
-        if "classes" in updates and not is_anarchy:
+        if "classes" in updates and family == SystemFamily.DND5E:
             await saver.flush_now()
             async with service_session() as session:
                 rec = await update_character(session, char_id, updates, user)
@@ -199,9 +217,14 @@ async def character_sheet_page(char_id: str):
         state["cs"] = new_schema
         state["vd"] = get_builder(new_schema).build()
         _refresh_data_cards()
-        label = {"new_run": "Edge reset for new run", "heal_all": "All wounds cleared"}.get(
-            kind, f"{kind.title()} rest complete"
-        )
+        label = {
+            "new_run": "Edge reset for new run",
+            "heal_all": "All wounds cleared",
+            "respite": "Respite complete — Stamina, Recoveries & XP updated",
+            "start_combat": "Combat started — Heroic Resource set to Victories",
+            "end_combat": "Combat ended — Heroic Resource & Surges reset",
+            "catch_breath": "Caught breath — Recovery spent to restore Stamina",
+        }.get(kind, f"{kind.title()} rest complete")
         notify_success(label)
 
     def _open_rest_dialog(kind: str):
@@ -348,6 +371,10 @@ async def character_sheet_page(char_id: str):
         _top_bar_handle = _render_anarchy_top_bar(state, char_id, user, _save, _apply_rest)
         data_refresh_fns.append(_top_bar_handle)
         style_refresh_fns.append(_top_bar_handle)
+    elif is_draw_steel:
+        _top_bar_handle = _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest)
+        data_refresh_fns.append(_top_bar_handle)
+        style_refresh_fns.append(_top_bar_handle)
     else:
         _top_bar_section()
         data_refresh_fns.append(_top_bar_section)
@@ -375,6 +402,8 @@ async def character_sheet_page(char_id: str):
     ):
         with ui.tabs(value=state["active_page"]).classes("w-full bg-transparent") as page_tabs:
             ui.tab(PAGE_CHARACTER)
+            if page_cards_label is not None:
+                ui.tab(page_cards_label)
             ui.tab(PAGE_ALLIES)
             ui.tab(PAGE_NOTES)
         page_tabs.bind_value(state, "active_page")
@@ -401,6 +430,13 @@ async def character_sheet_page(char_id: str):
 
                     with ui.row().classes("w-full gap-4 items-start flex-wrap"):
                         _track(_render_anarchy_identity_gear(state, char_id, user, _save))
+                elif is_draw_steel:
+                    _track(_render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _apply_rest))
+                    if card_config is not None and page_cards_label is not None:
+                        _track(_render_pinned_cards_strip(state, card_config, cards_tab_name=page_cards_label))
+                    _track(_render_draw_steel_kits(state, char_id, user, _save))
+                    _track(_render_draw_steel_skills_and_background(state, char_id, user, _save))
+                    _track(_render_draw_steel_projects_and_gear(state, char_id, user, _save))
                 else:
                     with ui.row().classes("w-full gap-4 items-start flex-wrap"):
                         _track(_render_abilities(state, char_id, user, _save))
@@ -418,6 +454,14 @@ async def character_sheet_page(char_id: str):
 
                     with ui.row().classes("w-full gap-4 items-start flex-wrap"):
                         _track(_render_equipment(state, char_id, user, _save))
+
+        # -------------------------------------------------------------------
+        # Cards Tab (mounted for card-driven systems: Draw Steel, future Daggerheart/Crows)
+        # -------------------------------------------------------------------
+        if card_config is not None and page_cards_label is not None:
+            with ui.tab_panel(page_cards_label):
+                with ui.column().classes("w-full max-w-7xl mx-auto p-4 gap-4"):
+                    _track(_render_cards_tab(state, char_id, user, card_config), data=False)
 
         # -------------------------------------------------------------------
         # Allies & Stat Blocks

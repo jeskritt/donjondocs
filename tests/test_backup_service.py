@@ -170,7 +170,7 @@ async def test_backup_round_trip(
     assert not any(row["name"] == "Longsword" for row in backed_items)
 
     # Sanity: addon buckets present and populated.
-    assert envelope.backup_version == 7
+    assert envelope.backup_version == 8
     assert len(envelope.character_addons["character_allies"]) == 1
     assert len(envelope.character_addons["character_notes"]) == 1
 
@@ -465,7 +465,7 @@ async def test_backup_and_restore_domains_round_trip(
     from app.services.domain_service import create_domain, upsert_domain_share
     from app.user_context import UserContext
 
-    assert BACKUP_VERSION == 7
+    assert BACKUP_VERSION == 8
     collab = await create_test_user(username="dom_collab", email="dom_collab@test.com")
     owner_ctx = UserContext.from_user(seed_user)
 
@@ -487,7 +487,7 @@ async def test_backup_and_restore_domains_round_trip(
     )
 
     envelope = await create_backup(db_session)
-    assert envelope.backup_version == 7
+    assert envelope.backup_version == 8
     assert len(envelope.domains) == 1
     assert len(envelope.domain_card_groups) == len(dom.groups)
     assert len(envelope.domain_cards) == len(dom.cards)

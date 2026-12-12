@@ -1,0 +1,2257 @@
+{
+  "style": "Draw Steel",
+  "kind": "cards",
+  "items": [
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Black Ash Dart",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A diamond-shaped dart holds a shimmering black vial at its core.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** Three vials of black ash from the College of Black Ash\n\n**Project Source:** Texts or lore in Szetch\n\n**Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 45 (yields 1d3 darts, or three darts if crafted by a shadow)\n\n**Effect:** As a maneuver, you make a ranged free strike using a black ash dart. The strike deals an extra 1 damage and adds the following effects to the tier outcomes of the power roll:\n\n- **≤11:** You can teleport the target up to 2 squares.\n- **12-16:** You can teleport the target up to 4 squares.\n- **17+:** You can teleport the target up to 6 squares.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Blood Essence Vial",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Potion",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A brittle glass tube has a ruby set atop it, attached by a hinge.*\n\n**Keywords:** Potion, Psionic\n\n**Item Prerequisite:** A ruby purloined from a vampire\n\n**Project Source:** Texts or lore in Proto-Ctholl\n\n**Project Roll Characteristic:** Agility or Reason\n\n**Project Goal:** 45\n\n**Effect:** When you damage an adjacent creature who has blood, you can capture the target's life essence in this vial (no action required). Record the damage you dealt. You can capture life essence in the vial only once. As a maneuver, you drink the contents of the vial to regain Stamina equal to half the damage dealt. If you spend 1 Heroic Resource while you drink, you regain Stamina equal to the damage dealt. Once you drink from the vial, it crumbles to dust.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Buzz Balm",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Oil"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This cooling orange salve crackles and pops when exposed to the air.*\n\n**Keywords:** Magic, Oil\n\n**Item Prerequisite:** An ounce of demon honey\n\n**Project Source:** Texts or lore in Kalliak\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you rub the balm on your body and feel it tingle across your skin. You immediately end the bleeding and weakened conditions on yourself, and you gain a +2 bonus to speed until the start of your next turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Catapult Dust",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A small leather pouch is filled with this fine blue powder.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** An ounce of witherite crystal\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** Catapult Dust was developed as a cost-effective magic siege weapon. As a main action, you pour the dust out in an adjacent unoccupied space to fill an area as large as a 2 cube. At the start of your next turn, the ground at the bottom of the area erupts violently upwards and in a direction of your choice. Any unattended objects in the area, or creatures who have entered the area since the dust was poured, are launched in an arc that is 6 + 1d6 squares long and 3 + 1d6 squares high.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Color Cloak (Blue)",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This silky-blue hooded cloak is emblazoned with a golden Anjali sigil meaning \"ice.\"*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** A pint of blue ichor, soul chalk\n\n**Project Source:** Licensing agreements in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While worn, a blue Color Cloak grants you cold immunity equal to your level.\n\nAdditionally, when you are targeted by any effect that deals cold damage, you can use a triggered action to shift a number of squares equal to your level. If you do so, the cold immunity granted by the cloak becomes cold weakness with the same value until the end of the next round. You can't use this triggered action again until this weakness ends.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Color Cloak (Red)",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This red woolen hooded cloak is emblazoned with a golden Anjali sigil meaning \"fire.\"*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** A pint of red ichor, soul chalk\n\n**Project Source:** Licensing agreements in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While worn, a red Color Cloak grants you fire immunity equal to your level.\n\nAdditionally, when you are targeted by any effect that deals fire damage, you can use a triggered action to reduce the damage to 0. If you do so, the fire immunity granted by this cloak becomes fire weakness with the same value until the end of the next round. You can't use this triggered action again until this weakness ends.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Color Cloak (Yellow)",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This yellow rubbery hooded cloak is emblazoned with a golden Anjali sigil meaning \"lightning.\"*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** A pint of yellow ichor, soul chalk\n\n**Project Source:** Licensing agreements in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While worn, a yellow Color Cloak grants you lightning immunity equal to your level.\n\nAdditionally, when you are targeted by any effect that deals lightning damage, you can use a triggered action to cause the next damage-dealing ability you use to deal extra lightning damage equal to your level. Once you deal this extra damage, your lightning immunity becomes lightning weakness with the same value until the end of the next round. You can't use this triggered action again until this weakness ends.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Deadweight",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*Though this humanoid femur is coated in lead, it feels impossibly heavy for its size.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** One humanoid femur, one bar of lead laced with starmetal\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While holding the Deadweight, you fall twice as fast, taking an extra 1 damage for each square you fall (to a maximum of 75 total damage from a single fall). If you fall 5 or more squares this way, you can make a melee free strike as a free maneuver once during the fall before you hit the ground.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Displacing Replacement Bracer",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Arms",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A wooden bangle is etched with an ambigram sigil of the Zaliac word for \"transfer.\"*\n\n**Keywords:** Arms, Psionic\n\n**Item Prerequisite:** Petrified wood from a tree that has not been observed since falling\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Reason\n\n**Project Goal:** 150\n\n**Effect:** As a maneuver, you transfer an object of size 1S or 1T held in one hand with another object of the same size that is within 10 squares. The objects change locations instantaneously and without creating any auditory or visual disturbance. If another creature is wearing or holding the object you transfer to your hand and they have I < 4, they fail to notice the transfer.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Divine Vine",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A coil of emerald-green vines is topped with the jaws of an enormous Venus flytrap.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** Three withered mundane vines, a tree's blessing\n\n**Project Source:** Songs in Yllyric\n\n**Project Roll Characteristic:** Reason or Presence\n\n**Project Goal:** 150\n\n**Effect:** As a maneuver, you call upon the Divine Vine in Yllyric, causing it to extend up to 5 squares from you and attach its jaws to a creature or object, allowing you to use the Grab maneuver at a distance. If the target is grabbed, you can choose to keep the divine vine extended, pull the target adjacent to you, or pull yourself adjacent to the target. The divine vine stays attached to the target until it takes damage from a strike, the target escapes your grab, or you call upon the vine to release the target (no action required).",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Flameshade Gloves",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Hands",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*These finely stitched gloves appear to flicker in and out of reality when first handled.*\n\n**Keywords:** Hands, Psionic\n\n**Item Prerequisite:** A humanoid's shadow disconnected from its source\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Reason\n\n**Project Goal:** 150\n\n**Effect:** When you use a move action while wearing these gloves, you can place one hand upon a mundane object as part of that move action. If the object is 1 square thick or less and has open space on the other side (for example, a door or wall), you pull your body through it as though the object wasn't there.\n\nIf the object is too thick or has no open space on the other side, your hand becomes stuck inside the object. Removing your hand takes a successful hard Might test made as a main action.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Gecko Gloves",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Hands",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*These scaled gloves have palms and fingers covered in near-invisible sticky hairs.*\n\n**Keywords:** Hands, Magic\n\n**Item Prerequisite:** Ten gecko tails\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While you wear these gloves, your grip is all but impossible to break. You can't be disarmed, you can't lose your grip while climbing unless you are force moved, and any creature grabbed by you takes a bane on the test for the Escape Grab maneuver.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Giant's-Blood Flame",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Oil"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A small pot is filled with a viscous, ochre oil that smells of sulfur and burnt hair.*\n\n**Keywords:** Magic, Oil\n\n**Item Prerequisite:** One vial of fire giant blood\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you coat a weapon in this oil and ignite it. The weapon burns persistently and without harming itself until it is extinguished as a maneuver. Whenever you use a weapon ability that deals rolled damage using a weapon that is ignited this way, the ability deals an extra 2 fire damage.\n\nAlternatively, you can use a maneuver to throw the pot up to 5 squares, coating the square where it lands and any creatures or objects in that square with a sticky flammable oil. If the oil takes any fire damage, it burns persistently and deals 5 fire damage at the end of each of your turns to anything it has coated. A creature covered in the oil or who can reach it can use a main action to extinguish the flames and end the effect.\n\nAny fire caused by the oil is extinguished after burning for 1 hour.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Growth Potion",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This thick green liquid tastes of licorice and potatoes.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** A half-pound of seagrass\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you can drink this potion or pour it over an object of size 2 or smaller, causing the target's size to increase by 1(to a minimum size of 2). If you are the target, your Stamina maximum and Stability are doubled, you gain an edge on Might tests, and your weapon abilities that deal rolled damage gain a damage bonus equal to your highest characteristic score. You shrink back to your original size after 3 rounds, halving your current Stamina maximum and Stability, and losing the potion's other benefits. Objects maintain their new size permanently.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Healing Potion",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*Thick and red, this liquid tastes of sour beer.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** An ounce of costmary leaves\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** When you drink this potion as a maneuver, you regain Stamina equal to your recovery value without spending a Recovery.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Hellcharger Helm",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A steel helm is set with two curved ebony horns, a crackling plume of fire floating between them.*\n\n**Keywords:** Head, Magic\n\n**Item Prerequisite:** One broken contract, one ingot of steel\n\n**Project Source:** Texts or lore in Anjali and Caelian\n\n**Project Roll Characteristic:** Might or Reason\n\n**Project Goal:** 150\n\n**Effect:** Whenever you use the Charge main action while wearing this helmet, you gain a +5 bonus to speed until the end of your current turn. After charging, you can use the Knockback maneuver as a free maneuver, regardless of the target creature's size.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Imp's Tongue",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*The tongue of an imp has been dried and preserved. Yuck.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** One imp's tongue\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you place the imp's tongue on your own tongue, causing it to reconstitute and attach itself to your tongue. While attached, the Imp's Tongue allows you to speak any language and understand any language spoken to you. This benefit ends after 1 hour, when the tongue is absorbed into your body.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Lachomp Tooth",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A thumb-sized serrated tooth manages to scratch your flesh in some way whenever it is handled.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A leftover carcass of a lachomp meal\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45 (yields 1d3 teeth)\n\n**Effect:** As a maneuver, you attach a lachomp tooth to a weapon, allowing that weapon to supernaturally flicker in and out of reality. Your next strike that uses the weapon can tear through multiple targets in a line (for a ranged strike) or surrounding you (for a melee strike). The strike adds the following effects to the tier outcomes of the power roll:\n\n- **≤11:** You can affect one additional target with this strike.\n- **12-16:** You can affect up to three additional targets with this strike.\n- **17+:** You can affect up to seven additional targets with this strike.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Mask of the Many",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A plain white mask is lined with soft black velvet—which smells faintly of blood.*\n\n**Keywords:** Head, Magic\n\n**Item Prerequisite:** One used death shroud\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While you wear this mask, you can use a maneuver to transform into any humanoid of equivalent size that you have previously seen. The humanoid's appearance reflects the last time you saw them, including whatever they were wearing. Your clothing and gear are transformed into the figure's clothing and gear, absorbed into your body, or retain their original forms, as you determine. If the figure possessed any treasures when you last saw them, they are duplicated as mundane copies while you are transformed.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Mirror Token",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A gold-rimmed, mirror-faced coin trembles in the hand as if it were repelled by your touch.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** Three sheets of glass, sunbaked gold dust\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** While the Mirror Token is on your person and you are targeted by a ranged strike, you can use a triggered action to crush the token and ignore the strike. Half the damage you would have taken and any effects of the triggering strike are imposed on the creature making the strike.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Pocket Homunculus",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A densely interlocking sphere of clockwork gears features facets that show the countenance of the item's wielder.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A strip of starmetal coated in the blood of the item's crafter\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Reason\n\n**Project Goal:** 45\n\n**Effect:** When activated as a maneuver, this item erupts in a bright flash, you can shift 1 square without your enemies noticing your movement, and a homunculus perfectly resembling you appears in an adjacent space. The homunculus is a creature with Stamina 15, a 0 in all their characteristics, and a speed and stability equal to yours. They appear indistinguishable from you but can't use any abilities.\n\nWhile you have line of effect to your homunculus, you can use a maneuver to issue them a telepathic command. The homunculus performs the command to the best of their ability. If not commanded, the homunculus mimics your movements and speech. When you move, the homunculus moves with you, matching your pace. The homunculus crumbles to dust after 1 hour or if reduced to 0 Stamina.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Portable Cloud",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This thin glass sphere holds a tiny roiling cloud.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A cup of rainwater from a sacred fey grove, plus an optional prerequisite (see below)\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 30 or 45 (see below)\n\n**Effect:** As a maneuver, you throw this delicate glass sphere up to 5 squares, breaking it and creating a 4 cube of fog. The fog dissipates after 10 minutes or if a strong gust of wind created by a storm or magic passes through the area.\n\nEnterprising mages within various thieves' guilds have developed variations of the Portable Cloud. Each variation has a secondary item prerequisite and a project goal of 45.\n\n**Noxious Cloud:** Filled with a green or putrid yellow haze, this sphere spreads a choking, foul-smelling mist when broken. Each creature who enters the cloud for the first time in a combat round or starts their turn there takes 5 poison damage. Additionally, any creature is weakened while in the fog.\n\n**Item Prerequisite:** An ounce of undead flesh. **Thunderhead Cloud:** Small lightning bolts arc around the black cloud in this sphere, which creates a 3 cube of cloud and lightning when broken. Each creature who enters the cloud for the first time in a combat round or starts their turn there takes 5 lightning damage. Additionally, any creature is slowed while in the cloud.\n\n**Item Prerequisite:** A spool of copper wire.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Precious Collar",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This gold collar is bedazzled with semiprecious gems spelling out a cute pet name.*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** One collar worn by a royal pet **Project Source:** Texts or lore in Vaslorian **Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** Only a beastheart's companion can wear this collar. As a free maneuver, the companion can shrink to size 1T or grow back to their original size. While reduced in size, the companion gains an edge on tests made to hide, sneak, and disguise themself as an ordinary animal.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Professor Veratismo's Quaff 'n Huff Snuff",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Potion",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This tiny compact holds a colorless powder with the slightest astringent smell.*\n\n**Keywords:** Potion, Psionic\n\n**Item Prerequisite:** The roots of a just-budded nightshade\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you sprinkle a dose of this powder onto food or drink, or blow it at an adjacent creature who is grabbed, restrained, or unconscious. A creature who is exposed to blown powder (even if they hold their breath) or consumes a dose of the powder must communicate in only true statements for 1 hour. Additionally, other creatures gain an edge on Intuition and Presence tests made to convince the target to communicate, or to read the target's emotions. Any such creature has a double edge on the test if the target doesn't realize they've been affected by the snuff.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Quantum Satchel",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A woven metal drawstring seals this plain-looking leather bag, which is affixed with an opal brooch.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** One uncut opal\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** When the brooch is removed from this bag and placed in a container or room, it magically entangles that location to the bag. Any item that can be placed in the Quantum Satchel appears near to the brooch and can be recovered by reaching inside while picturing the desired object. The capacity of the satchel is dictated by the size of the container or room where the entangled brooch is. If an item is removed from the container or room containing the brooch, it can't be retrieved through the satchel.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Ruby Ring of Recall",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ring"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A dim light gleams in the heart of this ring's gem.*\n\n**Keywords:** Magic, Ring\n\n**Item Prerequisite:** A ruby retrieved from an ancient sky elf ruin\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 150\n\n**Effect:** While wearing this ring, you can pull a willing, unconscious, or dead creature within 2 squares into the ring's ruby as a maneuver. If the creature inside the ring is conscious, they can see and hear the ring's surroundings. Either you or the creature inside the ring can use a maneuver to recall the creature from the ring, causing the creature to appear in an unoccupied space within 2 squares. A creature inside the ring can't act except to exit the ring.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Snakerattle Bangle",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Arms",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This loose-fitting, scaley bangle shifts and slithers while worn. It emits a bone-chilling rattle each time it hits its user's wrist.*\n\n**Keywords:** Arms, Magic\n\n**Item Prerequisite:** The tail of a size 3 or larger rattlesnake\n\n**Project Source:** Texts or lore in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** While wearing this bangle, your melee free strikes inflict I < average frightened (EoT). The potency increases by 1 if you have an edge on the power roll.\n\n**Special:** If you are a summoner, you regain the use of your standard melee free strike while wearing this bangle.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Snapdragon",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This delicate orange blossom has a sickly-sweet smell.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** Fifty snapdragon seeds\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45 (yields 1d6 + 1 snapdragons)\n\n**Effect:** As a maneuver, you sniff a magic snapdragon blossom, causing it to whither and making your movements more forceful and explosive. The next damage-dealing ability you use deals an extra 5 damage and gains a +2 bonus to the distance of any forced movement it imposes. If the ability does not impose forced movement, you can push each creature targeted by the ability up to 2 squares.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Speaking Scarab",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Neck",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This black leather necklace is set with a golden representation of a scarab beetle.*\n\n**Keywords:** Neck, Psionic\n\n**Item Prerequisite:** Jewelry worn by a voiceless talker\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 150\n\n**Effect:** Only a beastheart's companion or an animal can wear this necklace. While wearing this necklace, the creature's Reason score is 0 unless it would otherwise be higher. The creature can speak any language they know, and another creature who knows a language can teach that language to the creature as a respite activity. When the creature speaks, their voice issues from the scarab on the necklace.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "1st Echelon",
+      "title": "Unbinder Boots",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Feet",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A pair of ornately embroidered leather boots are covered in images of broken chains.*\n\n**Keywords:** Feet, Magic\n\n**Item Prerequisite:** One battered gold chain of at least fifty links\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 150\n\n**Effect:** These boots can temporarily unbind themselves from the chains of the earth, letting you move through the air as high as 3 squares above the ground from where you started. If you end your turn while you are still airborne, you fall.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Abyssal Map Ink",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*The puddle of living ink snarls and snaps while it feeds on parchment and smooth surfaces. It spreads itself across its meal until it resembles a flat, top-down view of its immediate surroundings, wriggling and readjusting itself wherever it goes.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A vial of pitling spit, and a jar of human blood\n\n**Project Source:** Texts or lore in Tholl\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** While the ink is spread on a smooth surface or a piece of parchment paper, it turns into a size 1T or 1S map. This map grants you a double edge on tests you make using the Navigate skill. If you have the map active before the start of an encounter, you can move up to three allies (including yourself ) up to 3 squares away from the starting area.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Bastion Belt",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Waist"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This thick leather belt features a bone clasp and feels unusually heavy when handled.*\n\n**Keywords:** Magic, Waist\n\n**Item Prerequisite:** A giant's tooth\n\n**Project Source:** Texts or lore in High Kuric\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 300\n\n**Effect:** While worn, this belt grants you a +3 bonus to Stamina and a +1 bonus to Stability. This Stamina bonus adds to the Stamina bonus granted by other treasures.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Breath of Dawn",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A glass flask contains a whirl of gentle sunlight.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** The breath of a mystic sage captured at sunrise\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Intuition or Presence\n\n**Project Goal:** 90\n\n**Effect:** As a maneuver, you inhale the Breath of Dawn and are overcome with tranquility. You immediately end the frightened, slowed, and taunted conditions on yourself, and you gain a +8 bonus to Stability until the end of the encounter.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Bull Shot",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*Tiny chips of white bone float within this dark potion, which carries the scent of beef broth.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** One vial of pure bovine essence\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 90\n\n**Effect:** When you drink this potion as a maneuver, you sprout 3-foot sharpened horns from your forehead. Whenever you use the Charge main action, the target of your strike is gored upon your horns and grabbed. While grabbed this way, the creature is bleeding. You can also grab another creature with your limbs. The horns harmlessly fall off your head at the end of the encounter.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Chocolate of Immovability",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This decadent-looking treat feels strangely heavy in the hand.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A chocolate made by a gnome confectioner\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 90\n\n**Effect:** When you consume this delicious piece of candy as a maneuver, you gain 15 temporary Stamina and a +10 bonus to stability. Additionally, if you don't use your movement during your turn, any strikes you make on that turn deal an extra 5 damage, and any strikes against you take a bane until the start of your next turn. This effect and the bonus to stability lasts until the end of the encounter, after which you are sleepy. If not reduced beforehand, the temporary Stamina lasts until the end of your next respite.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Concealment Potion",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Potion",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This dark, viscous liquid tastes like burnt leaves.*\n\n**Keywords:** Potion, Psionic\n\n**Item Prerequisite:** An ounce of sap from a tree damaged by psionic fire\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 90\n\n**Effect:** When you drink this potion as a maneuver, light shifts around your body, letting you blend into the environment around you for 10 minutes. While this effect is active, you have a double edge on tests made to hide and sneak, and you can use the Hide maneuver even while you are observed.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Evilest Eye",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Neck",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A perfectly preserved eyeball hangs unnervingly from a gold chain.*\n\n**Keywords:** Neck, Psionic\n\n**Item Prerequisite:** An eyeball from a pirate captain who drowned at sea\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** As a maneuver, you target one enemy within 10 squares. You and each ally within 2 squares of the target each gain 1 surge.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Float Powder",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A glass vial holds translucent flakes that twinkle in the light.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** Several strands of hag hair\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Intuition or Presence\n\n**Project Goal:** 90 (yields 1d3 vials)\n\n**Effect:** Dousing yourself in this powder as a maneuver causes you to weightlessly float off the ground. For 1 hour, your stability is reduced to 0, and you can fly and hover. Additionally, the hag that the powder is sourced from knows exactly where and when you use it.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Grasp of the Chained Hand",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Arms",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A gauntlet of loose chains rattles, shackled to each of the user's fingers. They clatter whenever magic surges through them.*\n\n**Keywords:** Arms, Magic\n\n**Item Prerequisite:** Blood-soaked chains that restrained a demon for at least 30 days\n\n**Project Source:** Texts or lore in the Tholl\n\n**Project Roll Characteristic:** Reason or Presence\n\n**Project Goal:** 300\n\n**Effect:** While wearing this gauntlet, your ranged free strikes have the Magic keyword and if the target has P < average, they are magically chained to you until the end of their next turn. While chained, the target can't move farther away from you, and you can use a maneuver to either vertically pull the target up to 3 squares or shift yourself up to 3 squares through the air toward the target.\n\n**Special:** If you are a summoner, you regain the use of your standard ranged free strike while wearing this gauntlet.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Insightful Crown",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*Shaped of polished crystal, this shimmering circlet shifts through myriad colors in the presence of strong emotions.*\n\n**Keywords:** Head, Psionic\n\n**Item Prerequisite:** One measure of pure crystal, a jarred memory of true joy\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** While wearing the crown, you gain an edge on Intuition tests made to read the emotions and discern the honesty of other creatures. If you succeed on an Intuition test to read the emotions of another creature within 5 squares, you can ask the Director one question about something the creature knows, which the Director must answer honestly. At the Director's discretion, you might not be able to tap into the creature's deepest secrets this way.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Key of Inquiry",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A foot-long platinum key is set with three opals.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** The finger bone of a creature with telepathy, three black opals\n\n**Project Source:** Texts or lore in Ullorvic\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** As a maneuver, you touch the key to an adjacent willing, grabbed, or restrained creature and twist the key 90 degrees clockwise. That creature must answer the next three questions they are asked truthfully and fully. If twisted 90 degrees counterclockwise instead, the creature forgets the last 30 minutes they experienced. A creature affected by the key can't be affected again by any Key of Inquiry for 1 year. If the key is ever destroyed, all the memories it has erased are restored. Memories erased by the key can't be restored in any other way.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Mediator's Charm",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A fancy gold earring is set with a small ruby.*\n\n**Keywords:** Head, Psionic\n\n**Item Prerequisite:** The gold nib of a fountain pen used to sign a major treaty or compact, a ruby once worn by a devil\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Reason or Presence\n\n**Project Goal:** 300\n\n**Effect:** While you wear the Mediator's Charm, the patience of any NPC you negotiate with increases by 1 (to a maximum of 5). Additionally, at the start of a negotiation, you learn one of an NPC's motivations or pitfalls of the Director's choice.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Necklace of the Bayou",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A worn leather circlet bears a lizard-shaped pendant of rotting wood.*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** A gallon of swamp water, the limbs of four different newts\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** While you wear this necklace, you can breathe underwater, you can automatically swim at full speed while moving, and you ignore difficult terrain created by water or in marsh and similar terrain.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Purified Jelly",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Potion",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This clear, pasty substance has a bitter aroma.*\n\n**Keywords:** Potion, Psionic\n\n**Item Prerequisite:** A cup of algae from glacial water\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 90 (yields 1d3 doses)\n\n**Effect:** Consuming this potion as a maneuver causes your skin to shimmer and a set of tiny gills to appear on your neck or shoulders. For 1 hour, you can breathe in any environment, and you ignore the effects of harmful gases, vapors, and inhaled poisons.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Scannerstone",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This flat, palm-sized triangular stone is decorated with a starfield of tiny gems.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A piece of polished obsidian, seven flawless pea-sized diamonds\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** When held against a wall or other solid surface 1 square thick or less, the Scannerstone creates an image floating in the air beside it that shows a rough miniature approximation of the space on the other side of the surface. The image displays floors, walls, and other barriers but doesn't show other objects. It shows representations of any moving creatures on the other side, but not creatures who are still.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Scroll of Resurrection",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Scroll"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This scroll is marked by sigils of power, death, and life.*\n\n**Keywords:** Magic, Scroll\n\n**Item Prerequisite:** A sheet of paper infused with the dust of a painite\n\n**Project Source:** Texts or lore in the First Language\n\n**Project Roll Characteristic:** Intuition or Presence\n\n**Project Goal:** 90\n\n**Effect:** As a respite activity, you repeatedly chant the contents of this scroll over the remains of a creature who has been dead for less than 1 year. The creature's soul must be willing to return to life for the scroll to work. If they are not willing, you instinctively understand that as you start the respite activity and can cease it immediately. The scroll is not consumed, and you can undertake a new respite activity.\n\nA creature with a willing soul returns to life at the end of the respite with full Stamina and half their Recoveries. You regain only half your Recoveries at the end of the respite, and the scroll is consumed.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Stop-'n-Go Coin",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This small, featureless coin is solid green on one side and solid red on the other.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A coin minted during an earthquake\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** As a maneuver, you toss the coin in the air and let it fall to the ground in front of you. Roll a d3 to determine the coin's effect, depending on which face shows when it lands:\n\n- **1-Red:** The area within 2 squares of you is difficult terrain for enemies until the end of your next turn.\n- **2-Green:** You and each ally who starts their turn within 2 squares of you gains a +1 bonus to speed until the end of your next turn.\n- **3-Spinning Coin:** Both the red and green effects occur while the coin continuously spins.\n\nThe coin must be picked up before it can be used again. If any creature picks up the coin, its effects immediately end.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Telemagnet",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A short iron wand shaped of interlocking segments leaks greasy black oil from its joints.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A shard of prismacore, an ounce of ferrous metal\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 90\n\n**Effect:** As a maneuver, you snap this wand in half, letting you vertically pull one object or creature of size 3 or less a number of squares based on that target's size:\n\n- **Size 1L or smaller:** vertical pull 6\n- **Size 2:** vertical pull 3\n- **Size 3:** vertical pull 1\n\nIf you pull a size 1T object adjacent to you, you can catch it. This treasure can affect any target within line of effect.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Thunder Chariot",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A porcelain cart with golden filigree and wheels that crackle with electricity.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** Twenty lightning bolts frozen in time\n\n**Project Source:** Texts or lore in the First Language\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 300\n\n**Effect:** The thunder chariot can be used as a size 2 mount. Its speed is equal to its rider's speed + 3.\n\nWhile riding in the thunder chariot, you have lightning damage immunity 5. An ally can use their maneuver while adjacent to you to move up to their speed, pulling you along.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "2nd Echelon",
+      "title": "Vial of Ethereal Attack",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*Clear liquid seems to constantly churn within an obsidian vial, even when at rest.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A signed agreement with a ghost, a large obsidian disk\n\n**Project Source:** Texts or lore in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 90\n\n**Effect:** As a maneuver, you throw this vial up to 10 squares, destroying the vial and creating a 2-cube ethereal vortex centered on the spot where it lands. The vortex dissipates at the end of the encounter or when you dismiss it (no action required). Any creature who enters the vortex for the first time in a combat round or starts their turn there takes 10 psychic damage. At the start of each of your turns, you can move the vortex up to 5 squares (no action required).",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "2nd Echelon",
+      "title": "Werewolf Tooth Pendant",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 2,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*The blood encrusting this tooth can never be washed off.*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** An incisor from a werewolf\n\n**Project Source:** Sagas in High Kuric\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 300\n\n**Effect:** You must be a beastheart to wear this necklace. While wearing this necklace, you can use a free maneuver and spend 1 ferocity during combat to shapeshift into a hybrid form that grants you your companion's physical characteristics. Your hybrid form lasts until the end of the encounter or you revert to your true form as a free maneuver. While in hybrid form, you can use abilities with the Companion keyword, your speed increases to your companion's speed (if it is higher), and you gain your companion's movement types and damage immunities.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Anamorphic Larva",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A cloudy glass vial holds a writhing monstrous grub.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A grub steeped in voiceless talker bile\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 180\n\n**Effect:** When you release the larva as a maneuver, it feeds on psychic energy to grow exponentially, creating a 10 wall of larval flesh adjacent to you. The wall can't be created to fill any square occupied by a creature with stability 1 or higher. Each other creature in the wall when it is created is pushed to the nearest unoccupied space.\n\nAt the start of each of your turns, each creature adjacent to the wall takes psychic damage equal to three times their Intuition score, and you can add 1 square to the wall for each creature who takes this damage. If no creature takes damage at the start of your turn, the larva dies and the wall disappears.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Bandana of Invisibility",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Neck",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*Although you see nothing before you, your hands can discern an invisible scrap of cloth.*\n\n**Keywords:** Neck, Psionic \n\n**Item Prerequisite:** Lightbender fur **Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 450\n\n**Effect:** Only a beastheart's companion or an animal can wear this bandanna. While wearing this bandanna, the creature is invisible. When the creature uses an ability that deals damage, they become visible until the start of their next turn.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Bottled Paradox",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*Liquid constantly swirls within a cut glass bottle that is ice cold to the touch.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** A month's lifespan from the creator or another willing creature, ground sapphire\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 180\n\n**Effect:** As a maneuver, you can drink this potion or throw it up to 10 squares. If you drink it, you choose a test you made in the last minute, then reroll that test repeatedly until the outcome changes. If the potion is thrown, it creates a 3-cube area of shimmering magic. Any event that took place in that area in the previous minute changes at the discretion of the Director, who has full freedom to decide what happens. The energy then dissipates.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Bracers of Strife",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Arms",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*Each of these metallic blue bracers is oversized.*\n\n**Keywords:** Arms, Magic\n\n**Item Prerequisite:** The severed hand of a giant\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While you wear them in combat, these bracers magically double the size of your hands and any melee weapons you wield, automatically compensating for the extra weight. You gain a +2 damage bonus for any weapon ability that deals rolled damage, and a +1 bonus to the distance you push any target with any weapon ability. This damage bonus adds to the damage bonus granted by other treasures.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Cross of the Scorned Puppeteer",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This shiny black marionette cross reveals a masked figure standing in its reflection where its wielder should be.*\n\n**Keywords:** Magic, Psionic\n\n**Item Prerequisite:** A spool of silk, a plank of stage wood, and the soul of a famous performer\n\n**Project Source:** A record of a soulbinder ritual in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While holding the cross, it emits faint strings made of light that you can control with your mind.\n\nWhenever an enemy minion is reduced to 0 Stamina within 5 squares of you, you can use a free triggered action to attach a string of light to their corpse and command an illusory double of them until the end of the encounter. The minion is organized into the cross's squad of minions with the same name under your command (up to a maximum of six minions). On each of your turns, you can direct the squad to move and use a main action while they're within 5 squares of you.\n\nYou can also pull the strings of your allies to keep them out of harm's way. Whenever an ally takes damage within 5 squares of you, you can use a triggered action to vertically pull them 5 squares (ignoring stability) and halve the damage.\n\n**Special:** If you are a summoner holding the cross, you can organize the minions gained with the cross into one of your class's squads instead.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Crystallized Essence",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A storm rages at the center of this color-shifting shard of rock.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** The remains of an elemental\n\n**Project Source:** Records in Rhorvic\n\n**Special:** The treasure must be crafted within a cave in Quintessence\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While holding crystallized essence, the distance of your ranged magic abilities increases by 5. Any creatures you create or summon using magic have their Stamina increased by one-third of their Stamina maximum.\n\nAdditionally, you can shatter and destroy the crystallized essence as a maneuver to immediately give yourself 5 essence.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "G'Allios Visiting Card",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A card bearing the Eighth City Advocacy Services crest smells faintly of smoke and spices.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** One vial of archdevil's blood, an expired contract\n\n**Project Source:** Texts or lore in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 180\n\n**Effect:** Whenever you would take damage, you can use a triggered action to tear the card and summon a devil. You avoid the damage and any accompanying effects, and the devil redirects the triggering effect to a target of their choice anywhere on the same manifold. You are treated to a clear vision of whoever suffers the damage. The devil then disappears.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Mask of Oversight",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This angular electrum mask is set with an excess of eye holes and a horrifying maw.*\n\n**Keywords:** Head, Magic\n\n**Item Prerequisite:** An overmind egg, the skin of any shapeshifter\n\n**Project Source:** Texts or lore in the First Language\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While wearing this grotesque mask, you can use a maneuver to cause your eyes to erupt from their sockets and multiply until six eyes orbit your head. This grants you a 360-degree arc of vision and prevents you from being surprised. Additionally, you have a double edge on tests made to discover hidden creatures, items, or mechanisms, but you have a double bane on Presence tests that don't use the Intimidate skill. As a maneuver, you can return your eyes to your head and make the additional eyes disappear.\n\nWhile the eyes circle your head, you can use a maneuver to launch up to three of the eyes at one creature within 10 squares. Each eye you launch deals 5 damage to the target before it is destroyed. You can't reduce the number of eyes to fewer than two in this way. If you reduce the number of eyes to two, those eyes return to your head, and you can't use the mask again until you earn 1 or more Victories.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Mirage Band",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Head",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A sable blue circlet shimmers with finely woven threads of sparkling white.*\n\n**Keywords:** Head, Psionic\n\n**Item Prerequisite:** A spool of mindspider silk, an ingot of white gold\n\n**Project Source:** Texts or lore in Higaran\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While wearing the Mirage Band, you automatically perceive illusions for what they are, you can see invisible creatures, and supernatural effects can't conceal creatures and objects from you.\n\nAdditionally, you have the following ability.\n\n> ###### Hallucination Field\n>\n> *A blanket of illusion twists around you and your allies, making you seem as if you belong wherever you are.*\n>\n> | **Psionic, Ranged** |             **Maneuver** |\n> |---------------------|-------------------------:|\n> | **📏 Ranged 10**    | **🎯 Self and any ally** |\n>\n> **Effect:** Each target is covered by an illusion causing them to appear exactly as any creature (humanoid, animal, undead, and so forth) an observer most expects to see. The illusion ends for all targets if any creature under its effect harms or physically interacts with any creature not affected by the illusion, if you use this ability again, or if you choose to end the effect (no action required). The illusion also ends for any affected ally who moves more than the distance of this ability away from you.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Nullfield Resonator Ring",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Ring"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This simple band of copper vibrates slightly when handled.*\n\n**Keywords:** Psionic, Ring\n\n**Item Prerequisite:** A wafer of gallium arsenide\n\n**Project Source:** Texts or lore in Mindspeech\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** You must be a null to wear this ring. While you do so, the area of your Null Field ability increases by 1.\n\nAdditionally, you have the following ability.\n\n> ###### Nullring Strike\n>\n> *Your punch delivers a devastating burst of psionic energy.*\n>\n> | **Melee, Psionic**, **Strike, Weapon** |               **Main action** |\n> |----------------------------------------|------------------------------:|\n> | **📏 Melee 1**                         | **🎯 One creature or object** |\n>\n> **Power Roll + Might or Agility:**\n>\n> - **≤11:** 3 psychic damage\n> - **12-16:** 5 psychic damage; I < AVERAGE, slowed (save ends)\n> - **17+:** 8 psychic damage; I < STRONG, slowed (save ends)\n>\n> **Effect:** While slowed in this way, the target takes a bane on magic or psionic abilities.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Personal Effigy",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This tiny humanoid effigy appears unnervingly lifelike and is always warm to the touch.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A brief period of contact with the creature the effigy is tied to\n\n**Project Source:** Texts or lore in Khemharic\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 120\n\n**Effect:** The Personal Effigy is crafted to depict a specific humanoid creature it is tied to, and activates only for the first minute after the creature dies. While you are within 5 squares of the remains of the creature the effigy is tied to, you can use a maneuver to manually light and burn the effigy and bring the creature back to life. The creature returns to life with Stamina equal to their winded value and 10 temporary Stamina that lasts until the end of their next respite. If the creature has been dead for more than 1 minute, they remain dead and the effigy dissolves into dust.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Shifting Ring",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Ring"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This silvery metal ring seems to momentarily vanish when observed from certain angles.*\n\n**Keywords:** Psionic, Ring\n\n**Item Prerequisite:** One-third of a pound of diamond dust, one nugget of pure silver\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 450\n\n**Effect:** Once per turn, you can use a maneuver to teleport up to 3 squares. Additionally, when targeted by any other effect that causes you to teleport, you can teleport up to 3 additional squares.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Stygian Liquor",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This muddy brown whiskey tastes of peat and death.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** An ounce of scrapings from a coven's used cauldron\n\n**Project Source:** Texts in Anjali\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 180\n\n**Effect:** When you drink this potion as a maneuver, you gain a tenacious will to cling to life for 24 hours. If you are dying during this time, you don't die until you reach the negative of your Stamina maximum rather than your winded value. Additionally, while you are dying, you gain on edge on power rolls and you take half the damage dealt by the bleeding condition. Once the potion's magic is triggered, it ends when you are no longer dying.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Timesplitter",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This spiked crystal makes a beautiful ringing sound when first touched.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A time crystal\n\n**Project Source:** Texts or lore in Voll\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 180\n\n**Effect:** As a maneuver, you make a ranged free strike using the Timesplitter, which shatters upon impact. The strike deals an extra 1d6 psychic damage and adds the following effects to the tier outcomes of the power roll:\n\n- **≤11:** The target and each creature within 3 squares of them a slowed (save ends).\n- **12-16:** The target and each creature within 5 squares of them is slowed (save ends).\n- **17+:** The target and each creature within 8 squares of them is slowed (save ends).",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "3rd Echelon",
+      "title": "Warbanner of Pride",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A large banner billows from this tall flagpole. Its heraldry depicts a three-headed lion covered in wounds but still standing.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A king's cape and a solid gold flagpole\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**Effect:** While holding the banner, you have a +1 bonus to saving throws and resisting potencies.\n\nAt the end of each of your turns, each ally within 10 squares of you can make a saving throw against one effect they are suffering that is ended by a saving throw.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Ward Token",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This smoothly polished quartz stone feels strangely warm to the touch.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** A small quartz\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 180\n\n**Effect:** As a maneuver, you toss this stone above you and it shatters, showering you in dust. Until the end of the encounter, any enemy ability that targets you has a double bane.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "3rd Echelon",
+      "title": "Wellness Tonic",
+      "level": 3,
+      "cost": "",
+      "tags": [
+        "Potion",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 3,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This thick purple liquid has a bitter scent that lingers.*\n\n**Keywords:** Potion, Psionic\n\n**Item Prerequisite:** An ounce of troll's blood, raw honey\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 180\n\n**Effect:** When you drink this tonic as a maneuver, you feel a surge of physical and spiritual immunity. You can immediately end up to three conditions or effects affecting you. Additionally, until the start of your next turn, you can ignore any effect that would last until the end of your next turn or be ended by a saving throw.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "4th Echelon",
+      "title": "Battle Wings",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Neck"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*These gently undulating wings affix themselves to a creature's shoulders.*\n\n**Keywords:** Magic, Neck\n\n**Item Prerequisite:** A creature's feather given as a gift by the creature\n\n**Project Source:** Texts or lore in Khelt and Yllric **Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 600\n\n**Effect:** Only a beastheart's companion or an animal can wear this item. While wearing it, the creature grows feathered wings if they don't already have wings and can fly. If the creature can already fly, they gain a +3 bonus to their speed while flying.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "4th Echelon",
+      "title": "Breath of Creation",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*A glass flask holds a roiling storm of astral plasma.*\n\n**Keywords:** Psionic\n\n**Item Prerequisite:** The captured breath of a god, an ounce of condensed dreams\n\n**Project Source:** Texts or lore in the First Language\n\n**Project Roll Characteristic:** Intuition or Presence\n\n**Project Goal:** 360\n\n**Effect:** When you inhale the Breath of Creation as a maneuver, you are imbued with cosmic power. You earn 1 Renown, and you create a size 2 portal to a new demiplane in an adjacent square. The demiplane is a 20-cube area whose form and mundane features are chosen by you. The portal appears only to you and creatures you designate, and only you and those creatures can enter the demiplane. When a creature moves into the portal, they emerge from a corresponding portal inside the demiplane, and vice versa. Objects created within the demiplane turn to dust if removed from it.\n\nEach time you use another Breath of Creation, you can create a new demiplane or expand a demiplane you have already created or visited. The size of an expanded demiplane increases by 20, and you create a second portal to the demiplane with a corresponding portal inside.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "4th Echelon",
+      "title": "Elixir of Saint Elspeth",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This thick red liquid smells of cinnamon.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** An ounce of the blood of Saint Elspeth\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Presence\n\n**Project Goal:** 360\n\n**Effect:** When you pour the elixir onto your forehead as a maneuver, it vanishes and you protect yourself against effects that might harm your body, mind, or soul. For a number of rounds equal to your current Victories, any enemy ability targeting you automatically obtains a tier 1 outcome against you. Additionally, the ability can only deal damage to you, letting you ignore its other effects.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "4th Echelon",
+      "title": "Gravekeeper's Lantern",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This ancient wooden lantern is inscribed with eldritch runes and stained with dark blood.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** The powdered jawbone of a powerful spellcaster, wood from a tree marking multiple graves\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 600\n\n**Effect:** The Gravekeeper's Lantern can temporarily trap a nonhostile spirit of the dead—either an incorporeal undead or the wandering spirit of a creature who died within the last 30 days—allowing you to interrogate them. Trapping a spirit requires you to be within 10 squares of them and succeed on a hard Intuition test as a main action. Once a spirit is trapped, you make a Presence test to coax them into answering your questions:\n\n- **≤11:** You can ask two questions of the spirit, one of which they must answer fully and honestly.\n- **12-16:** You can ask three questions, two of which the spirit must answer fully and honestly.\n- **17+:** You can ask five questions, all of which the spirit must answer fully and honestly.\n\nA trapped spirit remains in the lantern for 10 minutes. They remember being trapped by you, and might become hostile thereafter.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "4th Echelon",
+      "title": "Hagbasket",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This throne woven from wood, hair, and metal floats several feet above the ground. The gentle humming it makes while it soars sounds reminiscent of a hag's cackle.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A mundane broom, a hag's hut, and a hag's kiss\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 600\n\n**Effect:** The hagbasket can be used as a size 2 mount. Its speed is equal to its rider's speed, and it can fly and hover.\n\nWhile riding in the hagbasket, power rolls made against you have a double edge. However, you can use a free triggered action when a power roll made against you gets a tier 3 result to halve the damage.\n\n**Special:** If you are a summoner riding in the hagbasket, you can use a maneuver to enable a willing ally within your Summoner's Range to use Minion Bridge using your minions.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "4th Echelon",
+      "title": "Page From the Infinite Library: Solaris",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This page is covered with writing and diagrams detailing the release of limitless energy—and the dangers of that process.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** One vial of sacred ink, blessed parchment\n\n**Project Source:** Reference materials in the First Language from the\n\nInfinite Library detailing incomplete instructions for building a sun\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 360\n\n**Effect:** As a maneuver, you spend 1 Heroic Resource to destroy this page and create a 4-cube area within 20 squares. The area is filled with the energy of a tiny sun that lasts until the end of the encounter. Any creature who enters the area for the first time in a combat round or starts their turn there takes 20 fire damage and is dazed until the end of their turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "4th Echelon",
+      "title": "Psi Blade",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Arms",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*This wide metal bracer is set with a glowing gemstone.*\n\n**Keywords:** Arms, Psionic\n\n**Item Prerequisite:** Steel alloy, one fine-cut topaz\n\n**Project Source:** Texts or lore in Mindspeech\n\n**Project Roll Characteristic:** Agility or Presence\n\n**Project Goal:** 600\n\n**Effect:** While wearing this metallic band, you can use a maneuver to project a glowing blade of rippling psychic energy that extends parallel to your arm. While the blade is active, you can use a maneuver once per turn to make a melee weapon free strike that deals an extra 3 psychic damage.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "4th Echelon",
+      "title": "Restorative of the Bright Court",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*An ornately decorated golden vial smells of summer rain and subtle zesty fruits.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A year's lifespan from the creator or another willing creature, the laughter of a young hero\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Reason or Presence\n\n**Project Goal:** 360\n\n**Effect:** When opened as a maneuver, this vial bursts into a storm of multicolored lights. You and each ally within 5 squares of you regain 1d6 Recoveries. However, any mortal using this treasure draws the interest of a powerful fey noble.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "4th Echelon",
+      "title": "Warbanner of Wrath",
+      "level": 4,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": 4,
+        "treasure_kind": "Trinket"
+      },
+      "body_md": "*A large banner billows from this tall flagpole. Its heraldry depicts a dragon breathing fire with outstretched wings covered in holes and tears.*\n\n**Keywords:** Magic\n\n**Item Prerequisite:** A king's deathbed veil and a solid brass flagpole\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 600\n\n**Effect:** You can choose to regain 1 Recovery at the end of every combat encounter while holding the banner.\n\nOnce per turn when you or an ally within 10 squares of you makes a melee strike, the strike can deal extra damage based on the number of Recoveries the striker has left. The strike deals +1 damage if the striker has more than half their Recoveries remaining, +2 damage if the striker has half or fewer but still at least one of their Recoveries remaining, and +5 damage if the striker has no Recoveries.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Adaptive Second Skin of Toxins",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This suit is shaped of tough leather and set with thousands of tiny barbs on the inside, all thankfully pain-free to the touch.*\n\n**Keywords:** Light Armor, Magic\n\n**Item Prerequisite:** Five rabid honey badger pelts, the quills of a hedgehog\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina, and you have immunity to acid and poison damage equal to your highest characteristic score.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, whenever an adjacent creature deals damage to you, they take 3 acid or poison damage (your choice).\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and an adjacent creature who deals damage to you takes 6 acid or poison damage. Additionally, you can use a maneuver to transmute a 2-cube area of liquid or gas adjacent to you into liquid acid or poison gas until the start of your next turn. Any creature who enters the area for the first time in a combat round or starts their turn there takes 6 acid or poison damage, as appropriate.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Cavalry Armor",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*Wearing this absurdly heavy plate armor makes it almost impossible to move—and once you get into motion, it's equally hard to stop.*\n\n**Keywords:** Heavy Armor, Magic\n\n**Item Prerequisite:** Melted-down dragon knight armor **Project Source:** Texts or lore in Vaslorian and Vastariax\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina and a +1 bonus to stability. The first time on a turn that you or your companion would move into a creature's space, whoever is moving can push that creature 1 square before continuing their movement. This forced movement ignores stability if the creature's stability is lower than the pusher's stability.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, and its bonus to stability increases to +2. Additionally, when a creature is force moved into you or your companion, whoever was collided with takes no damage.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and its bonus to stability increases to +3. When you or your companion pushes a creature using this armor's feature, the creature takes damage equal to twice the pusher's Might score and is knocked prone.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Chain of the Sea and Sky",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This set of heavy chain mail is created to allow free movement in extreme environments without sacrificing protection.*\n\n**Keywords:** Heavy Armor, Magic\n\n**Item Prerequisite:** A set of wings from a flying carp, a set of chain mail rusted by seawater\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina, you can automatically swim at full speed while moving, and you can breathe underwater for up to 1 hour. Returning to the surface to breathe air again for any length of time reset's the armor's water-breathing benefit.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, and you have cold immunity 5. Additionally, whenever you fall, you can extend your arms (no action required) to unfurl a thick membrane between your arms and your body, slowing your fall and allowing you to glide. While gliding this way, you move downward at 1 square per round, and you can glide up to 6 squares horizontally as a free maneuver once during each of your turns.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and you have cold immunity 10. Additionally, whenever your feet are not touching the ground (including floating in water or being in midair), you gain an edge on ability rolls, and any ability takes a bane when targeting you.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Grand Scarab",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Medium Armor"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*The blue-purple carapace and wings of a gigantic scarab beetle have been formed into an ornate breastplate.*\n\n**Keywords:** Magic, Medium Armor\n\n**Item Prerequisite:** A giant scarab beetle carapace\n\n**Project Source:** Texts or lore in Phaedran\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina and you can fly. If you don't end your turn on the ground, you fall.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, you no longer need to end your turn on the ground to avoid falling.\n\n**9th Level:** The armor's bonus to Stamina increases to +21. Additionally, if you fly any distance before making a strike, that strike gains an edge.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "King's Roar",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Shield"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*A sunmetal kite shield bears the face of a lion on its front, its mouth opening wider over the course of battle.*\n\n**Keywords:** Magic, Shield\n\n**Item Prerequisite:** A ballad of heroism, two ingots of sunmetal\n\n**Project Source:** Songs in High Rhyvian\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 450\n\n**1st Level:** While you wield or carry this shield, you gain a +3 bonus to Stamina. This Stamina bonus adds to the Stamina bonus granted by other treasures. Additionally, you can use a maneuver to make the shield's lion face roar, choosing one adjacent creature or object and pushing that target up to 3 squares.\n\n**5th Level:** The shield's bonus to Stamina increases to +6. When you cause the shield to roar, you target one creature or object within 3 squares and push that target up to 4 squares.\n\n**9th Level:** The shield's bonus to Stamina increases to +9. When you cause the shield to roar, you target one creature or object within 6 squares, you push that target up to 5 squares, and the target is slowed until the end of their next turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Kuran'zoi Prismscale",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Medium Armor",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*Each scale of this iridescent armor shimmers with the faint image of a frozen moment of time.*\n\n**Keywords:** Medium Armor, Psionic\n\n**Item Prerequisite:** The eyes of a time raider who died valiantly in battle\n\n**Project Source:** Texts or lore in Voll\n\n**Project Roll Characteristic:** Intuition or Presence\n\n**Project Goal:** 450\n\n**1st Level:** You gain a +6 bonus to Stamina while you wear this armor. Additionally, whenever a creature within 5 squares deals damage to you, you can use a triggered action to capture a moment of time in the armor, making that creature slowed until the end of their next turn.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, when you capture a moment of time in the armor, the triggering creature also takes corruption damage equal to twice your highest characteristic score.\n\n**9th Level:** The armor's bonus to Stamina increases to +21. Additionally, whenever you capture a moment of time in the armor, you can immediately release it to gain a +3 bonus to speed that lasts until the end of your next turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Pack Harness",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*While wearing these worn leather bands, your companion appears as not a single creature, but a hunting pack.* \n\n**Keywords:** Light Armor, Magic\n\n**Item Prerequisite:** A leash from an archfey's hunting pack\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina. You can spend 10 minutes to activate this armor's power, causing two illusory copies of your companion to appear in their space and move with them. Whenever your companion takes damage from an ability that deals rolled damage while visible, you can banish one copy to decrease the power roll outcome by one tier (to a minimum of tier 1). When you activate this armor's power again, any old copies vanish.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, and whenever you activate this armor's power, your companion gains three illusory copies.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and whenever you activate this armor's power, your companion gains four illusory copies. Additionally, while you share your companion's space, you take on the appearance of one of the pack. When you take damage from an ability that deals rolled damage while in your companion's space, you can banish one copy to decrease the power roll outcome by one tier (to a minimum of tier 1).",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Paper Trappings",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This delicate robe is made from thousands of pages torn from books, intricately folded together without a single thread to bind them.*\n\n**Keywords:** Light Armor, Magic\n\n**Item Prerequisite:** Ten pages from each of a hundred different books\n\n**Project Source:** Texts or lore in Anjali\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina. Additionally, you can use a main action to fold in on yourself until you and your gear are paper thin. This effect lasts for 1 minute, letting you easily slip through any opening that is 1 inch wide or more. When you return to your three-dimensional form, you are dazed for 1 minute. If you return to your true form while in a space that is too small for you, you are violently expelled into the nearest open space of your choice and take 3d6 damage.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, and when you return to your true form, you are dazed only until the end of your next turn. Additionally, while you are paper thin, you can use a maneuver to wrap yourself around an adjacent target who is the same size or smaller than you, automatically grabbing them.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and you are no longer dazed when you return to your true form. Additionally, while you have a target grabbed when you are paper thin, you can use a maneuver to constrict the target, dealing 10 damage to them. A creature damaged this way takes a bane when using the Escape Grab maneuver against you and when making strikes against you.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Rampant Shield",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Shield"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This battered shield bears a magically animated painting of a lion rampant.*\n\n**Keywords:** Magic, Shield\n\n**Item Prerequisite:** Strands from the manes of nine lions\n\n**Project Source:** Texts or lore in Vaslorian **Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wield or carry this shield. You gain a +3 bonus to Stamina and the painting on the shield changes to resemble your companion. Additionally, your companion can see as if they were in your space as well as their own, and whenever your companion uses an ability, they can do so as if they were in either your space or their own.\n\n**5th Level:** The shield's bonus to Stamina increases to +6. Additionally, your companion can use 2 squares of movement to teleport from their current location and leap out of the shield, landing in a space adjacent to you.\n\n**9th Level:** The shield's bonus to Stamina increases to +9. Additionally, the shield can make opportunity attacks as if it was your companion.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Shrouded Memory",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Armor",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This midnight-dark leather coat is embossed with fractal patterns that appear different each time they are observed.*\n\n**Keywords:** Light Armor, Psionic\n\n**Item Prerequisite:** The will of a deceased person with no heirs\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Agility or Presence\n\n**Project Goal:** 450\n\n**1st Level:** You gain a +6 bonus to Stamina while you wear this armor. Additionally, you gain an edge on tests made to lie about or conceal your identity.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, whenever you take damage, you can use a triggered action to teleport up to 5 squares. If you do, you create an illusion of you dying in your previous space, which fades at the end of your next turn.\n\n**9th Level:** The armor's bonus to Stamina increases to +21. Whenever you use the armor's triggered action to teleport, you can teleport up to a number of squares equal to the damage taken (minimum 5 squares). Additionally, if a creature dealt you the triggering damage, you become invisible to that creature until the end of your next turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Spiny Turtle",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Armor",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This heavy mechanized plate armor of gnomish make is designed to create its own cover on the battlefield.*\n\n**Keywords:** Heavy Armor, Magic\n\n**Item Prerequisite:** Ten steel gears from an ancient construct\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina. Additionally, you can use a main action to expand the armor on your back to create a 4 wall of metal behind you. The wall is an object that retracts if you move, or if it takes 15 damage. It then requires a main action to recalibrate before it can be deployed again.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, and the damage the wall can take before retracting increases to 25. Additionally, while the wall is expanded, spikes extrude from it, and any creature who deals damage to the wall while adjacent to it takes 3 damage.\n\n**9th Level:** The armor's bonus to Stamina increases to +21. Additionally, spikes cover the armor, and any adjacent creature who deals damage to you takes 6 damage.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Star-Hunter",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Armor",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*Shimmering light flows like liquid along this suit of crystalline armor.*\n\n**Keywords:** Heavy Armor, Psionic\n\n**Item Prerequisite:** A large vessel of astral ice, a pint of supercooled mercury\n\n**Project Source:** Texts or lore in Voll\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this armor, you gain a +6 bonus to Stamina, but any magic ability gains an edge when targeting you. Additionally, you instinctively know the location of any creature with concealment within 2 squares. You can also turn invisible as a maneuver. Your invisibility ends if you take damage or use an ability, or at the end of your next turn.\n\n**5th Level:** The armor's bonus to Stamina increases to +12, you instinctively know the location of any creature with concealment within 5 squares, and your invisibility no longer ends at the end of your next turn. Additionally, you have psychic immunity 5.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and you instinctively know the location of any creature with concealment within 10 squares. Your invisibility no longer ends when you use an ability, and you have psychic immunity 10.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Telekinetic Bulwark",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Shield"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*An unseen force seems to draw this steel shield toward nearby creatures.* \n\n**Keywords:** Psionic, Shield\n\n**Item Prerequisite:** Three ingots of steel, six crystals that resonate with psionic power\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield or carry this shield, you gain a +2 bonus to Stamina. This Stamina bonus adds to the Stamina bonus granted by other treasures. Additionally, once per turn when an adjacent enemy uses an ability, you can use a free triggered action to use the Grab maneuver against that enemy. You can have any number of enemies grabbed in this way.\n\n**5th Level:** The shield's bonus to Stamina increases to +5, and you can use the shield's free triggered action against any enemy within 10 squares who uses an ability. Additionally, any enemy who uses the Escape Grab maneuver while grabbed this way takes a bane on the test.\n\n**9th Level:** The shield's bonus to Stamina increases to +9. Additionally, you can use a maneuver to pull any number of targets the shield has grabbed up to 5 squares.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Thorn Dragonscale",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Medium Armor"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This armor, fashioned from the barbed scales of a thorn dragon, still pulses with the echo of the dragon's heartbeat.*\n\n**Keywords:** Magic, Medium Armor\n\n**Item Prerequisite:** The scales of a slain thorn dragon **Project Source:** Texts or lore in the First Language **Project Roll Characteristic:** Agility or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina, and when a creature starts their turn either grabbed by or grabbing you or your companion, they are bleeding until the end of their next turn.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, you or your companion can use a maneuver to latch onto a creature or object of size 1L or smaller within 3 squares with thorned vines, pulling the target 3 squares.\n\n**9th Level:** The armor's bonus to Stamina increases to +21, and whenever you or your companion pulls a creature with thorned vines using the armor, the target also takes 5 damage and is grabbed by whoever force moved them.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Artifact",
+      "category": "Artifact",
+      "title": "Blade of a Thousand Years",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic; Light Weapon",
+        "Medium Weapon",
+        "or Heavy Weapon"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Artifact"
+      },
+      "body_md": "*This fabled sword features a hilt made of glittering starlight, out of which its gleaming metal blade extends.*\n\n**Keywords:** Magic; Light Weapon, Medium Weapon, or Heavy Weapon\n\nWhether drawn from a stone, gifted by a lake spirit, forged by a god, or used to kill one, there is a sword that exists outside of time and space. It is always where it needs to be precisely when it needs to be there then is gone in a flash when the need for it has waned. The sword is depicted in art, song, and story across many living cultures—and even more frequently among cultures long buried, often after proving the deciding factor in a battle. It's been wielded by numerous heroes of legend, and even more who have slipped into the forgotten shadows of history.\n\nThough its size and make are often debated, the sword is consistently described as having a crossguard made from pure starlight. When wielded, a brilliant metal blade springs forth from that hilt, suiting the holder's taste in weapons. Those who touch the blade are filled with the vigor and power of the heroes who have held it before.\n\n**Suited for Victory:** This sword takes on the size, shape, and make that the wielder wills into it. It can be a light, medium, or heavy weapon, and you can change its weapon type and appearance as a free maneuver. Any weapon ability that deals rolled damage using the Blade of a Thousand Years gains a +5 damage bonus, and that ability always deals holy damage. Any creature with weakness to holy damage who takes damage from this weapon is also frightened and weakened until the end of their next turn.\n\n**Rally the Righteous:** This blade fills all around it with hope and courage. Each ally within 1 mile of the weapon gains an edge on weapon abilities and magic abilities, and has damage immunity 5. Additionally, each such creature's Stamina maximum increases by 15 and they gain a +15 bonus to Stamina when this ability first affects them.\n\n**Turn the Tide:** Each enemy minion within 1 mile of the sword is dazed. Any enemy leader or solo creature in that area takes a bane on ability rolls.\n\n**Victory's Assurance:** This weapon always appears on the eve before what will later come to be known as a historic battle. It disappears after 24 hours or when the battle is won, whichever comes first. By taking the blade, the wielder unwittingly enters into a pact with the weapon. If they don't secure victory against monumental odds or some great foe by the time the sword disappears, they are pulled into the sword, preventing any chance of resurrection, and forever dooming them to lend their strength to the heroes of other ages.\n\n**Soul of the Martyr:** If the wielder dies while holding this blade, their soul is drawn into the starlight hilt, where it remains for the rest of time to prevent any chance of resurrection. The sword disappears, but the lingering feeling of hope that spreads from it remains. For the next hour, the effects of Rally the Righteous increase to provide a double edge on weapon abilities and magic abilities, damage immunity 10, an increase to Stamina maximum of 30, and a bonus to Stamina of +30.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Artifact",
+      "category": "Artifact",
+      "title": "Encepter",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Artifact"
+      },
+      "body_md": "*A bejeweled scepter with a spiraling porcelain handle balances an orb of light above its crown.*\n\n**Keywords:** Magic\n\nThis scepter waits high in the sky, resting within an endlessly raging cyclone. It waits for the one who will unify all people under its light. It awaits its champion.\n\nThe Encepter is said to have first manifested in a young world doomed to apocalypse—unless every last inhabitant of that world could stand together. The scepter is said to impose either dominion or obliteration over any threat its light is drawn around. Today, it is most commonly known as a bad omen, and should the Encepter reveal itself, folk know that the world teeters on the brink of destruction. Whether any of the stories are true, few can say, for the only living eyes that have witnessed the Encepter belong to dragons deep in slumber.\n\n**Shining Presence:** The one who wields the Encepter is always cast in a brilliant glow. Any power roll made by the wielder that uses Presence automatically achieves a tier 3 outcome, though the wielder can still roll in an attempt to score a critical success or critical hit.\n\n**Champion's Lasso:** As a free maneuver, the wielder of the scepter can trigger a glowing line of light that traces their path as they move, or can dismiss the glowing line. If the wielder crosses over this line, each creature and object of the wielder's choice enclosed inside the line and within 2 squares above and below it are considered lassoed by the Encepter. Creatures remain lassoed until the lasso is released or until a new line is drawn.\n\n**Dominion:** Each creature lassoed by the Encepter is restrained and can't teleport. A creature caught in midair while lassoed stays in place rather than falling.\n\n**Obliteration:** As a main action, the wielder raises the Encepter to the sky. Each target lassoed by the Encepter erupts in a prismatic burst of light, taking 10 psychic damage for each square horizontally encircled by the lasso. The lasso is then immediately released.\n\n**At World's End:** If the Encepter was not taken from its cyclonic resting place with the purpose of vanquishing a terrible peril, then a terrible peril emerges to threaten the world within 3 days of the scepter being taken.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Artifact",
+      "category": "Artifact",
+      "title": "Mortal Coil",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Artifact"
+      },
+      "body_md": "*This floating helix of golden metal spins ever faster as it activates, crackling with crimson sparks.*\n\n**Keywords:** Psionic\n\nChange is the engine of existence. Permanence begets stagnation. When the past refuses to relinquish control, a path must be cleared for the future. Energized by the flickering of minds and souls passing through the void, the Mortal Coil taps into the entropic potential inherent in every living creature to cast a shadow capable of felling even gods. For the true gift of life is death, and gifts are meant to be given.\n\nOnly one destined for death can contain the power of the Mortal Coil. A mortal creature who carries this artifact serves as its host, gaining an additional main action on each of their turns, aging at ten times the usual rate, and becoming unable to ever regain Stamina. A host with no natural maximum lifespan permanently reduces their Stamina maximum by 10 each year.\n\nWhen the Mortal Coil is left unattended or is in the possession of a creature who is not mortal, it activates and can't be deactivated until a mortal creature becomes its host once more. While active, the artifact extends a penumbra of influence for 10 miles in every direction. Every creature in the penumbra is subject to the following effects.\n\n**One Foot in the Grave:** Any creature in the penumbra has damage weakness 2 and can't regain Stamina.\n\n**Get Busy Dyin':** Each creature in the penumbra ages at 10 times the usual rate, and diseases and poisons affecting creatures in the penumbra run their course at 10 times their usual rate. A creature with no natural maximum lifespan permanently reduces their Stamina maximum by 10 each year. Each creature can undertake one additional respite activity during each respite.\n\n**If You Meet God on the Road, Kill Them:** Every non-mortal entity in the penumbra is granted the gift of mortality. Previously immortal or invulnerable entities—from planar creatures to the gods themselves can be killed while in the penumbra, though not necessarily easily. Any creature or entity who dies in the Mortal Coil's penumbra experiences perfect death. They are permanently, irrevocably dead, and no magic, psionics, or technology can restore them to life.\n\n**Perpetual Motion:** If there are ever no creatures or entities within the Mortal Coil's penumbra, the radius of the penumbra doubles.\n\n**Beneath Contempt:** Deities and their servants always overlook the Mortal Coil and its host—either unable to notice it, or not considering it a threat. If the artifact is somehow destroyed or unmade through godly power, it consumes a year of life from every humanoid in the manifold where it was destroyed, then reforms in a hidden place.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "33 Field Commanders Baton",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This long, ornate rod with a silver bulb head is braided with 33 green cords. A new cord starts to grow while you wield the baton.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** A silver ingot and a written strategy from 33 warleaders\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 450\n\n**Special:** If you are a tactician, you can wield this implement as if it had the Light Weapon keyword. Replace any reference to magic or psionic abilities with weapon abilities.\n\n**1st Level:** While you wield this baton, you are imbued with the experience of the commanders who wielded it before you. Your magic or psionic abilities that deal rolled damage gain a +1 damage bonus. On your turn, whenever you or an ally deal damage to a creature within 5 squares of you, you can immediately use your maneuver to slide the creature up to 2 squares.\n\n**5th Level:** The baton's damage bonus increases to +2. When you slide a creature using this ability and they end this slide adjacent to one of your allies, that ally can use the Grab or Knockback maneuver against the creature as a free triggered action.\n\n**9th Level:** The baton's damage bonus increases to +3. On your turn, whenever you or an ally deal damage to a creature within 10 squares of you, you can immediately use your maneuver to slide the creature up to 3 squares, ignoring stability.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Abjurer's Bastion",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*An ornate ring is set with a large diamond that swirls with blue light, and whose inner surface is etched with protective runes.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** A diamond ring\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this implement, your magic or psionic abilities that deal rolled damage gain a +1 damage bonus. Additionally, whenever you deal rolled damage to a creature using a magic or psionic ability, you gain temporary Stamina equal to your highest characteristic score.\n\n**5th Level:** The implement's damage bonus increases to +2. Additionally, whenever you deal rolled damage using a magic or psionic ability, you can use a maneuver to create an immobile field of protection that is a 1 cube, around yourself or around an ally within 5 squares. While in the area, you or the chosen ally has damage immunity 5. The field disappears at the start of your next turn.\n\n**9th Level:** The implement's damage bonus increases to +3. Whenever you deal rolled damage to a creature using a magic or psionic ability, you and each ally within 5 squares of you gains temporary Stamina equal to your highest characteristic score. Additionally, the size of your field of protection increases to a 3 cube, and it can be placed anywhere within 10 squares of you. You and each ally in the area gain its benefits.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Brittlebreaker",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Wand"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This crystal wand thrums with power, yet is so thin and brittle that it feels as if even a slight squeeze will shatter it.*\n\n**Keywords:** Psionic, Wand\n\n**Item Prerequisite:** A handful of shattered quartz\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this implement, your magic or psionic abilities that deal rolled damage deal an extra 2 psychic damage. Additionally, you have damage weakness 3, and you gain an edge on magic or psionic abilities if you aren't at full Stamina, or a double edge if you are winded.\n\n**5th Level:** The implement's extra psychic damage increases to 3. Additionally, once per round when you take more than 20 damage from a single source, the implement's extra damage is doubled until the end of your next turn.\n\n**9th Level:** The implement's extra psychic damage increases to 4. Additionally, whenever you use a damage-dealing magic or psionic ability, you can take half as much total damage as is dealt to all targets to immediately use the same ability again. The damage you take can't be reduced in any way. You can't use this benefit more than once a turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Chaldorb",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*A perfectly clear sphere is embossed with fine ivory and crystal that is frigid to the touch.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** An ounce of primordial ice, an ounce of mammoth-ivory shards\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this implement, your magic or psionic abilities that deal rolled damage gain a +1 damage bonus. Additionally, if you make a magic strike, the strike must deal cold damage instead of its usual damage.\n\n**5th Level:** The implement's damage bonus increases to +2. Additionally, whenever you use a magic or psionic ability, a whirlwind of sleet and ice whips around you, dealing 3 cold damage to each adjacent enemy.\n\n**9th Level:** The implement's damage bonus increases to +3, and the whirlwind you create when you use a magic or psionic ability deals 6 cold damage to each enemy within 2 squares of you. Additionally, the whirlwind creates a 2 aura around you that lasts until the start of your next turn. Each enemy who enters the aura for the first time in a combat round or starts their turn there takes 6 cold damage.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Ether-Fueled Vessel",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This bronze bottle has been shaped into the form of a ghostly figure.*\n\n**Keywords:** Implement, Psionic\n\n**Item Prerequisite:** Incense distilled from the essence of ether\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this implement, your magic or psionic abilities that deal rolled damage gain a +1 damage bonus. Additionally, whenever you deal rolled damage to a creature using a magic or psionic ability, they become insubstantial to you until the end of their next turn, allowing you to pass through them freely. While insubstantial, a creature can't make opportunity attacks against you.\n\n**5th Level:** The implement's damage bonus increases to +2. Additionally, when you move through a creature who is insubstantial to you, you can use a free triggered action to deal damage to them equal to your highest characteristic score. If you do, the insubstantial effect ends immediately after you pass through the creature and into an adjacent space outside them.\n\n**9th Level:** The implement's damage bonus increases to +3. Additionally, any creature who is insubstantial to you and isn't a leader or solo creature also can't make opportunity attacks against your allies while they remain insubstantial.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Foesense Lenses",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*These spectacles feature pink-tinted glass lenses held in a silver frame.*\n\n**Keywords:** Implement, Psionic\n\n**Item Prerequisite:** Two clear lenses carved from volcanic glass\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this implement, your magic or psionic abilities that deal rolled damage gain a +1 damage bonus. Additionally, whenever you deal rolled damage to a creature using a magic or psionic ability, you can use that creature's senses until the end of your next turn, allowing you to experience all they observe and to use your abilities as if you were in their space. You also benefit from your own senses at the same time.\n\n**5th Level:** The implement's damage bonus increases to +2. Additionally, whenever you deal 20 or more rolled damage with a magic or psionic ability to a creature whose senses you are using, that creature is weakend until the end of their next turn.\n\n**9th Level:** The implement's damage bonus increases to +3. Additionally, whenever you deal 30 or more rolled damage with a magic or psionic ability to a creature whose senses you are using, that creature is dazed until the end of their next turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Rex Scepter",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*The rod resembles a simple tree branch. It grows and braids itself into an ornate scepter in the heat of battle.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** A tree branch and fealty from three hundred or more sworn followers\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Presence\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this scepter, your Renown is increased by 1. Additionally, you can use a main action once per turn targeting a willing ally or two minions you control within 5 squares of you to make a free strike on a target within the same distance of you as a free triggered action.\n\n**5th Level:** The scepter's bonus to Renown increases to +2. Additionally, whenever a creature you command using the scepter makes a free strike, they gain 1 surge that can be used immediately.\n\n**9th Level:** The scepter's bonus to Renown increases to +4. Additionally, the scepter's main action can now be used as a maneuver.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Sanctuary Horn",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This spiral hunting horn is embellished with branching veins of copper across the body. The metal glows red hot as the horn is blown.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** The spiral shell of a fallen armory snail and whirlwinds captured from Quintessence\n\n**Project Source:** Texts or lore in Kalliak\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield the horn, your magic and psionic strikes deal sonic damage instead of their usual damage. Additionally, you can use a maneuver once per turn to blow the horn, allowing one ally or up to two minions you control within 5 squares of you to be recalled, instantly teleporting them into unoccupied spaces adjacent to you.\n\n**5th Level:** While you wield the horn, the area of your cube, burst, and aura magic or psionic abilities increases by 1. Additionally, whenever a creature is teleported by this horn, they can choose to either spend a Recovery or gain a surge.\n\n**9th Level:** The horn's area bonus increases to 2. After you blow the horn as a maneuver, you can teleport yourself, another ally, or up to two other minions you control within 5 squares of you into the space left behind by a recalled target, provided they fit into the space.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Wand of the Unheard Orchestra",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This conductor's baton has an unassuming and inornate steel body. It increases in length when it's swung and flashes a bright light when wanded at a regular interval.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** An iron ingot and a singing tree's wood found in Arcadia\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wield this wand, your magic or psionic abilities have their distance increased by 3. Additionally, you can use a maneuver once per turn targeting yourself or a willing ally within 5 squares of you to use a move action as a free triggered action.\n\n**5th Level:** The wand's distance bonus increases to +5. Additionally, you and any minions you control have their speed increased by 2. Whenever you or any minions you control take the Disengage move action, they can shift 2 additional squares as part of that move action.\n\n**9th Level:** The wand's distance bonus increases to +8. Additionally, the wand's maneuver can now be used as a free maneuver once during your turn, targeting yourself or an ally within 10 squares of you to use a move action as a free triggered action.",
+      "reference": "Draw Steel: Summoner"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Implement",
+      "category": "Implement",
+      "title": "Words Become Wonders at Next Breath",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Implement",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Implement"
+      },
+      "body_md": "*This ornate high elf tome seems to sigh each time it is opened.*\n\n**Keywords:** Implement, Magic\n\n**Item Prerequisite:** Written permission from a high elf magistrate\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** You can open or close the tome as a maneuver while speaking or thinking its full name. While the tome is open, it floats in an adjacent space and flips to specific pages at your command, you gain an edge on Reason tests made to recall lore, and you gain a +3 bonus to distance for your ranged magic or psionic abilities.\n\n**5th Level:** While the tome is open, the bonus to distance for your ranged magic or psionic abilities increases to +5. Additionally, when you or a creature you have line of effect to uses a magic or psionic ability, you can use a triggered action to grant a +3 bonus to the power roll.\n\n**9th Level:** While the tome is open, you automatically obtain a tier 3 outcome on Reason tests made to recall lore, and when you use a heroic ability, its Heroic Resource cost is reduced by 1 (to a minimum of 1).",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Bloodbound Band",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ring"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*This ring appears to be traced by dried blood, which returns each time it is rubbed away.*\n\n**Keywords:** Magic, Ring\n\n**Item Prerequisite:** A pair of obituaries that each mention the subject of the other\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this ring, you gain a +6 bonus to Stamina. Additionally, during a respite, you can touch the ring to any number of other Bloodbound Bands worn by willing creatures to form a bond among all of you. Creatures related by blood can't form bonds in this way. Bonded creatures can each use the highest recovery value of any bonded creature in place of their own, and can spend each other's Recoveries as if they were their own. Whenever any other bonded creature takes damage, each bonded creature takes 1 damage that can't be reduced in any way. Your bond ends if you remove the ring, use it to bond with one or more other creatures, or die, but other rings continue to be bonded to each other.\n\n**5th Level:** The ring's bonus to Stamina increases to +12. Additionally, you have damage immunity 2.\n\n**9th Level:** The ring's bonus to Stamina increases to +21. Additionally, if a creature bonded with you dies, you can choose to die in their place. Your sacrifice twists fate to remove the creature from danger, and they regain Stamina equal to their winded value. Your ring then teleports into their possession and ceases to be magic.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Bloody Hand Wraps",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Hands",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*These rough hand wraps are stained with blood that never comes clean.*\n\n**Keywords:** Hands, Psionic\n\n**Item Prerequisite:** One cotton bolt soaked in the blood of six adventurers\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Agility, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear these hand wraps, any weapon ability that deals rolled damage using your unarmed strikes gains a +1 damage bonus. Additionally, once per turn, you can take 5 damage that can't be reduced in any way to use the Grab maneuver (no action required).\n\n**5th Level:** The damage bonus granted by the hand wraps increases to +2. Additionally, once per turn, you can take 10 damage that can't be reduced in any way to make a melee free strike (no action required). On your turn, you can use the wraps' melee free strike option or Grab maneuver option, but only one.\n\n**9th Level:** The damage bonus granted by the hand wraps increases to +3. Additionally, once per turn, you can take 15 damage that can't be reduced in any way to use a signature ability (no action required). On your turn, you can use the wraps' signature ability option, melee free strike option, or Grab maneuver option, but only one.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Lightning Treads",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Feet",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*Sparks strike from these boots whenever they touch the ground, increasing in number as the wearer gathers speed.*\n\n**Keywords:** Feet, Magic\n\n**Item Prerequisite:** One jar of lightning\n\n**Project Source:** Texts or lore in Yllyric\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear these boots, any weapon ability that deals rolled damage using your unarmed strikes deals an extra 1 lightning damage. Additionally, you gain a +2 bonus to speed.\n\n**5th Level:** The extra lightning damage granted by the treads increases to 2. Additionally, for each square you move on your turn before you use a weapon ability that deals rolled damage using your unarmed strikes, this extra damage increases by 1 (to a maximum of 4).\n\n**9th Level:** The extra lightning damage granted by the treads increases to 3, and your movement can increase that extra damage to a maximum of 6. Additionally, you can use a maneuver to perform a flying lightning kick on one adjacent creature. That target is pushed up to 5 squares, and you can move to any square adjacent to the target after the push.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Revenger's Wrap",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Neck",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*When first handled, this tattered cloak fills the mind with thoughts of revenge.*\n\n**Keywords:** Neck, Magic\n\n**Item Prerequisite:** A cloak worn by a murdered monarch\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this cloak, any creature who damages you is marked for revenge until the end of your next turn or until another creature damages you. Any strike you make against a creature marked for revenge deals extra damage equal to your highest characteristic score, and whenever you damage a creature marked for revenge, they are also bleeding until the end of their next turn.\n\n**5th Level:** Each creature who damages you is marked for revenge until the end of your next turn. Whenever you damage a creature marked for revenge, they are also bleeding (save ends).\n\n**9th Level:** When you have three or more creatures marked for revenge and you target one of them with an ability that targets only one creature, you target all the creatures marked for revenge, regardless of their distance from you and even if you don't have line of effect to them.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Thief of Joy",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Neck",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*This burnished copper torque thrums with a sense of judgment.*\n\n**Keywords:** Neck, Psionic\n\n**Item Prerequisite:** A pound of feathers, a pound of bricks from the Seven Cities of Hell\n\n**Project Source:** Texts or lore in Anjali\n\n**Project Roll Characteristic:** Might, Reason, or Presence\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this torque, you gain a bonus to Stamina equal to twice your highest characteristic score. Additionally, you can use a maneuver to choose a creature in your line of effect and learn their level. If their level is higher than yours, the torque grants you envy. If their level is equal to or lower than yours, the torque grants you disdain. You can have both envy and disdain from different creatures, but not more than one instance of either.\n\nWhenever a creature within 10 squares of you deals damage to another creature, you can use a triggered action to expend your envy or disdain. If you expend envy, you deal damage equal to the triggering damage to a creature adjacent to you. If you expend disdain, you reduce the triggering damage by half. At the end of the encounter, you lose any envy or disdain granted by the torque.\n\n**5th Level:** The torque's bonus to Stamina increases to three times your highest characteristic score. Additionally, when you use the torque's maneuver and the target creature is the same level as you, you gain your choice of envy or disdain.\n\n**9th Level:** The torque's bonus to Stamina increases to five times your highest characteristic score. Additionally, you can have multiple instances of envy and disdain, with no limit on either.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Authority's End",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Whip"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This long, sinuous chain is composed entirely of broken links held together by unseen power.*\n\n**Keywords:** Psionic, Whip\n\n**Item Prerequisite:** A lash used to punish a mutineer\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Reason, Intuition, or Presence\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon gains a +1 damage bonus. Whenever you damage a creature with the weapon, you can immediately use a maneuver to end one effect imposed by that creature on you or another creature within 5 squares of you.\n\n**5th Level:** The weapon's damage bonus increases to +2. Additionally, you and each ally within 2 squares of you gains a +1 bonus to saving throws.\n\n**9th Level:** The weapon's damage bonus increases to +3. Additionally, you no longer need to use a maneuver to end one effect when you damage a creature with the weapon. The weapon also refuses to vie for control of your psyche, and no longer counts against the limit of leveled treasures you can carry safely.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Blade of Quintessence",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Medium Weapon"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This crystal blade houses a stormy vortex of fire, ice, and lightning.*\n\n**Keywords:** Magic, Medium Weapon\n\n**Item Prerequisite:** A ruby hardened in the fires of the City of Brass, a sapphire that has been struck by lightning\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450 \n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon gains a +1 damage bonus. Additionally, you can change the damage type of such abilities to cold, fire, lightning, or sonic.\n\n**5th Level:** The weapon's damage bonus increases to +2. Additionally, the weapon can be used with ranged weapon abilities, and returns to you when a ranged ability is resolved. Ranged abilities used with the weapon increase their distance by 3, and must deal cold, fire, lightning, or sonic damage (chosen when you use the ability).\n\n**9th Level:** The weapon's damage bonus increases to +3. Additionally, while you wield or carry the weapon, you have immunity 10 to cold, fire, lightning, and sonic damage.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Blade of the Luxurious Fop",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Weapon",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*Despite sporting an outrageously ornate hilt adorned with far too many jewels, this blade remains perfectly balanced.*\n\n**Keywords:** Light Weapon, Magic\n\n**Item Prerequisite:** A personal blessing from the greatest duelist in the land, six fake and extremely shiny gemstones\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon gains a +1 damage bonus. Additionally, whenever you deal rolled damage with this weapon, you can immediately shift 1 square. As well, while you wield or carry the weapon and are present in a negotiation, if an NPC in the negotiation has the greed, legacy, power, or revelry motivation, their starting interest increases by 1 (to a maximum of 5).\n\n**5th Level:** The weapon's damage bonus increases to +2. Additionally, when you make an opportunity attack against an enemy of your size or smaller, you can use fancy footwork to knock them prone. You also earn 1 Renown.\n\n**9th Level:** The weapon's damage bonus increases to +3. Additionally, you have a double edge on any test you make using a skill you have from the interpersonal skill group.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Displacer",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Medium Weapon",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This crystal battleaxe seems to pull at the hands that wield it, as if anxious to leap across the battlefield.*\n\n**Keywords:** Medium Weapon, Psionic\n\n**Item Prerequisite:** An ancient bronze gear covered in indecipherable runes\n\n**Project Source:** Texts in Zaliac\n\n**Project Roll Characteristic:** Might or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 psychic damage. Additionally, whenever you deal rolled damage to a creature, you can use a maneuver to teleport you and that creature, letting you trade places provided you both fit into each other's spaces.\n\n**5th Level:** The weapon's extra psychic damage increases to 2. Additionally, whenever you deal rolled damage to a creature, you can use a maneuver to trade places with that creature or any creature within 4 squares of them, provided you both fit into each other's spaces.\n\n**9th Level:** The weapon's extra psychic damage increases to 3. Additionally, whenever you deal rolled damage to a creature, you can use a maneuver to trade places with that creature or any creature within 8 squares of them, provided you both fit into each other's spaces. Additionally, you can cause the creature you traded places with to be weakened until the end of their next turn, or you can spend a Recovery.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Executioner's Blade",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Weapon",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This blade exudes a faint hum that grows louder as its quarry weakens.*\n\n**Keywords:** Heavy Weapon, Psionic\n\n**Item Prerequisite:** The skull of a convicted criminal\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 psychic damage, or an extra 2 psychic damage if the target is winded. Additionally, the first time in an encounter that you cause an enemy to become winded with an ability using the weapon, you gain 10 temporary Stamina.\n\n**5th Level:** The weapon's extra psychic damage increases to 2, or to 4 if the target is winded. Additionally, whenever you cause an enemy to become winded with an ability using the weapon, you gain 2 surges that you can immediately spend.\n\n**9th Level:** The weapon's extra psychic damage increases to 3, or to 6 if the target is winded. Additionally, you gain an edge on any ability using the weapon against a winded target.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Glancing Bow",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Bow",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This bow is festooned with mirrors and sights pointing in all directions.*\n\n**Keywords:** Bow, Magic\n\n**Item Prerequisite:** A bow used to shoot an apple from someone's head\n\n**Project Source:** Texts or lore in Yllric\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wield this bow. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, you can target your companion with a ranged weapon strike using this bow, making a glancing shot. The companion can use a free triggered action to redirect the strike to another target as if the companion were the source of the ability, using the ability's original distance. You can't make more than one glancing shot as part of the same ability.\n\n**5th Level:** The weapon's extra damage increases to 2. When your companion redirects your glancing shot, the strike gains an edge if the target is within 5 squares of your companion.\n\n**9th Level:** The weapon's extra damage increases to 3. Additionally, you can now make a glancing shot off of an enemy. When you do so, the enemy is unaffected by the strike but takes damage equal to your Intuition score, and you can redirect the strike to a second target as if the enemy was the source of the ability, provided you can see the second target.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Horned Champion",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Weapon",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This paired helmet and barding face shield are each set with a pair of curving metal horns.*\n\n**Keywords:** Heavy Weapon, Magic **Item Prerequisite:** The horns of a minotaur **Project Source:** Epic poem in High Kuric\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, your abilities with the Melee and Weapon keywords also gain the Charge keyword.\n\n**5th Level:** The weapon's extra damage increases to 2. Additionally, whenever you or your companion uses the Charge main action and obtains a tier 3 outcome with an ability, whoever used the action can either knock the target prone, push them 2 squares or increase the distance of a push made as part of the charge, or deal extra damage equal to their own Might score.\n\n**9th Level:** The weapon's extra damage increases to 3. Additionally, when you or your companion uses the Charge main action, the movement doesn't provoke opportunity attacks.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Icemaker Maul",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Heavy Weapon",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*The head of this iron hammer is cold to the touch and encases whatever it strikes in a thin layer of ice.*\n\n**Keywords:** Heavy Weapon, Magic\n\n**Item Prerequisite:** Eight iron bars cooled in a glacier, the branch of an ancient evergreen\n\n**Project Source:** Texts in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 cold damage. Additionally, you can use a maneuver to create an ice field in a 3 burst. The ground in this area is difficult terrain for enemies, and lasts until the end of the encounter or when you use this ability again.\n\n**5th Level:** The weapon's extra cold damage increases to 2, and the ice field becomes a 4 burst. Additionally, whenever you use a weapon ability using this weapon against one or more enemies in the ice field, you gain 1 surge that you can use immediately.\n\n**9th Level:** The weapon's extra cold damage increases to 3, and the ice field becomes a 5 burst. Additionally, any enemy in the ice field who is reduced to 0 Stamina by an ability using the weapon can be shattered, killing them and dealing 15 cold damage to each enemy within 3 squares of them.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Knife of Nine",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Weapon",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This ivory dagger features nine faintly glowing indentations along the blade.*\n\n**Keywords:** Light Weapon, Psionic\n\n**Item Prerequisite:** Eighteen daggers—nine taken from personal enemies and nine gifted by friends\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 psychic damage. This extra damage increases by 1 each time you deal rolled damage using the weapon to the same target during the same encounter (to a maximum of 3).\n\n**5th Level:** Whenever you reduce a creature to 0 Stamina with an ability using this weapon, one of its indentations glows brighter. When you use a signature ability using the weapon, you can use a triggered action to expend any number of bright-glowing indentations, with the ability dealing extra psychic damage equal to the number of indentations. The expended indentations then return to a dim glow.\n\n**9th Level:** If you make a weapon strike using this weapon against a target after dropping down on them from a height of 2 squares or more, the attack deals an extra 10 psychic damage. You can distribute all extra psychic damage dealt by the attack between the target and any enemies adjacent to them.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Lance of the Sundered Star",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Polearm"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This needlelike lance is cast of shimmering metal and induces a yearning for the skies in those who handle it.*\n\n**Keywords:** Magic, Polearm\n\n**Item Prerequisite:** Night-blooming flower petals, a starmetal meteorite\n\n**Project Source:** Texts or lore in Hyrallic\n\n**Project Roll Characteristic:** Agility or Presence\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 holy damage. Additionally, when the weapon is used with a weapon ability that allows you to push a target, you can shift to any square adjacent to the target after the push.\n\n**5th Level:** The weapon's extra holy damage increases to 2. Additionally, whenever you use the Charge main action and use an ability with the Charge keyword, or whenever you use an ability that allows you to shift, you can fly as part of the charge movement or the shift. If you don't end your flying movement on the ground, you fall.\n\n**9th Level:** The weapon's extra holy damage increases to 3. Additionally, whenever the weapon is used with a weapon ability that allows you to push or slide a target, that forced movement can be vertical.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Longclaw",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Medium Weapon"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*The arm-length claws jutting from your armor are your only weapon.* \n\n**Keywords:** Magic, Medium Weapon **Item Prerequisite:** The claws of a dragon\n\n**Project Source:** Texts or lore in the First Language **Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, you and your companion gain a +1 bonus to melee distance.\n\n**5th Level:** The weapon's extra damage increases to 2. Additionally, whenever you or your companion grabs a creature or a creature grabs either of you, the creature is bleeding (save ends).\n\n**9th Level:** The weapon's extra damage increases to 3. Additionally, whenever you or your companion causes a creature to become bleeding or uses an ability that deals damage to a bleeding creature, you can each spend a Recovery.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Molten Constrictor",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Net"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This flexible black-iron net burns with the heat of a volcano.*\n\n**Keywords:** Magic, Net\n\n**Item Prerequisite:** Four iron bars coated in magma slag\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 fire damage. Additionally, whenever you make a strike using the net and obtain a tier 3 outcome, you can automatically grab the target. A target grabbed in this way takes a bane when using the Escape Grab maneuver.\n\n**5th Level:** The weapon's extra fire damage increases to 2. Additionally, a target grabbed by a strike using the net takes 8 fire damage each time they attempt to escape using the Escape Grab maneuver.\n\n**9th Level:** The weapon's extra fire damage increases to 3, and the damage taken by a grabbed creature attempting to escape increases to 15. Additionally, you can use a maneuver to make a free strike with another weapon against a target grabbed using the net.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Onerous Bow",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Bow",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This mechanized bow is set with magical reservoirs that carry the faint tang of toxins.*\n\n**Keywords:** Bow, Magic\n\n**Item Prerequisite:** A venom sac from a giant spider, one valok gyroscope\n\n**Project Source:** Texts or lore in Caelian and Variac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 poison damage. Additionally, any signature ability using the weapon that obtains a tier 3 outcome also makes the target weakened until the end of their next turn.\n\n**5th Level:** The weapon's extra poison damage increases to 2. A signature ability made using the weapon that obtains a tier 3 outcome also makes the target weakened and slowed until the end of their next turn.\n\n**9th Level:** The weapon's extra poison damage increases to 3. Additionally, if you use an ability using the weapon that targets one creature and you don't have a bane or double bane on the ability, you can take a bane. Doing so lets you target another creature adjacent to the original target. Alternatively, you can have a double bane to target two creatures adjacent to the original target.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Scorpion Tails",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Weapon",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*These braids of articulated, wickedly barbed tails weave behind your heads, threatening painful stings.*\n\n**Keywords:** Light Weapon, Magic\n\n**Item Prerequisite:** The stinger from a manticore's tail\n\n**Project Source:** Texts or lore in Khemharic\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 poison damage. Additionally, you and your companion can use the following maneuver.\n\n> ###### Scorpion Tail\n>\n> *Your scorpion tail lashes out.*\n>\n> | **Melee, Strike** | **Maneuver** |\n> |-------------------|-----------------------:|\n> | **📏 Melee 2**    |   **🎯 One creature** |\n>\n> **Effect:** The target takes poison damage equal to 3 + your Might score.\n\n**5th Level:** The weapon's extra poison damage increases to 2. Additionally, the Scorpion Tail ability's distance increases to melee 3.\n\n**9th Level:** The weapon's extra poison damage increases to 3. Additionally, the Scorpion Tail ability's distance increases to melee 4.",
+      "reference": "Draw Steel: Beastheart"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Steeltongue",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Whip"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This sinuous whip reflects all light off its plated steel surfaces.*\n\n**Keywords:** Magic, Whip\n\n**Item Prerequisite:** One hundred steel arrowheads stained with blood\n\n**Project Source:** Texts or lore in Caelian and Kalliak\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** You gain a +1 bonus to melee distance with weapon abilities using this weapon. Additionally, any damage-dealing weapon ability using the weapon against a target who has A < AVERAGE also leaves that target bleeding (save ends).\n\n**5th Level:** The weapon's bonus to melee distance increases to +2. Additionally, any weapon ability that deals rolled damage using the weapon gains a +3 damage bonus against any target who is bleeding.\n\n**9th Level:** The weapon's bonus to melee distance increases to +3. Additionally, if you use a signature ability using the weapon that targets one or more bleeding creatures, you can use the same ability again immediately as a maneuver.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Third Eye Seeker",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Bow",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*The shifting patterns on this bow's crystalline grip resemble dozens of blinking eyes.*\n\n**Keywords:** Bow, Psionic\n\n**Item Prerequisite:** Heart strings of a tapir, a pound of tiger's eye gemstones\n\n**Project Source:** Texts or lore in Variac\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 psychic damage. Additionally, any damage-dealing weapon ability using the weapon that achieves a tier 3 outcome also leaves the target dazed until the end of their next turn. **5th Level:** The weapon's extra psychic damage increases to 2. Additionally, whenever a creature within distance of your ranged weapon free strike uses a triggered action, you can use a triggered action after their triggered action resolves to make a ranged weapon free strike using this weapon against the creature.\n\n**9th Level:** The weapon's extra psychic damage increases to 3. Additionally, you have a double edge on weapon abilities that use the weapon against creatures who have used a psionic ability since the end of your last turn.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Thunderhead Bident",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Medium Weapon"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*This bident is made from two pieces of moon metal twisted together, and hums like a tuning fork.*\n\n**Keywords:** Magic, Medium Weapon\n\n**Item Prerequisite:** A jar of captured thunder, two ingots of moon metal\n\n**Project Source:** Texts or lore in Zaliac\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 sonic damage. Additionally, when the weapon is used with any ability that pushes a target, you gain a +1 bonus to the forced movement distance. If the weapon is used with a damage-dealing ability that doesn't impose forced movement, you can push the target 1 square.\n\n**5th Level:** The weapon's extra sonic damage increases to 2, and the additional distance or distance of a push for abilities using the weapon increases to 2 squares. Additionally, the weapon can be used with ranged weapon abilities, and gains power the farther it is hurled. For each 2 squares the weapon travels to the target of a ranged strike, the strike deals an extra 1 sonic damage.\n\n**9th Level:** The weapon's extra sonic damage increases to 3, and it deals an extra 1 sonic damage for each square it travels as part of a ranged strike. Additionally, whenever you make a weapon strike using this weapon, each enemy adjacent to the target takes 6 sonic damage.",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Wetwork",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Polearm",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*When first held, this naginata whispers the names of its past victims.*\n\n**Keywords:** Polearm, Psionic\n\n**Item Prerequisite:** A folded metal blade infused with blood\n\n**Project Source:** Texts or lore in Higaran\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon deals an extra 1 psychic damage. Additionally, if you reduce a creature to 0 Stamina using this weapon, you can immediately use a maneuver to make a melee free strike.\n\n**5th Level:** The weapon's extra psychic damage increases to 2. Additionally, if you reduce a creature to 0 Stamina using the weapon, you can use a maneuver to make a melee free strike and can move up to 2 squares before or after the strike.\n\n**9th Level:** The weapon's extra psychic damage increases to 3. Additionally, if you reduce a creature to 0 Stamina using the weapon, you can use a maneuver to move up to your speed and make either a signature ability strike or a melee free strike.",
+      "reference": "Draw Steel: Heroes"
+    }
+  ]
+}

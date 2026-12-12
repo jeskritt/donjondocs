@@ -23,6 +23,7 @@ class SheetStyle(str, enum.Enum):
     SHADOWRUN_ANARCHY_2 = "Shadowrun: Anarchy 2.0"
     GENEFUNK = "GeneFunk 2090"
     CARBON = "Carbon 2185"
+    DRAW_STEEL = "Draw Steel"
 
 
 class SystemFamily(str, enum.Enum):
@@ -35,6 +36,7 @@ class SystemFamily(str, enum.Enum):
 
     DND5E = "5e"
     SHADOWRUN_ANARCHY_2 = "sra2"
+    DRAW_STEEL = "draw_steel"
 
 
 @dataclass(frozen=True)
@@ -161,6 +163,20 @@ SYSTEM_SPECS: dict[SheetStyle, SystemSpec] = {
         card_icon="memory",
         card_color="#EC4899",
         default_currency=(("¥", 0),),
+    ),
+    SheetStyle.DRAW_STEEL: SystemSpec(
+        style=SheetStyle.DRAW_STEEL,
+        family=SystemFamily.DRAW_STEEL,
+        card_title="Draw Steel",
+        card_description="Tactical heroic fantasy. 2d10 Power Rolls, Stamina & Recoveries, Heroic Resources, Kits, and Ability Cards.",
+        card_icon="shield",
+        card_color="#E11D48",
+        origin_label="Ancestry",
+        suborigin_label="Culture",
+        default_ancestry="Human",
+        default_background="Soldier",
+        default_speed=5,
+        default_currency=(("Wealth", 1),),
     ),
 }
 

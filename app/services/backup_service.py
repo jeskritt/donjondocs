@@ -31,6 +31,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import char_sheet as global_models
+from app.models.cards import CharacterCard, GlobalCard
 from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
 from app.models.combat import CombatEncounter, CombatEncounterGroup
@@ -53,11 +54,12 @@ LOCKED_PASSWORD_SENTINEL = "!LOCKED-PASSWORD-RESET-REQUIRED!"
 
 # v2 added `character_allies`/`character_notes`. v3 added `creatures`. v4 added
 # `combat_encounters`. v5 added `combat_encounter_groups`. v6 added `domains`,
-# `domain_cards`, and `domain_shares`. v7 added `domain_card_groups`. Older
-# backups still load — missing keys default to empty lists, so nothing is
-# destroyed by restoring an older artifact. Restore compatibility is gated on
-# `alembic_revision`, not this number.
-BACKUP_VERSION = 7
+# `domain_cards`, and `domain_shares`. v7 added `domain_card_groups`. v8 added
+# `character_cards` and user-owned `global_cards`. Older backups still load —
+# missing keys default to empty lists, so nothing is destroyed by restoring an
+# older artifact. Restore compatibility is gated on `alembic_revision`, not this
+# number.
+BACKUP_VERSION = 8
 
 # Per-character relational addons. These tables have ON DELETE CASCADE on
 # their FK to `characters`, so REPLACE-mode restore wipes them implicitly
@@ -65,6 +67,7 @@ BACKUP_VERSION = 7
 CHARACTER_ADDON_MODELS: list[tuple[str, type]] = [
     ("character_allies", CharacterAlly),
     ("character_notes", CharacterNote),
+    ("character_cards", CharacterCard),
 ]
 
 # Per-user global tables in dependency-safe insert order. Restore in
@@ -82,6 +85,7 @@ USER_GLOBAL_MODELS: list[tuple[str, type]] = [
     ("global_combat_maneuver", global_models.GlobalCombatManeuver),
     ("global_spell", global_models.GlobalSpell),
     ("global_destiny", global_models.GlobalDestiny),
+    ("global_cards", GlobalCard),
 ]
 
 

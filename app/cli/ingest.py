@@ -17,6 +17,7 @@ from sqlalchemy import String, select
 from app.config import get_settings
 from app.database import async_session_factory, engine, Base
 from app.schemas.char_sheet_global import SheetStyle
+from app.models.cards import GlobalCard
 from app.models.char_sheet import (
     GlobalAbility,
     GlobalClass,
@@ -70,7 +71,33 @@ _JSON_KIND_TO_MODEL = {
     "classes": GlobalClass,
     "combat_maneuvers": GlobalCombatManeuver,
     "destinies": GlobalDestiny,
+    "cards": GlobalCard,
 }
+
+
+def _cache_key_for(ModelCls, row_or_dict) -> str:
+    """Return the idempotent upsert key for a seeded catalog row.
+
+    Most `Global*` tables key on `name`; `GlobalCard` keys on
+    `(card_type, category, title)` so same-named traits/abilities across
+    different ancestries or classes (e.g. Devil vs Dragon Knight `Wings`)
+    upsert independently without colliding.
+    """
+    if ModelCls is GlobalCard:
+        if isinstance(row_or_dict, dict):
+            return "|".join((
+                str(row_or_dict.get("card_type", "")).strip().lower(),
+                str(row_or_dict.get("category", "")).strip().lower(),
+                str(row_or_dict.get("title", "")).strip().lower(),
+            ))
+        return "|".join((
+            str(getattr(row_or_dict, "card_type", "")).strip().lower(),
+            str(getattr(row_or_dict, "category", "")).strip().lower(),
+            str(getattr(row_or_dict, "title", "")).strip().lower(),
+        ))
+    if isinstance(row_or_dict, dict):
+        return str(row_or_dict["name"])
+    return str(row_or_dict.name)
 
 
 async def _load_existing_by_name(session, ModelCls, style: SheetStyle) -> dict[str, object]:
@@ -84,7 +111,7 @@ async def _load_existing_by_name(session, ModelCls, style: SheetStyle) -> dict[s
         ModelCls.owner_id.is_(None),
     )
     rows = (await session.execute(stmt)).scalars().all()
-    return {row.name: row for row in rows}
+    return {_cache_key_for(ModelCls, row): row for row in rows}
 
 
 def _upsert_cached_row(
@@ -95,8 +122,8 @@ def _upsert_cached_row(
     existing_by_name: dict[str, object],
 ) -> str:
     """Upsert one seeded row using the preloaded `existing_by_name` cache."""
-    name = parsed_row["name"]
-    obj = existing_by_name.get(name)
+    key = _cache_key_for(ModelCls, parsed_row)
+    obj = existing_by_name.get(key)
     if obj is not None:
         for k, v in parsed_row.items():
             setattr(obj, k, v)
@@ -104,7 +131,7 @@ def _upsert_cached_row(
     parsed_row["source"] = style.value
     obj = ModelCls(**parsed_row)
     session.add(obj)
-    existing_by_name[name] = obj
+    existing_by_name[key] = obj
     return "inserted"
 
 
@@ -135,7 +162,8 @@ async def ingest_json_file(session, filepath: str) -> dict[str, int]:
     print(f"Ingesting {os.path.basename(filepath)} ({kind}) as {style.value}...")
 
     for raw in payload["items"]:
-        if not isinstance(raw, dict) or not raw.get("name"):
+        required_key = "title" if ModelCls is GlobalCard else "name"
+        if not isinstance(raw, dict) or not raw.get(required_key):
             continue
         parsed_row: dict = {}
         for k, v in raw.items():
@@ -143,7 +171,7 @@ async def ingest_json_file(session, filepath: str) -> dict[str, int]:
                 continue
             if k == "attribute" and ModelCls is GlobalSkill and isinstance(v, str):
                 parsed_row[k] = normalize_attribute(v)
-            elif isinstance(v, (dict, list)):
+            elif isinstance(v, (dict, list)) and isinstance(valid_cols[k].type, String):
                 parsed_row[k] = json.dumps(v, ensure_ascii=False)
             elif v is not None and isinstance(valid_cols[k].type, String) and not isinstance(v, str):
                 # Postgres / asyncpg strictly rejects ints for VARCHAR columns (SQLite hides this).

@@ -138,6 +138,63 @@ def _apply_anarchy_reset(data: dict, kind: str) -> dict:
     )
 
 
+def _apply_draw_steel_reset(data: dict, kind: str, options: dict) -> dict:
+    """Apply Draw Steel combat & respite mechanics (`respite`, `start_combat`, `end_combat`, `catch_breath`)."""
+    from app.builders.draw_steel import DrawSteelBuilder
+    from app.schemas.draw_steel import DrawSteelCharacter
+
+    parsed = DrawSteelCharacter(**data)
+    vd = DrawSteelBuilder(parsed).build()
+    vitals = vd["vitals"]
+    eff_max = int(vitals["stamina_max"])
+    recov_val = int(vitals["recovery_value"])
+
+    if kind == "respite":
+        data["stamina_current"] = eff_max
+        data["stamina_temp"] = 0
+        data["recoveries_current"] = int(data.get("recoveries_max", 0))
+        victories = int(data.get("victories", 0))
+        data["xp"] = int(data.get("xp", 0)) + max(0, victories)
+        data["victories"] = 0
+        data["heroic_resource_current"] = 0
+        data["surges"] = 0
+        # Clear transient combat conditions (keep "other" long-term conditions).
+        data["conditions"] = [
+            c for c in (data.get("conditions") or [])
+            if isinstance(c, dict) and c.get("duration") == "other"
+        ]
+        return data
+
+    if kind == "start_combat":
+        data["heroic_resource_current"] = int(data.get("victories", 0))
+        return data
+
+    if kind == "end_combat":
+        data["heroic_resource_current"] = 0
+        data["surges"] = 0
+        if options.get("add_victory"):
+            data["victories"] = int(data.get("victories", 0)) + 1
+        data["conditions"] = [
+            c for c in (data.get("conditions") or [])
+            if isinstance(c, dict) and c.get("duration") == "other"
+        ]
+        return data
+
+    if kind == "catch_breath":
+        cur_recov = int(data.get("recoveries_current", 0))
+        if cur_recov <= 0:
+            raise CharacterServiceError("No Recoveries remaining.", status_code=400)
+        data["recoveries_current"] = cur_recov - 1
+        cur_stam = int(data.get("stamina_current", 0))
+        data["stamina_current"] = min(eff_max, cur_stam + recov_val)
+        return data
+
+    raise CharacterServiceError(
+        f"Rest kind {kind!r} is not supported for Draw Steel "
+        "(expected 'respite', 'start_combat', 'end_combat', or 'catch_breath')."
+    )
+
+
 def apply_rest(
     character_data: dict,
     kind: str,
@@ -156,6 +213,8 @@ def apply_rest(
 
     if resolved_style is not None and system_family_for(resolved_style) == SystemFamily.SHADOWRUN_ANARCHY_2:
         return _apply_anarchy_reset(data, kind)
+    if resolved_style is not None and system_family_for(resolved_style) == SystemFamily.DRAW_STEEL:
+        return _apply_draw_steel_reset(data, kind, options)
 
     con_mod = _attr_mod(data.get("con_score", {}))
     classes = [dict(c) for c in data.get("classes", [])]

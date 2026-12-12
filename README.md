@@ -2,7 +2,7 @@
 
 **A home for your tabletop characters, monsters, encounters, and campaign domains.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, and **Shadowrun: Anarchy 2.0** characters — plus your **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, **Shadowrun: Anarchy 2.0**, and **Draw Steel** characters — plus your **Card Library**, **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
@@ -14,7 +14,8 @@ A *living* digital tabletop workspace. Update an attribute and your skills, save
 
 Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, companions, wildshape forms, vehicles, drones, spirits, contacts) and **Notes** (session logs, plot hooks, backstory). Both panes accept Markdown — 5e-family sheets even include a **PHB style** switch that redraws them like an open Player's Handbook (parchment, serif body, small-caps headings).
 
-Next to your characters sit three campaign tools:
+Next to your characters sit four campaign tools:
+- **Card Library (`/cards`)** — browse official seeded skill/ability/item/title cards (starting with **Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
 - **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
 - **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator**, stage hidden waves and Keep PC rosters, roll initiative, and run turn-by-turn combat with auto-expiring conditions, Bloodied/Concentration DC alerts, and pop-out stat blocks.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
@@ -226,7 +227,7 @@ python cli.py reset-password --email alice@example.com --new-password "NewPass12
 
 ### Backups & Restore (CLI)
 
-Snapshot all user-owned data (users, characters, allies, notes, creatures, combat adventures/encounters, domains/groups/cards/shares, and custom global items) to a portable JSON file (`BACKUP_VERSION = 7`):
+Snapshot all user-owned data (users, characters, allies, notes, character cards, creatures, combat adventures/encounters, domains/groups/cards/shares, and custom global items/cards) to a portable JSON file (`BACKUP_VERSION = 8`):
 
 ```bash
 python cli.py backup                                            # writes to ./backups/donjondocs-<UTC>.json
@@ -282,4 +283,5 @@ If you modify this application and offer it as a service over a network, you mus
 The game mechanics, rules, and trademarks referenced by the bundled data files (under `data/`) are the property of their respective creators and are **NOT** covered by the AGPL-3.0 license:
 - **D&D 5e (2014 & 2024)** content is provided under the Wizards of the Coast [Systems Reference Document 5.1](https://dnd.wizards.com/resources/systems-reference-document) and [System Reference Document 5.2](https://www.dndbeyond.com/srd) (CC-BY-4.0).
 - **Level Up: Advanced 5e**, **Ultramodern5** (*REDUX 1.2*, *UM5-Armoury*, *Desert Power*, & *NeuroSpasta*, Dias Ex Machina Games), **Voidrunner**, **GeneFunk 2090** (*Core Rulebook* & *Shadows of Korea*, CRISPR Monkey Studios), and **Carbon 2185** (*Core Rulebook*, *Cities Sourcebook*, & *Interlinked*, Dragon Turtle Games) content is provided under the Open Game License v1.0a (`OGL.txt` in each catalog folder).
+- **Draw Steel** (*Heroes*, *Summoner*, and *Beastheart*) content under `data/draw_steel/` is included under the [DRAW STEEL Creator License](https://mcdm.gg/ds-license) (normalized from [SteelCompendium/data-unified](https://github.com/SteelCompendium/data-unified)). DonjonDocs is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
 - **Shadowdark RPG** and **Shadowrun: Anarchy 2.0** bundled data files contain only concise mechanical reference stats and blank/template layouts for personal play; all respective trademarks and game rules belong to their copyright holders.

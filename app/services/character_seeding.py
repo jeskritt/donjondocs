@@ -413,6 +413,236 @@ def vigor_class_names_from(class_rows) -> set[str]:
     return {c.name for c in class_rows if "VIG" in _parse_saving_throws(c.saving_throws)}
 
 
+def modifier_from_kit_card(kit_card) -> dict:
+    """Convert a Draw Steel `GlobalCard(card_type='kit')` row into a `DrawSteelModifier` dict."""
+    import uuid
+    meta = dict(kit_card.meta or {})
+    return {
+        "id": str(uuid.uuid4()),
+        "name": kit_card.title,
+        "modifier_kind": "Kit",
+        "weapon_implement": str(meta.get("equipment_text") or ""),
+        "armor": str(meta.get("kit_type") or ""),
+        "stamina_per_echelon": int(meta.get("stamina_bonus") or 0),
+        "speed_bonus": int(meta.get("speed_bonus") or 0),
+        "stability_bonus": int(meta.get("stability_bonus") or 0),
+        "disengage_bonus": int(meta.get("disengage_bonus") or 0),
+        "melee_damage_bonus": str(meta.get("melee_damage_bonus") or ""),
+        "ranged_damage_bonus": str(meta.get("ranged_damage_bonus") or ""),
+        "melee_distance_bonus": int(meta.get("melee_distance_bonus") or 0),
+        "ranged_distance_bonus": int(meta.get("ranged_distance_bonus") or 0),
+        "area_bonus": int(meta.get("area_bonus") or 0),
+        "benefits_md": kit_card.body_md or "",
+        "active": True,
+    }
+
+
+async def build_blank_draw_steel_character_data(
+    session: AsyncSession,
+    name: str,
+    owner: UserContext,
+    *,
+    hero_class: str = "Censor",
+    subclass: str = "",
+    ancestry: str = "Human",
+    career: str = "",
+    level: int = 1,
+    kit_name: str | None = None,
+) -> tuple[dict, list[dict]]:
+    """Construct the initial `character_data` dict and starter `CharacterCard` payloads
+    for a fresh Draw Steel hero.
+
+    Auto-seeds class Stamina (`starting + (level - 1) * per_level`), max Recoveries,
+    Heroic Resource name, default characteristics, ancestry Size & Speed, optional Kit
+    modifier, and pinned starter cards (Melee/Ranged Free Strikes + chosen Kit's
+    Signature Ability when present in `global_cards`).
+    """
+    from app.builders.draw_steel import echelon_for_level
+    from app.models.cards import GlobalCard
+    from app.schemas.draw_steel import DRAW_STEEL_ANCESTRY_DEFAULTS, DRAW_STEEL_CLASS_DEFAULTS
+
+    lvl = max(1, min(10, int(level or 1)))
+    cls_key = (hero_class or "Censor").strip()
+    cls_defaults = DRAW_STEEL_CLASS_DEFAULTS.get(cls_key, DRAW_STEEL_CLASS_DEFAULTS["Censor"])
+    anc_key = (ancestry or "Human").strip()
+    anc_defaults = DRAW_STEEL_ANCESTRY_DEFAULTS.get(anc_key, {"size": "1M", "speed": 5, "stability": 0})
+
+    start_stam = int(cls_defaults["starting_stamina"])
+    per_lvl = int(cls_defaults["stamina_per_level"])
+    base_stamina_max = start_stam + (lvl - 1) * per_lvl
+    recoveries_max = int(cls_defaults["recoveries"])
+    scores = dict(cls_defaults["default_scores"])
+
+    modifiers: list[dict] = []
+    kit_sig_title = ""
+    if kit_name and kit_name.strip():
+        kit_row = (
+            await session.execute(
+                select(GlobalCard)
+                .where(
+                    GlobalCard.source == SheetStyle.DRAW_STEEL.value,
+                    GlobalCard.card_type == "kit",
+                    GlobalCard.title == kit_name.strip(),
+                )
+                .where(or_(GlobalCard.owner_id.is_(None), GlobalCard.owner_id == owner.id, GlobalCard.is_public.is_(True)))
+                .limit(1)
+            )
+        ).scalars().first()
+        if kit_row is not None:
+            modifiers.append(modifier_from_kit_card(kit_row))
+            kit_sig_title = str((kit_row.meta or {}).get("signature_ability_title") or "")
+
+    ech = echelon_for_level(lvl)
+    kit_stam_bonus = max((int(m.get("stamina_per_echelon") or 0) for m in modifiers), default=0) * ech
+    starting_current_stamina = base_stamina_max + kit_stam_bonus
+
+    char_data = {
+        "name": name,
+        "style": SheetStyle.DRAW_STEEL.value,
+        "owner_id": owner.id,
+        "ancestry": anc_key,
+        "size": str(anc_defaults["size"]),
+        "hero_class": cls_key,
+        "subclass": (subclass or "").strip(),
+        "level": lvl,
+        "xp": 0,
+        "victories": 0,
+        "wealth": 1,
+        "renown": 0,
+        "hero_tokens": 0,
+        "might": int(scores.get("might", 0)),
+        "agility": int(scores.get("agility", 0)),
+        "reason": int(scores.get("reason", 0)),
+        "intuition": int(scores.get("intuition", 0)),
+        "presence": int(scores.get("presence", 0)),
+        "potency_characteristic": str(cls_defaults.get("potency_attr", "")),
+        "stamina_current": starting_current_stamina,
+        "stamina_max": base_stamina_max,
+        "stamina_temp": 0,
+        "recoveries_current": recoveries_max,
+        "recoveries_max": recoveries_max,
+        "recovery_value_override": None,
+        "heroic_resource_name": str(cls_defaults["heroic_resource"]),
+        "heroic_resource_current": 0,
+        "surges": 0,
+        "base_speed": int(anc_defaults["speed"]),
+        "base_stability": int(anc_defaults["stability"]),
+        "base_disengage": 1,
+        "immunities": [],
+        "weaknesses": [],
+        "conditions": [],
+        "modifiers": modifiers,
+        "skills": [],
+        "culture_environment": "",
+        "culture_organization": "",
+        "culture_upbringing": "",
+        "languages": ["Caelian"],
+        "career": (career or "").strip(),
+        "career_benefit": "",
+        "career_inciting_incident": "",
+        "complication_name": "",
+        "complication_benefit": "",
+        "complication_drawback": "",
+        "projects": [],
+        "gear_notes_md": "",
+        "biography_md": "",
+    }
+
+    # Build starter pinned cards (Melee Free Strike, Ranged Free Strike, and chosen Kit Signature Ability).
+    starter_cards: list[dict] = []
+    wanted_titles = ["Melee Free Strike", "Ranged Free Strike"]
+    if kit_sig_title:
+        wanted_titles.append(kit_sig_title)
+
+    found_rows = (
+        await session.execute(
+            select(GlobalCard)
+            .where(
+                GlobalCard.source == SheetStyle.DRAW_STEEL.value,
+                GlobalCard.card_type == "ability",
+                GlobalCard.title.in_(wanted_titles),
+            )
+            .where(or_(GlobalCard.owner_id.is_(None), GlobalCard.owner_id == owner.id, GlobalCard.is_public.is_(True)))
+        )
+    ).scalars().all()
+    by_title = {r.title: r for r in found_rows}
+
+    for idx, title in enumerate(wanted_titles):
+        row = by_title.get(title)
+        if row is not None:
+            starter_cards.append(
+                {
+                    "source_card_id": row.id,
+                    "card_type": row.card_type,
+                    "subtype": row.subtype,
+                    "category": row.category,
+                    "title": row.title,
+                    "level": row.level,
+                    "cost": row.cost,
+                    "tags": list(row.tags or []),
+                    "meta": dict(row.meta or {}),
+                    "body_md": row.body_md,
+                    "zone": "pinned",
+                    "is_custom": False,
+                    "sort_order": idx,
+                }
+            )
+        elif title == "Melee Free Strike":
+            starter_cards.append(
+                {
+                    "card_type": "ability",
+                    "subtype": "Main Action",
+                    "category": "Common",
+                    "title": "Melee Free Strike",
+                    "level": 1,
+                    "cost": "Free Strike",
+                    "tags": ["Charge", "Melee", "Strike", "Weapon"],
+                    "meta": {
+                        "ability_kind": "Free Strike",
+                        "action_type": "Main Action",
+                        "distance": "Melee 1",
+                        "target": "One creature or object",
+                        "power_roll": "Power Roll + Might or Agility",
+                        "tier1": "2 + M or A damage",
+                        "tier2": "5 + M or A damage",
+                        "tier3": "7 + M or A damage",
+                    },
+                    "body_md": "",
+                    "zone": "pinned",
+                    "is_custom": False,
+                    "sort_order": idx,
+                }
+            )
+        elif title == "Ranged Free Strike":
+            starter_cards.append(
+                {
+                    "card_type": "ability",
+                    "subtype": "Main Action",
+                    "category": "Common",
+                    "title": "Ranged Free Strike",
+                    "level": 1,
+                    "cost": "Free Strike",
+                    "tags": ["Ranged", "Strike", "Weapon"],
+                    "meta": {
+                        "ability_kind": "Free Strike",
+                        "action_type": "Main Action",
+                        "distance": "Ranged 5",
+                        "target": "One creature or object",
+                        "power_roll": "Power Roll + Might or Agility",
+                        "tier1": "2 + M or A damage",
+                        "tier2": "4 + M or A damage",
+                        "tier3": "6 + M or A damage",
+                    },
+                    "body_md": "",
+                    "zone": "pinned",
+                    "is_custom": False,
+                    "sort_order": idx,
+                }
+            )
+
+    return char_data, starter_cards
+
+
 def normalize_attr_alias(attr: str | None) -> str:
     """Normalize an attribute name or alias (e.g. ``'Vigor'`` -> ``'VIG'``)."""
     return _ATTR_ALIAS.get((attr or "").strip().lower(), (attr or "").strip().upper())

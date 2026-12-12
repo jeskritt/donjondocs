@@ -1,0 +1,731 @@
+{
+  "style": "Draw Steel",
+  "kind": "cards",
+  "items": [
+    {
+      "card_type": "kit",
+      "subtype": "Magic",
+      "category": "Kit",
+      "title": "Arcane Archer",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Magic",
+        "equipment_text": "You wear no armor and wield a bow.",
+        "stamina_bonus": 0,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "+2/+2/+2",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 10,
+        "area_bonus": 0,
+        "signature_ability_title": "Exploding Arrow",
+        "flavor": "The Arcane Archer kit allows you to combine magic and ranged weapon strikes. Your lack of armor keeps you mobile, and your magic makes your arrows explode to devastate your foes."
+      },
+      "body_md": "*The Arcane Archer kit allows you to combine magic and ranged weapon strikes. Your lack of armor keeps you mobile, and your magic makes your arrows explode to devastate your foes.*\n\n**Equipment:** You wear no armor and wield a bow.\n\n**Bonuses:** Speed +1 • Disengage +1 • Ranged Damage +2/+2/+2 • Ranged Distance +10\n\n**Signature Ability:** Exploding Arrow",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Psionic",
+      "category": "Kit",
+      "title": "Battlemind",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Psionic",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Psionic",
+        "equipment_text": "You wear light armor and wield a medium weapon.",
+        "stamina_bonus": 3,
+        "speed_bonus": 2,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Unmooring",
+        "flavor": "Who says lightly armored heroes can't also be hard to move? You just need to employ some psionics! The Battlemind kit harnesses the power of your mind to make you harder to move—and to make your foes easier to push around."
+      },
+      "body_md": "*Who says lightly armored heroes can't also be hard to move? You just need to employ some psionics! The Battlemind kit harnesses the power of your mind to make you harder to move—and to make your foes easier to push around.*\n\n**Equipment:** You wear light armor and wield a medium weapon.\n\n**Bonuses:** Stamina +3/echelon • Speed +2 • Stability +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Unmooring",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Boren",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "",
+        "stamina_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Bear Claws",
+        "flavor": "With this stormwight kit, you channel your primordial ferocity into the form of a bear, becoming large, durable, and imposing. Boren are tied to the craggy, rocky north, and this aspect is associated with the blizzard's bitter cold."
+      },
+      "body_md": "*With this stormwight kit, you channel your primordial ferocity into the form of a bear, becoming large, durable, and imposing. Boren are tied to the craggy, rocky north, and this aspect is associated with the blizzard's bitter cold.*\n\n**Signature Ability:** Bear Claws",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Cloak and Dagger",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield one or two light weapons.",
+        "stamina_bonus": 3,
+        "speed_bonus": 2,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "+1/+1/+1",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 5,
+        "area_bonus": 0,
+        "signature_ability_title": "Fade",
+        "flavor": "Providing throwable light weapons and light armor easily concealed by a cloak to confuse your enemies, the Cloak and Dagger kit makes you more mobile while increasing the effectiveness of your short-range strikes."
+      },
+      "body_md": "*Providing throwable light weapons and light armor easily concealed by a cloak to confuse your enemies, the Cloak and Dagger kit makes you more mobile while increasing the effectiveness of your short-range strikes.*\n\n**Equipment:** You wear light armor and wield one or two light weapons.\n\n**Bonuses:** Stamina +3/echelon • Speed +2 • Disengage +1 • Melee Damage +1/+1/+1 • Ranged Damage +1/+1/+1 • Ranged Distance +5\n\n**Signature Ability:** Fade",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Corven",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "",
+        "stamina_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Wing Buffet",
+        "flavor": "With this stormwight kit, you channel your primordial ferocity into the form of a crow, becoming stealthy and quick. Corven are tied to the mountain passes and the hot winds that flow through them. This aspect is associated with the warm and fast-rising anabatic wind."
+      },
+      "body_md": "*With this stormwight kit, you channel your primordial ferocity into the form of a crow, becoming stealthy and quick. Corven are tied to the mountain passes and the hot winds that flow through them. This aspect is associated with the warm and fast-rising anabatic wind.*\n\n**Signature Ability:** Wing Buffet",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Dual Wielder",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear medium armor and wield a light weapon and a medium weapon.",
+        "stamina_bonus": 6,
+        "speed_bonus": 2,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Double Strike",
+        "flavor": "The Dual Wielder kit is for folks who want to excel at using two weapons at the same time. Your fighting style maximizes the power of each weapon you have in hand, making you a whirling dealer of death."
+      },
+      "body_md": "*The Dual Wielder kit is for folks who want to excel at using two weapons at the same time. Your fighting style maximizes the power of each weapon you have in hand, making you a whirling dealer of death.*\n\n**Equipment:** You wear medium armor and wield a light weapon and a medium weapon.\n\n**Bonuses:** Stamina +6/echelon • Speed +2 • Disengage +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Double Strike",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Guisarmier",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear medium armor and wield a polearm.",
+        "stamina_bonus": 6,
+        "speed_bonus": 0,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 1,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Forward Thrust, Backward Smash",
+        "flavor": "The Guisarmier kit is for those who want to use a polearm for extended reach while remaining protected by sturdy armor. This is the kit that allows you to become the ultimate halberd, longspear, or glaive fighter."
+      },
+      "body_md": "*The Guisarmier kit is for those who want to use a polearm for extended reach while remaining protected by sturdy armor. This is the kit that allows you to become the ultimate halberd, longspear, or glaive fighter.*\n\n**Equipment:** You wear medium armor and wield a polearm.\n\n**Bonuses:** Stamina +6/echelon • Stability +1 • Melee Damage +2/+2/+2 • Melee Distance +1\n\n**Signature Ability:** Forward Thrust, Backward Smash",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Martial Artist",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear no armor and wield only your unarmed strikes.",
+        "stamina_bonus": 3,
+        "speed_bonus": 3,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Battle Grace",
+        "flavor": "If you want to be fast in a fight, then Martial Artist is the kit for you. Unencumbered by weapons or armor, this fighting style rewards quick, focused unarmed strikes against opponents, and allows you to be the ultimate skirmisher."
+      },
+      "body_md": "*If you want to be fast in a fight, then Martial Artist is the kit for you. Unencumbered by weapons or armor, this fighting style rewards quick, focused unarmed strikes against opponents, and allows you to be the ultimate skirmisher.*\n\n**Equipment:** You wear no armor and wield only your unarmed strikes.\n\n**Bonuses:** Stamina +3/echelon • Speed +3 • Disengage +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Battle Grace",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Mountain",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear heavy armor and wield a heavy weapon.",
+        "stamina_bonus": 9,
+        "speed_bonus": 0,
+        "stability_bonus": 2,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+0/+0/+4",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Pain for Pain",
+        "flavor": "The Mountain kit does exactly what it says on the tin. You don heavy armor and raise a heavy weapon to stand strong against your foes, quickly demolishing them when it's your turn to strike."
+      },
+      "body_md": "*The Mountain kit does exactly what it says on the tin. You don heavy armor and raise a heavy weapon to stand strong against your foes, quickly demolishing them when it's your turn to strike.*\n\n**Equipment:** You wear heavy armor and wield a heavy weapon.\n\n**Bonuses:** Stamina +9/echelon • Stability +2 • Melee Damage +0/+0/+4\n\n**Signature Ability:** Pain for Pain",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Panther",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear no armor and wield a heavy weapon.",
+        "stamina_bonus": 6,
+        "speed_bonus": 1,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+0/+0/+4",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Devastating Rush",
+        "flavor": "If you want a good balance of protection, speed, and damage, the Panther kit is for you. This kit increases your Stamina not by wearing armor, but through the focused battle preparation of body and mind, letting you be fast and mobile while swinging a heavy weapon at your foes."
+      },
+      "body_md": "*If you want a good balance of protection, speed, and damage, the Panther kit is for you. This kit increases your Stamina not by wearing armor, but through the focused battle preparation of body and mind, letting you be fast and mobile while swinging a heavy weapon at your foes.*\n\n**Equipment:** You wear no armor and wield a heavy weapon.\n\n**Bonuses:** Stamina +6/echelon • Speed +1 • Stability +1 • Melee Damage +0/+0/+4\n\n**Signature Ability:** Devastating Rush",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Pugilist",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear no armor and wield only your unarmed strikes.",
+        "stamina_bonus": 6,
+        "speed_bonus": 2,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Let's Dance",
+        "flavor": "Meant for brawlers and boxers, the Pugilist kit gives you access to a melee fighting style that grants a boost to Stamina and damage while allowing you to float like a butterfly. If you want to be a tough, strong hero who doles out punishment with your fists, then this kit is for you."
+      },
+      "body_md": "*Meant for brawlers and boxers, the Pugilist kit gives you access to a melee fighting style that grants a boost to Stamina and damage while allowing you to float like a butterfly. If you want to be a tough, strong hero who doles out punishment with your fists, then this kit is for you.*\n\n**Equipment:** You wear no armor and wield only your unarmed strikes.\n\n**Bonuses:** Stamina +6/echelon • Speed +2 • Stability +1 • Melee Damage +1/+1/+1\n\n**Signature Ability:** Let's Dance",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Raden",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "",
+        "stamina_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Driving Pounce",
+        "flavor": "With this stormwight kit, you channel your primordial ferocity into the form of a rat, becoming mobile and elusive. Raden are associated with the wild nature of the rat, before cities became their habitat. This aspect is associated with the rat flood—a surge of corrupted water that draws forth hordes of rats."
+      },
+      "body_md": "*With this stormwight kit, you channel your primordial ferocity into the form of a rat, becoming mobile and elusive. Raden are associated with the wild nature of the rat, before cities became their habitat. This aspect is associated with the rat flood—a surge of corrupted water that draws forth hordes of rats.*\n\n**Signature Ability:** Driving Pounce",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Raider",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield a shield and a light weapon.",
+        "stamina_bonus": 6,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "+1/+1/+1",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 5,
+        "area_bonus": 0,
+        "signature_ability_title": "Raider's Awe",
+        "flavor": "The Raider kit keeps you protected while granting you full mobility, providing a boost to speed and distance that lets you run around the battlefield like a Viking warrior."
+      },
+      "body_md": "*The Raider kit keeps you protected while granting you full mobility, providing a boost to speed and distance that lets you run around the battlefield like a Viking warrior.*\n\n**Equipment:** You wear light armor and wield a shield and a light weapon.\n\n**Bonuses:** Stamina +6/echelon • Speed +1 • Disengage +1 • Melee Damage +1/+1/+1 • Ranged Damage +1/+1/+1 • Ranged Distance +5\n\n**Signature Ability:** Raider's Awe",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Ranger",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear medium armor and wield a bow and a medium weapon.",
+        "stamina_bonus": 6,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "+1/+1/+1",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 5,
+        "area_bonus": 0,
+        "signature_ability_title": "Hamstring Shot",
+        "flavor": "The Ranger kit outfits you with medium armor and weapons for every challenge, letting you easily switch between melee and ranged combat. This kit provides a good balance of bonuses to defense and offense to create a hero who is a jack-of-all-trades."
+      },
+      "body_md": "*The Ranger kit outfits you with medium armor and weapons for every challenge, letting you easily switch between melee and ranged combat. This kit provides a good balance of bonuses to defense and offense to create a hero who is a jack-of-all-trades.*\n\n**Equipment:** You wear medium armor and wield a bow and a medium weapon.\n\n**Bonuses:** Stamina +6/echelon • Speed +1 • Disengage +1 • Melee Damage +1/+1/+1 • Ranged Damage +1/+1/+1 • Ranged Distance +5\n\n**Signature Ability:** Hamstring Shot",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Rapid-Fire",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield a bow.",
+        "stamina_bonus": 3,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "+2/+2/+2",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 7,
+        "area_bonus": 0,
+        "signature_ability_title": "Two Shot",
+        "flavor": "The Rapid-Fire kit is for archers who want to deal maximum damage by shooting as many arrows as possible into nearby enemies. With this kit, your fighting technique focuses on peppering foes before they can get close enough to counterattack."
+      },
+      "body_md": "*The Rapid-Fire kit is for archers who want to deal maximum damage by shooting as many arrows as possible into nearby enemies. With this kit, your fighting technique focuses on peppering foes before they can get close enough to counterattack.*\n\n**Equipment:** You wear light armor and wield a bow.\n\n**Bonuses:** Stamina +3/echelon • Speed +1 • Disengage +1 • Ranged Damage +2/+2/+2 • Ranged Distance +7\n\n**Signature Ability:** Two Shot",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Retiarius",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield several ensnaring weapons and a polearm.",
+        "stamina_bonus": 3,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 1,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Net and Stab",
+        "flavor": "The retiarius is often depicted as a lightly armored warrior with a net in one hand and a trident in the other, and this kit gives you the equipment and fighting technique to make that happen. Tie up your foe with a net and then poke them to death!"
+      },
+      "body_md": "*The retiarius is often depicted as a lightly armored warrior with a net in one hand and a trident in the other, and this kit gives you the equipment and fighting technique to make that happen. Tie up your foe with a net and then poke them to death!*\n\n**Equipment:** You wear light armor and wield several ensnaring weapons and a polearm.\n\n**Bonuses:** Stamina +3/echelon • Speed +1 • Disengage +1 • Melee Damage +2/+2/+2 • Melee Distance +1\n\n**Signature Ability:** Net and Stab",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Shining Armor",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear heavy armor and wield a shield and a medium weapon.",
+        "stamina_bonus": 12,
+        "speed_bonus": 0,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Protective Attack",
+        "flavor": "The Shining Armor kit provides the most protection a kit can afford, providing you with the sword, shield, and armor necessary to play the prototypical knight."
+      },
+      "body_md": "*The Shining Armor kit provides the most protection a kit can afford, providing you with the sword, shield, and armor necessary to play the prototypical knight.*\n\n**Equipment:** You wear heavy armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +12/echelon • Stability +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Protective Attack",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Sniper",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear no armor and wield a bow.",
+        "stamina_bonus": 0,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "+0/+0/+4",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 10,
+        "area_bonus": 0,
+        "signature_ability_title": "Patient Shot",
+        "flavor": "The Sniper kit gives you the tools and techniques to take down enemies from afar. This kit can help you become the archer who lurks behind trees or down tunnels, picking off enemies with a bow or crossbow as they approach."
+      },
+      "body_md": "*The Sniper kit gives you the tools and techniques to take down enemies from afar. This kit can help you become the archer who lurks behind trees or down tunnels, picking off enemies with a bow or crossbow as they approach.*\n\n**Equipment:** You wear no armor and wield a bow.\n\n**Bonuses:** Speed +1 • Disengage +1 • Ranged Damage +0/+0/+4 • Ranged Distance +10\n\n**Signature Ability:** Patient Shot",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Magic",
+      "category": "Kit",
+      "title": "Spellsword",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Magic",
+        "equipment_text": "You wear light armor and wield a shield and a medium weapon.",
+        "stamina_bonus": 6,
+        "speed_bonus": 1,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Leaping Lightning",
+        "flavor": "The Spellsword kit combines melee strikes and a little bit of magic, letting you create a warrior who doesn't have to choose between the incantation and the blade."
+      },
+      "body_md": "*The Spellsword kit combines melee strikes and a little bit of magic, letting you create a warrior who doesn't have to choose between the incantation and the blade.*\n\n**Equipment:** You wear light armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +6/echelon • Speed +1 • Stability +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Leaping Lightning",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Stick and Robe",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield a polearm.",
+        "stamina_bonus": 3,
+        "speed_bonus": 2,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 1,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Where I Want You",
+        "flavor": "Armed with a simple reach weapon, often a quarterstaff, a character using the Stick and Robe kit is highly mobile thanks to their light armor. This allows your hero to make maximum use of their weapon's length."
+      },
+      "body_md": "*Armed with a simple reach weapon, often a quarterstaff, a character using the Stick and Robe kit is highly mobile thanks to their light armor. This allows your hero to make maximum use of their weapon's length.*\n\n**Equipment:** You wear light armor and wield a polearm.\n\n**Bonuses:** Stamina +3/echelon • Speed +2 • Disengage +1 • Melee Damage +1/+1/+1 • Melee Distance +1\n\n**Signature Ability:** Where I Want You",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Swashbuckler",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear light armor and wield a medium weapon.",
+        "stamina_bonus": 3,
+        "speed_bonus": 3,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Fancy Footwork",
+        "flavor": "If you want to be mobile and deal a lot of damage with melee strikes, then you should reach for the Swashbuckler kit. This is a great kit for heroes who want to be master duelists."
+      },
+      "body_md": "*If you want to be mobile and deal a lot of damage with melee strikes, then you should reach for the Swashbuckler kit. This is a great kit for heroes who want to be master duelists.*\n\n**Equipment:** You wear light armor and wield a medium weapon.\n\n**Bonuses:** Stamina +3/echelon • Speed +3 • Disengage +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Fancy Footwork",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Sword and Board",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear medium armor and wield a shield and a medium weapon.",
+        "stamina_bonus": 9,
+        "speed_bonus": 0,
+        "stability_bonus": 1,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Shield Bash",
+        "flavor": "The Sword and Board kit doesn't just give you a shield—it makes the shield part of your offensive arsenal. With a medium weapon in one hand and a block of steel or solid oak in the other, you protect yourself while you control the battlefield."
+      },
+      "body_md": "*The Sword and Board kit doesn't just give you a shield—it makes the shield part of your offensive arsenal. With a medium weapon in one hand and a block of steel or solid oak in the other, you protect yourself while you control the battlefield.*\n\n**Equipment:** You wear medium armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +9/echelon • Stability +1 • Disengage +1 • Melee Damage +2/+2/+2\n\n**Signature Ability:** Shield Bash",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Vuken",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "",
+        "stamina_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Unbalancing Attack",
+        "flavor": "With this stormwight kit, you channel your primordial ferocity into the form of a wolf, becoming a fleet-footed hunter. Vuken are tied to forests and open steppes, and this aspect is associated with the thunderstorm."
+      },
+      "body_md": "*With this stormwight kit, you channel your primordial ferocity into the form of a wolf, becoming a fleet-footed hunter. Vuken are tied to forests and open steppes, and this aspect is associated with the thunderstorm.*\n\n**Signature Ability:** Unbalancing Attack",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Magic",
+      "category": "Kit",
+      "title": "Warrior Priest",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Magic",
+        "equipment_text": "You wear heavy armor and wield a light weapon.",
+        "stamina_bonus": 9,
+        "speed_bonus": 1,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Weakening Brand",
+        "flavor": "The Warrior Priest kit imbues the power of the gods into your weapon, making it a smiting instrument. You wade into the fray without fear, thanks to the power of the divine... and the heavy armor you wear."
+      },
+      "body_md": "*The Warrior Priest kit imbues the power of the gods into your weapon, making it a smiting instrument. You wade into the fray without fear, thanks to the power of the divine... and the heavy armor you wear.*\n\n**Equipment:** You wear heavy armor and wield a light weapon.\n\n**Bonuses:** Stamina +9/echelon • Speed +1 • Stability +1 • Melee Damage +1/+1/+1\n\n**Signature Ability:** Weakening Brand",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "kit",
+      "subtype": "Martial",
+      "category": "Kit",
+      "title": "Whirlwind",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Martial",
+        "Kit"
+      ],
+      "meta": {
+        "kit_type": "Martial",
+        "equipment_text": "You wear no armor and wield a whip.",
+        "stamina_bonus": 0,
+        "speed_bonus": 3,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "+1/+1/+1",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 1,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "signature_ability_title": "Extension of My Arm",
+        "flavor": "The Whirlwind kit makes effective use of whips, granting you mobility, damage, and reach. If you want to be a fast-moving warrior who lashes foes with a chain or whip, then this is the kit for you."
+      },
+      "body_md": "*The Whirlwind kit makes effective use of whips, granting you mobility, damage, and reach. If you want to be a fast-moving warrior who lashes foes with a chain or whip, then this is the kit for you.*\n\n**Equipment:** You wear no armor and wield a whip.\n\n**Bonuses:** Speed +3 • Disengage +1 • Melee Damage +1/+1/+1 • Melee Distance +1\n\n**Signature Ability:** Extension of My Arm",
+      "reference": "Draw Steel: Heroes"
+    }
+  ]
+}

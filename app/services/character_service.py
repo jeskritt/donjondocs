@@ -20,11 +20,13 @@ import uuid
 from sqlalchemy import select, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.cards import CharacterCard
 from app.models.character import CharacterRecord
 from app.models.character_addons import CharacterAlly, CharacterNote
 from app.models.user import User
 from app.rule_systems import SystemFamily, system_family_for
 from app.schemas.ally import AllyCreate
+from app.schemas.cards import CharacterCardCreate
 from app.schemas.char_sheet_global import SheetStyle
 from app.schemas.char_sheet_specific import Character, CharacterClassEntry
 from app.schemas.note import NoteCreate
@@ -39,6 +41,7 @@ from app.services.character_mechanics import apply_rest
 from app.services.character_seeding import (
     build_blank_anarchy_character_data,
     build_blank_character_data,
+    build_blank_draw_steel_character_data,
     classes_require_vigor,
     normalize_attr_alias,
     prof_bonus_for,
@@ -123,6 +126,11 @@ async def create_character(
     *,
     metatype: str = "Human",
     keywords: list[str] | None = None,
+    hero_class: str = "Censor",
+    subclass: str = "",
+    career: str = "",
+    level: int = 1,
+    kit_name: str | None = None,
 ) -> CharacterRecord:
     """Create a new character for a user, enforcing limits.
 
@@ -131,8 +139,11 @@ async def create_character(
       saves, and weapon/armor proficiencies from `GlobalClass`.
     - Shadowrun: Anarchy 2.0: seeds attributes, metatype starting Edge, the 14
       Anarchy skills, and an Unarmed attack entry (no classes required).
+    - Draw Steel: seeds class Stamina/Recoveries/Heroic Resource, ancestry
+      Size/Speed, optional Kit modifier, and pinned starter Ability cards.
     """
     family = system_family_for(style)
+    starter_cards: list[dict] = []
     if family == SystemFamily.DND5E:
         if not classes:
             raise CharacterServiceError("At least one class is required.")
@@ -144,6 +155,19 @@ async def create_character(
             vigor_enabled=vigor_enabled,
             weapon_mastery_enabled=weapon_mastery_enabled,
         )
+    elif family == SystemFamily.DRAW_STEEL:
+        await _assert_within_character_limit(session, current_user)
+        blank_data, starter_cards = await build_blank_draw_steel_character_data(
+            session,
+            name,
+            current_user,
+            hero_class=hero_class,
+            subclass=subclass,
+            ancestry=ancestry,
+            career=career,
+            level=level,
+            kit_name=kit_name,
+        )
     else:
         await _assert_within_character_limit(session, current_user)
         blank_data = await build_blank_anarchy_character_data(
@@ -151,6 +175,7 @@ async def create_character(
         )
 
     new_char = CharacterRecord(
+        id=str(uuid.uuid4()),
         name=name,
         style=style,
         owner_id=current_user.id,
@@ -158,6 +183,10 @@ async def create_character(
     )
 
     session.add(new_char)
+    if starter_cards:
+        await session.flush()
+        for card_dict in starter_cards:
+            session.add(CharacterCard(character_id=new_char.id, **card_dict))
     await session.commit()
     await session.refresh(new_char)
 
@@ -182,6 +211,20 @@ async def rest_character(
     char = await get_character(session, character_id, current_user)
     new_data = apply_rest(char.character_data, kind, options, style=char.style)
     char.character_data = new_data
+    if kind == "respite" and system_family_for(char.style) == SystemFamily.DRAW_STEEL:
+        # Refill non-consumable card uses tracked on the hero's deck.
+        card_rows = (
+            await session.execute(
+                select(CharacterCard).where(
+                    CharacterCard.character_id == character_id,
+                    CharacterCard.uses_max.is_not(None),
+                )
+            )
+        ).scalars().all()
+        for crow in card_rows:
+            if crow.card_type == "treasure" and crow.subtype.lower() == "consumable":
+                continue
+            crow.uses_current = crow.uses_max
     await session.commit()
     await session.refresh(char)
     return char
@@ -190,6 +233,7 @@ async def rest_character(
 _IMMUTABLE_UPDATE_KEYS: frozenset[str] = frozenset({"owner_id", "style", "prof_bonus"})
 MAX_IMPORT_ALLIES = 500
 MAX_IMPORT_NOTES = 500
+MAX_IMPORT_CARDS = 500
 
 
 async def update_character(session: AsyncSession, character_id: str, update_data: dict, current_user: UserContext) -> CharacterRecord:
@@ -460,6 +504,13 @@ async def export_character(
             .order_by(CharacterNote.created_at.desc())
         )
     ).scalars().all()
+    cards_rows = (
+        await session.execute(
+            select(CharacterCard)
+            .where(CharacterCard.character_id == character_id)
+            .order_by(CharacterCard.sort_order.asc(), CharacterCard.created_at.asc())
+        )
+    ).scalars().all()
     return {
         "version": EXPORT_VERSION,
         "exported_at": datetime.now(timezone.utc).isoformat(),
@@ -473,6 +524,25 @@ async def export_character(
         "notes": [
             {"title": n.title, "body_md": n.body_md} for n in notes_rows
         ],
+        "cards": [
+            {
+                "card_type": c.card_type,
+                "subtype": c.subtype,
+                "category": c.category,
+                "title": c.title,
+                "level": c.level,
+                "cost": c.cost,
+                "tags": list(c.tags or []),
+                "meta": dict(c.meta or {}),
+                "body_md": c.body_md,
+                "zone": c.zone,
+                "uses_current": c.uses_current,
+                "uses_max": c.uses_max,
+                "is_custom": bool(c.is_custom),
+                "sort_order": c.sort_order,
+            }
+            for c in cards_rows
+        ],
     }
 
 
@@ -485,6 +555,7 @@ async def import_character(
     version: int = EXPORT_VERSION,
     allies: list[dict[str, Any]] | None = None,
     notes: list[dict[str, Any]] | None = None,
+    cards: list[dict[str, Any]] | None = None,
 ) -> CharacterRecord:
     """Import a character from an exported JSON envelope.
 
@@ -509,10 +580,13 @@ async def import_character(
 
     allies_in = allies or []
     notes_in = notes or []
+    cards_in = cards or []
     if not isinstance(allies_in, list) or len(allies_in) > MAX_IMPORT_ALLIES:
         raise CharacterServiceError(f"Import exceeds maximum of {MAX_IMPORT_ALLIES} allies.", status_code=400)
     if not isinstance(notes_in, list) or len(notes_in) > MAX_IMPORT_NOTES:
         raise CharacterServiceError(f"Import exceeds maximum of {MAX_IMPORT_NOTES} notes.", status_code=400)
+    if not isinstance(cards_in, list) or len(cards_in) > MAX_IMPORT_CARDS:
+        raise CharacterServiceError(f"Import exceeds maximum of {MAX_IMPORT_CARDS} cards.", status_code=400)
 
     character_data = migrate_character_data(character_data, version, style=style)
 
@@ -529,6 +603,7 @@ async def import_character(
     # Validate addon payloads up front so we don't half-create the character.
     ally_payloads = [AllyCreate(**a) for a in allies_in]
     note_payloads = [NoteCreate(**n) for n in notes_in]
+    card_payloads = [CharacterCardCreate(**c) for c in cards_in]
 
     # Pre-assign fresh ally UUIDs so any soft `ally_id` links on Shadow Amps
     # or Inventory items can be relinked by name on import (or cleared if the
@@ -571,6 +646,25 @@ async def import_character(
             character_id=new_char.id,
             title=payload.title,
             body_md=payload.body_md,
+        ))
+    for idx, payload in enumerate(card_payloads):
+        session.add(CharacterCard(
+            character_id=new_char.id,
+            source_card_id=None,
+            card_type=payload.card_type,
+            subtype=payload.subtype,
+            category=payload.category,
+            title=payload.title,
+            level=payload.level,
+            cost=payload.cost,
+            tags=list(payload.tags),
+            meta=dict(payload.meta),
+            body_md=payload.body_md,
+            zone=payload.zone,
+            uses_current=payload.uses_current,
+            uses_max=payload.uses_max,
+            is_custom=payload.is_custom,
+            sort_order=payload.sort_order if payload.sort_order else idx,
         ))
 
     await session.commit()
