@@ -35,9 +35,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.deps import get_current_user, get_db, read_json_upload
 from app.models.user import User
 from app.schemas.ally import Ally, AllyCreate
+from app.schemas.cards import CardReorderPayload, CharacterCardCreate, CharacterCardOut
 from app.schemas.char_sheet_global import SheetStyle
 from app.schemas.note import Note, NoteCreate
 from app.services.ally_service import create_ally, list_allies
+from app.services.card_service import (
+    add_card_from_catalog,
+    create_character_card,
+    list_character_cards,
+    reorder_character_cards,
+)
 from app.services.character_io import EXPORT_VERSION, MAX_IMPORT_BYTES, export_filename_for
 from app.services.character_service import (
     CharacterServiceError,
@@ -58,7 +65,16 @@ router = APIRouter()
 
 
 class RestRequest(BaseModel):
-    kind: Literal["short", "long", "new_run", "heal_all"]
+    kind: Literal[
+        "short",
+        "long",
+        "new_run",
+        "heal_all",
+        "respite",
+        "start_combat",
+        "end_combat",
+        "catch_breath",
+    ]
     options: dict = Field(default_factory=dict)
 
 
@@ -75,6 +91,14 @@ async def rest_endpoint(
             "id": rec.id,
             "edge_current": rec.character_data.get("edge_current"),
             "wounds": rec.character_data.get("wounds"),
+        }
+    if rec.style == SheetStyle.DRAW_STEEL:
+        return {
+            "id": rec.id,
+            "stamina_current": rec.character_data.get("stamina_current"),
+            "recoveries_current": rec.character_data.get("recoveries_current"),
+            "victories": rec.character_data.get("victories"),
+            "heroic_resource_current": rec.character_data.get("heroic_resource_current"),
         }
     return {
         "id": rec.id,
@@ -139,6 +163,7 @@ async def import_endpoint(
             db, name, style, envelope["character_data"], UserContext.from_user(current_user), version=version,
             allies=envelope.get("allies"),
             notes=envelope.get("notes"),
+            cards=envelope.get("cards"),
         )
     except CharacterServiceError:
         raise
@@ -196,3 +221,64 @@ async def create_note_endpoint(
 ):
     row = await create_note(db, character_id, payload, UserContext.from_user(current_user))
     return Note.model_validate(row)
+
+
+# ---------------------------------------------------------------------------
+# Cards — list / create / copy-from-catalog / reorder on a character
+# ---------------------------------------------------------------------------
+
+
+@router.get("/{character_id}/cards", response_model=list[CharacterCardOut])
+async def list_character_cards_endpoint(
+    character_id: str,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    rows = await list_character_cards(db, character_id, UserContext.from_user(current_user))
+    return [CharacterCardOut.model_validate(r) for r in rows]
+
+
+@router.post("/{character_id}/cards", response_model=CharacterCardOut, status_code=201)
+async def create_character_card_endpoint(
+    character_id: str,
+    payload: CharacterCardCreate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    row = await create_character_card(db, character_id, payload, UserContext.from_user(current_user))
+    return CharacterCardOut.model_validate(row)
+
+
+@router.post(
+    "/{character_id}/cards/from-catalog/{global_card_id}",
+    response_model=CharacterCardOut,
+    status_code=201,
+)
+async def add_character_card_from_catalog_endpoint(
+    character_id: str,
+    global_card_id: str,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+    zone: str | None = None,
+):
+    row = await add_card_from_catalog(
+        db,
+        character_id,
+        global_card_id,
+        UserContext.from_user(current_user),
+        zone=zone,
+    )
+    return CharacterCardOut.model_validate(row)
+
+
+@router.patch("/{character_id}/cards/reorder", response_model=list[CharacterCardOut])
+async def reorder_character_cards_endpoint(
+    character_id: str,
+    payload: CardReorderPayload,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    rows = await reorder_character_cards(
+        db, character_id, payload.ordered_ids, UserContext.from_user(current_user)
+    )
+    return [CharacterCardOut.model_validate(r) for r in rows]

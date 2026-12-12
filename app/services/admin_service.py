@@ -21,6 +21,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cli.ingest import run_ingestion_in_session
+from app.models.cards import GlobalCard
 from app.models.char_sheet import (
     GlobalAbility,
     GlobalArmor,
@@ -64,6 +65,7 @@ _GLOBAL_TABLES: tuple[tuple[str, type], ...] = (
     ("maneuvers", GlobalCombatManeuver),
     ("destinies", GlobalDestiny),
     ("abilities", GlobalAbility),
+    ("cards", GlobalCard),
 )
 
 

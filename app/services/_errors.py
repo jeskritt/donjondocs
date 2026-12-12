@@ -67,6 +67,13 @@ class DomainConflictError(DomainServiceError):
         super().__init__(message, status_code=409)
 
 
+class CardServiceError(ServiceError):
+    """Card library & character deck service error with a user-safe message."""
+
+    def __init__(self, message: str, status_code: int = 400):
+        super().__init__(message, status_code=status_code)
+
+
 async def service_error_handler(_request: Request, exc: ServiceError) -> JSONResponse:
     body: dict = {"detail": exc.message}
     latest = getattr(exc, "latest", None)

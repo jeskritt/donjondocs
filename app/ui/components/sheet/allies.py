@@ -37,6 +37,7 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 # — DND5E, A5E, UM5, Voidrunner, airship-style fantasy — keeps it.
 ALLY_TYPE_SUGGESTIONS = ["Contact", "Companion", "Pet", "Wildshape", "Vehicle", "User Defined"]
 SRA2_ALLY_TYPE_SUGGESTIONS = ["Contact", "Spirit", "Drone", "Vehicle", "NPC / Threat", "User Defined"]
+DRAW_STEEL_ALLY_TYPE_SUGGESTIONS = ["Retainer", "Minion", "Companion", "Mount", "Contact", "User Defined"]
 
 # Ally types whose body field auto-seeds with a stat-block template, mapped to
 # the template file to seed. Pet/Companion/Wildshape share the 5e monster
@@ -69,6 +70,10 @@ def _read_stat_block_template(ally_type: str, style: SheetStyle | None = None) -
         if not fname:
             return None
         return (_SRA2_TEMPLATE_DIR / fname).read_text(encoding="utf-8")
+    if style == SheetStyle.DRAW_STEEL:
+        if ally_type in {"Retainer", "Minion", "Companion", "Mount"}:
+            return (_TEMPLATE_DIR / "draw_steel_stat_block_template.md").read_text(encoding="utf-8")
+        return None
     fname = TYPE_TEMPLATES.get(ally_type)
     if not fname:
         return None
@@ -86,6 +91,8 @@ def ally_type_options(style: SheetStyle | None) -> list[str]:
     """Suggestion list for the ally-type select."""
     if style == SheetStyle.SHADOWRUN_ANARCHY_2:
         return list(SRA2_ALLY_TYPE_SUGGESTIONS)
+    if style == SheetStyle.DRAW_STEEL:
+        return list(DRAW_STEEL_ALLY_TYPE_SUGGESTIONS)
     hide_vehicle = style == SheetStyle.SHADOWDARK
     return [t for t in ALLY_TYPE_SUGGESTIONS if t != "Vehicle" or not hide_vehicle]
 

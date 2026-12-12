@@ -5,6 +5,7 @@ from nicegui import ui
 from app.services.session import service_session
 from app.schemas.char_sheet_global import SheetStyle
 from app.schemas.char_sheet_specific import CharacterClassEntry
+from app.services.card_service import list_global_cards
 from app.services.character_service import create_character, CharacterServiceError
 from app.services.global_items_service import list_classes
 from app.ui.auth import current_user_context
@@ -13,6 +14,7 @@ from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 from app.ui.components.character_editor import open_character_editor
 from app.ui.components.anarchy_editor import open_anarchy_character_editor
+from app.ui.components.draw_steel_editor import open_draw_steel_character_editor
 from app.rule_systems import CREATOR_SYSTEM_SPECS, SystemFamily, system_family_for, system_spec_for
 
 
@@ -59,6 +61,45 @@ async def sheet_creator_page():
                 )
 
     async def do_create(style: SheetStyle):
+        if system_family_for(style) == SystemFamily.DRAW_STEEL:
+            async with service_session() as session:
+                kit_rows = await list_global_cards(
+                    session,
+                    user,
+                    source=SheetStyle.DRAW_STEEL.value,
+                    card_type="kit",
+                    limit=200,
+                )
+            kit_names = [k.title for k in kit_rows]
+            form = await open_draw_steel_character_editor(
+                available_kits=kit_names,
+                title="New Draw Steel Hero",
+                confirm_label="Create",
+            )
+            if form is None:
+                return
+            async with service_session() as session:
+                try:
+                    new_char = await create_character(
+                        session,
+                        form["name"],
+                        style,
+                        user,
+                        ancestry=form["ancestry"],
+                        hero_class=form["hero_class"],
+                        subclass=form["subclass"],
+                        career=form["career"],
+                        level=form["level"],
+                        kit_name=form["kit_name"],
+                    )
+                    notify_success(f"Created {form['name']}!")
+                    ui.navigate.to(f"/character/{new_char.id}")
+                except CharacterServiceError as e:
+                    notify_error(e.message)
+                except Exception as e:
+                    notify_error(f"Failed to create character: {str(e)}")
+            return
+
         if system_family_for(style) == SystemFamily.SHADOWRUN_ANARCHY_2:
             form = await open_anarchy_character_editor(
                 title="New Shadowrun: Anarchy 2.0 Runner",

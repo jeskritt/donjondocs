@@ -1,0 +1,105 @@
+{
+  "style": "Draw Steel",
+  "kind": "classes",
+  "items": [
+    {
+      "name": "Beastheart",
+      "description": "A beastheart never fights alone! You travel with a ferocious beast by your side—no trained pet, but an untamed creature such as a wolf, a basilisk, or even a young dragon. Bound to you by a primordial connection, your companion honors your wishes just as you are guided by their instincts. But beware! As battle rages on, your companion may succumb to a blood-soaked rampage, lashing out at enemies and friends alike.",
+      "reference": "Draw Steel: Beastheart",
+      "hit_dice": "21 (+12/lvl)",
+      "primary_ability": "Might, Intuition",
+      "saving_throws": "Recoveries: 12",
+      "proficiencies": "Potency: Might"
+    },
+    {
+      "name": "Censor",
+      "description": "Demons and deathless fear you. Criminals run from the sight of your shadow. Agents of chaos, blasphemers, and heretics tremble at the sound of your voice. You carry the power of the gods, armed with wrath and sent out into the world first to seek, then censor those whose actions—or even existence—are anathema to your church.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "21 (+9/lvl)",
+      "primary_ability": "Might, Presence",
+      "saving_throws": "Recoveries: 12",
+      "proficiencies": "Potency: Presence"
+    },
+    {
+      "name": "Conduit",
+      "description": "The power of the gods flows through you! As a vessel for divine power, you don't just keep your allies in the fight. You make those allies more effective, even as you rain divine energy down upon your foes. Though the deity or saint you serve might have other faithful and clergy, you are special among worshippers, receiving your abilities from the highest source.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "18 (+6/lvl)",
+      "primary_ability": "Intuition",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Intuition"
+    },
+    {
+      "name": "Elementalist",
+      "description": "Air for movement. Earth for permanence. Fire for destruction. Water for change. Green for growth. Rot for death. Void for the mystery that which cannot be known. Years of study and practice and poring over tomes brought you the revelations that allow you to manipulate these building blocks of reality. Now you use your mastery of the seven elements to destroy, create, and warp the world with magic.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "18 (+6/lvl)",
+      "primary_ability": "Reason",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Reason"
+    },
+    {
+      "name": "Fury",
+      "description": "You do not temper the heat of battle within you. You unleash it! Your experience in the wild taught you the secrets of predators, and now, like the raptor, the panther, the wolf, you channel unfettered anger into martial prowess. Primordial Chaos is your ally. Let others use finesse to clean up the wreckage left in your wake.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "21 (+9/lvl)",
+      "primary_ability": "Might, Agility",
+      "saving_throws": "Recoveries: 10",
+      "proficiencies": "Potency: Might"
+    },
+    {
+      "name": "Null",
+      "description": "The mind is not separate from the body. Perfection of one requires perfection of the other. You strive for perfect discipline, perfect order, mastery over mind and body, becoming an unarmed psionic warrior who dampens and absorbs magic and psionics. You require no weapons, no tools. You suffice.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "21 (+9/lvl)",
+      "primary_ability": "Agility, Intuition",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Intuition"
+    },
+    {
+      "name": "Shadow",
+      "description": "Subtlety is your art, the tip of the blade your brush. You studied at a secret college, specializing in alchemy, illusion, or shadow-magics. Your training and knowledge place you among the elite ranks of assassins, spies, and commandos. But more potent than any weapon or sorcery is your insight into your enemies' weaknesses.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "18 (+6/lvl)",
+      "primary_ability": "Agility",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Agility"
+    },
+    {
+      "name": "Summoner",
+      "description": "You are the armada. The kings of old would trade armies for your abilities. You've undertaken the tradition that conjures an endless supply of warriors. You are the summoner, the mage who takes their dreams and makes them manifest.",
+      "reference": "Draw Steel: Summoner",
+      "hit_dice": "15 (+6/lvl)",
+      "primary_ability": "Reason",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Reason"
+    },
+    {
+      "name": "Tactician",
+      "description": "Strategist. Defender. Leader. With weapon in hand, you lead allies into the maw of battle, barking out commands that inspire your fellow heroes to move faster and strike more precisely. All the while, you stand between your compatriots and death, taunting the followers of evil to best you if they can.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "21 (+9/lvl)",
+      "primary_ability": "Might, Reason",
+      "saving_throws": "Recoveries: 10",
+      "proficiencies": "Potency: Reason"
+    },
+    {
+      "name": "Talent",
+      "description": "A rare few people are born with the potential to harness psionic power, but only those who experience an awakening, a significant event that activates a talent's abilities, can tap into the mind's full potential. You are one of those people—a master of psionics and a source of incredible power created through sheer force of will. You can move and change matter, time, gravity, the laws of physics, or another creature's mind.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "18 (+6/lvl)",
+      "primary_ability": "Reason, Presence",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Reason"
+    },
+    {
+      "name": "Troubadour",
+      "description": "The whole world's a stage, and everyone on it, an actor. No one knows this better than the troubadour. You find energy in the drama of everyday life and know how to draw spectacle forth from even the most mundane of situations. You accent highs and deepen lows in service to whoever might witness your performance.",
+      "reference": "Draw Steel: Heroes",
+      "hit_dice": "18 (+6/lvl)",
+      "primary_ability": "Agility, Presence",
+      "saving_throws": "Recoveries: 8",
+      "proficiencies": "Potency: Presence"
+    }
+  ]
+}

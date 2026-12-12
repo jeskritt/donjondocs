@@ -56,6 +56,7 @@ def build_sidebar():
         _nav_item("Dashboard", "/", "dashboard", collapsed)
         _nav_item("Characters", "/characters", "groups", collapsed)
         _nav_item("Creatures", "/creatures", "pets", collapsed)
+        _nav_item("Card Library", "/cards", "style", collapsed)
         _nav_item("Combat Tracker", "/combat", "sports_martial_arts", collapsed)
         _nav_item("Domains", "/domains", "fort", collapsed)
         _nav_item("New Character", "/sheet/new", "post_add", collapsed)

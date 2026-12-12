@@ -22,7 +22,7 @@ from app.rule_systems import SheetStyle, SystemFamily, system_family_for
 from app.services._errors import CharacterServiceError
 
 
-EXPORT_VERSION = 7
+EXPORT_VERSION = 8
 
 # Hard cap on uploaded import payloads (shared by REST API and NiceGUI upload
 # dialogs). A real character export is a few KB; 1 MiB leaves comfortable
@@ -93,6 +93,14 @@ def _migrate_v6_to_v7(data: dict) -> dict:
     return data
 
 
+def _migrate_v7_to_v8(data: dict) -> dict:
+    """v8: envelope-level change adding optional `cards` sibling array for
+    card-driven systems (stored in `character_cards`). The character_data blob
+    itself is unchanged, so this migrator is a pass-through.
+    """
+    return data
+
+
 _MIGRATIONS: dict[int, Callable[[dict], dict]] = {
     # Keyed by source version. Each entry migrates a character_data dict
     # from version N up to version N+1. When EXPORT_VERSION bumps, add
@@ -101,12 +109,18 @@ _MIGRATIONS: dict[int, Callable[[dict], dict]] = {
     4: _migrate_v4_to_v5,
     5: _migrate_v5_to_v6,
     6: _migrate_v6_to_v7,
+    7: _migrate_v7_to_v8,
 }
 
 
 _SRA2_MIGRATIONS: dict[int, Callable[[dict], dict]] = {
-    # Shadowrun: Anarchy 2.0 introduced at EXPORT_VERSION 7; future SRA2
-    # schema migrations register here independently of 5e-family migrators.
+    # Shadowrun: Anarchy 2.0 introduced at EXPORT_VERSION 7.
+    7: _migrate_v7_to_v8,
+}
+
+
+_DRAW_STEEL_MIGRATIONS: dict[int, Callable[[dict], dict]] = {
+    # Draw Steel introduced at EXPORT_VERSION 8.
 }
 
 
@@ -131,6 +145,12 @@ def migrate_character_data(
         if from_version < 7:
             raise CharacterServiceError(
                 f"Shadowrun: Anarchy 2.0 exports require version >= 7 (got {from_version})."
+            )
+    elif family == SystemFamily.DRAW_STEEL:
+        table = _DRAW_STEEL_MIGRATIONS
+        if from_version < 8:
+            raise CharacterServiceError(
+                f"Draw Steel exports require version >= 8 (got {from_version})."
             )
     else:
         table = _MIGRATIONS
