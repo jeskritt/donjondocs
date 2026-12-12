@@ -89,6 +89,53 @@ def test_markdown_sanitizer_preserves_standard_markdown_formatting():
         assert expected in cleaned
 
 
+def test_markdown_extras_middle_word_em_strike_cuddled_lists_and_link_patterns():
+    from nicegui.elements.markdown import _freeze, prepare_content
+
+    from app.ui.components.sheet.helpers import (
+        DEFAULT_MARKDOWN_EXTRAS,
+        PLAIN_MARKDOWN_EXTRAS,
+    )
+
+    # Dict-valued extras must remain hashable for NiceGUI 4.2's LRU cache.
+    default_frozen = _freeze(DEFAULT_MARKDOWN_EXTRAS)
+    plain_frozen = _freeze(PLAIN_MARKDOWN_EXTRAS)
+
+    md = (
+        "Identifier: foo_bar_baz, *italic*, _also italic_, ~~slain goblin~~.\n"
+        "Bare: https://example.com/foo_bar.\n"
+        "Parens: (see https://example.com/guide).\n"
+        "Wiki: https://en.wikipedia.org/wiki/Dungeons_%26_Dragons_(5th_edition).\n"
+        "Existing: [SRD](https://example.com/srd) and <a href=\"https://example.com/raw\">raw</a>.\n"
+        "Code: `https://example.com/code` and javascript:alert(1)\n"
+        "Loot:\n"
+        "- Torch\n"
+        "- Rope\n"
+    )
+    rendered = sanitize_markdown_html(prepare_content(md, default_frozen))
+    assert "foo_bar_baz" in rendered
+    assert "<em>bar</em>" not in rendered
+    assert "<em>italic</em>" in rendered
+    assert "<em>also italic</em>" in rendered
+    assert "<s>slain goblin</s>" in rendered
+    assert '<a href="https://example.com/foo_bar" rel="noopener noreferrer">https://example.com/foo_bar</a>.' in rendered
+    assert '(see <a href="https://example.com/guide" rel="noopener noreferrer">https://example.com/guide</a>).' in rendered
+    assert 'href="https://en.wikipedia.org/wiki/Dungeons_%26_Dragons_(5th_edition)"' in rendered
+    assert '<a href="https://example.com/srd" rel="noopener noreferrer">SRD</a>' in rendered
+    assert '<a href="https://example.com/raw" rel="noopener noreferrer">raw</a>' in rendered
+    assert "<code>https://example.com/code</code>" in rendered
+    assert 'href="javascript:' not in rendered
+    assert "<ul>" in rendered and "<li>Torch</li>" in rendered and "<li>Rope</li>" in rendered
+
+    plain = sanitize_markdown_html(
+        prepare_content("**Line 1:** a\n**Line 2:** https://example.com/x\nItems:\n- ~~Old~~", plain_frozen)
+    )
+    assert "<br>" in plain
+    assert 'href="https://example.com/x"' in plain
+    assert "<s>Old</s>" in plain
+    assert "<li><s>Old</s></li>" in plain
+
+
 # ---------------------------------------------------------------------------
 # 3. Input Max-Length Bounds
 # ---------------------------------------------------------------------------

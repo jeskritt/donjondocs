@@ -33,11 +33,12 @@ _ITALIC_LINE = re.compile(r"^\*{1,2}([^*][^*]*?)\*{1,2}\s*$")
 # the SRD style guide tends toward H1. Order in the file wins.
 _HEADING = re.compile(r"^(#{1,4})\s+(.+?)\s*$")
 
-# `*Challenge* 1/8 (25 XP)` or `**Challenge** 1 (200 XP)` — capture the token
-# after the field name. Tolerant to single- or double-asterisks (italic vs
-# bold), extra spaces, and the dagger/emsp glyphs upstream homebrewery uses.
-# Bounded `{1,3}` quantifiers avoid polynomial ReDoS backtracking on repeated `*`.
-_CHALLENGE = re.compile(r"\*{1,3}\s*Challenge\s*\*{1,3}\s*([^\s(*]+)", re.IGNORECASE)
+# `*Challenge* 1/8 (25 XP)`, `**Challenge** 1 (200 XP)`, `**CR** 2 (XP 450; PB +2)`,
+# A5e subtitle `*Large Beast (CR 1)*`, or Shadowdark `**LV** 3` / `LV 3`.
+# Bounded `{1,3}` quantifiers avoid ReDoS.
+_CHALLENGE = re.compile(r"\*{1,3}\s*(?:Challenge|CR)\s*\*{1,3}\s*([^\s(*]+)", re.IGNORECASE)
+_PAREN_CR = re.compile(r"\(\s*(?:BASE\s+)?CR\s+([0-9]+(?:/[0-9]+)?)\s*\)", re.IGNORECASE)
+_SHADOWDARK_LV = re.compile(r"(?:\*{1,3}\s*)?\bLV\b(?:\s*\*{1,3})?\s*[:.]?\s*(\d{1,2})\b", re.IGNORECASE)
 
 # Splits a size/type italic line into its non-comma tokens. We also split on
 # `/` so compound creature types like `aberration/undead` resolve to two
@@ -89,10 +90,18 @@ def parse_stat_block(body_md: str) -> dict[str, str]:
             _extract_size_and_type(m.group(1), out)
             break
 
-    # Challenge can appear anywhere; one match wins.
+    # Challenge / Shadowdark LV can appear anywhere; first match wins.
     cr_match = _CHALLENGE.search(body_md)
     if cr_match:
         out["challenge_rating"] = cr_match.group(1).strip().rstrip("(").strip()
+    else:
+        pcr_match = _PAREN_CR.search(body_md)
+        if pcr_match:
+            out["challenge_rating"] = pcr_match.group(1).strip()
+        else:
+            lv_match = _SHADOWDARK_LV.search(body_md)
+            if lv_match:
+                out["challenge_rating"] = f"LV {lv_match.group(1)}"
 
     return out
 

@@ -21,6 +21,17 @@ Disposition = Literal["friendly", "neutral", "enemy"]
 CombatMode = Literal["setup", "play"]
 ConditionTickTiming = Literal["end", "start"]
 CombatantSourceKind = Literal["custom", "creature", "library", "character"]
+MonsterRole = Literal["standard", "elite", "horde", "heroic"]
+CalcInclusion = Literal["auto", "party", "enemy", "exclude"]
+DifficultyCalculatorId = Literal[
+    "dnd2014_dmg",
+    "dnd2014_xanathar",
+    "dnd2024",
+    "a5e",
+    "forge_of_foes",
+    "shadowdark",
+]
+PartySourceMode = Literal["auto", "manual"]
 
 
 def _uuid() -> str:
@@ -92,6 +103,17 @@ class Combatant(BaseModel):
     immunities: str = Field(default="", max_length=500)
     condition_immunities: str = Field(default="", max_length=500)
 
+    # Encounter difficulty metadata (optional; auto-populated on import).
+    # `cr` holds canonical 5e CR strings ("0", "1/8", "1/4", "1/2", "1".."30").
+    # `level` holds PC level (all systems) or Monster LV (Shadowdark).
+    # `monster_role` & `heroic_level` power A5e MoMe + MoMe II rules.
+    # `calc_inclusion` lets GMs include neutral allies or exclude monsters fighting each other.
+    cr: str | None = Field(default=None, max_length=10)
+    level: int | None = Field(default=None, ge=0, le=20)
+    monster_role: MonsterRole = "standard"
+    heroic_level: int = Field(default=0, ge=0, le=20)
+    calc_inclusion: CalcInclusion = "auto"
+
     # Play-time tracking.
     concentrating: bool = False
     conditions: list[ActiveCondition] = Field(default_factory=list, max_length=40)
@@ -99,6 +121,19 @@ class Combatant(BaseModel):
 
     # Shadowrun: Anarchy 2.0 wound state (used when encounter style is SRA2).
     sra2: Sra2CombatWounds = Field(default_factory=Sra2CombatWounds)
+
+
+class EncounterDifficultyConfig(BaseModel):
+    """Per-encounter difficulty calculator preferences stored inside `state_data`."""
+
+    # None = automatically follow the encounter's `system_style` default calculator.
+    calculator: DifficultyCalculatorId | None = None
+    party_mode: PartySourceMode = "auto"
+    manual_party_size: int = Field(default=4, ge=1, le=20)
+    manual_party_level: int = Field(default=1, ge=0, le=20)
+    include_hidden: bool = False
+    fof_tier_scaling: bool = False
+    show_breakdown: bool = False
 
 
 class CombatEncounterState(BaseModel):
@@ -112,6 +147,7 @@ class CombatEncounterState(BaseModel):
     init_groups: list[InitiativeGroup] = Field(default_factory=list, max_length=50)
     combatants: list[Combatant] = Field(default_factory=list, max_length=200)
     encounter_notes: str = Field(default="", max_length=5000)
+    difficulty: EncounterDifficultyConfig = Field(default_factory=EncounterDifficultyConfig)
 
 
 class EncounterGroupCreate(BaseModel):

@@ -22,6 +22,14 @@ from app.schemas.combat import (
 )
 from app.schemas.creature import CreatureCreate
 from app.services.combat_conditions import conditions_for_style, is_sra2_style
+from app.services.combat_difficulty import (
+    CR_OPTIONS,
+    is_a5e_style,
+    is_shadowdark_style,
+    normalize_cr,
+    resolve_calculator_id,
+    supports_difficulty_calculator,
+)
 from app.services.combat_engine import apply_hp_delta, apply_sra2_damage
 from app.services.creature_parser import parse_stat_block
 from app.services.creature_service import create_creature
@@ -540,6 +548,14 @@ def open_combatant_editor_dialog(
     existing = _find_combatant(cur_state, editing_id) if editing_id else None
     is_edit = existing is not None
     sra2_mode = is_sra2_style(system_style)
+    shadowdark_mode = is_shadowdark_style(system_style)
+    show_calc = supports_difficulty_calculator(system_style)
+    active_calc = resolve_calculator_id(system_style, cur_state.difficulty.calculator)
+    show_a5e_roles = (
+        is_a5e_style(system_style)
+        or active_calc == "a5e"
+        or (is_edit and existing is not None and existing.monster_role != "standard")
+    )
 
     group_opts: dict[str, str] = {"": "Individual (No Group)"}
     for g in cur_state.init_groups:
@@ -593,6 +609,7 @@ def open_combatant_editor_dialog(
 
         # System-specific defense & health inputs.
         hp_max_in = hp_cur_in = hp_temp_in = ac_in = dr_in = None
+        cr_in = level_in = role_in = heroic_lv_in = calc_inc_in = None
         armor_in = phys_in = ment_in = light_cnt_in = ser_cnt_in = None
 
         if sra2_mode:
@@ -632,6 +649,68 @@ def open_combatant_editor_dialog(
                 dr_in = ui.number("DR", value=existing.dr if is_edit else 0, min=0, step=1).props(
                     "dense outlined"
                 ).classes("flex-1")
+
+            if show_calc:
+                ui.separator().classes("my-2")
+                ui.label("Encounter Difficulty Stats").classes(
+                    "text-xs font-semibold uppercase tracking-wider text-indigo-300"
+                )
+                with ui.row().classes("w-full gap-2 mt-1 items-center"):
+                    level_label = "PC / Monster LV" if shadowdark_mode else "PC Level (optional)"
+                    default_lv = existing.level if is_edit else (1 if (disp_in.value == "friendly" or shadowdark_mode) else None)
+                    level_in = ui.number(
+                        level_label,
+                        value=default_lv,
+                        min=0 if shadowdark_mode else 1,
+                        max=20,
+                        step=1,
+                    ).props("dense outlined").classes("flex-1")
+                    if not is_edit and not shadowdark_mode:
+                        def _sync_new_level(e, lv_el=level_in):
+                            if e.value == "enemy" and lv_el.value == 1:
+                                lv_el.set_value(None)
+                            elif e.value == "friendly" and lv_el.value in (None, ""):
+                                lv_el.set_value(1)
+                        disp_in.on_value_change(_sync_new_level)
+                    if not shadowdark_mode:
+                        cr_opts = {"": "Unset", **{c: f"CR {c}" for c in CR_OPTIONS}}
+                        cur_cr = normalize_cr(existing.cr) if is_edit else None
+                        cr_in = ui.select(
+                            options=cr_opts,
+                            value=cur_cr or "",
+                            label="Challenge Rating (CR)",
+                        ).props("dense outlined options-dense").classes("flex-1")
+                    calc_inc_in = ui.select(
+                        options={
+                            "auto": "Auto (by Disposition)",
+                            "party": "Include in Party / Ally",
+                            "enemy": "Count as Enemy",
+                            "exclude": "Exclude from Calc",
+                        },
+                        value=existing.calc_inclusion if is_edit else "auto",
+                        label="Difficulty Calc",
+                    ).props("dense outlined options-dense").classes("flex-1")
+
+                if show_a5e_roles and not shadowdark_mode:
+                    with ui.row().classes("w-full gap-2 mt-1 items-center"):
+                        role_in = ui.select(
+                            options={
+                                "standard": "Standard",
+                                "elite": "Elite (×2 CR)",
+                                "horde": "Horde (40%/20%)",
+                                "heroic": "Heroic (+Lv)",
+                            },
+                            value=existing.monster_role if is_edit else "standard",
+                            label="A5e Monster Type",
+                        ).props("dense outlined options-dense").classes("flex-1")
+                        heroic_lv_in = ui.number(
+                            "Heroic Monster Level (1–20)",
+                            value=existing.heroic_level if is_edit else 0,
+                            min=0,
+                            max=20,
+                            step=1,
+                        ).props("dense outlined").classes("flex-1")
+                        heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
         vuln_in = ui.input("Vulnerabilities", value=existing.vulnerabilities if is_edit else "").props(
             "dense outlined"
@@ -685,12 +764,30 @@ def open_combatant_editor_dialog(
             else:
                 new_max = max(0, int(hp_max_in.value or 0))
                 new_cur = max(0, int(hp_cur_in.value if hp_cur_in.value is not None else new_max))
+                lv_val = (
+                    max(0 if shadowdark_mode else 1, min(20, int(level_in.value)))
+                    if (level_in is not None and level_in.value not in (None, ""))
+                    else None
+                )
+                cr_val = normalize_cr(cr_in.value) if cr_in is not None else (existing.cr if is_edit else None)
+                inc_val = (calc_inc_in.value or "auto") if calc_inc_in is not None else (existing.calc_inclusion if is_edit else "auto")
+                role_val = (role_in.value or "standard") if role_in is not None else (existing.monster_role if is_edit else "standard")
+                heroic_val = (
+                    max(0, min(20, int(heroic_lv_in.value or 0)))
+                    if (heroic_lv_in is not None and role_val == "heroic")
+                    else 0
+                )
                 extra = {
                     "hp_max": new_max,
                     "hp_current": new_cur,
                     "hp_temp": max(0, int(hp_temp_in.value or 0)),
                     "ac": max(0, int(ac_in.value or 0)),
                     "dr": max(0, int(dr_in.value or 0)),
+                    "level": lv_val,
+                    "cr": cr_val,
+                    "calc_inclusion": inc_val,
+                    "monster_role": role_val,
+                    "heroic_level": heroic_val,
                 }
 
             common = {

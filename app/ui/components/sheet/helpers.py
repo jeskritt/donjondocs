@@ -1,6 +1,33 @@
+import re
+from typing import Any
+
 from nicegui import ui
 
 from app.services.markdown_sanitize import sanitize_markdown_html
+
+# Linear-time bare HTTP(S) URL matcher for markdown2's `link-patterns` extra:
+# - Negative lookbehind skips URLs already inside HTML attributes (`href="..."`) or words.
+# - Allows single-level balanced parentheses (e.g. Wikipedia links) without nested quantifiers.
+# - Excludes trailing sentence punctuation (`.,;:!?`) from the link target.
+_BARE_URL_RE = re.compile(
+    r'(?<![="\'\w/])https?://[^\s<>"\'()\[\]]+'
+    r'(?:\([^\s<>"\'()\[\]]+\)[^\s<>"\'()\[\]]*)*'
+    r'(?<![.,;:!?])'
+)
+
+DEFAULT_MARKDOWN_EXTRAS: dict[str, Any] = {
+    "fenced-code-blocks": None,
+    "tables": None,
+    "middle-word-em": False,
+    "strike": None,
+    "cuddled-lists": None,
+    "link-patterns": [(_BARE_URL_RE, r"\g<0>")],
+}
+
+PLAIN_MARKDOWN_EXTRAS: dict[str, Any] = {
+    **DEFAULT_MARKDOWN_EXTRAS,
+    "break-on-newline": None,
+}
 
 
 _PROF_ICONS = {
@@ -37,20 +64,23 @@ def render_markdown(
     text,
     *,
     classes: str = 'w-full px-2 py-1 text-gray-200',
-    extras: list[str] | None = None,
+    extras: list[str] | dict[str, Any] | None = None,
 ) -> None:
     """Render user-authored Markdown sanitized server-side via `nh3`.
 
     Blocks raw HTML injection (UI-redressing `<form>`/`<input>`/Tailwind
     overlays, external `<img>` beacons, and script tags) across all surfaces,
-    including shared Public Creatures.
+    including shared Public Creatures. Uses NiceGUI 4.2 dict-valued `extras`
+    by default (`middle-word-em: False`, `strike`, `cuddled-lists`, and safe
+    HTTP(S) `link-patterns` alongside `fenced-code-blocks` and `tables`).
     """
     if not text:
         return
-    kwargs: dict = {"sanitize": sanitize_markdown_html}
-    if extras is not None:
-        kwargs["extras"] = extras
-    ui.markdown(str(text), **kwargs).classes(classes)
+    ui.markdown(
+        str(text),
+        extras=DEFAULT_MARKDOWN_EXTRAS if extras is None else extras,
+        sanitize=sanitize_markdown_html,
+    ).classes(classes)
 
 
 def render_plain_markdown(
@@ -72,7 +102,7 @@ def render_plain_markdown(
     render_markdown(
         text,
         classes=classes,
-        extras=['fenced-code-blocks', 'tables', 'break-on-newline'],
+        extras=PLAIN_MARKDOWN_EXTRAS,
     )
 
 

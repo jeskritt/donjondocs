@@ -41,8 +41,6 @@ bcrypt==5.0.0
     # via -r requirements.in
 bidict==0.24.1
     # via python-socketio
-certifi==2026.10.23
-    # via nicegui
 cffi==2.1.1
     # via argon2-cffi-bindings
 click==8.5.1
@@ -102,6 +100,8 @@ markupsafe==3.0.4
     # via
     #   jinja2
     #   mako
+meteorjson==3.13.0
+    # via nicegui
 multidict==7.2.1
     # via
     #   aiohttp
@@ -109,12 +109,10 @@ multidict==7.2.1
     #   yarl
 nh3==0.3.8
     # via -r requirements.in
-nicegui==4.1.0
+nicegui==4.2.0
     # via -r requirements.in
 opentelemetry-api==1.45.2
     # via fastapi
-orjson==3.13.0
-    # via nicegui
 packaging==26.3
     # via limits
 propcache==0.5.4

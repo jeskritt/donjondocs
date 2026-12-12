@@ -59,6 +59,9 @@ logger = logging.getLogger(__name__)
 _TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "components" / "sheet"
 _TEMPLATES = {
     "monster": "stat_block_template.md",
+    "a5e monster": "a5e_stat_block_template.md",
+    "cyberpunk 5e npc": "cyberpunk_stat_block_template.md",
+    "shadowdark monster": "shadowdark_stat_block_template.md",
     "vehicle": "vehicle_stat_block_template.md",
     "shadowrun threat": "sra2_stat_block_template.md",
 }
@@ -208,9 +211,17 @@ async def creatures_page():
                 with ui.row().classes("w-full items-center gap-2 -mt-1"):
                     ui.label("Seed template:").classes("text-xs text-gray-500")
                     ui.select(
-                        options=["Monster", "Vehicle", "Shadowrun Threat"], value="Monster",
+                        options=[
+                            "Monster",
+                            "A5e Monster",
+                            "Cyberpunk 5e NPC",
+                            "Shadowdark Monster",
+                            "Vehicle",
+                            "Shadowrun Threat",
+                        ],
+                        value="Monster",
                         on_change=_swap_template,
-                    ).props("dense options-dense").classes("w-44")
+                    ).props("dense options-dense").classes("w-48")
 
             async def _apply_parser():
                 """Run the parser against the current textarea content and

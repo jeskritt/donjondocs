@@ -72,6 +72,13 @@ def _read_stat_block_template(ally_type: str, style: SheetStyle | None = None) -
     fname = TYPE_TEMPLATES.get(ally_type)
     if not fname:
         return None
+    if fname == "stat_block_template.md":
+        if style == SheetStyle.SHADOWDARK:
+            fname = "shadowdark_stat_block_template.md"
+        elif style in (SheetStyle.A5E, SheetStyle.VOIDRUNNER):
+            fname = "a5e_stat_block_template.md"
+        elif style in (SheetStyle.GENEFUNK, SheetStyle.CARBON):
+            fname = "cyberpunk_stat_block_template.md"
     return (_TEMPLATE_DIR / fname).read_text(encoding="utf-8")
 
 

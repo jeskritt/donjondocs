@@ -50,6 +50,7 @@ class StatBlockPreset:
     body_md: str
     source_group: str  # "Library" | "Creature Catalog"
     creature_id: str | None = None
+    challenge_rating: str = ""
 
 
 def _parse_json_dict(raw: str | None) -> dict | None:
@@ -220,6 +221,7 @@ async def list_ally_presets(
                 body_md=cr.body_md or "",
                 source_group="Creature Catalog",
                 creature_id=cr.id,
+                challenge_rating=(cr.challenge_rating or "").strip(),
             )
         )
 
