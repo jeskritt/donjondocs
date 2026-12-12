@@ -209,7 +209,12 @@ async def open_catalog_picker_dialog(
                 ac_in.set_value(parsed.get("ac", 10))
                 dr_in.set_value(parsed.get("dr", 0))
                 if shadowdark_mode and lv_in is not None:
-                    lv_in.set_value(parsed.get("level"))
+                    sd_lv = parsed.get("level")
+                    if sd_lv is None and preset.challenge_rating:
+                        raw_lv = preset.challenge_rating.upper().replace("LV", "").strip(" :.")
+                        if raw_lv.isdigit():
+                            sd_lv = max(0, min(20, int(raw_lv)))
+                    lv_in.set_value(sd_lv)
                 elif cr_in is not None:
                     detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr"))
                     cr_in.set_value(detected_cr or "")

@@ -87,7 +87,7 @@ flowchart LR
 
 Independent user-owned stat blocks at `/creatures` and `/creatures/{id}` (`app/models/creature.py`, `app/services/creature_service.py`, `app/services/creature_parser.py`, `app/services/creature_io.py`):
 - Visibility predicate: `(is_public == True) OR (owner_id == me)` — public creatures are read-only for peers, editable only by owner/admin.
-- Supports Monster, Vehicle, and Shadowrun Threat templates, 1- or 2-column `.phb` rendering, stat-block metadata parsing, and copy/import (both always reset `is_public = False`).
+- Supports Monster (5e), A5e Monster, Cyberpunk 5e NPC (DR), Shadowdark Monster, Vehicle, and Shadowrun Threat templates, 1- or 2-column `.phb` rendering, stat-block metadata parsing (including inline Shadowdark `AC/HP/D/LV` blocks), and copy/import (both always reset `is_public = False`).
 
 ## Combat Tracker & Encounter Builder
 

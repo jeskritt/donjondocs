@@ -33,6 +33,9 @@ _CHALLENGE_INLINE_RE = re.compile(
     re.IGNORECASE,
 )
 _SD_LEVEL_RE = re.compile(r"\b(?:LV|LEVEL)\s*[:.]?\s*(\d{1,2})\b", re.IGNORECASE)
+_SD_AC_INLINE_RE = re.compile(r"\bAC\s+(\d{1,2})\b", re.IGNORECASE)
+_SD_HP_INLINE_RE = re.compile(r"\bHP\s+(\d{1,4})\b", re.IGNORECASE)
+_SD_DEX_INLINE_RE = re.compile(r"(?:^|[,\s])D\s*([+-]\d+)\b")
 _A5E_ROLE_RE = re.compile(r"\b(elite|horde|heroic)\b", re.IGNORECASE)
 
 
@@ -236,12 +239,27 @@ def parse_combat_stats(
                     if norm is not None:
                         out["cr"] = norm
 
-        if resolved_style == SheetStyle.SHADOWDARK and "level" not in out:
-            m_lv = _SD_LEVEL_RE.search(plain_ln)
-            if m_lv:
-                lv_num = int(m_lv.group(1))
-                if 0 <= lv_num <= 20:
-                    out["level"] = lv_num
+        if resolved_style == SheetStyle.SHADOWDARK or (
+            _SD_AC_INLINE_RE.search(plain_ln) and _SD_HP_INLINE_RE.search(plain_ln) and _SD_LEVEL_RE.search(plain_ln)
+        ):
+            if "ac" not in out:
+                m_sd_ac = _SD_AC_INLINE_RE.search(plain_ln)
+                if m_sd_ac:
+                    out["ac"] = max(0, int(m_sd_ac.group(1)))
+            if "hp_max" not in out:
+                m_sd_hp = _SD_HP_INLINE_RE.search(plain_ln)
+                if m_sd_hp:
+                    out["hp_max"] = max(0, int(m_sd_hp.group(1)))
+            if "init_mod" not in out:
+                m_sd_dex = _SD_DEX_INLINE_RE.search(plain_ln)
+                if m_sd_dex:
+                    out["init_mod"] = int(m_sd_dex.group(1))
+            if "level" not in out:
+                m_lv = _SD_LEVEL_RE.search(plain_ln)
+                if m_lv:
+                    lv_num = int(m_lv.group(1))
+                    if 0 <= lv_num <= 20:
+                        out["level"] = lv_num
 
         if "ac" not in out:
             val = _extract_labeled_value(ln, ("armor class", "ac"))

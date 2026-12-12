@@ -420,6 +420,39 @@ def test_parsers_extract_cr_role_and_levels():
     psd = parse_combat_stats(sd_block, SheetStyle.SHADOWDARK)
     assert psd["level"] == 6
 
+    # Native verbatim inline Shadowdark book stat block (AC, HP, D +1 -> init_mod, LV 3).
+    sd_inline = (
+        "> ## Angel, Seraph\n"
+        "> *Medium Celestial*\n"
+        "> AC 14 (chainmail), HP 14, ATK 2 longsword +3 (1d8), MV near (fly), "
+        "S +3, D +1, C +1, I +2, W +3, Ch +3, AL L, LV 3"
+    )
+    psd_in = parse_combat_stats(sd_inline, SheetStyle.SHADOWDARK)
+    assert psd_in["ac"] == 14
+    assert psd_in["hp_max"] == 14
+    assert psd_in["init_mod"] == 1
+    assert psd_in["level"] == 3
+    assert parse_stat_block(sd_inline)["challenge_rating"] == "LV 3"
+
+    # Verify all three new Creature Catalog templates parse cleanly.
+    from pathlib import Path
+    tdir = Path("app/ui/components/sheet")
+
+    sd_tmpl = (tdir / "shadowdark_stat_block_template.md").read_text(encoding="utf-8")
+    p_sd_t = parse_combat_stats(sd_tmpl, SheetStyle.SHADOWDARK)
+    assert p_sd_t["ac"] == 13 and p_sd_t["hp_max"] == 14 and p_sd_t["init_mod"] == 2 and p_sd_t["level"] == 3
+    assert parse_stat_block(sd_tmpl)["challenge_rating"] == "LV 3"
+
+    a5e_tmpl = (tdir / "a5e_stat_block_template.md").read_text(encoding="utf-8")
+    p_a5e_t = parse_combat_stats(a5e_tmpl, SheetStyle.A5E)
+    assert p_a5e_t["ac"] == 15 and p_a5e_t["hp_max"] == 45 and p_a5e_t["init_mod"] == 2 and p_a5e_t["cr"] == "3"
+    assert parse_stat_block(a5e_tmpl)["challenge_rating"] == "3"
+
+    cp_tmpl = (tdir / "cyberpunk_stat_block_template.md").read_text(encoding="utf-8")
+    p_cp_t = parse_combat_stats(cp_tmpl, SheetStyle.GENEFUNK)
+    assert p_cp_t["ac"] == 15 and p_cp_t["hp_max"] == 33 and p_cp_t["dr"] == 2 and p_cp_t["cr"] == "2"
+    assert parse_stat_block(cp_tmpl)["challenge_rating"] == "2"
+
 @pytest.mark.asyncio
 async def test_extract_character_level_for_combat_tracker(db_session: AsyncSession):
     from app.schemas.char_sheet_specific import CharacterClassEntry
