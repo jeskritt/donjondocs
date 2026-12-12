@@ -147,7 +147,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 13 screenshots — including Combat Tracker, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 15 screenshots — including Combat Encounter Builder & Difficulty Calculator, Combat Play Mode, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Nine rulesets across eight system cards
 
