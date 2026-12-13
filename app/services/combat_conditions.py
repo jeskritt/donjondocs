@@ -52,6 +52,19 @@ SRA2_CONDITIONS: tuple[str, ...] = (
     "Sustaining",
 )
 
+DRAW_STEEL_CONDITIONS: tuple[str, ...] = (
+    "Bleeding",
+    "Dazed",
+    "Frightened",
+    "Grabbed",
+    "Prone",
+    "Restrained",
+    "Slowed",
+    "Surprised",
+    "Taunted",
+    "Weakened",
+)
+
 _STYLE_CONDITIONS: dict[SheetStyle, tuple[str, ...]] = {
     SheetStyle.DND5E: CORE_5E_CONDITIONS,
     SheetStyle.DND5E_2024: CORE_5E_CONDITIONS,
@@ -62,6 +75,7 @@ _STYLE_CONDITIONS: dict[SheetStyle, tuple[str, ...]] = {
     SheetStyle.GENEFUNK: tuple(sorted(CORE_5E_CONDITIONS + CYBER_5E_EXTRA_CONDITIONS)),
     SheetStyle.CARBON: tuple(sorted(CORE_5E_CONDITIONS + CYBER_5E_EXTRA_CONDITIONS)),
     SheetStyle.SHADOWRUN_ANARCHY_2: SRA2_CONDITIONS,
+    SheetStyle.DRAW_STEEL: DRAW_STEEL_CONDITIONS,
 }
 
 _DR_DEFAULT_STYLES: frozenset[SheetStyle] = frozenset({
@@ -84,6 +98,11 @@ def resolve_style(style_or_str: SheetStyle | str | None) -> SheetStyle:
 def is_sra2_style(style_or_str: SheetStyle | str | None) -> bool:
     """Return True if the encounter uses Shadowrun: Anarchy 2.0 wound/damage rules."""
     return system_family_for(resolve_style(style_or_str)) == SystemFamily.SHADOWRUN_ANARCHY_2
+
+
+def is_draw_steel_style(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Draw Steel alternating-initiative & Stamina rules."""
+    return system_family_for(resolve_style(style_or_str)) == SystemFamily.DRAW_STEEL
 
 
 def show_dr_by_default(style_or_str: SheetStyle | str | None) -> bool:

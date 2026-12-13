@@ -51,6 +51,7 @@ class StatBlockPreset:
     source_group: str  # "Library" | "Creature Catalog"
     creature_id: str | None = None
     challenge_rating: str = ""
+    extra_meta: dict | None = None
 
 
 def _parse_json_dict(raw: str | None) -> dict | None:
@@ -78,6 +79,9 @@ def extract_ability_stat_block(row: GlobalAbility) -> dict:
         "stat_block_md": meta.get("stat_block_md") or "",
         "stat_block_only": bool(meta.get("stat_block_only", False)),
         "summary": row.description or "",
+        "ds_monster": meta.get("ds_monster") if isinstance(meta.get("ds_monster"), dict) else None,
+        "monster_family": str(meta.get("monster_family") or ""),
+        "malice_features": meta.get("malice_features") if isinstance(meta.get("malice_features"), list) else [],
     }
 
 
@@ -156,20 +160,31 @@ async def list_ally_presets(
         ally_type = info["ally_type"]
         if not stat_md or not ally_type:
             continue
+        if ally_type == "Malice":
+            continue
         if style == SheetStyle.SHADOWDARK and ally_type == "Vehicle":
             continue
         key = f"lib:ability:{row.id}"
         if key in seen_keys:
             continue
         seen_keys.add(key)
+        ds_m = info.get("ds_monster")
+        if ds_m and style == SheetStyle.DRAW_STEEL:
+            org_lbl = str(ds_m.get("organization") or "").title()
+            ev_val = ds_m.get("ev", 0)
+            lvl_val = ds_m.get("level", 1)
+            lbl = f"[{ally_type} · L{lvl_val} {org_lbl} · EV {ev_val}] {row.name}"
+        else:
+            lbl = f"[Library · {ally_type}] {row.name}"
         presets.append(
             StatBlockPreset(
                 key=key,
-                label=f"[Library · {ally_type}] {row.name}",
+                label=lbl,
                 name=row.name,
                 ally_type=str(ally_type),
                 body_md=stat_md,
                 source_group="Library",
+                extra_meta=ds_m,
             )
         )
 
@@ -226,3 +241,27 @@ async def list_ally_presets(
         )
 
     return presets
+
+
+async def list_draw_steel_malice_sets(
+    session: AsyncSession,
+    owner_id: str | None = None,
+) -> list[dict]:
+    """Return all Draw Steel Malice feature sets (`Basic Malice` + 63 monster family sets)."""
+    rows = await list_abilities(session, SheetStyle.DRAW_STEEL, owner_id=owner_id)
+    out: list[dict] = []
+    for row in rows:
+        info = extract_ability_stat_block(row)
+        if info.get("ally_type") != "Malice" or not info.get("malice_features"):
+            continue
+        out.append(
+            {
+                "name": row.name,
+                "monster_family": info.get("monster_family") or row.name.replace(" Malice", ""),
+                "features": info["malice_features"],
+                "reference": row.reference or "Draw Steel: Monsters",
+            }
+        )
+    # Basic Malice always first, then alphabetical by family.
+    out.sort(key=lambda x: (0 if x["monster_family"].lower() == "basic" else 1, x["name"].lower()))
+    return out

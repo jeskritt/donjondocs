@@ -18,9 +18,10 @@ import json
 from nicegui import context as nicegui_context, ui
 
 from app.rule_systems import SheetStyle
+from app.schemas.card_systems import DRAW_STEEL_CREATOR_LICENSE_FOOTER
 from app.schemas.combat import CombatEncounterState, EncounterUpdate
 from app.schemas.creature import CreatureCreate
-from app.services.combat_conditions import is_sra2_style
+from app.services.combat_conditions import is_draw_steel_style, is_sra2_style
 from app.services.combat_engine import import_keeps_into
 from app.services.combat_io import export_encounter_filename, export_pack_filename
 from app.services.combat_service import (
@@ -910,6 +911,11 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
             else:
                 render_markdown(c.stat_block_md or "*No stat block text stored.*")
 
+        if is_draw_steel_style(view_state["system_style"]):
+            ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
+                "text-[11px] text-gray-500 text-center max-w-4xl mx-auto mt-3"
+            )
+
     async def _load():
         await flush_pending_saver(f"combat:{encounter_id}")
         async with service_session() as session:
@@ -927,8 +933,12 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
             return
         view_state["combatant"] = found
         view_state["system_style"] = enc.system_style
-        sra2 = is_sra2_style(enc.system_style) or ("wound threshold" in found.stat_block_md.lower())
-        view_state["phb_style"] = not sra2
+        use_dark_md = (
+            is_sra2_style(enc.system_style)
+            or is_draw_steel_style(enc.system_style)
+            or ("wound threshold" in found.stat_block_md.lower())
+        )
+        view_state["phb_style"] = not use_dark_md
         _viewer.refresh()
 
     with ui.column().classes("page-content"):

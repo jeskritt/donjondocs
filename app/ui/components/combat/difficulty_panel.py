@@ -18,6 +18,7 @@ from app.schemas.combat import (
     DifficultyCalculatorId,
     EncounterDifficultyConfig,
 )
+from app.services.combat_conditions import is_draw_steel_style
 from app.services.combat_difficulty import (
     CALCULATOR_LABELS,
     DifficultySeverity,
@@ -83,6 +84,7 @@ def render_difficulty_panel(
         return
 
     shadowdark = is_shadowdark_style(system_style)
+    draw_steel = is_draw_steel_style(system_style)
     badge_col, bar_cls = _SEVERITY_BADGE.get(assessment.severity, _SEVERITY_BADGE["none"])
     border_cls = _SEVERITY_BORDER.get(assessment.severity, "border-gray-800")
 
@@ -160,7 +162,7 @@ def render_difficulty_panel(
                     for thr in assessment.thresholds:
                         val_txt = (
                             f"{int(round(thr.value)):,}"
-                            if thr.unit == "XP"
+                            if thr.unit in {"XP", "EV"}
                             else format_cr_value(thr.value)
                         )
                         cls = (
@@ -214,14 +216,14 @@ def render_difficulty_panel(
                         "Level",
                         value=cfg.manual_party_level,
                         min=0 if shadowdark else 1,
-                        max=10 if shadowdark else 20,
+                        max=10 if (shadowdark or draw_steel) else 20,
                         step=1,
                     ).props("dense outlined").classes("w-16 text-xs")
 
                     async def _commit_manual_party(_=None) -> None:
                         new_sz = max(1, min(20, int(sz_in.value or 4)))
                         min_lv = 0 if shadowdark else 1
-                        max_lv = 10 if shadowdark else 20
+                        max_lv = 10 if (shadowdark or draw_steel) else 20
                         new_lv = max(min_lv, min(max_lv, int(lv_in.value if lv_in.value is not None else 1)))
                         if new_sz == cfg.manual_party_size and new_lv == cfg.manual_party_level:
                             return
@@ -241,6 +243,28 @@ def render_difficulty_panel(
                         ).props("flat dense no-caps size=xs").classes("text-emerald-300 text-[11px]")
 
             with ui.row().classes("items-center gap-3 flex-wrap"):
+                if draw_steel:
+                    vic_in = ui.number(
+                        "Avg Victories",
+                        value=int(state.draw_steel.avg_victories or 0),
+                        min=0,
+                        max=30,
+                        step=1,
+                    ).props("dense outlined").classes("w-28 text-xs").tooltip(
+                        "Every 2 average Victories adds +1 virtual hero to Party ES (and boosts Start Combat Malice)"
+                    )
+
+                    async def _commit_vic(_=None) -> None:
+                        nv = max(0, min(30, int(vic_in.value or 0)))
+                        live = get_state().model_copy(deep=True)
+                        if live.draw_steel.avg_victories == nv:
+                            return
+                        live.draw_steel.avg_victories = nv
+                        await save_state(live)
+
+                    vic_in.on("blur", _commit_vic)
+                    vic_in.on("keydown.enter", _commit_vic)
+
                 if assessment.hidden_enemy_count > 0 or cfg.include_hidden:
                     hidden_suffix = (
                         f" (+{assessment.hidden_enemy_count})" if assessment.hidden_enemy_count > 0 else ""

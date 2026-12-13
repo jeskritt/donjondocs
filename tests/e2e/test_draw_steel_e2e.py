@@ -55,7 +55,7 @@ def test_draw_steel_hero_creation_sheet_cards_and_library(
     page.get_by_text("Also save copy to Card Library (reusable)").click()
     page.get_by_text("Share publicly (DM / 3rd-party)").click()
     page.get_by_role("button", name="Create Card").click()
-    expect(page.get_by_text("Sunblade of Delian Tomb")).to_be_visible()
+    expect(page.get_by_text("Sunblade of Delian Tomb", exact=True)).to_be_visible()
 
     # 4. Visit /cards Card Library and verify official seeded cards + our new public DM card appear
     page.goto(f"{base}/cards")
@@ -63,5 +63,5 @@ def test_draw_steel_hero_creation_sheet_cards_and_library(
     expect(page.get_by_text("DRAW STEEL Creator License")).to_be_visible()
     page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Sunblade of Delian Tomb")
     page.get_by_role("button", name="Filter").click()
-    expect(page.get_by_text("Sunblade of Delian Tomb")).to_be_visible()
+    expect(page.get_by_text("Sunblade of Delian Tomb", exact=True)).to_be_visible()
     expect(page.get_by_text("Public •")).to_be_visible()

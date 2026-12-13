@@ -17,7 +17,7 @@ Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, c
 Next to your characters sit four campaign tools:
 - **Card Library (`/cards`)** — browse official seeded skill/ability/item/title cards (starting with **Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
 - **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
-- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator**, stage hidden waves and Keep PC rosters, roll initiative, and run turn-by-turn combat with auto-expiring conditions, Bloodied/Concentration DC alerts, and pop-out stat blocks.
+- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator** (including **Draw Steel** ES/EV budgets & Victories scaling), stage hidden waves and Keep PC rosters, roll initiative (or run **Draw Steel** alternating side-activation turns with Director's Malice pool, Monster Family Malice features, unified Minion Squads, and Villain Actions), and run turn-by-turn combat with auto-expiring conditions, Bloodied/Winded/Concentration alerts, and pop-out stat blocks.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
 
 ## What it's not
@@ -100,14 +100,19 @@ python main.py
 
 Open **http://localhost:8080** in your browser and sign in!
 
-> **Want to see populated sheets right away?**
+> **Want to see populated sheets or encounters right away?**
 > Go to **Characters → Import** and upload one of the sample sheets in `examples/`:
+> - `examples/Ser Kaelen (Draw Steel).json` (Draw Steel — Level 2 Human Censor / Exorcist with Shining Armor kit, pinned Ability cards, Perk, Title & Treasure)
 > - `examples/Torak Vermil.json` (Level Up: Advanced 5e — Level 5 Fighter)
 > - `examples/Marcus Hale (UM5 Armoury).json` (Ultramodern5 — Level 5 Grounder w/ Armoury gear, Modular Weapon & drone/vehicle)
 > - `examples/Nadia Chen (UM5 Freediver).json` (Ultramodern5 / NeuroSpasta — Level 5 Freediver w/ Dive Talents, Programs, SEED & Buzz-Bot)
 > - `examples/Vex Takahashi (GeneFunk).json` (GeneFunk 2090 — Level 5 Codehacker)
 > - `examples/Sora Vance (Carbon 2185).json` (Carbon 2185 — Level 5 Hacker / Robomancer)
 > - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0 — Combat Decker)
+>
+> Or go to **Combat Tracker → Import (.json)** to load a ready-to-run Adventure Pack:
+> - `examples/Queen_Bargnot_Throne_Room.draw_steel.adventure.json` (Draw Steel — 4 Heroes vs. Queen Bargnot, Goblin Minion Squads, Hidden Wave & Snare Tripwire)
+> - `examples/Hound_Master_Ambush.adventure.json` (D&D 5e — Roadside Ambush w/ Initiative Groups)
 
 ### Sharing on Wi-Fi for table play (LAN)
 

@@ -1,0 +1,351 @@
+{
+  "version": 8,
+  "exported_at": "2026-12-13T00:36:21.652668+00:00",
+  "name": "Ser Kaelen",
+  "style": "Draw Steel",
+  "character_data": {
+    "name": "Ser Kaelen",
+    "style": "Draw Steel",
+    "owner_id": "50475f66-4745-42af-b14a-86688b1ec780",
+    "ancestry": "Human",
+    "size": "1M",
+    "hero_class": "Censor",
+    "subclass": "Exorcist",
+    "level": 2,
+    "xp": 18,
+    "victories": 2,
+    "wealth": 3,
+    "renown": 2,
+    "hero_tokens": 2,
+    "might": 2,
+    "agility": 0,
+    "reason": 1,
+    "intuition": 2,
+    "presence": 2,
+    "potency_characteristic": "presence",
+    "stamina_current": 30,
+    "stamina_max": 30,
+    "stamina_temp": 0,
+    "recoveries_current": 12,
+    "recoveries_max": 12,
+    "recovery_value_override": null,
+    "heroic_resource_name": "Wrath",
+    "heroic_resource_current": 2,
+    "surges": 1,
+    "base_speed": 5,
+    "base_stability": 1,
+    "base_disengage": 1,
+    "immunities": [],
+    "weaknesses": [],
+    "conditions": [],
+    "modifiers": [
+      {
+        "id": "8f9dc5c9-9fab-45b2-a1ed-fd41a8a7d8ef",
+        "name": "Shining Armor",
+        "modifier_kind": "Kit",
+        "weapon_implement": "Medium Weapon (Longsword)",
+        "armor": "Heavy Armor & Shield",
+        "stamina_per_echelon": 12,
+        "speed_bonus": 0,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "benefits_md": "Heavy armor and medium weapon (Longsword & Shield).",
+        "active": true
+      }
+    ],
+    "skills": [
+      "Alertness",
+      "Endurance",
+      "Interrogate",
+      "Intimidate",
+      "Lead",
+      "Lore",
+      "Monsters",
+      "Religion",
+      "Strategy"
+    ],
+    "culture_environment": "Urban",
+    "culture_organization": "Bureaucratic",
+    "culture_upbringing": "Noble",
+    "languages": [
+      "Caelian",
+      "Szetch",
+      "Vaslorian"
+    ],
+    "career": "Templar",
+    "career_benefit": "Title & temple sanctuary across Vasloria",
+    "career_inciting_incident": "",
+    "complication_name": "Disgraced",
+    "complication_benefit": "+1 Renown among outcasts and mercenaries",
+    "complication_drawback": "Bane on Presence tests with high nobility",
+    "projects": [
+      {
+        "id": "f34c40cb-62e0-4fd0-ae2a-c5d38134b7b8",
+        "name": "Research the Order of the Ashen Veil",
+        "characteristic": "Reason / Intuition",
+        "points_current": 45,
+        "points_goal": 120,
+        "notes": "Checking cathedral archives in Capital during Respite."
+      }
+    ],
+    "gear_notes_md": "- Burnished plate of the Silver Order (Shining Armor kit)\n- Sanctified longsword & kite shield\n- Reliquary of Saint Velora, 2x Healing Potion, iron manacles",
+    "biography_md": "Once a decorated templar of the Silver Order, Ser Kaelen now rides with a band of wandering heroes to reclaim stolen relics and break goblin warbands."
+  },
+  "allies": [],
+  "notes": [
+    {
+      "title": "Oath & Session Log",
+      "body_md": "### Vow of the Ashen Vigil\nSer Kaelen swore to cleanse the Delian Tomb of Queen Bargnot's raiders and recover the stolen reliquary before the winter solstice.\n\n### Party Bonds\n- **Vesper (Shadow):** Scouts ahead; Kaelen covers her retreat.\n- **Talia (Elementalist):** Coordinates elemental zones with Kaelen's *Judgment*.\n- **Bram (Fury):** Friendly rival on the front line."
+    }
+  ],
+  "cards": [
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Common",
+      "title": "Melee Free Strike",
+      "level": 1,
+      "cost": "Free Strike",
+      "tags": [
+        "Charge",
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Free Strike",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "2 + M or A damage",
+        "tier2": "5 + M or A damage",
+        "tier3": "7 + M or A damage",
+        "spend": "",
+        "flavor": "A quick, reliable strike with your weapon or fists."
+      },
+      "body_md": "",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 0
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Common",
+      "title": "Ranged Free Strike",
+      "level": 1,
+      "cost": "Free Strike",
+      "tags": [
+        "Ranged",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Free Strike",
+        "action_type": "Main Action",
+        "distance": "Ranged 5",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "2 + M or A damage",
+        "tier2": "4 + M or A damage",
+        "tier3": "6 + M or A damage",
+        "spend": "",
+        "flavor": "A quick ranged shot or thrown weapon strike."
+      },
+      "body_md": "",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 1
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Shining Armor",
+      "title": "Protective Attack",
+      "level": null,
+      "cost": "Signature",
+      "tags": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Signature",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "5 + M or A damage",
+        "tier2": "8 + M or A damage",
+        "tier3": "11 + M or A damage",
+        "spend": "",
+        "flavor": "The strength of your assault makes it impossible for your foe to ignore you."
+      },
+      "body_md": "**Effect:** The target is taunted until the end of their next turn.",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 2
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Kit: Shining Armor",
+      "title": "Protective Attack",
+      "level": 1,
+      "cost": "Signature",
+      "tags": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Signature",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "5 + M or A damage",
+        "tier2": "8 + M or A damage",
+        "tier3": "11 + M or A damage",
+        "spend": "",
+        "flavor": "The strength of your assault makes it impossible for your foe to ignore you."
+      },
+      "body_md": "**Effect:** The target is taunted until the end of their next turn.",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 3
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Maneuver",
+      "category": "Censor",
+      "title": "Judgment",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ranged"
+      ],
+      "meta": {
+        "ability_kind": "",
+        "action_type": "Maneuver",
+        "distance": "Ranged 10",
+        "target": "One enemy",
+        "trigger": "",
+        "power_roll": "",
+        "tier1": "",
+        "tier2": "",
+        "tier3": "",
+        "spend": "",
+        "flavor": "You utter a prayer that outlines your foe in holy energy."
+      },
+      "body_md": "**Effect:** The target is judged by you until the end of the encounter, you use this ability again, you willingly end this effect (no action required), or another censor judges the target.\n\n**Effect:** Whenever a creature judged by you uses a main action and is within your line of effect, you can use a free triggered action to deal holy damage equal to twice your Presence score to them.\n\n**Effect:** When a creature judged by you is reduced to 0 Stamina, you can use a free triggered action to use this ability against a new target.\n\n**Effect:** Additionally, you can spend 1 wrath to take one of the following free triggered actions:\n\n**Effect:** - When an adjacent creature judged by you starts to shift, you make a melee free strike against them and their speed becomes 0 until the end of the current turn, preventing them from shifting. - When a creature judged by you within 10 squares makes a power roll, you cause them to take a bane on the roll. - When a creature judged by you within 10 squares uses an ability with a potency that targets only one creature, the potency is reduced by 1 for that creature. - If you damage a creature judged by you with a melee ability, the creature is taunted by you until the end of their next turn.\n\n**Effect:** You can choose only one free triggered action option at a time, even if multiple options are triggered by the same effect.",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 4
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Triggered Action",
+      "category": "Censor",
+      "title": "My Life for Yours",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ranged"
+      ],
+      "meta": {
+        "ability_kind": "Triggered",
+        "action_type": "Triggered Action",
+        "distance": "Ranged 10",
+        "target": "Self or one ally",
+        "trigger": "The target starts their turn or takes damage.",
+        "power_roll": "",
+        "tier1": "",
+        "tier2": "",
+        "tier3": "",
+        "spend": "**Effect (Spend 1 Wrath):** You can end one effect on the target that is ended by a saving throw or that ends at the end of their turn, or a prone target can stand up.",
+        "flavor": "You channel some of your vitality into more resilience for you or an ally."
+      },
+      "body_md": "**Effect:** You spend a Recovery and the target regains Stamina equal to your recovery value.",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 5
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Censor",
+      "title": "Arrest",
+      "level": 1,
+      "cost": "5 Wrath",
+      "tags": [
+        "Magic",
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Heroic",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature",
+        "trigger": "",
+        "power_roll": "Power Roll + Might",
+        "tier1": "6 + M holy damage; grabbed",
+        "tier2": "9 + M holy damage; grabbed",
+        "tier3": "13 + M holy damage; grabbed",
+        "spend": "",
+        "flavor": "\"I got you, you son of a bitch.\""
+      },
+      "body_md": "**Effect:** If the target makes a strike against a creature while grabbed this way, you can spend 3 wrath to deal holy damage to them equal to your Presence score, then change the target of the strike to another target within the strike's distance.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 6
+    },
+    {
+      "card_type": "feature",
+      "subtype": "Passive",
+      "category": "Censor",
+      "title": "Judgment",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Censor",
+        "Feature"
+      ],
+      "meta": {},
+      "body_md": "You pick out the enemies most worthy of your wrath and place a divine judgment upon them, censoring them with the power of your god. You have the following ability.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 7
+    }
+  ]
+}

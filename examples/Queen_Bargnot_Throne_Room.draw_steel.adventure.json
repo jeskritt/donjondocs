@@ -1,0 +1,859 @@
+{
+  "kind": "adventure_pack",
+  "version": 1,
+  "group_name": "Delian Tomb Raid (Draw Steel Example)",
+  "encounters": [
+    {
+      "name": "Throne Room of Queen Bargnot",
+      "system_style": "Draw Steel",
+      "state_data": {
+        "mode": "setup",
+        "round": 1,
+        "active_slot_id": null,
+        "auto_expand_active": true,
+        "init_groups": [
+          {
+            "id": "27cbf457-421b-46e2-bd31-9dbd16d18c1b",
+            "name": "Goblin Ambushers",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "turns_per_round": 1,
+            "turns_taken_this_round": 0
+          },
+          {
+            "id": "82c09828-e32d-4da9-b153-71a6ba077bef",
+            "name": "Queen Bargnot's Guard",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "turns_per_round": 1,
+            "turns_taken_this_round": 0
+          }
+        ],
+        "combatants": [
+          {
+            "id": "be271997-4465-4f39-a25f-0218926700bf",
+            "name": "Ser Kaelen (Censor)",
+            "disposition": "friendly",
+            "keep": true,
+            "visible": true,
+            "source_kind": "custom",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 30,
+            "hp_current": 30,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "hero",
+              "role": "",
+              "ev": 0,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 5,
+              "stability": 2,
+              "size": "1M",
+              "free_strike": 0,
+              "weaknesses": "",
+              "recoveries_current": 12,
+              "recoveries_max": 12,
+              "victories": 2,
+              "heroic_resource_name": "Wrath",
+              "heroic_resource_current": 2,
+              "monster_family": "",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "5bafd749-1856-452e-b404-8fffaee33512",
+            "name": "Vesper (Shadow)",
+            "disposition": "friendly",
+            "keep": true,
+            "visible": true,
+            "source_kind": "custom",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 24,
+            "hp_current": 24,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "hero",
+              "role": "",
+              "ev": 0,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 6,
+              "stability": 0,
+              "size": "1M",
+              "free_strike": 0,
+              "weaknesses": "",
+              "recoveries_current": 8,
+              "recoveries_max": 8,
+              "victories": 2,
+              "heroic_resource_name": "Insight",
+              "heroic_resource_current": 2,
+              "monster_family": "",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "8d6a0074-de09-45f7-8c0a-d9b83b5d7388",
+            "name": "Talia (Elementalist)",
+            "disposition": "friendly",
+            "keep": true,
+            "visible": true,
+            "source_kind": "custom",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 21,
+            "hp_current": 21,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "hero",
+              "role": "",
+              "ev": 0,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 5,
+              "stability": 0,
+              "size": "1M",
+              "free_strike": 0,
+              "weaknesses": "",
+              "recoveries_current": 8,
+              "recoveries_max": 8,
+              "victories": 2,
+              "heroic_resource_name": "Essence",
+              "heroic_resource_current": 2,
+              "monster_family": "",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "6ff3ec36-77d8-45d1-8069-edba2bd60141",
+            "name": "Bram (Fury)",
+            "disposition": "friendly",
+            "keep": true,
+            "visible": true,
+            "source_kind": "custom",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 30,
+            "hp_current": 30,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "hero",
+              "role": "",
+              "ev": 0,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 6,
+              "stability": 1,
+              "size": "1M",
+              "free_strike": 0,
+              "weaknesses": "",
+              "recoveries_current": 10,
+              "recoveries_max": 10,
+              "victories": 2,
+              "heroic_resource_name": "Ferocity",
+              "heroic_resource_current": 2,
+              "monster_family": "",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "7f813191-6257-41f2-9df0-a2d956dbb2d1",
+            "name": "Goblin Sniper (×4)",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": true,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "> ## Goblin Sniper\n> *Level 1 Minion Artillery • EV 3 for four minions • Goblin, Humanoid*\n> ___\n> - **Stamina** 3 • **Size** 1S • **Speed** 5 (Climb) • **Stability** 0 • **Free Strike** 2\n> - **With Captain** +5 bonus to ranged distance\n> ___\n> | M | A | R | I | P |\n> |:---:|:---:|:---:|:---:|:---:|\n> | -2 | +2 | +0 | +0 | -1 |\n> ___\n> ### Bow *(Signature Ability • Main Action)*\n> *Ranged, Strike, Weapon • Ranged 10 • One creature or object per minion*\n> **Power Roll + 2:**\n> - **≤ 11:** 2 damage\n> - **12–16:** 4 damage\n> - **17+:** 5 damage\n> **Effect:** If the sniper doesn't use a move action this turn, this ability gains an edge.\n>\n> ### Crafty\n> The sniper doesn't provoke opportunity attacks by moving.\n>",
+            "group_id": "27cbf457-421b-46e2-bd31-9dbd16d18c1b",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 12,
+            "hp_current": 12,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "minion",
+              "role": "Artillery",
+              "ev": 3,
+              "ev_per_four": 3,
+              "minion_count": 4,
+              "minion_stamina_each": 3,
+              "with_captain": "+5 bonus to ranged distance",
+              "speed": 5,
+              "stability": 0,
+              "size": "1S",
+              "free_strike": 2,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "Goblin",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "b13330ab-9268-4050-8fd4-e7701fb9bf6f",
+            "name": "Goblin Assassin",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": true,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "> ## Goblin Assassin\n> *Level 1 Horde Ambusher • EV 3 • Goblin, Humanoid*\n> ___\n> - **Stamina** 15 • **Size** 1S • **Speed** 6 (Climb) • **Stability** 0 • **Free Strike** 2\n> ___\n> | M | A | R | I | P |\n> |:---:|:---:|:---:|:---:|:---:|\n> | -2 | +2 | +0 | +0 | -2 |\n> ___\n> ### Sword Stab *(Signature Ability • Main Action)*\n> *Melee, Strike, Weapon • Melee 1 • One creature or object*\n> **Power Roll + 2:**\n> - **≤ 11:** 4 damage\n> - **12–16:** 6 damage\n> - **17+:** 7 damage\n> **Effect:** If this ability gains an edge or has a double edge, it deals an extra 2 damage.\n>\n> ### Shadow Chains *(3 Malice • Main Action)*\n> *Magic, Ranged, Strike • Ranged 10 • Three creatures*\n> **Power Roll + 2:**\n> - **≤ 11:** 2 corruption damage; A < 0 restrained (save ends)\n> - **12–16:** 4 corruption damage; A < 1 restrained (save ends)\n> - **17+:** 5 corruption damage; A < 2 restrained (save ends)\n>\n> ### Crafty\n> The assassin doesn't provoke opportunity attacks by moving.\n>\n> ### Slip Away\n> The assassin can attempt to hide even while observed.\n>",
+            "group_id": "27cbf457-421b-46e2-bd31-9dbd16d18c1b",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 30,
+            "hp_current": 30,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "horde",
+              "role": "Ambusher",
+              "ev": 3,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 6,
+              "stability": 0,
+              "size": "1S",
+              "free_strike": 4,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "Goblin",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "3972168f-18ea-4224-97fd-0519f43feedd",
+            "name": "Goblin Spinecleaver (×4)",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": true,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "> ## Goblin Spinecleaver\n> *Level 1 Minion Brute • EV 3 for four minions • Goblin, Humanoid*\n> ___\n> - **Stamina** 5 • **Size** 1S • **Speed** 5 (Climb) • **Stability** 0 • **Free Strike** 2\n> - **With Captain** +1 damage bonus to strikes\n> ___\n> | M | A | R | I | P |\n> |:---:|:---:|:---:|:---:|:---:|\n> | +2 | +0 | +0 | +0 | -1 |\n> ___\n> ### Axe *(Signature Ability • Main Action)*\n> *Melee, Strike, Weapon • Melee 1 • One creature or object per minion*\n> **Power Roll + 2:**\n> - **≤ 11:** 2 damage; push 1\n> - **12–16:** 4 damage; push 3\n> - **17+:** 5 damage; push 4\n>\n> ### Crafty\n> The spinecleaver doesn't provoke opportunity attacks by moving.\n>",
+            "group_id": "82c09828-e32d-4da9-b153-71a6ba077bef",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 20,
+            "hp_current": 20,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "minion",
+              "role": "Brute",
+              "ev": 3,
+              "ev_per_four": 3,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "+1 damage to strikes",
+              "speed": 5,
+              "stability": 0,
+              "size": "1S",
+              "free_strike": 2,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "Goblin",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "98671fae-44c6-4d52-b801-8eabf3cdd8cb",
+            "name": "Queen Bargnot",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": true,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": "82c09828-e32d-4da9-b153-71a6ba077bef",
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 80,
+            "hp_current": 80,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "leader",
+              "role": "Leader",
+              "ev": 12,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 5,
+              "stability": 1,
+              "size": "1S",
+              "free_strike": 4,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "Goblin",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "355b8972-ab2b-4f48-a85c-2e28344f391e",
+            "name": "Goblin Underboss",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": false,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "> ## Goblin Underboss\n> *Level 1 Horde Support • EV 3 • Goblin, Humanoid*\n> ___\n> - **Stamina** 15 • **Size** 1S • **Speed** 5 (Climb) • **Stability** 0 • **Free Strike** 1\n> ___\n> | M | A | R | I | P |\n> |:---:|:---:|:---:|:---:|:---:|\n> | -1 | +2 | +0 | +0 | +1 |\n> ___\n> ### Swordplay *(Signature Ability • Main Action)*\n> *Melee, Strike, Weapon • Melee 1 • One creature or object*\n> **Power Roll + 2:**\n> - **≤ 11:** 3 damage\n> - **12–16:** 4 damage\n> - **17+:** 5 damage\n> **Effect:** One ally adjacent to the target can make a free strike against them.\n>\n> ### Get Reckless! *(Maneuver)*\n> *Area • 5 burst • Each ally in the area*\n> **Effect:** Until the start of the underboss's next turn, each target gains an edge on strikes, and any strike made against a target gains an edge.\n> Strikes made against targets no longer gain an edge.\n>\n> ### Crafty\n> The underboss doesn't provoke opportunity attacks by moving.\n>",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 40,
+            "hp_current": 40,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "Hidden Wave — arrives from the side tunnel on Round 2!",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "horde",
+              "role": "Support",
+              "ev": 3,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 5,
+              "stability": 1,
+              "size": "1S",
+              "free_strike": 3,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "Goblin",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          },
+          {
+            "id": "6b5e3980-e592-44c5-af44-e5acb6be5c52",
+            "name": "Snare Tripwire",
+            "disposition": "enemy",
+            "keep": false,
+            "visible": true,
+            "source_kind": "library",
+            "source_id": null,
+            "stat_block_md": "",
+            "group_id": null,
+            "initiative": null,
+            "init_mod": 0,
+            "tie_breaker": 0,
+            "hp_max": 3,
+            "hp_current": 3,
+            "hp_temp": 0,
+            "ac": 10,
+            "dr": 0,
+            "vulnerabilities": "",
+            "resistances": "",
+            "immunities": "",
+            "condition_immunities": "",
+            "cr": null,
+            "level": 1,
+            "monster_role": "standard",
+            "heroic_level": 0,
+            "calc_inclusion": "auto",
+            "concentrating": false,
+            "conditions": [],
+            "notes": "",
+            "sra2": {
+              "armor": 0,
+              "phys_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "mental_thresholds": [
+                3,
+                6,
+                9
+              ],
+              "light": [
+                false,
+                false
+              ],
+              "serious": [
+                false
+              ],
+              "incapacitated": false,
+              "stim_patch_active": false
+            },
+            "ds": {
+              "organization": "terrain",
+              "role": "Hazard",
+              "ev": 1,
+              "ev_per_four": null,
+              "minion_count": 4,
+              "minion_stamina_each": 5,
+              "with_captain": "",
+              "speed": 5,
+              "stability": 0,
+              "size": "1M",
+              "free_strike": 0,
+              "weaknesses": "",
+              "recoveries_current": 0,
+              "recoveries_max": 0,
+              "victories": 0,
+              "heroic_resource_name": "",
+              "heroic_resource_current": 0,
+              "monster_family": "",
+              "turns_per_round": 1,
+              "turns_taken_this_round": 0,
+              "villain_actions_used": [
+                false,
+                false,
+                false
+              ]
+            }
+          }
+        ],
+        "encounter_notes": "### Director Notes\n- **Start of Combat Malice:** Avg Victories (2) + Living Heroes (4) + 1 = **7 Malice**.\n- **Captains:** Goblin Assassin captains the Goblin Snipers (+5 ranged distance); Queen Bargnot captains the Goblin Spinecleavers (+1 strike damage).\n- **Hidden Wave:** Reveal the **Goblin Underboss** on Round 2 via Hidden Waves.",
+        "difficulty": {
+          "calculator": "draw_steel",
+          "party_mode": "auto",
+          "manual_party_size": 4,
+          "manual_party_level": 1,
+          "include_hidden": false,
+          "fof_tier_scaling": false,
+          "show_breakdown": false
+        },
+        "draw_steel": {
+          "first_side": "heroes",
+          "first_side_roll": null,
+          "current_side": "heroes",
+          "last_activated_slot_id": null,
+          "malice": 0,
+          "malice_combat_started": false,
+          "villain_action_used_this_round": false,
+          "avg_victories": 2
+        }
+      }
+    }
+  ]
+}

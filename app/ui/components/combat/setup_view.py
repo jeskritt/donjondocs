@@ -14,8 +14,9 @@ from typing import Any, Awaitable, Callable
 
 from nicegui import ui
 
+from app.schemas.card_systems import DRAW_STEEL_CREATOR_LICENSE_FOOTER
 from app.schemas.combat import CombatEncounterState, Combatant, InitiativeGroup
-from app.services.combat_conditions import is_sra2_style, show_dr_by_default
+from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, show_dr_by_default
 from app.services.combat_difficulty import (
     is_shadowdark_style,
     normalize_cr,
@@ -24,6 +25,7 @@ from app.services.combat_difficulty import (
 from app.services.combat_engine import (
     clear_non_keeps,
     move_combatant_to_group,
+    roll_draw_steel_first_side,
     roll_initiatives,
 )
 from app.ui.components.combat.difficulty_panel import render_difficulty_panel
@@ -90,6 +92,7 @@ def render_setup_view(
     """Render the Setup Mode workspace (add combatants, create groups, drag-to-group, roll init)."""
     state = get_state()
     sra2_mode = is_sra2_style(system_style)
+    draw_steel_mode = is_draw_steel_style(system_style)
     shadowdark_mode = is_shadowdark_style(system_style)
     show_calc = supports_difficulty_calculator(system_style)
     show_dr = show_dr_by_default(system_style) or any(c.dr > 0 for c in state.combatants)
@@ -266,18 +269,35 @@ def render_setup_view(
                     )
 
             with ui.row().classes("items-center gap-1.5 flex-wrap"):
-                ui.button(
-                    f"Roll Missing (d{die_sides})",
-                    icon="casino",
-                    on_click=lambda: _roll_init(False),
-                    color=None,
-                ).props("flat dense").classes("text-amber-300 text-xs")
-                ui.button(
-                    "Roll All",
-                    icon="refresh",
-                    on_click=lambda: _roll_init(True),
-                    color=None,
-                ).props("flat dense").classes("text-slate-300 text-xs")
+                if draw_steel_mode:
+                    first_lbl = "Heroes First" if state.draw_steel.first_side == "heroes" else "Director First"
+                    roll_sfx = f" (d10: {state.draw_steel.first_side_roll})" if state.draw_steel.first_side_roll else ""
+                    ui.badge(f"{first_lbl}{roll_sfx}", color="teal-9" if state.draw_steel.first_side == "heroes" else "pink-10").classes("text-[11px]")
+
+                    async def _roll_ds_first() -> None:
+                        updated, r_val, who = roll_draw_steel_first_side(get_state())
+                        await save_state(updated)
+                        notify_success(f"Rolled d10: {r_val} → {'Heroes' if who == 'heroes' else 'Director'} go first!")
+
+                    ui.button(
+                        "Roll First Side (d10)",
+                        icon="casino",
+                        on_click=_roll_ds_first,
+                        color=None,
+                    ).props("flat dense no-caps").classes("text-amber-300 text-xs")
+                else:
+                    ui.button(
+                        f"Roll Missing (d{die_sides})",
+                        icon="casino",
+                        on_click=lambda: _roll_init(False),
+                        color=None,
+                    ).props("flat dense").classes("text-amber-300 text-xs")
+                    ui.button(
+                        "Roll All",
+                        icon="refresh",
+                        on_click=lambda: _roll_init(True),
+                        color=None,
+                    ).props("flat dense").classes("text-slate-300 text-xs")
                 ui.button(
                     "Clear (Skip Keeps)",
                     icon="cleaning_services",
@@ -306,6 +326,10 @@ def render_setup_view(
                 "Add monsters from the Creature Catalog / System Stat Blocks, import your PCs, "
                 "or create Initiative Groups and drag combatants into them."
             ).classes("text-xs text-gray-400 mt-1")
+        if draw_steel_mode:
+            ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
+                "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
+            )
         return
 
     # --- Render Combatant Setup Row Helper ---
@@ -330,7 +354,27 @@ def render_setup_view(
                 render_source_link(c, encounter_id, system_style, user)
                 if show_calc:
                     norm_cr = normalize_cr(c.cr)
-                    if shadowdark_mode:
+                    if draw_steel_mode:
+                        org_lbl = c.ds.organization.title()
+                        if c.disposition == "friendly" and c.level is not None:
+                            ui.badge(f"Lvl {c.level} {org_lbl}", color="emerald-9").props("outline").classes(
+                                "text-[10px] font-mono text-emerald-300"
+                            )
+                        else:
+                            if c.ds.ev > 0:
+                                ev_txt = f"L{c.level or '?'} {org_lbl} • EV {c.ds.ev}"
+                                ui.badge(ev_txt, color="rose-9" if c.ds.organization in {"leader", "solo"} else "slate-8").props("outline").classes(
+                                    "text-[10px] font-mono text-slate-200"
+                                )
+                            elif c.disposition == "enemy" or c.calc_inclusion == "enemy":
+                                ui.button(
+                                    "EV ?",
+                                    on_click=lambda cid=c.id: open_combatant_editor_dialog(
+                                        get_state, system_style, save_state, editing_id=cid
+                                    ),
+                                    color=None,
+                                ).props("flat dense no-caps size=xs").classes("text-[10px] font-mono text-amber-400 px-1")
+                    elif shadowdark_mode:
                         if c.level is not None:
                             lv_lbl = f"Lv {c.level}" if c.disposition == "friendly" else f"LV {c.level}"
                             ui.badge(lv_lbl, color="purple-9").props("outline").classes("text-[10px] font-mono")
@@ -387,7 +431,24 @@ def render_setup_view(
 
             # Stats summary
             with ui.row().classes("items-center gap-2 text-xs text-gray-300 no-wrap"):
-                if sra2_mode:
+                if draw_steel_mode:
+                    if c.ds.organization == "minion":
+                        ui.badge(
+                            f"Squad {c.ds.minion_count}×{c.ds.minion_stamina_each} ({c.hp_current}/{c.hp_max})",
+                            color="pink-10",
+                        ).classes("text-[11px] font-mono")
+                    elif c.ds.organization == "terrain":
+                        if c.hp_max > 0:
+                            ui.badge(f"Stam {c.hp_current}/{c.hp_max}", color="amber-9").classes("text-[11px] font-mono")
+                        ui.badge("Terrain", color="amber-9").props("outline").classes("text-[10px]")
+                    else:
+                        st_s = f"Stam {c.hp_current}/{c.hp_max}" + (f" +{c.hp_temp}" if c.hp_temp > 0 else "")
+                        ui.badge(st_s, color="grey-9").classes("text-[11px] font-mono")
+                    if c.ds.organization != "terrain":
+                        ui.label(f"Spd {c.ds.speed} · Stb {c.ds.stability}").classes(
+                            "text-[11px] font-mono text-gray-400"
+                        )
+                elif sra2_mode:
                     ui.badge(f"Arm {c.sra2.armor}", color="cyan-9").classes("text-[11px] font-mono")
                     ui.label(f"P {'/'.join(str(x) for x in c.sra2.phys_thresholds)}").classes(
                         "text-[11px] font-mono text-gray-400"
@@ -399,15 +460,16 @@ def render_setup_view(
                     if show_dr and c.dr > 0:
                         ui.badge(f"DR {c.dr}", color="lime-9").classes("text-[11px] font-mono")
 
-                if not in_group:
-                    init_num = ui.number(
-                        value=c.initiative,
-                        placeholder=f"Init ({c.init_mod:+d})",
-                        step=1,
-                    ).props("dense outlined").classes("w-24 text-xs")
-                    init_num.on("blur", lambda _, inp=init_num, cid=c.id: _set_combatant_init(cid, inp.value))
-                else:
-                    ui.label(f"mod {c.init_mod:+d}").classes("text-[11px] text-gray-500 font-mono")
+                if not draw_steel_mode:
+                    if not in_group:
+                        init_num = ui.number(
+                            value=c.initiative,
+                            placeholder=f"Init ({c.init_mod:+d})",
+                            step=1,
+                        ).props("dense outlined").classes("w-24 text-xs")
+                        init_num.on("blur", lambda _, inp=init_num, cid=c.id: _set_combatant_init(cid, inp.value))
+                    else:
+                        ui.label(f"mod {c.init_mod:+d}").classes("text-[11px] text-gray-500 font-mono")
 
             # Quick controls: Keep, Visibility, Group assign menu, Edit, Duplicate, Delete
             with ui.row().classes("items-center gap-0.5 no-wrap"):
@@ -478,14 +540,19 @@ def render_setup_view(
                         ui.badge(f"{len(g_members)} member{'s' if len(g_members) != 1 else ''}", color="cyan-9").classes(
                             "text-[10px]"
                         )
-                        ui.label(f"(mod {g.init_mod:+d})").classes("text-xs text-gray-400 font-mono")
+                        if draw_steel_mode:
+                            grp_ev = sum(int(m.ds.ev or 0) for m in g_members)
+                            ui.badge(f"Group EV {grp_ev}", color="pink-10").props("outline").classes("text-[10px] font-mono")
+                        else:
+                            ui.label(f"(mod {g.init_mod:+d})").classes("text-xs text-gray-400 font-mono")
                     with ui.row().classes("items-center gap-1"):
-                        g_init_in = ui.number(
-                            value=g.initiative,
-                            placeholder="Group Init",
-                            step=1,
-                        ).props("dense outlined").classes("w-24 text-xs")
-                        g_init_in.on("blur", lambda _, inp=g_init_in, gid=g.id: _update_group_init(gid, inp.value))
+                        if not draw_steel_mode:
+                            g_init_in = ui.number(
+                                value=g.initiative,
+                                placeholder="Group Init",
+                                step=1,
+                            ).props("dense outlined").classes("w-24 text-xs")
+                            g_init_in.on("blur", lambda _, inp=g_init_in, gid=g.id: _update_group_init(gid, inp.value))
                         ui.button(
                             icon="edit",
                             on_click=lambda grp=g: _open_group_dialog(grp),
@@ -526,3 +593,8 @@ def render_setup_view(
         zones.append((ind_col, None))
 
     wire_cross_container_sortable(zones, all_row_el_map, "combat-setup-groups", _on_drag_move)
+
+    if draw_steel_mode:
+        ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
+            "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
+        )

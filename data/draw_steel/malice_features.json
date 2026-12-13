@@ -1,0 +1,2022 @@
+{
+  "style": "Draw Steel",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Ajax's Malice",
+      "description": "Ajax The Invincible Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Ajax The Invincible",
+        "malice_features": [
+          {
+            "name": "Reason",
+            "cost": "2 Malice",
+            "cost_num": 2,
+            "body_md": "Ajax attempts to instill doubt into a creature within line of effect through logic and reason. The creature and Ajax make an opposed Reason test. If Ajax wins, he chooses to either deal 11 extra damage to one target on his next strike or to gain an additional triggered action during the current round. Ajax can't use this feature against the same creature during the same encounter."
+          },
+          {
+            "name": "Nexus Jewel",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of the round, Ajax chooses one of the following environments he has previously visited and overlays that environment on top of the encounter map, temporarily merging multiple realities."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Ajax takes an additional main action on his turn. He can use this feature even if he is dazed."
+          },
+          {
+            "name": "Draw Steel",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "Each target makes a test using their highest characteristic.\n\n- **≤ 11:** 26 damage; bleeding and slowed (save ends)\n- **12–16:** 22 damage; bleeding (save ends)\n- **17+:** 16 damage\n\nAjax then raises his Blade of the Gol King above his head as four giant blades emerge from the ground to fill the area. Each target is pushed into an unoccupied space adjacent to the area after the power roll is resolved. Each blade blocks line of effect and can be dismissed by Ajax at will (no action required)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Angulotl Malice",
+      "description": "Angulotl Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Angulotl",
+        "malice_features": [
+          {
+            "name": "Leapfrog",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Until the end of the round, when an angulotl moves through an inactive angulotl's space, the inactive angulotl can use a free triggered action to jump 3 squares."
+          },
+          {
+            "name": "Resonating Croak",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each angulotl in the encounter puffs out their throat and starts loudly droning. Any non-angulotl adjacent to an angulotl makes an **Intuition test.**\n\n- **≤ 11:** 5 sonic damage; slowed (EoT)\n- **12–16:** 4 sonic damage\n- **17+:** No effect."
+          },
+          {
+            "name": "Rainfall",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "An angulotl calls clouds to cover the encounter map and unleash rain until the end of the round. Any creature or object that is exposed to the sky is wet until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Arixx Malice",
+      "description": "Arixx Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Arixx",
+        "malice_features": [
+          {
+            "name": "Burning Maw",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The arixx dribbles acid over their mandibles, causing the next strike they make to gain an edge and deal an extra 3 acid damage."
+          },
+          {
+            "name": "Geyser",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The arixx's underground tunnels swell with pressure, causing a sudden influx of hot gas to burst from a 3-square-by-3-square area anywhere on the surface. Each enemy in the area makes an **Agility test**.\n\n- **≤ 11:** 4 damage; vertical push 5\n- **12–16:** 4 damage; vertical push 3\n- **17+:** The target shifts to the nearest unoccupied space outside the area."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The arixx takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Earth Sink",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The encounter map suddenly quakes, then begins to sink. Each creature on the ground who has A < 1 is knocked prone. Until the end of the encounter, each creature who starts their turn on the ground and can't burrow must spend 1 additional square of movement to leave their starting position, or 2 squares if they start their turn prone or underground. A creature who starts and ends their turn in the same space on the ground and can't burrow sinks 1 square into the ground."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ashen Hoarder Malice",
+      "description": "Ashen Hoarder Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Ashen Hoarder",
+        "malice_features": [
+          {
+            "name": "Relentless Strikes",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The ashen hoarder moves up to their speed and can make a free strike against two targets."
+          },
+          {
+            "name": "Blade Wall",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The ashen hoarder summons a 10 wall of bones and blades into unoccupied squares within 5 squares of them. Each square of the wall has 5 Stamina. An enemy who comes adjacent to the wall for the first time in a round or starts their turn there takes 3 damage."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The ashen hoarder takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Bone Storm",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The ashen hoarder launches bone lances into the air, raining them down on enemies and impaling those unlucky enough to be on the receiving end. Each enemy within 20 squares of the ashen hoarder makes an **Agility test**.\n\n- **≤ 11:** 14 damage; restrained and bleeding (save ends)\n- **12–16:** 11 damage; bleeding (EoT)\n- **17+:** 6 damage"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Basic Malice",
+      "description": "Universal Malice Features available to all monsters",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Basic",
+        "malice_features": [
+          {
+            "name": "Brutal Effectiveness",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "At the start of any monster's turn, the monster digs into the enemy's weak spot. The next ability the monster uses with a potency has that potency increased by 1."
+          },
+          {
+            "name": "Malicious Strike",
+            "cost": "5+ Malice",
+            "cost_num": 5,
+            "body_md": "At the start of any monster's turn, their next strike deals extra damage to one target equal to the monster's highest characteristic score (+1 per additional Malice spent, up to 3× highest characteristic). Can't be used two rounds in a row."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Basilisk Malice",
+      "description": "Basilisk Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Basilisk",
+        "malice_features": [
+          {
+            "name": "Stone Swim",
+            "cost": "3+ Malice",
+            "cost_num": 3,
+            "body_md": "A basilisk acting this turn can burrow until the start of their next turn, and moves up to their speed. They have damage immunity 2 while underground. The basilisk can burrow through stone, but can't drag other creatures underground when they do so. At the start of each of the basilisk's turns, the Director can spend 1 Malice to let the basilisk continue burrowing."
+          },
+          {
+            "name": "Upchuck",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The basilisk spits up a chunk of partly digested stone.\n\n**Power Roll + 2:**\n- **≤ 11:** 4 damage\n- **12–16:** 4 damage; A < 1 2 damage, prone\n- **17+:** 4 damage; A < 2 5 damage, prone and can't stand (save ends)"
+          },
+          {
+            "name": "Walleye",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A basilisk spews reflective spittle across an adjacent vertical surface in a 3-square-by-3-square area. The basilisk can use their Petrifying Eye Beams ability to target a square in the area, causing the area and distance of that ability to become a 20 x 3 line within 1 square of the wall."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bredbeddle Malice",
+      "description": "Bredbeddle Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Bredbeddle",
+        "malice_features": [
+          {
+            "name": "Engreen",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The bredbeddle's axe lengthens and turns a ghastly green, granting a +1 bonus to the distance of the bredbeddle's melee strikes and the dimensions of their burst area abilities until the end of their turn."
+          },
+          {
+            "name": "Shadow Stockade",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "A ghostly size 1L stockade seeps out from under the bredbeddle's feet to fill an unoccupied square within 10 squares. When a size 1L or smaller enemy enters the stockade's square, they are restrained (save ends). When a restrained creature is no longer restrained, the stockade fades away. At the start of each of the bredbeddle's turns, they can slide an active stockade and any creature in it up to 5 squares."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The bredbeddle takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Green Phantom",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A phantom second bredbeddle phases into view, appearing in an unoccupied space anywhere on the encounter map, then vanishing at the end of the round. The phantom bredbeddle shares the original bredbeddle's statistics but has 24 Stamina, corruption immunity 10, and can fly. The phantom bredbeddle can take one turn and use any of the bredbeddle's abilities except for villain actions. Only one phantom bredbeddle can be active at a time."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bugbear Malice",
+      "description": "Bugbear Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Bugbear",
+        "malice_features": [
+          {
+            "name": "Goblin Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The bugbear activates a Malice Feature available to goblins."
+          },
+          {
+            "name": "Grab Iron Ball",
+            "cost": "3+ Malice",
+            "cost_num": 3,
+            "body_md": "For every 3 Malice spent, one non-minion bugbear acting this turn grabs an iron ball and can use a maneuver to throw it at a creature within 5 squares of them. The creature takes damage equal to 8 - the number of squares the iron ball was thrown, and if they have M < 1, they are slowed (save ends)."
+          },
+          {
+            "name": "Grab Javelin",
+            "cost": "5+ Malice",
+            "cost_num": 5,
+            "body_md": "For every 5 Malice spent, one non-minion bugbear acting this turn grabs a javelin and can use a maneuver to throw it at a creature within 5 squares of them. The creature takes damage equal to 12 - the number of squares the javelin was thrown, and if they have M < 1, they are bleeding (save ends). While a creature is bleeding this way, any ally of the bugbear within 2 squares of them can use a free maneuver to pull the bleeding creature up to 2 squares."
+          },
+          {
+            "name": "Show Them the Great Fear",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "A bugbear infuses the encounter map with bu'gathic magic. Until the end of the encounter, all bugbears and allies have their speed doubled and can automatically climb at full speed while moving. Additionally, if the target of any bugbear or ally's strike has I < 1, the target is also frightened (save ends) and must move their speed in a straight line away from the creature who made the strike."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chimera Malice",
+      "description": "Chimera Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Chimera",
+        "malice_features": [
+          {
+            "name": "Defensive Snapping",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The chimera takes up a defensive stance. Until the start of their next turn, the chimera can make a free strike against each enemy who comes within 2 squares of them."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The chimera takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Unstable Terrain",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The chimera shakes the ground, causing an eruption of loose rocks and debris that creates three size 2 stone objects anywhere on the encounter map. Each creature adjacent to one or more objects when they appear who has A < 2 takes 5 damage."
+          },
+          {
+            "name": "Ashen Clouds",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the start of the chimera's next turn, all areas of the encounter map are shrouded in a thick cloud of ash. All creatures and objects on the map have concealment that the chimera ignores. Additionally, each enemy in the cloud who has I < 1 has line of effect only within 3 squares. The potency of this feature increases by 1 each time it's used."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Crucible Dragon Malice",
+      "description": "Dragon Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dragon",
+        "malice_features": [
+          {
+            "name": "Swordfall",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "While the dragon is flying, they shape themself into a blade and fall. Each creature and object in the dragon's space when they hit the ground and in a 6 x 4 line within 1 square of the dragon takes 7 damage. A creature who takes this damage and has A < 4 takes 4 extra damage per square the dragon fell and is restrained (save ends). A creature not restrained this way can move into the nearest unoccupied space."
+          },
+          {
+            "name": "Shower of Blades",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon shakes loose a cloud of shattered weapons in a 6 x 4 line within 1 square of them. Each creature and object in the area makes an **Agility test**.\n\n- **≤ 11:** 16 damage; bleeding (save ends)\n- **12–16:** 13 damage; bleeding (EoT)\n- **17+:** 7 damage"
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Meltdown",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The dragon superheats the ground across the encounter map until the end of the round. Any enemy who starts their turn on the ground is slagged as if affected by the dragon's Slag Spew ability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Demon Malice (Level 1+ Malice Features) Malice",
+      "description": "Demon Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Demon",
+        "malice_features": [
+          {
+            "name": "Soulburn",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each demon acting this turn has a double edge on abilities."
+          },
+          {
+            "name": "Abyssal Evolution",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A demon minion of your choice transforms into a non-minion horde demon of the same level."
+          },
+          {
+            "name": "Abyssal Rift",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Two size 2 rifts to the Abyssal Wasteland appear at locations of your choice. Any demon can use an abyssal rift as a portal to another abyssal rift in the encounter, moving into any space in one rift and appearing immediately in any unoccupied space in the other rift. A non-demon who enters a rift for the first time in a round or starts their turn there takes corruption damage equal to the level of the highest-level demon on the encounter map. An abyssal rift is an immovable object that has 25 Stamina, damage immunity 2, and holy weakness 5. The rift closes when there are no demons remaining on the encounter map. Additionally, a creature who has the Magic or Psionics skill can make a Reason test or Intuition test as a maneuver while adjacent to a rift to destabilize and close it.\n\n- **≤ 11:** The rift remains open and regains 5 Stamina.\n- **12–16:** The rift remains open.\n- **17+:** The rift closes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Demon Malice (Level 10+ Malice Features) Malice",
+      "description": "Demon Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Demon",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The demon activates a Malice feature available to demons of level 9 or lower."
+          },
+          {
+            "name": "Soul Flense",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "One demon acting this turn unleashes their pent-up agony and pain on every non-demon in a 5 burst. Each target makes a **Presence test**.\n\n- **≤ 11:** 10 corruption damage; the target is soul flensed\n- **12–16:** The target is soul flensed\n- **17+:** No effect.\n\nThe demon removes all conditions and effects on themself that can be ended by a saving throw, and transfers all those effects to each creature soul flensed this way."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Demon Malice (Level 4+ Malice Features) Malice",
+      "description": "Demon Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Demon",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The demon activates a Malice feature available to demons of level or lower."
+          },
+          {
+            "name": "Abyssal Jaunt",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One demon acting this turn folds space around them, temporarily slipping in and out of the Abyssal Wasteland. Until the start of the demon's next turn, they ignore difficult terrain, can move through solid matter, and don't provoke opportunity attacks by moving. If the demon ends their turn inside solid matter, they are shunted out into the space from which they entered it."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Demon Malice (Level 7+ Malice Features) Malice",
+      "description": "Demon Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Demon",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The demon activates a Malice feature available to demons of level 6 or lower."
+          },
+          {
+            "name": "Seeping Blight",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "One demon acting this turn expels blight—digested soul juice—onto the ground around them in a 3 burst that lingers until the start of their next turn. Any enemy who enters the area or starts their turn there takes 6 corruption damage, and has a double bane on power rolls until the start of their next turn."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Devil Malice",
+      "description": "Devil Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Devil",
+        "malice_features": [
+          {
+            "name": "Bureaucratic Tape",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One devil acting this turn uses a signature ability against an adjacent creature. On a tier 3 outcome, the target of the ability has a double bane on strikes (save ends)."
+          },
+          {
+            "name": "Underhanded Tactics",
+            "cost": "5+ Malice",
+            "cost_num": 5,
+            "body_md": "One or two devils can teleport to a space adjacent to one or more creatures who aren't hidden and make a free strike. For each 2 additional Malice spent on this feature, one additional devil can teleport."
+          },
+          {
+            "name": "Read the Small Print",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each enemy in the encounter is subject to a bad deal proposed by the devils. An enemy must choose between having damage weakness 5 or taking a bane on power rolls. The bad deal lasts until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Draconian Malice",
+      "description": "Draconian Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Draconian",
+        "malice_features": [
+          {
+            "name": "Guarding Gale",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "A draconian acting this turn flaps their wings and creates a mighty gale. Each creature adjacent to the draconian is pushed up to 4 squares, and if they have M < 2, they are knocked prone."
+          },
+          {
+            "name": "Breath Weapon",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "**Special:** The damage dealt by this ability matches a damage type the draconian has immunity to.\n\n**Power Roll + 3:**\n- **≤ 11:** 6 damage\n- **12–16:** 10 damage\n- **17+:** 13 damage"
+          },
+          {
+            "name": "Scaleshatter Burst",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "**Power Roll + 3:**\n- **≤ 11:** 7 damage\n- **12–16:** 13 damage\n- **17+:** 16 damage\n\nThe draconian's scales shatter from battle damage. The draconian has damage weakness 5 but can take two turns per round until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dwarf Malice",
+      "description": "Dwarf Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dwarf",
+        "malice_features": [
+          {
+            "name": "Breaching Charge",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "A dwarf can destroy one adjacent object or square of wall for each 3 Malice spent. Each enemy adjacent to the destroyed object or square takes the object's Stamina in damage (3 for wood, 6 for stone, or 9 for metal)."
+          },
+          {
+            "name": "Rappelling Barrage",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each dwarf acting this turn can automatically climb at full speed while moving. At any point during this movement, they can make a free strike."
+          },
+          {
+            "name": "Snaring Line",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each target makes an **Agility test**.\n\n- **≤ 11:** 8 damage; restrained (EoT)\n- **12–16:** 6 damage; slowed (EoT)\n- **17+:** No effect.\n\nThe snaring line remains until the end of the encounter. Any enemy who moves into the area for the first time in a round or starts their turn there must make the test.\n\n**Special:** This ability can't be used by a minion."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Elemental Malice",
+      "description": "Elemental Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Elemental",
+        "malice_features": [
+          {
+            "name": "Elemental Swap",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Two elementals on the encounter map teleport to swap places, and each has damage immunity 2 until the end of the round."
+          },
+          {
+            "name": "Split",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "An elemental acting this turn cleaves themself into two separate elementals. Each elemental has the same statistics as the original, except that each has half the original's current Stamina and is one size smaller. Both elementals can then shift up to their speed."
+          },
+          {
+            "name": "Convocation of Chaos",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the encounter, the target has a +5 bonus to speed and a +5 damage bonus to strikes. Additionally, whenever an elemental within the target's line of effect uses an ability with \"Convocation\" in the name, the target also gains the effects of that ability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fossil Cryptic Malice",
+      "description": "Fossil Cryptic Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Fossil Cryptic",
+        "malice_features": [
+          {
+            "name": "Floor Mosaic",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The fossil cryptic slides one creature on the ground up to 5 squares. If the creature is prone, this forced movement ignores stability."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The fossil cryptic takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Stone Pillars",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Two pillars of stone 1 square wide either thrust up out of the ground or jut down from the ceiling anywhere on the encounter map, to a height of up to 5 squares. A creature in the area of a pillar before it appears is knocked prone on its surface. If the creature comes into contact with the ceiling above or the floor beneath the pillar and has M < 2 they are restrained (save ends)."
+          },
+          {
+            "name": "Choking Dust",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "The air across the encounter map is thick with dust until the end of the encounter. Each enemy in the dust is suffocating. Additionally, at the end of each round, each enemy in the dust makes a **Might test**.\n\n- **≤ 11:** Until the end of the enemy's next turn, their stability is reduced to 0, and any forced movement effects targeting them gain a +2 bonus to the distance moved.\n- **12–16:** The enemy's stability is halved (EoT).\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Giant Malice",
+      "description": "Giant Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Giant",
+        "malice_features": [
+          {
+            "name": "Hurl Landscape",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "A giant unearths a structure, hazard, or chunk of the encounter map and launches it to fill the area. Each target makes an **Agility test**.\n\n- **≤ 11:** 18 damage; prone and can't stand (save ends)\n- **12–16:** 14 damage; prone\n- **17+:** 9 damage"
+          },
+          {
+            "name": "Bellow",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each giant in the encounter takes a deep breath and yells, pushing each creature within 3 squares of them up to 10 squares. A creature who can be pushed by more than one giant is pushed by one giant of your choice."
+          },
+          {
+            "name": "Titanic Tear",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A giant creates a fissure along the ground, either in a 15 x 2 line within 1 or a 10 x 3 line within 2, and that opens up to a depth of 6 squares. Each giant in the area can shift into the nearest unoccupied space outside the fissure. Each non-giant in the area makes an **Agility test**.\n\n- **≤ 11:** 10 damage; the target falls into the fissure, and is prone and can't stand (EoT)\n- **12–16:** 10 damage; the target is prone and hanging onto the edge of the fissure\n- **17+:** The target can shift into the nearest unoccupied space outside the fissure."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Gloom Dragon Malice",
+      "description": "Dragon Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dragon",
+        "malice_features": [
+          {
+            "name": "Dread and Terror",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The dragon thickens the fog of their Gloaming Wyrmscale Aura trait and the horrors within it. Each creature in the area takes a bane on strikes made against the dragon until the start of the dragon's next turn."
+          },
+          {
+            "name": "Doleful Visions",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon manifests four 2 cubes of nightmarish apparitions anywhere on the encounter map. Each creature in the area when it appears makes an **Intuition test**.\n\n- **≤ 11:** 14 damage; dazed (save ends)\n- **12–16:** 11 damage; dazed (EoT)\n- **17+:** 6 damage"
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Phantasmagoria!",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The dragon summons macabre, disquieting phantasms in a 10 cube within 1 square that lasts until the end of the encounter. Any enemy who enters the area for the first time in a round or starts their turn there takes 6 psychic damage, or 8 psychic damage if they are dragonsealed by the gloom dragon. Additionally, the enemy's Intuition score is treated as 1 lower for the purpose of resisting potencies until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Gnoll Malice",
+      "description": "Gnoll Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Gnoll",
+        "malice_features": [
+          {
+            "name": "Iron Jaws",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": ""
+          },
+          {
+            "name": "📏 1 cube within 3**   | **🎯 Special",
+            "cost": "Malice",
+            "cost_num": 0,
+            "body_md": "A gnoll acting this turn drops an iron-jawed snare into the area. The first time any enemy moves into the area, they make an **Agility test**. If they were unaware of the snare, the test takes a bane.\n\n- **≤ 11:** 6 damage; bleeding (save ends)\n- **12–16:** 4 damage; bleeding (EoT)\n- **17+:** No effect.\n\nWhile an enemy is bleeding this way, each gnoll in the encounter gains an edge on strikes made against them."
+          },
+          {
+            "name": "Bloodpool",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "One gnoll minion suddenly explodes into a pool of blood, splattering the area within 3 squares of them. Any gnoll who starts their turn in this area deals an extra 5 damage on their next strike before the end of their turn. Once per round, an abyssal hyena who starts their turn in the area turns into a **gnoll marauder**, keeping their current Stamina."
+          },
+          {
+            "name": "Echoes of Laughter",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the encounter, the encounter map is encased in a soundscape of laughter and howling. Each enemy takes a bane on the first power roll they make each round. Whenever a gnoll is killed, this effect is suppressed until the start of the next round."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Goblin Malice",
+      "description": "Goblin Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Goblin",
+        "malice_features": [
+          {
+            "name": "Goblin Mode",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+          },
+          {
+            "name": "Tiny Stabs",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+          },
+          {
+            "name": "Swamp Stink",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The encounter map is covered in a green mist that lasts until the end of the round, and which can't be dispersed by wind. All areas of the map are difficult terrain for non-goblins, and each non-goblin on the map makes a **Might test**.\n\n- **≤ 11:** 5 poison damage; the creature is weakened until the mist disappears.\n- **12–16:** The creature is weakened until the mist disappears.\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Griffon Malice",
+      "description": "Griffon Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Griffon",
+        "malice_features": [
+          {
+            "name": "Swoop",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The griffon flies up to their speed, and can make a free strike against each creature who makes an opportunity attack against them during this movement."
+          },
+          {
+            "name": "Piercing Cry",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "A griffon acting this turn unleashes a hideous screech at one enemy within 5 squares of them, forcing that creature to make an **Intuition test**.\n\n- **≤ 11:** Frightened (save ends)\n- **12–16:** Frightened (EoT)\n- **17+:** No effect."
+          },
+          {
+            "name": "Wildwinds",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "Winds bluster and blow across the encounter map. Until the end of the encounter, each creature who can't fly or isn't mounted on a flying creature takes a −3 penalty to stability, and any forced movement effect targeting such a creature moves them an additional 5 squares."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hag Malice",
+      "description": "Hag Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Hag",
+        "malice_features": [
+          {
+            "name": "Hag Wyrd",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "**Power Roll + 3:**\n- **≤ 11:** 5 fire damage; R < 1 frightened (save ends)\n- **12–16:** 8 fire damage; R < 2 frightened (save ends)\n- **17+:** 11 fire damage; R < 3 frightened (save ends)\n\nAfter making the power roll, the hag can choose to replace the damage type and condition with lightning damage and dazed, or cold damage and slowed."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The hag takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "House Call",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "The hag's hut springs to life. It enters the encounter map within 10 squares of the hag if it isn't already there and takes its turn. The hut is size 4, has 75 Stamina and damage immunity 3, and has speed 8 from its powerful set of animal legs. This feature can't be used if the hut is reduced to 0 Stamina. In addition to its move action, the house can take only the following main action."
+          },
+          {
+            "name": "Kick",
+            "cost": "Signature",
+            "cost_num": 0,
+            "body_md": "**Power Roll + 3:**\n- **≤ 11:** 6 damage; push 3; M < 1 prone\n- **12–16:** 10 damage; push 4; M < 2 prone\n- **17+:** 13 damage; push 5; M < 3 prone"
+          }
+        ]
+      }
+    },
+    {
+      "name": "High Elf Malice",
+      "description": "Elf High Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Elf High",
+        "malice_features": [
+          {
+            "name": "Chaincast",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Until the end of the round, whenever a high elf uses a magic ability, they can use it as if they were occupying the square of another high elf on the encounter map to whom they have line of effect."
+          },
+          {
+            "name": "Gift From an Accursed Tome",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The high elf chooses a damage type and condition from one of the following combinations: cold damage and slowed, poison damage and weakened, or corruption damage and frightened.\n\n**Power Roll + 2:**\n- **≤ 11:** 5 damage; R < 1 chosen condition (save ends)\n- **12–16:** 9 damage; R < 2 chosen condition (save ends)\n- **17+:** 12 damage; R < 3 chosen condition (save ends)\n\n**Special:** This ability can't be used by a minion."
+          },
+          {
+            "name": "In Defiance of Time",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the round, each high elf in the encounter gains a +4 bonus to speed, and whenever a high elf uses an ability against an enemy, each high elf adjacent to that enemy can make a free strike against them."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hobgoblin Malice",
+      "description": "Hobgoblin Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Hobgoblin",
+        "malice_features": [
+          {
+            "name": "Goblin Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The hobgoblin activates a Malice Feature available to goblins."
+          },
+          {
+            "name": "Operation Goblin Mode",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each goblin in the encounter gains a +3 bonus to speed until the end of the round."
+          },
+          {
+            "name": "Operation Tactical Swarm",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each hobgoblin in the encounter shifts up to their speed and can take the Defend main action."
+          },
+          {
+            "name": "Operation Earth Sear",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the round, the ground throughout the encounter map becomes blazing hot. Any enemy takes 1 fire damage for each square of the ground they enter. Any enemy who ends their turn on the ground has fire weakness 2 until the start of their next turn."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Human Malice",
+      "description": "Human Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Human",
+        "malice_features": [
+          {
+            "name": "Alchemical Device",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "**Power Roll + 2:**\n- **≤ 11:** 4 corruption damage; A < 0 slowed (save ends)\n- **12–16:** 6 corruption damage; A < 1 slowed (save ends)\n- **17+:** 9 corruption damage; A < 2 restrained (save ends)\n\n**Special:** This ability can't be used by a minion."
+          },
+          {
+            "name": "Exploit Opening",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each human acting this turn gains an edge on abilities until the end of their turn, or has a double edge on any ability that targets an enemy affected by a condition."
+          },
+          {
+            "name": "Staying Power",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each non-minion human in the encounter regains Stamina equal to 5 times their level."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kingfissure Worm Malice",
+      "description": "Kingfissure Worm Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Kingfissure Worm",
+        "malice_features": [
+          {
+            "name": "Aftershock",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "**Trigger:** A creature deals damage to the kingfissure worm or one of their tongues.\n\nEach creature within 5 squares of the kingfissure worm takes 5 damage, and if they have A < 4 they are knocked prone. The kingfissure worm can use this ability only once per round."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The kingfissure worm takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Spontaneous Regeneration",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The kingfissure worm loses 35 Stamina and regrows one tongue, to a maximum of three tongues. The worm is then dazed until the end of their turn."
+          },
+          {
+            "name": "Megaquake",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "**Power Roll + 5:**\n- **≤ 11:** 8 damage; M < 3 slide 5\n- **12–16:** 13 damage; M < 4 slide 5\n- **17+:** 17 damage; M < 5 slide 5\n\nUntil the end of the next round, each target takes a −3 penalty to stability, treats all terrain as difficult terrain, and takes 10 damage whenever they are knocked prone."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kobold Malice",
+      "description": "Kobold Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Kobold",
+        "malice_features": [
+          {
+            "name": "Maniple Tactics",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Up to 3 kobolds make a free strike, swaps positions with an adjacent kobold, and then that kobold makes a free strike."
+          },
+          {
+            "name": "Set the Initiative",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Two kobolds take their turns in a row."
+          },
+          {
+            "name": "Shield Wall",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the round, all kobolds with Shield? Shield! impose an additional bane on incoming strikes and abilities."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lich Malice",
+      "description": "Lich Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Lich",
+        "malice_features": [
+          {
+            "name": "Soul Sip",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The lich makes a free strike against one enemy within 20 squares. They then gain an edge on their next power roll."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The lich takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Spirit Shell",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The lich summons a swirling cloud of angry spirits to surround them until the start of the next round. Any creature who deals damage to the lich with a melee strike while the spirit shell is active makes a **Presence test**.\n\n- **≤ 11:** 16 psychic damage, dazed (save ends)\n- **12–16:** Dazed (save ends)\n- **17+:** No effect."
+          },
+          {
+            "name": "Cloud of Deceit",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The lich summons a mind-altering mist, turns invisible until the start of their next turn, and moves up to half their speed. Each enemy within 20 squares of the lich's starting point who has I < 4 is deceived. While deceived, a creature perceives all allies and enemies as the lich, and perceives the environment as an unfamiliar wasteland corrupted by necrotic blight. If other creatures attempt to communicate with a deceived creature, that creature interprets their words as ghastly taunts in the lich's voice.\n\nThis effect lasts until an affected creature takes damage or an ally uses a main action to shake them out of it. Each time this feature is used during an encounter, the distance of the effect decreases by 5 squares (to a minimum of 5 squares) and the potency increases by 1."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lightbender Malice",
+      "description": "Lightbender Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Lightbender",
+        "malice_features": [
+          {
+            "name": "Silent Prowl",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each lightbender acting this turn can teleport up to their speed as a move action and attempt to hide as a free maneuver, all until the start of their next turn."
+          },
+          {
+            "name": "Duplicate",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each lightbender acting this turn can create a duplicate lightbender in an unoccupied space adjacent to them. The duplicate is indistinguishable from the lightbender except by supernatural means, has 1 Stamina, and has the lightbender's speed. A duplicate acts on the lightbender's turn but can take only move actions. Once per round before or after using an ability, a lightbender can trade places with any lightbender duplicate."
+          },
+          {
+            "name": "Everything the Light Touches",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each lightbender in the encounter shines radiantly, distorting the senses of any enemy within 5 squares of them. Each affected enemy makes a **Reason test**.\n\n- **≤ 11:** The target doesn't have line of effect to any lightbender (save ends).\n- **12–16:** The target doesn't have line of effect to any lightbender (EoT).\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lizardfolk Malice",
+      "description": "Lizardfolk Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Lizardfolk",
+        "malice_features": [
+          {
+            "name": "Net Trap",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "**Area, Ranged, Weapon** |   **Maneuver** | |--------------------------|---------------:| | **📏 1 cube within 3**   | **🎯 Special** |\n\nA lizardfolk acting this turn sets up a net trap into the area. The first time an enemy steps into a square with a net trap, they make an **Agility test**. If the creature was unaware of the trap, they take a bane on the test.\n\n- **≤ 11:** Restrained (save ends).\n- **12–16:** Restrained (Eot).\n- **17+:** No effect.\n\nAny creature not also restrained by a net trap who is adjacent to a creature restrained by the trap can free them as a maneuver."
+          },
+          {
+            "name": "Water Pit",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "A lizardfolk acting this turn unearths a magical size 2 pit that is 2 squares deep and filled with water. Any lizardfolk who moves into, then exits the pit on their turn gains 10 temporary Stamina, regrows their tail if applicable, and ends one effect on them that can be ended by a saving throw. While adjacent to the pit, any creature who can burrow or who has the Nature skill can make a **Might test** or a **Reason test** to drain it.\n\n- **≤ 11:** The creature falls into the pit and is knocked prone.\n- **12–16:** The creature fails to empty the pit.\n- **17+:** The pit empties of water."
+          },
+          {
+            "name": "Flood the Shores",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Waist-high water floods the entire encounter map. Any lizardfolk submerged in water gains an edge on abilities and doubles their speed while swimming. If there are no open water pits on the encounter map, the water drains away at the end of the round."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lord Syuul's Malice",
+      "description": "Lord Syuul Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Lord Syuul",
+        "malice_features": [
+          {
+            "name": "Guise",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Lord Syuul projects a psionic screen over his body, preventing other creatures from treating him as an enemy until the end of his next turn."
+          },
+          {
+            "name": "Do It for Me",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Lord Syuul psionically plunders the minds of each creature within 2 squares of him. Each such creature makes a **Reason test**.\n\n- **≤ 11:** 13 psychic damage; the target uses a signature ability against a creature of Lord Syuul's choice\n- **12–16:** 10 psychic damage; the target makes a free strike against a creature of Lord Syuul's choice\n- **17+:** No effect."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Lord Syuul takes an additional main action on his turn. He can use this feature even if he is dazed."
+          },
+          {
+            "name": "Overpower",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Lord Syuul sends out a psionic burst to completely overpower his greatest threats. He makes a **Reason test** (2d10 + 4).\n\n- **≤ 11:** Lord Syuul has damage weakness 5.\n- **12–16:** Lord Syuul has damage immunity 2.\n- **17+:** Lord Syuul has damage immunity 5.\n\nOnce per round as a maneuver, Lord Syuul can repeat this test, replacing the previous Overpower effect.\n\nWhenever an Overpower effect is active, any hero who has one or more psionic abilities can use a maneuver to push back by making a **Reason test**, replacing the previous Overpower effect.\n\n- **≤ 11:** Lord Syuul has damage immunity 5.\n- **12–16:** Lord Syuul has damage immunity 2.\n- **17+:** Lord Syuul has damage weakness 5.\n\nThe Overpower effect lasts until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Manticore Malice",
+      "description": "Manticore Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Manticore",
+        "malice_features": [
+          {
+            "name": "Uncanny Mimicry",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The manticore uses their mimicry in an attempt to unnerve one creature within their line of effect. If the target has R < 4, they take a bane on power rolls against the manticore (save ends). Each time this feature is used against the same target during the encounter, its potency decreases by 2."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The manticore takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Desperate Howl",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The manticore lets out an unnerving cry. Each enemy within the manticore's line of effect makes an **Intuition test**.\n\n- **≤ 11:** Frightened (save ends)\n- **12–16:** Frightened (EoT)\n- **17+:** No effect."
+          },
+          {
+            "name": "Barrage of Barbs",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The manticore sprays tail spikes across the ground within 5 squares of them. Each enemy in that area who has A < 3 is bleeding (save ends). Additionally, the area is difficult terrain, and any enemy takes 3 poison damage for each square of the area they enter. An enemy who takes 9 poison damage this way on one turn is weakened until the end of the encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Medusa Malice",
+      "description": "Medusa Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Medusa",
+        "malice_features": [
+          {
+            "name": "Weakening Glare",
+            "cost": "4 Malice",
+            "cost_num": 4,
+            "body_md": "**Power Roll + 4:**\n- **≤ 11:** 6 damage; weakened (EoT)\n- **12–16:** 10 damage; weakened (EoT)\n- **17+:** 12 damage; weakened (save ends)"
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The medusa takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Ssstop and Lisssten",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "**Power Roll + 4:**\n- **≤ 11:** I < 2 the target is charmed\n- **12–16:** I < 3 the target is charmed\n- **17+:** I < 4 the target is charmed\n\nAt a time of the medusa's choosing, a charmed creature moves up to their speed and makes a free strike against an enemy of the medusa's choice as a free triggered action. The creature is then no longer charmed."
+          },
+          {
+            "name": "Shatter Victims",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The medusa causes three stone statues within 10 squares of them to each shatter in a 2-cube explosion. Each enemy in one of those areas makes a **Might test**. An enemy restrained or slowed by the medusa's Petrify ability has a double bane on the test.\n\n- **≤ 11:** 12 damage; vertical push 3; bleeding (save ends)\n- **12–16:** 10 damage; vertical push 3\n- **17+:** 6 damage"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Meteor Dragon Malice",
+      "description": "Dragon Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dragon",
+        "malice_features": [
+          {
+            "name": "Liftoff",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The next time the dragon uses their Crescent Claws ability, they can also slide the target up to 5 squares. If the target is dragonsealed, the dragon can vertical slide them instead."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Starfall",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon drops stars into five 2 cubes anywhere on the encounter map. The area is difficult terrain, and each creature and object in the area when it appears makes an **Agility test**.\n\n- **≤ 11:** 20 holy damage; slowed (save ends), prone\n- **12–16:** 16 holy damage; slowed (save ends)\n- **17+:** 10 holy damage"
+          },
+          {
+            "name": "Event Horizon",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "A black hole manifests as a 1 cube within 20 squares of the dragon in an unoccupied space. Each creature who has M < 5 and each object of size 3 or smaller is vertical pulled 2 squares toward the area at the start of each round, ignoring stability. Any creature who starts their turn in the area or any object in the area at the end of the round suffers the effect of the dragon's Voidlight Breath ability, and the black hole disappears."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Minotaur Malice",
+      "description": "Minotaur Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Minotaur",
+        "malice_features": [
+          {
+            "name": "Bull Rush",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "For each 3 Malice spent, one minotaur acting this turn gains a +4 bonus to speed and ignores difficult terrain until the start of their next turn."
+          },
+          {
+            "name": "Cut the... Nonsense!",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "One minotaur acting this turn halves any damage they take, and can use the Knockback maneuver as a free triggered action whenever an enemy comes adjacent to them, all until the start of their next turn."
+          },
+          {
+            "name": "Bullseye",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "All minotaurs in the encounter fill the area around them with psychic impressions of feeling lost and isolated. Each enemy within 5 squares of a minotaur is teleported up to 5 squares and makes an **Intuition test**.\n\n- **≤ 11:** The target has line of effect only within 3 squares and is frightened of all minotaurs (save ends).\n- **12–16:** The target has line of effect only within 3 squares (EoT).\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ogre Malice",
+      "description": "Ogre Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Ogre",
+        "malice_features": [
+          {
+            "name": "Shockwave",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One ogre acting this turn jumps and lands on their rear, causing a 3 burst shockwave. Each size 1 creature in the area makes a **Might test** or **Agility test**.\n\n- **≤ 11:** 5 damage; vertical push 3\n- **12–16:** 4 damage; vertical push 2\n- **17+:** Push 1"
+          },
+          {
+            "name": "Bully",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each ogre in the encounter shifts up to their speed and can make a free strike. If they can, they gang up on the same target rather than picking different targets."
+          },
+          {
+            "name": "Rampage",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the round, each ogre has damage immunity 5 and deals an extra 5 damage with abilities, and heroic abilities that target any ogre have their Heroic Resource cost reduced by 1 (to a minimum of 1)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Olothec Malice",
+      "description": "Olothec Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Olothec",
+        "malice_features": [
+          {
+            "name": "Solo Action",
+            "cost": "4 Malice",
+            "cost_num": 4,
+            "body_md": "The olothec takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Writhing Envelopment",
+            "cost": "4 Malice",
+            "cost_num": 4,
+            "body_md": "**Power Roll + 4:**\n- **≤ 11:** 11 psychic damage; A < 2 grabbed\n- **12–16:** 17 psychic damage; A < 3 grabbed\n- **17+:** 20 psychic damage; A < 4 grabbed\n\nThe olothec can pull a target grabbed this way adjacent to them. While grabbed this way, a target can't make saving throws to end any other effects, and the olothec has a double edge on strikes against them."
+          },
+          {
+            "name": "Memory of Chaos",
+            "cost": "6 Malice",
+            "cost_num": 6,
+            "body_md": "The olothec broadcasts their memory of the universe in its primordial state—a sweeping cacophony of transcendental irrationality and unceasing change. Until the end of the encounter, any creature who starts their turn within 3 squares of the olothec and has R < 3 is dazed and slowed until the end of their next turn)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Omen Dragon Malice",
+      "description": "Dragon Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dragon",
+        "malice_features": [
+          {
+            "name": "Black Skies",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The dragon expands their wings to create a shroud of shadow. Until the start of the dragon's next turn, any strike made against them takes a bane."
+          },
+          {
+            "name": "Rise and Fall",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon flies up to 10 squares and carries fated souls with them. Each creature in the area of the dragon's Stagnant Wyrmscale Aura trait makes a **Presence test**.\n\n- **≤ 11:** Vertical pull 10\n- **12–16:** Vertical pull 6\n- **17+:** Vertical pull 4"
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Burn It Right Down",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "Each edge of the encounter map burns with intangible purple flames until the end of the encounter. The flames expand by 1 square at the end of every turn. Any enemy takes 5 corruption damage for each square of flames they enter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Orc Malice",
+      "description": "Orc Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Orc",
+        "malice_features": [
+          {
+            "name": "Overwhelming March",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each orc shifts up to their speed, moving through enemy spaces if they can. Each enemy passed through during this movement makes a **Might test**.\n\n- **≤ 11:** 6 damage; prone\n- **12–16:** 4 damage; prone\n- **17+:** Push 2"
+          },
+          {
+            "name": "Mohler Trench",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "An orc acting this turn summons 2 **mohlers** out of the ground, who dig a trench that is a 10 x 1 line within 10 squares when they appear. The trench is 2 squares deep and is difficult terrain. The trench can't be created directly underneath creatures."
+          },
+          {
+            "name": "Mohler Cavity",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The ground shakes as a group of mohlers dig a 5 cube pit beneath an area where at least one creature is on the ground. The area is difficult terrain. Each orc in the area can shift into the nearest unoccupied space outside the pit before it is completed. Each nonorc in the area makes an **Agility test**.\n\n- **≤ 11:** 4 damage; the target falls; prone and can't stand (EoT)\n- **12–16:** 4 damage; the target falls\n- **17+:** The target can shift into the nearest unoccupied space outside the pit."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Radenwight Malice",
+      "description": "Radenwight Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Radenwight",
+        "malice_features": [
+          {
+            "name": "Trouser Cut",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "**Power Roll + 2:**\n- **≤ 11:** 7 damage; push 3\n- **12–16:** 10 damage; push 3, taunted (EoT)\n- **17+:** 13 damage; push 5, taunted (EoT)\n\nIf the target is wearing clothing covering the lower half of their body, they must use a maneuver once to pull that clothing up before they can move.\n\n**Special:** This ability can't be used by a minion."
+          },
+          {
+            "name": "Rat Race",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each radenwight in the encounter shifts up to their speed. If a radenwight ends this shift adjacent to one or more radenwights, they can make a melee free strike against each enemy adjacent to them."
+          },
+          {
+            "name": "Rally the Rodents",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A radenwight uses music to coordinate living rats, forming a 10 wall of rats scurrying atop one another into unoccupied spaces anywhere on the encounter map. The wall doesn't block line of effect for radenwights and their allies, but it does for other creatures as the rats coordinate their movements with the radenwights. Each square of the wall has 10 Stamina.\n\nIf the last radenwight in the encounter dies and the wall is still standing, the rats let out a hideous screech as they disperse. Each enemy on the encounter map makes an Intuition test.\n\n- **≤ 11:** 7 sonic damage; the target can't take a respite activity during their next respite\n- **12–16:** 5 sonic damage\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rhodar's Malice",
+      "description": "Count Rhodar Von Glauer Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Count Rhodar Von Glauer",
+        "malice_features": [
+          {
+            "name": "Slip",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "During this turn, Rhodar can move through creatures and objects at his usual speed, but can't end his turn inside a creature or object. Additionally, he doesn't take damage from being force moved."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Rhodar takes an additional main action on his turn. He can use this feature even if he is dazed."
+          },
+          {
+            "name": "Suffocating Dark",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Rhodar throws one of his spears into an unoccupied space within 10 squares, or chooses one of his spears that he has already thrown. Until that spear returns to him or he uses this feature again, the spear emanates magical darkness in a 5 aura. Rhodar can see through this darkness, and any enemy is suffocating while in the darkness."
+          },
+          {
+            "name": "The Mirror Lies",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Rhodar chooses two creatures or objects within 20 squares of him. The targets immediately teleport to swap places. Any enemy teleported by this feature who has I < 5 is dazed until the end of their next turn."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rival Malice (Level 1+ Malice Features) Malice",
+      "description": "Rival Malice Features (5)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Rival",
+        "malice_features": [
+          {
+            "name": "Work as One",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Until the end of the round, each rival can impose a bane on a strike made against an adjacent rival as a free triggered action."
+          },
+          {
+            "name": "We Just Do It Better",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Until the end of the round, whenever any rival makes a power roll against the target of their Rivalry trait, they roll a d3 and add it to the power roll."
+          },
+          {
+            "name": "Check Out Our Loot",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "One rival pulls out a magic consumable and hurls it, targeting a 5 x 1 line within 1 square of them or a 3 cube within 10 squares of them. Each enemy in the area makes an Agility test. The rival chooses a damage type and a condition for the outcome of the test from one of the following pairs: sonic damage and dazed, poison damage and weakened, or fire damage and frightened.\n\n- **≤ 11:** 11 damage; the condition affects the target (save ends)\n- **12–16:** 8 damage; the condition affects the target (EoT)\n- **17+:** 5 damage"
+          },
+          {
+            "name": "Calling the Shots",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each rival regains 10 Stamina. Until the end of the round, whenever a rival uses an ability against an enemy, each other rival adjacent to that enemy can make a free strike against them."
+          },
+          {
+            "name": "Coordinated Takedown",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "Each rival moves up to their speed and uses a main action or maneuver that doesn't cost Malice."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shadow Elf Malice",
+      "description": "Elf Shadow Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Elf Shadow",
+        "malice_features": [
+          {
+            "name": "Watch Me Disappear",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each shadow elf acting this turn can attempt to hide as a free maneuver if they have concealment."
+          },
+          {
+            "name": "Extra Dimension",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "When any shadow elf acting this turn makes a strike against a target who has I < 2 in addition to the strike's regular effects, the target is bleeding (save ends) or slowed (save ends)."
+          },
+          {
+            "name": "Home Is Where the Hurt Is",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "The shadow elves synthesize a concentrated pocket manifold reminiscent of Equinox and graft it onto the encounter map. Until the end of the encounter, all creatures can see shadow elves in full color, and shadow elves no longer benefit from their Of the Umbra trait. Additionally, the potency of all shadow elf abilities increases by 2, and any enemy making a saving throw against an effect imposed by a shadow elf ability must roll an 8 or higher as they feel the effect across two worlds."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shambling Mound Malice",
+      "description": "Shambling Mound Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Shambling Mound",
+        "malice_features": [
+          {
+            "name": "Poisoned Vines",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The shambling mound seeps noxious residue from their vines. The next time they use their Vine Lash ability before the end of their next turn, they deal an extra 12 poison damage to each target."
+          },
+          {
+            "name": "Frenzy Lash",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The shambling mound lashes out at each enemy within 10 squares of them, driving them back or into the air. Each target makes an **Agility test**.\n\n- **≤ 11:** 7 damage; push 7 or vertical push 3; restrained (save ends)\n- **12–16:** 6 damage; push 5 or vertical push 2\n- **17+:** 3 damage"
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The shambling mound takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Leeching Wilds",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Until the end of the shambling mound's next turn, the area within 10 squares of them is difficult terrain for enemies, and any enemy in the area takes a bane on power rolls. Any enemy who starts their turn in the area takes 4 acid damage, and the shambling mound regains an equal amount of Stamina."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thorn Dragon Malice",
+      "description": "Dragon Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Dragon",
+        "malice_features": [
+          {
+            "name": "Cage of Thorns",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "A cage of thorns grows around one dragonsealed enemy on the encounter map, making that enemy restrained until the end of their next turn."
+          },
+          {
+            "name": "Bramble Barricade",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon grows a 10 wall of briars in unoccupied spaces on the encounter map. The wall blocks line of effect for all creatures except the dragon. Each square of the wall has 5 Stamina and fire weakness 5. The area can be moved through but is difficult terrain. Any creature who is force moved into or within the area takes 1 damage for each square of the area entered and is bleeding until the end of their next turn."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Afflictive Overgrowth",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The dragon summons poisonous, biting thorns around their foes. Each enemy on the encounter map makes an **Agility test**.\n\n- **≤ 11:** 12 poison damage; restrained (save ends)\n- **12–16:** 9 poison damage; bleeding (save ends)\n- **17+:** 5 poison damage; bleeding (EoT)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Time Raider Malice",
+      "description": "Time Raider Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Time Raider",
+        "malice_features": [
+          {
+            "name": "Gravity Well",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "A time raider acting this turn activates a gravity well in the area. The gravity well sits at the center of the cube and lasts until the end of the encounter, or until a creature adjacent to the well uses a maneuver to deactivate it. The area is difficult terrain for enemies. Any enemy who ends their turn in the area is pulled up to 4 squares toward the well."
+          },
+          {
+            "name": "Recall Module",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of the round, each time raider gains a +3 bonus to speed, and can teleport up to their speed as a move action."
+          },
+          {
+            "name": "Psi-Cage",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "All time raiders in the encounter collectively create a psionic field over the encounter map, which lasts until the first time raider with the highest Stamina maximum drops to 0 Stamina or chooses to end the field (no action required). While the field is up, each non-time raider on the map makes a **Reason test** against this psionic effect at the start of each round.\n\n- **≤ 11:** 10 psychic damage; slowed (EoT)\n- **12–16:** 7 psychic damage; slowed (EoT)\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Troll Malice",
+      "description": "Troll Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Troll",
+        "malice_features": [
+          {
+            "name": "Foul Spew",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One troll acting this turn spews out a half-digested meal in a 5 x 1 line within 1 square of them. Each troll in the area regains 3 Stamina. Each enemy in the area makes a **Might test**.\n\n- **≤ 11:** 12 acid damage; dazed (EoT)\n- **12–16:** 10 acid damage; weakened (EoT)\n- **17+:** 6 acid damage"
+          },
+          {
+            "name": "Emergency Meal",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each troll in the encounter can make a free strike against a creature adjacent to them, and regains Stamina equal to the damage dealt."
+          },
+          {
+            "name": "Bloody Banquet",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each winded troll in the encounter disgorges the contents of their stomach onto the ground around them, creating a 1 burst of foul vomitus that lasts until the end of the encounter. Each non-troll who enters this area for the first time in a round or starts their turn there takes 5 acid damage. Each troll in the area has a double edge on power rolls."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Undead Malice (Level 1+ Malice Features) Malice",
+      "description": "Undead Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Undead",
+        "malice_features": [
+          {
+            "name": "Ravenous Horde",
+            "cost": "2 Malice",
+            "cost_num": 2,
+            "body_md": "At the end of this round, each hero not already adjacent to one or more undead is beset by two **rotting zombies** who burst up from the ground to appear in adjacent unoccupied spaces. Each zombie is winded. This feature can't be used two rounds in a row."
+          },
+          {
+            "name": "Paranormal Fling",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Up to three unattended objects on the encounter map rise to float 1 square off the ground. Each object is then pulled 5 squares toward the nearest enemy within 3 squares of the object."
+          },
+          {
+            "name": "The Grasping, the Hungry",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Ravenous and rotting undead arms burst forth from 9 connected squares of a vertical or horizontal surface. Any creature who ends their turn adjacent to an affected square makes an **Agility test**.\n\n- **≤ 11:** 5 damage; restrained (save ends)\n- **12–16:** 5 damage; restrained (EoT)\n- **17+:** 5 damage\n\nWhile restrained this way, a creature takes 1d6 damage at the start of each of their turns."
+          },
+          {
+            "name": "Dread March",
+            "cost": "7+ Malice",
+            "cost_num": 7,
+            "body_md": "Up to four undead in the encounter move up to their speed and can make a free strike. The number of undead affected increases by 1 for each additional Malice spent on this feature. If an undead is reduced to 0 Stamina during this dread march, they don't die until the march is resolved."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Undead Malice (Level 10 Malice Features) Malice",
+      "description": "Undead Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Undead",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "2-7+ Malice",
+            "cost_num": 2,
+            "body_md": "The undead activates a Malice feature available to undead of level 9 or lower."
+          },
+          {
+            "name": "Death Tax",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "The undead attempts to rend the vitality of their foes. Each enemy within 5 squares of the undead makes a **Might test**.\n\n- **≤ 11:** 10 corruption damage; the target loses 2 Recoveries\n- **12–16:** 8 corruption damage; the target loses 1 Recovery\n- **17+:** 5 corruption damage\n\nA target who has fewer Recoveries than they would lose is also weakened (save ends).\n\n**Special:** This ability can't be used by a minion."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Undead Malice (Level 4+ Malice Features) Malice",
+      "description": "Undead Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Undead",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "2-7+ Malice",
+            "cost_num": 2,
+            "body_md": "The undead activates a Malice feature available to undead of level 3 or lower."
+          },
+          {
+            "name": "Blood Hunger",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "One undead acting this turn uses a signature ability against a creature who is bleeding. As a free triggered action, each undead within 5 squares of the first undead moves up to their speed and can make a free strike against the same target."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Undead Malice (Level 7+ Malice Features) Malice",
+      "description": "Undead Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Undead",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "2-7+ Malice",
+            "cost_num": 2,
+            "body_md": "The undead activates a Malice feature available to undead of level 6 or lower."
+          },
+          {
+            "name": "Necrotic Rupture",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of the round, whenever an undead is reduced to 0 Stamina, they deal 8 corruption damage to each enemy within 3 squares of them."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Valok Malice",
+      "description": "Valok Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Valok",
+        "malice_features": [
+          {
+            "name": "Repeater",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One valok acting this turn takes an additional main action."
+          },
+          {
+            "name": "I Was Not Commanded to Wait",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "At the end of each turn until the end of the round, one valok can either shift up to 2 squares or make a free strike."
+          },
+          {
+            "name": "Rapid Logic Overdrive",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each valok in the encounter can end one effect on them that can be ended by a saving throw, and can move up to their speed (making use of the bonus below). Additionally, until the end of the encounter, all valok deal an extra 5 damage on strikes and gain a +5 bonus to speed. This feature can be activated multiples times, stacking the effects."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Voiceless Talker Malice",
+      "description": "Voiceless Talker Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Voiceless Talker",
+        "malice_features": [
+          {
+            "name": "Guise",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One non-minion voiceless talker projects a psionic screen over their body, preventing other creatures from treating them as an enemy until the end of the voiceless talker's next turn."
+          },
+          {
+            "name": "Memory Thief",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "**Power Roll + 3:**\n- **≤ 11:** 6 psychic damage; R < 1 the target can't treat their allies as allies (save ends)\n- **12–16:** 10 psychic damage; R < 2 the target perceives their allies as enemies (save ends)\n- **17+:** 13 psychic damage; R < 3 the target perceives their allies as enemies (save ends)\n\n**Special:** This ability can't be used by a minion."
+          },
+          {
+            "name": "Evolutionary Circuit",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "All voiceless talkers link their minds, creating a circuit that empowers them while two or more voiceless talkers remain in the encounter. While this circuit is active, any psionic strike made by a voiceless talker deals an extra 5 damage. Additionally, when a non-minion voiceless talker takes damage, they can use a free triggered action to swap places with any voiceless talker minion on the encounter map. The minion takes the damage instead."
+          }
+        ]
+      }
+    },
+    {
+      "name": "War Dog Malice (Level 1+ Malice Features) Malice",
+      "description": "War Dog Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "War Dog",
+        "malice_features": [
+          {
+            "name": "Reconstitute",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One war dog acting this turn tears apart a nearby corpse of a humanoid and incorporates its body parts into their own. The war dog regains Stamina equal to 5 times their level."
+          },
+          {
+            "name": "Fire for Effect",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each target makes an **Agility test**. The same condition is imposed on each affected target.\n\n- **≤ 11:** 5 fire damage; slowed or weakened (save ends)\n- **12–16:** 5 fire damage; slowed or weakened (EoT)\n- **17+:** 5 fire damage"
+          },
+          {
+            "name": "Fodder Run",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Each war dog minion in the encounter shifts up to their speed and can make a free strike. A minion who does so is then reduced to 0 Stamina."
+          }
+        ]
+      }
+    },
+    {
+      "name": "War Dog Malice (Level 10+ Malice Features) Malice",
+      "description": "War Dog Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "War Dog",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The war dog activates a Malice feature available to war dogs of level 9 or lower."
+          },
+          {
+            "name": "Cry Havoc",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "**Power Roll + 5:**\n- **≤ 11:** 7 psychic damage\n- **12–16:** 11 psychic damage; P < 4 frightened (save ends)\n- **17+:** 14 psychic damage; P < 5 frightened (save ends)\n\nEach war dog within distance deals an extra 15 damage with strikes until the end of their next turn. Additionally, they end any effect on them that can be ended by a saving throw or that ends at the end of their turn, then shift up to their speed and can make a free strike.\n\n**Special:** This ability can't be used by a minion."
+          }
+        ]
+      }
+    },
+    {
+      "name": "War Dog Malice (Level 4+ Malice Features) Malice",
+      "description": "War Dog Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "War Dog",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The war dog activates a Malice feature available to war dogs of level 3 or lower."
+          },
+          {
+            "name": "Loyalty Unto Death",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Each target who has a loyalty collar shifts up to their speed, then is reduced to 0 Stamina. After each target's Loyalty Collar trait is resolved, each enemy adjacent to either target makes a Presence test.\n\n- **≤ 11:** Push 4; the enemy is frightened of the nearest non-minion war dog (save ends)\n- **12–16:** Push 2; the enemy is frightened of the nearest non-minion war dog (EoT)\n- **17+:** Push 2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "War Dog Malice (Level 7+ Malice Features) Malice",
+      "description": "War Dog Malice Features (2)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "War Dog",
+        "malice_features": [
+          {
+            "name": "Prior Malice Features",
+            "cost": "3-7 Malice",
+            "cost_num": 3,
+            "body_md": "The war dog activates a Malice feature available to war dogs of level 6 or lower."
+          },
+          {
+            "name": "Alchemical Cloud",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "A bank of choking chemicals sweeps across the area of the encounter map. Each enemy in the encounter makes a Might test.\n\n- **≤ 11:** 8 poison damage; dazed (EoT)\n- **12–16:** 7 poison damage; weakened (EoT)\n- **17+:** 4 poison damage"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Werewolf Malice",
+      "description": "Werewolf Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Werewolf",
+        "malice_features": [
+          {
+            "name": "Blood In Their Eyes",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "The werewolf gains 10 temporary Stamina and a +3 bonus to speed until the end of their turn. The werewolf can't use this feature if they took any holy damage since ending their last turn."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "The werewolf takes an additional main action on their turn. They can use this feature even if they are dazed."
+          },
+          {
+            "name": "Moonfall",
+            "cost": "10 Malice",
+            "cost_num": 10,
+            "body_md": "Until the end of the encounter, the encounter map turns to night and the moon appears impossibly huge in the sky. The werewolf can take an additional move action or maneuver on each of their turns while they have line of effect to the moon. Any creature who ends their turn with line of effect to the moon with 1 or more rage gains 2 rag."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wode Elf Malice",
+      "description": "Elf Wode Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Elf Wode",
+        "malice_features": [
+          {
+            "name": "Forest Network",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Each wode elf who ends this turn hidden can shift up to their speed while remaining hidden."
+          },
+          {
+            "name": "Punishing Regrowth",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of the round, each wode elf gains an edge on abilities, and their strikes can slide a target up to 2 squares in addition to their usual effects. If a strike already imposes forced movement, this slide happens after that forced movement. A creature force moved by a wode elf's strike who ends this forced movement in difficult terrain is restrained until the end of their next turn."
+          },
+          {
+            "name": "Vines Everywhere",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Vines rapidly grow across the entire encounter map. Each enemy in the encounter makes an **Agility test**.\n\n- **≤ 11:** 8 damage; restrained (save ends)\n- **12–16:** Restrained (EoT)\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wyvern Malice",
+      "description": "Wyvern Malice Features (3)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Wyvern",
+        "malice_features": [
+          {
+            "name": "Simmering Anger",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "One wyvern in the encounter can make a free strike against each enemy adjacent to them."
+          },
+          {
+            "name": "Boiling Fury",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of the round, each wyvern in the encounter has a double edge on strikes and can use their signature ability instead of a free strike when making opportunity attacks."
+          },
+          {
+            "name": "Overflowing Rage",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Every wyvern's anger fills the encounter map with a thick miasma of hatred. Each enemy in the encounter makes an **Intuition test**.\n\n- **≤ 11:** The target is taunted by the nearest creature or object (save ends). While the target is taunted this way, power rolls against them have a double edge.\n- **12–16:** The target is taunted by the nearest creature or object (save ends).\n- **17+:** No effect."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Xorannox's Malice",
+      "description": "Xorannox The Tyract Malice Features (4)",
+      "reference": "Draw Steel: Monsters",
+      "features": {
+        "ally_type": "Malice",
+        "stat_block_only": true,
+        "monster_family": "Xorannox The Tyract",
+        "malice_features": [
+          {
+            "name": "Gas Belch",
+            "cost": "3 Malice",
+            "cost_num": 3,
+            "body_md": "Xorannox lets out a noxious belch. Each enemy within 2 squares of him who has M < 3 is weakened (save ends)."
+          },
+          {
+            "name": "Slime Trail",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Until the end of Xorannox's next turn, whenever he or any of his eyes leave their space, they secrete a viscous slime onto the ground in that area. Any enemy who enters an affected square has lightning weakness 5 and fire weakness 5 until the end of the encounter."
+          },
+          {
+            "name": "Solo Action",
+            "cost": "5 Malice",
+            "cost_num": 5,
+            "body_md": "Xorannox takes an additional main action on his turn. He can use this feature even if he is dazed."
+          },
+          {
+            "name": "Mind Over Matter",
+            "cost": "7 Malice",
+            "cost_num": 7,
+            "body_md": "Xorannox fills the encounter map with a powerful telekinetic field. The Director chooses a cardinal direction (north, south, east, or west). Whenever a creature in the encounter willingly moves or is force moved, they are pulled 2 squares in the chosen direction, ignoring stability. Each time this feature is used, its previous effect ends."
+          }
+        ]
+      }
+    }
+  ]
+}

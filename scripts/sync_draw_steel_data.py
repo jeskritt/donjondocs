@@ -245,6 +245,266 @@ def parse_ability_record(
     }
 
 
+_ORG_NORMALIZE: dict[str, str] = {
+    "minion": "minion",
+    "horde": "horde",
+    "platoon": "platoon",
+    "elite": "elite",
+    "leader": "leader",
+    "solo": "solo",
+    "retainer": "retainer",
+    "companion": "retainer",
+}
+
+
+def parse_monster_ev(raw_ev: object, org: str) -> tuple[int, int | None]:
+    """Parse Draw Steel EV strings like '6', '3 for 4 minions', or '60'.
+
+    Returns `(ev, ev_per_four)` where `ev_per_four` is set for minions.
+    """
+    txt = clean_scc(str(raw_ev or ""))
+    nums = [int(n) for n in re.findall(r"\d+", txt)]
+    if not nums:
+        return (0, None)
+    ev_val = nums[0]
+    if org == "minion" or "minion" in txt.lower():
+        return (ev_val, ev_val)
+    return (ev_val, None)
+
+
+def render_monster_markdown(data: dict, *, org: str, role: str, level: int, ev_display: str) -> str:
+    """Format a Draw Steel monster JSON stat block into clean, scannable Markdown."""
+    name = clean_scc(data.get("name")) or "Monster"
+    keywords = ", ".join(clean_scc(k) for k in (data.get("keywords") or []) if clean_scc(k))
+    org_lbl = org.title()
+    subtitle_bits = [f"Level {level} {org_lbl}" + (f" {role}" if role else "")]
+    if ev_display:
+        subtitle_bits.append(f"EV {ev_display}")
+    if keywords:
+        subtitle_bits.append(keywords)
+
+    stamina = clean_scc(str(data.get("stamina") or ""))
+    speed = clean_scc(str(data.get("speed") or 5))
+    movement = clean_scc(str(data.get("movement") or ""))
+    spd_str = f"{speed} ({movement})" if movement else speed
+    size = clean_scc(str(data.get("size") or "1M"))
+    stability = clean_scc(str(data.get("stability") or 0))
+    free_strike = clean_scc(str(data.get("free_strike") or 0))
+
+    imms = ", ".join(clean_scc(x) for x in (data.get("immunities") or []) if clean_scc(x))
+    weaks = ", ".join(clean_scc(x) for x in (data.get("weaknesses") or []) if clean_scc(x))
+    with_cap = clean_scc(data.get("with_captain"))
+
+    def _fmt_stat(v: object) -> str:
+        n = parse_signed_int(v)
+        return f"+{n}" if n >= 0 else str(n)
+
+    lines = [
+        f"> ## {name}",
+        f"> *{' • '.join(subtitle_bits)}*",
+        "> ___",
+        f"> - **Stamina** {stamina} • **Size** {size} • **Speed** {spd_str} • **Stability** {stability} • **Free Strike** {free_strike}",
+    ]
+    if imms:
+        lines.append(f"> - **Immunities** {imms}")
+    if weaks:
+        lines.append(f"> - **Weaknesses** {weaks}")
+    if with_cap:
+        lines.append(f"> - **With Captain** {with_cap}")
+    lines.extend([
+        "> ___",
+        "> | M | A | R | I | P |",
+        "> |:---:|:---:|:---:|:---:|:---:|",
+        f"> | {_fmt_stat(data.get('might'))} | {_fmt_stat(data.get('agility'))} | {_fmt_stat(data.get('reason'))} | {_fmt_stat(data.get('intuition'))} | {_fmt_stat(data.get('presence'))} |",
+        "> ___",
+    ])
+
+    for feat in data.get("features") or []:
+        if not isinstance(feat, dict):
+            continue
+        fname = clean_scc(feat.get("name"))
+        if not fname:
+            continue
+        ab_type = clean_scc(feat.get("ability_type"))
+        cost = clean_scc(feat.get("cost"))
+        usage = normalize_action_type(feat.get("usage"))
+        hdr_bits = [b for b in (ab_type, cost, usage) if b]
+        hdr = f"> ### {fname}" + (f" *({' • '.join(hdr_bits)})*" if hdr_bits else "")
+        lines.append(hdr)
+        kws = ", ".join(clean_scc(k) for k in (feat.get("keywords") or []) if clean_scc(k))
+        dist = clean_scc(feat.get("distance"))
+        tgt = clean_scc(feat.get("target"))
+        meta_line = " • ".join(b for b in (kws, dist, tgt) if b)
+        if meta_line:
+            lines.append(f"> *{meta_line}*")
+        if feat.get("trigger"):
+            lines.append(f"> **Trigger:** {clean_scc(feat.get('trigger'))}")
+        for eff in feat.get("effects") or []:
+            if not isinstance(eff, dict):
+                continue
+            if eff.get("roll") or eff.get("tier1") or eff.get("tier2") or eff.get("tier3"):
+                if eff.get("roll"):
+                    lines.append(f"> **{clean_scc(eff.get('roll'))}:**")
+                if eff.get("tier1"):
+                    lines.append(f"> - **≤ 11:** {clean_scc(eff['tier1'])}")
+                if eff.get("tier2"):
+                    lines.append(f"> - **12–16:** {clean_scc(eff['tier2'])}")
+                if eff.get("tier3"):
+                    lines.append(f"> - **17+:** {clean_scc(eff['tier3'])}")
+            if eff.get("effect"):
+                en = clean_scc(eff.get("name"))
+                et = clean_scc(eff.get("effect"))
+                ec = clean_scc(eff.get("cost"))
+                prefix_lbl = f"**{en} ({ec}):** " if en and ec else (f"**{en}:** " if en else "")
+                lines.append(f"> {prefix_lbl}{et}")
+        lines.append(">")
+    return "\n".join(lines).strip()
+
+
+def parse_monster_statblock(data: dict, *, family: str, ref: str) -> dict | None:
+    """Convert a SteelCompendium monster statblock JSON into a `GlobalAbility` catalog entry."""
+    name = clean_scc(data.get("name"))
+    if not name:
+        return None
+    raw_org = clean_scc(data.get("organization")).lower()
+    org = _ORG_NORMALIZE.get(raw_org, "platoon")
+    role = clean_scc(data.get("role"))
+    level = max(1, parse_signed_int(data.get("level") or 1))
+    ev_raw = clean_scc(str(data.get("ev") or ""))
+    ev, ev_per_four = parse_monster_ev(ev_raw, org)
+    stamina = max(1, parse_signed_int(data.get("stamina") or 10))
+    speed = max(0, parse_signed_int(data.get("speed") or 5))
+    stability = parse_signed_int(data.get("stability") or 0)
+    free_strike = max(0, parse_signed_int(data.get("free_strike") or 0))
+    size = clean_scc(str(data.get("size") or "1M")) or "1M"
+    imms = ", ".join(clean_scc(x) for x in (data.get("immunities") or []) if clean_scc(x))
+    weaks = ", ".join(clean_scc(x) for x in (data.get("weaknesses") or []) if clean_scc(x))
+    with_cap = clean_scc(data.get("with_captain"))
+    has_va = any(
+        "villain action" in clean_scc(f.get("ability_type")).lower()
+        or "villain action" in clean_scc(f.get("name")).lower()
+        for f in (data.get("features") or [])
+        if isinstance(f, dict)
+    )
+    stat_md = render_monster_markdown(data, org=org, role=role, level=level, ev_display=ev_raw or str(ev))
+    return {
+        "name": name,
+        "description": f"Lvl {level} {org.title()}{' ' + role if role else ''} • EV {ev_raw or ev} • Stamina {stamina}",
+        "reference": ref,
+        "features": {
+            "ally_type": "Monster",
+            "stat_block_only": True,
+            "stat_block_md": stat_md,
+            "ds_monster": {
+                "organization": org,
+                "role": role,
+                "level": level,
+                "ev": ev,
+                "ev_per_four": ev_per_four,
+                "stamina": stamina,
+                "speed": speed,
+                "stability": stability,
+                "size": size,
+                "free_strike": free_strike,
+                "immunities": imms,
+                "weaknesses": weaks,
+                "with_captain": with_cap,
+                "monster_family": family,
+                "has_villain_actions": has_va or org in {"leader", "solo"},
+                "turns_per_round": 2 if org == "solo" else 1,
+            },
+        },
+    }
+
+
+def parse_dynamic_terrain(data: dict, *, ref: str) -> dict | None:
+    """Convert a SteelCompendium Dynamic Terrain JSON into a `GlobalAbility` entry."""
+    name = clean_scc(data.get("name"))
+    if not name:
+        return None
+    level = max(1, parse_signed_int(data.get("level") or 1))
+    ev = max(0, parse_signed_int(data.get("ev") or 0))
+    role = clean_scc(data.get("role") or data.get("kind") or "Hazard")
+    stamina = max(0, parse_signed_int(data.get("stamina") or 0))
+    size = clean_scc(str(data.get("size") or "1M")) or "1M"
+    content_md = clean_scc(data.get("content"))
+    if not content_md:
+        feat_lines = [f"> ## {name}", f"> *Level {level} Dynamic Terrain ({role}) • EV {ev}*", "> ___"]
+        for f in data.get("features") or []:
+            if isinstance(f, dict) and f.get("name"):
+                body = clean_scc(f.get("body")) or extract_effects_markdown(f)
+                feat_lines.append(f"> ### {clean_scc(f.get('name'))}")
+                if body:
+                    feat_lines.append(f"> {body}")
+        content_md = "\n".join(feat_lines)
+    return {
+        "name": f"{name} (Terrain)" if name.lower() in {"snare", "pit"} else name,
+        "description": f"Lvl {level} Dynamic Terrain ({role}) • EV {ev}",
+        "reference": ref,
+        "features": {
+            "ally_type": "Dynamic Terrain",
+            "stat_block_only": True,
+            "stat_block_md": content_md,
+            "ds_monster": {
+                "organization": "terrain",
+                "role": role,
+                "level": level,
+                "ev": ev,
+                "ev_per_four": None,
+                "stamina": stamina,
+                "speed": 0,
+                "stability": 0,
+                "size": size,
+                "free_strike": 0,
+                "immunities": "",
+                "weaknesses": "",
+                "with_captain": "",
+                "monster_family": "",
+                "has_villain_actions": False,
+                "turns_per_round": 1,
+            },
+        },
+    }
+
+
+def parse_malice_set(data: dict, *, family: str, ref: str) -> dict | None:
+    """Convert a SteelCompendium `<family>-malice.json` into a `GlobalAbility` Malice set."""
+    name = clean_scc(data.get("name")) or f"{family} Malice"
+    if not name.lower().endswith("malice"):
+        name = f"{name} Malice"
+    entries: list[dict] = []
+    for feat in data.get("features") or []:
+        if not isinstance(feat, dict):
+            continue
+        fname = clean_scc(feat.get("name"))
+        if not fname:
+            continue
+        cost_str = clean_scc(feat.get("cost"))
+        cost_num = parse_signed_int(cost_str)
+        body = clean_scc(feat.get("body")) or extract_effects_markdown(feat)
+        entries.append(
+            {
+                "name": fname,
+                "cost": cost_str or (f"{cost_num} Malice" if cost_num else "Malice"),
+                "cost_num": max(0, cost_num),
+                "body_md": body,
+            }
+        )
+    if not entries:
+        return None
+    return {
+        "name": name,
+        "description": f"{family} Malice Features ({len(entries)})",
+        "reference": ref,
+        "features": {
+            "ally_type": "Malice",
+            "stat_block_only": True,
+            "monster_family": family,
+            "malice_features": entries,
+        },
+    }
+
+
 def write_catalog(filename: str, kind: str, items: list[dict]) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Deduplicate deterministically while preserving rich entries.
@@ -304,6 +564,9 @@ def main() -> None:
     titles: list[dict] = []
     complications: list[dict] = []
     treasures: list[dict] = []
+    monsters: list[dict] = []
+    dynamic_terrain: list[dict] = []
+    malice_sets: list[dict] = []
 
     class_verify: list[tuple[str, int, int, int, str]] = []
 
@@ -312,8 +575,8 @@ def main() -> None:
         parts = tuple(rel.split("/"))
         top = parts[0]
 
-        # Skip Director-only / narrative chapters not part of hero card catalogs.
-        if top in {"chapter", "monster", "dynamic-terrain", "movement", "negotiation", "religion", "rule", "condition", "culture", "career", "project"}:
+        # Skip narrative/non-combat chapters.
+        if top in {"chapter", "movement", "negotiation", "religion", "rule", "condition", "culture", "career", "project"}:
             continue
 
         try:
@@ -583,6 +846,23 @@ def main() -> None:
                 }
             )
 
+        elif top == "monster":
+            family = titleize_slug(parts[1]) if len(parts) >= 2 else "Monster"
+            if "statblock" in parts:
+                m_entry = parse_monster_statblock(data, family=family, ref=ref)
+                if m_entry:
+                    monsters.append(m_entry)
+            elif "malice" in parts[-1].lower():
+                mal_entry = parse_malice_set(data, family=family, ref=ref)
+                if mal_entry:
+                    malice_sets.append(mal_entry)
+
+        elif top == "dynamic-terrain":
+            if data.get("type") in {"dynamic-terrain", "terrain", "feature"} or data.get("ev") is not None or data.get("features"):
+                dt_entry = parse_dynamic_terrain(data, ref=ref)
+                if dt_entry:
+                    dynamic_terrain.append(dt_entry)
+
         elif top == "feature":
             if len(parts) >= 3 and parts[1] == "ability":
                 origin_slug = parts[2]
@@ -689,6 +969,34 @@ def main() -> None:
             }
         )
 
+    # Always include Basic Malice Features from Draw Steel: Monsters p.13.
+    malice_sets.append(
+        {
+            "name": "Basic Malice",
+            "description": "Universal Malice Features available to all monsters",
+            "reference": "Draw Steel: Monsters",
+            "features": {
+                "ally_type": "Malice",
+                "stat_block_only": True,
+                "monster_family": "Basic",
+                "malice_features": [
+                    {
+                        "name": "Brutal Effectiveness",
+                        "cost": "3 Malice",
+                        "cost_num": 3,
+                        "body_md": "At the start of any monster's turn, the monster digs into the enemy's weak spot. The next ability the monster uses with a potency has that potency increased by 1.",
+                    },
+                    {
+                        "name": "Malicious Strike",
+                        "cost": "5+ Malice",
+                        "cost_num": 5,
+                        "body_md": "At the start of any monster's turn, their next strike deals extra damage to one target equal to the monster's highest characteristic score (+1 per additional Malice spent, up to 3× highest characteristic). Can't be used two rounds in a row.",
+                    },
+                ],
+            },
+        }
+    )
+
     print("\n--- Class Stats Verification ---")
     for row in sorted(class_verify):
         print(f"  {row[0]:14s} start={row[1]:2d} +{row[2]}/lvl  recov={row[3]:2d}  potency={row[4]}")
@@ -703,6 +1011,9 @@ def main() -> None:
     write_catalog("cards_titles.json", "cards", titles)
     write_catalog("cards_complications.json", "cards", complications)
     write_catalog("cards_treasures.json", "cards", treasures)
+    write_catalog("monsters.json", "abilities", monsters)
+    write_catalog("dynamic_terrain.json", "abilities", dynamic_terrain)
+    write_catalog("malice_features.json", "abilities", malice_sets)
 
 
 if __name__ == "__main__":

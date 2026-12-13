@@ -16,7 +16,7 @@ Eight game system cards covering **nine rulesets** on `/sheet/new` — clicking 
 
 ## Combat Tracker & Encounter Builder
 
-Organize encounters into collapsible Adventure Groups, balance fights in **Setup Mode** with the live multi-system **Combat Difficulty Calculator** (5e cross-system calculator selector for D&D 2014 DMG, Xanathar's, D&D 2024, Level Up: A5e MoMe + MoMe II Elite/Horde/Heroic, and Forge of Foes, plus Shadowdark RPG, Hidden Waves toggle, and per-combatant `Party / Enemy / Exclude` overrides), stage initiative groups & Keep PC rosters, and run fast turn-by-turn encounters in **Play Mode** with drag-to-reorder turns, Quick HP / Bloodied / Concentration DC alerts, auto-expiring condition durations, and pop-out stat blocks.
+Organize encounters into collapsible Adventure Groups, balance fights in **Setup Mode** with the live multi-system **Combat Difficulty Calculator** (5e cross-system calculator selector for D&D 2014 DMG, Xanathar's, D&D 2024, Level Up: A5e MoMe + MoMe II Elite/Horde/Heroic, and Forge of Foes, plus Shadowdark RPG and **Draw Steel** ES/EV budgets with Victories scaling, Hidden Waves toggle, and per-combatant `Party / Enemy / Exclude` overrides), stage initiative groups & Keep PC rosters, and run fast turn-by-turn encounters in **Play Mode**.
 
 ### Setup Mode & Live Difficulty Calculator
 
@@ -24,9 +24,19 @@ Organize encounters into collapsible Adventure Groups, balance fights in **Setup
 
 ![Combat Difficulty Breakdown and Per-Combatant Overrides](images/combat_difficulty_breakdown.png)
 
-### Play Mode & Active Turn Tracking
+### Play Mode & Active Turn Tracking (5e / Shadowdark / SRA2)
 
 ![Combat Tracker Play Mode](images/combat_tracker.png)
+
+### Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer
+
+Draw Steel encounters use a dedicated two-column **Alternating Side-Initiative** board (**Heroes Side** vs. **Director Side**) with `1d10` First Side rolling, official **ES / EV Difficulty** budgets with `Avg Victories` scaling, unified **Minion Squad** shared Stamina pools & `With Captain` callouts, Leader/Solo **Villain Actions**, and a live **Director's Malice** pool with an auto-matched **Malice Features Drawer** (Basic Malice + 63 Monster Families).
+
+![Draw Steel Encounter Builder and ES/EV Difficulty Calculator](images/draw_steel_combat_setup.png)
+
+![Draw Steel Alternating Side-Initiative Play Mode](images/draw_steel_combat_play.png)
+
+![Draw Steel Director's Malice Features Drawer](images/draw_steel_malice_drawer.png)
 
 ---
 
