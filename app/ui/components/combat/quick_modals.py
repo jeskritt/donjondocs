@@ -18,10 +18,11 @@ from app.schemas.combat import (
     ActiveCondition,
     CombatEncounterState,
     Combatant,
+    DrawSteelCombatantState,
     Sra2CombatWounds,
 )
 from app.schemas.creature import CreatureCreate
-from app.services.combat_conditions import conditions_for_style, is_sra2_style
+from app.services.combat_conditions import conditions_for_style, is_draw_steel_style, is_sra2_style
 from app.services.combat_difficulty import (
     CR_OPTIONS,
     is_a5e_style,
@@ -30,7 +31,12 @@ from app.services.combat_difficulty import (
     resolve_calculator_id,
     supports_difficulty_calculator,
 )
-from app.services.combat_engine import apply_hp_delta, apply_sra2_damage
+from app.services.combat_engine import (
+    apply_draw_steel_stamina,
+    apply_hp_delta,
+    apply_sra2_damage,
+    minions_alive_count,
+)
 from app.services.creature_parser import parse_stat_block
 from app.services.creature_service import create_creature
 from app.services.session import service_session
@@ -279,6 +285,14 @@ def open_quick_conditions_dialog(
         return
 
     preset_conditions = conditions_for_style(system_style)
+    is_ds = is_draw_steel_style(system_style)
+
+    def _default_condition(name: str) -> ActiveCondition:
+        if not is_ds:
+            return ActiveCondition(name=name)
+        if name.strip().lower() == "surprised":
+            return ActiveCondition(name=name, note="EoR")
+        return ActiveCondition(name=name, note="Save Ends")
 
     dlg = _create_modal_dialog()
     with dlg, ui.card().classes("w-full max-w-2xl").style(DIALOG_CARD_STYLE):
@@ -312,7 +326,7 @@ def open_quick_conditions_dialog(
             if any(x.name.strip().lower() == low for x in c_now.conditions):
                 new_conds = [x for x in c_now.conditions if x.name.strip().lower() != low]
             else:
-                new_conds = list(c_now.conditions) + [ActiveCondition(name=cond_name)]
+                new_conds = list(c_now.conditions) + [_default_condition(cond_name)]
             await save_state(_replace_combatant(live_state, c_now.model_copy(update={"conditions": new_conds})))
             _sync_toggle_buttons()
             _active_list.refresh()
@@ -345,7 +359,7 @@ def open_quick_conditions_dialog(
                 c_now = _find_combatant(live_state, combatant_id)
                 if c_now is None:
                     return
-                new_conds = list(c_now.conditions) + [ActiveCondition(name=nm[:60])]
+                new_conds = list(c_now.conditions) + [_default_condition(nm[:60])]
                 await save_state(_replace_combatant(live_state, c_now.model_copy(update={"conditions": new_conds})))
                 custom_in.set_value("")
                 _sync_toggle_buttons()
@@ -448,9 +462,29 @@ def open_quick_conditions_dialog(
                                     f"Ticks down at {tick_lbl.lower()} of this combatant's turn (click to switch)"
                                 )
 
+                            if is_ds:
+                                ui.button(
+                                    "EoT",
+                                    on_click=lambda cid=cond_id: _update_cond(
+                                        cid, rounds_remaining=1, tick_on="end", note="EoT"
+                                    ),
+                                    color=None,
+                                ).props("outline dense no-caps size=xs").classes(
+                                    "text-[10px] text-cyan-300 px-1.5"
+                                ).tooltip("Expires at End of Turn (1r)")
+                                ui.button(
+                                    "Save Ends",
+                                    on_click=lambda cid=cond_id: _update_cond(
+                                        cid, rounds_remaining=None, tick_on="end", note="Save Ends"
+                                    ),
+                                    color=None,
+                                ).props("outline dense no-caps size=xs").classes(
+                                    "text-[10px] text-amber-300 px-1.5"
+                                ).tooltip("Remains until a successful 6+ saving throw at End of Turn")
+
                             note_in = ui.input(
                                 value=cond.note,
-                                placeholder="Note (e.g. DC 14 CON)…",
+                                placeholder="Note (e.g. Save Ends, EoT)…" if is_ds else "Note (e.g. DC 14 CON)…",
                             ).props("dense borderless").classes("flex-1 min-w-[120px] text-xs")
                             note_in.on(
                                 "blur",
@@ -470,6 +504,101 @@ def open_quick_conditions_dialog(
     dlg.open()
 
 
+def open_draw_steel_stamina_dialog(
+    get_state: Callable[[], CombatEncounterState],
+    combatant_id: str,
+    save_state: SaveStateFn,
+) -> None:
+    """Fast Stamina / Minion Squad Pool / Area-Cap / Temp Stamina modal for Draw Steel."""
+    cur = _find_combatant(get_state(), combatant_id)
+    if cur is None:
+        return
+    is_minion = cur.ds.organization == "minion"
+    is_hero = cur.ds.organization == "hero"
+
+    dlg = _create_modal_dialog()
+    with dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
+        with ui.row().classes("w-full items-center justify-between"):
+            ui.label(f"Stamina — {cur.name}").classes("text-lg font-bold text-white")
+            if is_minion:
+                alive = minions_alive_count(cur)
+                ui.badge(f"{alive}/{cur.ds.minion_count} alive • {cur.hp_current}/{cur.hp_max}", color="rose-9").classes(
+                    "font-mono text-xs"
+                )
+            else:
+                st_txt = f"{cur.hp_current} / {cur.hp_max}" + (f" (+{cur.hp_temp} temp)" if cur.hp_temp > 0 else "")
+                ui.badge(st_txt, color="indigo-9").classes("font-mono text-xs")
+
+        if is_minion:
+            each = max(1, int(cur.ds.minion_stamina_each or 1))
+            thresholds = ", ".join(str(each * i) for i in range(1, cur.ds.minion_count + 1))
+            ui.label(f"Shared Pool ({each} Stamina each • Drops at damage: {thresholds})").classes(
+                "text-[11px] text-amber-300 mt-1"
+            )
+            if cur.ds.with_captain:
+                ui.label(f"With Captain: {cur.ds.with_captain}").classes("text-[11px] text-cyan-300")
+        else:
+            winded = cur.hp_max // 2
+            dying_txt = f" • Dying 0 to -{winded}" if is_hero else ""
+            ui.label(f"Winded ≤ {winded}{dying_txt}").classes("text-[11px] text-slate-400 mt-1")
+
+        if cur.immunities or cur.ds.weaknesses:
+            with ui.row().classes("w-full flex-wrap gap-1 mt-1"):
+                if cur.immunities:
+                    ui.badge(f"Immune: {cur.immunities}", color="emerald-9").props("outline").classes("text-[11px]")
+                if cur.ds.weaknesses:
+                    ui.badge(f"Weak: {cur.ds.weaknesses}", color="red-9").props("outline").classes("text-[11px]")
+
+        amt_in = ui.number(
+            label="Damage / Healing Amount",
+            value=None,
+            min=0,
+            step=1,
+            placeholder="Enter amount…",
+        ).props("dense outlined autofocus").classes("w-full mt-2")
+
+        area_in = None
+        if is_minion:
+            area_in = ui.number(
+                label="Area Effect: # minions hit (optional cap)",
+                value=None,
+                min=1,
+                max=cur.ds.minion_count,
+                step=1,
+            ).props("dense outlined clearable").classes("w-full mt-1")
+
+        async def _apply(mode: str):
+            val = int(amt_in.value or 0)
+            live_state = get_state()
+            live_c = _find_combatant(live_state, combatant_id)
+            if live_c is None:
+                dlg.close()
+                return
+            area_k = int(area_in.value) if (area_in is not None and area_in.value not in (None, "")) else None
+            updated_c, notice = apply_draw_steel_stamina(live_c, val, mode=mode, area_targets=area_k)  # type: ignore[arg-type]
+            await save_state(_replace_combatant(live_state, updated_c))
+            if notice:
+                ui.notify(notice, type="warning" if "dropped" in notice or "Dying" in notice or "Dead" in notice else "info", position="top", timeout=5000)
+            dlg.close()
+
+        amt_in.on("keydown.enter", lambda: _apply("damage"))
+
+        with ui.row().classes("w-full gap-2 mt-3"):
+            ui.button("Damage", icon="local_fire_department", on_click=lambda: _apply("damage")).props(
+                "unelevated color=negative"
+            ).classes("flex-1")
+            if not is_minion:
+                ui.button("Heal", icon="favorite", on_click=lambda: _apply("heal")).props(
+                    "unelevated color=positive"
+                ).classes("flex-1")
+                ui.button("Temp", icon="shield", on_click=lambda: _apply("temp")).props(
+                    "unelevated color=cyan-8"
+                ).classes("flex-1")
+        with ui.row().classes("w-full justify-end mt-1"):
+            ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+    dlg.open()
+
+
 def open_stat_block_dialog(
     combatant: Combatant,
     encounter_id: str,
@@ -477,8 +606,12 @@ def open_stat_block_dialog(
     user,
 ) -> None:
     """In-page viewer for System Library stat blocks with pop-out link & Copy to Creature Catalog."""
-    sra2 = is_sra2_style(system_style) or ("wound threshold" in (combatant.stat_block_md or "").lower())
-    view_cfg = {"phb": not sra2, "cols": 1}
+    non_phb = (
+        is_sra2_style(system_style)
+        or is_draw_steel_style(system_style)
+        or ("wound threshold" in (combatant.stat_block_md or "").lower())
+    )
+    view_cfg = {"phb": not non_phb, "cols": 1}
 
     dlg = _create_modal_dialog()
     with dlg, ui.card().classes("w-full max-w-3xl max-h-[85vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
@@ -548,6 +681,7 @@ def open_combatant_editor_dialog(
     existing = _find_combatant(cur_state, editing_id) if editing_id else None
     is_edit = existing is not None
     sra2_mode = is_sra2_style(system_style)
+    draw_steel_mode = is_draw_steel_style(system_style)
     shadowdark_mode = is_shadowdark_style(system_style)
     show_calc = supports_difficulty_calculator(system_style)
     active_calc = resolve_calculator_id(system_style, cur_state.difficulty.calculator)
@@ -590,29 +724,96 @@ def open_combatant_editor_dialog(
                 "Visible in Play Mode",
                 value=existing.visible if is_edit else True,
             ).props("dense")
-            conc_in = ui.checkbox(
-                "Sustaining" if sra2_mode else "Concentrating",
-                value=existing.concentrating if is_edit else False,
-            ).props("dense")
+            conc_in = (
+                None
+                if draw_steel_mode
+                else ui.checkbox(
+                    "Sustaining" if sra2_mode else "Concentrating",
+                    value=existing.concentrating if is_edit else False,
+                ).props("dense")
+            )
 
-        with ui.row().classes("w-full gap-2 mt-1"):
-            init_in = ui.number(
-                "Initiative (blank = unrolled)",
-                value=existing.initiative if is_edit else None,
-                step=1,
-            ).props("dense outlined").classes("flex-1")
-            mod_in = ui.number(
-                "AGI / Init Mod" if sra2_mode else "Init Mod",
-                value=existing.init_mod if is_edit else 0,
-                step=1,
-            ).props("dense outlined").classes("flex-1")
+        init_in = mod_in = None
+        if not draw_steel_mode:
+            with ui.row().classes("w-full gap-2 mt-1"):
+                init_in = ui.number(
+                    "Initiative (blank = unrolled)",
+                    value=existing.initiative if is_edit else None,
+                    step=1,
+                ).props("dense outlined").classes("flex-1")
+                mod_in = ui.number(
+                    "AGI / Init Mod" if sra2_mode else "Init Mod",
+                    value=existing.init_mod if is_edit else 0,
+                    step=1,
+                ).props("dense outlined").classes("flex-1")
 
         # System-specific defense & health inputs.
         hp_max_in = hp_cur_in = hp_temp_in = ac_in = dr_in = None
         cr_in = level_in = role_in = heroic_lv_in = calc_inc_in = None
         armor_in = phys_in = ment_in = light_cnt_in = ser_cnt_in = None
+        ds_org_in = ds_role_in = ds_ev_in = ds_min_cnt_in = ds_min_ea_in = None
+        ds_spd_in = ds_stb_in = ds_sz_in = ds_fs_in = ds_weak_in = ds_cap_in = ds_fam_in = ds_tpr_in = None
 
-        if sra2_mode:
+        if draw_steel_mode:
+            ds_cur = existing.ds if is_edit else DrawSteelCombatantState(organization="hero" if (disp_in.value == "friendly") else "platoon")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                hp_max_in = ui.number("Max Stamina", value=existing.hp_max if is_edit else 21, min=0, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1 min-w-[100px]")
+                hp_cur_in = ui.number("Current Stamina", value=existing.hp_current if is_edit else 21, min=-999, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1 min-w-[100px]")
+                hp_temp_in = ui.number("Temp Stamina", value=existing.hp_temp if is_edit else 0, min=0, step=1).props(
+                    "dense outlined"
+                ).classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                level_in = ui.number("Level (1–10)", value=(existing.level if is_edit else 1), min=1, max=10, step=1).props(
+                    "dense outlined"
+                ).classes("w-24")
+                ds_org_in = ui.select(
+                    options={
+                        "hero": "Hero (PC)",
+                        "retainer": "Retainer / Ally",
+                        "minion": "Minion Squad",
+                        "horde": "Horde",
+                        "platoon": "Platoon",
+                        "elite": "Elite",
+                        "leader": "Leader",
+                        "solo": "Solo",
+                        "terrain": "Dynamic Terrain",
+                    },
+                    value=ds_cur.organization,
+                    label="Organization",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[130px]")
+                ds_ev_in = ui.number("EV", value=ds_cur.ev, min=0, max=9999, step=1).props("dense outlined").classes("w-20")
+                calc_inc_in = ui.select(
+                    options={"auto": "Auto", "party": "+Party", "enemy": "+Enemy", "exclude": "Exclude"},
+                    value=existing.calc_inclusion if is_edit else "auto",
+                    label="Calc",
+                ).props("dense outlined options-dense").classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                ds_min_cnt_in = ui.number("Squad Minions", value=ds_cur.minion_count, min=1, max=16, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1")
+                ds_min_ea_in = ui.number("Stamina / Minion", value=ds_cur.minion_stamina_each, min=1, max=999, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1")
+                ds_min_cnt_in.bind_visibility_from(ds_org_in, "value", backward=lambda v: v == "minion")
+                ds_min_ea_in.bind_visibility_from(ds_org_in, "value", backward=lambda v: v == "minion")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                ds_role_in = ui.input("Role", value=ds_cur.role).props("dense outlined").classes("flex-1 min-w-[110px]")
+                ds_sz_in = ui.input("Size", value=ds_cur.size).props("dense outlined").classes("w-16")
+                ds_spd_in = ui.number("Speed", value=ds_cur.speed, min=0, max=50, step=1).props("dense outlined").classes("w-20")
+                ds_stb_in = ui.number("Stab", value=ds_cur.stability, min=-20, max=50, step=1).props("dense outlined").classes("w-20")
+                ds_fs_in = ui.number("Free Str", value=ds_cur.free_strike, min=0, max=99, step=1).props("dense outlined").classes("w-20")
+                ds_tpr_in = ui.number("Turns/Rnd", value=ds_cur.turns_per_round, min=1, max=4, step=1).props(
+                    "dense outlined"
+                ).classes("w-24")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                ds_fam_in = ui.input("Monster Family (for Malice)", value=ds_cur.monster_family).props("dense outlined").classes("flex-1")
+                ds_cap_in = ui.input("With Captain (Minions)", value=ds_cur.with_captain).props("dense outlined").classes("flex-1")
+            ds_weak_in = ui.input("Damage Weaknesses", value=ds_cur.weaknesses).props("dense outlined").classes("w-full mt-1")
+        elif sra2_mode:
             w = existing.sra2 if is_edit else Sra2CombatWounds()
             with ui.row().classes("w-full gap-2 mt-1"):
                 armor_in = ui.number("Armor", value=w.armor, min=0, step=1).props("dense outlined").classes("w-24")
@@ -712,16 +913,16 @@ def open_combatant_editor_dialog(
                         ).props("dense outlined").classes("flex-1")
                         heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
-        vuln_in = ui.input("Vulnerabilities", value=existing.vulnerabilities if is_edit else "").props(
+        vuln_in = None if draw_steel_mode else ui.input("Vulnerabilities", value=existing.vulnerabilities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
-        res_in = ui.input("Resistances", value=existing.resistances if is_edit else "").props(
+        res_in = None if draw_steel_mode else ui.input("Resistances", value=existing.resistances if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
         imm_in = ui.input("Damage Immunities", value=existing.immunities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
-        cimm_in = ui.input("Condition Immunities", value=existing.condition_immunities if is_edit else "").props(
+        cimm_in = None if draw_steel_mode else ui.input("Condition Immunities", value=existing.condition_immunities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
         notes_in = ui.textarea("Notes", value=existing.notes if is_edit else "").props(
@@ -742,10 +943,50 @@ def open_combatant_editor_dialog(
                 notify_error("Name is required.")
                 return
             live_state = get_state()
-            init_val = int(init_in.value) if init_in.value not in (None, "") else None
+            init_val = int(init_in.value) if (init_in is not None and init_in.value not in (None, "")) else None
             gid_val = (grp_in.value or "").strip() or None
 
-            if sra2_mode:
+            if draw_steel_mode:
+                prev_ds = existing.ds if is_edit else DrawSteelCombatantState()
+                org = str(ds_org_in.value or "platoon")
+                m_cnt = max(1, min(16, int(ds_min_cnt_in.value or 4)))
+                m_ea = max(1, int(ds_min_ea_in.value or 5))
+                new_max = max(0, int(hp_max_in.value or 0))
+                if org == "minion" and (not is_edit or prev_ds.organization != "minion" or m_cnt != prev_ds.minion_count or m_ea != prev_ds.minion_stamina_each):
+                    new_max = m_cnt * m_ea
+                new_cur = int(hp_cur_in.value if hp_cur_in.value is not None else new_max)
+                if org != "hero":
+                    new_cur = max(0, new_cur)
+                if org == "minion":
+                    new_cur = min(new_max, new_cur)
+                lv_val = max(1, min(10, int(level_in.value or 1)))
+                tpr = max(1, min(4, int(ds_tpr_in.value or (2 if org == "solo" else 1))))
+                ds_val = prev_ds.model_copy(
+                    update={
+                        "organization": org,
+                        "role": (ds_role_in.value or "").strip()[:60],
+                        "ev": max(0, int(ds_ev_in.value or 0)),
+                        "minion_count": m_cnt,
+                        "minion_stamina_each": m_ea,
+                        "speed": max(0, int(ds_spd_in.value or 5)),
+                        "stability": int(ds_stb_in.value or 0),
+                        "size": (ds_sz_in.value or "1M").strip()[:16],
+                        "free_strike": max(0, int(ds_fs_in.value or 0)),
+                        "weaknesses": (ds_weak_in.value or "").strip()[:300],
+                        "with_captain": (ds_cap_in.value or "").strip()[:200],
+                        "monster_family": (ds_fam_in.value or "").strip()[:80],
+                        "turns_per_round": tpr,
+                    }
+                )
+                extra = {
+                    "hp_max": new_max,
+                    "hp_current": new_cur,
+                    "hp_temp": max(0, int(hp_temp_in.value or 0)),
+                    "level": lv_val,
+                    "calc_inclusion": calc_inc_in.value or "auto",
+                    "ds": ds_val,
+                }
+            elif sra2_mode:
                 prev_w = existing.sra2 if is_edit else Sra2CombatWounds()
                 l_cnt = max(1, min(6, int(light_cnt_in.value or 2)))
                 s_cnt = max(1, min(4, int(ser_cnt_in.value or 1)))
@@ -795,14 +1036,14 @@ def open_combatant_editor_dialog(
                 "disposition": disp_in.value or "enemy",
                 "keep": bool(keep_in.value),
                 "visible": bool(vis_in.value),
-                "concentrating": bool(conc_in.value),
+                "concentrating": bool(conc_in.value) if conc_in is not None else False,
                 "group_id": gid_val,
                 "initiative": init_val,
-                "init_mod": int(mod_in.value or 0),
-                "vulnerabilities": (vuln_in.value or "").strip()[:500],
-                "resistances": (res_in.value or "").strip()[:500],
+                "init_mod": int(mod_in.value or 0) if mod_in is not None else 0,
+                "vulnerabilities": (vuln_in.value or "").strip()[:500] if vuln_in is not None else "",
+                "resistances": (res_in.value or "").strip()[:500] if res_in is not None else "",
                 "immunities": (imm_in.value or "").strip()[:500],
-                "condition_immunities": (cimm_in.value or "").strip()[:500],
+                "condition_immunities": (cimm_in.value or "").strip()[:500] if cimm_in is not None else "",
                 "notes": (notes_in.value or "").strip()[:2000],
                 **extra,
             }

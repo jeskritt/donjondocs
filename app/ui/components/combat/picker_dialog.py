@@ -20,11 +20,12 @@ logger = logging.getLogger(__name__)
 from app.schemas.combat import (
     CombatEncounterState,
     Combatant,
+    DrawSteelCombatantState,
     InitiativeGroup,
     Sra2CombatWounds,
 )
 from app.services.character_service import list_user_characters
-from app.services.combat_conditions import is_sra2_style, resolve_style
+from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, resolve_style
 from app.services.combat_difficulty import (
     CR_OPTIONS,
     is_a5e_style,
@@ -50,6 +51,7 @@ async def open_catalog_picker_dialog(
     """Open searchable Creature Catalog & System Stat Blocks picker with auto-parsed preview."""
     style = resolve_style(system_style)
     sra2_mode = is_sra2_style(style)
+    draw_steel_mode = is_draw_steel_style(style)
     shadowdark_mode = is_shadowdark_style(style)
     cur_state = get_state()
     active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
@@ -84,7 +86,11 @@ async def open_catalog_picker_dialog(
             preset_by_label[lbl] = p
 
         source_filter = ui.toggle(
-            options={"All": "All", "Creature Catalog": "Creature Catalog", "Library": "System Stat Blocks"},
+            options=(
+                {"All": "All", "Monster": "Monsters", "Dynamic Terrain": "Terrain", "Creature Catalog": "Creature Catalog"}
+                if draw_steel_mode
+                else {"All": "All", "Creature Catalog": "Creature Catalog", "Library": "System Stat Blocks"}
+            ),
             value="All",
         ).props("dense unelevated size=sm").classes("mb-2")
 
@@ -132,11 +138,44 @@ async def open_catalog_picker_dialog(
 
         name_in = ui.input("Display Name", value="").props("dense outlined").classes("w-full mt-1")
 
-        # Preview fields (5e vs SRA2).
+        # Preview fields (Draw Steel vs SRA2 vs 5e).
         hp_in = ac_in = dr_in = mod_in = None
         cr_in = lv_in = role_in = heroic_lv_in = None
         armor_in = phys_in = ment_in = None
-        if sra2_mode:
+        ds_org_in = ds_role_in = ds_ev_in = ds_lvl_in = ds_stam_in = None
+        ds_min_cnt_in = ds_spd_in = ds_stb_in = ds_fs_in = ds_weak_in = None
+        if draw_steel_mode:
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                ds_lvl_in = ui.number("Level", value=1, min=1, max=10, step=1).props("dense outlined").classes("w-20")
+                ds_org_in = ui.select(
+                    options={
+                        "minion": "Minion Squad",
+                        "horde": "Horde",
+                        "platoon": "Platoon",
+                        "elite": "Elite",
+                        "leader": "Leader",
+                        "solo": "Solo",
+                        "retainer": "Retainer",
+                        "terrain": "Dynamic Terrain",
+                    },
+                    value="platoon",
+                    label="Organization",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[130px]")
+                ds_ev_in = ui.number("EV", value=6, min=0, max=999, step=1).props("dense outlined").classes("w-20")
+                ds_stam_in = ui.number("Stamina (ea if Minion)", value=20, min=0, max=9999, step=1).props(
+                    "dense outlined"
+                ).classes("w-36")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                ds_min_cnt_in = ui.number("Minions in Squad", value=4, min=1, max=16, step=1).props(
+                    "dense outlined"
+                ).classes("w-32")
+                ds_min_cnt_in.bind_visibility_from(ds_org_in, "value", backward=lambda v: v == "minion")
+                ds_role_in = ui.input("Role", value="").props("dense outlined").classes("flex-1 min-w-[110px]")
+                ds_spd_in = ui.number("Speed", value=5, min=0, max=30, step=1).props("dense outlined").classes("w-20")
+                ds_stb_in = ui.number("Stab", value=0, min=-10, max=20, step=1).props("dense outlined").classes("w-20")
+                ds_fs_in = ui.number("Free Str", value=2, min=0, max=50, step=1).props("dense outlined").classes("w-20")
+            ds_weak_in = ui.input("Weaknesses", value="").props("dense outlined").classes("w-full mt-1")
+        elif sra2_mode:
             with ui.row().classes("w-full gap-2 mt-1"):
                 armor_in = ui.number("Armor", value=0, min=0, step=1).props("dense outlined").classes("w-20")
                 mod_in = ui.number("AGI / Init", value=2, step=1).props("dense outlined").classes("w-24")
@@ -176,12 +215,12 @@ async def open_catalog_picker_dialog(
                     ).classes("w-24")
                     heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
-        vuln_in = ui.input("Vulnerabilities", value="").props("dense outlined").classes("w-full mt-1")
-        res_in = ui.input("Resistances", value="").props("dense outlined").classes("w-full mt-1")
+        vuln_in = None if draw_steel_mode else ui.input("Vulnerabilities", value="").props("dense outlined").classes("w-full mt-1")
+        res_in = None if draw_steel_mode else ui.input("Resistances", value="").props("dense outlined").classes("w-full mt-1")
         imm_in = ui.input("Immunities", value="").props("dense outlined").classes("w-full mt-1")
-        cimm_in = ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
+        cimm_in = None if draw_steel_mode else ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
 
-        parsed_meta: dict = {"light_count": 2, "serious_count": 1}
+        parsed_meta: dict = {"light_count": 2, "serious_count": 1, "ds_extra": {}}
 
         def _sync_preview(_=None):
             preset = preset_by_label.get(sel.value)
@@ -191,12 +230,37 @@ async def open_catalog_picker_dialog(
             name_in.set_value(preset.name)
             if not new_grp_name_in.value:
                 new_grp_name_in.set_value(preset.name)
-            mod_in.set_value(parsed.get("init_mod", 2 if sra2_mode else 0))
-            vuln_in.set_value(parsed.get("vulnerabilities", ""))
-            res_in.set_value(parsed.get("resistances", ""))
+            if mod_in is not None:
+                mod_in.set_value(parsed.get("init_mod", 2 if sra2_mode else 0))
+            if vuln_in is not None:
+                vuln_in.set_value(parsed.get("vulnerabilities", ""))
+            if res_in is not None:
+                res_in.set_value(parsed.get("resistances", ""))
             imm_in.set_value(parsed.get("immunities", ""))
-            cimm_in.set_value(parsed.get("condition_immunities", ""))
-            if sra2_mode:
+            if cimm_in is not None:
+                cimm_in.set_value(parsed.get("condition_immunities", ""))
+            if draw_steel_mode:
+                ds_m = dict(preset.extra_meta or {})
+                parsed_meta["ds_extra"] = ds_m
+                org = str(ds_m.get("organization") or parsed.get("organization") or "platoon").lower()
+                if org not in {"minion", "horde", "platoon", "elite", "leader", "solo", "retainer", "terrain"}:
+                    org = "platoon"
+                ds_org_in.set_value(org)
+                ds_lvl_in.set_value(int(ds_m.get("level") or parsed.get("level") or 1))
+                ds_ev_in.set_value(int(ds_m.get("ev") if ds_m.get("ev") is not None else parsed.get("ev", 6)))
+                ds_stam_in.set_value(int(ds_m.get("stamina") if ds_m.get("stamina") is not None else parsed.get("hp_max", 20)))
+                ds_min_cnt_in.set_value(4)
+                ds_role_in.set_value(str(ds_m.get("role") or ""))
+                ds_spd_in.set_value(int(ds_m.get("speed") if ds_m.get("speed") is not None else parsed.get("speed", 5)))
+                ds_stb_in.set_value(int(ds_m.get("stability") if ds_m.get("stability") is not None else parsed.get("stability", 0)))
+                ds_fs_in.set_value(int(ds_m.get("free_strike") if ds_m.get("free_strike") is not None else parsed.get("free_strike", 2)))
+                imm_in.set_value(str(ds_m.get("immunities") or parsed.get("immunities") or ""))
+                ds_weak_in.set_value(str(ds_m.get("weaknesses") or parsed.get("weaknesses") or ""))
+                if org == "retainer":
+                    disp_in.set_value("friendly")
+                else:
+                    disp_in.set_value("enemy")
+            elif sra2_mode:
                 armor_in.set_value(parsed.get("armor", 0))
                 phys = parsed.get("phys_thresholds") or [3, 6, 9]
                 ment = parsed.get("mental_thresholds") or [3, 6, 9]
@@ -226,10 +290,16 @@ async def open_catalog_picker_dialog(
 
         def _apply_source_filter(_=None):
             want = source_filter.value
-            filtered = [
-                lbl for lbl, p in preset_by_label.items()
-                if want == "All" or p.source_group == want
-            ]
+            if draw_steel_mode and want in {"Monster", "Dynamic Terrain"}:
+                filtered = [
+                    lbl for lbl, p in preset_by_label.items()
+                    if p.source_group == "Library" and p.ally_type == want
+                ]
+            else:
+                filtered = [
+                    lbl for lbl, p in preset_by_label.items()
+                    if want == "All" or p.source_group == want
+                ]
             sel.options = filtered
             if filtered:
                 sel.value = filtered[0]
@@ -259,7 +329,7 @@ async def open_catalog_picker_dialog(
 
             live_state = get_state().model_copy(deep=True)
             chosen_gid: str | None = None
-            init_mod_val = int(mod_in.value or 0)
+            init_mod_val = int(mod_in.value or 0) if mod_in is not None else 0
             if grp_in.value == "__new__":
                 gname = (new_grp_name_in.value or base_name).strip()[:80] or base_name[:80]
                 new_grp = InitiativeGroup(id=str(uuid.uuid4()), name=gname, init_mod=init_mod_val)
@@ -272,7 +342,50 @@ async def open_catalog_picker_dialog(
             src_id = preset.creature_id if src_kind == "creature" else preset.key
 
             for nm in names:
-                if sra2_mode:
+                if draw_steel_mode:
+                    ds_m = dict(parsed_meta.get("ds_extra") or {})
+                    org = str(ds_org_in.value or "platoon")
+                    m_cnt = max(1, min(16, int(ds_min_cnt_in.value or 4))) if org == "minion" else 1
+                    stam_val = max(0, int(ds_stam_in.value or 0))
+                    pool_max = (stam_val * m_cnt) if org == "minion" else stam_val
+                    ev_in_val = max(0, int(ds_ev_in.value or 0))
+                    ev_per_four = ds_m.get("ev_per_four") if org == "minion" else None
+                    if org == "minion" and ev_per_four is not None and ev_in_val == int(ev_per_four):
+                        squad_ev = max(1, int(round(int(ev_per_four) * m_cnt / 4)))
+                    else:
+                        squad_ev = ev_in_val
+                    c_obj = Combatant(
+                        id=str(uuid.uuid4()),
+                        name=(f"{nm} (×{m_cnt})" if org == "minion" and f"×{m_cnt}" not in nm else nm)[:100],
+                        disposition=disp_in.value or "enemy",
+                        keep=bool(keep_in.value),
+                        visible=not bool(hidden_in.value),
+                        source_kind=src_kind,  # type: ignore[arg-type]
+                        source_id=src_id,
+                        stat_block_md=preset.body_md,
+                        group_id=chosen_gid,
+                        hp_max=pool_max,
+                        hp_current=pool_max,
+                        level=max(1, min(10, int(ds_lvl_in.value or 1))),
+                        immunities=(imm_in.value or "").strip()[:500],
+                        ds=DrawSteelCombatantState(
+                            organization=org,  # type: ignore[arg-type]
+                            role=(ds_role_in.value or "").strip()[:60],
+                            ev=squad_ev,
+                            ev_per_four=int(ev_per_four) if ev_per_four is not None else (ev_in_val if org == "minion" else None),
+                            minion_count=m_cnt,
+                            minion_stamina_each=max(1, stam_val) if org == "minion" else 5,
+                            with_captain=str(ds_m.get("with_captain") or "")[:200],
+                            speed=max(0, int(ds_spd_in.value or 5)),
+                            stability=int(ds_stb_in.value or 0),
+                            size=str(ds_m.get("size") or "1M")[:16],
+                            free_strike=max(0, int(ds_fs_in.value or 0)),
+                            weaknesses=(ds_weak_in.value or "").strip()[:300],
+                            monster_family=str(ds_m.get("monster_family") or "")[:80],
+                            turns_per_round=2 if org == "solo" else 1,
+                        ),
+                    )
+                elif sra2_mode:
                     l_cnt = max(1, min(6, parsed_meta["light_count"]))
                     s_cnt = max(1, min(4, parsed_meta["serious_count"]))
                     c_obj = Combatant(
@@ -387,7 +500,34 @@ async def open_my_characters_picker_dialog(
                 live_state = get_state().model_copy(deep=True)
                 for ch in chosen:
                     stats = extract_character_combat_stats(ch)
-                    if is_sra2_style(ch.style):
+                    if is_draw_steel_style(ch.style):
+                        c_obj = Combatant(
+                            id=str(uuid.uuid4()),
+                            name=stats["name"][:100],
+                            disposition="friendly",
+                            keep=True,
+                            visible=True,
+                            source_kind="character",
+                            source_id=ch.id,
+                            level=stats.get("level", 1),
+                            hp_max=int(stats.get("hp_max", 21)),
+                            hp_current=int(stats.get("hp_current", 21)),
+                            hp_temp=int(stats.get("hp_temp", 0)),
+                            immunities=str(stats.get("immunities") or "")[:500],
+                            ds=DrawSteelCombatantState(
+                                organization="hero",
+                                speed=int(stats.get("speed", 5)),
+                                stability=int(stats.get("stability", 0)),
+                                size=str(stats.get("size") or "1M")[:16],
+                                weaknesses=str(stats.get("weaknesses") or "")[:300],
+                                recoveries_current=int(stats.get("recoveries_current", 0)),
+                                recoveries_max=int(stats.get("recoveries_max", 0)),
+                                victories=int(stats.get("victories", 0)),
+                                heroic_resource_name=str(stats.get("heroic_resource_name") or "")[:40],
+                                heroic_resource_current=int(stats.get("heroic_resource_current", 0)),
+                            ),
+                        )
+                    elif is_sra2_style(ch.style):
                         c_obj = Combatant(
                             id=str(uuid.uuid4()),
                             name=stats["name"][:100],

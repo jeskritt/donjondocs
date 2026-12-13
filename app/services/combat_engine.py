@@ -9,6 +9,7 @@ Interactions:
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 import random
 import uuid
 from typing import Literal, Sequence
@@ -17,6 +18,7 @@ from app.schemas.combat import (
     ActiveCondition,
     CombatEncounterState,
     Combatant,
+    DrawSteelSide,
     InitiativeGroup,
     Sra2CombatWounds,
 )
@@ -638,3 +640,474 @@ def import_keeps_into(
         )
         added += 1
     return out, added
+
+
+# ---------------------------------------------------------------------------
+# Draw Steel Alternating Side-Activation Engine, Malice & Minion Squads
+# ---------------------------------------------------------------------------
+
+DrawSteelStaminaStatus = Literal["healthy", "winded", "dying", "dead", "down"]
+
+
+@dataclass(frozen=True)
+class DrawSteelSlot:
+    """One selectable turn unit on either the Heroes side or the Director side."""
+
+    slot_id: str
+    side: DrawSteelSide
+    is_group: bool
+    name: str
+    members: tuple[Combatant, ...]
+    turns_per_round: int
+    turns_taken: int
+    total_ev: int
+    is_ready: bool
+    is_active: bool
+    all_defeated: bool
+    has_captain: bool
+    has_villain_actions: bool
+    just_acted_last: bool
+
+
+def minions_alive_count(combatant: Combatant) -> int:
+    """Compute how many minions remain standing in a Minion Squad's shared Stamina pool."""
+    if combatant.ds.organization != "minion":
+        return 1 if combatant.hp_current > 0 else 0
+    each = max(1, int(combatant.ds.minion_stamina_each or 1))
+    pool = max(0, int(combatant.hp_current))
+    if pool <= 0:
+        return 0
+    return min(int(combatant.ds.minion_count), math.ceil(pool / each))
+
+
+def draw_steel_stamina_status(combatant: Combatant) -> DrawSteelStaminaStatus:
+    """Return Draw Steel Stamina state (`healthy`, `winded`, `dying`, `dead`, `down`)."""
+    org = combatant.ds.organization
+    if org == "minion":
+        return "down" if combatant.hp_current <= 0 else "healthy"
+    winded = combatant.hp_max // 2
+    if org == "hero":
+        if combatant.hp_max > 0 and combatant.hp_current <= -winded:
+            return "dead"
+        if combatant.hp_current <= 0:
+            return "dying"
+        if combatant.hp_current <= winded:
+            return "winded"
+        return "healthy"
+    if combatant.hp_max > 0 and combatant.hp_current <= 0:
+        return "down"
+    if combatant.hp_max > 0 and combatant.hp_current <= winded:
+        return "winded"
+    return "healthy"
+
+
+def apply_draw_steel_stamina(
+    combatant: Combatant,
+    amount: int,
+    *,
+    mode: DamageMode = "damage",
+    area_targets: int | None = None,
+) -> tuple[Combatant, str]:
+    """Apply Stamina damage, healing, or Temp Stamina under Draw Steel v1.01 rules.
+
+    - Minion Squads cannot regain Stamina or gain Temp Stamina; damage reduces the
+      shared pool (capped at `area_targets * minion_stamina_each` for Area effects)
+      and reports how many minions dropped.
+    - Heroes allow negative Stamina down to `-Winded` (Dying -> Dead).
+    - Non-minion monsters clamp at 0 and report Winded / Defeated transitions.
+    Returns `(updated_combatant, notice)`.
+    """
+    amt = max(0, int(amount))
+    out = combatant.model_copy(deep=True)
+    if amt == 0:
+        return out, ""
+
+    org = out.ds.organization
+    if org == "minion":
+        if mode != "damage":
+            return out, "Minions cannot regain Stamina or gain Temporary Stamina."
+        each = max(1, int(out.ds.minion_stamina_each or 1))
+        prev_alive = minions_alive_count(out)
+        eff_dmg = amt
+        if area_targets is not None and area_targets > 0:
+            eff_dmg = min(amt, int(area_targets) * each)
+        out.hp_current = max(0, out.hp_current - eff_dmg)
+        new_alive = minions_alive_count(out)
+        dropped = max(0, prev_alive - new_alive)
+        if new_alive == 0 and prev_alive > 0:
+            return out, f"{out.name} wiped out! ({dropped} minion{'s' if dropped != 1 else ''} dropped)"
+        if dropped > 0:
+            return (
+                out,
+                f"{out.name}: {dropped} minion{'s' if dropped != 1 else ''} dropped! "
+                f"({new_alive}/{out.ds.minion_count} alive)",
+            )
+        return out, f"{out.name}: took {eff_dmg} damage ({out.hp_current}/{out.hp_max} pool, {new_alive} alive)"
+
+    prev_status = draw_steel_stamina_status(out)
+    if mode == "temp":
+        out.hp_temp = max(out.hp_temp, amt)
+        return out, f"{out.name}: Temp Stamina set to {out.hp_temp}"
+    if mode == "heal":
+        out.hp_current = min(out.hp_max, out.hp_current + amt)
+        return out, ""
+
+    # Damage: absorb Temp Stamina first.
+    absorbed = min(out.hp_temp, amt)
+    out.hp_temp -= absorbed
+    rem = amt - absorbed
+    if org == "hero":
+        dying_floor = -(out.hp_max // 2) if out.hp_max > 0 else 0
+        out.hp_current = max(dying_floor, out.hp_current - rem)
+    else:
+        out.hp_current = max(0, out.hp_current - rem)
+
+    new_status = draw_steel_stamina_status(out)
+    if new_status != prev_status:
+        if new_status == "dead":
+            return out, f"{out.name} reached -{out.hp_max // 2} Stamina (Dead)!"
+        if new_status == "dying":
+            return out, f"{out.name} is Dying!"
+        if new_status == "down":
+            return out, f"{out.name} is defeated!"
+        if new_status == "winded":
+            return out, f"{out.name} is Winded!"
+    return out, ""
+
+
+def living_hero_count(state: CombatEncounterState) -> int:
+    """Count living friendly heroes/retainers generating Director Malice."""
+    count = 0
+    for c in state.combatants:
+        if not c.visible or c.disposition != "friendly":
+            continue
+        if c.ds.organization == "terrain":
+            continue
+        if draw_steel_stamina_status(c) not in {"dead", "down"}:
+            count += 1
+    return count
+
+
+def compute_draw_steel_avg_victories(state: CombatEncounterState) -> int:
+    """Return encounter avg_victories (or average across imported Draw Steel PCs when set)."""
+    if state.draw_steel.avg_victories > 0:
+        return int(state.draw_steel.avg_victories)
+    pc_v = [
+        int(c.ds.victories)
+        for c in state.combatants
+        if c.disposition == "friendly" and c.source_kind == "character"
+    ]
+    if not pc_v:
+        return 0
+    return sum(pc_v) // len(pc_v)
+
+
+def _is_member_defeated(c: Combatant) -> bool:
+    return draw_steel_stamina_status(c) in {"dead", "down"}
+
+
+def build_draw_steel_side_slots(
+    state: CombatEncounterState,
+    *,
+    include_hidden: bool = False,
+) -> tuple[list[DrawSteelSlot], list[DrawSteelSlot], list[Combatant]]:
+    """Build `(hero_slots, director_slots, terrain_objects)` for Draw Steel alternating play."""
+    eligible = [c for c in state.combatants if include_hidden or c.visible]
+    terrain = [c for c in eligible if c.ds.organization == "terrain"]
+    creatures = [c for c in eligible if c.ds.organization != "terrain"]
+
+    groups_by_id = {g.id: g for g in state.init_groups}
+    grouped: dict[str, list[Combatant]] = {}
+    hero_slots: list[DrawSteelSlot] = []
+    director_slots: list[DrawSteelSlot] = []
+
+    for c in creatures:
+        if c.group_id and c.group_id in groups_by_id:
+            grouped.setdefault(c.group_id, []).append(c)
+            continue
+        side: DrawSteelSide = "heroes" if c.disposition == "friendly" else "director"
+        defeated = _is_member_defeated(c)
+        tpr = max(1, int(c.ds.turns_per_round or (2 if c.ds.organization == "solo" else 1)))
+        taken = int(c.ds.turns_taken_this_round or 0)
+        slot = DrawSteelSlot(
+            slot_id=c.id,
+            side=side,
+            is_group=False,
+            name=c.name,
+            members=(c,),
+            turns_per_round=tpr,
+            turns_taken=taken,
+            total_ev=int(c.ds.ev or 0),
+            is_ready=(not defeated) and (taken < tpr),
+            is_active=(state.active_slot_id == c.id),
+            all_defeated=defeated,
+            has_captain=False,
+            has_villain_actions=c.ds.organization in {"leader", "solo"},
+            just_acted_last=(state.draw_steel.last_activated_slot_id == c.id),
+        )
+        (hero_slots if side == "heroes" else director_slots).append(slot)
+
+    for g in state.init_groups:
+        members = grouped.get(g.id)
+        if not members:
+            continue
+        side = "heroes" if all(m.disposition == "friendly" for m in members) else "director"
+        all_def = all(_is_member_defeated(m) for m in members)
+        tpr = max(
+            int(g.turns_per_round or 1),
+            max((int(m.ds.turns_per_round or 1) for m in members), default=1),
+        )
+        taken = int(g.turns_taken_this_round or 0)
+        has_minion = any(m.ds.organization == "minion" for m in members)
+        has_non_minion_living = any(
+            m.ds.organization not in {"minion", "terrain"} and not _is_member_defeated(m)
+            for m in members
+        )
+        slot = DrawSteelSlot(
+            slot_id=g.id,
+            side=side,
+            is_group=True,
+            name=g.name,
+            members=tuple(members),
+            turns_per_round=tpr,
+            turns_taken=taken,
+            total_ev=sum(int(m.ds.ev or 0) for m in members),
+            is_ready=(not all_def) and (taken < tpr),
+            is_active=(state.active_slot_id == g.id),
+            all_defeated=all_def,
+            has_captain=has_minion and has_non_minion_living,
+            has_villain_actions=any(m.ds.organization in {"leader", "solo"} for m in members),
+            just_acted_last=(state.draw_steel.last_activated_slot_id == g.id),
+        )
+        (hero_slots if side == "heroes" else director_slots).append(slot)
+
+    return hero_slots, director_slots, terrain
+
+
+def roll_draw_steel_first_side(
+    state: CombatEncounterState,
+    *,
+    rng: random.Random | None = None,
+) -> tuple[CombatEncounterState, int, DrawSteelSide]:
+    """Roll 1d10 to decide who goes first (6-10 Heroes, 1-5 Director)."""
+    r = rng or random
+    roll = r.randint(1, 10)
+    first: DrawSteelSide = "heroes" if roll >= 6 else "director"
+    out = state.model_copy(deep=True)
+    out.draw_steel.first_side_roll = roll
+    out.draw_steel.first_side = first
+    if out.active_slot_id is None:
+        out.draw_steel.current_side = first
+    return out, roll, first
+
+
+def start_draw_steel_combat_malice(
+    state: CombatEncounterState,
+) -> tuple[CombatEncounterState, int]:
+    """Award Round 1 starting Malice: `avg_victories + living_heroes + 1`."""
+    out = state.model_copy(deep=True)
+    heroes = living_hero_count(out)
+    avg_v = compute_draw_steel_avg_victories(out)
+    gained = avg_v + heroes + 1
+    out.draw_steel.malice = min(999, out.draw_steel.malice + gained)
+    out.draw_steel.malice_combat_started = True
+    return out, gained
+
+
+def _tick_draw_steel_conditions(
+    combatant: Combatant,
+    timing: Literal["start", "end"],
+) -> list[str]:
+    """Tick Draw Steel EoT / timed conditions and emit Save Ends (6+ on 1d10) reminders."""
+    notices: list[str] = []
+    remaining: list[ActiveCondition] = []
+    for cond in combatant.conditions:
+        if timing == "end" and cond.rounds_remaining is None and "save" in (cond.note or "").lower():
+            notices.append(f"{combatant.name}: roll Save Ends (6+ on 1d10) for {cond.name}")
+            remaining.append(cond)
+            continue
+        if cond.rounds_remaining is not None and cond.tick_on == timing:
+            new_rem = cond.rounds_remaining - 1
+            if new_rem <= 0:
+                notices.append(f"{cond.name} expired on {combatant.name}")
+                continue
+            remaining.append(cond.model_copy(update={"rounds_remaining": new_rem}))
+        else:
+            remaining.append(cond)
+    combatant.conditions = remaining
+    return notices
+
+
+def activate_draw_steel_slot(
+    state: CombatEncounterState,
+    slot_id: str,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Make `slot_id` the currently active Hero or Director Monster Group."""
+    out = state.model_copy(deep=True)
+    hero_slots, dir_slots, _ = build_draw_steel_side_slots(out, include_hidden=False)
+    target = next((s for s in hero_slots + dir_slots if s.slot_id == slot_id), None)
+    if target is None:
+        return out, []
+
+    out.active_slot_id = slot_id
+    out.draw_steel.current_side = target.side
+    member_ids = {m.id for m in target.members}
+    notices: list[str] = []
+    for c in out.combatants:
+        if c.id in member_ids:
+            notices.extend(_tick_draw_steel_conditions(c, "start"))
+    return out, notices
+
+
+def end_draw_steel_turn(
+    state: CombatEncounterState,
+) -> tuple[CombatEncounterState, list[str], bool]:
+    """End the active Draw Steel turn, mark it acted, and flip to the opposing side if ready.
+
+    Returns `(new_state, notices, round_complete)`.
+    """
+    out = state.model_copy(deep=True)
+    if not out.active_slot_id:
+        return out, [], False
+
+    hero_slots, dir_slots, _ = build_draw_steel_side_slots(out, include_hidden=False)
+    active = next((s for s in hero_slots + dir_slots if s.slot_id == out.active_slot_id), None)
+    if active is None:
+        out.active_slot_id = None
+        return out, [], False
+
+    notices: list[str] = []
+    member_ids = {m.id for m in active.members}
+    for c in out.combatants:
+        if c.id in member_ids:
+            notices.extend(_tick_draw_steel_conditions(c, "end"))
+
+    if active.is_group:
+        for g in out.init_groups:
+            if g.id == active.slot_id:
+                g.turns_taken_this_round = min(g.turns_per_round, g.turns_taken_this_round + 1)
+    else:
+        for c in out.combatants:
+            if c.id == active.slot_id:
+                tpr = max(1, int(c.ds.turns_per_round or 1))
+                c.ds.turns_taken_this_round = min(tpr, c.ds.turns_taken_this_round + 1)
+
+    finished_side = active.side
+    out.draw_steel.last_activated_slot_id = active.slot_id
+    out.active_slot_id = None
+
+    # Determine next side from remaining Ready slots.
+    h_after, d_after, _ = build_draw_steel_side_slots(out, include_hidden=False)
+    heroes_ready = any(s.is_ready for s in h_after)
+    director_ready = any(s.is_ready for s in d_after)
+
+    if not heroes_ready and not director_ready:
+        return out, notices, True
+
+    other_side: DrawSteelSide = "director" if finished_side == "heroes" else "heroes"
+    if other_side == "heroes" and heroes_ready:
+        out.draw_steel.current_side = "heroes"
+    elif other_side == "director" and director_ready:
+        out.draw_steel.current_side = "director"
+    else:
+        out.draw_steel.current_side = finished_side
+
+    return out, notices, False
+
+
+def toggle_draw_steel_slot_acted(
+    state: CombatEncounterState,
+    slot_id: str,
+) -> CombatEncounterState:
+    """Manually toggle a slot between Ready (`0`) and Acted (`turns_per_round`) for undo/bonus turns."""
+    out = state.model_copy(deep=True)
+    for g in out.init_groups:
+        if g.id == slot_id:
+            if g.turns_taken_this_round > 0:
+                g.turns_taken_this_round = max(0, g.turns_taken_this_round - 1)
+            else:
+                g.turns_taken_this_round = max(1, g.turns_per_round)
+            if out.active_slot_id == slot_id:
+                out.active_slot_id = None
+            return out
+    for c in out.combatants:
+        if c.id == slot_id:
+            tpr = max(1, int(c.ds.turns_per_round or 1))
+            if c.ds.turns_taken_this_round > 0:
+                c.ds.turns_taken_this_round = max(0, c.ds.turns_taken_this_round - 1)
+            else:
+                c.ds.turns_taken_this_round = tpr
+            if out.active_slot_id == slot_id:
+                out.active_slot_id = None
+            return out
+    return out
+
+
+def toggle_draw_steel_villain_action(
+    state: CombatEncounterState,
+    combatant_id: str,
+    va_index: int,
+) -> tuple[CombatEncounterState, str]:
+    """Toggle Villain Action pip 0/1/2 on a Leader or Solo monster."""
+    if va_index not in (0, 1, 2):
+        return state, ""
+    out = state.model_copy(deep=True)
+    for c in out.combatants:
+        if c.id != combatant_id:
+            continue
+        cur = bool(c.ds.villain_actions_used[va_index])
+        c.ds.villain_actions_used[va_index] = not cur
+        if not cur:
+            out.draw_steel.villain_action_used_this_round = True
+            return out, f"{c.name} used Villain Action {va_index + 1}!"
+        return out, f"Reset Villain Action {va_index + 1} on {c.name}"
+    return out, ""
+
+
+def start_draw_steel_next_round(
+    state: CombatEncounterState,
+    *,
+    auto_add_malice: bool = True,
+) -> tuple[CombatEncounterState, int]:
+    """Advance to Round N+1, reset all Ready flags & Villain Action round lock, and gain Malice."""
+    out = state.model_copy(deep=True)
+    out.round += 1
+    out.active_slot_id = None
+    out.draw_steel.last_activated_slot_id = None
+    out.draw_steel.villain_action_used_this_round = False
+    out.draw_steel.current_side = out.draw_steel.first_side
+
+    for g in out.init_groups:
+        g.turns_taken_this_round = 0
+    for c in out.combatants:
+        c.ds.turns_taken_this_round = 0
+        # Surprised expires at the end of Round 1.
+        if out.round == 2:
+            c.conditions = [cd for cd in c.conditions if cd.name.strip().lower() != "surprised"]
+
+    gained = 0
+    if auto_add_malice:
+        gained = living_hero_count(out) + out.round
+        out.draw_steel.malice = min(999, out.draw_steel.malice + gained)
+        out.draw_steel.malice_combat_started = True
+    return out, gained
+
+
+def apply_last_stand_stamina(state: CombatEncounterState) -> tuple[CombatEncounterState, int]:
+    """Optional Rule (Draw Steel: Monsters p.32): drop living enemies to 1 Stamina (or 1/minion)."""
+    out = state.model_copy(deep=True)
+    affected = 0
+    for c in out.combatants:
+        if not c.visible or c.disposition == "friendly" or c.ds.organization == "terrain":
+            continue
+        if c.ds.organization == "minion":
+            alive = minions_alive_count(c)
+            if alive > 0 and c.hp_current > alive:
+                c.hp_current = alive
+                c.ds.minion_stamina_each = 1
+                affected += 1
+        elif c.hp_current > 1:
+            c.hp_current = 1
+            c.hp_temp = 0
+            affected += 1
+    return out, affected

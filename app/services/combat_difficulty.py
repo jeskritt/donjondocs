@@ -52,6 +52,7 @@ CALCULATOR_LABELS: dict[DifficultyCalculatorId, str] = {
     "a5e": "Level Up: A5e (MoMe + MoMe II)",
     "forge_of_foes": "Forge of Foes (Lazy Benchmark)",
     "shadowdark": "Shadowdark (1:1 Monster LV)",
+    "draw_steel": "Draw Steel (ES / EV Budget)",
 }
 
 FIVE_E_CALCULATORS: tuple[DifficultyCalculatorId, ...] = (
@@ -72,6 +73,7 @@ _DEFAULT_CALCULATOR_BY_STYLE: dict[SheetStyle, DifficultyCalculatorId | None] = 
     SheetStyle.GENEFUNK: "dnd2014_dmg",
     SheetStyle.SHADOWDARK: "shadowdark",
     SheetStyle.SHADOWRUN_ANARCHY_2: None,
+    SheetStyle.DRAW_STEEL: "draw_steel",
 }
 
 _ALLOWED_CALCULATORS_BY_STYLE: dict[SheetStyle, tuple[DifficultyCalculatorId, ...]] = {
@@ -84,6 +86,7 @@ _ALLOWED_CALCULATORS_BY_STYLE: dict[SheetStyle, tuple[DifficultyCalculatorId, ..
     SheetStyle.GENEFUNK: FIVE_E_CALCULATORS,
     SheetStyle.SHADOWDARK: ("shadowdark",),
     SheetStyle.SHADOWRUN_ANARCHY_2: (),
+    SheetStyle.DRAW_STEEL: ("draw_steel",),
 }
 
 
@@ -105,6 +108,11 @@ def supports_difficulty_calculator(style_or_str: SheetStyle | str | None) -> boo
 def is_shadowdark_style(style_or_str: SheetStyle | str | None) -> bool:
     """Return True if the encounter uses Shadowdark RPG rules."""
     return resolve_style(style_or_str) == SheetStyle.SHADOWDARK
+
+
+def is_draw_steel_style_calc(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Draw Steel ES/EV encounter building rules."""
+    return resolve_style(style_or_str) == SheetStyle.DRAW_STEEL
 
 
 def is_a5e_style(style_or_str: SheetStyle | str | None) -> bool:
@@ -799,6 +807,7 @@ def _classify_combatants(
 ) -> _ResolvedRoster:
     roster = _ResolvedRoster()
     shadowdark = calc_id == "shadowdark"
+    draw_steel = calc_id == "draw_steel"
     a5e = calc_id == "a5e"
 
     for c in state.combatants:
@@ -810,7 +819,7 @@ def _classify_combatants(
         if inc == "party" or (inc == "auto" and c.disposition == "friendly"):
             if c.level is not None:
                 roster.party_pcs.append(c)
-            elif not shadowdark and normalize_cr(c.cr) is not None:
+            elif not shadowdark and not draw_steel and normalize_cr(c.cr) is not None:
                 if a5e or inc == "party":
                     roster.party_allies.append(c)
                 else:
@@ -824,7 +833,12 @@ def _classify_combatants(
             if not c.visible and not include_hidden:
                 roster.hidden_enemies.append(c)
                 continue
-            has_rating = (c.level is not None) if shadowdark else (normalize_cr(c.cr) is not None)
+            if draw_steel:
+                has_rating = int(c.ds.ev or 0) > 0
+            elif shadowdark:
+                has_rating = c.level is not None
+            else:
+                has_rating = normalize_cr(c.cr) is not None
             if has_rating:
                 roster.enemies.append(c)
             else:
@@ -1944,4 +1958,157 @@ def evaluate_encounter_difficulty(
         return _eval_forge_of_foes(roster, party_levels, party_source, cfg, base_kwargs)
     if calc_id == "shadowdark":
         return _eval_shadowdark(roster, party_levels, party_source, base_kwargs)
+    if calc_id == "draw_steel":
+        return _eval_draw_steel(state, roster, party_levels, party_source, base_kwargs)
     return DifficultyAssessment(supported=False)
+
+
+def _eval_draw_steel(
+    state: CombatEncounterState,
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: str,
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    """Official Draw Steel v1.01 Encounter Strength (ES) & EV budget calculator (Monsters p.17-19)."""
+    party_size = max(1, len(party_levels))
+    clamped_levels = [max(1, min(10, lv)) for lv in party_levels]
+    avg_level = sum(clamped_levels) / party_size
+    base_party_es = sum(4 + 2 * lv for lv in clamped_levels)
+    one_hero_es = max(6, base_party_es // party_size)
+
+    # Victories bonus: +1 virtual hero per 2 average Victories.
+    avg_victories = int(state.draw_steel.avg_victories or 0)
+    if avg_victories == 0 and party_source != "manual":
+        pc_v = [int(c.ds.victories or 0) for c in roster.party_pcs if c.source_kind == "character"]
+        if pc_v:
+            avg_victories = sum(pc_v) // len(pc_v)
+    virtual_heroes = avg_victories // 2
+    party_es = base_party_es + virtual_heroes * one_hero_es
+
+    total_ev = 0
+    enemy_rows: list[CombatantContribution] = []
+    total_creatures = 0
+    minion_creatures = 0
+    distinct_types: set[str] = set()
+    warnings: list[str] = []
+    level_cap = int(math.floor(avg_level)) + (3 if avg_victories >= 6 else 2)
+    solo_cap = int(math.floor(avg_level)) + 1
+
+    for c in roster.enemies:
+        ev = max(0, int(c.ds.ev or 0))
+        total_ev += ev
+        org = c.ds.organization
+        if org != "terrain":
+            cnt = int(c.ds.minion_count or 4) if org == "minion" else 1
+            total_creatures += cnt
+            if org == "minion":
+                minion_creatures += cnt
+            distinct_types.add(c.name.strip().lower())
+            if c.level is not None:
+                if org == "solo" and c.level > solo_cap:
+                    warnings.append(
+                        f"Solo '{c.name}' (Lvl {c.level}) exceeds recommended Solo cap (Lvl {solo_cap} for party avg Lvl {avg_level:.1f})."
+                    )
+                elif org != "solo" and c.level > level_cap:
+                    warnings.append(
+                        f"'{c.name}' (Lvl {c.level}) exceeds recommended level cap (Lvl {level_cap})."
+                    )
+
+        org_lbl = org.title()
+        if org == "minion":
+            rating_lbl = f"L{c.level or '?'} {org_lbl} ({c.ds.minion_count})"
+        elif org == "terrain":
+            rating_lbl = f"Terrain (L{c.level or '?'})"
+        else:
+            rating_lbl = f"L{c.level or '?'} {org_lbl}"
+        enemy_rows.append(
+            CombatantContribution(
+                combatant_id=c.id,
+                name=c.name,
+                disposition=c.disposition,
+                visible=c.visible,
+                calc_inclusion=c.calc_inclusion,
+                resolved_side="enemy",
+                raw_rating=rating_lbl,
+                effective_value=float(ev),
+                effective_label=f"{ev} EV",
+                note=c.ds.role,
+            )
+        )
+
+    # Guardrail: Initiative Group EV balance (1x to 2x Hero ES for multi-creature groups).
+    group_ev_map: dict[str, int] = {}
+    group_member_count: dict[str, int] = {}
+    for c in roster.enemies:
+        if c.group_id and c.ds.organization != "terrain":
+            group_ev_map[c.group_id] = group_ev_map.get(c.group_id, 0) + int(c.ds.ev or 0)
+            group_member_count[c.group_id] = group_member_count.get(c.group_id, 0) + 1
+    groups_by_id = {g.id: g.name for g in state.init_groups}
+    for gid, gev in group_ev_map.items():
+        if group_member_count.get(gid, 0) > 1 and gev > 2 * one_hero_es:
+            warnings.append(
+                f"Initiative Group '{groups_by_id.get(gid, 'Group')}' has {gev} EV (recommended ≤ {2 * one_hero_es} EV = 2× Hero ES)."
+            )
+
+    if total_creatures > 8 * party_size:
+        warnings.append(
+            f"{total_creatures} creatures exceeds recommended max of {8 * party_size} (8 per hero)."
+        )
+    elif total_creatures > 3 * party_size and minion_creatures * 2 < total_creatures:
+        warnings.append(
+            f"{total_creatures} creatures (>3/hero) with fewer than half minions — consider converting some foes to minion squads."
+        )
+    if len(distinct_types) > 6:
+        warnings.append(
+            f"{len(distinct_types)} distinct monster stat blocks (Monsters p.19 recommends ≤ 6 to keep cognitive load low)."
+        )
+
+    # Budget thresholds (Draw Steel: Monsters p.18)
+    easy_min = max(0, party_es - one_hero_es)
+    std_min = party_es
+    std_max = party_es + one_hero_es
+    hard_max = party_es + 3 * one_hero_es
+
+    if total_ev <= 0:
+        label, sev, vic_hint = "No Threats", "none", "0 Victories"
+    elif total_ev < easy_min:
+        label, sev, vic_hint = "Trivial", "trivial", "0 Victories"
+    elif total_ev < std_min:
+        label, sev, vic_hint = "Easy", "easy", "1 Victory"
+    elif total_ev <= std_max:
+        label, sev, vic_hint = "Standard", "medium", "1 Victory"
+    elif total_ev <= hard_max:
+        label, sev, vic_hint = "Hard", "hard", "2 Victories"
+    else:
+        label, sev, vic_hint = "Extreme", "deadly", "2+ Victories"
+
+    thresholds = (
+        DifficultyThreshold("Easy", float(easy_min), "EV", "easy", total_ev >= easy_min),
+        DifficultyThreshold("Standard", float(std_min), "EV", "medium", total_ev >= std_min),
+        DifficultyThreshold("Hard", float(std_max + 1), "EV", "hard", total_ev > std_max),
+        DifficultyThreshold("Extreme", float(hard_max + 1), "EV", "deadly", total_ev > hard_max),
+    )
+    gauge_pct = min(130.0, (total_ev / max(1, hard_max)) * 100.0) if total_ev > 0 else 0.0
+    secondary = (
+        ("Party ES", f"{party_es} ES" + (f" (base {base_party_es} + {virtual_heroes}×{one_hero_es} Victories)" if virtual_heroes else "")),
+        ("Standard Budget", f"{std_min}–{std_max} EV"),
+        ("Hard Budget", f"{std_max + 1}–{hard_max} EV"),
+        ("Reward", vic_hint),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="draw_steel", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{total_ev} EV / {party_es} ES ({label} • {vic_hint})",
+        primary_value=float(total_ev),
+        primary_target=float(std_max),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )

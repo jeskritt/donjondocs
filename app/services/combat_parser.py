@@ -14,7 +14,7 @@ from typing import Any
 from app.builders import get_builder
 from app.rule_systems import SheetStyle
 from app.schemas.registry import parse_character
-from app.services.combat_conditions import is_sra2_style, resolve_style
+from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, resolve_style
 from app.services.combat_difficulty import normalize_cr
 
 # Strictly linear patterns (no nested unbounded quantifiers).
@@ -185,6 +185,60 @@ def parse_combat_stats(
                         out["serious_count"] = min(4, s_count)
 
         return out
+
+    # 2.5 Draw Steel stat-block extraction (Level X Org Role, EV X, Stamina X, Speed X, Stability X).
+    if is_draw_steel_style(style) or (
+        {"M", "A", "R", "I", "P"} <= set(table.keys())
+        and any("stamina" in ln.lower() for ln in lines)
+    ):
+        ds_out: dict[str, Any] = {}
+        if "name" in out:
+            ds_out["name"] = out["name"]
+        joined = "\n".join(_strip_md_emphasis(ln) for ln in lines[:12])
+        m_lvl = re.search(r"\bLevel\s+(\d{1,2})\b", joined, re.IGNORECASE)
+        if m_lvl:
+            ds_out["level"] = int(m_lvl.group(1))
+        for org_tok in ("solo", "leader", "elite", "platoon", "horde", "minion", "retainer"):
+            if re.search(rf"\b{org_tok}\b", joined, re.IGNORECASE):
+                ds_out["organization"] = org_tok
+                break
+        for role_tok in ("Ambusher", "Artillery", "Brute", "Controller", "Defender", "Harrier", "Hexer", "Mount", "Support"):
+            if re.search(rf"\b{role_tok}\b", joined, re.IGNORECASE):
+                ds_out["role"] = role_tok
+                break
+        m_ev = re.search(r"\bEV\s+(\d{1,4})(?:\s+for\s+4\s+minions)?", joined, re.IGNORECASE)
+        if m_ev:
+            ev_num = int(m_ev.group(1))
+            ds_out["ev"] = ev_num
+            if ds_out.get("organization") == "minion" or "minion" in m_ev.group(0).lower():
+                ds_out["ev_per_four"] = ev_num
+        m_stam = re.search(r"\bStamina\s*:?\s*(\d{1,5})\b", joined, re.IGNORECASE)
+        if m_stam:
+            ds_out["hp_max"] = int(m_stam.group(1))
+            ds_out["hp_current"] = int(m_stam.group(1))
+        m_spd = re.search(r"\bSpeed\s*:?\s*(\d{1,2})\b", joined, re.IGNORECASE)
+        if m_spd:
+            ds_out["speed"] = int(m_spd.group(1))
+        m_stb = re.search(r"\bStability\s*:?\s*([+-]?\d{1,2})\b", joined, re.IGNORECASE)
+        if m_stb:
+            ds_out["stability"] = int(m_stb.group(1))
+        m_fs = re.search(r"\bFree\s+Strike\s*:?\s*(\d{1,2})\b", joined, re.IGNORECASE)
+        if m_fs:
+            ds_out["free_strike"] = int(m_fs.group(1))
+        m_sz = re.search(r"\bSize\s*:?\s*([0-9]+[TSML]?)\b", joined, re.IGNORECASE)
+        if m_sz:
+            ds_out["size"] = m_sz.group(1)
+        for ln in lines[:14]:
+            imm = _extract_labeled_value(ln, ("immunities", "immunity"))
+            if imm:
+                ds_out["immunities"] = imm
+            wk = _extract_labeled_value(ln, ("weaknesses", "weakness"))
+            if wk:
+                ds_out["weaknesses"] = wk
+            wc = _extract_labeled_value(ln, ("with captain",))
+            if wc:
+                ds_out["with_captain"] = wc
+        return ds_out
 
     # 3. 5e-family / Shadowdark extraction.
     resolved_style = resolve_style(style) if style is not None else None
@@ -384,6 +438,29 @@ def extract_character_combat_stats(record: Any) -> dict[str, Any]:
             "serious": serious_boxes,
             "incapacitated": bool(wounds.get("incapacitated", False)),
             "stim_patch_active": bool(wounds.get("stim_patch_active", False)),
+        }
+
+    if is_draw_steel_style(style):
+        vitals = vd.get("vitals") or {}
+        tact = vd.get("tactical") or {}
+        top_bar = vd.get("top_bar") or {}
+        return {
+            "name": record.name,
+            "level": max(1, min(10, int(top_bar.get("level") or getattr(parsed, "level", 1)))),
+            "hp_max": max(1, int(vitals.get("stamina_max") or 21)),
+            "hp_current": int(vitals.get("stamina_current") if vitals.get("stamina_current") is not None else 21),
+            "hp_temp": max(0, int(vitals.get("stamina_temp") or 0)),
+            "immunities": ", ".join(tact.get("immunities") or []),
+            "weaknesses": ", ".join(tact.get("weaknesses") or []),
+            "organization": "hero",
+            "speed": int(tact.get("speed") or 5),
+            "stability": int(tact.get("stability") or 0),
+            "size": str(tact.get("size") or "1M"),
+            "recoveries_current": int(vitals.get("recoveries_current") or 0),
+            "recoveries_max": int(vitals.get("recoveries_max") or 0),
+            "victories": int(top_bar.get("victories") or 0),
+            "heroic_resource_name": str(vitals.get("heroic_resource_name") or ""),
+            "heroic_resource_current": int(vitals.get("heroic_resource_current") or 0),
         }
 
     top_bar = vd.get("top_bar") or {}

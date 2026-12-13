@@ -17,7 +17,11 @@ from app.services.global_items_service import (
     list_spells,
     list_weapons,
 )
-from app.services.stat_block_library import extract_item_stat_block, list_ally_presets
+from app.services.stat_block_library import (
+    extract_item_stat_block,
+    list_ally_presets,
+    list_draw_steel_malice_sets,
+)
 from app.user_context import UserContext
 
 REPO_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -30,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 82
-    assert report1["inserted"] > 5500
+    assert report1["files"] == 85
+    assert report1["inserted"] > 6000
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -236,6 +240,17 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     ds_row = next(r for r in stats if r["source"] == SheetStyle.DRAW_STEEL.value)
     assert ds_row["classes"] == 11
     assert ds_row["cards"] >= 1800
+    assert ds_row["abilities"] >= 570
+
+    ds_presets = await list_ally_presets(db_session, SheetStyle.DRAW_STEEL, owner)
+    assert len(ds_presets) >= 500
+    assert all(p.ally_type != "Malice" for p in ds_presets)
+    assert any(p.ally_type == "Monster" and p.extra_meta.get("ev") is not None for p in ds_presets)
+    assert any(p.ally_type == "Dynamic Terrain" for p in ds_presets)
+
+    ds_malice_sets = await list_draw_steel_malice_sets(db_session, test_user.id)
+    assert len(ds_malice_sets) >= 60
+    assert any(m["name"] == "Basic Malice" for m in ds_malice_sets)
     assert SheetStyle.CARBON.value in sources
     assert SheetStyle.GENEFUNK.value in sources
     assert SheetStyle.DND5E_2024.value in sources

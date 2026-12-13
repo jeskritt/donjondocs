@@ -30,8 +30,21 @@ DifficultyCalculatorId = Literal[
     "a5e",
     "forge_of_foes",
     "shadowdark",
+    "draw_steel",
 ]
 PartySourceMode = Literal["auto", "manual"]
+DrawSteelSide = Literal["heroes", "director"]
+DrawSteelOrg = Literal[
+    "hero",
+    "retainer",
+    "minion",
+    "horde",
+    "platoon",
+    "elite",
+    "leader",
+    "solo",
+    "terrain",
+]
 
 
 def _uuid() -> str:
@@ -60,6 +73,47 @@ class Sra2CombatWounds(BaseModel):
     stim_patch_active: bool = False
 
 
+class DrawSteelCombatantState(BaseModel):
+    """Draw Steel combatant metadata & play-time state (minion squads, EV, solo turns, villain actions)."""
+
+    organization: DrawSteelOrg = "platoon"
+    role: str = Field(default="", max_length=60)
+    ev: int = Field(default=0, ge=0, le=9999)
+    ev_per_four: int | None = Field(default=None, ge=0, le=999)
+    minion_count: int = Field(default=4, ge=1, le=16)
+    minion_stamina_each: int = Field(default=5, ge=1, le=999)
+    with_captain: str = Field(default="", max_length=200)
+    speed: int = Field(default=5, ge=0, le=50)
+    stability: int = Field(default=0, ge=-20, le=50)
+    size: str = Field(default="1M", max_length=16)
+    free_strike: int = Field(default=0, ge=0, le=99)
+    weaknesses: str = Field(default="", max_length=300)
+    recoveries_current: int = Field(default=0, ge=0, le=50)
+    recoveries_max: int = Field(default=0, ge=0, le=50)
+    victories: int = Field(default=0, ge=0, le=99)
+    heroic_resource_name: str = Field(default="", max_length=40)
+    heroic_resource_current: int = Field(default=0, ge=-20, le=999)
+    monster_family: str = Field(default="", max_length=80)
+    turns_per_round: int = Field(default=1, ge=1, le=4)
+    turns_taken_this_round: int = Field(default=0, ge=0, le=4)
+    villain_actions_used: list[bool] = Field(
+        default_factory=lambda: [False, False, False], min_length=3, max_length=3
+    )
+
+
+class DrawSteelEncounterState(BaseModel):
+    """Draw Steel encounter-level play state: alternating side initiative, Director Malice, and Villain Actions."""
+
+    first_side: DrawSteelSide = "heroes"
+    first_side_roll: int | None = Field(default=None, ge=1, le=10)
+    current_side: DrawSteelSide = "heroes"
+    last_activated_slot_id: str | None = Field(default=None, max_length=64)
+    malice: int = Field(default=0, ge=0, le=999)
+    malice_combat_started: bool = False
+    villain_action_used_this_round: bool = False
+    avg_victories: int = Field(default=0, ge=0, le=30)
+
+
 class InitiativeGroup(BaseModel):
     """Named initiative squad grouping multiple (possibly mixed-type) combatants onto one turn."""
 
@@ -68,6 +122,8 @@ class InitiativeGroup(BaseModel):
     initiative: int | None = Field(default=None, ge=-99, le=999)
     init_mod: int = Field(default=0, ge=-50, le=50)
     tie_breaker: int = Field(default=0, ge=-999, le=999)
+    turns_per_round: int = Field(default=1, ge=1, le=4)
+    turns_taken_this_round: int = Field(default=0, ge=0, le=4)
 
 
 class Combatant(BaseModel):
@@ -90,9 +146,9 @@ class Combatant(BaseModel):
     init_mod: int = Field(default=0, ge=-50, le=50)
     tie_breaker: int = Field(default=0, ge=-999, le=999)
 
-    # 5e-family combat stats.
+    # 5e-family / Draw Steel health stats (hp_current may go negative for Draw Steel Dying heroes).
     hp_max: int = Field(default=10, ge=0, le=99999)
-    hp_current: int = Field(default=10, ge=0, le=99999)
+    hp_current: int = Field(default=10, ge=-9999, le=99999)
     hp_temp: int = Field(default=0, ge=0, le=99999)
     ac: int = Field(default=10, ge=0, le=99)
     dr: int = Field(default=0, ge=0, le=999)
@@ -122,6 +178,9 @@ class Combatant(BaseModel):
     # Shadowrun: Anarchy 2.0 wound state (used when encounter style is SRA2).
     sra2: Sra2CombatWounds = Field(default_factory=Sra2CombatWounds)
 
+    # Draw Steel combatant state (used when encounter style is Draw Steel).
+    ds: DrawSteelCombatantState = Field(default_factory=DrawSteelCombatantState)
+
 
 class EncounterDifficultyConfig(BaseModel):
     """Per-encounter difficulty calculator preferences stored inside `state_data`."""
@@ -148,6 +207,7 @@ class CombatEncounterState(BaseModel):
     combatants: list[Combatant] = Field(default_factory=list, max_length=200)
     encounter_notes: str = Field(default="", max_length=5000)
     difficulty: EncounterDifficultyConfig = Field(default_factory=EncounterDifficultyConfig)
+    draw_steel: DrawSteelEncounterState = Field(default_factory=DrawSteelEncounterState)
 
 
 class EncounterGroupCreate(BaseModel):

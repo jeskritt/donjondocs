@@ -1304,7 +1304,22 @@
         "Ancestry"
       ],
       "meta": {},
-      "body_md": "Time raider heroes have access to the following traits.\n\n#### Purchased Time Raider Traits\n\nYou have 3 ancestry points to spend on the following traits. (*Quick Build:* Beyondsight, Psionic Gift with Psionic Bolt.)\n\n##### Unstoppable Mind (2 Points)\n\nYour mind allows you to maintain your focus in any situation. You can't be made dazed.",
+      "body_md": "Time raider heroes have access to the following traits.\n\n#### Purchased Time Raider Traits\n\nYou have 3 ancestry points to spend on the following traits. (*Quick Build:* Beyondsight, Psionic Gift with Psionic Bolt.)",
+      "reference": "Draw Steel: Heroes"
+    },
+    {
+      "card_type": "ancestry_trait",
+      "subtype": "Purchased Trait",
+      "category": "Ancestry: Time Raider",
+      "title": "Unstoppable Mind",
+      "level": null,
+      "cost": "2 Points",
+      "tags": [
+        "Time Raider",
+        "Ancestry"
+      ],
+      "meta": {},
+      "body_md": "Your mind allows you to maintain your focus in any situation. You can't be made dazed.",
       "reference": "Draw Steel: Heroes"
     },
     {
