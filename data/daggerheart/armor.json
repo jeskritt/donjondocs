@@ -1,0 +1,627 @@
+{
+  "style": "Daggerheart",
+  "kind": "armor",
+  "items": [
+    {
+      "name": "Gambeson Armor",
+      "type": "Tier 1",
+      "armor_class": "5/11",
+      "base_ac": 3,
+      "description": "Flexible: +1 to Evasion",
+      "effects": "{\"tier\": 1, \"base_major\": 5, \"base_severe\": 11, \"base_armor_score\": 3, \"feature\": \"Flexible: +1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Leather Armor",
+      "type": "Tier 1",
+      "armor_class": "6/13",
+      "base_ac": 3,
+      "description": "",
+      "effects": "{\"tier\": 1, \"base_major\": 6, \"base_severe\": 13, \"base_armor_score\": 3, \"feature\": \"\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Chainmail Armor",
+      "type": "Tier 1",
+      "armor_class": "7/15",
+      "base_ac": 4,
+      "description": "Heavy: −1 to Evasion",
+      "effects": "{\"tier\": 1, \"base_major\": 7, \"base_severe\": 15, \"base_armor_score\": 4, \"feature\": \"Heavy: −1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Full Plate Armor",
+      "type": "Tier 1",
+      "armor_class": "8/17",
+      "base_ac": 4,
+      "description": "Very Heavy: −2 to Evasion; −1 to Agility",
+      "effects": "{\"tier\": 1, \"base_major\": 8, \"base_severe\": 17, \"base_armor_score\": 4, \"feature\": \"Very Heavy: −2 to Evasion; −1 to Agility\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Gambeson Armor",
+      "type": "Tier 2",
+      "armor_class": "7/16",
+      "base_ac": 4,
+      "description": "Flexible: +1 to Evasion",
+      "effects": "{\"tier\": 2, \"base_major\": 7, \"base_severe\": 16, \"base_armor_score\": 4, \"feature\": \"Flexible: +1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Leather Armor",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Chainmail Armor",
+      "type": "Tier 2",
+      "armor_class": "11/24",
+      "base_ac": 5,
+      "description": "Heavy: −1 to Evasion",
+      "effects": "{\"tier\": 2, \"base_major\": 11, \"base_severe\": 24, \"base_armor_score\": 5, \"feature\": \"Heavy: −1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Full Plate Armor",
+      "type": "Tier 2",
+      "armor_class": "13/28",
+      "base_ac": 5,
+      "description": "Very Heavy: −2 to Evasion; −1 to Agility",
+      "effects": "{\"tier\": 2, \"base_major\": 13, \"base_severe\": 28, \"base_armor_score\": 5, \"feature\": \"Very Heavy: −2 to Evasion; −1 to Agility\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Elundrian Chain Armor",
+      "type": "Tier 2",
+      "armor_class": "9/21",
+      "base_ac": 4,
+      "description": "Warded: You reduce incoming magic damage by your Armor Score before applying it to your damage thresholds.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 21, \"base_armor_score\": 4, \"feature\": \"Warded: You reduce incoming magic damage by your Armor Score before applying it to your damage thresholds.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Harrowbone Armor",
+      "type": "Tier 2",
+      "armor_class": "9/21",
+      "base_ac": 4,
+      "description": "Resilient: Before you mark your last Armor Slot, roll a d6. On a result of 6, reduce the severity by one threshold without marking an Armor Slot.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 21, \"base_armor_score\": 4, \"feature\": \"Resilient: Before you mark your last Armor Slot, roll a d6. On a result of 6, reduce the severity by one threshold without marking an Armor Slot.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Irontree Breastplate Armor",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Reinforced: When you mark your last Armor Slot, increase your damage thresholds by +2 until you clear at least 1 Armor Slot.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Reinforced: When you mark your last Armor Slot, increase your damage thresholds by +2 until you clear at least 1 Armor Slot.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Runetan Floating Armor",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Shifting: When you are targeted for an attack, you can mark an Armor Slot to give the attack roll against you disadvantage.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Shifting: When you are targeted for an attack, you can mark an Armor Slot to give the attack roll against you disadvantage.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Tyris Soft Armor",
+      "type": "Tier 2",
+      "armor_class": "8/18",
+      "base_ac": 5,
+      "description": "Quiet: You gain a +2 bonus to rolls you make to move silently.",
+      "effects": "{\"tier\": 2, \"base_major\": 8, \"base_severe\": 18, \"base_armor_score\": 5, \"feature\": \"Quiet: You gain a +2 bonus to rolls you make to move silently.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Rosewild Armor",
+      "type": "Tier 2",
+      "armor_class": "11/23",
+      "base_ac": 5,
+      "description": "Hopeful: When you would spend a Hope, you can mark an Armor Slot instead.",
+      "effects": "{\"tier\": 2, \"base_major\": 11, \"base_severe\": 23, \"base_armor_score\": 5, \"feature\": \"Hopeful: When you would spend a Hope, you can mark an Armor Slot instead.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Gambeson Armor",
+      "type": "Tier 3",
+      "armor_class": "9/23",
+      "base_ac": 5,
+      "description": "Flexible: +1 to Evasion",
+      "effects": "{\"tier\": 3, \"base_major\": 9, \"base_severe\": 23, \"base_armor_score\": 5, \"feature\": \"Flexible: +1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Leather Armor",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Chainmail Armor",
+      "type": "Tier 3",
+      "armor_class": "13/31",
+      "base_ac": 6,
+      "description": "Heavy: −1 to Evasion",
+      "effects": "{\"tier\": 3, \"base_major\": 13, \"base_severe\": 31, \"base_armor_score\": 6, \"feature\": \"Heavy: −1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Full Plate Armor",
+      "type": "Tier 3",
+      "armor_class": "15/35",
+      "base_ac": 6,
+      "description": "Very Heavy: −2 to Evasion; −1 to Agility",
+      "effects": "{\"tier\": 3, \"base_major\": 15, \"base_severe\": 35, \"base_armor_score\": 6, \"feature\": \"Very Heavy: −2 to Evasion; −1 to Agility\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bellamoi Fine Armor",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "Gilded: +1 to Presence",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Gilded: +1 to Presence\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dragonscale Armor",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "Impenetrable: Once per short rest, when you would mark your last Hit Point, you can instead mark a Stress.",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Impenetrable: Once per short rest, when you would mark your last Hit Point, you can instead mark a Stress.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Spiked Plate Armor",
+      "type": "Tier 3",
+      "armor_class": "10/25",
+      "base_ac": 5,
+      "description": "Sharp: On a successful attack against a target within Melee range, add a d4 to the damage roll.",
+      "effects": "{\"tier\": 3, \"base_major\": 10, \"base_severe\": 25, \"base_armor_score\": 5, \"feature\": \"Sharp: On a successful attack against a target within Melee range, add a d4 to the damage roll.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bladefare Armor",
+      "type": "Tier 3",
+      "armor_class": "16/39",
+      "base_ac": 6,
+      "description": "Physical: You can’t mark an Armor Slot to reduce magic damage.",
+      "effects": "{\"tier\": 3, \"base_major\": 16, \"base_severe\": 39, \"base_armor_score\": 6, \"feature\": \"Physical: You can’t mark an Armor Slot to reduce magic damage.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Monett’s Cloak",
+      "type": "Tier 3",
+      "armor_class": "16/39",
+      "base_ac": 6,
+      "description": "Magic: You can’t mark an Armor Slot to reduce physical damage.",
+      "effects": "{\"tier\": 3, \"base_major\": 16, \"base_severe\": 39, \"base_armor_score\": 6, \"feature\": \"Magic: You can’t mark an Armor Slot to reduce physical damage.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Runes of Fortification",
+      "type": "Tier 3",
+      "armor_class": "17/43",
+      "base_ac": 6,
+      "description": "Painful: Each time you mark an Armor Slot, you must mark a Stress.",
+      "effects": "{\"tier\": 3, \"base_major\": 17, \"base_severe\": 43, \"base_armor_score\": 6, \"feature\": \"Painful: Each time you mark an Armor Slot, you must mark a Stress.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Gambeson Armor",
+      "type": "Tier 4",
+      "armor_class": "11/32",
+      "base_ac": 6,
+      "description": "Flexible: +1 to Evasion",
+      "effects": "{\"tier\": 4, \"base_major\": 11, \"base_severe\": 32, \"base_armor_score\": 6, \"feature\": \"Flexible: +1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Leather Armor",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 6,
+      "description": "",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 6, \"feature\": \"\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Chainmail Armor",
+      "type": "Tier 4",
+      "armor_class": "15/40",
+      "base_ac": 7,
+      "description": "Heavy: −1 to Evasion",
+      "effects": "{\"tier\": 4, \"base_major\": 15, \"base_severe\": 40, \"base_armor_score\": 7, \"feature\": \"Heavy: −1 to Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Full Plate Armor",
+      "type": "Tier 4",
+      "armor_class": "17/44",
+      "base_ac": 7,
+      "description": "Very Heavy: −2 to Evasion; −1 to Agility",
+      "effects": "{\"tier\": 4, \"base_major\": 17, \"base_severe\": 44, \"base_armor_score\": 7, \"feature\": \"Very Heavy: −2 to Evasion; −1 to Agility\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dunamis Silkchain",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 7,
+      "description": "Timeslowing: Mark an Armor Slot to roll a d4 and add its result as a bonus to your Evasion against an incoming attack.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 7, \"feature\": \"Timeslowing: Mark an Armor Slot to roll a d4 and add its result as a bonus to your Evasion against an incoming attack.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Channeling Armor",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 5,
+      "description": "Channeling: +1 to Spellcast Rolls",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 5, \"feature\": \"Channeling: +1 to Spellcast Rolls\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Emberwoven Armor",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 6,
+      "description": "Burning: When an adversary attacks you within Melee range, they mark a Stress.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 6, \"feature\": \"Burning: When an adversary attacks you within Melee range, they mark a Stress.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Full Fortified Armor",
+      "type": "Tier 4",
+      "armor_class": "15/40",
+      "base_ac": 4,
+      "description": "Fortified: When you mark an Armor Slot, you reduce the severity of an attack by two thresholds instead of one.",
+      "effects": "{\"tier\": 4, \"base_major\": 15, \"base_severe\": 40, \"base_armor_score\": 4, \"feature\": \"Fortified: When you mark an Armor Slot, you reduce the severity of an attack by two thresholds instead of one.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Veritas Opal Armor",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 6,
+      "description": "Truthseeking: This armor glows when another creature within Close range tells a lie.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 6, \"feature\": \"Truthseeking: This armor glows when another creature within Close range tells a lie.\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Savior Chainmail",
+      "type": "Tier 4",
+      "armor_class": "18/48",
+      "base_ac": 8,
+      "description": "Difficult: −1 to all character traits and Evasion",
+      "effects": "{\"tier\": 4, \"base_major\": 18, \"base_severe\": 48, \"base_armor_score\": 8, \"feature\": \"Difficult: −1 to all character traits and Evasion\"}",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mage Robes",
+      "type": "Tier 1",
+      "armor_class": "4/10",
+      "base_ac": 2,
+      "description": "Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "effects": "{\"tier\": 1, \"base_major\": 4, \"base_severe\": 10, \"base_armor_score\": 2, \"feature\": \"Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Brigandine Armor",
+      "type": "Tier 1",
+      "armor_class": "6/12",
+      "base_ac": 3,
+      "description": "Lined: Mark a Stress to negate Minor damage.",
+      "effects": "{\"tier\": 1, \"base_major\": 6, \"base_severe\": 12, \"base_armor_score\": 3, \"feature\": \"Lined: Mark a Stress to negate Minor damage.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Scale Mail Armor",
+      "type": "Tier 1",
+      "armor_class": "7/14",
+      "base_ac": 3,
+      "description": "Cumbersome: −1 to Finesse",
+      "effects": "{\"tier\": 1, \"base_major\": 7, \"base_severe\": 14, \"base_armor_score\": 3, \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Banded Armor",
+      "type": "Tier 1",
+      "armor_class": "8/16",
+      "base_ac": 4,
+      "description": "Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "effects": "{\"tier\": 1, \"base_major\": 8, \"base_severe\": 16, \"base_armor_score\": 4, \"feature\": \"Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Mage Robes",
+      "type": "Tier 2",
+      "armor_class": "6/15",
+      "base_ac": 3,
+      "description": "Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "effects": "{\"tier\": 2, \"base_major\": 6, \"base_severe\": 15, \"base_armor_score\": 3, \"feature\": \"Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Brigandine Armor",
+      "type": "Tier 2",
+      "armor_class": "9/19",
+      "base_ac": 4,
+      "description": "Lined: Mark a Stress to negate Minor damage.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 19, \"base_armor_score\": 4, \"feature\": \"Lined: Mark a Stress to negate Minor damage.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Scale Mail Armor",
+      "type": "Tier 2",
+      "armor_class": "11/23",
+      "base_ac": 4,
+      "description": "Cumbersome: −1 to Finesse",
+      "effects": "{\"tier\": 2, \"base_major\": 11, \"base_severe\": 23, \"base_armor_score\": 4, \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Banded Armor",
+      "type": "Tier 2",
+      "armor_class": "13/27",
+      "base_ac": 5,
+      "description": "Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "effects": "{\"tier\": 2, \"base_major\": 13, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Enchanter’s Robes",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Mnemonic: Once per scene, you can recall a domain card from your vault without paying its Recall Cost.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Mnemonic: Once per scene, you can recall a domain card from your vault without paying its Recall Cost.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Hawkguard’s Mantle",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Gliding: You can glide up to Far range and are immune to damage from falling.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Gliding: You can glide up to Far range and are immune to damage from falling.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Spidersilk Tunic",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Wall-Crawling: +1 Evasion; you can walk on walls as easily as on the ground.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Wall-Crawling: +1 Evasion; you can walk on walls as easily as on the ground.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Stormthread Habit",
+      "type": "Tier 2",
+      "armor_class": "9/20",
+      "base_ac": 4,
+      "description": "Absorbing: Once per scene when you take magic damage, you can clear an Armor Slot.",
+      "effects": "{\"tier\": 2, \"base_major\": 9, \"base_severe\": 20, \"base_armor_score\": 4, \"feature\": \"Absorbing: Once per scene when you take magic damage, you can clear an Armor Slot.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Wyrdwood Splint Armor",
+      "type": "Tier 2",
+      "armor_class": "10/21",
+      "base_ac": 5,
+      "description": "Quick-Striding: You can’t be Restrained and can move up to Far range as part of an action roll.",
+      "effects": "{\"tier\": 2, \"base_major\": 10, \"base_severe\": 21, \"base_armor_score\": 5, \"feature\": \"Quick-Striding: You can’t be Restrained and can move up to Far range as part of an action roll.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Trollhide Cuirass",
+      "type": "Tier 2",
+      "armor_class": "11/23",
+      "base_ac": 5,
+      "description": "Self-Healing: When you take a rest, clear an Armor Slot.",
+      "effects": "{\"tier\": 2, \"base_major\": 11, \"base_severe\": 23, \"base_armor_score\": 5, \"feature\": \"Self-Healing: When you take a rest, clear an Armor Slot.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gilded Sunplate",
+      "type": "Tier 2",
+      "armor_class": "12/26",
+      "base_ac": 5,
+      "description": "Resplendent: Once per scene when you spend Hope, you can clear an Armor Slot.",
+      "effects": "{\"tier\": 2, \"base_major\": 12, \"base_severe\": 26, \"base_armor_score\": 5, \"feature\": \"Resplendent: Once per scene when you spend Hope, you can clear an Armor Slot.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Mage Robes",
+      "type": "Tier 3",
+      "armor_class": "8/22",
+      "base_ac": 4,
+      "description": "Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "effects": "{\"tier\": 3, \"base_major\": 8, \"base_severe\": 22, \"base_armor_score\": 4, \"feature\": \"Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Brigandine Armor",
+      "type": "Tier 3",
+      "armor_class": "11/26",
+      "base_ac": 5,
+      "description": "Lined: Mark a Stress to negate Minor damage.",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 26, \"base_armor_score\": 5, \"feature\": \"Lined: Mark a Stress to negate Minor damage.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Scale Mail Armor",
+      "type": "Tier 3",
+      "armor_class": "13/30",
+      "base_ac": 5,
+      "description": "Cumbersome: −1 to Finesse",
+      "effects": "{\"tier\": 3, \"base_major\": 13, \"base_severe\": 30, \"base_armor_score\": 5, \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Banded Armor",
+      "type": "Tier 3",
+      "armor_class": "15/34",
+      "base_ac": 6,
+      "description": "Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "effects": "{\"tier\": 3, \"base_major\": 15, \"base_severe\": 34, \"base_armor_score\": 6, \"feature\": \"Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Granminster’s Finery",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 2,
+      "description": "Magnificent: Gain a bonus to your Armor Score equal to your Presence.",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 2, \"feature\": \"Magnificent: Gain a bonus to your Armor Score equal to your Presence.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Astral Raiment",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "Stellar: Mark a Stress to gain advantage on a Spellcast roll.",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Stellar: Mark a Stress to gain advantage on a Spellcast roll.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cloverweave Cloak",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "Fortune-Favored: Once per scene, you can change a failure with Hope into a success with Fear.",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Fortune-Favored: Once per scene, you can change a failure with Hope into a success with Fear.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Skywarden’s Lamellar",
+      "type": "Tier 3",
+      "armor_class": "11/27",
+      "base_ac": 5,
+      "description": "Vigilant: +2 to Evasion",
+      "effects": "{\"tier\": 3, \"base_major\": 11, \"base_severe\": 27, \"base_armor_score\": 5, \"feature\": \"Vigilant: +2 to Evasion\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Bloodstone Plate Armor",
+      "type": "Tier 3",
+      "armor_class": "13/35",
+      "base_ac": 6,
+      "description": "Bloodthirsty: When you critically succeed on a weapon attack within Melee range, clear a Hit Point.",
+      "effects": "{\"tier\": 3, \"base_major\": 13, \"base_severe\": 35, \"base_armor_score\": 6, \"feature\": \"Bloodthirsty: When you critically succeed on a weapon attack within Melee range, clear a Hit Point.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Deep-Forged Coral Armor",
+      "type": "Tier 3",
+      "armor_class": "13/35",
+      "base_ac": 6,
+      "description": "Aquatic: You can breathe underwater and gain advantage on Agility Rolls while submerged.",
+      "effects": "{\"tier\": 3, \"base_major\": 13, \"base_severe\": 35, \"base_armor_score\": 6, \"feature\": \"Aquatic: You can breathe underwater and gain advantage on Agility Rolls while submerged.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Mage Robes",
+      "type": "Tier 4",
+      "armor_class": "10/31",
+      "base_ac": 5,
+      "description": "Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "effects": "{\"tier\": 4, \"base_major\": 10, \"base_severe\": 31, \"base_armor_score\": 5, \"feature\": \"Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Brigandine Armor",
+      "type": "Tier 4",
+      "armor_class": "13/35",
+      "base_ac": 6,
+      "description": "Lined: Mark a Stress to negate Minor damage.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 35, \"base_armor_score\": 6, \"feature\": \"Lined: Mark a Stress to negate Minor damage.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Scale Mail Armor",
+      "type": "Tier 4",
+      "armor_class": "15/39",
+      "base_ac": 6,
+      "description": "Cumbersome: −1 to Finesse",
+      "effects": "{\"tier\": 4, \"base_major\": 15, \"base_severe\": 39, \"base_armor_score\": 6, \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Banded Armor",
+      "type": "Tier 4",
+      "armor_class": "17/43",
+      "base_ac": 7,
+      "description": "Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.",
+      "effects": "{\"tier\": 4, \"base_major\": 17, \"base_severe\": 43, \"base_armor_score\": 7, \"feature\": \"Bulky: −1 to Evasion; when you take Severe damage, you must mark a Stress.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Darkweave Shroud",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 5,
+      "description": "Ghostwalker: Once per rest, mark a Stress to move up to Close range through solid objects.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 5, \"feature\": \"Ghostwalker: Once per rest, mark a Stress to move up to Close range through solid objects.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Godbound Laminar",
+      "type": "Tier 4",
+      "armor_class": "13/36",
+      "base_ac": 6,
+      "description": "Divine: When you mark an Armor Slot, gain a Hope.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 36, \"base_armor_score\": 6, \"feature\": \"Divine: When you mark an Armor Slot, gain a Hope.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Circle-Forged Dreadplate",
+      "type": "Tier 4",
+      "armor_class": "14/38",
+      "base_ac": 6,
+      "description": "Accursed: When you mark any number of Hit Points from an attack, roll a d4. On a result of 4, the attacker must mark an equal number of Stress.",
+      "effects": "{\"tier\": 4, \"base_major\": 14, \"base_severe\": 38, \"base_armor_score\": 6, \"feature\": \"Accursed: When you mark any number of Hit Points from an attack, roll a d4. On a result of 4, the attacker must mark an equal number of Stress.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rune-Forged Exosuit",
+      "type": "Tier 4",
+      "armor_class": "12/39",
+      "base_ac": 7,
+      "description": "Attuned: The maximum number of domain cards in your loadout is reduced by one, but you gain a bonus to your damage thresholds equal to your tier.",
+      "effects": "{\"tier\": 4, \"base_major\": 12, \"base_severe\": 39, \"base_armor_score\": 7, \"feature\": \"Attuned: The maximum number of domain cards in your loadout is reduced by one, but you gain a bonus to your damage thresholds equal to your tier.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Hallowed Heroplate",
+      "type": "Tier 4",
+      "armor_class": "13/35",
+      "base_ac": 7,
+      "description": "Blessed: Once per long rest, you can spend any number of Hope before you make the Risk It All death move. You gain a bonus to the result of your Hope Die equal to the number of Hope spent.",
+      "effects": "{\"tier\": 4, \"base_major\": 13, \"base_severe\": 35, \"base_armor_score\": 7, \"feature\": \"Blessed: Once per long rest, you can spend any number of Hope before you make the Risk It All death move. You gain a bonus to the result of your Hope Die equal to the number of Hope spent.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Resonant Harness",
+      "type": "Tier 4",
+      "armor_class": "15/40",
+      "base_ac": 7,
+      "description": "Vitreous: When you would take Severe or greater damage, you can mark 2 Armor Slots to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.",
+      "effects": "{\"tier\": 4, \"base_major\": 15, \"base_severe\": 40, \"base_armor_score\": 7, \"feature\": \"Vitreous: When you would take Severe or greater damage, you can mark 2 Armor Slots to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.\"}",
+      "reference": "Daggerheart: Hope & Fear"
+    }
+  ]
+}

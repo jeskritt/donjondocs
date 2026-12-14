@@ -38,6 +38,7 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 ALLY_TYPE_SUGGESTIONS = ["Contact", "Companion", "Pet", "Wildshape", "Vehicle", "User Defined"]
 SRA2_ALLY_TYPE_SUGGESTIONS = ["Contact", "Spirit", "Drone", "Vehicle", "NPC / Threat", "User Defined"]
 DRAW_STEEL_ALLY_TYPE_SUGGESTIONS = ["Retainer", "Minion", "Companion", "Mount", "Contact", "User Defined"]
+DAGGERHEART_ALLY_TYPE_SUGGESTIONS = ["Companion", "Familiar", "Retainer", "Mount", "Patron", "Contact", "User Defined"]
 
 # Ally types whose body field auto-seeds with a stat-block template, mapped to
 # the template file to seed. Pet/Companion/Wildshape share the 5e monster
@@ -93,6 +94,8 @@ def ally_type_options(style: SheetStyle | None) -> list[str]:
         return list(SRA2_ALLY_TYPE_SUGGESTIONS)
     if style == SheetStyle.DRAW_STEEL:
         return list(DRAW_STEEL_ALLY_TYPE_SUGGESTIONS)
+    if style == SheetStyle.DAGGERHEART:
+        return list(DAGGERHEART_ALLY_TYPE_SUGGESTIONS)
     hide_vehicle = style == SheetStyle.SHADOWDARK
     return [t for t in ALLY_TYPE_SUGGESTIONS if t != "Vehicle" or not hide_vehicle]
 

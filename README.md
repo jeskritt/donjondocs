@@ -2,7 +2,7 @@
 
 **A home for your tabletop characters, monsters, encounters, and campaign domains.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, **Shadowrun: Anarchy 2.0**, and **Draw Steel** characters — plus your **Card Library**, **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, **Shadowrun: Anarchy 2.0**, **Draw Steel**, and **Daggerheart (Core + Hope & Fear)** characters — plus your **Card Library**, **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
@@ -15,7 +15,7 @@ A *living* digital tabletop workspace. Update an attribute and your skills, save
 Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, companions, wildshape forms, vehicles, drones, spirits, contacts) and **Notes** (session logs, plot hooks, backstory). Both panes accept Markdown — 5e-family sheets even include a **PHB style** switch that redraws them like an open Player's Handbook (parchment, serif body, small-caps headings).
 
 Next to your characters sit four campaign tools:
-- **Card Library (`/cards`)** — browse official seeded skill/ability/item/title cards (starting with **Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
+- **Card Library (`/cards`)** — browse official seeded skill/ability/domain/heritage/item/title cards (**Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*; **Daggerheart**: *Core* & *Hope & Fear* / SRD 2.0), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
 - **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
 - **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator** (including **Draw Steel** ES/EV budgets & Victories scaling), stage hidden waves and Keep PC rosters, roll initiative (or run **Draw Steel** alternating side-activation turns with Director's Malice pool, Monster Family Malice features, unified Minion Squads, and Villain Actions), and run turn-by-turn combat with auto-expiring conditions, Bloodied/Winded/Concentration alerts, and pop-out stat blocks.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
@@ -102,6 +102,7 @@ Open **http://localhost:8080** in your browser and sign in!
 
 > **Want to see populated sheets or encounters right away?**
 > Go to **Characters → Import** and upload one of the sample sheets in `examples/`:
+> - `examples/Vespera Ashveil (Daggerheart).json` (Daggerheart Core + Hope & Fear — Level 2 Emberkin Duneborne Warlock / Pact of the Endless w/ Vampire Transformation, 5 Loadout Dread/Grace cards, 1 Vault card, Abstract Gold & Patron ally)
 > - `examples/Ser Kaelen (Draw Steel).json` (Draw Steel — Level 2 Human Censor / Exorcist with Shining Armor kit, pinned Ability cards, Perk, Title & Treasure)
 > - `examples/Torak Vermil.json` (Level Up: Advanced 5e — Level 5 Fighter)
 > - `examples/Marcus Hale (UM5 Armoury).json` (Ultramodern5 — Level 5 Grounder w/ Armoury gear, Modular Weapon & drone/vehicle)
@@ -155,7 +156,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 
 *See all 15 screenshots — including Combat Encounter Builder & Difficulty Calculator, Combat Play Mode, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
-### Nine rulesets across eight system cards
+### Eleven rulesets across ten system cards
 
 **5e-family sheets** (multiclass-aware, live AC/save/skill/spell-DC math, HP `+/-` & slider, death saves, short/long rests, optional per-weapon **Ammo / Magazine / Qty Tracker** with auto-detected firearm capacities and linked inventory reloads, collapsible **Inventory Groups & Containers** for both physical bags/packs/cases and logical categories like consumables, recipes, scrolls, or camping gear, per-item equipment editing, searchable library pickers):
 - **D&D 5e (2024 & 2014)** — pick **2024 Rules (SRD 5.2)** or **2014 Rules (SRD 5.1)** right in the New Character dialog. 2024 sheets include **Weapon Mastery** tracking (`Ma` toggle column, class-scaled `Masteries X / Y` counter, Mastery badges with hover rule tooltips), `Species` labels, updated 2024 tools/gear/mounts/vehicles, and revised SRD 5.2 spells & animal stat blocks.
@@ -173,6 +174,11 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
   - Discrete **Condition Monitor** (Light / Serious / Incapacitated boxes + **Stim Patch** toggle) and precalculated Physical & Mental **Wound Thresholds**.
   - Unified **Shadow Amps** (Cyberware, Bioware, Adept Powers, Qualities, Mentor Spirits, Equipment, **Cyberdecks**, **Vehicles**, **Drones**, and **Contacts**) — prebuilt catalog items include **editable Markdown stat-block templates** copied locally onto your runner so you can customize mods and upgrades freely.
   - **Weapons & Spells** with dynamic `STR+X` DV evaluation, color-coded range pills, optional inline **Ammo / Magazine / Qty tracking**, collapsible **Equipment Groups & Containers**, and a play-time **Sustained** spell toggle.
+- **Draw Steel** — tactical heroic fantasy (*Heroes*, *Summoner*, and *Beastheart*) with 5 Characteristics (`Might`, `Agility`, `Reason`, `Intuition`, `Presence`), Potency, Winded/Dying negative Stamina, Recoveries & Catch Breath, Heroic Resources, Surges, Kits/Enchantments/Wards, 57 grouped skills, Downtime Projects, 1,877 seeded ability/perk/title/treasure cards, and a two-column alternating side-initiative Combat Tracker with Director's Malice pool, Monster Family Malice features, unified Minion Squads, and Villain Actions.
+- **Daggerheart (Core + Hope & Fear / SRD 2.0)** — heroic narrative fantasy built on the shared modular Card System:
+  - All **13 classes** (9 Core + Hope & Fear's **Assassin**, **Brawler**, **Warlock**, and **Witch**), **26 Subclasses**, **24 Ancestries** (incl. Mixed Ancestry & Elemental Kin), **15 Communities**, **6 Transformations**, **24 Beastforms**, and **16 Martial Stances**.
+  - **Cards & Loadout** tab + inline **Active Loadout** strip on the sheet: **210 seeded Domain Cards** across all **10 Domains** (including Hope & Fear's **Dread**), enforcing the official **5-card Loadout cap**, unlimited **Vault** with 1-click **Recall Cost** Stress swaps, permanent **Heritage & Features** cards, inline **Card Tokens**, and full custom/DM-shared card authoring via `/cards`.
+  - **6 Character Traits** with tier-advancement marks, upward-marked **Hit Points**, **Stress** (with Vulnerable warning), **Armor Slots**, **Hope & Scars**, auto-calculated **Minor / Major / Severe Damage Thresholds** + interactive **Take Damage** modal, **Proficiency**-scaled Weapons & Armor auto-fill (312 weapons, 69 armor, 240 loot & consumables), **Abstract Gold** (`Handfuls`, `Bags`, `Chests`, plus optional `Coins` with 10-to-1 rollover & borrowing), **Experiences**, **Class Resource** & **Ranger Companion** trackers, and official 2-move **Short / Long Rest** Downtime dialogs.
 
 ### Allies, Stat Blocks & Notes
 - Every character has **Allies & Stat Blocks** and **Notes** tabs backed by Markdown.

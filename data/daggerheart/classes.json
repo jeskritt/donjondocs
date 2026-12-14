@@ -1,0 +1,123 @@
+{
+  "style": "Daggerheart",
+  "kind": "classes",
+  "items": [
+    {
+      "name": "Bard",
+      "hit_dice": "HP 5 / Ev 10",
+      "primary_ability": "Grace & Codex",
+      "saving_throws": "Presence",
+      "proficiencies": "Troubadour, Wordsmith",
+      "description": "Masters of artistry, rally dice, and enchanting performance.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Druid",
+      "hit_dice": "HP 6 / Ev 10",
+      "primary_ability": "Sage & Arcana",
+      "saving_throws": "Instinct",
+      "proficiencies": "Warden of the Elements, Warden of Renewal",
+      "description": "Wilderness shapeshifters channeling Beastforms and elemental nature.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Guardian",
+      "hit_dice": "HP 7 / Ev 9",
+      "primary_ability": "Valor & Blade",
+      "saving_throws": "Strength",
+      "proficiencies": "Stalwart, Vengeance",
+      "description": "Unstoppable stalwart defenders built to absorb punishing blows.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ranger",
+      "hit_dice": "HP 6 / Ev 12",
+      "primary_ability": "Bone & Sage",
+      "saving_throws": "Agility",
+      "proficiencies": "Beastbound, Wayfinder",
+      "description": "Relentless hunters using Ranger's Focus and primal instinct.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Rogue",
+      "hit_dice": "HP 6 / Ev 12",
+      "primary_ability": "Midnight & Grace",
+      "saving_throws": "Finesse",
+      "proficiencies": "Nightwalker, Syndicate",
+      "description": "Cloaked infiltrators striking from shadow with Sneak Attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Seraph",
+      "hit_dice": "HP 7 / Ev 9",
+      "primary_ability": "Splendor & Valor",
+      "saving_throws": "Strength",
+      "proficiencies": "Divine Wielder, Winged Sentinel",
+      "description": "Divine champions empowered by Prayer Dice and sacred radiance.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sorcerer",
+      "hit_dice": "HP 6 / Ev 10",
+      "primary_ability": "Arcana & Midnight",
+      "saving_throws": "Instinct",
+      "proficiencies": "Elemental Origin, Primal Origin",
+      "description": "Innate arcane wielders shaping volatile raw magic.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Warrior",
+      "hit_dice": "HP 6 / Ev 11",
+      "primary_ability": "Blade & Bone",
+      "saving_throws": "Agility",
+      "proficiencies": "Call of the Brave, Call of the Slayer",
+      "description": "Tactical weapon masters excelling in Attack of Opportunity and martial precision.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Wizard",
+      "hit_dice": "HP 5 / Ev 11",
+      "primary_ability": "Codex & Splendor",
+      "saving_throws": "Knowledge",
+      "proficiencies": "School of Knowledge, School of War",
+      "description": "Studious arcane scholars commanding grimoires and Strange Patterns.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Assassin",
+      "hit_dice": "HP 5 / Ev 12",
+      "primary_ability": "Blade & Midnight",
+      "saving_throws": "Finesse",
+      "proficiencies": "Executioners Guild, Poisoners Guild",
+      "description": "Lethal specialists who Mark targets for Death with surgical strikes or toxins.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Brawler",
+      "hit_dice": "HP 6 / Ev 10",
+      "primary_ability": "Valor & Bone",
+      "saving_throws": "Instinct",
+      "proficiencies": "Juggernaut, Martial Artist",
+      "description": "Unarmed combat masters wielding Brawler's Strike and Martial Stances.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Warlock",
+      "hit_dice": "HP 5 / Ev 11",
+      "primary_ability": "Dread & Grace",
+      "saving_throws": "Presence",
+      "proficiencies": "Pact of the Endless, Pact of the Wrathful",
+      "description": "Pact-bound channelers trading Patron Favor for terrifying Dread magic.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Witch",
+      "hit_dice": "HP 6 / Ev 10",
+      "primary_ability": "Sage & Dread",
+      "saving_throws": "Knowledge",
+      "proficiencies": "Hedge, Moon",
+      "description": "Hex-weavers walking the boundary between wild craft and lunar shadow.",
+      "reference": "Daggerheart: Hope & Fear"
+    }
+  ]
+}

@@ -643,6 +643,198 @@ async def build_blank_draw_steel_character_data(
     return char_data, starter_cards
 
 
+async def build_blank_daggerheart_character_data(
+    session: AsyncSession,
+    name: str,
+    owner: UserContext,
+    *,
+    hero_class: str = "Bard",
+    subclass: str = "",
+    ancestry: str = "Human",
+    mixed_ancestry: str = "",
+    community: str = "Wanderborne",
+    transformation: str = "",
+    pronouns: str = "",
+    level: int = 1,
+) -> tuple[dict, list[dict]]:
+    """Construct the initial `character_data` dict and starter `CharacterCard` payloads
+    for a fresh Daggerheart (Core + Hope & Fear) character.
+
+    Auto-seeds starting Evasion, starting HP, Domains, Class Hope Feature, Class Feature,
+    Subclass Spellcast Trait, recommended starting Traits (+2, +1, +1, 0, 0, -1), two `+2`
+    Experience slots, 1 Handful of gold, and starter permanent cards (Ancestry, Community,
+    Subclass, and optional Transformation) in `zone='active'` so all 5 Loadout slots stay
+    open for Domain Cards.
+    """
+    from app.models.cards import GlobalCard
+    from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS
+
+    lvl = max(1, min(10, int(level or 1)))
+    cls_key = (hero_class or "Bard").strip()
+    cls_info = DAGGERHEART_CLASS_DEFAULTS.get(cls_key, DAGGERHEART_CLASS_DEFAULTS["Bard"])
+
+    subclasses = tuple(cls_info.get("subclasses") or ())
+    resolved_sub = (subclass or "").strip() or (subclasses[0] if subclasses else "")
+    spellcast_map = dict(cls_info.get("spellcast_by_subclass") or {})
+    spellcast_trait = str(spellcast_map.get(resolved_sub, ""))
+
+    rec_traits = dict(cls_info.get("recommended_traits") or {})
+    domains = list(cls_info.get("domains") or ["Grace", "Codex"])
+
+    # Tier-appropriate starting Proficiency (1 at L1, 2 at L2-4, 3 at L5-7, 4 at L8-10)
+    if lvl >= 8:
+        start_prof = 4
+    elif lvl >= 5:
+        start_prof = 3
+    elif lvl >= 2:
+        start_prof = 2
+    else:
+        start_prof = 1
+
+    res_name = str(cls_info.get("class_resource_name") or "")
+    res_max = int(cls_info.get("class_resource_max") or 0)
+
+    # Enable companion sheet automatically for Beastbound Rangers
+    is_beastbound = cls_key.lower() == "ranger" and resolved_sub.lower() == "beastbound"
+
+    char_data = {
+        "name": name,
+        "style": SheetStyle.DAGGERHEART.value,
+        "owner_id": owner.id,
+        "pronouns": (pronouns or "").strip(),
+        "ancestry": (ancestry or "Human").strip(),
+        "mixed_ancestry": (mixed_ancestry or "").strip(),
+        "community": (community or "Wanderborne").strip(),
+        "transformation": (transformation or "").strip(),
+        "hero_class": cls_key,
+        "subclass": resolved_sub,
+        "domains": domains,
+        "spellcast_trait": spellcast_trait,
+        "level": lvl,
+        "multiclass_class": "",
+        "multiclass_subclass": "",
+        "multiclass_domain": "",
+        "agility": int(rec_traits.get("agility", 0)),
+        "strength": int(rec_traits.get("strength", 0)),
+        "finesse": int(rec_traits.get("finesse", 0)),
+        "instinct": int(rec_traits.get("instinct", 0)),
+        "presence": int(rec_traits.get("presence", 0)),
+        "knowledge": int(rec_traits.get("knowledge", 0)),
+        "marked_traits": [],
+        "evasion_base": int(cls_info.get("starting_evasion", 10)),
+        "evasion_bonus": 0,
+        "hp_marked": 0,
+        "hp_max": int(cls_info.get("starting_hp", 6)),
+        "stress_marked": 0,
+        "stress_max": 6,
+        "armor_slots_marked": 0,
+        "armor_score_bonus": 0,
+        "major_threshold_bonus": 0,
+        "severe_threshold_bonus": 0,
+        "hope_current": 2,
+        "scars": 0,
+        "proficiency": start_prof,
+        "hope_feature_name": str(cls_info.get("hope_feature_name") or ""),
+        "hope_feature_md": str(cls_info.get("hope_feature_md") or ""),
+        "class_feature_md": str(cls_info.get("class_feature_md") or ""),
+        "class_resource_name": res_name,
+        "class_resource_current": 0,
+        "class_resource_max": res_max,
+        "active_beastform": "",
+        "active_stance": "",
+        "primary_weapon": None,
+        "secondary_weapon": None,
+        "inventory_weapons": [],
+        "active_armor": None,
+        "gold": {"coins": 0, "handfuls": 1, "bags": 0, "chests": 0, "use_coins": False},
+        "inventory": [
+            {
+                "id": "starter-supplies",
+                "name": "Torch, 50 ft Rope & Basic Supplies",
+                "kind": "Item",
+                "quantity": 1,
+                "description": "Standard starting adventuring gear.",
+                "is_custom": False,
+            }
+        ],
+        "experiences": [
+            {"id": "exp-1", "name": "Experience 1", "modifier": 2},
+            {"id": "exp-2", "name": "Experience 2", "modifier": 2},
+        ],
+        "conditions": [],
+        "companion": {
+            "enabled": is_beastbound,
+            "name": "",
+            "species": "",
+            "evasion": 10,
+            "stress_marked": 0,
+            "stress_max": 3,
+            "attack_name": "",
+            "attack_range": "Melee",
+            "damage_die": "d6",
+            "experiences": [],
+        },
+        "short_rests_since_long": 0,
+        "background_md": "",
+        "connections_md": "",
+        "biography_md": "",
+    }
+
+    # Auto-seed permanent Identity & Feature cards (Ancestry, Community, Subclass, optional Transformation)
+    wanted_specs: list[tuple[str, str]] = [
+        ("subclass", resolved_sub),
+        ("ancestry", char_data["ancestry"]),
+        ("community", char_data["community"]),
+    ]
+    if char_data["mixed_ancestry"]:
+        wanted_specs.append(("ancestry", char_data["mixed_ancestry"]))
+    if char_data["transformation"]:
+        wanted_specs.append(("transformation", char_data["transformation"]))
+
+    wanted_titles = [t for _, t in wanted_specs if t]
+    starter_cards: list[dict] = []
+    if wanted_titles:
+        rows = (
+            await session.execute(
+                select(GlobalCard)
+                .where(
+                    GlobalCard.source == SheetStyle.DAGGERHEART.value,
+                    GlobalCard.title.in_(wanted_titles),
+                )
+                .where(
+                    or_(
+                        GlobalCard.owner_id.is_(None),
+                        GlobalCard.owner_id == owner.id,
+                        GlobalCard.is_public.is_(True),
+                    )
+                )
+            )
+        ).scalars().all()
+        by_key = {(r.card_type, r.title.lower()): r for r in rows}
+        for idx, (ctype, title) in enumerate(wanted_specs):
+            row = by_key.get((ctype, title.lower()))
+            if row is not None:
+                starter_cards.append(
+                    {
+                        "source_card_id": row.id,
+                        "card_type": row.card_type,
+                        "subtype": row.subtype,
+                        "category": row.category,
+                        "title": row.title,
+                        "level": row.level,
+                        "cost": row.cost,
+                        "tags": list(row.tags or []),
+                        "meta": dict(row.meta or {}),
+                        "body_md": row.body_md,
+                        "zone": "active",
+                        "is_custom": False,
+                        "sort_order": idx,
+                    }
+                )
+
+    return char_data, starter_cards
+
+
 def normalize_attr_alias(attr: str | None) -> str:
     """Normalize an attribute name or alias (e.g. ``'Vigor'`` -> ``'VIG'``)."""
     return _ATTR_ALIAS.get((attr or "").strip().lower(), (attr or "").strip().upper())

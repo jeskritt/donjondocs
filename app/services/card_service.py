@@ -437,7 +437,15 @@ async def add_card_from_catalog(
     cfg = card_system_for(char.style)
     tspec = cfg.type_spec(gcard.card_type) if cfg else None
     resolved_zone = zone or (tspec.default_zone if tspec else "deck")
-    await _enforce_zone_cap(session, character_id, char.style, resolved_zone)
+    try:
+        await _enforce_zone_cap(session, character_id, char.style, resolved_zone)
+    except CardServiceError:
+        # When caller didn't explicitly force a capped zone (e.g. Daggerheart Loadout=5),
+        # automatically overflow new Domain Cards into the Vault rather than failing.
+        if zone is None and cfg and cfg.zone_spec("vault") is not None:
+            resolved_zone = "vault"
+        else:
+            raise
 
     uses_max = 1 if (gcard.card_type == "treasure" and gcard.subtype.lower() == "consumable") else None
     row = CharacterCard(
@@ -565,6 +573,24 @@ async def update_character_card(
     await session.commit()
     await session.refresh(card)
     return card
+
+
+async def swap_character_card_zones(
+    session: AsyncSession,
+    card_a_id: str,
+    card_b_id: str,
+    current_user: UserContext,
+) -> tuple[CharacterCard, CharacterCard]:
+    """Atomically swap the `zone` of two cards on the same character (e.g. Daggerheart Vault <-> Loadout)."""
+    card_a, _char_a = await _get_owned_character_card(session, card_a_id, current_user)
+    card_b, _char_b = await _get_owned_character_card(session, card_b_id, current_user)
+    if card_a.character_id != card_b.character_id:
+        raise CardServiceError("Cannot swap cards from different characters.", status_code=400)
+    card_a.zone, card_b.zone = card_b.zone, card_a.zone
+    await session.commit()
+    await session.refresh(card_a)
+    await session.refresh(card_b)
+    return card_a, card_b
 
 
 async def delete_character_card(

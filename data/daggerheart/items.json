@@ -1,0 +1,1926 @@
+{
+  "style": "Daggerheart",
+  "kind": "items",
+  "items": [
+    {
+      "name": "Premium Bedroll",
+      "type": "Item",
+      "description": "During downtime, you automatically clear a Stress.",
+      "value": "Roll 01",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Piper Whistle",
+      "type": "Item",
+      "description": "This handcrafted whistle has a distinctive sound. When you blow this whistle, its piercing tone can be heard within a 1-mile radius.",
+      "value": "Roll 02",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Charging Quiver",
+      "type": "Item",
+      "description": "When you succeed on an attack with an arrow stored in this quiver, gain a bonus to the damage roll equal to your current tier.",
+      "value": "Roll 03",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Alistair’s Torch",
+      "type": "Item",
+      "description": "You can light this magic torch at will. The flame’s light fills a much larger space than it should, enough to illuminate a cave bright as day.",
+      "value": "Roll 04",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Speaking Orbs",
+      "type": "Item",
+      "description": "This pair of orbs allows any creatures holding them to communicate with each other across any distance.",
+      "value": "Roll 05",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Manacles",
+      "type": "Item",
+      "description": "This pair of locking cuffs comes with a key.",
+      "value": "Roll 06",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Arcane Cloak",
+      "type": "Item",
+      "description": "A creature with a Spellcast trait wearing this cloak can adjust its color, texture, and size at will.",
+      "value": "Roll 07",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Woven Net",
+      "type": "Item",
+      "description": "You can make a Finesse Roll using this net to trap a small creature. A trapped target can break free with a successful Attack Roll (16).",
+      "value": "Roll 08",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Fire Jar",
+      "type": "Item",
+      "description": "You can pour out the strange liquid contents of this jar to instantly produce fire. The contents regenerate when you take a long rest.",
+      "value": "Roll 09",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Suspended Rod",
+      "type": "Item",
+      "description": "This flat rod is inscribed with runes. When you activate the rod, it is immediately suspended in place. Until the rod is deactivated, it can’t move, doesn’t abide by the rules of gravity, and remains in place.",
+      "value": "Roll 10",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Glamour Stone",
+      "type": "Item",
+      "description": "Activate this pebble-sized stone to memorize the appearance of someone you can see. Spend a Hope to magically recreate this guise on yourself as an illusion.",
+      "value": "Roll 11",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Empty Chest",
+      "type": "Item",
+      "description": "This magical chest appears empty. When you speak a specific trigger word or action and open the chest, you can see the items stored within it.",
+      "value": "Roll 12",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Companion Case",
+      "type": "Item",
+      "description": "This case can fit a small animal companion. While the companion is inside, the animal and case are immune to all damage and harmful effects.",
+      "value": "Roll 13",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Piercing Arrows",
+      "type": "Item",
+      "description": "Three times per rest when you succeed on an attack with one of these arrows, you can add your Proficiency to the damage roll.",
+      "value": "Roll 14",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Valorstone",
+      "type": "Item",
+      "description": "You can attach this stone to armor that doesn’t already have a feature. The armor gains the following feature. Resilient: Before you mark your last Armor Slot, roll a d6. On a result of 6, reduce the severity by one threshold without marking an Armor Slot.",
+      "value": "Roll 15",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Skeleton Key",
+      "type": "Item",
+      "description": "When you use this key to open a locked door, you gain advantage on the Finesse Roll.",
+      "value": "Roll 16",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Arcane Prism",
+      "type": "Item",
+      "description": "Position this prism in a location of your choosing and activate it. All allies within Close range of it gain a +1 bonus to their Spellcast Rolls. While activated, the prism can’t be moved. Once the prism is deactivated, it can’t be activated again until your next long rest.",
+      "value": "Roll 17",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Minor Stamina Potion Recipe",
+      "type": "Item",
+      "description": "As a downtime move, you can use the bone of a creature to craft a Minor Stamina Potion.",
+      "value": "Roll 18",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Minor Health Potion Recipe",
+      "type": "Item",
+      "description": "As a downtime move, you can use a vial of blood to craft a Minor Health Potion.",
+      "value": "Roll 19",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Homing Compasses",
+      "type": "Item",
+      "description": "These two compasses point toward each other no matter how far apart they are.",
+      "value": "Roll 20",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Corrector Sprite",
+      "type": "Item",
+      "description": "This tiny sprite sits in the curve of your ear canal and whispers helpful advice during combat. Once per short rest, you can gain advantage on an attack roll.",
+      "value": "Roll 21",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gecko Gloves",
+      "type": "Item",
+      "description": "You can climb up vertical surfaces and across ceilings.",
+      "value": "Roll 22",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Lorekeeper",
+      "type": "Item",
+      "description": "You can store the name and details of up to three hostile creatures inside this book. You gain a +1 bonus to action rolls against those creatures.",
+      "value": "Roll 23",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Vial of Darksmoke Recipe",
+      "type": "Item",
+      "description": "As a downtime move, you can mark a Stress to craft a Vial of Darksmoke.",
+      "value": "Roll 24",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bloodstone",
+      "type": "Item",
+      "description": "You can attach this stone to a weapon that doesn’t already have a feature. The weapon gains the following feature. Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
+      "value": "Roll 25",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Greatstone",
+      "type": "Item",
+      "description": "You can attach this stone to a weapon that doesn’t already have a feature. The weapon gains the following feature. Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "value": "Roll 26",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Glider",
+      "type": "Item",
+      "description": "While falling, you can mark a Stress to deploy this small parachute and glide safely to the ground.",
+      "value": "Roll 27",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ring of Silence",
+      "type": "Item",
+      "description": "Spend a Hope to activate this ring. Your footsteps are silent until your next rest.",
+      "value": "Roll 28",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Calming Pendant",
+      "type": "Item",
+      "description": "When you would mark your last Stress, roll a d6. On a result of 5 or higher, don’t mark it.",
+      "value": "Roll 29",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dual Flask",
+      "type": "Item",
+      "description": "This flask can hold two different liquids. You can swap between them by flipping a small switch on the flask’s side.",
+      "value": "Roll 30",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bag of Ficklesand",
+      "type": "Item",
+      "description": "You can convince this small bag of sand to be much heavier or lighter with a successful Presence Roll (10). Additionally, on a successful Finesse Roll (10), you can blow a bit of sand into a target’s face to make them temporarily Vulnerable.",
+      "value": "Roll 31",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ring of Resistance",
+      "type": "Item",
+      "description": "Once per long rest, you can activate this ring after a successful attack against you to halve the damage.",
+      "value": "Roll 32",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Phoenix Feather",
+      "type": "Item",
+      "description": "If you have at least one Phoenix Feather on you when you fall unconscious, you gain a +1 bonus to the roll you make to determine whether you gain a scar.",
+      "value": "Roll 33",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Box of Many Goods",
+      "type": "Item",
+      "description": "Once per long rest, you can open this small box and roll a d12. On a result of 1–6, it’s empty. On a result of 7–10, it contains one random common consumable. On a result of 11–12, it contains two random common consumables.",
+      "value": "Roll 34",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Airblade Charm",
+      "type": "Item",
+      "description": "You can attach this charm to a weapon with a Melee range. Three times per rest, you can activate the charm and attack a target within Close range.",
+      "value": "Roll 35",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Portal Seed",
+      "type": "Item",
+      "description": "You can plant this seed in the ground to grow a portal in that spot. The portal is ready to use in 24 hours. You can use this portal to travel to any other location where you planted a portal seed. A portal can be destroyed by dealing any amount of magic damage to it.",
+      "value": "Roll 36",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Paragon’s Chain",
+      "type": "Item",
+      "description": "As a downtime move, you can meditate on an ideal or principle you hold dear and focus your will into this chain. Once per long rest, you can spend a Hope to roll a d20 as your Hope Die for rolls that directly align with that principle.",
+      "value": "Roll 37",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Elusive Amulet",
+      "type": "Item",
+      "description": "Once per long rest, you can activate this amulet to become Hidden until you move. While Hidden in this way, you remain unseen even if an adversary moves to where they would normally see you.",
+      "value": "Roll 38",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hopekeeper Locket",
+      "type": "Item",
+      "description": "During a long rest, if you have 6 Hope, you can spend a Hope to imbue this locket with your bountiful resolve. When you have 0 Hope, you can use the locket to immediately gain a Hope. The locket must be re-imbued before it can be used this way again.",
+      "value": "Roll 39",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Infinite Bag",
+      "type": "Item",
+      "description": "When you store items in this bag, they are kept in a pocket dimension that never runs out of space. You can retrieve an item at any time.",
+      "value": "Roll 40",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Stride Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Agility. You can only carry one relic.",
+      "value": "Roll 41",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bolster Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Strength. You can only carry one relic.",
+      "value": "Roll 42",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Control Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Finesse. You can only carry one relic.",
+      "value": "Roll 43",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Attune Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Instinct. You can only carry one relic.",
+      "value": "Roll 44",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Charm Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Presence. You can only carry one relic.",
+      "value": "Roll 45",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Enlighten Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Knowledge. You can only carry one relic.",
+      "value": "Roll 46",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Honing Relic",
+      "type": "Item",
+      "description": "You gain a +1 bonus to an Experience of your choice. You can only carry one relic.",
+      "value": "Roll 47",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Flickerfly Pendant",
+      "type": "Item",
+      "description": "While you carry this pendant, your weapons with a Melee range that deal physical damage have a gossamer sheen and can attack targets within Very Close range.",
+      "value": "Roll 48",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Lakestrider Boots",
+      "type": "Item",
+      "description": "You can walk on the surface of water as if it were soft ground.",
+      "value": "Roll 49",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Clay Companion",
+      "type": "Item",
+      "description": "When you sculpt this ball of clay into a clay animal companion, it behaves as that animal. For example, a clay spider can spin clay webs, while a clay bird can fly. The clay companion retains memory and identity across different shapes, but they can adopt new mannerisms with each form.",
+      "value": "Roll 50",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mythic Dust Recipe",
+      "type": "Item",
+      "description": "As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust.",
+      "value": "Roll 51",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Shard of Memory",
+      "type": "Item",
+      "description": "Once per long rest, you can spend 2 Hope to recall a domain card from your vault instead of paying its Recall Cost.",
+      "value": "Roll 52",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Alacrity",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon.",
+      "value": "Roll 53",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Might",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon.",
+      "value": "Roll 54",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Precision",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon.",
+      "value": "Roll 55",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Insight",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon.",
+      "value": "Roll 56",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Audacity",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon.",
+      "value": "Roll 57",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gem of Sagacity",
+      "type": "Item",
+      "description": "You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon.",
+      "value": "Roll 58",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ring of Unbreakable Resolve",
+      "type": "Item",
+      "description": "Once per session, when the GM spends a Fear, you can spend 4 Hope to cancel the effects of that spent Fear.",
+      "value": "Roll 59",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Belt of Unity",
+      "type": "Item",
+      "description": "Once per session, you can spend 5 Hope to lead a Tag Team Roll with three PCs instead of two.",
+      "value": "Roll 60",
+      "is_consumable": false,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Stride Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Agility Roll.",
+      "value": "Roll 01",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bolster Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Strength Roll.",
+      "value": "Roll 02",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Control Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Finesse Roll.",
+      "value": "Roll 03",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Attune Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Instinct Roll.",
+      "value": "Roll 04",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Charm Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Presence Roll.",
+      "value": "Roll 05",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Enlighten Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your next Knowledge Roll.",
+      "value": "Roll 06",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Minor Health Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4 HP.",
+      "value": "Roll 07",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Minor Stamina Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4 Stress.",
+      "value": "Roll 08",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Grindletooth Venom",
+      "type": "Consumable",
+      "description": "You can apply this venom to a weapon that deals physical damage to add a d6 to your next damage roll with that weapon.",
+      "value": "Roll 09",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Varik Leaves",
+      "type": "Consumable",
+      "description": "You can eat these paired leaves to immediately gain 2 Hope.",
+      "value": "Roll 10",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Vial of Moondrip",
+      "type": "Consumable",
+      "description": "When you drink the contents of this vial, you can see in total darkness until your next rest.",
+      "value": "Roll 11",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Unstable Arcane Shard",
+      "type": "Consumable",
+      "description": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 1d20 magic damage.",
+      "value": "Roll 12",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Potion of Stability",
+      "type": "Consumable",
+      "description": "You can drink this potion to choose one additional downtime move.",
+      "value": "Roll 13",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Grindletooth Venom",
+      "type": "Consumable",
+      "description": "You can apply this venom to a weapon that deals physical damage to add a d8 to your next damage roll with that weapon.",
+      "value": "Roll 14",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Morphing Clay",
+      "type": "Consumable",
+      "description": "You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest.",
+      "value": "Roll 15",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Vial of Darksmoke",
+      "type": "Consumable",
+      "description": "When an adversary attacks you, use this vial and roll a number of d6s equal to your Agility. Add the highest result to your Evasion against the attack.",
+      "value": "Roll 16",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Jumping Root",
+      "type": "Consumable",
+      "description": "Eat this root to leap up to Far range once without needing to roll.",
+      "value": "Roll 17",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Snap Powder",
+      "type": "Consumable",
+      "description": "Mark a Stress and clear a HP.",
+      "value": "Roll 18",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Health Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4+1 HP.",
+      "value": "Roll 19",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Stamina Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4+1 Stress.",
+      "value": "Roll 20",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Armor Stitcher",
+      "type": "Consumable",
+      "description": "You can use this stitcher to spend any number of Hope and clear that many Armor Slots.",
+      "value": "Roll 21",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gill Salve",
+      "type": "Consumable",
+      "description": "You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.",
+      "value": "Roll 22",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Replication Parchment",
+      "type": "Consumable",
+      "description": "By touching this piece of parchment to another, you can perfectly copy the second parchment’s contents. Once used, this parchment becomes mundane paper.",
+      "value": "Roll 23",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Arcane Shard",
+      "type": "Consumable",
+      "description": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 2d20 magic damage.",
+      "value": "Roll 24",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Stride Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Agility until your next rest.",
+      "value": "Roll 25",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Bolster Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Strength until your next rest.",
+      "value": "Roll 26",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Control Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Finesse until your next rest.",
+      "value": "Roll 27",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Attune Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Instinct until your next rest.",
+      "value": "Roll 28",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Charm Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Presence until your next rest.",
+      "value": "Roll 29",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Enlighten Potion",
+      "type": "Consumable",
+      "description": "You gain a +1 bonus to your Knowledge until your next rest.",
+      "value": "Roll 30",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Blood of the Yorgi",
+      "type": "Consumable",
+      "description": "You can drink this blood to disappear from where you are and immediately reappear at a point you can see within Very Far range.",
+      "value": "Roll 31",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Homet’s Secret Potion",
+      "type": "Consumable",
+      "description": "After drinking this potion, the next successful attack you make critically succeeds.",
+      "value": "Roll 32",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Redthorn Saliva",
+      "type": "Consumable",
+      "description": "You can apply this saliva to a weapon that deals physical damage to add a d12 to your next damage roll with that weapon.",
+      "value": "Roll 33",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Channelstone",
+      "type": "Consumable",
+      "description": "You can use this stone to take a spell or grimoire from your vault, use it once, and return it to your vault.",
+      "value": "Roll 34",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mythic Dust",
+      "type": "Consumable",
+      "description": "You can apply this dust to a weapon that deals magic damage to add a d12 to your next damage roll with that weapon.",
+      "value": "Roll 35",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Acidpaste",
+      "type": "Consumable",
+      "description": "This paste eats away walls and other surfaces in bright flashes.",
+      "value": "Roll 36",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hopehold Flare",
+      "type": "Consumable",
+      "description": "When you use this flare, allies within Close range roll a d6 when they spend a Hope. On a result of 6, they gain the effect of that Hope without spending it. The flare lasts until the end of the scene.",
+      "value": "Roll 37",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Arcane Shard",
+      "type": "Consumable",
+      "description": "You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 4d20 magic damage.",
+      "value": "Roll 38",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Featherbone",
+      "type": "Consumable",
+      "description": "You can use this bone to control your falling speed for a number of minutes equal to your level.",
+      "value": "Roll 39",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Circle of the Void",
+      "type": "Consumable",
+      "description": "Mark a Stress to create a void that extends up to Far range. No magic can be cast inside the void, and creatures within the void are immune to magic damage.",
+      "value": "Roll 40",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sun Tree Sap",
+      "type": "Consumable",
+      "description": "Consume this sap to roll a d6. On a result of 5–6, clear 2 HP. On a result of 2–4, clear 3 Stress. On a result of 1, see through the veil of death and return changed, gaining one scar.",
+      "value": "Roll 41",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dripfang Poison",
+      "type": "Consumable",
+      "description": "A creature who consumes this poison takes 8d10 direct magic damage.",
+      "value": "Roll 42",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Health Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4+2 HP.",
+      "value": "Roll 43",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Major Stamina Potion",
+      "type": "Consumable",
+      "description": "Clear 1d4+2 Stress.",
+      "value": "Roll 44",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ogre Musk",
+      "type": "Consumable",
+      "description": "You can use this musk to prevent anyone from tracking you by mundane or magical means until your next rest.",
+      "value": "Roll 45",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Wingsprout",
+      "type": "Consumable",
+      "description": "You gain magic wings that allow you to fly for a number of minutes equal to your level.",
+      "value": "Roll 46",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Jar of Lost Voices",
+      "type": "Consumable",
+      "description": "You can open this jar to release a deafening echo of voices for a number of minutes equal to your Instinct. Creatures within Far range unprepared for the sound take 6d8 magic damage.",
+      "value": "Roll 47",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dragonbloom Tea",
+      "type": "Consumable",
+      "description": "You can drink this tea to unleash a fiery breath attack. Make an Instinct Roll against all adversaries in front of you within Close range. Targets you succeed against take d20 physical damage using your Proficiency.",
+      "value": "Roll 48",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bridge Seed",
+      "type": "Consumable",
+      "description": "Thick vines grow from your location to a point of your choice within Far range, allowing you to climb up or across them. The vines dissipate on your next short rest.",
+      "value": "Roll 49",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sleeping Sap",
+      "type": "Consumable",
+      "description": "You can drink this potion to fall asleep for a full night’s rest. You clear all Stress upon waking.",
+      "value": "Roll 50",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Feast of Xuria",
+      "type": "Consumable",
+      "description": "You can eat this meal to clear all HP and Stress and gain 1d4 Hope.",
+      "value": "Roll 51",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bonding Honey",
+      "type": "Consumable",
+      "description": "This honey can be used to glue two objects together permanently.",
+      "value": "Roll 52",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Shrinking Potion",
+      "type": "Consumable",
+      "description": "You can drink this potion to halve your size until you choose to drop this form or your next rest. While in this form, you have a +2 bonus to Agility and a −1 penalty to your Proficiency.",
+      "value": "Roll 53",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Growing Potion",
+      "type": "Consumable",
+      "description": "You can drink this potion to double your size until you choose to drop this form or your next rest. While in this form, you have a +2 bonus to Strength and a +1 bonus to your Proficiency.",
+      "value": "Roll 54",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Knowledge Stone",
+      "type": "Consumable",
+      "description": "If you die while holding this stone, an ally can take a card from your loadout to place in their loadout or vault. After they take this knowledge, the stone crumbles.",
+      "value": "Roll 55",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sweet Moss",
+      "type": "Consumable",
+      "description": "You can consume this moss during a rest to clear 1d10 HP or 1d10 Stress.",
+      "value": "Roll 56",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Blinding Orb",
+      "type": "Consumable",
+      "description": "You can activate this orb to create a flash of bright light. All targets within Close range become Vulnerable until they mark HP.",
+      "value": "Roll 57",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Death Tea",
+      "type": "Consumable",
+      "description": "After you drink this tea, you instantly kill your target when you critically succeed on an attack. If you don’t critically succeed on an attack before your next long rest, you die.",
+      "value": "Roll 58",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mirror of Marigold",
+      "type": "Consumable",
+      "description": "When you take damage, you can spend a Hope to negate that damage, after which the mirror shatters.",
+      "value": "Roll 59",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Stardrop",
+      "type": "Consumable",
+      "description": "You can use this stardrop to summon a hailstorm of comets that deals 8d20 physical damage to all targets within Very Far range.",
+      "value": "Roll 60",
+      "is_consumable": true,
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Caltrops",
+      "type": "Item",
+      "description": "You can spread these caltrops in a Very Close area around you. A creature hastening through that area must mark a Stress.",
+      "value": "Roll 1",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Grapnel",
+      "type": "Item",
+      "description": "You gain advantage on action rolls to climb sheer surfaces.",
+      "value": "Roll 2",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Ball Bearings",
+      "type": "Item",
+      "description": "This pouch contains perfectly smooth metal spheres.",
+      "value": "Roll 3",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Box of Dragon Dust",
+      "type": "Item",
+      "description": "This snuffbox is filled with combustible powder.",
+      "value": "Roll 4",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Nighthawker’s Ring",
+      "type": "Item",
+      "description": "Spend a Hope to activate the gemstone in this ring until the end of the scene. While active, the gemstone changes color to indicate the wearer’s proximity to hidden treasure: warm colors for near, cool colors for far.",
+      "value": "Roll 5",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Elven Spyglass",
+      "type": "Item",
+      "description": "You can use this spyglass to magnify your vision a hundredfold.",
+      "value": "Roll 6",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gourmet Granules",
+      "type": "Item",
+      "description": "This savory powder makes any food it’s sprinkled on delicious and healthy, no matter how bland or rotten it is.",
+      "value": "Roll 7",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Collapsible Pole",
+      "type": "Item",
+      "description": "You can break down this 18-foot pole into six interlinked 3-foot segments.",
+      "value": "Roll 8",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Blackwing Quill",
+      "type": "Item",
+      "description": "This writing quill never runs out of ink or needs to be sharpened.",
+      "value": "Roll 9",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Silee’s Folding Knife",
+      "type": "Item",
+      "description": "This 3-inch blade has an edge that easily cuts through anything except the handle it’s stored in.",
+      "value": "Roll 10",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Windup Toy",
+      "type": "Item",
+      "description": "This small mechanical device is shaped like a strixwolf pup and can be programmed to perform simple tricks.",
+      "value": "Roll 11",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Loaded Dice",
+      "type": "Item",
+      "description": "You can choose what result this set of weighted dice rolls with a successful Finesse Roll (14). If you roll with Fear, anyone watching knows the dice are loaded.",
+      "value": "Roll 12",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Hollowbark Horn",
+      "type": "Item",
+      "description": "You can blow this horn to summon a small woodland creature to perform a simple task.",
+      "value": "Roll 13",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Self-Tying Rope",
+      "type": "Item",
+      "description": "You can command this rope to tie or untie itself.",
+      "value": "Roll 14",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Thief’s Compass",
+      "type": "Item",
+      "description": "This compass points the way toward the nearest exit while indoors and the closest entrance while outdoors.",
+      "value": "Roll 15",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Traveler’s Bell",
+      "type": "Item",
+      "description": "Once per long rest, you can ring this bell to magically open the shortest safe path through rough terrain for 1 hour.",
+      "value": "Roll 16",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Mandragorian Torch",
+      "type": "Item",
+      "description": "This torch gives off light only the bearer can see.",
+      "value": "Roll 17",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Boots of Supple Mystique",
+      "type": "Item",
+      "description": "While wearing these boots, you don’t leave tracks or footprints.",
+      "value": "Roll 18",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Zephyr’s Jar",
+      "type": "Item",
+      "description": "You can open this empty jar during inclement weather to capture the storm and leave behind clear skies. The storm remains inside until unleashed by reopening the jar.",
+      "value": "Roll 19",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Returning Ring",
+      "type": "Item",
+      "description": "When you throw your primary weapon while wearing this ring, the weapon appears in your hand immediately after the attack.",
+      "value": "Roll 20",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Kingfisher’s Net",
+      "type": "Item",
+      "description": "Once per long rest, you can use this net to scoop one live fish out of any amount of water, no matter how unlikely it is for that water to have fish in it.",
+      "value": "Roll 21",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Titan’s Girdle",
+      "type": "Item",
+      "description": "Once per scene, you can activate this girdle to gain a +1 bonus to your Proficiency for your next attack.",
+      "value": "Roll 22",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Iron Veil",
+      "type": "Item",
+      "description": "This chain-link head covering renders the wearer invisible to fey creatures.",
+      "value": "Roll 23",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Furball Bag",
+      "type": "Item",
+      "description": "Once per rest, you can produce 2d20 harmless, cat-sized fur creatures of indeterminate origin and species from this bag.",
+      "value": "Roll 24",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Whisperstep Anklet",
+      "type": "Item",
+      "description": "This anklet makes your steps silent as long as you don’t move faster than walking speed.",
+      "value": "Roll 25",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Enchanter’s Loupe",
+      "type": "Item",
+      "description": "You can use this loupe to see through illusions and enchantments.",
+      "value": "Roll 26",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Escher’s Mirrorball",
+      "type": "Item",
+      "description": "Once per long rest, you can command this fist-sized silver orb to capture an omnidirectional image of its surroundings on its surface. This image lasts until your next long rest.",
+      "value": "Roll 27",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cheater’s Coin",
+      "type": "Item",
+      "description": "When you flip this coin, you can spend a Hope to determine which side it lands on.",
+      "value": "Roll 28",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gravewarden’s Bell",
+      "type": "Item",
+      "description": "This bell rings when a ghost or undead creature moves within Far range of it.",
+      "value": "Roll 29",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Reliquary of the Sightless Saint",
+      "type": "Item",
+      "description": "You gain a +1 bonus to your Hope Die when you make the Risk It All death move.",
+      "value": "Roll 30",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Map of Revelation",
+      "type": "Item",
+      "description": "You can attune this map to one creature at a time. The map always shows the attuned creature’s location.",
+      "value": "Roll 31",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Dagginae’s Obsidian Slate",
+      "type": "Item",
+      "description": "This wafer-thin sheet of volcanic glass is used by archivists to keep notes. Any information etched onto its surface disappears but can be recalled via a command you set.",
+      "value": "Roll 32",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gadiman’s Backpack",
+      "type": "Item",
+      "description": "Once per rest, you can spend a Hope to conjure a mundane item up to a cubic foot in size inside this satchel.",
+      "value": "Roll 33",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Eclipse Coin",
+      "type": "Item",
+      "description": "Once per rest, flip a coin. On heads, you gain a +1 bonus to attack rolls until your next successful attack. On tails, you gain +1 to your Evasion until an attack fails against you.",
+      "value": "Roll 34",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Sorcerer’s Hat",
+      "type": "Item",
+      "description": "This conical blue hat is covered in silver stars. Once per rest, you can cast a spell from your vault with a Recall Cost equal to or less than your tier. This doesn’t work for permanently vaulted cards.",
+      "value": "Roll 35",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Ghoulskin Gloves",
+      "type": "Item",
+      "description": "When you attack with a physical weapon while wearing these gloves, the damage is considered both physical and magic.",
+      "value": "Roll 36",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gloves of Alacrity",
+      "type": "Item",
+      "description": "When you would mark a Stress to reload a weapon, you don’t mark it.",
+      "value": "Roll 37",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Insomniac’s Periapt",
+      "type": "Item",
+      "description": "When you take a rest without clearing Hit Points or Stress, you gain a +2 bonus to attack and damage rolls until your next rest.",
+      "value": "Roll 38",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Wildrider’s Saddle",
+      "type": "Item",
+      "description": "This saddle grants any animal it’s strapped onto the ability to understand their rider’s commands.",
+      "value": "Roll 39",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Soul-Twin Circlets",
+      "type": "Item",
+      "description": "Two creatures can wear this pair of circlets. You can spend a Hope to switch places with whoever is wearing the other circlet.",
+      "value": "Roll 40",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Namer’s Oracle",
+      "type": "Item",
+      "description": "Once per session, you can roll this set of runic dice to reveal the full name of the last person you touched.",
+      "value": "Roll 41",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Crucible Frames",
+      "type": "Item",
+      "description": "These eyeglasses reveal weak points in objects and creatures. Three times per rest, you can spend a Hope to gain advantage on an attack roll.",
+      "value": "Roll 42",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Two-Faced Aegis Brooch",
+      "type": "Item",
+      "description": "Once per rest, flip a coin. On heads, you become immune to the next physical damage you take. On tails, you become immune to the next magic damage you take.",
+      "value": "Roll 43",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Knockback Bracelets",
+      "type": "Item",
+      "description": "On a successful weapon attack, you can knock your target back up to Close range from their location.",
+      "value": "Roll 44",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Force Disc",
+      "type": "Item",
+      "description": "This shimmering two-dimensional disc of magical force has a 4-foot diameter and is magically tethered to a pebble. The disc always floats 3 feet north of, and at the same elevation as, the pebble. The pebble has a mass equal to one-hundredth of the total mass carried by the disc.",
+      "value": "Roll 45",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Molepaw Mittens",
+      "type": "Item",
+      "description": "Spend a Hope to swim through earth as if it were water for the next 10 minutes.",
+      "value": "Roll 46",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Timekeeper’s Pendant",
+      "type": "Item",
+      "description": "You can choose an additional downtime move each rest.",
+      "value": "Roll 47",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Iron Dagger Pendant",
+      "type": "Item",
+      "description": "Once per long rest, you can spend a Hope to tell the pendant a creature’s name. The pendant gently pulls you toward that creature’s current location until your next long rest.",
+      "value": "Roll 48",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Collar of Ascendancy",
+      "type": "Item",
+      "description": "An animal who wears this collar gains the ability to speak and understand common speech.",
+      "value": "Roll 49",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Temporal Sanctuary",
+      "type": "Item",
+      "description": "A PC who takes a rest in the temporal sanctuary can choose an additional downtime move.",
+      "value": "Roll 50",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Hero’s Helm",
+      "type": "Item",
+      "description": "When you critically succeed on an attack, all allies within Close range gain a Hope.",
+      "value": "Roll 51",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rings of Friendship",
+      "type": "Item",
+      "description": "Two creatures can wear this pair of rings shaped like coiled snakes. You can spend the Hope of whoever is wearing the other ring (with their permission) as if it were your own.",
+      "value": "Roll 52",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rings of Camaraderie",
+      "type": "Item",
+      "description": "Two creatures can wear this pair of wooden rings. You can mark the Stress of whoever is wearing the other ring (with their permission) as if it were your own.",
+      "value": "Roll 53",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rings of Alliance",
+      "type": "Item",
+      "description": "Two creatures can wear this pair of rose gold rings. Once per session, you can initiate a Tag Team Roll with whoever is wearing the other ring without spending Hope or counting against your session limit for Tag Team Rolls.",
+      "value": "Roll 54",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Phobophage’s Circlet",
+      "type": "Item",
+      "description": "When the GM spends a Fear, roll a d4. Once per scene on a result of 4, you clear a Stress.",
+      "value": "Roll 55",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Quillshawl",
+      "type": "Item",
+      "description": "If an adversary attacks you within Melee range, they must succeed on a Reaction Roll (12) or mark a Hit Point.",
+      "value": "Roll 56",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Warp Pendant",
+      "type": "Item",
+      "description": "Once per rest, mark a Stress to teleport to a location you can clearly see.",
+      "value": "Roll 57",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Portal Frames",
+      "type": "Item",
+      "description": "This pair of small ornate frames, one red and one blue, are connected. Anything that passes into one exits from the other.",
+      "value": "Roll 58",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Communion Relic",
+      "type": "Item",
+      "description": "Once per rest, you can spend a Hope to use an ally’s Experience as if it were your own. You can carry only one relic.",
+      "value": "Roll 59",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Augur’s Relic",
+      "type": "Item",
+      "description": "Once per long rest, you can activate your Hope feature without spending Hope. You can carry only one relic.",
+      "value": "Roll 60",
+      "is_consumable": false,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Warding Candle",
+      "type": "Consumable",
+      "description": "You can light this candle to fill an area within Close range with a halo of light. A creature outside the halo can’t enter it if they have ill intent toward a creature within it. The candle burns for an hour.",
+      "value": "Roll 1",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Iridian Dust",
+      "type": "Consumable",
+      "description": "This multicolored powder sticks to everything and prevents creatures covered in it from becoming Hidden.",
+      "value": "Roll 2",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Verglasian Seed",
+      "type": "Consumable",
+      "description": "You can use this ice shard to instantly freeze an area of water up to Close range.",
+      "value": "Roll 3",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cupbearer’s Bezoar",
+      "type": "Consumable",
+      "description": "You can swallow this bezoar to become immune to poisons until your next long rest.",
+      "value": "Roll 4",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Mossmantle Potion",
+      "type": "Consumable",
+      "description": "You can drink this tea to perfectly blend into natural environments until your next rest.",
+      "value": "Roll 5",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Lyrebird Lozenge",
+      "type": "Consumable",
+      "description": "You can dissolve this lozenge in your mouth to perfectly mimic any voice you’ve heard until the end of the scene.",
+      "value": "Roll 6",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Vial of Featherfall",
+      "type": "Consumable",
+      "description": "You can drink this potion to ignore damage from falling for the next 10 minutes.",
+      "value": "Roll 7",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Chimeric Saliva",
+      "type": "Consumable",
+      "description": "You can apply this saliva to a weapon that deals physical damage to change its damage type to magic until your next rest.",
+      "value": "Roll 8",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Packet of Space Dust",
+      "type": "Consumable",
+      "description": "This dust causes anything it covers to become lighter than air. One packet contains enough dust to cover the contents of a picnic basket, and the effects last for an hour.",
+      "value": "Roll 9",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Pipeweed",
+      "type": "Consumable",
+      "description": "When you choose the Clear Stress downtime move during a short rest, you can smoke this non- intoxicating leaf to clear an additional Stress. Any other PCs who chose the Clear Stress downtime move also gain this benefit.",
+      "value": "Roll 10",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Deathseer’s Powder",
+      "type": "Consumable",
+      "description": "You can sprinkle this powder over a recently deceased corpse to conjure a spectral reprise of their final minute of life.",
+      "value": "Roll 11",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Slayer’s Salt",
+      "type": "Consumable",
+      "description": "You can spread this salt in a line along windowsills or thresholds to create a magical barrier that undead creatures can’t cross until the line is broken.",
+      "value": "Roll 12",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Yakamel Milk",
+      "type": "Consumable",
+      "description": "After consuming this milk, the next time you clear 1 or more Hit Points, you clear an additional Hit Point.",
+      "value": "Roll 13",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Glowmoss Mushroom",
+      "type": "Consumable",
+      "description": "You can break this mushroom into pieces, causing it to glow bright blue until your next long rest.",
+      "value": "Roll 14",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Red Ooze Oil",
+      "type": "Consumable",
+      "description": "You can coat your weapon in this oil. The next successful attack you make with this weapon deals an extra 1d8 magic damage and temporarily Ignites the target. While Ignited, the target takes 1d4 magic damage when they take the spotlight.",
+      "value": "Roll 15",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Instant Camp",
+      "type": "Consumable",
+      "description": "You can unfold this small mechanical box into a camping tent large enough to safely house six people. The tent collapses at the end of your next long rest.",
+      "value": "Roll 16",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Bundle of Spiderlegs",
+      "type": "Consumable",
+      "description": "You can eat these spiderlegs to walk on walls until your next rest.",
+      "value": "Roll 17",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Ciscan Fog Bottle",
+      "type": "Consumable",
+      "description": "You can break this jar to fill the area within Close range with magical mist. A creature who enters the mist clears a Stress and becomes Hidden.",
+      "value": "Roll 18",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Snapthorn Seed",
+      "type": "Consumable",
+      "description": "You can throw this seed at a point you can see. It explodes into a tangle of binding vines that temporarily Restrains all creatures within Close range of that point.",
+      "value": "Roll 19",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Sprite Bottle",
+      "type": "Consumable",
+      "description": "When you mark your last Hit Point, this bottle shatters to release the Sprite inside. The Sprite clears all your Hit Points before fading from the Mortal Realm.",
+      "value": "Roll 20",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gravity Bomb",
+      "type": "Consumable",
+      "description": "You can throw this peach-sized mechanical orb at a point within Far range. It implodes and pulls all creatures and objects within Close range of that point into Melee range with it.",
+      "value": "Roll 21",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gossip Flower",
+      "type": "Consumable",
+      "description": "You can plant this seed in soil. It instantly grows into a small flower that records everything it hears for up to one week. When plucked, the flower recites what it recorded in real time, then withers.",
+      "value": "Roll 22",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Displacement Token",
+      "type": "Consumable",
+      "description": "You can swallow this token to conjure two illusions of yourself that you can control. Each illusion lasts until it takes damage or until your next rest.",
+      "value": "Roll 23",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Night Hag’s Dust",
+      "type": "Consumable",
+      "description": "You can blow this dust in an adversary’s face to prevent them from clearing Stress until your next long rest.",
+      "value": "Roll 24",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Self-Sewing Thread",
+      "type": "Consumable",
+      "description": "You can use this thread to clear either a Hit Point or 2 Armor Slots.",
+      "value": "Roll 25",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Stonemason’s Fortune",
+      "type": "Consumable",
+      "description": "When you throw this gray brick on the ground, it immediately grows into a 6-foot-tall, 10-foot-wide, and 2-foot-deep wall of solid stone.",
+      "value": "Roll 26",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Mnemonic Potion",
+      "type": "Consumable",
+      "description": "You can drink this potion to Utilize an Experience without spending a Hope.",
+      "value": "Roll 27",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Salamander Salve",
+      "type": "Consumable",
+      "description": "You can apply this salve to your skin to make yourself immune to heat until your next rest.",
+      "value": "Roll 28",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Green Ooze Oil",
+      "type": "Consumable",
+      "description": "You can coat your weapon in this oil. The next successful attack you make with this weapon deals an extra 1d8 magic damage and temporarily Corrodes the target. While Corroded, the target gains a −2 penalty to their damage thresholds.",
+      "value": "Roll 29",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Sunlight Orb",
+      "type": "Consumable",
+      "description": "You can shatter this orb to make the area within Very Far range appear as though it’s sunlit daytime for the next 24 hours.",
+      "value": "Roll 30",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Moonlight Orb",
+      "type": "Consumable",
+      "description": "You can shatter this orb to make the area within Very Far range appear as though it’s moonlit nighttime for the next 24 hours.",
+      "value": "Roll 31",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Midas Flask",
+      "type": "Consumable",
+      "description": "You can pour this small flask of alchemical liquid over a mundane item to instantly transmute it into a handful of gold.",
+      "value": "Roll 32",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Staff of Reversal",
+      "type": "Consumable",
+      "description": "You can break this staff against the ground to reverse one magical transformation or effect within Far range.",
+      "value": "Roll 33",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Berserker’s Brew",
+      "type": "Consumable",
+      "description": "When you drink this dram of liquid, you gain a bonus to your Strength and a penalty to your Finesse and Knowledge equal to your Instinct (minimum 1). This effect lasts until you make a death move or until your next rest.",
+      "value": "Roll 34",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Emberite Shard",
+      "type": "Consumable",
+      "description": "Choose a point within Far range. All targets within Close range of that point must succeed on a Reaction Roll (16) or take 3d6 magic damage and become temporarily Ablaze. While Ablaze, a creature must roll a d4 whenever they make an action roll. On a result of 1, they mark a Hit Point. On a result of 4, they clear the Ablaze condition.",
+      "value": "Roll 35",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Arcticite Shard",
+      "type": "Consumable",
+      "description": "Choose a point within Far range. All targets within Close range of that point must succeed on a Reaction Roll (16) or take 3d6 magic damage and become temporarily Restrained by ice.",
+      "value": "Roll 36",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Fulgurite Shard",
+      "type": "Consumable",
+      "description": "Choose a point within Far range. All targets within Close range of that point must succeed on a Reaction Roll (16) or take 3d6 magic damage and mark 1d4 Stress as lightning crackles through the area.",
+      "value": "Roll 37",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Demiurge’s Draught",
+      "type": "Consumable",
+      "description": "You can drink this draught to gain a +1 bonus to your Proficiency for your next successful attack roll.",
+      "value": "Roll 38",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cockerel Claw Tea",
+      "type": "Consumable",
+      "description": "You can drink this tea to refresh your features as if you had taken a long rest.",
+      "value": "Roll 39",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Potion of Vigilance",
+      "type": "Consumable",
+      "description": "You can drink this potion to gain a +1 bonus to your Evasion until you mark a Hit Point.",
+      "value": "Roll 40",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cacophonous Concoction",
+      "type": "Consumable",
+      "description": "When you drink this potion, anything you say or do in the next hour becomes impossible for a witness to recount. Any attempts they make to communicate what they saw, heard, or otherwise sensed comes out garbled or nonsensical.",
+      "value": "Roll 41",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Nightmare Mead",
+      "type": "Consumable",
+      "description": "You can drink this potion to discover the deepest fear of the next person you make eye contact with. When you do, the GM gains a Fear.",
+      "value": "Roll 42",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Stake of Abjuration",
+      "type": "Consumable",
+      "description": "You can hammer this stake into the ground and make a proclamation. Until your next rest, a creature within Far range of the stake who transgresses that proclamation must mark a Stress. The stake lasts until your next rest, then it shatters.",
+      "value": "Roll 43",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Psychopomp’s Shroud",
+      "type": "Consumable",
+      "description": "You can place this shroud over the corpse of a recently deceased creature. The creature’s spirit enters the shroud and becomes your spectral assistant until the next sunrise, when they pass through the veil of death and take the shroud with them.",
+      "value": "Roll 44",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Phial of Deep Ink",
+      "type": "Consumable",
+      "description": "You can drink this bottle of ink to transform into a cephalopod of roughly your size for the next hour. You gain rubbery skin, soft bones, the ability to breathe underwater, and new limbs until you have eight total.",
+      "value": "Roll 45",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Mesmer’s Tonic",
+      "type": "Consumable",
+      "description": "When you drink this tonic, the only thing you can hear until your next rest are the surface thoughts of creatures within Very Close range.",
+      "value": "Roll 46",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Invisibility Potion",
+      "type": "Consumable",
+      "description": "You are Hidden until you deal damage to another creature or until your next rest.",
+      "value": "Roll 47",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Formoid Serum",
+      "type": "Consumable",
+      "description": "You can drink this potion to become a swarm of 16 million ants until the end of the scene. You keep and have access to all equipment, loot, and features.",
+      "value": "Roll 48",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Steelskin Salve",
+      "type": "Consumable",
+      "description": "You can apply this salve to your skin to gain a bonus to your damage thresholds equal to your tier until the end of the scene.",
+      "value": "Roll 49",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Godling’s Pomelo",
+      "type": "Consumable",
+      "description": "You can eat this citrus fruit to clear all Hit Points and Stress.",
+      "value": "Roll 50",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Snakeskin Spirit",
+      "type": "Consumable",
+      "description": "You can drink this potion to slough off your outer layer of skin and heal a scar.",
+      "value": "Roll 51",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Magic-User’s Malison",
+      "type": "Consumable",
+      "description": "When you release this spellcaster’s trapped soul, you can cast one spell from a card in your vault as if it were in your loadout. This doesn’t work for permanently vaulted cards.",
+      "value": "Roll 52",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Quintessential Severant",
+      "type": "Consumable",
+      "description": "You can use this magic blade to cut one magical or metaphysical bond, such as an enchantment, contract, magical tether, or divine oath. When you do, the blade shatters.",
+      "value": "Roll 53",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Mask of the Echoed Self",
+      "type": "Consumable",
+      "description": "You can wear this mask during your next level up to swap the values of any of your traits. When you do, the mask becomes your permanent face.",
+      "value": "Roll 54",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Necroprancer’s Bell",
+      "type": "Consumable",
+      "description": "You can break this rusted, clapperless bell against the ground to summon a skeletal steed that climbs out of the earth and serves you until the next sunrise.",
+      "value": "Roll 55",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Drakemantle",
+      "type": "Consumable",
+      "description": "You can use this enchanted ancient dragon hide to gain draconic characteristics until the end of the scene, when the hide falls aways in tatters. Until then, you can fly and gain a +5 bonus to your damage thresholds and a +1 bonus to your Proficiency.",
+      "value": "Roll 56",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gambler’s Fallacy",
+      "type": "Consumable",
+      "description": "You can spend any number of handfuls of gold by placing them into this slotted ceramic jar shaped like a pig. When you throw the jar at a point within Far range, it explodes and deals 1d20 magic damage for each handful of gold spent to all creatures within Close range of that point. All gold within the jar is destroyed.",
+      "value": "Roll 57",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Lionheart Tonic",
+      "type": "Consumable",
+      "description": "You can drink this tonic to gain a +1 bonus to your Proficiency until you roll with Fear.",
+      "value": "Roll 58",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Tears of the Undying Hero",
+      "type": "Consumable",
+      "description": "When you drink this potion, death can’t touch you until your next long rest. When you would mark your last Hit Point, instead of making a death move, you make one final action roll before falling into a dreamless slumber until an ally chooses the Tend to Wounds downtime move to clear your Hit Points.",
+      "value": "Roll 59",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Featherstep Potion",
+      "type": "Consumable",
+      "description": "You can drink this potion to sprout small wings from your ankles that give you a bonus to your Evasion equal to your tier until your next rest.",
+      "value": "Roll 60",
+      "is_consumable": true,
+      "reference": "Daggerheart: Hope & Fear"
+    }
+  ]
+}

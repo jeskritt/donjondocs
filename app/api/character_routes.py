@@ -100,6 +100,15 @@ async def rest_endpoint(
             "victories": rec.character_data.get("victories"),
             "heroic_resource_current": rec.character_data.get("heroic_resource_current"),
         }
+    if rec.style == SheetStyle.DAGGERHEART:
+        return {
+            "id": rec.id,
+            "hp_marked": rec.character_data.get("hp_marked"),
+            "stress_marked": rec.character_data.get("stress_marked"),
+            "armor_slots_marked": rec.character_data.get("armor_slots_marked"),
+            "hope_current": rec.character_data.get("hope_current"),
+            "short_rests_since_long": rec.character_data.get("short_rests_since_long"),
+        }
     return {
         "id": rec.id,
         "hp_current": rec.character_data.get("hp_current"),

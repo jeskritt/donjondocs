@@ -19,6 +19,11 @@ DRAW_STEEL_CREATOR_LICENSE_FOOTER = (
     "and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC."
 )
 
+DAGGERHEART_DPCGL_FOOTER = (
+    "This product includes materials from the Daggerheart System Reference Document 2.0, "
+    "© Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License."
+)
+
 
 @dataclass(frozen=True)
 class CardTypeSpec:
@@ -168,8 +173,105 @@ DRAW_STEEL_CARD_CONFIG = CardSystemConfig(
 )
 
 
+DAGGERHEART_CARD_CONFIG = CardSystemConfig(
+    family=SystemFamily.DAGGERHEART,
+    style=SheetStyle.DAGGERHEART,
+    tab_label="Cards & Loadout",
+    pinned_strip_title="Active Loadout (Domain Cards)",
+    pinned_zone_key="loadout",
+    card_types=(
+        CardTypeSpec(
+            key="domain",
+            label="Domain Card",
+            icon="auto_awesome",
+            color="#A855F7",
+            default_zone="loadout",
+            track_uses=True,
+        ),
+        CardTypeSpec(
+            key="subclass",
+            label="Subclass",
+            icon="military_tech",
+            color="#F59E0B",
+            default_zone="active",
+            track_uses=True,
+        ),
+        CardTypeSpec(
+            key="ancestry",
+            label="Ancestry",
+            icon="diversity_3",
+            color="#10B981",
+            default_zone="active",
+            track_uses=False,
+        ),
+        CardTypeSpec(
+            key="community",
+            label="Community",
+            icon="groups",
+            color="#06B6D4",
+            default_zone="active",
+            track_uses=False,
+        ),
+        CardTypeSpec(
+            key="transformation",
+            label="Transformation",
+            icon="nights_stay",
+            color="#BE123C",
+            default_zone="active",
+            track_uses=True,
+        ),
+        CardTypeSpec(
+            key="beastform",
+            label="Beastform",
+            icon="pets",
+            color="#15803D",
+            default_zone="active",
+            track_uses=False,
+        ),
+        CardTypeSpec(
+            key="martial_stance",
+            label="Martial Stance",
+            icon="sports_martial_arts",
+            color="#EA580C",
+            default_zone="active",
+            track_uses=False,
+        ),
+        CardTypeSpec(
+            key="loot",
+            label="Loot / Relic",
+            icon="diamond",
+            color="#3B82F6",
+            default_zone="active",
+            track_uses=True,
+        ),
+    ),
+    zones=(
+        CardZoneSpec(key="loadout", label="Loadout (Max 5)", icon="bolt", max_cards=5),
+        CardZoneSpec(key="vault", label="Vault", icon="inventory_2", max_cards=None),
+        CardZoneSpec(key="active", label="Heritage & Features", icon="badge", max_cards=None),
+    ),
+    subtype_options=(
+        "Ability",
+        "Spell",
+        "Grimoire",
+        "Foundation",
+        "Specialization",
+        "Mastery",
+        "Ancestry",
+        "Community",
+        "Transformation",
+        "Beastform",
+        "Martial Stance",
+        "Item",
+        "Consumable",
+    ),
+    license_footer=DAGGERHEART_DPCGL_FOOTER,
+)
+
+
 CARD_SYSTEM_CONFIGS: dict[SystemFamily, CardSystemConfig] = {
     SystemFamily.DRAW_STEEL: DRAW_STEEL_CARD_CONFIG,
+    SystemFamily.DAGGERHEART: DAGGERHEART_CARD_CONFIG,
 }
 
 

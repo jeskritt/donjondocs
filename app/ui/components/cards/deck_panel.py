@@ -14,6 +14,7 @@ from collections import defaultdict
 
 from nicegui import context as nicegui_context, ui
 
+from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.schemas.cards import CharacterCardCreate, CharacterCardUpdate
 from app.services.card_service import (
@@ -22,6 +23,7 @@ from app.services.card_service import (
     delete_character_card,
     list_character_cards,
     reorder_character_cards,
+    swap_character_card_zones,
     update_character_card,
 )
 from app.services.session import service_session
@@ -34,8 +36,15 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 from app.user_context import UserContext
 
 
-def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: CardSystemConfig):
+def _render_cards_tab(
+    state: dict,
+    char_id: str,
+    user: UserContext,
+    config: CardSystemConfig,
+    on_save_char=None,
+):
     """Mount and return the refreshable Cards tab panel for a card-based character sheet."""
+    is_daggerheart = config.family == SystemFamily.DAGGERHEART
     state.setdefault("cards_rows", [])
     state.setdefault("cards_loaded", False)
     state.setdefault("cards_search", "")
@@ -58,10 +67,110 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
     state["reload_cards_deck"] = _reload_cards
 
     async def _toggle_pin(card) -> None:
+        if is_daggerheart:
+            if card.zone == "loadout":
+                try:
+                    async with service_session() as session:
+                        await update_character_card(session, card.id, CharacterCardUpdate(zone="vault"), user)
+                except CardServiceError as exc:
+                    notify_error(exc.message)
+                    return
+                notify_success(f"Moved '{card.title}' to Vault")
+                await _reload_cards()
+                return
+            # Moving into Loadout (max 5 cards) — support Recall Cost Stress & atomic swap when full!
+            loadout_cards = [r for r in (state.get("cards_rows") or []) if r.zone == "loadout"]
+            recall_cost = int((card.meta or {}).get("recall_cost") or 0)
+            if len(loadout_cards) < 5 and recall_cost == 0:
+                try:
+                    async with service_session() as session:
+                        await update_character_card(session, card.id, CharacterCardUpdate(zone="loadout"), user)
+                except CardServiceError as exc:
+                    notify_error(exc.message)
+                    return
+                notify_success(f"Moved '{card.title}' into Loadout")
+                await _reload_cards()
+                return
+            _open_daggerheart_loadout_swap_dialog(card, loadout_cards, recall_cost)
+            return
+
         next_zone = "deck" if card.zone == config.pinned_zone_key else config.pinned_zone_key
         try:
             async with service_session() as session:
                 await update_character_card(session, card.id, CharacterCardUpdate(zone=next_zone), user)
+        except CardServiceError as exc:
+            notify_error(exc.message)
+            return
+        await _reload_cards()
+
+    def _open_daggerheart_loadout_swap_dialog(card, loadout_cards: list, recall_cost: int) -> None:
+        """Move or atomically swap a Daggerheart card into Loadout, optionally marking Recall Cost Stress."""
+        is_full = len(loadout_cards) >= 5
+        with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
+            "w-full max-w-md p-5 gap-3"
+        ).style(DIALOG_CARD_STYLE):
+            ui.label(f"Move '{card.title}' to Loadout").classes("text-lg font-bold text-white")
+            swap_sel = None
+            if is_full:
+                ui.label(
+                    "Your Loadout is at the 5-card limit. Choose a Loadout card to send to your Vault:"
+                ).classes("text-xs text-slate-300")
+                swap_opts = {c.id: f"{c.title} ({c.category or 'Domain'} L{c.level or '?'})" for c in loadout_cards}
+                swap_sel = ui.select(
+                    options=swap_opts,
+                    value=loadout_cards[0].id,
+                    label="Send to Vault",
+                ).props("dense outlined dark").classes("w-full")
+            else:
+                ui.label(
+                    f"Loadout has {len(loadout_cards)} / 5 cards."
+                ).classes("text-xs text-slate-400")
+
+            pay_stress_chk = None
+            if recall_cost > 0 and callable(on_save_char):
+                pay_stress_chk = ui.checkbox(
+                    f"Mark {recall_cost} Stress (Recall Cost — uncheck for free Downtime swap)",
+                    value=False,
+                ).props("dense").classes("text-xs text-amber-200")
+
+            async def _commit() -> None:
+                try:
+                    async with service_session() as session:
+                        if is_full and swap_sel is not None:
+                            await swap_character_card_zones(session, card.id, str(swap_sel.value), user)
+                        else:
+                            await update_character_card(session, card.id, CharacterCardUpdate(zone="loadout"), user)
+                except CardServiceError as exc:
+                    notify_error(exc.message)
+                    return
+
+                if pay_stress_chk is not None and pay_stress_chk.value and callable(on_save_char):
+                    cs = state["cs"]
+                    new_stress = min(int(cs.stress_max), int(cs.stress_marked) + recall_cost)
+                    await on_save_char({"stress_marked": new_stress})
+
+                dlg.close()
+                notify_success(f"'{card.title}' is now in your Loadout")
+                await _reload_cards()
+
+            with ui.row().classes("w-full justify-end gap-2 mt-2"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button(
+                    "Swap into Loadout" if is_full else "Move to Loadout",
+                    icon="swap_horiz" if is_full else "bolt",
+                    on_click=_commit,
+                    color=None,
+                ).props("unelevated no-caps").classes("bg-purple-600 hover:bg-purple-500 text-white px-4")
+        dlg.open()
+
+    async def _quick_add_token(card) -> None:
+        """Increment a card's token counter (starts at 1 if unset)."""
+        cur = int(card.uses_current or 0)
+        try:
+            async with service_session() as session:
+                await update_character_card(
+                    session, card.id, CharacterCardUpdate(uses_current=cur + 1), user
+                )
         except CardServiceError as exc:
             notify_error(exc.message)
             return
@@ -208,6 +317,23 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
         )
 
     async def _open_picker() -> None:
+        if is_daggerheart:
+            cs = state["cs"]
+            hero_domains = list(getattr(cs, "domains", []) or [])
+            if getattr(cs, "multiclass_domain", ""):
+                hero_domains.append(cs.multiclass_domain)
+            await open_catalog_picker_dialog(
+                char_id=char_id,
+                user=user,
+                config=config,
+                hero_vd=state.get("vd"),
+                default_card_type="domain",
+                default_category="",
+                hero_domains=hero_domains,
+                hero_level=int(getattr(cs, "level", 1) or 1),
+                on_added=_reload_cards,
+            )
+            return
         default_cat = getattr(state["cs"], "hero_class", "") or ""
         await open_catalog_picker_dialog(
             char_id=char_id,
@@ -233,19 +359,44 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
                     with ui.row().classes("items-center gap-1"):
                         if draggable:
                             render_drag_handle()
-                        if is_pinned:
-                            ui.badge("Pinned", color="rose-8").classes("text-[9px]")
+                        if is_daggerheart:
+                            if card.zone == "loadout":
+                                ui.badge("Loadout", color="deep-purple-8").classes("text-[9px]")
+                            elif card.zone == "vault":
+                                ui.badge("Vault", color="blue-grey-8").classes("text-[9px]")
+                            else:
+                                ui.badge("Active", color="teal-9").classes("text-[9px]")
+                        elif is_pinned:
+                            ui.badge("Pinned", color="pink-9").classes("text-[9px]")
                         if card.is_custom:
                             ui.badge("Custom", color="purple-8").classes("text-[9px]")
 
                     with ui.row().classes("items-center gap-0.5"):
-                        ui.button(
-                            icon="push_pin",
-                            on_click=lambda c=card: _toggle_pin(c),
-                            color=None,
-                        ).props("flat round dense size=xs").classes(
-                            "text-rose-400" if is_pinned else "text-slate-500 hover:text-slate-200"
-                        ).tooltip("Unpin from Character tab" if is_pinned else "Pin to Character tab")
+                        if is_daggerheart and card.card_type == "domain":
+                            ui.button(
+                                icon="inventory_2" if is_pinned else "bolt",
+                                on_click=lambda c=card: _toggle_pin(c),
+                                color=None,
+                            ).props("flat round dense size=xs").classes(
+                                "text-amber-300" if is_pinned else "text-purple-400 hover:text-purple-200"
+                            ).tooltip("Move to Vault" if is_pinned else "Move / Swap into Loadout")
+                        elif not is_daggerheart:
+                            ui.button(
+                                icon="push_pin",
+                                on_click=lambda c=card: _toggle_pin(c),
+                                color=None,
+                            ).props("flat round dense size=xs").classes(
+                                "text-rose-400" if is_pinned else "text-slate-500 hover:text-slate-200"
+                            ).tooltip("Unpin from Character tab" if is_pinned else "Pin to Character tab")
+
+                        if is_daggerheart and card.uses_current is None and card.uses_max is None:
+                            ui.button(
+                                icon="toll",
+                                on_click=lambda c=card: _quick_add_token(c),
+                                color=None,
+                            ).props("flat round dense size=xs").classes("text-slate-500 hover:text-amber-300").tooltip(
+                                "Place a Token on this card"
+                            )
 
                         ui.button(
                             icon="edit",
@@ -272,14 +423,15 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
                     compact=bool(state["cards_compact"]),
                 )
 
-            # Optional Uses / Charges footer strip
+            # Optional Uses / Tokens footer strip
             if card.uses_max is not None or card.uses_current is not None:
                 cur = int(card.uses_current or 0)
                 mx = card.uses_max
+                tok_word = str((card.meta or {}).get("token_label") or ("Tokens" if is_daggerheart else "Uses"))
                 with ui.row().classes(
                     "w-full items-center justify-between pt-2 mt-1 border-t border-slate-800/80"
                 ):
-                    lbl = f"Uses: {cur} / {mx}" if mx is not None else f"Uses: {cur}"
+                    lbl = f"{tok_word}: {cur} / {mx}" if mx is not None else f"{tok_word}: {cur}"
                     ui.label(lbl).classes("text-xs font-semibold text-amber-300")
                     with ui.row().classes("items-center gap-1"):
                         ui.button(
@@ -302,16 +454,25 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
         with ui.row().classes("w-full items-center justify-between gap-3 flex-wrap"):
             with ui.column().classes("gap-0"):
                 ui.label(config.tab_label).classes("text-xl font-bold text-white")
-                ui.label(
-                    f"{len(rows)} cards in deck • {pinned_count} pinned to Character tab"
-                ).classes("text-xs text-slate-400")
+                if is_daggerheart:
+                    vault_count = sum(1 for r in rows if r.zone == "vault")
+                    active_count = sum(1 for r in rows if r.zone == "active")
+                    subtitle = f"Loadout: {pinned_count} / 5 • Vault: {vault_count} • Heritage & Features: {active_count}"
+                else:
+                    subtitle = f"{len(rows)} cards in deck • {pinned_count} pinned to Character tab"
+                ui.label(subtitle).classes("text-xs text-slate-400")
             with ui.row().classes("items-center gap-2 flex-wrap"):
+                primary_btn_cls = (
+                    "bg-purple-600 hover:bg-purple-500 text-white px-3"
+                    if is_daggerheart
+                    else "bg-rose-600 hover:bg-rose-500 text-white px-3"
+                )
                 ui.button(
                     "Add from Catalog",
                     icon="auto_awesome",
                     on_click=_open_picker,
                     color=None,
-                ).props("unelevated no-caps").classes("bg-rose-600 hover:bg-rose-500 text-white px-3")
+                ).props("unelevated no-caps").classes(primary_btn_cls)
                 ui.button(
                     "Custom Card",
                     icon="add",
@@ -330,11 +491,12 @@ def _render_cards_tab(state: dict, char_id: str, user: UserContext, config: Card
                 value=state["cards_search"],
             ).props("dense outlined dark clearable").classes("flex-1 min-w-[200px]")
 
+            zone_opts = {"all": "All Zones", **{z.key: z.label for z in config.zones}}
             zone_sel = ui.select(
-                options={"all": "All Zones", config.pinned_zone_key: "Pinned Only"},
-                value=state["cards_zone_filter"],
+                options=zone_opts,
+                value=state["cards_zone_filter"] if state["cards_zone_filter"] in zone_opts else "all",
                 label="Zone",
-            ).props("dense outlined dark").classes("w-36")
+            ).props("dense outlined dark").classes("w-44")
 
             type_sel = ui.select(
                 options=type_opts,

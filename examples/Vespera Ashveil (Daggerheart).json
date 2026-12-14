@@ -1,0 +1,406 @@
+{
+  "version": 8,
+  "exported_at": "2026-12-14T18:16:17.487703+00:00",
+  "name": "Vespera Ashveil",
+  "style": "Daggerheart",
+  "character_data": {
+    "name": "Vespera Ashveil",
+    "style": "Daggerheart",
+    "owner_id": null,
+    "pronouns": "she/her",
+    "ancestry": "Emberkin",
+    "mixed_ancestry": "",
+    "community": "Duneborne",
+    "transformation": "Vampire",
+    "hero_class": "Warlock",
+    "subclass": "Pact of the Endless",
+    "domains": [
+      "Dread",
+      "Grace"
+    ],
+    "spellcast_trait": "Presence",
+    "level": 2,
+    "multiclass_class": "",
+    "multiclass_subclass": "",
+    "multiclass_domain": "",
+    "agility": 0,
+    "strength": -1,
+    "finesse": 1,
+    "instinct": 1,
+    "presence": 2,
+    "knowledge": 1,
+    "marked_traits": [
+      "presence"
+    ],
+    "evasion_base": 11,
+    "evasion_bonus": 0,
+    "hp_marked": 1,
+    "hp_max": 6,
+    "stress_marked": 1,
+    "stress_max": 6,
+    "armor_slots_marked": 0,
+    "armor_score_bonus": 0,
+    "major_threshold_bonus": 2,
+    "severe_threshold_bonus": 2,
+    "hope_current": 3,
+    "scars": 0,
+    "proficiency": 2,
+    "hope_feature_name": "Patron's Boon",
+    "hope_feature_md": "When you fail a roll, you can spend 3 Hope to reroll with advantage.",
+    "class_feature_md": "**Patron's Pact:** You have committed yourself to the Ashen Sovereign (Spheres: Darkness & Secrets) in exchange for **Favor** and **Patron Dice** (d4). Spend Favor to activate your Pact of the Endless features.",
+    "class_resource_name": "Favor",
+    "class_resource_current": 3,
+    "class_resource_max": 6,
+    "active_beastform": "",
+    "active_stance": "",
+    "primary_weapon": {
+      "id": "wpn-vespera-primary",
+      "name": "Improved Scepter",
+      "category": "Primary",
+      "tier": 2,
+      "trait": "Presence",
+      "range": "Far",
+      "damage": "d6+3 mag",
+      "burden": "Two-Handed",
+      "feature": "Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+3.",
+      "is_custom": false
+    },
+    "secondary_weapon": null,
+    "inventory_weapons": [
+      {
+        "id": "wpn-vespera-inv1",
+        "name": "Twisted Dagger",
+        "category": "Primary",
+        "tier": 1,
+        "trait": "Knowledge",
+        "range": "Melee",
+        "damage": "d8 phy",
+        "burden": "One-Handed",
+        "feature": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+        "is_custom": false
+      }
+    ],
+    "active_armor": {
+      "name": "Improved Mage Robes",
+      "tier": 2,
+      "base_major": 6,
+      "base_severe": 15,
+      "base_armor_score": 3,
+      "feature": "Enchanted: Gain a bonus to your damage thresholds equal to your Spellcast trait.",
+      "is_custom": false
+    },
+    "gold": {
+      "coins": 0,
+      "handfuls": 7,
+      "bags": 2,
+      "chests": 0,
+      "use_coins": false
+    },
+    "inventory": [
+      {
+        "id": "inv-vespera-1",
+        "name": "Obsidian Patron Ring",
+        "kind": "Class Item",
+        "quantity": 1,
+        "description": "A cold obsidian band that cannot be removed; hums softly whenever Fear enters the GM's pool.",
+        "is_custom": false
+      },
+      {
+        "id": "inv-vespera-2",
+        "name": "Minor Health Potion",
+        "kind": "Consumable",
+        "quantity": 2,
+        "description": "Clear 1d4 HP.",
+        "is_custom": false
+      },
+      {
+        "id": "inv-vespera-3",
+        "name": "Varik Leaves",
+        "kind": "Consumable",
+        "quantity": 1,
+        "description": "You can eat these paired leaves to immediately gain 2 Hope.",
+        "is_custom": false
+      }
+    ],
+    "experiences": [
+      {
+        "id": "exp-v1",
+        "name": "Bargain-Broker of the Glass Dunes",
+        "modifier": 2
+      },
+      {
+        "id": "exp-v2",
+        "name": "Whispers in the Velvet Court",
+        "modifier": 3
+      },
+      {
+        "id": "exp-v3",
+        "name": "Walk Unburnt Through Cinders",
+        "modifier": 2
+      }
+    ],
+    "conditions": [],
+    "companion": {
+      "enabled": false,
+      "name": "",
+      "species": "",
+      "evasion": 10,
+      "stress_marked": 0,
+      "stress_max": 3,
+      "attack_name": "",
+      "attack_range": "Melee",
+      "damage_die": "d6",
+      "experiences": []
+    },
+    "short_rests_since_long": 0,
+    "background_md": "Born among the nomadic dune-caravans of the Glass Wastes, Vespera struck her pact with the Ashen Sovereign to survive a blood-moon ambush—and woke with fangs and ember-veined skin.",
+    "connections_md": "- Owes the party's Guardian a life-debt from the sunken oasis.\n- Secretly trades whispered favors with the Rogue whenever they enter a new city.",
+    "biography_md": "Tall, draped in desert-gold silk over charred obsidian robes; faint embers drift from her cuffs when she invokes Dread magic."
+  },
+  "allies": [
+    {
+      "name": "The Ashen Sovereign (Patron)",
+      "ally_type": "Patron",
+      "body_md": "## The Ashen Sovereign\n\n**Spheres of Influence:** Darkness, Secrets\n\n**Boon Trigger:** Uncover a buried oath or bind a proud foe's shadow to regain 1 Favor."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Session 1 — The Sunken Oasis",
+      "body_md": "Recovered the **Obsidian Signet** from the dunes. Spent 1 Bag of gold to secure passage across the salt flats."
+    }
+  ],
+  "cards": [
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Blighting Strike",
+      "level": 1,
+      "cost": "Recall 1",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 1,
+        "card_kind": "Spell"
+      },
+      "body_md": "Make a Spellcast Roll against a target within Far range. On a success:\n\n- On a roll with Hope, deal d6+1 magic damage using your Proficiency. On a roll with Fear, deal d10+1 magic damage using your Proficiency.\n\n- The target’s next successful attack deals half damage. On a failure, you must spend a Hope or mark a Stress.",
+      "zone": "loadout",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 0
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Umbral Veil",
+      "level": 1,
+      "cost": "Recall 1",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 1,
+        "card_kind": "Spell"
+      },
+      "body_md": "Once per rest, you can mark a Stress to encase yourself in shadowy energy. When you do, place a number of tokens on this card equal to the number of Fear in the GM’s pool. After an attack roll is made against you, you can spend any number of tokens to give the result a −1 penalty per token spent. At the end of the scene, clear all unspent tokens.",
+      "zone": "loadout",
+      "uses_current": 2,
+      "uses_max": 2,
+      "is_custom": false,
+      "sort_order": 1
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Voice of Dread",
+      "level": 1,
+      "cost": "Recall 0",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 0,
+        "card_kind": "Spell"
+      },
+      "body_md": "You can magically speak to a creature you can see, tormenting them with your words. Make a Spellcast Roll against them. On a success, they must mark a Stress and are frozen with terror, making them temporarily Restrained.",
+      "zone": "loadout",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 2
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Grace",
+      "title": "Enrapture",
+      "level": 1,
+      "cost": "Recall 0",
+      "tags": [
+        "Grace",
+        "Spell",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Grace",
+        "recall_cost": 0,
+        "card_kind": "Spell"
+      },
+      "body_md": "Make a Spellcast Roll against a target within Close range. On a success, they become temporarily Enraptured. While Enraptured, a target’s attention is fixed on you, narrowing their field of view and drowning out any sound but your voice. Once per rest on a success, you can mark a Stress to force the Enraptured target to mark a Stress as well.",
+      "zone": "loadout",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 3
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Hideous Retribution",
+      "level": 2,
+      "cost": "Recall 2",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 2"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 2,
+        "card_kind": "Spell"
+      },
+      "body_md": "When an ally within Close range takes damage from a target you can see, you can make a reaction roll against the target using your Spellcast trait. On a success, mark a Stress to deal d6 magic damage using your Proficiency.",
+      "zone": "loadout",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 4
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Siphon Essence",
+      "level": 2,
+      "cost": "Recall 1",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 2"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 1,
+        "card_kind": "Spell"
+      },
+      "body_md": "Make a Spellcast Roll against a target within Very Close range. Once per long rest on a success, the target takes d12+4 magic damage using your Proficiency. On a success with Fear, you gain a +1 bonus to your Proficiency for this attack. You clear a number of Hit Points equal to the number of Hit Points the target marked from this attack.",
+      "zone": "vault",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 5
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warlock",
+      "title": "Pact of the Endless",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Warlock",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Warlock",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Pact of the Endless if you want to stand strong against enemies and avoid death.*\n\n### Foundation Features\n\n**Patron’s Mantle:** Spend a Favor to cloak yourself in a terrifying aspect of your Patron that lasts until you take Severe damage or the scene ends. While this effect is active, you gain a bonus to your damage thresholds equal to your tier and have advantage on action rolls to intimidate a target.\n\n**Deathless Embrace:** Once per rest, spend any number of Favor to roll an equal number of Patron Dice. For each result of 4 or higher, clear a Hit Point.\n\n### Specialization Features\n\n**Harrowing Invocation:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to give them disadvantage on the roll. If the adversary fails the roll, they must also mark a Stress.\n\n**Damage Sink:** Once per rest, you can spend a Favor to halve incoming damage.\n\n### Mastery Features\n\n**Dark Aegis:** Once per long rest when you would take damage, you can spend a Favor instead of marking Hit Points.\n\n**Draining Bane:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to Drain them. When you do, they must mark a Stress, and you can clear a Stress. While Drained, the target uses a d12 instead of a d20 for attack rolls (including for advantage or disadvantage) until they fail a roll.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 6
+    },
+    {
+      "card_type": "ancestry",
+      "subtype": "Ancestry",
+      "category": "Elemental Kin",
+      "title": "Emberkin",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Ancestry",
+        "Hope & Fear",
+        "Elemental Kin"
+      ],
+      "meta": {
+        "expansion": "Hope & Fear"
+      },
+      "body_md": "*Emberkin are humanoids whose bodies are made of flesh and fire. Descended from fire elementals, emberkin might manifest their fiery heritage through flaming hair, eyes like embers, luminous streams that dance across their skin, a smoking exterior, or a glow flickering through their muscles, veins, organs, or fingertips. All these features are known to shift or flare with their emotions, and some individuals’ characteristics might be more changeable than another’s. The coloring of their skin and hair resembles the hues of fire: bright red, orange, yellow, charcoal, or even hints of blue. Their ears curve and point like a tongue of fire, and they tend to be warmer in temperature, either purposefully or innately, with some even being hot to the touch. Infant emberkin resemble small balls of fire or cinders, and because they lack the skill to control their temperature, they often need to be placed in fireproof containment such as dragon eggs, hearths, and cookware. Their humanoid characteristics develop throughout adolescence until they solidify into their adult form. Emberkin range from 5 to 7 feet tall and live about 250 years, their light and heat dimming as they age. When they pass, they blaze brightly for a moment, then burn to ash.*\n\n### Ancestry Features\n\n**Fireproof:** You are immune to damage from magical or mundane flame.\n\n**Ignition:** Mark a Stress to wreathe your primary weapon in flame until the end of the scene. While the weapon is ablaze, it gives off a bright light, and you gain a 1d6 bonus to damage rolls with that weapon.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 7
+    },
+    {
+      "card_type": "community",
+      "subtype": "Community",
+      "category": "Hope & Fear",
+      "title": "Duneborne",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Community",
+        "Hope & Fear"
+      ],
+      "meta": {
+        "expansion": "Hope & Fear"
+      },
+      "body_md": "*Being part of a duneborne community means you’ve made a home among the shifting sands and arid climate of the desert. Each duneborne enclave develops specific methods of protecting themselves from the blazing sun, moving across the scorching sands, and acquiring and storing precious resources. Some duneborne travel their desert homes, maneuvering through the dunes herding livestock, while others cluster around oases, collaborating with one another to maintain and share a rare area of abundant resources. Duneborne settlements are known for architecture that captures wind to cool their homes and irrigation systems that tap into underground reservoirs and tend to crops even amidst the harshest conditions. Many duneborne put added emphasis on familial bonds and the need for everyone to contribute to the well-being of the collective. Duneborne are often adaptable, centered, collaborative, devoted, cheerful, and observant.*\n\n### Community Feature\n\n**Oasis:** During a short rest, you or an ally can reroll a die used for a downtime move and take the higher result.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 8
+    },
+    {
+      "card_type": "transformation",
+      "subtype": "Transformation",
+      "category": "Hope & Fear",
+      "title": "Vampire",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Transformation",
+        "Hope & Fear"
+      ],
+      "meta": {
+        "expansion": "Hope & Fear"
+      },
+      "body_md": "*Vampires are undead creatures with sharp fangs who feed on the blood of the living. They aren’t born, but created—sired by another vampire through a bite and exchange of blood, transformed through an occult ritual, or changed through other mysterious methods. Because those who become vampires die and come back as supernatural entities, they must consume the blood—the life essence—of others to survive. At first glance, many vampires are indistinguishable from typical members of their ancestry. Beyond their telltale fangs, they can be affected by their vampirism in myriad subtle or conspicuous ways, displaying traits such as sallow skin, visible veins, eyes that shine in the dark, or, in some cases, enhanced beauty. Depending on the nature of their vampiric origin, individuals may stop aging at the time of their transformation and remain vibrant and powerful long after their cohorts have succumbed to the ravages of time. No matter their appearance, all vampires possess enhanced abilities that can result in a terrifying end for their targets.*\n\n### Transformation Features\n\n**Fangs:** Make an attack using a trait of your choice to bite a target within Melee range. On a success, deal d6 physical damage using your Proficiency.\n\n**Feed:** On a successful “Fangs” attack against a creature that can bleed, you can mark a Stress to feed. Place a number of tokens on this card equal to the number of Hit Points the target marks. You can hold up to 6 tokens at a time. Before you make an action roll, you can spend a token to make your Fear Die a d20. When you take a long rest, remove a token. While there are no tokens on this card, you make action and reaction rolls with disadvantage. TRANSFORMATION QUESTIONS\n\n- Who did you have to leave behind when you became a vampire, and why was it so hard to let them go?\n\n- You once killed an innocent for their blood. What characteristic of theirs do you notice most in others?\n\n- What does your vampirisim make you particularly vulnerable to?\n\n- Who were you able to save using your vampiric power? What happened, and how do they feel about you now?\n\n- How does your hunger for blood change you?\n\n- The vampire who sired you still has a hold over you. What’s their name, and what do they want you to do for them?",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 9
+    }
+  ]
+}

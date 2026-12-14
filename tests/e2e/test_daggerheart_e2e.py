@@ -1,0 +1,78 @@
+"""Playwright E2E tests for Daggerheart (Core + Hope & Fear) character sheet, Abstract Gold, Loadout/Vault Cards & `/cards` Library."""
+
+from __future__ import annotations
+
+import re
+
+from playwright.sync_api import Page, expect
+
+
+def test_daggerheart_character_sheet_gold_cards_and_library(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    """Create a Hope & Fear Daggerheart character via `/sheet/new`, exercise Vitals/Gold/Loadout/Vault/Custom Cards & `/cards`."""
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    # 1. Navigate to /sheet/new and create a Hope & Fear Daggerheart character (Warlock + Vampire)
+    page.goto(f"{base}/sheet/new")
+    expect(page.get_by_text("Daggerheart", exact=True)).to_be_visible()
+    page.get_by_text("Daggerheart", exact=True).first.click()
+
+    expect(page.get_by_text("New Daggerheart Character")).to_be_visible()
+    page.get_by_label("Character Name *").fill("Vespera Ashveil")
+    page.get_by_label("Pronouns").fill("she/her")
+    page.get_by_role("button", name="Create").click()
+
+    # Wait for redirect to /character/<uuid>
+    expect(page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
+    expect(page.get_by_text("Vespera Ashveil")).to_be_visible()
+    expect(page.get_by_text("Tier 1")).to_be_visible()
+    expect(page.get_by_text("Active Loadout (Domain Cards)")).to_be_visible()
+    expect(page.get_by_text("Gold (Abstract Wealth)")).to_be_visible()
+    # Scoped DPCGL footer MUST appear on Daggerheart sheet (and NOT Draw Steel's MCDM footer)
+    expect(page.get_by_text("Daggerheart System Reference Document 2.0")).to_be_visible()
+    expect(page.get_by_text("DRAW STEEL Creator License")).to_have_count(0)
+
+    # 2. Test Take Damage modal
+    page.get_by_role("button", name="Take Damage").click()
+    expect(page.get_by_text("Take Incoming Damage")).to_be_visible()
+    page.get_by_role("button", name="Apply Damage").click()
+    expect(page.get_by_text("2/5").or_(page.get_by_text("2 / 5")).first).to_be_visible()
+
+    # 3. Switch to Cards & Loadout tab and auto-fill an official Domain Card from Catalog
+    page.get_by_role("tab", name="Cards & Loadout").click()
+    expect(page.get_by_role("button", name="Add from Catalog")).to_be_visible()
+    page.get_by_role("button", name="Add from Catalog").click()
+
+    expect(page.get_by_text("Add Daggerheart Cards from Catalog")).to_be_visible()
+    page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Book of Ava")
+    expect(page.get_by_text("Book of Ava").first).to_be_visible()
+    page.get_by_role("button", name="Add to Loadout").click()
+    expect(page.get_by_text("Added", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Done").click()
+
+    # Verify Book of Ava appears on the Cards & Loadout tab
+    expect(page.get_by_text("Book of Ava").first).to_be_visible()
+
+    # 4. Create a Custom Card and save publicly to Card Library
+    page.get_by_role("button", name="Custom Card").click()
+    expect(page.get_by_text("New Custom Card")).to_be_visible()
+    page.get_by_label("Title *").fill("Lantern of Dying Stars")
+    page.get_by_label("Effect / Rules Body (Markdown supported)").fill("Illuminates Dread spirits within Far range.")
+    page.get_by_text("Also save copy to Card Library (reusable)").click()
+    page.get_by_text("Share publicly (DM / 3rd-party)").click()
+    page.get_by_role("button", name="Create Card").click()
+    expect(page.get_by_text("Lantern of Dying Stars", exact=True)).to_be_visible()
+
+    # 5. Visit /cards Card Library, wait for initial load, switch Game System to Daggerheart, verify DPCGL footer & Dread card
+    page.goto(f"{base}/cards")
+    expect(page.get_by_text("DRAW STEEL Creator License")).to_be_visible()
+    page.get_by_label("Game System").click()
+    page.get_by_role("option", name="Daggerheart").click()
+    expect(page.get_by_text("Daggerheart System Reference Document 2.0")).to_be_visible()
+    expect(page.get_by_text("DRAW STEEL Creator License")).to_have_count(0)
+    page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Blighting Strike")
+    page.get_by_role("button", name="Filter").click()
+    expect(page.get_by_text("Blighting Strike").first).to_be_visible()
