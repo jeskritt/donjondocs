@@ -18,11 +18,17 @@ from app.schemas.combat import (
     ActiveCondition,
     CombatEncounterState,
     Combatant,
+    DaggerheartCombatantState,
     DrawSteelCombatantState,
     Sra2CombatWounds,
 )
 from app.schemas.creature import CreatureCreate
-from app.services.combat_conditions import conditions_for_style, is_draw_steel_style, is_sra2_style
+from app.services.combat_conditions import (
+    conditions_for_style,
+    is_daggerheart_style,
+    is_draw_steel_style,
+    is_sra2_style,
+)
 from app.services.combat_difficulty import (
     CR_OPTIONS,
     is_a5e_style,
@@ -32,6 +38,8 @@ from app.services.combat_difficulty import (
     supports_difficulty_calculator,
 )
 from app.services.combat_engine import (
+    adjust_daggerheart_stress,
+    apply_daggerheart_damage,
     apply_draw_steel_stamina,
     apply_hp_delta,
     apply_sra2_damage,
@@ -599,6 +607,128 @@ def open_draw_steel_stamina_dialog(
     dlg.open()
 
 
+def open_daggerheart_damage_dialog(
+    get_state: Callable[[], CombatEncounterState],
+    combatant_id: str,
+    save_state: SaveStateFn,
+) -> None:
+    """Threshold Damage (Minor 1 / Major 2 / Severe 3), Minion (X) Overflow, & Stress modal for Daggerheart."""
+    cur = _find_combatant(get_state(), combatant_id)
+    if cur is None:
+        return
+    dh = cur.dh
+    is_minion = dh.adv_type == "minion"
+    is_hero = dh.adv_type == "hero" or cur.disposition == "friendly"
+
+    dlg = _create_modal_dialog()
+    with dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
+            ui.label(f"Damage & Stress — {cur.name}").classes("text-lg font-bold text-white")
+            if is_minion:
+                ui.badge(f"{dh.minion_alive}/{dh.minion_count} alive", color="red-9").classes("font-mono text-xs")
+            else:
+                ui.badge(f"HP {dh.hp_marked}/{cur.hp_max} • Stress {dh.stress_marked}/{dh.stress_max}", color="deep-purple-8").classes(
+                    "font-mono text-xs"
+                )
+
+        if is_minion:
+            thresh = int(dh.minion_threshold or 3)
+            ui.label(
+                f"Minion ({thresh}): Any damage defeats 1 minion, plus 1 extra minion per {thresh} damage!"
+            ).classes("text-xs text-amber-300 mt-1")
+        elif dh.major_threshold is not None and dh.severe_threshold is not None:
+            with ui.row().classes("w-full gap-1.5 flex-wrap mt-1"):
+                ui.badge(f"Minor (<{dh.major_threshold}): 1 HP", color="blue-grey-8").classes("text-[11px] font-mono")
+                ui.badge(f"Major ({dh.major_threshold}–{dh.severe_threshold - 1}): 2 HP", color="amber-9").classes("text-[11px] font-mono")
+                ui.badge(f"Severe (≥{dh.severe_threshold}): 3 HP", color="red-9").classes("text-[11px] font-mono")
+        else:
+            ui.label("Thresholds: None (any damage marks 1 HP).").classes("text-xs text-slate-400 mt-1")
+
+        dmg_in = ui.number(
+            label="Incoming Raw Damage",
+            value=None,
+            min=0,
+            step=1,
+            placeholder="Enter raw damage roll…",
+        ).props("dense outlined autofocus").classes("w-full mt-2")
+
+        armor_cb = None
+        if is_hero and dh.armor_score > dh.armor_slots_marked:
+            rem_arm = dh.armor_score - dh.armor_slots_marked
+            armor_cb = ui.checkbox(
+                f"Mark 1 Armor Slot to reduce severity by 1 ({rem_arm} left)",
+                value=False,
+            ).props("dense").classes("text-xs text-sky-300 mt-1")
+
+        async def _apply_raw():
+            val = max(0, int(dmg_in.value or 0))
+            if val <= 0:
+                notify_error("Enter a positive damage amount.")
+                return
+            live_state = get_state()
+            live_c = _find_combatant(live_state, combatant_id)
+            if live_c is None:
+                dlg.close()
+                return
+            upd_c, notice = apply_daggerheart_damage(
+                live_c,
+                val,
+                armor_reduce=bool(armor_cb.value) if armor_cb is not None else False,
+            )
+            await save_state(_replace_combatant(live_state, upd_c))
+            if notice:
+                ui.notify(
+                    notice,
+                    type="warning" if ("DEFEATED" in notice or "WIPED" in notice or "half HP" in notice) else "info",
+                    position="top",
+                    timeout=5000,
+                )
+            dlg.close()
+
+        dmg_in.on("keydown.enter", _apply_raw)
+
+        ui.button("Apply Raw Damage", icon="bolt", on_click=_apply_raw).props("unelevated color=negative").classes("w-full mt-2")
+
+        ui.separator().classes("my-2")
+        ui.label("Direct HP Marks & Stress").classes("text-[11px] font-semibold uppercase tracking-wider text-slate-400")
+        with ui.row().classes("w-full gap-1.5 flex-wrap mt-1"):
+            async def _direct(marks: int):
+                live_state = get_state()
+                live_c = _find_combatant(live_state, combatant_id)
+                if live_c is None:
+                    dlg.close()
+                    return
+                upd_c, notice = apply_daggerheart_damage(live_c, direct_hp_marks=marks)
+                await save_state(_replace_combatant(live_state, upd_c))
+                if notice:
+                    ui.notify(notice, type="info", position="top", timeout=3500)
+                dlg.close()
+
+            async def _stress(d: int):
+                live_state = get_state()
+                live_c = _find_combatant(live_state, combatant_id)
+                if live_c is None:
+                    dlg.close()
+                    return
+                upd_c, notice = adjust_daggerheart_stress(live_c, d)
+                await save_state(_replace_combatant(live_state, upd_c))
+                if notice:
+                    ui.notify(notice, type="warning" if "VULNERABLE" in notice or "overflow" in notice else "info", position="top", timeout=4000)
+                dlg.close()
+
+            ui.button("+1 HP", on_click=lambda: _direct(1)).props("outline dense no-caps color=red-4").classes("text-xs")
+            ui.button("+2 HP", on_click=lambda: _direct(2)).props("outline dense no-caps color=orange-4").classes("text-xs")
+            ui.button("+3 HP", on_click=lambda: _direct(3)).props("outline dense no-caps color=red-6").classes("text-xs")
+            ui.button("Clear 1 HP", on_click=lambda: _direct(-1)).props("outline dense no-caps color=green-4").classes("text-xs")
+            if dh.stress_max > 0:
+                ui.button("+1 Stress", on_click=lambda: _stress(1)).props("outline dense no-caps color=amber-4").classes("text-xs")
+                ui.button("-1 Stress", on_click=lambda: _stress(-1)).props("outline dense no-caps color=teal-4").classes("text-xs")
+
+        with ui.row().classes("w-full justify-end mt-2"):
+            ui.button("Close", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
+    dlg.open()
+
+
 def open_stat_block_dialog(
     combatant: Combatant,
     encounter_id: str,
@@ -609,6 +739,7 @@ def open_stat_block_dialog(
     non_phb = (
         is_sra2_style(system_style)
         or is_draw_steel_style(system_style)
+        or is_daggerheart_style(system_style)
         or ("wound threshold" in (combatant.stat_block_md or "").lower())
     )
     view_cfg = {"phb": not non_phb, "cols": 1}
@@ -682,6 +813,7 @@ def open_combatant_editor_dialog(
     is_edit = existing is not None
     sra2_mode = is_sra2_style(system_style)
     draw_steel_mode = is_draw_steel_style(system_style)
+    daggerheart_mode = is_daggerheart_style(system_style)
     shadowdark_mode = is_shadowdark_style(system_style)
     show_calc = supports_difficulty_calculator(system_style)
     active_calc = resolve_calculator_id(system_style, cur_state.difficulty.calculator)
@@ -726,7 +858,7 @@ def open_combatant_editor_dialog(
             ).props("dense")
             conc_in = (
                 None
-                if draw_steel_mode
+                if (draw_steel_mode or daggerheart_mode)
                 else ui.checkbox(
                     "Sustaining" if sra2_mode else "Concentrating",
                     value=existing.concentrating if is_edit else False,
@@ -734,7 +866,7 @@ def open_combatant_editor_dialog(
             )
 
         init_in = mod_in = None
-        if not draw_steel_mode:
+        if not draw_steel_mode and not daggerheart_mode:
             with ui.row().classes("w-full gap-2 mt-1"):
                 init_in = ui.number(
                     "Initiative (blank = unrolled)",
@@ -753,8 +885,76 @@ def open_combatant_editor_dialog(
         armor_in = phys_in = ment_in = light_cnt_in = ser_cnt_in = None
         ds_org_in = ds_role_in = ds_ev_in = ds_min_cnt_in = ds_min_ea_in = None
         ds_spd_in = ds_stb_in = ds_sz_in = ds_fs_in = ds_weak_in = ds_cap_in = ds_fam_in = ds_tpr_in = None
+        dh_type_in = dh_tier_in = dh_diff_in = dh_maj_in = dh_sev_in = dh_hp_marked_in = None
+        dh_stress_max_in = dh_stress_marked_in = dh_min_cnt_in = dh_min_thr_in = None
+        dh_atk_in = dh_wpn_in = dh_rng_in = dh_dmg_in = dh_rel_in = dh_horde_in = None
+        dh_slow_in = dh_evo_in = dh_pool_in = dh_env_type_in = dh_imp_in = dh_mot_in = None
 
-        if draw_steel_mode:
+        if daggerheart_mode:
+            dh_cur = existing.dh if is_edit else DaggerheartCombatantState(
+                adv_type="hero" if (disp_in.value == "friendly") else "standard"
+            )
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_type_in = ui.select(
+                    options={
+                        "hero": "Hero (PC)",
+                        "minion": "Minion (1 BP/grp)",
+                        "social": "Social (1 BP)",
+                        "support": "Support (1 BP)",
+                        "horde": "Horde (2 BP)",
+                        "ranged": "Ranged (2 BP)",
+                        "skulk": "Skulk (2 BP)",
+                        "standard": "Standard (2 BP)",
+                        "leader": "Leader (3 BP)",
+                        "bruiser": "Bruiser (4 BP)",
+                        "solo": "Solo (5 BP)",
+                        "environment": "Scene Environment (0 BP)",
+                    },
+                    value=dh_cur.adv_type,
+                    label="Daggerheart Type",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[160px]")
+                dh_tier_in = ui.number("Tier (1–4)", value=dh_cur.tier, min=1, max=4, step=1).props("dense outlined").classes("w-24")
+                level_in = ui.number("PC Level (1–10)", value=(existing.level if is_edit else 1), min=1, max=10, step=1).props(
+                    "dense outlined"
+                ).classes("w-28")
+                calc_inc_in = ui.select(
+                    options={"auto": "Auto", "party": "+Party", "enemy": "+Enemy", "exclude": "Exclude"},
+                    value=existing.calc_inclusion if is_edit else "auto",
+                    label="Calc",
+                ).props("dense outlined options-dense").classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_diff_in = ui.number("Difficulty / Evasion", value=dh_cur.difficulty, min=0, max=40, step=1).props("dense outlined").classes("w-32")
+                dh_maj_in = ui.number("Major Thresh", value=dh_cur.major_threshold, min=0, max=200, step=1).props("dense outlined clearable").classes("w-28")
+                dh_sev_in = ui.number("Severe Thresh", value=dh_cur.severe_threshold, min=0, max=300, step=1).props("dense outlined clearable").classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                hp_max_in = ui.number("Max HP", value=existing.hp_max if is_edit else 6, min=0, max=99, step=1).props("dense outlined").classes("flex-1 min-w-[85px]")
+                dh_hp_marked_in = ui.number("HP Marked", value=dh_cur.hp_marked, min=0, max=99, step=1).props("dense outlined").classes("flex-1 min-w-[85px]")
+                dh_stress_max_in = ui.number("Max Stress", value=dh_cur.stress_max, min=0, max=99, step=1).props("dense outlined").classes("flex-1 min-w-[85px]")
+                dh_stress_marked_in = ui.number("Stress Marked", value=dh_cur.stress_marked, min=0, max=99, step=1).props("dense outlined").classes("flex-1 min-w-[85px]")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_min_cnt_in = ui.number("Minion Group Count", value=dh_cur.minion_count, min=1, max=24, step=1).props("dense outlined").classes("flex-1")
+                dh_min_thr_in = ui.number("Minion (X) Overflow", value=dh_cur.minion_threshold or 3, min=0, max=50, step=1).props("dense outlined").classes("flex-1")
+                dh_min_cnt_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "minion")
+                dh_min_thr_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "minion")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_atk_in = ui.input("ATK Mod", value=dh_cur.atk_mod).props("dense outlined").classes("w-20")
+                dh_wpn_in = ui.input("Attack Name", value=dh_cur.weapon_name).props("dense outlined").classes("flex-1")
+                dh_rng_in = ui.input("Range", value=dh_cur.weapon_range).props("dense outlined").classes("w-24")
+                dh_dmg_in = ui.input("Damage", value=dh_cur.weapon_damage).props("dense outlined").classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap items-center"):
+                dh_rel_in = ui.number("Relentless (X)", value=dh_cur.relentless_max, min=1, max=6, step=1).props("dense outlined").classes("w-28")
+                dh_horde_in = ui.input("Horde Half-HP Dmg", value=dh_cur.horde_reduced_damage).props("dense outlined").classes("flex-1")
+                dh_pool_in = ui.input("Shared Pool Name", value=dh_cur.pool_name).props("dense outlined").classes("flex-1")
+            with ui.row().classes("w-full gap-4 mt-1 items-center"):
+                dh_slow_in = ui.checkbox("Slow (needs prep spotlight)", value=dh_cur.is_slow).props("dense")
+                dh_evo_in = ui.checkbox("Has Evolution phase", value=dh_cur.has_evolution).props("dense")
+            dh_mot_in = ui.input("Motives & Tactics", value=dh_cur.motives).props("dense outlined").classes("w-full mt-1")
+            with ui.row().classes("w-full gap-2 mt-1"):
+                dh_env_type_in = ui.input("Env Type", value=dh_cur.env_type).props("dense outlined").classes("w-36")
+                dh_imp_in = ui.input("Environment Impulses", value=dh_cur.impulses).props("dense outlined").classes("flex-1")
+                dh_env_type_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "environment")
+                dh_imp_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "environment")
+        elif draw_steel_mode:
             ds_cur = existing.ds if is_edit else DrawSteelCombatantState(organization="hero" if (disp_in.value == "friendly") else "platoon")
             with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
                 hp_max_in = ui.number("Max Stamina", value=existing.hp_max if is_edit else 21, min=0, step=1).props(
@@ -913,16 +1113,16 @@ def open_combatant_editor_dialog(
                         ).props("dense outlined").classes("flex-1")
                         heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
-        vuln_in = None if draw_steel_mode else ui.input("Vulnerabilities", value=existing.vulnerabilities if is_edit else "").props(
+        vuln_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Vulnerabilities", value=existing.vulnerabilities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
-        res_in = None if draw_steel_mode else ui.input("Resistances", value=existing.resistances if is_edit else "").props(
+        res_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Resistances", value=existing.resistances if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
-        imm_in = ui.input("Damage Immunities", value=existing.immunities if is_edit else "").props(
+        imm_in = None if daggerheart_mode else ui.input("Damage Immunities", value=existing.immunities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
-        cimm_in = None if draw_steel_mode else ui.input("Condition Immunities", value=existing.condition_immunities if is_edit else "").props(
+        cimm_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Condition Immunities", value=existing.condition_immunities if is_edit else "").props(
             "dense outlined"
         ).classes("w-full mt-1")
         notes_in = ui.textarea("Notes", value=existing.notes if is_edit else "").props(
@@ -946,7 +1146,53 @@ def open_combatant_editor_dialog(
             init_val = int(init_in.value) if (init_in is not None and init_in.value not in (None, "")) else None
             gid_val = (grp_in.value or "").strip() or None
 
-            if draw_steel_mode:
+            if daggerheart_mode:
+                prev_dh = existing.dh if is_edit else DaggerheartCombatantState()
+                adv_t = str(dh_type_in.value or "standard")
+                m_cnt = max(1, min(24, int(dh_min_cnt_in.value or 4))) if adv_t == "minion" else 1
+                new_hp_max = m_cnt if adv_t == "minion" else (0 if adv_t == "environment" else max(0, int(hp_max_in.value or 6)))
+                new_hp_marked = max(0, min(new_hp_max, int(dh_hp_marked_in.value or 0))) if new_hp_max > 0 else 0
+                new_alive = max(0, m_cnt - new_hp_marked) if adv_t == "minion" else 1
+                diff_v = max(0, min(40, int(dh_diff_in.value or 11)))
+                maj_v = int(dh_maj_in.value) if dh_maj_in.value not in (None, "") else None
+                sev_v = int(dh_sev_in.value) if dh_sev_in.value not in (None, "") else None
+                dh_val = prev_dh.model_copy(
+                    update={
+                        "adv_type": adv_t,
+                        "tier": max(1, min(4, int(dh_tier_in.value or 1))),
+                        "difficulty": diff_v,
+                        "major_threshold": maj_v,
+                        "severe_threshold": sev_v,
+                        "hp_marked": new_hp_marked,
+                        "stress_max": max(0, min(99, int(dh_stress_max_in.value or 0))),
+                        "stress_marked": max(0, min(99, int(dh_stress_marked_in.value or 0))),
+                        "minion_count": m_cnt,
+                        "minion_alive": new_alive if (not is_edit or prev_dh.minion_count != m_cnt) else min(m_cnt, prev_dh.minion_alive),
+                        "minion_threshold": max(0, min(50, int(dh_min_thr_in.value or 3))) if adv_t == "minion" else 0,
+                        "atk_mod": (dh_atk_in.value or "+0").strip()[:16],
+                        "weapon_name": (dh_wpn_in.value or "").strip()[:80],
+                        "weapon_range": (dh_rng_in.value or "").strip()[:40],
+                        "weapon_damage": (dh_dmg_in.value or "").strip()[:60],
+                        "relentless_max": max(1, min(6, int(dh_rel_in.value or 1))),
+                        "horde_reduced_damage": (dh_horde_in.value or "").strip()[:60],
+                        "pool_name": (dh_pool_in.value or "").strip()[:80],
+                        "is_slow": bool(dh_slow_in.value),
+                        "has_evolution": bool(dh_evo_in.value),
+                        "motives": (dh_mot_in.value or "").strip()[:300],
+                        "env_type": (dh_env_type_in.value or "").strip()[:40],
+                        "impulses": (dh_imp_in.value or "").strip()[:300],
+                    }
+                )
+                lv_val = max(1, min(10, int(level_in.value or 1))) if (adv_t == "hero" or disp_in.value == "friendly") else None
+                extra = {
+                    "hp_max": new_hp_max,
+                    "hp_current": new_alive if adv_t == "minion" else max(0, new_hp_max - new_hp_marked),
+                    "ac": diff_v,
+                    "level": lv_val,
+                    "calc_inclusion": calc_inc_in.value or "auto",
+                    "dh": dh_val,
+                }
+            elif draw_steel_mode:
                 prev_ds = existing.ds if is_edit else DrawSteelCombatantState()
                 org = str(ds_org_in.value or "platoon")
                 m_cnt = max(1, min(16, int(ds_min_cnt_in.value or 4)))
@@ -1042,7 +1288,7 @@ def open_combatant_editor_dialog(
                 "init_mod": int(mod_in.value or 0) if mod_in is not None else 0,
                 "vulnerabilities": (vuln_in.value or "").strip()[:500] if vuln_in is not None else "",
                 "resistances": (res_in.value or "").strip()[:500] if res_in is not None else "",
-                "immunities": (imm_in.value or "").strip()[:500],
+                "immunities": (imm_in.value or "").strip()[:500] if imm_in is not None else "",
                 "condition_immunities": (cimm_in.value or "").strip()[:500] if cimm_in is not None else "",
                 "notes": (notes_in.value or "").strip()[:2000],
                 **extra,

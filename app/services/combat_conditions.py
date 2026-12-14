@@ -65,6 +65,20 @@ DRAW_STEEL_CONDITIONS: tuple[str, ...] = (
     "Weakened",
 )
 
+DAGGERHEART_COMBAT_CONDITIONS: tuple[str, ...] = (
+    "Hidden",
+    "Restrained",
+    "Vulnerable",
+    "Cloaked",
+    "Enraged",
+    "Frightened",
+    "Intimidated",
+    "Poisoned",
+    "Stunned",
+    "Taunted",
+    "Unstuck",
+)
+
 _STYLE_CONDITIONS: dict[SheetStyle, tuple[str, ...]] = {
     SheetStyle.DND5E: CORE_5E_CONDITIONS,
     SheetStyle.DND5E_2024: CORE_5E_CONDITIONS,
@@ -76,6 +90,7 @@ _STYLE_CONDITIONS: dict[SheetStyle, tuple[str, ...]] = {
     SheetStyle.CARBON: tuple(sorted(CORE_5E_CONDITIONS + CYBER_5E_EXTRA_CONDITIONS)),
     SheetStyle.SHADOWRUN_ANARCHY_2: SRA2_CONDITIONS,
     SheetStyle.DRAW_STEEL: DRAW_STEEL_CONDITIONS,
+    SheetStyle.DAGGERHEART: DAGGERHEART_COMBAT_CONDITIONS,
 }
 
 _DR_DEFAULT_STYLES: frozenset[SheetStyle] = frozenset({
@@ -103,6 +118,11 @@ def is_sra2_style(style_or_str: SheetStyle | str | None) -> bool:
 def is_draw_steel_style(style_or_str: SheetStyle | str | None) -> bool:
     """Return True if the encounter uses Draw Steel alternating-initiative & Stamina rules."""
     return system_family_for(resolve_style(style_or_str)) == SystemFamily.DRAW_STEEL
+
+
+def is_daggerheart_style(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Daggerheart Spotlight, Fear Pool, and Battle Points rules."""
+    return system_family_for(resolve_style(style_or_str)) == SystemFamily.DAGGERHEART
 
 
 def show_dr_by_default(style_or_str: SheetStyle | str | None) -> bool:

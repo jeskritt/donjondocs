@@ -18,10 +18,10 @@ import json
 from nicegui import context as nicegui_context, ui
 
 from app.rule_systems import SheetStyle
-from app.schemas.card_systems import DRAW_STEEL_CREATOR_LICENSE_FOOTER
+from app.schemas.card_systems import DAGGERHEART_DPCGL_FOOTER, DRAW_STEEL_CREATOR_LICENSE_FOOTER
 from app.schemas.combat import CombatEncounterState, EncounterUpdate
 from app.schemas.creature import CreatureCreate
-from app.services.combat_conditions import is_draw_steel_style, is_sra2_style
+from app.services.combat_conditions import is_daggerheart_style, is_draw_steel_style, is_sra2_style
 from app.services.combat_engine import import_keeps_into
 from app.services.combat_io import export_encounter_filename, export_pack_filename
 from app.services.combat_service import (
@@ -915,6 +915,10 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
             ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
                 "text-[11px] text-gray-500 text-center max-w-4xl mx-auto mt-3"
             )
+        elif is_daggerheart_style(view_state["system_style"]):
+            ui.label(DAGGERHEART_DPCGL_FOOTER).classes(
+                "text-[11px] text-gray-500 text-center max-w-4xl mx-auto mt-3"
+            )
 
     async def _load():
         await flush_pending_saver(f"combat:{encounter_id}")
@@ -936,6 +940,7 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
         use_dark_md = (
             is_sra2_style(enc.system_style)
             or is_draw_steel_style(enc.system_style)
+            or is_daggerheart_style(enc.system_style)
             or ("wound threshold" in found.stat_block_md.lower())
         )
         view_state["phb_style"] = not use_dark_md

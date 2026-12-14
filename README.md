@@ -6,7 +6,7 @@ DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
-*Explore more views in the **[Screenshot Gallery](docs/gallery.md)** — Daggerheart Sheet & Cards/Loadout, Draw Steel Combat Tracker & Malice Drawer, Domains Tracker, D&D 2024 Weapon Mastery, 2-column PHB Creature Catalog, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Combat Maneuvers, and the Admin Panel.*
+*Explore all 20 views — grouped by game system — in the **[Screenshot Gallery](docs/gallery.md)**: Daggerheart Sheet, Cards/Loadout, Battle Points & Spotlight/Fear Play Mode; Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer; 5e/A5e Sheets, D&D 2024 Weapon Mastery & Multi-System Combat Tracker; Shadowrun: Anarchy 2.0; 2-column PHB Creature Catalog; Domains Tracker; and the Admin Panel.*
 
 ## What it is
 
@@ -17,7 +17,7 @@ Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, c
 Next to your characters sit four campaign tools:
 - **Card Library (`/cards`)** — browse official seeded skill/ability/domain/heritage/item/title cards (**Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*; **Daggerheart**: *Core* & *Hope & Fear* / SRD 2.0), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
 - **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
-- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator** (including **Draw Steel** ES/EV budgets & Victories scaling), stage hidden waves and Keep PC rosters, roll initiative (or run **Draw Steel** alternating side-activation turns with Director's Malice pool, Monster Family Malice features, unified Minion Squads, and Villain Actions), and run turn-by-turn combat with auto-expiring conditions, Bloodied/Winded/Concentration alerts, and pop-out stat blocks.
+- **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator** (5e cross-system calculators, Shadowdark 1:1 LV, **Draw Steel** ES/EV budgets & Victories scaling, and **Daggerheart** SRD p.37 Battle Points), stage hidden waves and Keep PC rosters, and run system-native play modes: turn-based initiative (5e/Shadowdark/SRA2), **Draw Steel** alternating side-activation turns with Director's Malice & Minion Squads, or **Daggerheart** initiative-free **Spotlight & GM Fear Pool (0–12)** scenes with pinned Environments, Dynamic Countdowns, and Threshold Damage.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
 
 ## What it's not
@@ -112,6 +112,7 @@ Open **http://localhost:8080** in your browser and sign in!
 > - `examples/Kestrel (SRA2).json` (Shadowrun: Anarchy 2.0 — Combat Decker)
 >
 > Or go to **Combat Tracker → Import (.json)** to load a ready-to-run Adventure Pack:
+> - `examples/Sunken_Oasis_Ambush.daggerheart.adventure.json` (Daggerheart Core + Hope & Fear — 4 Tier 2 Heroes vs. Entombed Empress, Skin Beetles Horde, Stonemason Minions, Landshark, Basilisk, Vast Desert Environment, Loop & Dynamic Countdowns, and Hidden Solo Wave)
 > - `examples/Queen_Bargnot_Throne_Room.draw_steel.adventure.json` (Draw Steel — 4 Heroes vs. Queen Bargnot, Goblin Minion Squads, Hidden Wave & Snare Tripwire)
 > - `examples/Hound_Master_Ambush.adventure.json` (D&D 5e — Roadside Ambush w/ Initiative Groups)
 
@@ -154,7 +155,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 17 screenshots — including Daggerheart Character Sheet & Cards/Loadout, Draw Steel Alternating Play Mode & Malice Drawer, Combat Encounter Builder & Difficulty Calculator, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 20 screenshots — organized by game system — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Eleven rulesets across ten system cards
 
@@ -179,6 +180,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
   - All **13 classes** (9 Core + Hope & Fear's **Assassin**, **Brawler**, **Warlock**, and **Witch**), **26 Subclasses**, **24 Ancestries** (incl. Mixed Ancestry & Elemental Kin), **15 Communities**, **6 Transformations**, **24 Beastforms**, and **16 Martial Stances**.
   - **Cards & Loadout** tab + inline **Active Loadout** strip on the sheet: **210 seeded Domain Cards** across all **10 Domains** (including Hope & Fear's **Dread**), enforcing the official **5-card Loadout cap**, unlimited **Vault** with 1-click **Recall Cost** Stress swaps, permanent **Heritage & Features** cards, inline **Card Tokens**, and full custom/DM-shared card authoring via `/cards`.
   - **6 Character Traits** with tier-advancement marks, upward-marked **Hit Points**, **Stress** (with Vulnerable warning), **Armor Slots**, **Hope & Scars**, auto-calculated **Minor / Major / Severe Damage Thresholds** + interactive **Take Damage** modal, **Proficiency**-scaled Weapons & Armor auto-fill (312 weapons, 69 armor, 240 loot & consumables), **Abstract Gold** (`Handfuls`, `Bags`, `Chests`, plus optional `Coins` with 10-to-1 rollover & borrowing), **Experiences**, **Class Resource** & **Ranger Companion** trackers, and official 2-move **Short / Long Rest** Downtime dialogs.
+  - **GM Tools & Spotlight Combat Tracker:** **264 seeded Adversaries** (129 Core SRD + 135 Hope & Fear) and **47 Environments** (19 Core SRD + 28 Hope & Fear), live **Battle Points (`3×PCs + 2`)** encounter calculator with official adjustments, initiative-free **Spotlight** board (Heroes vs. Adversaries), sticky **GM Fear Pool (0–12)** with Scene Fear Spend Guide & Reference drawer, pinned **Active Scene Environments** with 1-click `Spend X Fear` buttons, **Standard / Loop / Dynamic (Progress & Consequence) Countdowns** & Hope & Fear **Shared Pools**, **Minor / Major / Severe** Threshold Damage modal, **Minion (X)** overflow defeat math, **Horde** half-HP alerts, **Relentless (X)**, **Slow**, **Evolution**, and optional **PC Action Tokens**.
 
 ### Allies, Stat Blocks & Notes
 - Every character has **Allies & Stat Blocks** and **Notes** tabs backed by Markdown.
@@ -186,7 +188,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 - Toggle **PHB style** on 5e-family sheets to render Allies and Notes in Player's Handbook typography.
 
 ### Creature Catalog (`/creatures`)
-- Build your own bestiary with **Monster (5e)**, **A5e Monster**, **Cyberpunk 5e NPC (DR)**, **Shadowdark Monster**, **Vehicle**, or **Shadowrun Threat** stat-block templates, PHB styling, dedicated single-creature viewer pages (`/creatures/{id}`), and a 1-column / 2-column layout toggle.
+- Build your own bestiary with **Monster (5e)**, **A5e Monster**, **Cyberpunk 5e NPC (DR)**, **Shadowdark Monster**, **Daggerheart Adversary**, **Daggerheart Environment**, **Vehicle**, or **Shadowrun Threat** stat-block templates, PHB styling, dedicated single-creature viewer pages (`/creatures/{id}`), and a 1-column / 2-column layout toggle.
 - Keep creatures private or flip **Public** to share read-only with your group (anyone can one-click **Copy** a public creature into their own editable catalog).
 - Paste a stat block and click **Update from stat block** to auto-extract name, size, type, and CR.
 - Search/filter by name, type, or size, and export/import single creatures as JSON.
@@ -279,7 +281,7 @@ Detailed docs live in [`docs/`](docs/):
 | [NiceGUI](docs/nicegui.md) | NiceGUI 4 patterns, `DebouncedSaver`, `DomainSyncHub`, sanctioned exceptions |
 | [Operations](docs/operations.md) | Backup & restore CLI (v6), Admin Panel backups, schema-version safety |
 | [RBAC](docs/rbac.md) | Roles, auth flow, service-layer authorization, Domains 4-tier sharing matrix |
-| [Screenshot Gallery](docs/gallery.md) | Visual tour across all 9 rulesets, Combat Tracker, Domains, and Admin Panel |
+| [Screenshot Gallery](docs/gallery.md) | Visual tour organized by system across all 11 rulesets, Combat Trackers, Domains, and Admin Panel |
 
 ## License
 
@@ -295,4 +297,5 @@ The game mechanics, rules, and trademarks referenced by the bundled data files (
 - **D&D 5e (2014 & 2024)** content is provided under the Wizards of the Coast [Systems Reference Document 5.1](https://dnd.wizards.com/resources/systems-reference-document) and [System Reference Document 5.2](https://www.dndbeyond.com/srd) (CC-BY-4.0).
 - **Level Up: Advanced 5e**, **Ultramodern5** (*REDUX 1.2*, *UM5-Armoury*, *Desert Power*, & *NeuroSpasta*, Dias Ex Machina Games), **Voidrunner**, **GeneFunk 2090** (*Core Rulebook* & *Shadows of Korea*, CRISPR Monkey Studios), and **Carbon 2185** (*Core Rulebook*, *Cities Sourcebook*, & *Interlinked*, Dragon Turtle Games) content is provided under the Open Game License v1.0a (`OGL.txt` in each catalog folder).
 - **Draw Steel** (*Heroes*, *Summoner*, and *Beastheart*) content under `data/draw_steel/` is included under the [DRAW STEEL Creator License](https://mcdm.gg/ds-license) (normalized from [SteelCompendium/data-unified](https://github.com/SteelCompendium/data-unified)). DonjonDocs is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
+- **Daggerheart** (*Core SRD* and *Hope & Fear* / SRD 2.0) content under `data/daggerheart/` is included under the Darrington Press Community Gaming License (DPCGL). This product includes materials from the Daggerheart System Reference Document 2.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License.
 - **Shadowdark RPG** and **Shadowrun: Anarchy 2.0** bundled data files contain only concise mechanical reference stats and blank/template layouts for personal play; all respective trademarks and game rules belong to their copyright holders.

@@ -14,9 +14,14 @@ from typing import Any, Awaitable, Callable
 
 from nicegui import ui
 
-from app.schemas.card_systems import DRAW_STEEL_CREATOR_LICENSE_FOOTER
+from app.schemas.card_systems import DAGGERHEART_DPCGL_FOOTER, DRAW_STEEL_CREATOR_LICENSE_FOOTER
 from app.schemas.combat import CombatEncounterState, Combatant, InitiativeGroup
-from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, show_dr_by_default
+from app.services.combat_conditions import (
+    is_daggerheart_style,
+    is_draw_steel_style,
+    is_sra2_style,
+    show_dr_by_default,
+)
 from app.services.combat_difficulty import (
     is_shadowdark_style,
     normalize_cr,
@@ -93,6 +98,7 @@ def render_setup_view(
     state = get_state()
     sra2_mode = is_sra2_style(system_style)
     draw_steel_mode = is_draw_steel_style(system_style)
+    daggerheart_mode = is_daggerheart_style(system_style)
     shadowdark_mode = is_shadowdark_style(system_style)
     show_calc = supports_difficulty_calculator(system_style)
     show_dr = show_dr_by_default(system_style) or any(c.dr > 0 for c in state.combatants)
@@ -269,7 +275,10 @@ def render_setup_view(
                     )
 
             with ui.row().classes("items-center gap-1.5 flex-wrap"):
-                if draw_steel_mode:
+                if daggerheart_mode:
+                    ui.badge("Spotlight Play • No Initiative", color="deep-purple-8").classes("text-[11px]")
+                    ui.badge(f"Fear {state.daggerheart.fear}/12", color="purple-9").props("outline").classes("text-[11px] font-mono")
+                elif draw_steel_mode:
                     first_lbl = "Heroes First" if state.draw_steel.first_side == "heroes" else "Director First"
                     roll_sfx = f" (d10: {state.draw_steel.first_side_roll})" if state.draw_steel.first_side_roll else ""
                     ui.badge(f"{first_lbl}{roll_sfx}", color="teal-9" if state.draw_steel.first_side == "heroes" else "pink-10").classes("text-[11px]")
@@ -330,6 +339,10 @@ def render_setup_view(
             ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
                 "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
             )
+        elif daggerheart_mode:
+            ui.label(DAGGERHEART_DPCGL_FOOTER).classes(
+                "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
+            )
         return
 
     # --- Render Combatant Setup Row Helper ---
@@ -354,7 +367,27 @@ def render_setup_view(
                 render_source_link(c, encounter_id, system_style, user)
                 if show_calc:
                     norm_cr = normalize_cr(c.cr)
-                    if draw_steel_mode:
+                    if daggerheart_mode:
+                        adv_t = c.dh.adv_type
+                        if adv_t == "environment":
+                            ui.badge(f"T{c.dh.tier} {c.dh.env_type or 'Environment'} • 0 BP", color="teal-9").props("outline").classes(
+                                "text-[10px] font-mono text-teal-200"
+                            )
+                        elif adv_t == "hero" or (c.disposition == "friendly" and c.level is not None):
+                            ui.badge(f"Lv {c.level or 1} Hero · T{c.dh.tier}", color="green-9").props("outline").classes(
+                                "text-[10px] font-mono text-emerald-300"
+                            )
+                        else:
+                            bp_map = {
+                                "minion": "1 BP/grp", "social": "1 BP", "support": "1 BP",
+                                "horde": "2 BP", "ranged": "2 BP", "skulk": "2 BP", "standard": "2 BP",
+                                "leader": "3 BP", "bruiser": "4 BP", "solo": "5 BP",
+                            }
+                            bp_s = bp_map.get(adv_t, "2 BP")
+                            t_lbl = f"T{c.dh.tier} {adv_t.title()}" + (f" (×{c.dh.minion_count})" if adv_t == "minion" else "")
+                            b_col = "red-10" if adv_t == "solo" else ("purple-9" if adv_t in {"leader", "bruiser"} else "blue-grey-8")
+                            ui.badge(f"{t_lbl} • {bp_s}", color=b_col).props("outline").classes("text-[10px] font-mono text-slate-200")
+                    elif draw_steel_mode:
                         org_lbl = c.ds.organization.title()
                         if c.disposition == "friendly" and c.level is not None:
                             ui.badge(f"Lvl {c.level} {org_lbl}", color="emerald-9").props("outline").classes(
@@ -431,7 +464,28 @@ def render_setup_view(
 
             # Stats summary
             with ui.row().classes("items-center gap-2 text-xs text-gray-300 no-wrap"):
-                if draw_steel_mode:
+                if daggerheart_mode:
+                    if c.dh.adv_type == "environment":
+                        diff_s = c.dh.difficulty_label or str(c.dh.difficulty or "11")
+                        ui.badge(f"Diff {diff_s}", color="cyan-9").classes("text-[11px] font-mono")
+                    elif c.dh.adv_type == "minion":
+                        ui.badge(f"Minions {c.dh.minion_alive}/{c.dh.minion_count} ({c.dh.minion_threshold or 3})", color="blue-grey-8").classes(
+                            "text-[11px] font-mono"
+                        )
+                        ui.badge(f"Diff {c.dh.difficulty or c.ac}", color="indigo-9").classes("text-[11px] font-mono")
+                    else:
+                        ui.badge(f"HP {c.dh.hp_marked}/{c.hp_max}", color="grey-9").classes("text-[11px] font-mono")
+                        if c.dh.stress_max > 0:
+                            ui.badge(f"Str {c.dh.stress_marked}/{c.dh.stress_max}", color="amber-9").classes("text-[11px] font-mono")
+                        ui.badge(
+                            f"{'Ev' if c.dh.adv_type == 'hero' else 'Diff'} {c.dh.difficulty or c.ac}",
+                            color="indigo-9",
+                        ).classes("text-[11px] font-mono")
+                        if c.dh.major_threshold is not None and c.dh.severe_threshold is not None:
+                            ui.label(f"T {c.dh.major_threshold}/{c.dh.severe_threshold}").classes(
+                                "text-[11px] font-mono text-gray-400"
+                            )
+                elif draw_steel_mode:
                     if c.ds.organization == "minion":
                         ui.badge(
                             f"Squad {c.ds.minion_count}×{c.ds.minion_stamina_each} ({c.hp_current}/{c.hp_max})",
@@ -460,7 +514,7 @@ def render_setup_view(
                     if show_dr and c.dr > 0:
                         ui.badge(f"DR {c.dr}", color="lime-9").classes("text-[11px] font-mono")
 
-                if not draw_steel_mode:
+                if not draw_steel_mode and not daggerheart_mode:
                     if not in_group:
                         init_num = ui.number(
                             value=c.initiative,
@@ -546,7 +600,7 @@ def render_setup_view(
                         else:
                             ui.label(f"(mod {g.init_mod:+d})").classes("text-xs text-gray-400 font-mono")
                     with ui.row().classes("items-center gap-1"):
-                        if not draw_steel_mode:
+                        if not draw_steel_mode and not daggerheart_mode:
                             g_init_in = ui.number(
                                 value=g.initiative,
                                 placeholder="Group Init",
@@ -596,5 +650,9 @@ def render_setup_view(
 
     if draw_steel_mode:
         ui.label(DRAW_STEEL_CREATOR_LICENSE_FOOTER).classes(
+            "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
+        )
+    elif daggerheart_mode:
+        ui.label(DAGGERHEART_DPCGL_FOOTER).classes(
             "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
         )

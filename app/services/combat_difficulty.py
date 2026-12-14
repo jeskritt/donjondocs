@@ -53,6 +53,7 @@ CALCULATOR_LABELS: dict[DifficultyCalculatorId, str] = {
     "forge_of_foes": "Forge of Foes (Lazy Benchmark)",
     "shadowdark": "Shadowdark (1:1 Monster LV)",
     "draw_steel": "Draw Steel (ES / EV Budget)",
+    "daggerheart": "Daggerheart (Battle Points)",
 }
 
 FIVE_E_CALCULATORS: tuple[DifficultyCalculatorId, ...] = (
@@ -74,6 +75,7 @@ _DEFAULT_CALCULATOR_BY_STYLE: dict[SheetStyle, DifficultyCalculatorId | None] = 
     SheetStyle.SHADOWDARK: "shadowdark",
     SheetStyle.SHADOWRUN_ANARCHY_2: None,
     SheetStyle.DRAW_STEEL: "draw_steel",
+    SheetStyle.DAGGERHEART: "daggerheart",
 }
 
 _ALLOWED_CALCULATORS_BY_STYLE: dict[SheetStyle, tuple[DifficultyCalculatorId, ...]] = {
@@ -87,6 +89,7 @@ _ALLOWED_CALCULATORS_BY_STYLE: dict[SheetStyle, tuple[DifficultyCalculatorId, ..
     SheetStyle.SHADOWDARK: ("shadowdark",),
     SheetStyle.SHADOWRUN_ANARCHY_2: (),
     SheetStyle.DRAW_STEEL: ("draw_steel",),
+    SheetStyle.DAGGERHEART: ("daggerheart",),
 }
 
 
@@ -113,6 +116,11 @@ def is_shadowdark_style(style_or_str: SheetStyle | str | None) -> bool:
 def is_draw_steel_style_calc(style_or_str: SheetStyle | str | None) -> bool:
     """Return True if the encounter uses Draw Steel ES/EV encounter building rules."""
     return resolve_style(style_or_str) == SheetStyle.DRAW_STEEL
+
+
+def is_daggerheart_style_calc(style_or_str: SheetStyle | str | None) -> bool:
+    """Return True if the encounter uses Daggerheart Battle Points rules."""
+    return resolve_style(style_or_str) == SheetStyle.DAGGERHEART
 
 
 def is_a5e_style(style_or_str: SheetStyle | str | None) -> bool:
@@ -808,6 +816,7 @@ def _classify_combatants(
     roster = _ResolvedRoster()
     shadowdark = calc_id == "shadowdark"
     draw_steel = calc_id == "draw_steel"
+    daggerheart = calc_id == "daggerheart"
     a5e = calc_id == "a5e"
 
     for c in state.combatants:
@@ -816,10 +825,18 @@ def _classify_combatants(
             roster.excluded.append(c)
             continue
 
+        # Daggerheart Scene Environments cost 0 BP and are never unrated enemies/PCs.
+        if daggerheart and c.dh.adv_type == "environment":
+            if c.visible or include_hidden:
+                roster.excluded.append(c)
+            else:
+                roster.hidden_enemies.append(c)
+            continue
+
         if inc == "party" or (inc == "auto" and c.disposition == "friendly"):
             if c.level is not None:
                 roster.party_pcs.append(c)
-            elif not shadowdark and not draw_steel and normalize_cr(c.cr) is not None:
+            elif not shadowdark and not draw_steel and not daggerheart and normalize_cr(c.cr) is not None:
                 if a5e or inc == "party":
                     roster.party_allies.append(c)
                 else:
@@ -833,7 +850,9 @@ def _classify_combatants(
             if not c.visible and not include_hidden:
                 roster.hidden_enemies.append(c)
                 continue
-            if draw_steel:
+            if daggerheart:
+                has_rating = c.dh.adv_type != "hero"
+            elif draw_steel:
                 has_rating = int(c.ds.ev or 0) > 0
             elif shadowdark:
                 has_rating = c.level is not None
@@ -1960,6 +1979,8 @@ def evaluate_encounter_difficulty(
         return _eval_shadowdark(roster, party_levels, party_source, base_kwargs)
     if calc_id == "draw_steel":
         return _eval_draw_steel(state, roster, party_levels, party_source, base_kwargs)
+    if calc_id == "daggerheart":
+        return _eval_daggerheart(state, roster, party_levels, party_source, cfg, base_kwargs)
     return DifficultyAssessment(supported=False)
 
 
@@ -2106,6 +2127,201 @@ def _eval_draw_steel(
         primary_metric_label=f"{total_ev} EV / {party_es} ES ({label} • {vic_hint})",
         primary_value=float(total_ev),
         primary_target=float(std_max),
+        gauge_pct=gauge_pct,
+        thresholds=thresholds,
+        secondary_metrics=secondary,
+        warnings=tuple(warnings),
+        contributions=all_rows,
+    )
+
+
+_DAGGERHEART_BP_COST: dict[str, int] = {
+    "minion": 1,   # per party-sized group
+    "social": 1,
+    "support": 1,
+    "horde": 2,
+    "ranged": 2,
+    "skulk": 2,
+    "standard": 2,
+    "leader": 3,
+    "bruiser": 4,
+    "solo": 5,
+    "environment": 0,
+}
+
+_DAGGERHEART_HEAVY_TYPES: frozenset[str] = frozenset({"bruiser", "horde", "leader", "solo"})
+
+
+def _dh_tier_for_avg_level(avg_level: float) -> int:
+    lvl = max(1, min(10, int(round(avg_level))))
+    if lvl == 1:
+        return 1
+    if lvl <= 4:
+        return 2
+    if lvl <= 7:
+        return 3
+    return 4
+
+
+def _eval_daggerheart(
+    state: CombatEncounterState,
+    roster: _ResolvedRoster,
+    party_levels: list[int],
+    party_source: str,
+    cfg: EncounterDifficultyConfig,
+    base_kwargs: dict[str, Any],
+) -> DifficultyAssessment:
+    """Official Daggerheart SRD p.37 Battle Points (BP) Encounter Calculator."""
+    party_size = max(1, len(party_levels))
+    clamped_levels = [max(1, min(10, lv)) for lv in party_levels]
+    avg_level = sum(clamped_levels) / party_size
+    party_tier = _dh_tier_for_avg_level(avg_level)
+
+    base_bp = (3 * party_size) + 2
+
+    non_env_enemies = [c for c in roster.enemies if c.dh.adv_type != "environment"]
+    solo_count = sum(1 for c in non_env_enemies if c.dh.adv_type == "solo")
+    has_lower_tier = any(int(c.dh.tier or 1) < party_tier for c in non_env_enemies)
+    has_heavy = any(c.dh.adv_type in _DAGGERHEART_HEAVY_TYPES for c in non_env_enemies)
+
+    # SRD p.37 Budget Adjustments
+    adj_parts: list[str] = []
+    adj_delta = 0
+    if cfg.dh_easier:
+        adj_delta -= 1
+        adj_parts.append("-1 easier")
+    if solo_count >= 2:
+        adj_delta -= 2
+        adj_parts.append(f"-2 ({solo_count} Solos)")
+    if cfg.dh_damage_boost:
+        adj_delta -= 2
+        adj_parts.append("-2 (+1d4/+2 dmg)")
+    if has_lower_tier:
+        adj_delta += 1
+        adj_parts.append("+1 lower-tier foe")
+    if non_env_enemies and not has_heavy:
+        adj_delta += 1
+        adj_parts.append("+1 no Bruiser/Horde/Leader/Solo")
+    if cfg.dh_harder:
+        adj_delta += 2
+        adj_parts.append("+2 harder")
+
+    budget_bp = max(1, base_bp + adj_delta)
+
+    # Calculate Battle Points spent (Minions = 1 BP per party-sized group, ceil across minion pool)
+    total_minions = sum(max(1, int(c.dh.minion_count or 1)) for c in non_env_enemies if c.dh.adv_type == "minion")
+    minion_groups_bp = math.ceil(total_minions / party_size) if total_minions > 0 else 0
+
+    spent_bp = minion_groups_bp
+    enemy_rows: list[CombatantContribution] = []
+    warnings: list[str] = []
+
+    for c in non_env_enemies:
+        adv_t = c.dh.adv_type
+        tier = max(1, min(4, int(c.dh.tier or 1)))
+        if tier > party_tier:
+            warnings.append(
+                f"'{c.name}' is Tier {tier} (Party is Tier {party_tier}) — higher-tier adversaries deal significantly heavier damage!"
+            )
+        if adv_t == "minion":
+            cnt = max(1, int(c.dh.minion_count or 1))
+            share_bp = cnt / party_size
+            enemy_rows.append(
+                CombatantContribution(
+                    combatant_id=c.id,
+                    name=c.name,
+                    disposition=c.disposition,
+                    visible=c.visible,
+                    calc_inclusion=c.calc_inclusion,
+                    resolved_side="enemy",
+                    raw_rating=f"T{tier} Minion (×{cnt})",
+                    effective_value=round(share_bp, 2),
+                    effective_label=f"{share_bp:.2g} BP ({cnt}/{party_size} grp)",
+                    note=f"Diff {c.dh.difficulty} • Minion ({c.dh.minion_threshold or 3})",
+                )
+            )
+        else:
+            bp = _DAGGERHEART_BP_COST.get(adv_t, 2)
+            spent_bp += bp
+            enemy_rows.append(
+                CombatantContribution(
+                    combatant_id=c.id,
+                    name=c.name,
+                    disposition=c.disposition,
+                    visible=c.visible,
+                    calc_inclusion=c.calc_inclusion,
+                    resolved_side="enemy",
+                    raw_rating=f"T{tier} {adv_t.title()}",
+                    effective_value=float(bp),
+                    effective_label=f"{bp} BP",
+                    note=f"Diff {c.dh.difficulty} • HP {c.hp_max}",
+                )
+            )
+
+    # Show active Environments in the breakdown at 0 BP
+    env_count = 0
+    for c in state.combatants:
+        if c.dh.adv_type == "environment" and (c.visible or cfg.include_hidden):
+            env_count += 1
+            enemy_rows.append(
+                CombatantContribution(
+                    combatant_id=c.id,
+                    name=c.name,
+                    disposition=c.disposition,
+                    visible=c.visible,
+                    calc_inclusion=c.calc_inclusion,
+                    resolved_side="excluded",
+                    raw_rating=f"T{c.dh.tier} {c.dh.env_type or 'Environment'}",
+                    effective_value=0.0,
+                    effective_label="0 BP",
+                    note="Scene Environment (no BP cost)",
+                )
+            )
+
+    if spent_bp > budget_bp:
+        warnings.append(
+            f"Spent {spent_bp} BP exceeds adjusted budget of {budget_bp} BP (+{spent_bp - budget_bp} BP over)."
+        )
+
+    easy_cap = max(1, budget_bp - 3)
+    hard_cap = budget_bp + 2
+
+    if not non_env_enemies:
+        label, sev = "No Adversaries", "none"
+    elif spent_bp <= easy_cap:
+        label, sev = "Easy", "easy"
+    elif spent_bp <= budget_bp:
+        label, sev = "Standard", "medium"
+    elif spent_bp <= hard_cap:
+        label, sev = "Hard", "hard"
+    else:
+        label, sev = "Deadly", "deadly"
+
+    thresholds = (
+        DifficultyThreshold("Easy", float(easy_cap), "BP", "easy", spent_bp > 0),
+        DifficultyThreshold("Standard", float(budget_bp), "BP", "medium", spent_bp > easy_cap),
+        DifficultyThreshold("Hard", float(hard_cap), "BP", "hard", spent_bp > budget_bp),
+        DifficultyThreshold("Deadly", float(hard_cap + 1), "BP", "deadly", spent_bp > hard_cap),
+    )
+    gauge_pct = min(130.0, (spent_bp / max(1, budget_bp)) * 100.0) if spent_bp > 0 else 0.0
+
+    adj_summary = ", ".join(adj_parts) if adj_parts else "None"
+    secondary = (
+        ("Party Tier", f"Tier {party_tier} ({party_size} PCs, avg Lv {avg_level:.1f})"),
+        ("Base Budget", f"{base_bp} BP (3×{party_size} + 2)"),
+        ("Adjustments", adj_summary),
+        ("Active Environments", f"{env_count} (0 BP)"),
+    )
+    all_rows = tuple(
+        enemy_rows + _build_base_contributions(roster, calc_id="daggerheart", party_source=party_source)
+    )
+    return DifficultyAssessment(
+        **base_kwargs,
+        difficulty_label=label,
+        severity=sev,
+        primary_metric_label=f"{spent_bp} / {budget_bp} BP ({label} • Tier {party_tier})",
+        primary_value=float(spent_bp),
+        primary_target=float(budget_bp),
         gauge_pct=gauge_pct,
         thresholds=thresholds,
         secondary_metrics=secondary,

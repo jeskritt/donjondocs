@@ -14,7 +14,7 @@ from typing import Any
 from app.builders import get_builder
 from app.rule_systems import SheetStyle
 from app.schemas.registry import parse_character
-from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, resolve_style
+from app.services.combat_conditions import is_daggerheart_style, is_draw_steel_style, is_sra2_style, resolve_style
 from app.services.combat_difficulty import normalize_cr
 
 # Strictly linear patterns (no nested unbounded quantifiers).
@@ -240,6 +240,127 @@ def parse_combat_stats(
                 ds_out["with_captain"] = wc
         return ds_out
 
+    # 2.6 Daggerheart Adversary & Environment Markdown stat-block extraction.
+    joined_top = "\n".join(_strip_md_emphasis(ln) for ln in lines[:12])
+    looks_dh = is_daggerheart_style(style) or (
+        bool(re.search(r"\bTier\s+[1-4]\s+(?:Minion|Social|Support|Horde|Ranged|Skulk|Standard|Leader|Bruiser|Solo|Event|Exploration|Traversal)\b", joined_top, re.IGNORECASE))
+        and any("difficulty" in ln.lower() for ln in lines[:12])
+    )
+    if looks_dh:
+        dh_out: dict[str, Any] = {}
+        if "name" in out:
+            dh_out["name"] = out["name"]
+        full_plain = "\n".join(_strip_md_emphasis(ln) for ln in lines)
+
+        m_env = re.search(
+            r"\bTier\s+([1-4])\s+(Event|Exploration|Social|Traversal)\s+Environment\b",
+            joined_top,
+            re.IGNORECASE,
+        )
+        m_adv = re.search(
+            r"\bTier\s+([1-4])\s+(Minion|Social|Support|Horde|Ranged|Skulk|Standard|Leader|Bruiser|Solo)\b",
+            joined_top,
+            re.IGNORECASE,
+        )
+        is_env = bool(m_env) or (
+            any("impulses:" in ln.lower() for ln in lines[:12])
+            and not any("thresholds:" in ln.lower() for ln in lines[:12])
+        )
+        if is_env:
+            dh_out["adv_type"] = "environment"
+            dh_out["tier"] = int(m_env.group(1)) if m_env else 1
+            dh_out["env_type"] = m_env.group(2).title() if m_env else "Exploration"
+            m_diff = re.search(r"\bDifficulty:\s*([^\n|]+)", joined_top, re.IGNORECASE)
+            if m_diff:
+                diff_lbl = m_diff.group(1).strip()
+                dh_out["difficulty_label"] = diff_lbl[:40]
+                m_dn = re.search(r"(\d+)", diff_lbl)
+                dh_out["difficulty"] = int(m_dn.group(1)) if m_dn else 0
+                dh_out["ac"] = dh_out["difficulty"]
+            m_imp = re.search(r"\bImpulses:\s*([^\n]+)", joined_top, re.IGNORECASE)
+            if m_imp:
+                dh_out["impulses"] = m_imp.group(1).strip()[:300]
+            dh_out["hp_max"] = 0
+            dh_out["hp_current"] = 0
+            dh_out["stress_max"] = 0
+        else:
+            if m_adv:
+                dh_out["tier"] = int(m_adv.group(1))
+                dh_out["adv_type"] = m_adv.group(2).lower()
+            m_diff = re.search(r"\bDifficulty:\s*(\d+)", joined_top, re.IGNORECASE)
+            if m_diff:
+                dh_out["difficulty"] = int(m_diff.group(1))
+                dh_out["ac"] = int(m_diff.group(1))
+            m_th = re.search(r"\bThresholds:\s*(None|\d+\s*/\s*\d+)", joined_top, re.IGNORECASE)
+            if m_th and m_th.group(1).lower() != "none":
+                parts = [int(p.strip()) for p in m_th.group(1).split("/")]
+                dh_out["major_threshold"] = parts[0]
+                dh_out["severe_threshold"] = parts[1]
+            m_hp = re.search(r"\bHP:\s*(\d+)", joined_top, re.IGNORECASE)
+            if m_hp:
+                dh_out["hp_max"] = int(m_hp.group(1))
+                dh_out["hp_current"] = int(m_hp.group(1))
+            m_st = re.search(r"\bStress:\s*(\d+)", joined_top, re.IGNORECASE)
+            if m_st:
+                dh_out["stress_max"] = int(m_st.group(1))
+            m_atk = re.search(
+                r"\bATK:\s*([+-−]?\d+(?:d\d+)?)\s*\|\s*([^|:]+?):\s*([^|\n]+?)\s*\|\s*([^\n]+)",
+                joined_top,
+                re.IGNORECASE,
+            )
+            if m_atk:
+                dh_out["atk_mod"] = m_atk.group(1).replace("−", "-").strip()[:16]
+                dh_out["weapon_name"] = m_atk.group(2).strip()[:80]
+                dh_out["weapon_range"] = m_atk.group(3).strip()[:40]
+                dh_out["weapon_damage"] = m_atk.group(4).strip()[:60]
+            m_mot = re.search(r"\bMotives\s*&\s*Tactics:\s*([^\n]+)", joined_top, re.IGNORECASE)
+            if m_mot:
+                dh_out["motives"] = m_mot.group(1).strip()[:300]
+            m_exp = re.search(r"\bExperience:\s*([^\n]+)", joined_top, re.IGNORECASE)
+            if m_exp:
+                dh_out["experiences"] = m_exp.group(1).strip()[:240]
+            m_min = re.search(r"\bMinion\s*\((\d+)\)", full_plain, re.IGNORECASE)
+            if m_min:
+                dh_out["minion_threshold"] = int(m_min.group(1))
+            m_hor = re.search(r"\bHorde\s*\(([^)]+)\)", full_plain, re.IGNORECASE)
+            if m_hor:
+                dh_out["horde_reduced_damage"] = m_hor.group(1).strip()[:60]
+            m_rel = re.search(r"\bRelentless\s*\((\d+)\)", full_plain, re.IGNORECASE)
+            if m_rel:
+                dh_out["relentless_max"] = max(1, min(6, int(m_rel.group(1))))
+            if re.search(r"\bSlow\s*[—–-]\s*Passive:", full_plain, re.IGNORECASE):
+                dh_out["is_slow"] = True
+            if re.search(r"[—–-]\s*Evolution:", full_plain, re.IGNORECASE):
+                dh_out["has_evolution"] = True
+            m_pool = re.search(r"add a token to the ([A-Z][A-Za-z'’ \-]+? Pool)\b", full_plain)
+            if m_pool:
+                dh_out["pool_name"] = m_pool.group(1).strip()[:80]
+
+        # Extract Fear-spending features for quick GM buttons
+        fear_feats: list[dict] = []
+        for ln in lines:
+            plain = _strip_md_emphasis(ln)
+            fm = re.match(r"^([^:—–-]{2,60})\s*[—–-]\s*(Action|Reaction|Passive|Evolution)\s*:\s*(.+)$", plain)
+            if not fm:
+                continue
+            f_text = fm.group(3).strip()
+            cost_m = re.search(r"\bSpend\s+(a|an|X|\d+)\s+Fear\b", f_text, re.IGNORECASE)
+            if cost_m:
+                tok = cost_m.group(1).lower()
+                cost_val = 1 if tok in {"a", "an", "x"} else int(tok)
+                fear_feats.append(
+                    {
+                        "name": fm.group(1).strip()[:60],
+                        "kind": fm.group(2).title(),
+                        "cost": cost_val,
+                        "variable_cost": tok == "x",
+                        "text": f_text[:400],
+                    }
+                )
+        if fear_feats:
+            dh_out["fear_features"] = fear_feats[:16]
+        return dh_out
+
     # 3. 5e-family / Shadowdark extraction.
     resolved_style = resolve_style(style) if style is not None else None
     if "DEX" in table:
@@ -461,6 +582,36 @@ def extract_character_combat_stats(record: Any) -> dict[str, Any]:
             "victories": int(top_bar.get("victories") or 0),
             "heroic_resource_name": str(vitals.get("heroic_resource_name") or ""),
             "heroic_resource_current": int(vitals.get("heroic_resource_current") or 0),
+        }
+
+    if is_daggerheart_style(style):
+        vitals = vd.get("vitals") or {}
+        top_bar = vd.get("top_bar") or {}
+        lvl = max(1, min(10, int(top_bar.get("level") or getattr(parsed, "level", 1))))
+        tier = max(1, min(4, int(top_bar.get("tier") or 1)))
+        evasion = max(0, int(vitals.get("evasion") or 10))
+        hp_max = max(1, int(vitals.get("hp_max") or 6))
+        hp_marked = max(0, min(hp_max, int(vitals.get("hp_marked") or 0)))
+        stress_max = max(1, int(vitals.get("stress_max") or 6))
+        stress_marked = max(0, min(stress_max, int(vitals.get("stress_marked") or 0)))
+        return {
+            "name": record.name,
+            "level": lvl,
+            "ac": evasion,
+            "hp_max": hp_max,
+            "hp_current": max(0, hp_max - hp_marked),
+            "adv_type": "hero",
+            "tier": tier,
+            "difficulty": evasion,
+            "major_threshold": int(vitals.get("major_threshold") or lvl),
+            "severe_threshold": int(vitals.get("severe_threshold") or (2 * lvl)),
+            "hp_marked": hp_marked,
+            "stress_marked": stress_marked,
+            "stress_max": stress_max,
+            "armor_score": max(0, min(12, int(vitals.get("armor_score") or 0))),
+            "armor_slots_marked": max(0, min(12, int(vitals.get("armor_marked") or 0))),
+            "hope_current": max(0, min(6, int(vitals.get("hope_current") or 2))),
+            "hope_max": max(0, min(6, int(vitals.get("hope_max") or 6))),
         }
 
     top_bar = vd.get("top_bar") or {}

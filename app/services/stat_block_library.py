@@ -67,6 +67,20 @@ def _parse_json_dict(raw: str | None) -> dict | None:
         return None
 
 
+_DH_BP_COST_BY_TYPE: dict[str, int] = {
+    "minion": 1,
+    "social": 1,
+    "support": 1,
+    "horde": 2,
+    "ranged": 2,
+    "skulk": 2,
+    "standard": 2,
+    "leader": 3,
+    "bruiser": 4,
+    "solo": 5,
+}
+
+
 def extract_ability_stat_block(row: GlobalAbility) -> dict:
     """Extract structured Amp metadata and optional Allies stat block from a `GlobalAbility` row."""
     meta = _parse_json_dict(row.features) or {}
@@ -82,6 +96,8 @@ def extract_ability_stat_block(row: GlobalAbility) -> dict:
         "ds_monster": meta.get("ds_monster") if isinstance(meta.get("ds_monster"), dict) else None,
         "monster_family": str(meta.get("monster_family") or ""),
         "malice_features": meta.get("malice_features") if isinstance(meta.get("malice_features"), list) else [],
+        "dh_adversary": meta.get("dh_adversary") if isinstance(meta.get("dh_adversary"), dict) else None,
+        "dh_environment": meta.get("dh_environment") if isinstance(meta.get("dh_environment"), dict) else None,
     }
 
 
@@ -169,11 +185,28 @@ async def list_ally_presets(
             continue
         seen_keys.add(key)
         ds_m = info.get("ds_monster")
+        dh_adv = info.get("dh_adversary")
+        dh_env = info.get("dh_environment")
+        extra_meta: dict | None = ds_m
         if ds_m and style == SheetStyle.DRAW_STEEL:
             org_lbl = str(ds_m.get("organization") or "").title()
             ev_val = ds_m.get("ev", 0)
             lvl_val = ds_m.get("level", 1)
             lbl = f"[{ally_type} · L{lvl_val} {org_lbl} · EV {ev_val}] {row.name}"
+        elif dh_adv and style == SheetStyle.DAGGERHEART:
+            t_val = int(dh_adv.get("tier") or 1)
+            adv_t = str(dh_adv.get("adv_type") or "standard").lower()
+            diff_val = dh_adv.get("difficulty", 11)
+            bp_val = _DH_BP_COST_BY_TYPE.get(adv_t, 2)
+            bp_lbl = "1 BP/grp" if adv_t == "minion" else f"{bp_val} BP"
+            lbl = f"[Adversary · T{t_val} {adv_t.title()} · Diff {diff_val} · {bp_lbl}] {row.name}"
+            extra_meta = {"kind": "adversary", **dh_adv}
+        elif dh_env and style == SheetStyle.DAGGERHEART:
+            t_val = int(dh_env.get("tier") or 1)
+            env_t = str(dh_env.get("env_type") or "Exploration")
+            diff_lbl = str(dh_env.get("difficulty_label") or dh_env.get("difficulty") or "11")
+            lbl = f"[Environment · T{t_val} {env_t} · Diff {diff_lbl}] {row.name}"
+            extra_meta = {"kind": "environment", **dh_env}
         else:
             lbl = f"[Library · {ally_type}] {row.name}"
         presets.append(
@@ -184,7 +217,7 @@ async def list_ally_presets(
                 ally_type=str(ally_type),
                 body_md=stat_md,
                 source_group="Library",
-                extra_meta=ds_m,
+                extra_meta=extra_meta,
             )
         )
 

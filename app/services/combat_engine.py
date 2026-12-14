@@ -1111,3 +1111,343 @@ def apply_last_stand_stamina(state: CombatEncounterState) -> tuple[CombatEncount
             c.hp_temp = 0
             affected += 1
     return out, affected
+
+
+# ---------------------------------------------------------------------------
+# Daggerheart Spotlight, Fear Pool, Threshold Damage & Countdown Engine
+# ---------------------------------------------------------------------------
+
+DaggerheartDualityOutcome = Literal[
+    "crit",
+    "success_hope",
+    "success_fear",
+    "failure_hope",
+    "failure_fear",
+]
+
+_DH_DYNAMIC_PROGRESS_TICKS: dict[DaggerheartDualityOutcome, int] = {
+    "crit": 3,
+    "success_hope": 2,
+    "success_fear": 1,
+    "failure_hope": 0,
+    "failure_fear": 0,
+}
+
+_DH_DYNAMIC_CONSEQUENCE_TICKS: dict[DaggerheartDualityOutcome, int] = {
+    "crit": 0,
+    "success_hope": 0,
+    "success_fear": 1,
+    "failure_hope": 2,
+    "failure_fear": 3,
+}
+
+
+def adjust_daggerheart_fear(
+    state: CombatEncounterState,
+    delta: int,
+) -> tuple[CombatEncounterState, str]:
+    """Adjust the GM Fear Pool within Daggerheart's official 0-12 cap (SRD p.34)."""
+    out = state.model_copy(deep=True)
+    old = int(out.daggerheart.fear or 0)
+    new_val = max(0, min(12, old + int(delta)))
+    out.daggerheart.fear = new_val
+    if delta > 0 and old >= 12:
+        return out, "Fear Pool already at maximum (12/12)"
+    if delta < 0 and old <= 0:
+        return out, "Fear Pool is already empty (0/12)"
+    verb = "Gained" if new_val > old else "Spent"
+    return out, f"{verb} {abs(new_val - old)} Fear ({new_val}/12)"
+
+
+def set_daggerheart_fear(
+    state: CombatEncounterState,
+    value: int,
+) -> CombatEncounterState:
+    """Directly set the GM Fear Pool (clamped 0-12)."""
+    out = state.model_copy(deep=True)
+    out.daggerheart.fear = max(0, min(12, int(value)))
+    return out
+
+
+def spotlight_daggerheart_combatant(
+    state: CombatEncounterState,
+    combatant_id: str,
+    *,
+    spend_fear: bool = False,
+) -> tuple[CombatEncounterState, str]:
+    """Move the Daggerheart Spotlight onto a Hero or Adversary.
+
+    - Heroes: hands Spotlight to PCs, resets adversaries' per-GM-turn Relentless counters,
+      and (when `use_action_tokens` is enabled) increments the hero's Action Token (auto-clearing
+      all PC tokens once every living PC has spent all 3 tokens, SRD p.36).
+    - Adversaries: hands Spotlight to the GM, optionally spends 1 Fear to spotlight an
+      additional adversary, tracks `Slow` prep token vs. execution, and enforces `Relentless (X)`.
+    """
+    out = state.model_copy(deep=True)
+    target = next((c for c in out.combatants if c.id == combatant_id), None)
+    if target is None:
+        return out, ""
+
+    if target.disposition == "friendly" or target.dh.adv_type == "hero":
+        out.daggerheart.spotlight_holder = "pcs"
+        out.daggerheart.spotlight_combatant_id = target.id
+        for c in out.combatants:
+            c.dh.spotlights_this_turn = 0
+        extra = ""
+        if out.daggerheart.use_action_tokens:
+            if target.dh.action_tokens < 3:
+                target.dh.action_tokens += 1
+            living_pcs = [
+                c for c in out.combatants
+                if c.visible and (c.disposition == "friendly" or c.dh.adv_type == "hero")
+                and (c.hp_max <= 0 or c.dh.hp_marked < c.hp_max)
+            ]
+            if living_pcs and all(pc.dh.action_tokens >= 3 for pc in living_pcs):
+                for pc in living_pcs:
+                    pc.dh.action_tokens = 0
+                extra = " — all PCs spent 3 tokens (Action Tokens refreshed!)"
+            else:
+                extra = f" (Token {target.dh.action_tokens}/3)"
+        return out, f"Spotlight → {target.name}{extra}"
+
+    # Adversary spotlight
+    if spend_fear:
+        if out.daggerheart.fear <= 0:
+            return out, "Not enough Fear (0/12) to spend for an additional Spotlight!"
+        out.daggerheart.fear -= 1
+
+    out.daggerheart.spotlight_holder = "gm"
+    out.daggerheart.spotlight_combatant_id = target.id
+
+    rel_max = max(1, int(target.dh.relentless_max or 1))
+    if target.dh.spotlights_this_turn >= rel_max:
+        warn = (
+            f"Spotlight → {target.name} (already acted {target.dh.spotlights_this_turn}/{rel_max} this GM turn"
+            + (f" — Relentless ({rel_max}) cap reached" if rel_max > 1 else "")
+            + ")"
+        )
+        return out, warn
+
+    target.dh.spotlights_this_turn += 1
+    fear_note = f" (-1 Fear → {out.daggerheart.fear}/12)" if spend_fear else ""
+    if target.dh.is_slow:
+        if not target.dh.slow_prepped:
+            target.dh.slow_prepped = True
+            return out, f"Spotlight → {target.name}: placed Slow prep token{fear_note}"
+        target.dh.slow_prepped = False
+        return out, f"Spotlight → {target.name}: resolved Slow action!{fear_note}"
+
+    rel_note = f" [{target.dh.spotlights_this_turn}/{rel_max}]" if rel_max > 1 else ""
+    return out, f"Spotlight → {target.name}{rel_note}{fear_note}"
+
+
+def return_spotlight_to_pcs(state: CombatEncounterState) -> tuple[CombatEncounterState, str]:
+    """Return the Spotlight to the Players and reset adversaries' per-GM-turn spotlight counters."""
+    out = state.model_copy(deep=True)
+    out.daggerheart.spotlight_holder = "pcs"
+    out.daggerheart.spotlight_combatant_id = None
+    for c in out.combatants:
+        c.dh.spotlights_this_turn = 0
+    return out, "Spotlight returned to the Heroes"
+
+
+def is_daggerheart_horde_half(combatant: Combatant) -> bool:
+    """Return True when a Horde adversary has marked at least half its HP (SRD p.38)."""
+    if combatant.dh.adv_type != "horde" or combatant.hp_max <= 0:
+        return False
+    half_mark = (combatant.hp_max + 1) // 2
+    return combatant.dh.hp_marked >= half_mark
+
+
+def apply_daggerheart_damage(
+    combatant: Combatant,
+    raw_damage: int = 0,
+    *,
+    direct_hp_marks: int | None = None,
+    armor_reduce: bool = False,
+) -> tuple[Combatant, str]:
+    """Apply raw threshold damage or direct HP marks/healing to a Daggerheart combatant.
+
+    - Minion (X): any positive raw damage defeats `1 + (raw_damage // X)` minions from `minion_alive`.
+    - Thresholds: `< Major` = Minor (1 HP), `Major..Severe-1` = Major (2 HP), `>= Severe` = Severe (3 HP).
+      `Thresholds: None` marks 1 HP on any positive damage.
+    - Optional `armor_reduce=True` (Heroes) marks 1 Armor Slot to step severity down by 1.
+    - Horde alert triggers when HP marked crosses half of `hp_max`.
+    """
+    c = combatant.model_copy(deep=True)
+
+    # Direct HP mark / heal path (e.g. +1 / +2 / +3 / -1 buttons)
+    if direct_hp_marks is not None:
+        delta = int(direct_hp_marks)
+        if c.dh.adv_type == "minion":
+            old_alive = int(c.dh.minion_alive)
+            new_alive = max(0, min(c.dh.minion_count, old_alive - delta))
+            c.dh.minion_alive = new_alive
+            c.dh.hp_marked = max(0, c.dh.minion_count - new_alive)
+            c.hp_max = c.dh.minion_count
+            c.hp_current = new_alive
+            diff = old_alive - new_alive
+            if diff > 0:
+                return c, f"{c.name}: {diff} minion(s) defeated ({new_alive}/{c.dh.minion_count} left)"
+            if diff < 0:
+                return c, f"{c.name}: restored {-diff} minion(s) ({new_alive}/{c.dh.minion_count} left)"
+            return c, f"{c.name}: unchanged"
+
+        old_m = int(c.dh.hp_marked)
+        was_half = is_daggerheart_horde_half(c)
+        new_m = max(0, min(c.hp_max, old_m + delta)) if c.hp_max > 0 else max(0, old_m + delta)
+        c.dh.hp_marked = new_m
+        c.hp_current = max(0, c.hp_max - new_m)
+        if delta < 0:
+            return c, f"{c.name}: cleared {old_m - new_m} HP ({new_m}/{c.hp_max} marked)"
+        msg = f"{c.name}: marked {new_m - old_m} HP ({new_m}/{c.hp_max})"
+        if c.hp_max > 0 and new_m >= c.hp_max:
+            msg += " — DEFEATED!"
+        elif not was_half and is_daggerheart_horde_half(c) and c.dh.horde_reduced_damage:
+            msg += f" — Horde at half HP! Attack drops to {c.dh.horde_reduced_damage}"
+        return c, msg
+
+    dmg = max(0, int(raw_damage))
+    if dmg <= 0:
+        return c, f"{c.name}: 0 damage"
+
+    # Minion (X) overflow defeat rule (SRD p.38)
+    if c.dh.adv_type == "minion":
+        thresh = int(c.dh.minion_threshold or 0)
+        defeated = 1 + (dmg // thresh if thresh > 0 else 0)
+        old_alive = int(c.dh.minion_alive)
+        actual = min(old_alive, defeated)
+        c.dh.minion_alive = max(0, old_alive - actual)
+        c.dh.hp_marked = max(0, c.dh.minion_count - c.dh.minion_alive)
+        c.hp_max = c.dh.minion_count
+        c.hp_current = c.dh.minion_alive
+        overflow_note = f" (Minion {thresh} overflow)" if defeated > 1 and thresh > 0 else ""
+        suffix = " — SQUAD WIPED!" if c.dh.minion_alive == 0 else f" ({c.dh.minion_alive}/{c.dh.minion_count} left)"
+        return c, f"{c.name}: {dmg} dmg defeats {actual} minion(s){overflow_note}{suffix}"
+
+    # Threshold classification (Minor 1 / Major 2 / Severe 3)
+    major = c.dh.major_threshold
+    severe = c.dh.severe_threshold
+    if major is None or severe is None:
+        severity, marks = "Hit", 1
+    elif dmg >= severe:
+        severity, marks = "Severe", 3
+    elif dmg >= major:
+        severity, marks = "Major", 2
+    else:
+        severity, marks = "Minor", 1
+
+    armor_note = ""
+    if armor_reduce and c.dh.armor_score > c.dh.armor_slots_marked and marks > 0:
+        c.dh.armor_slots_marked += 1
+        marks = max(0, marks - 1)
+        reduced_names = {0: "None", 1: "Minor", 2: "Major"}
+        armor_note = f" → Armor reduces to {reduced_names.get(marks, 'Minor')} ({marks} HP)"
+
+    was_half = is_daggerheart_horde_half(c)
+    c.dh.hp_marked = min(c.hp_max, c.dh.hp_marked + marks) if c.hp_max > 0 else c.dh.hp_marked + marks
+    c.hp_current = max(0, c.hp_max - c.dh.hp_marked)
+
+    msg = f"{c.name}: {dmg} dmg = {severity} ({marks} HP){armor_note} [{c.dh.hp_marked}/{c.hp_max}]"
+    if c.hp_max > 0 and c.dh.hp_marked >= c.hp_max:
+        msg += " — DEFEATED!"
+    elif not was_half and is_daggerheart_horde_half(c) and c.dh.horde_reduced_damage:
+        msg += f" — Horde at half HP! Attack drops to {c.dh.horde_reduced_damage}"
+    return c, msg
+
+
+def adjust_daggerheart_stress(
+    combatant: Combatant,
+    delta: int,
+) -> tuple[Combatant, str]:
+    """Mark (+delta) or clear (-delta) Stress on a Daggerheart combatant (overflow marks HP per SRD p.20)."""
+    c = combatant.model_copy(deep=True)
+    d = int(delta)
+    if d < 0:
+        old_s = c.dh.stress_marked
+        c.dh.stress_marked = max(0, old_s + d)
+        return c, f"{c.name}: cleared {old_s - c.dh.stress_marked} Stress ({c.dh.stress_marked}/{c.dh.stress_max})"
+
+    if d == 0:
+        return c, ""
+
+    overflow_hp = 0
+    for _ in range(d):
+        if c.dh.stress_max > 0 and c.dh.stress_marked < c.dh.stress_max:
+            c.dh.stress_marked += 1
+        else:
+            overflow_hp += 1
+
+    if overflow_hp > 0:
+        c.dh.hp_marked = min(c.hp_max, c.dh.hp_marked + overflow_hp) if c.hp_max > 0 else c.dh.hp_marked + overflow_hp
+        c.hp_current = max(0, c.hp_max - c.dh.hp_marked)
+        return c, f"{c.name}: Stress full — {overflow_hp} overflow HP marked! ({c.dh.hp_marked}/{c.hp_max} HP)"
+
+    vuln = " — VULNERABLE (Stress Full)!" if c.dh.stress_max > 0 and c.dh.stress_marked >= c.dh.stress_max else ""
+    return c, f"{c.name}: Stress {c.dh.stress_marked}/{c.dh.stress_max}{vuln}"
+
+
+def tick_daggerheart_countdown(
+    state: CombatEncounterState,
+    countdown_id: str,
+    *,
+    delta: int | None = None,
+    duality_outcome: DaggerheartDualityOutcome | None = None,
+) -> tuple[CombatEncounterState, str]:
+    """Tick a Daggerheart Countdown manually (`delta`) or via a Dynamic Duality Roll outcome (SRD p.35)."""
+    out = state.model_copy(deep=True)
+    cd = next((x for x in out.daggerheart.countdowns if x.id == countdown_id), None)
+    if cd is None:
+        return out, ""
+
+    if duality_outcome is not None:
+        if cd.kind == "progress":
+            step = _DH_DYNAMIC_PROGRESS_TICKS.get(duality_outcome, 0)
+        elif cd.kind == "consequence":
+            step = _DH_DYNAMIC_CONSEQUENCE_TICKS.get(duality_outcome, 0)
+        else:
+            step = 1
+        if step == 0:
+            return out, f"{cd.name}: no change on {duality_outcome.replace('_', ' ')}"
+        change = -step
+    else:
+        change = int(delta if delta is not None else -1)
+
+    new_val = max(0, min(30, cd.current_value + change))
+    cd.current_value = new_val
+    if new_val == 0 and change < 0:
+        cd.triggered_count += 1
+        if cd.kind == "loop":
+            cd.current_value = cd.starting_value
+            return out, f"🔁 {cd.name} TRIGGERED (#{cd.triggered_count}) — Loop reset to {cd.starting_value}!"
+        return out, f"⏱ {cd.name} TRIGGERED!"
+    return out, f"{cd.name}: {cd.current_value}/{cd.starting_value}"
+
+
+def adjust_daggerheart_shared_pool(
+    state: CombatEncounterState,
+    pool_id: str,
+    delta: int,
+) -> CombatEncounterState:
+    """Increment/decrement or clear a Hope & Fear Shared Token Pool."""
+    out = state.model_copy(deep=True)
+    for pool in out.daggerheart.shared_pools:
+        if pool.id == pool_id:
+            pool.tokens = max(0, min(99, pool.tokens + int(delta)))
+            break
+    return out
+
+
+def spend_daggerheart_fear_feature(
+    state: CombatEncounterState,
+    source_name: str,
+    feature_name: str,
+    cost: int = 1,
+) -> tuple[CombatEncounterState, str]:
+    """Spend `cost` Fear from the GM Fear Pool to activate an Adversary or Environment feature."""
+    out = state.model_copy(deep=True)
+    c_val = max(1, int(cost))
+    if out.daggerheart.fear < c_val:
+        return out, f"Need {c_val} Fear for {feature_name} (only {out.daggerheart.fear}/12 available)!"
+    out.daggerheart.fear -= c_val
+    return out, f"Spent {c_val} Fear → {source_name}: {feature_name} ({out.daggerheart.fear}/12 Fear left)"
