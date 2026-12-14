@@ -18,7 +18,7 @@ from app.schemas.combat import (
     DifficultyCalculatorId,
     EncounterDifficultyConfig,
 )
-from app.services.combat_conditions import is_draw_steel_style
+from app.services.combat_conditions import is_daggerheart_style, is_draw_steel_style
 from app.services.combat_difficulty import (
     CALCULATOR_LABELS,
     DifficultySeverity,
@@ -85,6 +85,7 @@ def render_difficulty_panel(
 
     shadowdark = is_shadowdark_style(system_style)
     draw_steel = is_draw_steel_style(system_style)
+    daggerheart = is_daggerheart_style(system_style)
     badge_col, bar_cls = _SEVERITY_BADGE.get(assessment.severity, _SEVERITY_BADGE["none"])
     border_cls = _SEVERITY_BORDER.get(assessment.severity, "border-gray-800")
 
@@ -162,7 +163,7 @@ def render_difficulty_panel(
                     for thr in assessment.thresholds:
                         val_txt = (
                             f"{int(round(thr.value)):,}"
-                            if thr.unit in {"XP", "EV"}
+                            if thr.unit in {"XP", "EV", "BP"}
                             else format_cr_value(thr.value)
                         )
                         cls = (
@@ -216,14 +217,14 @@ def render_difficulty_panel(
                         "Level",
                         value=cfg.manual_party_level,
                         min=0 if shadowdark else 1,
-                        max=10 if (shadowdark or draw_steel) else 20,
+                        max=10 if (shadowdark or draw_steel or daggerheart) else 20,
                         step=1,
                     ).props("dense outlined").classes("w-16 text-xs")
 
                     async def _commit_manual_party(_=None) -> None:
                         new_sz = max(1, min(20, int(sz_in.value or 4)))
                         min_lv = 0 if shadowdark else 1
-                        max_lv = 10 if (shadowdark or draw_steel) else 20
+                        max_lv = 10 if (shadowdark or draw_steel or daggerheart) else 20
                         new_lv = max(min_lv, min(max_lv, int(lv_in.value if lv_in.value is not None else 1)))
                         if new_sz == cfg.manual_party_size and new_lv == cfg.manual_party_level:
                             return
@@ -243,6 +244,29 @@ def render_difficulty_panel(
                         ).props("flat dense no-caps size=xs").classes("text-emerald-300 text-[11px]")
 
             with ui.row().classes("items-center gap-3 flex-wrap"):
+                if daggerheart:
+                    ui.checkbox(
+                        "Easier (-1 BP)",
+                        value=bool(cfg.dh_easier),
+                        on_change=lambda e: _update_cfg(dh_easier=bool(e.value)),
+                    ).props("dense").classes("text-xs text-emerald-300").tooltip(
+                        "SRD p.37: -1 Battle Point for an easier or shorter fight"
+                    )
+                    ui.checkbox(
+                        "Harder (+2 BP)",
+                        value=bool(cfg.dh_harder),
+                        on_change=lambda e: _update_cfg(dh_harder=bool(e.value)),
+                    ).props("dense").classes("text-xs text-amber-300").tooltip(
+                        "SRD p.37: +2 Battle Points for a harder or longer fight"
+                    )
+                    ui.checkbox(
+                        "+1d4/+2 Dmg (-2 BP)",
+                        value=bool(cfg.dh_damage_boost),
+                        on_change=lambda e: _update_cfg(dh_damage_boost=bool(e.value)),
+                    ).props("dense").classes("text-xs text-rose-300").tooltip(
+                        "SRD p.37: -2 Battle Points if you add +1d4 or +2 to all adversary damage rolls"
+                    )
+
                 if draw_steel:
                     vic_in = ui.number(
                         "Avg Victories",

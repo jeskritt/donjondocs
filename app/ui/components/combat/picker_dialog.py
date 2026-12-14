@@ -20,12 +20,18 @@ logger = logging.getLogger(__name__)
 from app.schemas.combat import (
     CombatEncounterState,
     Combatant,
+    DaggerheartCombatantState,
     DrawSteelCombatantState,
     InitiativeGroup,
     Sra2CombatWounds,
 )
 from app.services.character_service import list_user_characters
-from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, resolve_style
+from app.services.combat_conditions import (
+    is_daggerheart_style,
+    is_draw_steel_style,
+    is_sra2_style,
+    resolve_style,
+)
 from app.services.combat_difficulty import (
     CR_OPTIONS,
     is_a5e_style,
@@ -52,6 +58,7 @@ async def open_catalog_picker_dialog(
     style = resolve_style(system_style)
     sra2_mode = is_sra2_style(style)
     draw_steel_mode = is_draw_steel_style(style)
+    daggerheart_mode = is_daggerheart_style(style)
     shadowdark_mode = is_shadowdark_style(style)
     cur_state = get_state()
     active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
@@ -87,12 +94,23 @@ async def open_catalog_picker_dialog(
 
         source_filter = ui.toggle(
             options=(
-                {"All": "All", "Monster": "Monsters", "Dynamic Terrain": "Terrain", "Creature Catalog": "Creature Catalog"}
-                if draw_steel_mode
-                else {"All": "All", "Creature Catalog": "Creature Catalog", "Library": "System Stat Blocks"}
+                {"All": "All", "Adversary": "Adversaries", "Environment": "Environments", "Creature Catalog": "Creature Catalog"}
+                if daggerheart_mode
+                else (
+                    {"All": "All", "Monster": "Monsters", "Dynamic Terrain": "Terrain", "Creature Catalog": "Creature Catalog"}
+                    if draw_steel_mode
+                    else {"All": "All", "Creature Catalog": "Creature Catalog", "Library": "System Stat Blocks"}
+                )
             ),
             value="All",
         ).props("dense unelevated size=sm").classes("mb-2")
+
+        tier_filter = None
+        if daggerheart_mode:
+            tier_filter = ui.toggle(
+                options={"All": "All Tiers", "1": "Tier 1", "2": "Tier 2", "3": "Tier 3", "4": "Tier 4"},
+                value="All",
+            ).props("dense unelevated size=sm color=deep-purple-8").classes("mb-2")
 
         all_labels = list(preset_by_label.keys())
         sel = ui.select(
@@ -138,13 +156,52 @@ async def open_catalog_picker_dialog(
 
         name_in = ui.input("Display Name", value="").props("dense outlined").classes("w-full mt-1")
 
-        # Preview fields (Draw Steel vs SRA2 vs 5e).
+        # Preview fields (Daggerheart vs Draw Steel vs SRA2 vs 5e).
         hp_in = ac_in = dr_in = mod_in = None
         cr_in = lv_in = role_in = heroic_lv_in = None
         armor_in = phys_in = ment_in = None
         ds_org_in = ds_role_in = ds_ev_in = ds_lvl_in = ds_stam_in = None
         ds_min_cnt_in = ds_spd_in = ds_stb_in = ds_fs_in = ds_weak_in = None
-        if draw_steel_mode:
+        dh_type_in = dh_tier_in = dh_diff_in = dh_maj_in = dh_sev_in = None
+        dh_hp_in = dh_stress_in = dh_min_cnt_in = dh_min_thr_in = None
+        if daggerheart_mode:
+            pc_cnt = sum(1 for c in cur_state.combatants if c.disposition == "friendly" or c.dh.adv_type == "hero")
+            default_minion_cnt = max(1, min(16, pc_cnt or cur_state.difficulty.manual_party_size or 4))
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_tier_in = ui.number("Tier", value=1, min=1, max=4, step=1).props("dense outlined").classes("w-20")
+                dh_type_in = ui.select(
+                    options={
+                        "minion": "Minion (1 BP/grp)",
+                        "social": "Social (1 BP)",
+                        "support": "Support (1 BP)",
+                        "horde": "Horde (2 BP)",
+                        "ranged": "Ranged (2 BP)",
+                        "skulk": "Skulk (2 BP)",
+                        "standard": "Standard (2 BP)",
+                        "leader": "Leader (3 BP)",
+                        "bruiser": "Bruiser (4 BP)",
+                        "solo": "Solo (5 BP)",
+                        "environment": "Scene Environment (0 BP)",
+                    },
+                    value="standard",
+                    label="Adversary / Environment Type",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[160px]")
+                dh_diff_in = ui.number("Difficulty", value=11, min=0, max=40, step=1).props("dense outlined").classes("w-24")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_maj_in = ui.number("Major", value=6, min=0, max=200, step=1).props("dense outlined clearable").classes("w-24")
+                dh_sev_in = ui.number("Severe", value=12, min=0, max=300, step=1).props("dense outlined clearable").classes("w-24")
+                dh_hp_in = ui.number("HP", value=5, min=0, max=99, step=1).props("dense outlined").classes("w-20")
+                dh_stress_in = ui.number("Stress", value=3, min=0, max=99, step=1).props("dense outlined").classes("w-24")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                dh_min_cnt_in = ui.number("Minions in Group", value=default_minion_cnt, min=1, max=24, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1")
+                dh_min_thr_in = ui.number("Minion (X) Overflow", value=3, min=0, max=50, step=1).props(
+                    "dense outlined"
+                ).classes("flex-1")
+                dh_min_cnt_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "minion")
+                dh_min_thr_in.bind_visibility_from(dh_type_in, "value", backward=lambda v: v == "minion")
+        elif draw_steel_mode:
             with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
                 ds_lvl_in = ui.number("Level", value=1, min=1, max=10, step=1).props("dense outlined").classes("w-20")
                 ds_org_in = ui.select(
@@ -215,12 +272,12 @@ async def open_catalog_picker_dialog(
                     ).classes("w-24")
                     heroic_lv_in.bind_visibility_from(role_in, "value", backward=lambda v: v == "heroic")
 
-        vuln_in = None if draw_steel_mode else ui.input("Vulnerabilities", value="").props("dense outlined").classes("w-full mt-1")
-        res_in = None if draw_steel_mode else ui.input("Resistances", value="").props("dense outlined").classes("w-full mt-1")
-        imm_in = ui.input("Immunities", value="").props("dense outlined").classes("w-full mt-1")
-        cimm_in = None if draw_steel_mode else ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
+        vuln_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Vulnerabilities", value="").props("dense outlined").classes("w-full mt-1")
+        res_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Resistances", value="").props("dense outlined").classes("w-full mt-1")
+        imm_in = None if daggerheart_mode else ui.input("Immunities", value="").props("dense outlined").classes("w-full mt-1")
+        cimm_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
 
-        parsed_meta: dict = {"light_count": 2, "serious_count": 1, "ds_extra": {}}
+        parsed_meta: dict = {"light_count": 2, "serious_count": 1, "ds_extra": {}, "dh_extra": {}}
 
         def _sync_preview(_=None):
             preset = preset_by_label.get(sel.value)
@@ -236,10 +293,31 @@ async def open_catalog_picker_dialog(
                 vuln_in.set_value(parsed.get("vulnerabilities", ""))
             if res_in is not None:
                 res_in.set_value(parsed.get("resistances", ""))
-            imm_in.set_value(parsed.get("immunities", ""))
+            if imm_in is not None:
+                imm_in.set_value(parsed.get("immunities", ""))
             if cimm_in is not None:
                 cimm_in.set_value(parsed.get("condition_immunities", ""))
-            if draw_steel_mode:
+            if daggerheart_mode:
+                dh_m = dict(preset.extra_meta or {})
+                parsed_meta["dh_extra"] = {**parsed, **dh_m}
+                kind = str(dh_m.get("kind") or ("environment" if parsed.get("adv_type") == "environment" else "adversary"))
+                if kind == "environment":
+                    adv_t = "environment"
+                    disp_in.set_value("neutral")
+                else:
+                    adv_t = str(dh_m.get("adv_type") or parsed.get("adv_type") or "standard").lower()
+                    if adv_t not in {"minion", "social", "support", "horde", "ranged", "skulk", "standard", "leader", "bruiser", "solo", "environment"}:
+                        adv_t = "standard"
+                    disp_in.set_value("enemy")
+                dh_type_in.set_value(adv_t)
+                dh_tier_in.set_value(int(dh_m.get("tier") or parsed.get("tier") or 1))
+                dh_diff_in.set_value(int(dh_m.get("difficulty") if dh_m.get("difficulty") is not None else parsed.get("difficulty", 11)))
+                dh_maj_in.set_value(dh_m.get("major_threshold") if "major_threshold" in dh_m else parsed.get("major_threshold"))
+                dh_sev_in.set_value(dh_m.get("severe_threshold") if "severe_threshold" in dh_m else parsed.get("severe_threshold"))
+                dh_hp_in.set_value(0 if adv_t == "environment" else int(dh_m.get("hp_max") or parsed.get("hp_max") or 1))
+                dh_stress_in.set_value(0 if adv_t == "environment" else int(dh_m.get("stress_max") if dh_m.get("stress_max") is not None else parsed.get("stress_max", 3)))
+                dh_min_thr_in.set_value(int(dh_m.get("minion_threshold") or parsed.get("minion_threshold") or 3))
+            elif draw_steel_mode:
                 ds_m = dict(preset.extra_meta or {})
                 parsed_meta["ds_extra"] = ds_m
                 org = str(ds_m.get("organization") or parsed.get("organization") or "platoon").lower()
@@ -290,7 +368,13 @@ async def open_catalog_picker_dialog(
 
         def _apply_source_filter(_=None):
             want = source_filter.value
-            if draw_steel_mode and want in {"Monster", "Dynamic Terrain"}:
+            want_tier = tier_filter.value if tier_filter is not None else "All"
+            if daggerheart_mode and want in {"Adversary", "Environment"}:
+                filtered = [
+                    lbl for lbl, p in preset_by_label.items()
+                    if p.source_group == "Library" and p.ally_type == want
+                ]
+            elif draw_steel_mode and want in {"Monster", "Dynamic Terrain"}:
                 filtered = [
                     lbl for lbl, p in preset_by_label.items()
                     if p.source_group == "Library" and p.ally_type == want
@@ -300,6 +384,12 @@ async def open_catalog_picker_dialog(
                     lbl for lbl, p in preset_by_label.items()
                     if want == "All" or p.source_group == want
                 ]
+            if daggerheart_mode and want_tier != "All":
+                t_int = int(want_tier)
+                filtered = [
+                    lbl for lbl in filtered
+                    if (preset_by_label[lbl].extra_meta or {}).get("tier") == t_int
+                ]
             sel.options = filtered
             if filtered:
                 sel.value = filtered[0]
@@ -307,6 +397,8 @@ async def open_catalog_picker_dialog(
             _sync_preview()
 
         source_filter.on_value_change(_apply_source_filter)
+        if tier_filter is not None:
+            tier_filter.on_value_change(_apply_source_filter)
         sel.on_value_change(_sync_preview)
         _sync_preview()
 
@@ -342,7 +434,57 @@ async def open_catalog_picker_dialog(
             src_id = preset.creature_id if src_kind == "creature" else preset.key
 
             for nm in names:
-                if draw_steel_mode:
+                if daggerheart_mode:
+                    dh_m = dict(parsed_meta.get("dh_extra") or {})
+                    adv_t = str(dh_type_in.value or "standard")
+                    m_cnt = max(1, min(24, int(dh_min_cnt_in.value or 4))) if adv_t == "minion" else 1
+                    hp_max_v = m_cnt if adv_t == "minion" else (0 if adv_t == "environment" else max(1, int(dh_hp_in.value or 5)))
+                    diff_v = max(0, min(40, int(dh_diff_in.value or 11)))
+                    maj_v = int(dh_maj_in.value) if dh_maj_in.value not in (None, "") else None
+                    sev_v = int(dh_sev_in.value) if dh_sev_in.value not in (None, "") else None
+                    c_obj = Combatant(
+                        id=str(uuid.uuid4()),
+                        name=(f"{nm} (×{m_cnt})" if adv_t == "minion" and f"×{m_cnt}" not in nm else nm)[:100],
+                        disposition=disp_in.value or ("neutral" if adv_t == "environment" else "enemy"),
+                        keep=bool(keep_in.value),
+                        visible=not bool(hidden_in.value),
+                        source_kind=src_kind,  # type: ignore[arg-type]
+                        source_id=src_id,
+                        stat_block_md=preset.body_md,
+                        group_id=chosen_gid,
+                        hp_max=hp_max_v,
+                        hp_current=hp_max_v,
+                        ac=diff_v,
+                        dh=DaggerheartCombatantState(
+                            adv_type=adv_t,  # type: ignore[arg-type]
+                            tier=max(1, min(4, int(dh_tier_in.value or 1))),
+                            difficulty=diff_v,
+                            difficulty_label=str(dh_m.get("difficulty_label") or "")[:40],
+                            major_threshold=maj_v,
+                            severe_threshold=sev_v,
+                            hp_marked=0,
+                            stress_marked=0,
+                            stress_max=0 if adv_t == "environment" else max(0, min(99, int(dh_stress_in.value or 0))),
+                            atk_mod=str(dh_m.get("atk_mod") or "+0")[:16],
+                            weapon_name=str(dh_m.get("weapon_name") or "")[:80],
+                            weapon_range=str(dh_m.get("weapon_range") or "")[:40],
+                            weapon_damage=str(dh_m.get("weapon_damage") or "")[:60],
+                            experiences=str(dh_m.get("experiences") or "")[:240],
+                            motives=str(dh_m.get("motives") or "")[:300],
+                            minion_count=m_cnt,
+                            minion_alive=m_cnt,
+                            minion_threshold=max(0, min(50, int(dh_min_thr_in.value or 3))) if adv_t == "minion" else 0,
+                            horde_reduced_damage=str(dh_m.get("horde_reduced_damage") or "")[:60],
+                            relentless_max=max(1, min(6, int(dh_m.get("relentless_max") or 1))),
+                            is_slow=bool(dh_m.get("is_slow", False)),
+                            has_evolution=bool(dh_m.get("has_evolution", False)),
+                            pool_name=str(dh_m.get("pool_name") or "")[:80],
+                            env_type=str(dh_m.get("env_type") or "")[:40],
+                            impulses=str(dh_m.get("impulses") or "")[:300],
+                            fear_features=list(dh_m.get("fear_features") or [])[:16],
+                        ),
+                    )
+                elif draw_steel_mode:
                     ds_m = dict(parsed_meta.get("ds_extra") or {})
                     org = str(ds_org_in.value or "platoon")
                     m_cnt = max(1, min(16, int(ds_min_cnt_in.value or 4))) if org == "minion" else 1
@@ -500,7 +642,35 @@ async def open_my_characters_picker_dialog(
                 live_state = get_state().model_copy(deep=True)
                 for ch in chosen:
                     stats = extract_character_combat_stats(ch)
-                    if is_draw_steel_style(ch.style):
+                    if is_daggerheart_style(ch.style):
+                        c_obj = Combatant(
+                            id=str(uuid.uuid4()),
+                            name=stats["name"][:100],
+                            disposition="friendly",
+                            keep=True,
+                            visible=True,
+                            source_kind="character",
+                            source_id=ch.id,
+                            level=stats.get("level", 1),
+                            hp_max=int(stats.get("hp_max", 6)),
+                            hp_current=int(stats.get("hp_current", 6)),
+                            ac=int(stats.get("ac", 10)),
+                            dh=DaggerheartCombatantState(
+                                adv_type="hero",
+                                tier=int(stats.get("tier", 1)),
+                                difficulty=int(stats.get("difficulty", 10)),
+                                major_threshold=stats.get("major_threshold"),
+                                severe_threshold=stats.get("severe_threshold"),
+                                hp_marked=int(stats.get("hp_marked", 0)),
+                                stress_marked=int(stats.get("stress_marked", 0)),
+                                stress_max=int(stats.get("stress_max", 6)),
+                                armor_score=int(stats.get("armor_score", 0)),
+                                armor_slots_marked=int(stats.get("armor_slots_marked", 0)),
+                                hope_current=int(stats.get("hope_current", 2)),
+                                hope_max=int(stats.get("hope_max", 6)),
+                            ),
+                        )
+                    elif is_draw_steel_style(ch.style):
                         c_obj = Combatant(
                             id=str(uuid.uuid4()),
                             name=stats["name"][:100],

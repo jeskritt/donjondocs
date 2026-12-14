@@ -62,6 +62,8 @@ _TEMPLATES = {
     "a5e monster": "a5e_stat_block_template.md",
     "cyberpunk 5e npc": "cyberpunk_stat_block_template.md",
     "shadowdark monster": "shadowdark_stat_block_template.md",
+    "daggerheart adversary": "daggerheart_adversary_template.md",
+    "daggerheart environment": "daggerheart_environment_template.md",
     "vehicle": "vehicle_stat_block_template.md",
     "shadowrun threat": "sra2_stat_block_template.md",
 }
@@ -216,6 +218,8 @@ async def creatures_page():
                             "A5e Monster",
                             "Cyberpunk 5e NPC",
                             "Shadowdark Monster",
+                            "Daggerheart Adversary",
+                            "Daggerheart Environment",
                             "Vehicle",
                             "Shadowrun Threat",
                         ],

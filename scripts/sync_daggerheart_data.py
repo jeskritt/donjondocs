@@ -35,9 +35,38 @@ _LIGATURES = {
     "\u00a0": " ",
     "\u200b": "",
     "\uf0e0": "->",
+    # Daggerheart SRD & Hope & Fear Private Use Area (PUA) tabular digits in stat blocks
+    "\ue53f": "0",
+    "\ue540": "0",
+    "\ue541": "1",
+    "\ue542": "2",
+    "\ue543": "3",
+    "\ue544": "4",
+    "\ue545": "5",
+    "\ue546": "6",
+    "\ue547": "7",
+    "\ue548": "8",
+    "\ue549": "9",
 }
 
 _TRAITS_SET = {"Agility", "Strength", "Finesse", "Instinct", "Presence", "Knowledge"}
+
+
+_FF_WORD_ENDINGS = frozenset(
+    {
+        "off", "staff", "cliff", "bluff", "scuff", "snuff", "stuff", "puff", "buff",
+        "gruff", "cuff", "muff", "skiff", "stiff", "whiff", "riff", "scoff", "doff",
+        "sheriff", "mastiff", "plaintiff", "bailiff", "tariff", "chaff", "quaff",
+        "gaff", "quarterstaff", "flagstaff", "distaff", "midriff",
+    }
+)
+
+
+def _fix_ff_ligature(m: re.Match) -> str:
+    word = m.group(1) + "ff"
+    if word.lower() in _FF_WORD_ENDINGS:
+        return f"{word} {m.group(2)}"
+    return f"{word}{m.group(2)}"
 
 
 def clean_text(raw: str) -> str:
@@ -49,6 +78,10 @@ def clean_text(raw: str) -> str:
     s = re.sub(r"([a-z])-\s*\n\s*([a-z])", r"\1\2", s)
     s = re.sub(r"[ \t]+", " ", s)
     s = re.sub(r" *\n *", "\n", s)
+    # PyMuPDF's dict extractor expands fi/fl/ffi/ffl/ff ligatures to ASCII while keeping
+    # the PDF's spurious trailing space (e.g. "Diffi culty", "fl oating", "Wyrmfi end").
+    s = re.sub(r"\b([A-Za-z]*(?:ffi|ffl|fi|fl))[ \t]+([a-z])", r"\1\2", s)
+    s = re.sub(r"\b([A-Za-z]*)ff[ \t]+([a-z])", _fix_ff_ligature, s)
     s = re.sub(r"\s+([.,;:!?])", r"\1", s)
     s = re.sub(r"(\d)\s*-\s*mile", r"\1-mile", s)
     return s.strip()
@@ -1246,7 +1279,421 @@ def extract_loot_from_regions(
 
 
 # ---------------------------------------------------------------------------
-# 8. Classes Catalog (13 Classes: 9 Core + 4 Hope & Fear)
+# 8. Adversaries & Environments (Core SRD + Hope & Fear -> GlobalAbility)
+# ---------------------------------------------------------------------------
+
+_ADV_TYPES = ("Bruiser", "Horde", "Leader", "Minion", "Ranged", "Skulk", "Social", "Solo", "Standard", "Support")
+_ENV_TYPES = ("Event", "Exploration", "Social", "Traversal")
+
+_ADV_TIER_RE = re.compile(
+    r"^Tier\s+([1-4])\s+(Bruiser|Horde|Leader|Minion|Ranged|Skulk|Social|Solo|Standard|Support)(?:\s*\(([^)]+)\))?",
+    re.I,
+)
+_ENV_TIER_RE = re.compile(
+    r"^Tier\s+([1-4])\s+(Event|Exploration|Social|Traversal)\b",
+    re.I,
+)
+_FEATURE_LINE_RE = re.compile(
+    r"^([A-Z0-9][A-Za-z0-9’'\"()/\- ,&!?+]+?)\s*[-–—]\s*(Action|Reaction|Passive|Evolution|Pool)\s*:\s*(.*)$"
+)
+_FEAR_COST_RE = re.compile(r"\bspend\s+(a|an|1|2|3|4|5|any number of|X|\d+)\s+Fear\b", re.I)
+
+
+def _extract_fear_features(feat_lines: list[str]) -> tuple[list[dict], list[str]]:
+    """Parse structured feature entries from lines following `FEATURES`."""
+    entries: list[dict] = []
+    cur: dict | None = None
+    for raw in feat_lines:
+        ln = clean_text(raw)
+        if not ln:
+            continue
+        m = _FEATURE_LINE_RE.match(ln)
+        if m:
+            if cur is not None:
+                entries.append(cur)
+            cur = {
+                "name": m.group(1).strip(),
+                "kind": m.group(2).strip(),
+                "text": m.group(3).strip(),
+            }
+        elif cur is not None:
+            if ln.startswith("•") or ln.startswith("- "):
+                cur["text"] = f"{cur['text']}\n- {ln.lstrip('•- ').strip()}"
+            else:
+                cur["text"] = f"{cur['text']} {ln}".strip()
+        else:
+            # Pre-feature note line
+            entries.append({"name": "Note", "kind": "Passive", "text": ln})
+    if cur is not None:
+        entries.append(cur)
+
+    fear_feats: list[dict] = []
+    md_lines: list[str] = []
+    for ent in entries:
+        txt = clean_text(ent["text"])
+        md_lines.append(f"- **{ent['name']} — {ent['kind']}:** {txt}")
+        fm = _FEAR_COST_RE.search(txt)
+        if fm:
+            raw_cost = fm.group(1).lower()
+            cost_int = 1 if raw_cost in {"a", "an", "x", "any number of"} else int(raw_cost)
+            fear_feats.append(
+                {
+                    "name": ent["name"],
+                    "kind": ent["kind"],
+                    "cost": cost_int,
+                    "variable_cost": raw_cost in {"x", "any number of"},
+                    "text": txt,
+                }
+            )
+    return fear_feats, md_lines
+
+
+def _split_statblock_stream(lines: list[str], header_re: re.Pattern, *, is_env: bool = False) -> list[tuple[str, re.Match, list[str]]]:
+    """Split a linear column-ordered stream of lines into `(title, tier_match, body_lines)` tuples."""
+    anchors: list[tuple[int, str, re.Match]] = []
+    stop_banners = {
+        "TIER 1 ADVERSARIES", "TIER 2 ADVERSARIES", "TIER 3 ADVERSARIES", "TIER 4 ADVERSARIES",
+        "TIER 1 ENVIRONMENTS", "TIER 2 ENVIRONMENTS", "TIER 3 ENVIRONMENTS", "TIER 4 ENVIRONMENTS",
+        "ADDITIONAL GM GUIDANCE", "THE WITHERWILD CAMPAIGN FRAME", "USING ENVIRONMENTS",
+        "ENVIRONMENT STAT BLOCKS", "CHAPTER FOUR:", "CAMPAIGN FRAMES",
+    }
+
+    for idx, ln in enumerate(lines):
+        m = header_re.match(ln)
+        if not m:
+            continue
+        # For Adversaries vs Environments, Social appears in both — disambiguate using nearby lines!
+        lookahead = " ".join(lines[idx + 1 : idx + 12])
+        if is_env and ("ATK:" in lookahead or "Thresholds:" in lookahead or "Motives & Tactics:" in lookahead):
+            continue
+        if not is_env and ("Impulses:" in lookahead or "Potential Adversaries:" in lookahead) and "ATK:" not in lookahead:
+            continue
+
+        # Walk back 1-2 ALL-CAPS lines immediately preceding idx to capture the stat block title
+        title_parts: list[str] = []
+        t_idx = idx - 1
+        while t_idx >= 0 and len(title_parts) < 3:
+            cand = lines[t_idx].strip()
+            if not cand:
+                t_idx -= 1
+                continue
+            up = cand.upper()
+            if any(up.startswith(b) for b in stop_banners) or re.match(r"^TIER\s+[1-4]\b", up) or re.match(r"^\(LEVELS\s+\d+", up):
+                break
+            if cand == up and any(ch.isalpha() for ch in cand) and len(cand) <= 55 and not cand.startswith("•"):
+                if cand.endswith((".", "!", "?", ":")):
+                    break
+                title_parts.insert(0, cand)
+                t_idx -= 1
+            else:
+                break
+        if not title_parts:
+            continue
+        anchors.append((idx, title_case_card(" ".join(title_parts)), m))
+
+    blocks: list[tuple[str, re.Match, list[str]]] = []
+    for pos, (a_idx, title, m) in enumerate(anchors):
+        if pos + 1 < len(anchors):
+            nxt_idx = anchors[pos + 1][0]
+            # Walk back past next title lines & optional TIER banner
+            end_idx = nxt_idx - 1
+            skipped = 0
+            while end_idx > a_idx and skipped < 3:
+                cand = lines[end_idx].strip()
+                up = cand.upper()
+                if any(up.startswith(b) for b in stop_banners) or re.match(r"^TIER\s+[1-4]\b", up) or re.match(r"^\(LEVELS\s+\d+", up):
+                    end_idx -= 1
+                    continue
+                if cand == up and any(ch.isalpha() for ch in cand) and len(cand) <= 55 and not cand.startswith("•") and not cand.endswith((".", "!", "?", ":")):
+                    end_idx -= 1
+                    skipped += 1
+                else:
+                    break
+            while end_idx > a_idx:
+                up = lines[end_idx].strip().upper()
+                if any(up.startswith(b) for b in stop_banners) or re.match(r"^TIER\s+[1-4]\s+(ADVERSAR|ENVIRON)", up) or re.match(r"^\(LEVELS\s+\d+", up):
+                    end_idx -= 1
+                else:
+                    break
+            body = lines[a_idx + 1 : end_idx + 1]
+        else:
+            body = lines[a_idx + 1 :]
+        # Trim any trailing section headers (e.g. ADDITIONAL GM GUIDANCE, USING ENVIRONMENTS)
+        trimmed: list[str] = []
+        for bl in body:
+            up = bl.strip().upper()
+            if any(up.startswith(b) for b in ("ADDITIONAL GM GUIDANCE", "THE WITHERWILD", "USING ENVIRONMENTS", "ENVIRONMENT STAT BLOCKS", "CHAPTER FOUR")):
+                break
+            trimmed.append(bl)
+        blocks.append((title, m, trimmed))
+    return blocks
+
+
+def _parse_adversary_block(title: str, tier_match: re.Match, body_lines: list[str], reference: str) -> dict:
+    tier = int(tier_match.group(1))
+    adv_type = tier_match.group(2).title()
+    horde_note = (tier_match.group(3) or "").strip()
+
+    feat_idx = next((i for i, l in enumerate(body_lines) if l.strip().upper() == "FEATURES"), len(body_lines))
+    header_lines = body_lines[:feat_idx]
+    feat_lines = body_lines[feat_idx + 1 :]
+
+    # Join header lines cleanly while keeping key labels parseable
+    header_joined = "\n".join(header_lines)
+    header_flat = " ".join(header_lines)
+
+    # Flavor is everything before "Motives & Tactics:" or "Difficulty:"
+    flavor_lines = []
+    for l in header_lines:
+        if l.startswith(("Motives & Tactics:", "Difficulty:", "ATK:", "Experience:")):
+            break
+        flavor_lines.append(l)
+    flavor = clean_text(" ".join(flavor_lines))
+
+    motives_m = re.search(r"Motives\s*&\s*Tactics:\s*(.+?)(?=\s*Difficulty:|$)", header_flat, re.I)
+    motives = clean_text(motives_m.group(1)) if motives_m else ""
+
+    diff_m = re.search(r"Difficulty:\s*(\d+)", header_flat, re.I)
+    difficulty = int(diff_m.group(1)) if diff_m else 11
+
+    thresh_m = re.search(r"Thresholds:\s*(None|\d+\s*/\s*\d+)", header_flat, re.I)
+    major_t: int | None = None
+    severe_t: int | None = None
+    if thresh_m and thresh_m.group(1).lower() != "none":
+        parts = [int(p.strip()) for p in thresh_m.group(1).split("/")]
+        major_t, severe_t = parts[0], parts[1]
+
+    hp_m = re.search(r"\bHP:\s*(\d+)", header_flat, re.I)
+    hp_max = int(hp_m.group(1)) if hp_m else 1
+
+    stress_m = re.search(r"\bStress:\s*(\d+)", header_flat, re.I)
+    stress_max = int(stress_m.group(1)) if stress_m else 1
+
+    atk_m = re.search(r"ATK:\s*([+-−]?\d+(?:d\d+)?)\s*\|\s*([^|]+?):\s*([^|]+?)\s*\|\s*([^\n]+)", header_joined, re.I)
+    if not atk_m:
+        atk_m = re.search(r"ATK:\s*([+-−]?\d+(?:d\d+)?)\s*\|\s*([^|]+?):\s*([^|]+?)\s*\|\s*(.+?)(?=\s*Experience:|$)", header_flat, re.I)
+    atk_mod = atk_m.group(1).replace("−", "-").strip() if atk_m else "+0"
+    weapon_name = clean_text(atk_m.group(2)) if atk_m else "Strike"
+    weapon_range = clean_text(atk_m.group(3)) if atk_m else "Melee"
+    weapon_damage = clean_text(atk_m.group(4)) if atk_m else ""
+
+    exp_m = re.search(r"Experience:\s*(.+)$", header_flat, re.I)
+    experiences = clean_text(exp_m.group(1)) if exp_m else ""
+
+    fear_feats, feat_md_lines = _extract_fear_features(feat_lines)
+    all_feat_text = " ".join(feat_md_lines)
+
+    # Detect special Daggerheart passives: Minion (X), Horde (dmg), Relentless (X), Slow, Evolution, Pool
+    minion_m = re.search(r"Minion\s*\((\d+)\)", all_feat_text, re.I)
+    minion_threshold = int(minion_m.group(1)) if minion_m else (3 if adv_type == "Minion" else 0)
+
+    horde_m = re.search(r"Horde\s*\(([^)]+)\)", all_feat_text, re.I)
+    horde_reduced = clean_text(horde_m.group(1)) if horde_m else ""
+
+    rel_m = re.search(r"Relentless\s*\((\d+)\)", all_feat_text, re.I)
+    relentless_max = int(rel_m.group(1)) if rel_m else 1
+
+    is_slow = bool(re.search(r"\*\*Slow\s*—\s*Passive:\*\*", all_feat_text, re.I))
+    has_evolution = bool(re.search(r"—\s*Evolution:\*\*", all_feat_text, re.I))
+    pool_m = re.search(r"\*\*([^*]+?)\s*—\s*Pool:\*\*", all_feat_text, re.I)
+    if not pool_m:
+        pool_m = re.search(r"add a token to the ([A-Z][A-Za-z'’ \-]+? Pool)\b", all_feat_text)
+    pool_name = pool_m.group(1).strip() if pool_m else ""
+
+    # Build clean Markdown stat block
+    type_line = f"Tier {tier} {adv_type}" + (f" ({horde_note})" if horde_note else "")
+    thresh_disp = f"{major_t}/{severe_t}" if (major_t is not None and severe_t is not None) else "None"
+    md_parts = [
+        f"## {title}",
+        f"*{type_line}*",
+    ]
+    if flavor:
+        md_parts.append(f"*{flavor}*")
+    if motives:
+        md_parts.append(f"**Motives & Tactics:** {motives}")
+    md_parts.append(
+        f"**Difficulty:** {difficulty} | **Thresholds:** {thresh_disp} | **HP:** {hp_max} | **Stress:** {stress_max}"
+    )
+    md_parts.append(
+        f"**ATK:** {atk_mod} | **{weapon_name}:** {weapon_range} | {weapon_damage}"
+    )
+    if experiences:
+        md_parts.append(f"**Experience:** {experiences}")
+    if feat_md_lines:
+        md_parts.append("### Features\n" + "\n".join(feat_md_lines))
+
+    stat_block_md = "\n\n".join(md_parts)
+    dh_meta = {
+        "tier": tier,
+        "adv_type": adv_type.lower(),
+        "horde_note": horde_note,
+        "difficulty": difficulty,
+        "major_threshold": major_t,
+        "severe_threshold": severe_t,
+        "hp_max": hp_max,
+        "stress_max": stress_max,
+        "atk_mod": atk_mod,
+        "weapon_name": weapon_name,
+        "weapon_range": weapon_range,
+        "weapon_damage": weapon_damage,
+        "experiences": experiences,
+        "motives": motives,
+        "minion_threshold": minion_threshold,
+        "horde_reduced_damage": horde_reduced,
+        "relentless_max": relentless_max,
+        "is_slow": is_slow,
+        "has_evolution": has_evolution,
+        "pool_name": pool_name,
+        "fear_features": fear_feats,
+    }
+    return {
+        "name": title,
+        "description": f"{type_line} • Diff {difficulty} • Thresh {thresh_disp} • HP {hp_max} • Stress {stress_max}",
+        "reference": reference,
+        "features": json.dumps(
+            {
+                "ally_type": "Adversary",
+                "stat_block_only": True,
+                "stat_block_md": stat_block_md,
+                "dh_adversary": dh_meta,
+            },
+            ensure_ascii=False,
+        ),
+    }
+
+
+def _parse_environment_block(title: str, tier_match: re.Match, body_lines: list[str], reference: str) -> dict:
+    tier = int(tier_match.group(1))
+    env_type = tier_match.group(2).title()
+
+    feat_idx = next((i for i, l in enumerate(body_lines) if l.strip().upper() == "FEATURES"), len(body_lines))
+    header_lines = body_lines[:feat_idx]
+    feat_lines = body_lines[feat_idx + 1 :]
+    header_flat = " ".join(header_lines)
+
+    flavor_lines = []
+    for l in header_lines:
+        if l.startswith(("Impulses:", "Difficulty:", "Potential Adversaries:")):
+            break
+        flavor_lines.append(l)
+    flavor = clean_text(" ".join(flavor_lines))
+
+    imp_m = re.search(r"Impulses:\s*(.+?)(?=\s*Difficulty:|$)", header_flat, re.I)
+    impulses = clean_text(imp_m.group(1)) if imp_m else ""
+
+    diff_m = re.search(r"Difficulty:\s*([^\n|]+?)(?=\s*Potential Adversaries:|$)", header_flat, re.I)
+    diff_raw = clean_text(diff_m.group(1)).strip(" |") if diff_m else "11"
+    diff_num_m = re.search(r"(\d+)", diff_raw)
+    difficulty = int(diff_num_m.group(1)) if diff_num_m else 0
+
+    pot_m = re.search(r"Potential Adversaries:\s*(.+)$", header_flat, re.I)
+    potential = clean_text(pot_m.group(1)) if pot_m else ""
+
+    fear_feats, feat_md_lines = _extract_fear_features(feat_lines)
+
+    md_parts = [
+        f"## {title}",
+        f"*Tier {tier} {env_type} Environment*",
+    ]
+    if flavor:
+        md_parts.append(f"*{flavor}*")
+    if impulses:
+        md_parts.append(f"**Impulses:** {impulses}")
+    md_parts.append(f"**Difficulty:** {diff_raw}")
+    if potential:
+        md_parts.append(f"**Potential Adversaries:** {potential}")
+    if feat_md_lines:
+        md_parts.append("### Features\n" + "\n".join(feat_md_lines))
+
+    stat_block_md = "\n\n".join(md_parts)
+    env_meta = {
+        "tier": tier,
+        "env_type": env_type,
+        "difficulty": difficulty,
+        "difficulty_label": diff_raw,
+        "impulses": impulses,
+        "potential_adversaries": potential,
+        "fear_features": fear_feats,
+    }
+    return {
+        "name": title,
+        "description": f"Tier {tier} {env_type} Environment • Diff {diff_raw}",
+        "reference": reference,
+        "features": json.dumps(
+            {
+                "ally_type": "Environment",
+                "stat_block_only": True,
+                "stat_block_md": stat_block_md,
+                "dh_environment": env_meta,
+            },
+            ensure_ascii=False,
+        ),
+    }
+
+
+def extract_adversaries_and_environments(
+    srd: pymupdf.Document,
+    hf: pymupdf.Document,
+) -> tuple[list[dict], list[dict]]:
+    # Core SRD: Adversaries on p.38..51, Environments on p.52..56 (4 columns per spread)
+    srd_cols = [(0, 306), (306, 612), (612, 918), (918, 1224)]
+    srd_adv_lines: list[str] = []
+    for pno in range(38, 52):
+        for col in extract_column_lines(srd[pno - 1], srd_cols, y_min=30, y_max=738):
+            srd_adv_lines.extend(col)
+    start_adv = next(i for i, l in enumerate(srd_adv_lines) if l == "ACID BURROWER")
+    srd_adv_blocks = _split_statblock_stream(srd_adv_lines[start_adv:], _ADV_TIER_RE, is_env=False)
+
+    srd_env_lines: list[str] = []
+    for pno in range(52, 57):
+        for col in extract_column_lines(srd[pno - 1], srd_cols, y_min=30, y_max=738):
+            srd_env_lines.extend(col)
+    start_env = next(i for i, l in enumerate(srd_env_lines) if l == "ABANDONED GROVE")
+    srd_env_blocks = _split_statblock_stream(srd_env_lines[start_env:], _ENV_TIER_RE, is_env=True)
+
+    # Hope & Fear: Adversaries on p.63..98, Environments on p.100..115 (2 columns per page)
+    hf_cols = [(0, 308), (308, 612)]
+    hf_adv_lines: list[str] = []
+    for pno in range(63, 99):
+        for col in extract_column_lines(hf[pno - 1], hf_cols, y_min=30, y_max=742):
+            hf_adv_lines.extend(col)
+    hf_adv_blocks = _split_statblock_stream(hf_adv_lines, _ADV_TIER_RE, is_env=False)
+
+    hf_env_lines: list[str] = []
+    for pno in range(100, 116):
+        for col in extract_column_lines(hf[pno - 1], hf_cols, y_min=30, y_max=742):
+            hf_env_lines.extend(col)
+    hf_env_blocks = _split_statblock_stream(hf_env_lines, _ENV_TIER_RE, is_env=True)
+
+    adversaries = (
+        [_parse_adversary_block(t, m, b, "Daggerheart SRD") for t, m, b in srd_adv_blocks]
+        + [_parse_adversary_block(t, m, b, "Daggerheart: Hope & Fear") for t, m, b in hf_adv_blocks]
+    )
+    environments = (
+        [_parse_environment_block(t, m, b, "Daggerheart SRD") for t, m, b in srd_env_blocks]
+        + [_parse_environment_block(t, m, b, "Daggerheart: Hope & Fear") for t, m, b in hf_env_blocks]
+    )
+
+    # Deduplicate any cross-book name collisions cleanly
+    seen_a: set[str] = set()
+    for a in adversaries:
+        low = a["name"].lower()
+        if low in seen_a:
+            a["name"] = f"{a['name']} (H&F)"
+        seen_a.add(a["name"].lower())
+
+    seen_e: set[str] = set()
+    for e in environments:
+        low = e["name"].lower()
+        if low in seen_e:
+            e["name"] = f"{e['name']} (H&F)"
+        seen_e.add(e["name"].lower())
+
+    return adversaries, environments
+
+
+# ---------------------------------------------------------------------------
+# 9. Classes Catalog (13 Classes: 9 Core + 4 Hope & Fear)
 # ---------------------------------------------------------------------------
 
 CLASSES_CATALOG = [
@@ -1292,6 +1739,16 @@ def audit_items(label: str, items: list[dict], *, is_card: bool = True) -> list[
         for bad_ch in ("\ufb00", "\ufb01", "\ufb02", "\ufb03", "\ufb04", "\u00ad"):
             if bad_ch in title or bad_ch in body:
                 warnings.append(f"[{label}] LIGATURE LEAK in {title!r}")
+        if any(0xE000 <= ord(ch) <= 0xF8FF for ch in title + body):
+            warnings.append(f"[{label}] PUA GLYPH LEAK in {title!r}")
+        if not is_card and label in {"adversaries", "environments"}:
+            feat_blob = it.get("features", "")
+            if any(0xE000 <= ord(ch) <= 0xF8FF for ch in feat_blob):
+                warnings.append(f"[{label}] PUA GLYPH LEAK in features of {title!r}")
+            if "### Features" not in feat_blob:
+                warnings.append(f"[{label}] MISSING FEATURES SECTION in {title!r}")
+            if any(leak in feat_blob for leak in ("Daggerheart SRD", "Daggerheart ©", "Chapter 3:")):
+                warnings.append(f"[{label}] HEADER/FOOTER LEAK in {title!r}")
         if any(leak in body for leak in ("Daggerheart SRD", "Daggerheart ©", "Chapter 2:", "SPHERE OF INFLUENCE")):
             warnings.append(f"[{label}] HEADER/FOOTER LEAK in {title!r}")
         if is_card and len(body) < 25:
@@ -1386,6 +1843,8 @@ def main() -> int:
             it["name"] = f"{it['name']} (H&F)"
         seen_i.add(it["name"].lower())
 
+    adversaries, environments = extract_adversaries_and_environments(srd, hf)
+
     write_catalog("cards_domains.json", "cards", domain_cards)
     write_catalog("cards_subclasses.json", "cards", subclass_cards)
     write_catalog("cards_ancestries.json", "cards", ancestry_cards)
@@ -1396,6 +1855,8 @@ def main() -> int:
     write_catalog("weapons.json", "weapons", weapons)
     write_catalog("armor.json", "armor", armor)
     write_catalog("items.json", "items", items)
+    write_catalog("adversaries.json", "abilities", adversaries)
+    write_catalog("environments.json", "abilities", environments)
 
     print("=== EXTRACTION SUMMARY ===")
     print(f"Domain Cards:      {len(domain_cards)} {dict(Counter(c['category'] for c in domain_cards))}")
@@ -1408,6 +1869,8 @@ def main() -> int:
     print(f"Weapons:           {len(weapons)}")
     print(f"Armor:             {len(armor)}")
     print(f"Items/Consumables: {len(items)} {dict(Counter(i['type'] for i in items))}")
+    print(f"Adversaries:       {len(adversaries)} {dict(Counter(a['reference'] for a in adversaries))}")
+    print(f"Environments:      {len(environments)} {dict(Counter(e['reference'] for e in environments))}")
 
     all_warnings: list[str] = []
     all_warnings += audit_items("domains", domain_cards, is_card=True)
@@ -1419,6 +1882,8 @@ def main() -> int:
     all_warnings += audit_items("weapons", weapons, is_card=False)
     all_warnings += audit_items("armor", armor, is_card=False)
     all_warnings += audit_items("items", items, is_card=False)
+    all_warnings += audit_items("adversaries", adversaries, is_card=False)
+    all_warnings += audit_items("environments", environments, is_card=False)
 
     print(f"\n=== AUDIT WARNINGS: {len(all_warnings)} ===")
     for w in all_warnings[:60]:

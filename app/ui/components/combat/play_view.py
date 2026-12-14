@@ -14,7 +14,8 @@ from nicegui import ui
 from nicegui.events import SortableEventArguments
 
 from app.schemas.combat import CombatEncounterState, Combatant
-from app.services.combat_conditions import is_draw_steel_style, is_sra2_style, show_dr_by_default
+from app.services.combat_conditions import is_daggerheart_style, is_draw_steel_style, is_sra2_style, show_dr_by_default
+from app.ui.components.combat.daggerheart_play_view import render_daggerheart_play_view
 from app.ui.components.combat.draw_steel_play_view import render_draw_steel_play_view
 from app.services.combat_engine import (
     TurnSlot,
@@ -59,6 +60,18 @@ def render_play_view(
     on_switch_to_setup: Callable[[], Awaitable[None]] | None = None,
 ) -> None:
     """Render Play Mode: Turn control bar, hidden waves drawer, and streamlined turn list."""
+    if is_daggerheart_style(system_style):
+        render_daggerheart_play_view(
+            encounter_id=encounter_id,
+            system_style=system_style,
+            user=user,
+            ui_state=ui_state,
+            get_state=get_state,
+            save_state=save_state,
+            on_switch_to_setup=on_switch_to_setup,
+        )
+        return
+
     if is_draw_steel_style(system_style):
         render_draw_steel_play_view(
             encounter_id=encounter_id,

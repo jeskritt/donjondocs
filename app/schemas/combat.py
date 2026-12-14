@@ -31,6 +31,7 @@ DifficultyCalculatorId = Literal[
     "forge_of_foes",
     "shadowdark",
     "draw_steel",
+    "daggerheart",
 ]
 PartySourceMode = Literal["auto", "manual"]
 DrawSteelSide = Literal["heroes", "director"]
@@ -45,6 +46,21 @@ DrawSteelOrg = Literal[
     "solo",
     "terrain",
 ]
+DaggerheartAdversaryType = Literal[
+    "hero",
+    "minion",
+    "social",
+    "support",
+    "horde",
+    "ranged",
+    "skulk",
+    "standard",
+    "leader",
+    "bruiser",
+    "solo",
+    "environment",
+]
+DaggerheartCountdownKind = Literal["standard", "loop", "progress", "consequence"]
 
 
 def _uuid() -> str:
@@ -114,6 +130,84 @@ class DrawSteelEncounterState(BaseModel):
     avg_victories: int = Field(default=0, ge=0, le=30)
 
 
+class DaggerheartCountdown(BaseModel):
+    """Interactive Daggerheart Countdown tracker (SRD p.34-35: Standard, Loop, Dynamic Progress/Consequence)."""
+
+    id: str = Field(default_factory=_uuid)
+    name: str = Field(..., min_length=1, max_length=80)
+    kind: DaggerheartCountdownKind = "standard"
+    starting_value: int = Field(default=4, ge=1, le=30)
+    current_value: int = Field(default=4, ge=0, le=30)
+    note: str = Field(default="", max_length=240)
+    triggered_count: int = Field(default=0, ge=0, le=99)
+
+
+class DaggerheartSharedPool(BaseModel):
+    """Hope & Fear shared encounter token pool (e.g. Mechanorb Pool, Guahalan Pool)."""
+
+    id: str = Field(default_factory=_uuid)
+    name: str = Field(..., min_length=1, max_length=80)
+    tokens: int = Field(default=0, ge=0, le=99)
+    note: str = Field(default="", max_length=240)
+
+
+class DaggerheartCombatantState(BaseModel):
+    """Daggerheart combatant metadata & play-time state (Adversary, Hero, or Scene Environment)."""
+
+    adv_type: DaggerheartAdversaryType = "standard"
+    tier: int = Field(default=1, ge=1, le=4)
+    difficulty: int = Field(default=11, ge=0, le=40)
+    difficulty_label: str = Field(default="", max_length=40)
+    major_threshold: int | None = Field(default=None, ge=0, le=200)
+    severe_threshold: int | None = Field(default=None, ge=0, le=300)
+    # Upward-marked HP & Stress (0 = healthy/calm, max = defeated/vulnerable)
+    hp_marked: int = Field(default=0, ge=0, le=99)
+    stress_marked: int = Field(default=0, ge=0, le=99)
+    stress_max: int = Field(default=3, ge=0, le=99)
+    # Hero-specific live mirror fields
+    armor_slots_marked: int = Field(default=0, ge=0, le=12)
+    armor_score: int = Field(default=0, ge=0, le=12)
+    hope_current: int = Field(default=2, ge=0, le=6)
+    hope_max: int = Field(default=6, ge=0, le=6)
+    # Attack & stat summary
+    atk_mod: str = Field(default="+0", max_length=16)
+    weapon_name: str = Field(default="", max_length=80)
+    weapon_range: str = Field(default="", max_length=40)
+    weapon_damage: str = Field(default="", max_length=60)
+    experiences: str = Field(default="", max_length=240)
+    motives: str = Field(default="", max_length=300)
+    # Special Daggerheart mechanics
+    minion_count: int = Field(default=1, ge=1, le=24)
+    minion_alive: int = Field(default=1, ge=0, le=24)
+    minion_threshold: int = Field(default=0, ge=0, le=50)
+    horde_reduced_damage: str = Field(default="", max_length=60)
+    relentless_max: int = Field(default=1, ge=1, le=6)
+    spotlights_this_turn: int = Field(default=0, ge=0, le=6)
+    is_slow: bool = False
+    slow_prepped: bool = False
+    has_evolution: bool = False
+    evolved: bool = False
+    pool_name: str = Field(default="", max_length=80)
+    # Environment-specific
+    env_type: str = Field(default="", max_length=40)
+    impulses: str = Field(default="", max_length=300)
+    # Quick-spend Fear features extracted from stat block
+    fear_features: list[dict] = Field(default_factory=list, max_length=16)
+    # Optional SRD p.36 Action Tracker tokens (3 tokens per PC before reset)
+    action_tokens: int = Field(default=0, ge=0, le=3)
+
+
+class DaggerheartEncounterState(BaseModel):
+    """Daggerheart encounter-level GM state: Fear Pool (0-12), Spotlight, Countdowns, Shared Pools."""
+
+    fear: int = Field(default=2, ge=0, le=12)
+    spotlight_holder: Literal["pcs", "gm"] = "pcs"
+    spotlight_combatant_id: str | None = Field(default=None, max_length=64)
+    use_action_tokens: bool = False
+    countdowns: list[DaggerheartCountdown] = Field(default_factory=list, max_length=20)
+    shared_pools: list[DaggerheartSharedPool] = Field(default_factory=list, max_length=10)
+
+
 class InitiativeGroup(BaseModel):
     """Named initiative squad grouping multiple (possibly mixed-type) combatants onto one turn."""
 
@@ -181,6 +275,9 @@ class Combatant(BaseModel):
     # Draw Steel combatant state (used when encounter style is Draw Steel).
     ds: DrawSteelCombatantState = Field(default_factory=DrawSteelCombatantState)
 
+    # Daggerheart combatant state (used when encounter style is Daggerheart).
+    dh: DaggerheartCombatantState = Field(default_factory=DaggerheartCombatantState)
+
 
 class EncounterDifficultyConfig(BaseModel):
     """Per-encounter difficulty calculator preferences stored inside `state_data`."""
@@ -193,6 +290,10 @@ class EncounterDifficultyConfig(BaseModel):
     include_hidden: bool = False
     fof_tier_scaling: bool = False
     show_breakdown: bool = False
+    # Daggerheart SRD p.37 optional GM Battle Points adjustments
+    dh_easier: bool = False
+    dh_harder: bool = False
+    dh_damage_boost: bool = False
 
 
 class CombatEncounterState(BaseModel):
@@ -208,6 +309,7 @@ class CombatEncounterState(BaseModel):
     encounter_notes: str = Field(default="", max_length=5000)
     difficulty: EncounterDifficultyConfig = Field(default_factory=EncounterDifficultyConfig)
     draw_steel: DrawSteelEncounterState = Field(default_factory=DrawSteelEncounterState)
+    daggerheart: DaggerheartEncounterState = Field(default_factory=DaggerheartEncounterState)
 
 
 class EncounterGroupCreate(BaseModel):
