@@ -1,0 +1,3126 @@
+{
+  "style": "Daggerheart",
+  "kind": "weapons",
+  "items": [
+    {
+      "name": "Broadsword",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Longsword",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Battleaxe",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Greatsword",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mace",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+1 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Warhammer",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d12+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Heavy: −1 to Evasion\"}",
+      "description": "Heavy: −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dagger",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+1 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Quarterstaff",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Cutlass",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+1 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Rapier",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Halberd",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+2 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Spear",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Shortbow",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d6+3 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Crossbow",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d6+1 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Longbow",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Arcane Gauntlets",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d10+3 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hallowed Axe",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d8+1 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Glowing Rings",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d10+2 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hand Runes",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d10 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Returning Blade",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d8 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.\"}",
+      "description": "Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Shortstaff",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d8+1 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dualstaff",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Scepter",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Presence, Melee, d8.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Presence, Melee, d8.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Wand",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6+1 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Greatstaff",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Knowledge\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Broadsword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Longsword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Battleaxe",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Greatsword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Mace",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Warhammer",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d12+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Heavy: −1 to Evasion\"}",
+      "description": "Heavy: −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Dagger",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Quarterstaff",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Cutlass",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Rapier",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Halberd",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Spear",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Shortbow",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Crossbow",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Longbow",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gilded Falchion",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Knuckle Blades",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Brutal: When you roll the maximum value on a damage die, roll an additional damage die.\"}",
+      "description": "Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Urok Broadsword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Deadly: When you deal Severe damage, the target must mark an additional HP.\"}",
+      "description": "Deadly: When you deal Severe damage, the target must mark an additional HP.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bladed Whip",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Steelforged Halberd",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Scary: On a successful attack, the target must mark a Stress.\"}",
+      "description": "Scary: On a successful attack, the target must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "War Scythe",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Blunderbuss",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Greatbow",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Finehair Bow",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Arcane Gauntlets",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Hallowed Axe",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Glowing Rings",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+5 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Hand Runes",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+3 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Returning Blade",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.\"}",
+      "description": "Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Shortstaff",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+4 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Dualstaff",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Scepter",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+3.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+3.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Wand",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Greatstaff",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ego Blade",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d12+4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Pompous: You must have a Presence of 0 or lower to use this weapon.\"}",
+      "description": "Pompous: You must have a Presence of 0 or lower to use this weapon.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Casting Sword",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Knowledge, Far, d6+3.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Knowledge, Far, d6+3.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Devouring Dagger",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Scary: On a successful attack, the target must mark a Stress.\"}",
+      "description": "Scary: On a successful attack, the target must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hammer of Exota",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Eruptive: On a successful attack against a target within Melee range, all other adversaries within Very Close range must succeed on a reaction roll (14) or take half damage.\"}",
+      "description": "Eruptive: On a successful attack against a target within Melee range, all other adversaries within Very Close range must succeed on a reaction roll (14) or take half damage.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Yutari Bloodbow",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Brutal: When you roll the maximum value on a damage die, roll an additional damage die.\"}",
+      "description": "Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Elder Bow",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Scepter of Elias",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Invigorating: On a successful attack, roll a d4. On a result of 4, clear a Stress.\"}",
+      "description": "Invigorating: On a successful attack, roll a d4. On a result of 4, clear a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Wand of Enthrallment",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Persuasive: Before you make a Presence Roll, you can mark a Stress to gain a +2 bonus to the result.\"}",
+      "description": "Persuasive: Before you make a Presence Roll, you can mark a Stress to gain a +2 bonus to the result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Keeper's Staff",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Broadsword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Longsword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Battleaxe",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Greatsword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Mace",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Warhammer",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d12+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Heavy: −1 to Evasion\"}",
+      "description": "Heavy: −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Dagger",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Quarterstaff",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Cutlass",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Rapier",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Halberd",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+8 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Spear",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Shortbow",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d6+9 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Crossbow",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d6+7 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Longbow",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Flickerfly Blade",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+5 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Sharpwing: Gain a bonus to your damage rolls equal to your Agility.\"}",
+      "description": "Sharpwing: Gain a bonus to your damage rolls equal to your Agility.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bravesword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d12+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Brave: −1 to Evasion; +3 to Severe damage threshold\"}",
+      "description": "Brave: −1 to Evasion; +3 to Severe damage threshold",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hammer of Wrath",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Devastating: Before you make an attack roll, you can mark a Stress to use a d20 as your damage die.\"}",
+      "description": "Devastating: Before you make an attack roll, you can mark a Stress to use a d20 as your damage die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Labrys Axe",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Protective: +1 to Armor Score\"}",
+      "description": "Protective: +1 to Armor Score",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Meridian Cutlass",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+5 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Dueling: When there are no other creatures within Close range of the target, gain advantage on your attack roll against them.\"}",
+      "description": "Dueling: When there are no other creatures within Close range of the target, gain advantage on your attack roll against them.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Retractable Saber",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Retractable: The blade can be hidden in the hilt to avoid detection.\"}",
+      "description": "Retractable: The blade can be hidden in the hilt to avoid detection.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Double Flail",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+8 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Talon Blades",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+7 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"Brutal: When you roll the maximum value on a damage die, roll an additional damage die.\"}",
+      "description": "Brutal: When you roll the maximum value on a damage die, roll an additional damage die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Black Powder Revolver",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d6+8 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Spiked Bow",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d6+7 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Agility, Melee, d10+5.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Agility, Melee, d10+5.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Arcane Gauntlets",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Hallowed Axe",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+7 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Glowing Rings",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+8 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Hand Runes",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Returning Blade",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.\"}",
+      "description": "Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Shortstaff",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+7 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Dualstaff",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Scepter",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+4.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+4.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Wand",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Greatstaff",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Axe of Fortunis",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+8 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Lucky: On a failed attack, you can mark a Stress to reroll your attack.\"}",
+      "description": "Lucky: On a failed attack, you can mark a Stress to reroll your attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Blessed Anlace",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Healing: During downtime, automatically clear a Hit Point.\"}",
+      "description": "Healing: During downtime, automatically clear a Hit Point.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ghostblade",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+7 phy or mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Otherworldly: On a successful attack, you can deal physical or magic damage.\"}",
+      "description": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Runes of Ruination",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d20+4 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Painful: Each time you make a successful attack, you must mark a Stress.\"}",
+      "description": "Painful: Each time you make a successful attack, you must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Widogast Pendant",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+5 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Timebending: You choose the target of your attack after making your attack roll.\"}",
+      "description": "Timebending: You choose the target of your attack after making your attack roll.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Gilded Bow",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Self-Correcting: When you roll a 1 on a damage die, it deals 6 damage instead.\"}",
+      "description": "Self-Correcting: When you roll a 1 on a damage die, it deals 6 damage instead.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Firestaff",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Burning: When you roll a 6 on a damage die, the target must mark a Stress.\"}",
+      "description": "Burning: When you roll a 6 on a damage die, the target must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Mage Orb",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ilmari’s Rifle",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Very Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Broadsword",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Longsword",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Battleaxe",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Greatsword",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Massive: −1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Mace",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Warhammer",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d12+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Heavy: −1 to Evasion\"}",
+      "description": "Heavy: −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Dagger",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Quarterstaff",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Cutlass",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Rapier",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Halberd",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+11 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Spear",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+12 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Shortbow",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+12 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Crossbow",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+10 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Longbow",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+12 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Dual-Ended Sword",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Impact Gauntlet",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+11 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Concussive: On a successful attack, you can spend a Hope to knock the target back to Far range.\"}",
+      "description": "Concussive: On a successful attack, you can spend a Hope to knock the target back to Far range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sledge Axe",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d12+13 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Destructive: −1 to Agility; on a successful attack, all adversaries within Very Close range must mark a Stress.\"}",
+      "description": "Destructive: −1 to Agility; on a successful attack, all adversaries within Very Close range must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Curved Dagger",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Serrated: When you roll a 1 on a damage die, it deals 8 damage instead.\"}",
+      "description": "Serrated: When you roll a 1 on a damage die, it deals 8 damage instead.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Extended Polearm",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Long: This weapon’s attack targets all adversaries in a line within range.\"}",
+      "description": "Long: This weapon’s attack targets all adversaries in a line within range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Swinging Ropeblade",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"Grappling: On a successful attack, you can spend a Hope to Restrain the target or pull them into Melee range with you.\"}",
+      "description": "Grappling: On a successful attack, you can spend a Hope to Restrain the target or pull them into Melee range with you.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Ricochet Axes",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+11 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Bouncing: Mark 1 or more Stress to hit that many targets in range of the attack.\"}",
+      "description": "Bouncing: Mark 1 or more Stress to hit that many targets in range of the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Aantari Bow",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+11 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hand Cannon",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+12 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Very Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Arcane Gauntlets",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+12 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Hallowed Axe",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+10 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Glowing Rings",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+11 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Hand Runes",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Returning Blade",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+9 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.\"}",
+      "description": "Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Shortstaff",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+10 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Dualstaff",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+12 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Scepter",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+6.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+6.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Wand",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+10 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Greatstaff",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Sword of Light & Flame",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+11 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Hot: This weapon cuts through solid material.\"}",
+      "description": "Hot: This weapon cuts through solid material.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Siphoning Gauntlets",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Lifestealing: On a successful attack, roll a d6. On a result of 6, clear a Hit Point or clear a Stress.\"}",
+      "description": "Lifestealing: On a successful attack, roll a d6. On a result of 6, clear a Hit Point or clear a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Midas Scythe",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Greedy: Spend a handful of gold to gain a +1 bonus to your Proficiency on a damage roll.\"}",
+      "description": "Greedy: Spend a handful of gold to gain a +1 bonus to your Proficiency on a damage roll.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Floating Bladeshards",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+9 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Powerful: On a successful attack, roll an additional damage die and discard the lowest result.\"}",
+      "description": "Powerful: On a successful attack, roll an additional damage die and discard the lowest result.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Bloodstaff",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d20+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Painful: Each time you make a successful attack, you must mark a Stress.\"}",
+      "description": "Painful: Each time you make a successful attack, you must mark a Stress.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Thistlebow",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+13 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Reliable: +1 to attack rolls\"}",
+      "description": "Reliable: +1 to attack rolls",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Wand of Essek",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+13 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Timebending: You can choose the target of your attack after making your attack roll.\"}",
+      "description": "Timebending: You can choose the target of your attack after making your attack roll.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Magus Revolver",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+13 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Very Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Fusion Gloves",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Bonded: Gain a bonus to your damage rolls equal to your level.\"}",
+      "description": "Bonded: Gain a bonus to your damage rolls equal to your level.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Shortsword",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +2 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +2 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Round Shield",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +1 to Armor Score\"}",
+      "description": "Protective: +1 to Armor Score",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Tower Shield",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Barrier: +2 to Armor Score; −1 to Evasion\"}",
+      "description": "Barrier: +2 to Armor Score; −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Small Dagger",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +2 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +2 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Whip",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d6 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.\"}",
+      "description": "Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Grappler",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d6 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Hooked: On a successful attack, you can pull the target into Melee range.\"}",
+      "description": "Hooked: On a successful attack, you can pull the target into Melee range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hand Crossbow",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d6+1 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Shortsword",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +3 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +3 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Round Shield",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d4+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +2 to Armor Score\"}",
+      "description": "Protective: +2 to Armor Score",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Tower Shield",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Barrier: +3 to Armor Score; −1 to Evasion\"}",
+      "description": "Barrier: +3 to Armor Score; −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Small Dagger",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +3 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +3 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Whip",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+2 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.\"}",
+      "description": "Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Grappler",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+2 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Hooked: On a successful attack, you can pull the target into Melee range.\"}",
+      "description": "Hooked: On a successful attack, you can pull the target into Melee range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Improved Hand Crossbow",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+3 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Spiked Shield",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range\"}",
+      "description": "Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Parrying Dagger",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Parry: When you are attacked, roll this weapon's damage dice. If any of the attacker's damage dice rolled the same value as your dice, the matching results are discarded from the attacker's damage dice before the damage you take is totaled.\"}",
+      "description": "Parry: When you are attacked, roll this weapon's damage dice. If any of the attacker's damage dice rolled the same value as your dice, the matching results are discarded from the attacker's damage dice before the damage you take is totaled.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Returning Axe",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.\"}",
+      "description": "Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Shortsword",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +4 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +4 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Round Shield",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d4+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +3 to Armor Score\"}",
+      "description": "Protective: +3 to Armor Score",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Tower Shield",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Barrier: +4 to Armor Score; −1 to Evasion\"}",
+      "description": "Barrier: +4 to Armor Score; −1 to Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Small Dagger",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +4 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +4 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Whip",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.\"}",
+      "description": "Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Grappler",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Hooked: On a successful attack, you can pull the target into Melee range.\"}",
+      "description": "Hooked: On a successful attack, you can pull the target into Melee range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Advanced Hand Crossbow",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+5 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Buckler",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d4+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Score against the attack.\"}",
+      "description": "Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Score against the attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Powered Gauntlet",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Charged: Mark a Stress to gain a +1 bonus to your Proficiency on a primary weapon attack.\"}",
+      "description": "Charged: Mark a Stress to gain a +1 bonus to your Proficiency on a primary weapon attack.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Hand Sling",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Very Far\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Finesse, Close, d8+4.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Finesse, Close, d8+4.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Shortsword",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +5 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +5 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Round Shield",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d4+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +4 to Armor Score\"}",
+      "description": "Protective: +4 to Armor Score",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Tower Shield",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Barrier: +5 to Armor Score; −1 to Evasion.\"}",
+      "description": "Barrier: +5 to Armor Score; −1 to Evasion.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Small Dagger",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +5 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +5 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Whip",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.\"}",
+      "description": "Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Grappler",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Hooked: On a successful attack, you can pull the target into Melee range.\"}",
+      "description": "Hooked: On a successful attack, you can pull the target into Melee range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Legendary Hand Crossbow",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d6+7 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Braveshield",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d4+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Sheltering: When you mark an Armor Slot, it reduces damage for you and all allies within Melee range of you who took the same damage.\"}",
+      "description": "Sheltering: When you mark an Armor Slot, it reduces damage for you and all allies within Melee range of you who took the same damage.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Knuckle Claws",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d6+8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Doubled Up: When you make an attack with your primary weapon, you can deal damage to another target within Melee range.\"}",
+      "description": "Doubled Up: When you make an attack with your primary weapon, you can deal damage to another target within Melee range.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Primer Shard",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d4 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Locked On: On a successful attack, your next attack against the same target with your primary weapon automatically succeeds.\"}",
+      "description": "Locked On: On a successful attack, your next attack against the same target with your primary weapon automatically succeeds.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "name": "Katana",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d10+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Brass Knuckles",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+1 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Scimitar",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8+1 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Twisted Dagger",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Whipsword",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rope Dart",
+      "type": "Primary • Physical • Tier 1",
+      "damage": "d6+1 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Brightsword",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d10+3 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Shadowblade",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d8 phy/mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Otherworldly: On a successful attack, you can deal physical or magic damage.\"}",
+      "description": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Enchanted Chakram",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6+1 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.\"}",
+      "description": "Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Casting Dagger",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Instinct, Melee, d8.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Instinct, Melee, d8.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Runelock Pistol",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Arcane Rifle",
+      "type": "Primary • Magic • Tier 1",
+      "damage": "d10+3 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.\"}",
+      "description": "Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Katana",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Brass Knuckles",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Scimitar",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Twisted Dagger",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Whipsword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+3.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+3.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Rope Dart",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "War Pick",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Deadly: When you deal Severe damage, the target must mark an additional HP.\"}",
+      "description": "Deadly: When you deal Severe damage, the target must mark an additional HP.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cane Sword",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Retractable: The blade can be hidden in the cane to avoid detection.\"}",
+      "description": "Retractable: The blade can be hidden in the cane to avoid detection.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Bladed Fan",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Parry: When you are attacked, roll this weapon’s damage dice. If any of the attacker’s damage dice rolled the same value as your dice, the matching results are discarded from the attacker’s damage dice before the damage you take is totaled.\"}",
+      "description": "Parry: When you are attacked, roll this weapon’s damage dice. If any of the attacker’s damage dice rolled the same value as your dice, the matching results are discarded from the attacker’s damage dice before the damage you take is totaled.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Cyrurgien’s Scalpel",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d8+3 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Scary: On a successful attack, the target must mark a Stress.\"}",
+      "description": "Scary: On a successful attack, the target must mark a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Lance",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d10+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Cumbersome: −1 to Finesse\"}",
+      "description": "Cumbersome: −1 to Finesse",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Javelins",
+      "type": "Primary • Physical • Tier 2",
+      "damage": "d6+6 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Stockpiled: You can throw this weapon at a target within Far range by making an attack roll using Agility without having to retrieve it, as you always have another one on hand.\"}",
+      "description": "Stockpiled: You can throw this weapon at a target within Far range by making an attack roll using Agility without having to retrieve it, as you always have another one on hand.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Brightsword",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Shadowblade",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 phy/mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Otherworldly: On a successful attack, you can deal physical or magic damage.\"}",
+      "description": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Enchanted Chakram",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.\"}",
+      "description": "Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Casting Dagger",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+3 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+3.\"}",
+      "description": "This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+3.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Runelock Pistol",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Arcane Rifle",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.\"}",
+      "description": "Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Enchanted Shillelagh",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +1 to your Armor Score\"}",
+      "description": "Protective: +1 to your Armor Score",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Displacement Razor",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Omnipresent: You can make attacks against targets within Very Far range, but must do so with disadvantage.\"}",
+      "description": "Omnipresent: You can make attacks against targets within Very Far range, but must do so with disadvantage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Spellbound Bangles",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Fury Gem",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Burning: When you roll the maximum result on a damage die, the target must mark a Stress.\"}",
+      "description": "Burning: When you roll the maximum result on a damage die, the target must mark a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Enchanted Lute",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d8+3 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"Invigorating: On a successful attack, roll a d4. On a result of 4, clear a Stress.\"}",
+      "description": "Invigorating: On a successful attack, roll a d4. On a result of 4, clear a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Splintershaft Bow",
+      "type": "Primary • Magic • Tier 2",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Volleyed: Spend a Hope to target a group of creatures within range. Targets you succeed against take half damage.\"}",
+      "description": "Volleyed: Spend a Hope to target a group of creatures within range. Targets you succeed against take half damage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Katana",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Brass Knuckles",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Scimitar",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Twisted Dagger",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Whipsword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+6.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+6.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Rope Dart",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d6+7 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Blitz Hammer",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Accelerator: Once per scene, mark a Stress to move to Far range then make an attack. Gain a +1 bonus to your Proficiency on this attack.\"}",
+      "description": "Accelerator: Once per scene, mark a Stress to move to Far range then make an attack. Gain a +1 bonus to your Proficiency on this attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Platinum Estoc",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Soldier’s Pike",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Braced: When an adversary within this weapon’s range deals damage to you, you can mark 2 Stress to force them to mark a Hit Point.\"}",
+      "description": "Braced: When an adversary within this weapon’s range deals damage to you, you can mark 2 Stress to force them to mark a Hit Point.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Chained Scythe",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d10+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Singing Sword",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+5 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Bolstering: When you critically succeed on an attack, all PCs within Close range gain a Hope.\"}",
+      "description": "Bolstering: When you critically succeed on an attack, all PCs within Close range gain a Hope.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Bladed Star",
+      "type": "Primary • Physical • Tier 3",
+      "damage": "d8+7 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Rebounding: When you throw this weapon, it returns to your hand. On a failed attack, you can reroll your attack with disadvantage.\"}",
+      "description": "Rebounding: When you throw this weapon, it returns to your hand. On a failed attack, you can reroll your attack with disadvantage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Brightsword",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Shadowblade",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+6 phy/mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Otherworldly: On a successful attack, you can deal physical or magic damage.\"}",
+      "description": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Enchanted Chakram",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.\"}",
+      "description": "Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Casting Dagger",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+6.\"}",
+      "description": "This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+6.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Runelock Pistol",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Arcane Rifle",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.\"}",
+      "description": "Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rocket Maul",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+7 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Concussive: On a successful attack, you can spend a Hope to knock the target back to Far range.\"}",
+      "description": "Concussive: On a successful attack, you can spend a Hope to knock the target back to Far range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Crystal Spear",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d10+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Arc Wand",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Bouncing: Mark any number of Stress to target that many additional creatures in range of the attack.\"}",
+      "description": "Bouncing: Mark any number of Stress to target that many additional creatures in range of the attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rime Scepter",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"When an attack from this weapon causes Freezing: a target to mark 2 or more HP, they become temporarily Restrained.\"}",
+      "description": "When an attack from this weapon causes Freezing: a target to mark 2 or more HP, they become temporarily Restrained.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gunblade",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Agility, Melee, d8+6 phy.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Agility, Melee, d8+6 phy.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Staff of Augma",
+      "type": "Primary • Magic • Tier 3",
+      "damage": "d6+7 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Catalytic: On a successful attack, you can mark a Stress to give an ally within Close range a +3 bonus to their next attack roll.\"}",
+      "description": "Catalytic: On a successful attack, you can mark a Stress to give an ally within Close range a +3 bonus to their next attack roll.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Katana",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+12 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Brass Knuckles",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Scimitar",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Twisted Dagger",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.\"}",
+      "description": "Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Whipsword",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+9 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+9.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Finesse, Melee, d10+9.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Rope Dart",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+10 phy",
+      "damage_type": "Physical",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Severed Dragon Claw",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+11 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Destructive: −1 to Agility; on a successful attack, all adversaries within Very Close range must mark a Stress.\"}",
+      "description": "Destructive: −1 to Agility; on a successful attack, all adversaries within Very Close range must mark a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Infinite Staff",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"Extending: You can increase the range of this weapon up to Very Far. You gain a −1 penalty to attack rolls for each step you increase the range by (such as Melee to Very Close, Very Close to Close, or Close to Far).\"}",
+      "description": "Extending: You can increase the range of this weapon up to Very Far. You gain a −1 penalty to attack rolls for each step you increase the range by (such as Melee to Very Close, Very Close to Close, or Close to Far).",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Bec de Corbin",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d10+9 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Devastating: Before you make an attack roll, you can mark a Stress to use a d20 as your damage die.\"}",
+      "description": "Devastating: Before you make an attack roll, you can mark a Stress to use a d20 as your damage die.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Black Powder Serpentine",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+12 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Incendiary: −1 to Agility; on a successful attack, all creatures within Very Close range of the target must mark a Hit Point.\"}",
+      "description": "Incendiary: −1 to Agility; on a successful attack, all creatures within Very Close range of the target must mark a Hit Point.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Clockwork Crossbow",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d6+11 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Quick: When you make an attack, you can mark a Stress to target another creature within range.\"}",
+      "description": "Quick: When you make an attack, you can mark a Stress to target another creature within range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Arquebus",
+      "type": "Primary • Physical • Tier 4",
+      "damage": "d8+10 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Brightsword",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+12 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"Two-Handed\", \"feature\": \"\"}",
+      "description": "",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Shadowblade",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+9 phy/mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Otherworldly: On a successful attack, you can deal physical or magic damage.\"}",
+      "description": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Enchanted Chakram",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+10 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.\"}",
+      "description": "Ricochet: When you throw this weapon, it returns to your hand. When you make an attack, you can mark a Stress to target another creature within Very Close range of the first target with that attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Casting Dagger",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+9 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+9.\"}",
+      "description": "This weapon can also be used with these Versatile: statistics—Instinct, Melee, d8+9.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Runelock Pistol",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d6+12 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.\"}",
+      "description": "Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Arcane Rifle",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+12 mag",
+      "damage_type": "Magic",
+      "range": "Very Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Very Far\", \"burden\": \"Two-Handed\", \"feature\": \"Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.\"}",
+      "description": "Aimed: Your attack has disadvantage if the target is within Very Close range of you or within Melee range of one of your allies. You can mark a Stress to ignore this penalty.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Starmetal Blade",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+10 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Serrated: When you roll a 1 on a damage die, it deals 8 damage instead.\"}",
+      "description": "Serrated: When you roll a 1 on a damage die, it deals 8 damage instead.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Adder’s Fang",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+9 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Venomous: When you deal Major or greater damage with this weapon, the target becomes temporarily Vulnerable.\"}",
+      "description": "Venomous: When you deal Major or greater damage with this weapon, the target becomes temporarily Vulnerable.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Demon’s Edge",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+10 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Disturbing: When you defeat a creature with this weapon, all adversaries within Close range must mark a Stress.\"}",
+      "description": "Disturbing: When you defeat a creature with this weapon, all adversaries within Close range must mark a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Storm God’s Greataxe",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Bouncing: Mark any number of Stress to target that many additional creatures in range of the attack.\"}",
+      "description": "Bouncing: Mark any number of Stress to target that many additional creatures in range of the attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Ethereal Zweihänder",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d10+9 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"Two-Handed\", \"feature\": \"Ethereal: You must mark a Stress to conjure this weapon. It lasts until the end of the scene.\"}",
+      "description": "Ethereal: You must mark a Stress to conjure this weapon. It lasts until the end of the scene.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Gravity Arbalest",
+      "type": "Primary • Magic • Tier 4",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Far",
+      "effects": "{\"category\": \"Primary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Far\", \"burden\": \"Two-Handed\", \"feature\": \"Magnetic: When you make an attack with this weapon, you can spend a Hope to force all adversaries within Very Close range of the target to make a Reaction Roll (16). Creatures who fail must mark a Stress and are pulled into Melee range of the target.\"}",
+      "description": "Magnetic: When you make an attack with this weapon, you can spend a Hope to force all adversaries within Very Close range of the target to make a Reaction Roll (16). Creatures who fail must mark a Stress and are pulled into Melee range of the target.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Hatchet",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.\"}",
+      "description": "Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Offhand Brass Knuckles",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +2 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +2 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Throwing Knives",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.\"}",
+      "description": "Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Fighting Cloak",
+      "type": "Secondary • Physical • Tier 1",
+      "damage": "d4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Padded: +2 to damage thresholds\"}",
+      "description": "Padded: +2 to damage thresholds",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Rune Shield",
+      "type": "Secondary • Magic • Tier 1",
+      "damage": "d4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +1 to Armor Score\"}",
+      "description": "Protective: +1 to Armor Score",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Focus Runes",
+      "type": "Secondary • Magic • Tier 1",
+      "damage": "d6 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 1, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Focused: +1 to primary weapon damage to targets within Very Close range\"}",
+      "description": "Focused: +1 to primary weapon damage to targets within Very Close range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Hatchet",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.\"}",
+      "description": "Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Offhand Brass Knuckles",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +3 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +3 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Throwing Knives",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.\"}",
+      "description": "Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Fighting Cloak",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d4+2 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Padded: +3 to damage thresholds\"}",
+      "description": "Padded: +3 to damage thresholds",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Rune Shield",
+      "type": "Secondary • Magic • Tier 2",
+      "damage": "d4+2 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +2 to Armor Score\"}",
+      "description": "Protective: +2 to Armor Score",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Improved Focus Runes",
+      "type": "Secondary • Magic • Tier 2",
+      "damage": "d6+2 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Focused: +1 to primary weapon damage to targets within Very Close range\"}",
+      "description": "Focused: +1 to primary weapon damage to targets within Very Close range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Collapsible Baton",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d8 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Nonlethal: When a target would mark any number of Hit Points from an attack with this weapon, they mark an equal number of Stress instead.\"}",
+      "description": "Nonlethal: When a target would mark any number of Hit Points from an attack with this weapon, they mark an equal number of Stress instead.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Eldritch Vambrace",
+      "type": "Secondary • Magic • Tier 2",
+      "damage": "d8 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Instinct\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your Armor Score against the attack.\"}",
+      "description": "Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your Armor Score against the attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Segmented Staff",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+4 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Agility\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range\"}",
+      "description": "Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Razor Wire",
+      "type": "Secondary • Physical • Tier 2",
+      "damage": "d6+3 phy",
+      "damage_type": "Physical",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 2, \"trait\": \"Finesse\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Entangling: On a successful attack with your primary weapon against a target within Very Close range, you can spend a Hope to make the target temporarily Vulnerable.\"}",
+      "description": "Entangling: On a successful attack with your primary weapon against a target within Very Close range, you can spend a Hope to make the target temporarily Vulnerable.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Hatchet",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.\"}",
+      "description": "Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Offhand Brass Knuckles",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +4 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +4 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Throwing Knives",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.\"}",
+      "description": "Stockpiled: You can throw this weapon within Close range by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Fighting Cloak",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d4+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Padded: +4 to damage thresholds\"}",
+      "description": "Padded: +4 to damage thresholds",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Rune Shield",
+      "type": "Secondary • Magic • Tier 3",
+      "damage": "d4+4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +3 to Armor Score\"}",
+      "description": "Protective: +3 to Armor Score",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Advanced Focus Runes",
+      "type": "Secondary • Magic • Tier 3",
+      "damage": "d6+4 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Focused: +1 to primary weapon damage to targets within Very Close range\"}",
+      "description": "Focused: +1 to primary weapon damage to targets within Very Close range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Tinker’s Hammer",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d8+4 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Trusty: +1 to attack rolls made with your primary weapon\"}",
+      "description": "Trusty: +1 to attack rolls made with your primary weapon",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Vorpal Shard",
+      "type": "Secondary • Magic • Tier 3",
+      "damage": "d4 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Targeted: When you fail a weapon attack, you can spend a Hope to succeed on your next weapon attack.\"}",
+      "description": "Targeted: When you fail a weapon attack, you can spend a Hope to succeed on your next weapon attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Soul Chain",
+      "type": "Secondary • Magic • Tier 3",
+      "damage": "d6+5 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Presence\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Draining: On a successful attack, you can spend a Hope to force the target to mark a Stress. If they do, you clear a Stress.\"}",
+      "description": "Draining: On a successful attack, you can spend a Hope to force the target to mark a Stress. If they do, you clear a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "War Dart",
+      "type": "Secondary • Physical • Tier 3",
+      "damage": "d6+5 phy",
+      "damage_type": "Physical",
+      "range": "Far",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 3, \"trait\": \"Agility\", \"range\": \"Far\", \"burden\": \"One-Handed\", \"feature\": \"Versatile: This weapon can also be used with these statistics—Agility, Melee, d8+5.\"}",
+      "description": "Versatile: This weapon can also be used with these statistics—Agility, Melee, d8+5.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Hatchet",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Agility\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.\"}",
+      "description": "Follow-Up: On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Offhand Brass Knuckles",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Strength\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Paired: +5 to primary weapon damage to targets within Melee range\"}",
+      "description": "Paired: +5 to primary weapon damage to targets within Melee range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Throwing Knives",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d8+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"You can throw this weapon within Close range Stockpiled: by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.\"}",
+      "description": "You can throw this weapon within Close range Stockpiled: by making an attack roll using Finesse. You don’t have to retrieve it, as you always have another on hand.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Fighting Cloak",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d4+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Padded: +5 to damage thresholds\"}",
+      "description": "Padded: +5 to damage thresholds",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Rune Shield",
+      "type": "Secondary • Magic • Tier 4",
+      "damage": "d4+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Protective: +4 to Armor Score\"}",
+      "description": "Protective: +4 to Armor Score",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Legendary Focus Runes",
+      "type": "Secondary • Magic • Tier 4",
+      "damage": "d6+6 mag",
+      "damage_type": "Magic",
+      "range": "Very Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Very Close\", \"burden\": \"One-Handed\", \"feature\": \"Focused: +1 to primary weapon damage to targets within Very Close range\"}",
+      "description": "Focused: +1 to primary weapon damage to targets within Very Close range",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Void Needle",
+      "type": "Secondary • Physical • Tier 4",
+      "damage": "d4+6 phy",
+      "damage_type": "Physical",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Finesse\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Inverted: When you roll a weapon attack with Fear, you gain a Hope.\"}",
+      "description": "Inverted: When you roll a weapon attack with Fear, you gain a Hope.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Echo Blade",
+      "type": "Secondary • Magic • Tier 4",
+      "damage": "d4+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Presence\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Doubled Up: When you succeed on an attack with your primary weapon, you can deal damage to another target within Melee range.\"}",
+      "description": "Doubled Up: When you succeed on an attack with your primary weapon, you can deal damage to another target within Melee range.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Möbius Orb",
+      "type": "Secondary • Magic • Tier 4",
+      "damage": "d8+6 mag",
+      "damage_type": "Magic",
+      "range": "Melee",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Knowledge\", \"range\": \"Melee\", \"burden\": \"One-Handed\", \"feature\": \"Recursive: When you roll the maximum value on a damage die, roll an additional damage die and add the result to the total damage. This feature can trigger repeatedly.\"}",
+      "description": "Recursive: When you roll the maximum value on a damage die, roll an additional damage die and add the result to the total damage. This feature can trigger repeatedly.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "name": "Blackblood Tendril",
+      "type": "Secondary • Magic • Tier 4",
+      "damage": "d6+8 mag",
+      "damage_type": "Magic",
+      "range": "Close",
+      "effects": "{\"category\": \"Secondary\", \"tier\": 4, \"trait\": \"Instinct\", \"range\": \"Close\", \"burden\": \"One-Handed\", \"feature\": \"Poisonous: When a target marks any number of Hit Points from an attack you rolled with Fear, they mark an equal number of Stress.\"}",
+      "description": "Poisonous: When a target marks any number of Hit Points from an attack you rolled with Fear, they mark an equal number of Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    }
+  ]
+}

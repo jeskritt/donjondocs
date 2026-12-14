@@ -14,6 +14,7 @@ from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 from app.ui.components.character_editor import open_character_editor
 from app.ui.components.anarchy_editor import open_anarchy_character_editor
+from app.ui.components.daggerheart_editor import open_daggerheart_character_editor
 from app.ui.components.draw_steel_editor import open_draw_steel_character_editor
 from app.rule_systems import CREATOR_SYSTEM_SPECS, SystemFamily, system_family_for, system_spec_for
 
@@ -61,6 +62,37 @@ async def sheet_creator_page():
                 )
 
     async def do_create(style: SheetStyle):
+        if system_family_for(style) == SystemFamily.DAGGERHEART:
+            form = await open_daggerheart_character_editor(
+                title="New Daggerheart Character",
+                confirm_label="Create",
+            )
+            if form is None:
+                return
+            async with service_session() as session:
+                try:
+                    new_char = await create_character(
+                        session,
+                        form["name"],
+                        style,
+                        user,
+                        hero_class=form["hero_class"],
+                        subclass=form["subclass"],
+                        ancestry=form["ancestry"],
+                        mixed_ancestry=form["mixed_ancestry"],
+                        community=form["community"],
+                        transformation=form["transformation"],
+                        pronouns=form["pronouns"],
+                        level=form["level"],
+                    )
+                    notify_success(f"Created {form['name']}!")
+                    ui.navigate.to(f"/character/{new_char.id}")
+                except CharacterServiceError as e:
+                    notify_error(e.message)
+                except Exception as e:
+                    notify_error(f"Failed to create character: {str(e)}")
+            return
+
         if system_family_for(style) == SystemFamily.DRAW_STEEL:
             async with service_session() as session:
                 kit_rows = await list_global_cards(

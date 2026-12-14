@@ -24,6 +24,7 @@ class SheetStyle(str, enum.Enum):
     GENEFUNK = "GeneFunk 2090"
     CARBON = "Carbon 2185"
     DRAW_STEEL = "Draw Steel"
+    DAGGERHEART = "Daggerheart"
 
 
 class SystemFamily(str, enum.Enum):
@@ -37,6 +38,7 @@ class SystemFamily(str, enum.Enum):
     DND5E = "5e"
     SHADOWRUN_ANARCHY_2 = "sra2"
     DRAW_STEEL = "draw_steel"
+    DAGGERHEART = "daggerheart"
 
 
 @dataclass(frozen=True)
@@ -177,6 +179,20 @@ SYSTEM_SPECS: dict[SheetStyle, SystemSpec] = {
         default_background="Soldier",
         default_speed=5,
         default_currency=(("Wealth", 1),),
+    ),
+    SheetStyle.DAGGERHEART: SystemSpec(
+        style=SheetStyle.DAGGERHEART,
+        family=SystemFamily.DAGGERHEART,
+        card_title="Daggerheart",
+        card_description="Heroic narrative fantasy (Core + Hope & Fear). Duality Dice, 10 Domains, Loadout/Vault Cards, Evasion & Damage Thresholds.",
+        card_icon="style",
+        card_color="#A855F7",
+        origin_label="Ancestry",
+        suborigin_label="Community",
+        default_ancestry="Human",
+        default_background="Wanderborne",
+        default_speed=30,
+        default_currency=(("Handfuls", 1), ("Bags", 0), ("Chests", 0)),
     ),
 }
 

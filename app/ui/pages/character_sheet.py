@@ -61,6 +61,16 @@ from app.ui.components.sheet_draw_steel.skills_background import (
 from app.ui.components.sheet_draw_steel.projects_gear import (
     _render_draw_steel_projects_and_gear,
 )
+from app.ui.components.sheet_daggerheart.top_bar import _render_daggerheart_top_bar
+from app.ui.components.sheet_daggerheart.traits_vitals import (
+    _render_daggerheart_traits_and_vitals,
+)
+from app.ui.components.sheet_daggerheart.weapons_armor_gold import (
+    _render_daggerheart_weapons_armor_gold,
+)
+from app.ui.components.sheet_daggerheart.experiences_features import (
+    _render_daggerheart_experiences_and_features,
+)
 
 
 # Tab labels are constants so the panel-name lookup never silently desyncs
@@ -101,6 +111,7 @@ async def character_sheet_page(char_id: str):
     family = system_family_for(char_record.style)
     is_anarchy = family == SystemFamily.SHADOWRUN_ANARCHY_2
     is_draw_steel = family == SystemFamily.DRAW_STEEL
+    is_daggerheart = family == SystemFamily.DAGGERHEART
     card_config = card_system_for(char_record.style)
     page_cards_label = card_config.tab_label if card_config is not None else None
 
@@ -375,6 +386,10 @@ async def character_sheet_page(char_id: str):
         _top_bar_handle = _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest)
         data_refresh_fns.append(_top_bar_handle)
         style_refresh_fns.append(_top_bar_handle)
+    elif is_daggerheart:
+        _top_bar_handle = _render_daggerheart_top_bar(state, char_id, user, _save, _apply_rest)
+        data_refresh_fns.append(_top_bar_handle)
+        style_refresh_fns.append(_top_bar_handle)
     else:
         _top_bar_section()
         data_refresh_fns.append(_top_bar_section)
@@ -437,6 +452,12 @@ async def character_sheet_page(char_id: str):
                     _track(_render_draw_steel_kits(state, char_id, user, _save))
                     _track(_render_draw_steel_skills_and_background(state, char_id, user, _save))
                     _track(_render_draw_steel_projects_and_gear(state, char_id, user, _save))
+                elif is_daggerheart:
+                    _track(_render_daggerheart_traits_and_vitals(state, char_id, user, _save))
+                    if card_config is not None and page_cards_label is not None:
+                        _track(_render_pinned_cards_strip(state, card_config, cards_tab_name=page_cards_label))
+                    _track(_render_daggerheart_weapons_armor_gold(state, char_id, user, _save))
+                    _track(_render_daggerheart_experiences_and_features(state, char_id, user, _save))
                 else:
                     with ui.row().classes("w-full gap-4 items-start flex-wrap"):
                         _track(_render_abilities(state, char_id, user, _save))
@@ -461,7 +482,7 @@ async def character_sheet_page(char_id: str):
         if card_config is not None and page_cards_label is not None:
             with ui.tab_panel(page_cards_label):
                 with ui.column().classes("w-full max-w-7xl mx-auto p-4 gap-4"):
-                    _track(_render_cards_tab(state, char_id, user, card_config), data=False)
+                    _track(_render_cards_tab(state, char_id, user, card_config, on_save_char=_save), data=False)
 
         # -------------------------------------------------------------------
         # Allies & Stat Blocks

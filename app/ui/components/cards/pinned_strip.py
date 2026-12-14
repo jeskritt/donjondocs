@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from nicegui import context as nicegui_context, ui
 
+from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.ui.components.cards.card_face import card_accent_color, render_card_face
 from app.ui.theme import DIALOG_CARD_STYLE
@@ -45,22 +46,36 @@ def _render_pinned_cards_strip(
 
     @ui.refreshable
     def _strip():
+        is_daggerheart = config.family == SystemFamily.DAGGERHEART
         rows = list(state.get("cards_rows") or [])
         pinned = [r for r in rows if r.zone == config.pinned_zone_key]
+        heritage_rows = [r for r in rows if r.zone == "active"] if is_daggerheart else []
+        zspec = config.zone_spec(config.pinned_zone_key)
 
         with ui.card().classes("w-full p-4 gap-3 bg-[#1a1a28] border border-slate-700/70"):
             with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
                 with ui.row().classes("items-center gap-2"):
-                    ui.icon("push_pin", size="18px").classes("text-rose-400")
+                    ui.icon(zspec.icon if zspec else "push_pin", size="18px").classes(
+                        "text-purple-400" if is_daggerheart else "text-rose-400"
+                    )
                     ui.label(config.pinned_strip_title).classes("text-base font-bold text-white")
-                    ui.badge(f"{len(pinned)} pinned / {len(rows)} total", color="slate-8").classes("text-[11px]")
+                    if is_daggerheart:
+                        vault_n = sum(1 for r in rows if r.zone == "vault")
+                        ui.badge(
+                            f"{len(pinned)} / 5 Loadout • {vault_n} Vault",
+                            color="deep-purple-8",
+                        ).classes("text-[11px]")
+                    else:
+                        ui.badge(f"{len(pinned)} pinned / {len(rows)} total", color="blue-grey-8").classes("text-[11px]")
                 with ui.row().classes("items-center gap-1.5"):
                     ui.button(
                         "Add Card",
                         icon="add",
                         on_click=_quick_add,
                         color=None,
-                    ).props("flat dense no-caps size=sm").classes("text-rose-300")
+                    ).props("flat dense no-caps size=sm").classes(
+                        "text-purple-300" if is_daggerheart else "text-rose-300"
+                    )
                     ui.button(
                         f"Open {config.tab_label}",
                         icon="style",
@@ -68,10 +83,26 @@ def _render_pinned_cards_strip(
                         color=None,
                     ).props("outline dense no-caps size=sm").classes("text-slate-200 border-slate-600 px-2")
 
+            if is_daggerheart and heritage_rows:
+                with ui.row().classes("w-full items-center gap-1.5 flex-wrap"):
+                    ui.label("Heritage & Features:").classes("text-[11px] font-semibold text-slate-400 mr-1")
+                    for hcard in heritage_rows:
+                        h_accent = card_accent_color(hcard, config)
+                        ui.button(
+                            f"{hcard.title}",
+                            on_click=lambda c=hcard: _open_inspect(c),
+                            color=None,
+                        ).props("outline dense no-caps size=xs").classes(
+                            "text-slate-200 px-2"
+                        ).style(f"border-color: {h_accent};")
+
             if not pinned:
-                ui.label(
-                    f"Pin your favorite abilities or items in the {config.tab_label} tab for quick combat reference here."
-                ).classes("text-xs text-slate-400")
+                empty_msg = (
+                    f"Add Domain Cards from the catalog (up to 5 active in Loadout) in the {config.tab_label} tab."
+                    if is_daggerheart
+                    else f"Pin your favorite abilities or items in the {config.tab_label} tab for quick combat reference here."
+                )
+                ui.label(empty_msg).classes("text-xs text-slate-400")
                 return
 
             with ui.element("div").classes(
@@ -80,9 +111,16 @@ def _render_pinned_cards_strip(
                 for card in pinned:
                     accent = card_accent_color(card, config)
                     meta = card.meta or {}
-                    action = str(meta.get("action_type") or card.subtype or "")
-                    dist = str(meta.get("distance") or "")
-                    roll = str(meta.get("power_roll") or "")
+                    if is_daggerheart:
+                        dom = str(meta.get("domain") or card.category or "")
+                        kind = str(meta.get("card_kind") or card.subtype or "")
+                        lvl_txt = f"Lvl {card.level}" if card.level is not None else ""
+                        sub_bits = [b for b in (dom, kind, lvl_txt) if b]
+                    else:
+                        action = str(meta.get("action_type") or card.subtype or "")
+                        dist = str(meta.get("distance") or "")
+                        roll = str(meta.get("power_roll") or "")
+                        sub_bits = [b for b in (action, dist, roll) if b]
 
                     with ui.card().classes(
                         "w-full p-2.5 gap-1 cursor-pointer bg-[#141420] hover:bg-[#1e1e30] "
@@ -94,13 +132,16 @@ def _render_pinned_cards_strip(
                                 ui.label(card.cost).classes(
                                     "text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white shrink-0"
                                 ).style(f"background-color: {accent};")
-                        sub_bits = [b for b in (action, dist, roll) if b]
                         if sub_bits:
                             ui.label(" • ".join(sub_bits)).classes("text-[11px] text-slate-400 truncate")
-                        if card.uses_max is not None:
-                            ui.label(f"Uses: {int(card.uses_current or 0)}/{card.uses_max}").classes(
-                                "text-[10px] font-semibold text-amber-300"
+                        if card.uses_max is not None or card.uses_current is not None:
+                            tok_word = str(meta.get("token_label") or ("Tokens" if is_daggerheart else "Uses"))
+                            tok_txt = (
+                                f"{tok_word}: {int(card.uses_current or 0)}/{card.uses_max}"
+                                if card.uses_max is not None
+                                else f"{tok_word}: {int(card.uses_current or 0)}"
                             )
+                            ui.label(tok_txt).classes("text-[10px] font-semibold text-amber-300")
 
     _strip()
     state["refresh_pinned_strip"] = _strip.refresh

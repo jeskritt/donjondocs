@@ -8,7 +8,7 @@ A visual tour of DonjonDocs across its supported game systems, play-time sheet c
 
 ## Multi-System Character Creation
 
-Eight game system cards covering **nine rulesets** on `/sheet/new` — clicking **Dungeons & Dragons 5e** opens a unified ruleset picker for **2024 Rules (SRD 5.2)** and **2014 Rules (SRD 5.1)** alongside Level Up: Advanced 5e, Shadowdark RPG, Ultramodern5, Voidrunner, GeneFunk 2090, Carbon 2185, and Shadowrun: Anarchy 2.0.
+Ten game system cards covering **eleven rulesets** on `/sheet/new` — clicking **Dungeons & Dragons 5e** opens a unified ruleset picker for **2024 Rules (SRD 5.2)** and **2014 Rules (SRD 5.1)** alongside Level Up: Advanced 5e, Shadowdark RPG, Ultramodern5, Voidrunner, GeneFunk 2090, Carbon 2185, Shadowrun: Anarchy 2.0, **Draw Steel**, and **Daggerheart (Core + Hope & Fear)**.
 
 ![Select Game System](images/game_select.png)
 
@@ -94,6 +94,16 @@ Build a private or group-shared bestiary with 1-column or balanced **2-column** 
 Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Run** reset, automatic Essence penalty tracking, Nuyen character-value audit, discrete Light/Serious/Incapacitated wound monitors, Skills with specializations & Risk Reduction, and Shadow Amps.
 
 ![Shadowrun: Anarchy 2.0 Character Sheet](images/shadowrun_anarchy2_char.png)
+
+---
+
+## Daggerheart (Core + Hope & Fear) Sheet & Cards
+
+Dedicated Daggerheart sheet covering both **Core** and the **Hope & Fear** expansion (SRD 2.0): sticky top bar with Domain pills, Evasion, Armor, upward-marked HP & Stress, Hope `+/-`, and 2-move **Short / Long Rest** dialogs; 6 Traits with tier-advancement marks; auto-calculated **Minor / Major / Severe Damage Thresholds** & **Take Damage** modal; **Active Loadout** strip + **Cards & Loadout** tab enforcing the 5-card Loadout cap, Vault Recall Cost swaps, permanent Heritage/Subclass/Transformation cards, and inline Card Tokens; Proficiency-scaled Weapons & Armor auto-fill; and the tactile **Abstract Gold** (`Handfuls` / `Bags` / `Chests` + optional `Coins`) tracker.
+
+![Daggerheart Character Sheet with Traits, Thresholds, Loadout Strip and Abstract Gold](images/daggerheart_sheet.png)
+
+![Daggerheart Cards and Loadout Tab with Dread, Grace, Subclass, Ancestry, Community and Transformation Cards](images/daggerheart_cards_loadout.png)
 
 ---
 

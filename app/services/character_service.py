@@ -41,6 +41,7 @@ from app.services.character_mechanics import apply_rest
 from app.services.character_seeding import (
     build_blank_anarchy_character_data,
     build_blank_character_data,
+    build_blank_daggerheart_character_data,
     build_blank_draw_steel_character_data,
     classes_require_vigor,
     normalize_attr_alias,
@@ -131,6 +132,10 @@ async def create_character(
     career: str = "",
     level: int = 1,
     kit_name: str | None = None,
+    community: str = "Wanderborne",
+    transformation: str = "",
+    pronouns: str = "",
+    mixed_ancestry: str = "",
 ) -> CharacterRecord:
     """Create a new character for a user, enforcing limits.
 
@@ -167,6 +172,22 @@ async def create_character(
             career=career,
             level=level,
             kit_name=kit_name,
+        )
+    elif family == SystemFamily.DAGGERHEART:
+        await _assert_within_character_limit(session, current_user)
+        dh_class = hero_class if hero_class and hero_class != "Censor" else "Bard"
+        blank_data, starter_cards = await build_blank_daggerheart_character_data(
+            session,
+            name,
+            current_user,
+            hero_class=dh_class,
+            subclass=subclass,
+            ancestry=ancestry,
+            mixed_ancestry=mixed_ancestry,
+            community=community,
+            transformation=transformation,
+            pronouns=pronouns,
+            level=level,
         )
     else:
         await _assert_within_character_limit(session, current_user)

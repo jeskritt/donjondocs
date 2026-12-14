@@ -15,6 +15,7 @@ from nicegui import context as nicegui_context, ui
 
 from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
+from app.schemas.daggerheart import DAGGERHEART_DOMAINS, DAGGERHEART_TRAITS
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
@@ -31,6 +32,7 @@ def open_card_editor_dialog(
     """Open the Add/Edit Card modal for either a CharacterCard or a GlobalCard."""
     is_edit = existing is not None
     is_draw_steel = config.family == SystemFamily.DRAW_STEEL
+    is_daggerheart = config.family == SystemFamily.DAGGERHEART
 
     type_options = {t.key: t.label for t in config.card_types}
     init_type = (
@@ -121,14 +123,14 @@ def open_card_editor_dialog(
                     label="Zone",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
                 uses_cur_in = ui.number(
-                    "Uses Left (optional)",
+                    "Tokens (optional)" if is_daggerheart else "Uses Left (optional)",
                     value=(existing.uses_current if existing else None),
                     min=0,
                     max=999,
                     step=1,
                 ).props("dense outlined dark clearable").classes("w-36")
                 uses_max_in = ui.number(
-                    "Max Uses (optional)",
+                    "Max Tokens (optional)" if is_daggerheart else "Max Uses (optional)",
                     value=(existing.uses_max if existing else None),
                     min=0,
                     max=999,
@@ -198,8 +200,51 @@ def open_card_editor_dialog(
         def _sync_ds_box() -> None:
             ds_ability_box.set_visibility(is_draw_steel and type_sel.value == "ability")
 
+        # Daggerheart structured fields (Domain + Recall Cost or Subclass Spellcast Trait)
+        dh_box = ui.column().classes(
+            "w-full gap-2 p-3 rounded-lg bg-slate-900/70 border border-purple-800/60"
+        )
+        dh_fields: dict[str, Any] = {}
+        with dh_box:
+            ui.label("Daggerheart Card Details").classes(
+                "text-xs font-bold uppercase tracking-wider text-purple-300"
+            )
+            with ui.row().classes("w-full gap-2 flex-wrap"):
+                dh_fields["domain"] = ui.select(
+                    options=[""] + sorted(DAGGERHEART_DOMAINS.keys()),
+                    value=str(init_meta.get("domain") or (existing.category if existing and existing.card_type == "domain" else "")),
+                    label="Domain",
+                    new_value_mode="add-unique",
+                    with_input=True,
+                ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
+                dh_fields["recall_cost"] = ui.number(
+                    "Recall Cost (Stress)",
+                    value=int(init_meta.get("recall_cost", 0)) if init_meta.get("recall_cost") is not None else 0,
+                    min=0,
+                    max=12,
+                    step=1,
+                ).props("dense outlined dark").classes("w-40")
+                dh_fields["spellcast_trait"] = ui.select(
+                    options=[""] + [lbl for _, lbl, _ in DAGGERHEART_TRAITS],
+                    value=str(init_meta.get("spellcast_trait") or ""),
+                    label="Spellcast Trait (Subclass)",
+                ).props("dense outlined dark").classes("flex-1 min-w-[150px]")
+                dh_fields["token_label"] = ui.input(
+                    "Token Label (optional)",
+                    value=str(init_meta.get("token_label") or ""),
+                    placeholder="e.g. Tokens, Favor, Prayer Dice",
+                ).props("dense outlined dark").classes("flex-1 min-w-[150px]")
+
+        def _sync_dh_box() -> None:
+            dh_box.set_visibility(is_daggerheart)
+            if is_daggerheart and not is_edit and zone_sel is not None:
+                tspec = config.type_spec(str(type_sel.value or ""))
+                if tspec and tspec.default_zone in zone_options:
+                    zone_sel.value = tspec.default_zone
+
         _sync_ds_box()
-        type_sel.on_value_change(lambda _: _sync_ds_box())
+        _sync_dh_box()
+        type_sel.on_value_change(lambda _: (_sync_ds_box(), _sync_dh_box()))
 
         body_in = ui.textarea(
             "Effect / Rules Body (Markdown supported)",
@@ -254,17 +299,43 @@ def open_card_editor_dialog(
                         meta[k] = val
                     else:
                         meta.pop(k, None)
+            elif is_daggerheart:
+                dom_val = str(dh_fields["domain"].value or "").strip()
+                rc_val = int(dh_fields["recall_cost"].value or 0) if dh_fields["recall_cost"].value not in (None, "") else 0
+                sc_val = str(dh_fields["spellcast_trait"].value or "").strip()
+                tl_val = str(dh_fields["token_label"].value or "").strip()
+                if ctype == "domain":
+                    if dom_val:
+                        meta["domain"] = dom_val
+                    meta["recall_cost"] = rc_val
+                    meta["card_kind"] = subtype or "Ability"
+                if sc_val:
+                    meta["spellcast_trait"] = sc_val
+                else:
+                    meta.pop("spellcast_trait", None)
+                if tl_val:
+                    meta["token_label"] = tl_val
+                else:
+                    meta.pop("token_label", None)
 
             lvl_val = int(level_in.value) if level_in.value not in (None, "") else None
             tags_list = [t.strip() for t in (tags_in.value or "").split(",") if t.strip()]
 
+            cat_out = (category_in.value or "").strip()
+            cost_out = (cost_in.value or "").strip()
+            if is_daggerheart and ctype == "domain":
+                if not cat_out and meta.get("domain"):
+                    cat_out = str(meta["domain"])
+                if not cost_out:
+                    cost_out = f"Recall {int(meta.get('recall_cost', 0))}"
+
             result: dict[str, Any] = {
                 "card_type": ctype,
                 "subtype": subtype,
-                "category": (category_in.value or "").strip(),
+                "category": cat_out,
                 "title": title,
                 "level": lvl_val,
-                "cost": (cost_in.value or "").strip(),
+                "cost": cost_out,
                 "tags": tags_list,
                 "meta": meta,
                 "body_md": (body_in.value or "").strip(),

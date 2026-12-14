@@ -124,6 +124,11 @@ _DRAW_STEEL_MIGRATIONS: dict[int, Callable[[dict], dict]] = {
 }
 
 
+_DAGGERHEART_MIGRATIONS: dict[int, Callable[[dict], dict]] = {
+    # Daggerheart introduced at EXPORT_VERSION 8.
+}
+
+
 def migrate_character_data(
     data: dict,
     from_version: int,
@@ -151,6 +156,12 @@ def migrate_character_data(
         if from_version < 8:
             raise CharacterServiceError(
                 f"Draw Steel exports require version >= 8 (got {from_version})."
+            )
+    elif family == SystemFamily.DAGGERHEART:
+        table = _DAGGERHEART_MIGRATIONS
+        if from_version < 8:
+            raise CharacterServiceError(
+                f"Daggerheart exports require version >= 8 (got {from_version})."
             )
     else:
         table = _MIGRATIONS

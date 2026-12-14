@@ -195,6 +195,137 @@ def _apply_draw_steel_reset(data: dict, kind: str, options: dict) -> dict:
     )
 
 
+def adjust_daggerheart_gold(
+    gold_data: dict,
+    unit: str,
+    delta: int,
+    *,
+    auto_convert: bool = True,
+) -> dict:
+    """Adjust Daggerheart abstract Gold (`coins`, `handfuls`, `bags`, `chests`).
+
+    When `auto_convert=True`, follows official SRD p.32 10-to-1 rollover rules:
+    10 Coins = 1 Handful, 10 Handfuls = 1 Bag, 10 Bags = 1 Chest.
+    Borrowing downward breaks higher denominations into 10 of the lower unit
+    when spending below zero.
+    """
+    g = {
+        "coins": max(0, int(gold_data.get("coins", 0) or 0)),
+        "handfuls": max(0, int(gold_data.get("handfuls", 0) or 0)),
+        "bags": max(0, int(gold_data.get("bags", 0) or 0)),
+        "chests": max(0, int(gold_data.get("chests", 0) or 0)),
+        "use_coins": bool(gold_data.get("use_coins", False)),
+    }
+    if unit not in {"coins", "handfuls", "bags", "chests"}:
+        return g
+
+    if not auto_convert:
+        g[unit] = max(0, min(99, g[unit] + int(delta)))
+        return g
+
+    # Convert entire pouch to lowest active denomination (coins if enabled, else handfuls)
+    if g["use_coins"]:
+        weights = {"coins": 1, "handfuls": 10, "bags": 100, "chests": 1000}
+        total = (
+            g["coins"]
+            + g["handfuls"] * 10
+            + g["bags"] * 100
+            + g["chests"] * 1000
+            + int(delta) * weights[unit]
+        )
+        total = max(0, total)
+        g["chests"], rem = divmod(total, 1000)
+        g["bags"], rem = divmod(rem, 100)
+        g["handfuls"], g["coins"] = divmod(rem, 10)
+    else:
+        weights = {"coins": 0, "handfuls": 1, "bags": 10, "chests": 100}
+        total = (
+            g["handfuls"]
+            + g["bags"] * 10
+            + g["chests"] * 100
+            + int(delta) * weights[unit]
+        )
+        total = max(0, total)
+        g["chests"], rem = divmod(total, 100)
+        g["bags"], g["handfuls"] = divmod(rem, 10)
+    g["chests"] = min(99, g["chests"])
+    return g
+
+
+def _apply_daggerheart_reset(data: dict, kind: str, options: dict) -> dict:
+    """Apply Daggerheart Downtime Rest moves (`short` or `long`).
+
+    `options` supports:
+    - `moves`: list of chosen downtime move keys (up to 2):
+        - Short Rest: `tend_wounds`, `clear_stress`, `repair_armor`, `prepare`, `prepare_party`
+        - Long Rest: `tend_all_wounds`, `clear_all_stress`, `repair_all_armor`, `prepare`, `prepare_party`, `work_project`
+    - `hp_clear`, `stress_clear`, `armor_clear`, `hope_gain`: explicit numeric amounts
+      (used when the player rolled `1d4 + Tier` dice at the table; defaults to `2 + Tier` avg for short rest).
+    """
+    from app.builders.daggerheart import tier_for_level
+
+    lvl = int(data.get("level", 1) or 1)
+    tier = tier_for_level(lvl)
+    default_short_clear = 2 + tier  # average of 1d4 (2.5 -> 2) + Tier
+    moves = list(options.get("moves") or [])
+
+    hope_max = max(0, 6 - max(0, min(6, int(data.get("scars", 0) or 0))))
+
+    if kind == "short":
+        data["short_rests_since_long"] = min(10, int(data.get("short_rests_since_long", 0) or 0) + 1)
+        hp_clear = int(options.get("hp_clear") or 0)
+        stress_clear = int(options.get("stress_clear") or 0)
+        armor_clear = int(options.get("armor_clear") or 0)
+        hope_gain = int(options.get("hope_gain") or 0)
+
+        for mv in moves:
+            if mv == "tend_wounds":
+                hp_clear += int(options.get("tend_wounds_roll") or default_short_clear)
+            elif mv == "clear_stress":
+                stress_clear += int(options.get("clear_stress_roll") or default_short_clear)
+            elif mv == "repair_armor":
+                armor_clear += int(options.get("repair_armor_roll") or default_short_clear)
+            elif mv == "prepare":
+                hope_gain += 1
+            elif mv == "prepare_party":
+                hope_gain += 2
+
+        data["hp_marked"] = max(0, int(data.get("hp_marked", 0) or 0) - hp_clear)
+        data["stress_marked"] = max(0, int(data.get("stress_marked", 0) or 0) - stress_clear)
+        data["armor_slots_marked"] = max(0, int(data.get("armor_slots_marked", 0) or 0) - armor_clear)
+        data["hope_current"] = min(hope_max, max(0, int(data.get("hope_current", 0) or 0) + hope_gain))
+        return data
+
+    if kind == "long":
+        data["short_rests_since_long"] = 0
+        # Default to clearing HP + Stress if caller passed no explicit moves (e.g. simple API call)
+        effective_moves = moves if moves else ["tend_all_wounds", "clear_all_stress"]
+        hope_gain = int(options.get("hope_gain") or 0)
+        for mv in effective_moves:
+            if mv == "tend_all_wounds":
+                data["hp_marked"] = 0
+            elif mv == "clear_all_stress":
+                data["stress_marked"] = 0
+            elif mv == "repair_all_armor":
+                data["armor_slots_marked"] = 0
+            elif mv == "prepare":
+                hope_gain += 1
+            elif mv == "prepare_party":
+                hope_gain += 2
+        if hope_gain:
+            data["hope_current"] = min(hope_max, max(0, int(data.get("hope_current", 0) or 0) + hope_gain))
+        # Clear temporary conditions on a long rest
+        data["conditions"] = [
+            c for c in (data.get("conditions") or [])
+            if isinstance(c, dict) and not c.get("is_temporary", True)
+        ]
+        return data
+
+    raise CharacterServiceError(
+        f"Rest kind {kind!r} is not supported for Daggerheart (expected 'short' or 'long')."
+    )
+
+
 def apply_rest(
     character_data: dict,
     kind: str,
@@ -215,6 +346,8 @@ def apply_rest(
         return _apply_anarchy_reset(data, kind)
     if resolved_style is not None and system_family_for(resolved_style) == SystemFamily.DRAW_STEEL:
         return _apply_draw_steel_reset(data, kind, options)
+    if resolved_style is not None and system_family_for(resolved_style) == SystemFamily.DAGGERHEART:
+        return _apply_daggerheart_reset(data, kind, options)
 
     con_mod = _attr_mod(data.get("con_score", {}))
     classes = [dict(c) for c in data.get("classes", [])]

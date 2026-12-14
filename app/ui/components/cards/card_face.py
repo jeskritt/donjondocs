@@ -15,6 +15,7 @@ from nicegui import ui
 
 from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
+from app.schemas.daggerheart import DAGGERHEART_DOMAINS
 from app.ui.components.sheet.helpers import render_plain_markdown
 
 
@@ -35,6 +36,10 @@ def card_accent_color(card: Any, config: CardSystemConfig | None) -> str:
         action = str((card.meta or {}).get("action_type") or card.subtype or "").strip().lower()
         if action in _ACTION_ACCENT:
             return _ACTION_ACCENT[action][0]
+    if config and config.family == SystemFamily.DAGGERHEART and card.card_type == "domain":
+        dom = str((card.meta or {}).get("domain") or card.category or "").strip()
+        if dom in DAGGERHEART_DOMAINS:
+            return DAGGERHEART_DOMAINS[dom]
     if config:
         tspec = config.type_spec(card.card_type)
         if tspec:
@@ -178,6 +183,51 @@ def _render_draw_steel_ability_body(
             render_plain_markdown(spend)
 
 
+def _render_daggerheart_card_body(card: Any, *, compact: bool = False) -> None:
+    """Render Daggerheart Domain, Subclass, Heritage, Transformation, Beastform & Stance details."""
+    meta = dict(card.meta or {})
+    accent = DAGGERHEART_DOMAINS.get(str(meta.get("domain") or card.category or ""), "#A855F7")
+
+    chips: list[tuple[str, str]] = []
+    if card.card_type == "domain":
+        dom = str(meta.get("domain") or card.category or "").strip()
+        kind = str(meta.get("card_kind") or card.subtype or "").strip()
+        if dom:
+            chips.append((dom, f"background-color: {accent}33; border: 1px solid {accent}; color: #f8fafc;"))
+        if kind:
+            chips.append((kind, "background-color: #1e293b; border: 1px solid #475569; color: #e2e8f0;"))
+        recall = meta.get("recall_cost")
+        if recall is not None:
+            chips.append((f"⚡ Recall {recall}", "background-color: #451a03; border: 1px solid #d97706; color: #fde68a;"))
+    elif card.card_type == "subclass":
+        sc = str(meta.get("spellcast_trait") or "").strip()
+        if sc:
+            chips.append((f"Spellcast: {sc}", "background-color: #3b0764; border: 1px solid #9333ea; color: #e9d5ff;"))
+    elif card.card_type in {"beastform", "martial_stance"}:
+        tier = meta.get("tier") or card.level
+        if tier:
+            chips.append((f"Tier {tier}", "background-color: #064e3b; border: 1px solid #10b981; color: #a7f3d0;"))
+
+    if chips:
+        with ui.row().classes("w-full items-center gap-1.5 flex-wrap"):
+            for lbl, st in chips:
+                ui.label(lbl).classes(
+                    "text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded"
+                ).style(st)
+
+    if compact:
+        preview = (card.body_md or "").strip().splitlines()[0] if (card.body_md or "").strip() else ""
+        if preview:
+            ui.label(preview[:115] + ("…" if len(preview) > 115 else "")).classes(
+                "text-xs text-slate-400 leading-snug"
+            )
+        return
+
+    if card.body_md:
+        with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
+            render_plain_markdown(card.body_md)
+
+
 def _render_generic_card_body(card: Any, *, compact: bool = False) -> None:
     """Universal card body renderer for Perks, Titles, Treasures, Kits, Features, and future games."""
     meta = dict(card.meta or {})
@@ -249,7 +299,12 @@ def render_card_face(
                 if card.category:
                     meta_bits.append(card.category)
                 if card.level is not None:
-                    lvl_prefix = "Ech" if card.card_type in {"title", "treasure"} else "Lvl"
+                    if config and config.family == SystemFamily.DAGGERHEART and card.card_type in {"beastform", "martial_stance"}:
+                        lvl_prefix = "Tier"
+                    elif card.card_type in {"title", "treasure"}:
+                        lvl_prefix = "Ech"
+                    else:
+                        lvl_prefix = "Lvl"
                     meta_bits.append(f"{lvl_prefix} {card.level}")
                 ui.label(" • ".join(meta_bits)).classes("text-[11px] text-slate-400")
 
@@ -265,5 +320,7 @@ def render_card_face(
 
     if config and config.family == SystemFamily.DRAW_STEEL and card.card_type == "ability":
         _render_draw_steel_ability_body(card, hero_vd=hero_vd, compact=compact)
+    elif config and config.family == SystemFamily.DAGGERHEART:
+        _render_daggerheart_card_body(card, compact=compact)
     else:
         _render_generic_card_body(card, compact=compact)

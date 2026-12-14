@@ -1,0 +1,494 @@
+{
+  "style": "Daggerheart",
+  "kind": "cards",
+  "items": [
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Bard",
+      "title": "Troubadour",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Bard",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Bard",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Troubadour if you want to play music to bolster your allies.*\n\n### Foundation Feature\n\n**Gifted Performer:** You can play three different types of songs, once each per long rest; describe how you perform for others to gain the listed benefit:\n\n- Relaxing Song: You and all allies within Close range clear a Hit Point.\n\n- Epic Song: Make a target within Close range temporarily Vulnerable.\n\n- Heartbreaking Song: You and all allies within Close range gain a Hope.\n\n### Specialization Feature\n\nMaestro. Your rallying songs steel the courage of those who listen. When you give a Rally Die to an ally, they can gain a Hope or clear a Stress.\n\n### Mastery Feature\n\nVirtuoso. You are among the greatest of your craft and your skill is boundless. You can perform each of your “Gifted Performer” feature’s songs twice per long rest.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Bard",
+      "title": "Wordsmith",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Bard",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Bard",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Wordsmith if you want to use clever wordplay and captivate crowds.*\n\n### Foundation Features\n\n**Rousing Speech:** Once per long rest, you can give a heartfelt, inspiring speech. All allies within Far range clear 2 Stress.\n\n**Heart of a Poet:** After you make an action roll to impress, persuade, or offend someone, you can spend a Hope to add a d4 to the roll.\n\n### Specialization Feature\n\nEloquent. Your moving words boost morale. Once per session, when you encourage an ally, you can do one of the following:\n\n- Allow them to find a mundane object or tool they need.\n\n- Help an Ally without spending Hope.\n\n- Give them an additional downtime move during their next rest.\n\n### Mastery Feature\n\nEpic Poetry. Your Rally Die increases to a d10. Additionally, when you Help an Ally, you can narrate the moment as if you were writing the tale of their heroism in a memoir. When you do, roll a d10 as your advantage die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Druid",
+      "title": "Warden of the Elements",
+      "level": 1,
+      "cost": "Spellcast: Instinct",
+      "tags": [
+        "Druid",
+        "Subclass",
+        "Instinct"
+      ],
+      "meta": {
+        "hero_class": "Druid",
+        "spellcast_trait": "Instinct"
+      },
+      "body_md": "*Play the Warden of the Elements if you want to embody the natural elements of the wild.*\n\n### Foundation Feature\n\n**Elemental Incarnation:** Mark a Stress to Channel one of the following elements until you take Severe damage or until your next rest:\n\n- Fire: When an adversary within Melee range deals damage to you, they take 1d10 magic damage.\n\n- Earth: Gain a bonus to your damage thresholds equal to your Proficiency.\n\n- Water: When you deal damage to an adversary within Melee range, all other adversaries within Very Close range must mark a Stress.\n\n- Air: You can hover, gaining advantage on Agility Rolls.\n\n### Specialization Feature\n\n**Elemental Aura:** Once per rest while Channeling, you can assume an aura matching your element. The aura affects targets within Close range until your Channeling ends.\n\n- Fire: When an adversary marks 1 or more Hit Points, they must also mark a Stress.\n\n- Earth: Your allies gain a +1 bonus to Strength.\n\n- Water: When an adversary deals damage to you, you can mark a Stress to move them anywhere within Very Close range of where they are.\n\n- Air: When you or an ally takes damage from an attack beyond Melee range, reduce the damage by 1d8.\n\n### Mastery Feature\n\n**Elemental Dominion:** You further embody your element. While Channeling, you gain the following benefit:\n\n- Fire: You gain a +1 bonus to your Proficiency for attacks and spells that deal damage.\n\n- Earth: When you would mark Hit Points, roll a d6 per Hit Point marked. For each result of 6, reduce the number of Hit Points you mark by 1.\n\n- Water: When an attack against you succeeds, you can mark a Stress to make the attacker temporarily Vulnerable.\n\n- Air: You gain a +1 bonus to your Evasion and can fly.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Druid",
+      "title": "Warden of Renewal",
+      "level": 1,
+      "cost": "Spellcast: Instinct",
+      "tags": [
+        "Druid",
+        "Subclass",
+        "Instinct"
+      ],
+      "meta": {
+        "hero_class": "Druid",
+        "spellcast_trait": "Instinct"
+      },
+      "body_md": "*Play the Warden of Renewal if you want to use powerful magic to heal your party.*\n\n### Foundation Features\n\n**Clarity of Nature:** Once per long rest, you can create a space of natural serenity within Close range. When you spend a few minutes resting within the space, clear Stress equal to your Instinct, distributed as you choose between you and your allies.\n\n**Regeneration:** Touch a creature and spend 3 Hope. That creature clears 1d4 Hit Points.\n\n### Specialization Features\n\n**Regenerative Reach:** You can target creatures within Very Close range with your “Regeneration” feature.\n\n**Warden’s Protection:** Once per long rest, spend 2 Hope to clear 2 Hit Points on 1d4 allies within Close range.\n\n### Mastery Feature\n\n**Defender:** Your animal transformation embodies a healing guardian spirit. When you’re in Beastform and an ally within Close range marks 2 or more Hit Points, you can mark a Stress to reduce the number of Hit Points they mark by 1.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Guardian",
+      "title": "Stalwart",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Guardian",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Guardian",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Stalwart if you want to take heavy blows and keep fighting.*\n\n### Foundation Features\n\n**Unwavering:** Gain a permanent +1 bonus to your damage thresholds.\n\n**Iron Will:** When you take physical damage, you can mark an additional Armor Slot to reduce the severity.\n\n### Specialization Features\n\n**Unrelenting:** Gain a permanent +2 bonus to your damage thresholds.\n\n**Partners-in-Arms:** When an ally within Very Close range takes damage, you can mark an Armor Slot to reduce the severity by one threshold.\n\n### Mastery Features\n\n**Undaunted:** Gain a permanent +3 bonus to your damage thresholds.\n\n**Loyal Protector:** When an ally within Close range has 2 or fewer Hit Points and would take damage, you can mark a Stress to sprint to their side and take the damage instead.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Guardian",
+      "title": "Vengeance",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Guardian",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Guardian",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Vengeance if you want to strike down enemies who harm you or your allies.*\n\n### Foundation Features\n\n**At Ease:** Gain an additional Stress slot.\n\n**Revenge:** When an adversary within Melee range succeeds on an attack against you, you can mark 2 Stress to force the attacker to mark a Hit Point.\n\n### Specialization Feature\n\n**Act of Reprisal:** When an adversary damages an ally within Melee range, you gain a +1 bonus to your Proficiency for the next successful attack you make against that adversary.\n\n### Mastery Feature\n\n**Nemesis:** Spend 2 Hope to Prioritize an adversary until your next rest. When you make an attack against your Prioritized adversary, you can swap the results of your Hope and Fear Dice. You can only Prioritize one adversary at a time.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Ranger",
+      "title": "Beastbound",
+      "level": 1,
+      "cost": "Spellcast: Agility",
+      "tags": [
+        "Ranger",
+        "Subclass",
+        "Agility"
+      ],
+      "meta": {
+        "hero_class": "Ranger",
+        "spellcast_trait": "Agility"
+      },
+      "body_md": "*Play the Beastbound if you want to form a deep bond with an animal ally.*\n\n### Foundation Feature\n\n**Companion:** You have an animal companion of your choice (at the GM’s discretion). They stay by your side unless you tell them otherwise. Take the Ranger Companion sheet. When you level up your character, choose a level-up option for your companion from this sheet as well.\n\n### Specialization Features\n\n**Expert Training:** Choose an additional level-up option for your companion.\n\n**Battle-Bonded:** When an adversary attacks you while they’re within your companion’s Melee range, you gain a +2 bonus to your Evasion against the attack.\n\n### Mastery Features\n\n**Advanced Training:** Choose two additional level-up options for your companion.\n\n**Loyal Friend:** Once per long rest, when the damage from an attack would mark your companion’s last Stress or your last Hit Point and you’re within Close range of each other, you or your companion can rush to the other’s side and take that damage instead.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Ranger",
+      "title": "Wayfinder",
+      "level": 1,
+      "cost": "Spellcast: Agility",
+      "tags": [
+        "Ranger",
+        "Subclass",
+        "Agility"
+      ],
+      "meta": {
+        "hero_class": "Ranger",
+        "spellcast_trait": "Agility"
+      },
+      "body_md": "*Play the Wayfinder if you want to hunt your prey and strike with deadly force.*\n\n### Foundation Features\n\n**Ruthless Predator:** When you make a damage roll, you can mark a Stress to gain a +1 bonus to your Proficiency. Additionally, when you deal Severe damage to an adversary, they must mark a Stress.\n\n**Path Forward:** When you’re traveling to a place you’ve previously visited or you carry an object that has been at the location before, you can identify the shortest, most direct path to your destination.\n\n### Specialization Feature\n\n**Elusive Predator:** When your Focus makes an attack against you, you gain a +2 bonus to your Evasion against the attack.\n\n### Mastery Feature\n\n**Apex Predator:** Before you make an attack roll against your Focus, you can spend a Hope. On a successful attack, you remove a Fear from the GM’s Fear pool.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Rogue",
+      "title": "Nightwalker",
+      "level": 1,
+      "cost": "Spellcast: Finesse",
+      "tags": [
+        "Rogue",
+        "Subclass",
+        "Finesse"
+      ],
+      "meta": {
+        "hero_class": "Rogue",
+        "spellcast_trait": "Finesse"
+      },
+      "body_md": "*Play the Nightwalker if you want to manipulate shadows to maneuver through the environment.*\n\n### Foundation Feature\n\n**Shadow Stepper:** You can move from shadow to shadow. When you move into an area of darkness or a shadow cast by another creature or object, you can mark a Stress to disappear from where you are and reappear inside another shadow within Far range. When you reappear, you are Cloaked.\n\n### Specialization Features\n\n**Dark Cloud:** Make a Spellcast Roll (15). On a success, create a temporary dark cloud that covers any area within Close range. Anyone in this cloud can’t see outside of it, and anyone outside of it can’t see in. You’re considered Cloaked from any adversary for whom the cloud blocks line of sight.\n\n**Adrenaline:** While you're Vulnerable, add your level to your damage rolls.\n\n### Mastery Features\n\n**Fleeting Shadow:** Gain a permanent +1 bonus to your Evasion. You can use your “Shadow Stepper” feature to move within Very Far range.\n\n**Vanishing Act:** Mark a Stress to become Cloaked at any time. When Cloaked from this feature, you automatically clear the Restrained condition if you have it. You remain Cloaked in this way until you roll with Fear or until your next rest.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Rogue",
+      "title": "Syndicate",
+      "level": 1,
+      "cost": "Spellcast: Finesse",
+      "tags": [
+        "Rogue",
+        "Subclass",
+        "Finesse"
+      ],
+      "meta": {
+        "hero_class": "Rogue",
+        "spellcast_trait": "Finesse"
+      },
+      "body_md": "*Play the Syndicate if you want to have a web of contacts everywhere you go.*\n\n### Foundation Feature\n\n**Well-Connected:** When you arrive in a prominent town or environment, you know somebody who calls this place home. Give them a name, note how you think they could be useful, and choose one fact from the following list:\n\n- They owe me a favor, but they’ll be hard to find.\n\n- They’re going to ask for something in exchange.\n\n- They’re always in a great deal of trouble.\n\n- We used to be together. It’s a long story.\n\n- We didn’t part on great terms.\n\n### Specialization Feature\n\n**Contacts Everywhere:** Once per session, you can briefly call on a shady contact. Choose one of the following benefits and describe what brought them here to help you in this moment:\n\n- They provide 1 handful of gold, a unique tool, or a mundane object that the situation requires.\n\n- On your next action roll, their help provides a +3 bonus to the result of your Hope or Fear Die.\n\n- The next time you deal damage, they snipe from the shadows, adding 2d8 to your damage roll.\n\n### Mastery Feature\n\n**Reliable Backup:** You can use your “Contacts Everywhere” feature three times per session. The following options are added to the list of benefits you can choose from when you use that feature:\n\n- When you mark 1 or more Hit Points, they can rush out to shield you, reducing the Hit Points marked by 1.\n\n- When you make a Presence Roll in conversation, they back you up. You can roll a d20 as your Hope Die.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Seraph",
+      "title": "Divine Wielder",
+      "level": 1,
+      "cost": "Spellcast: Strength",
+      "tags": [
+        "Seraph",
+        "Subclass",
+        "Strength"
+      ],
+      "meta": {
+        "hero_class": "Seraph",
+        "spellcast_trait": "Strength"
+      },
+      "body_md": "*Play the Divine Wielder if you want to dominate the battlefield with a legendary weapon.*\n\n### Foundation Features\n\n**Spirit Weapon:** When you have an equipped weapon with a range of Melee or Very Close, it can fly from your hand to attack an adversary within Close range and then return to you. You can mark a Stress to target an additional adversary within range with the same attack roll.\n\n**Sparing Touch:** Once per long rest, touch a creature and clear 2 Hit Points or 2 Stress from them.\n\n### Specialization Feature\n\n**Devout:** When you roll your Prayer Dice, you can roll an additional die and discard the lowest result. Additionally, you can use your “Sparing Touch” feature twice instead of once per long rest.\n\n### Mastery Feature\n\n**Sacred Resonance:** When you roll damage for your “Spirit Weapon” feature, if any of the die results match, double the value of each matching die. For example, if you roll two 5s, they count as two 10s.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Seraph",
+      "title": "Winged Sentinel",
+      "level": 1,
+      "cost": "Spellcast: Strength",
+      "tags": [
+        "Seraph",
+        "Subclass",
+        "Strength"
+      ],
+      "meta": {
+        "hero_class": "Seraph",
+        "spellcast_trait": "Strength"
+      },
+      "body_md": "*Play the Winged Sentinel if you want to take flight and strike crushing blows from the sky.*\n\n### Foundation Feature\n\n**Wings of Light:** You can fly. While flying, you can do the following:\n\n- Mark a Stress to pick up and carry another willing creature approximately your size or smaller.\n\n- Spend a Hope to deal an extra 1d8 damage on a successful attack.\n\n### Specialization Feature\n\n**Ethereal Visage:** Your supernatural visage strikes awe and fear. While flying, you have advantage on Presence Rolls. When you succeed with Hope on a Presence Roll, you can remove a Fear from the GM’s Fear pool instead of gaining Hope.\n\n### Mastery Features\n\n**Ascendant:** Gain a permanent +4 bonus to your Severe damage threshold.\n\n**Power of the Gods:** While flying, you deal an extra 1d12 damage instead of 1d8 from your “Wings of Light” feature.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Sorcerer",
+      "title": "Elemental Origin",
+      "level": 1,
+      "cost": "Spellcast: Instinct",
+      "tags": [
+        "Sorcerer",
+        "Subclass",
+        "Instinct"
+      ],
+      "meta": {
+        "hero_class": "Sorcerer",
+        "spellcast_trait": "Instinct"
+      },
+      "body_md": "*Play the Elemental Origin if you want to channel raw magic to take the shape of a particular element.*\n\n### Foundation Feature\n\n**Elementalist:** Choose one of the following elements at character creation: air, earth, fire, lightning, water. You can shape this element into harmless effects. Additionally, spend a Hope and describe how your control over this element helps an action roll you’re about to make, then either gain a +2 bonus to the roll or a +3 bonus to the roll’s damage.\n\n### Specialization Feature\n\n**Natural Evasion:** You can call forth your element to protect you from harm. When an attack roll against you succeeds, you can mark a Stress and describe how you use your element to defend you. When you do, roll a d6 and add its result to your Evasion against the attack.\n\n### Mastery Feature\n\n**Transcendence:** Once per long rest, you can transform into a physical manifestation of your element. When you do, describe your transformation and choose two of the following benefits to gain until your next rest:\n\n- +4 bonus to your Severe threshold\n\n- +1 bonus to a character trait of your choice\n\n- +1 bonus to your Proficiency\n\n- +2 bonus to your Evasion",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Sorcerer",
+      "title": "Primal Origin",
+      "level": 1,
+      "cost": "Spellcast: Instinct",
+      "tags": [
+        "Sorcerer",
+        "Subclass",
+        "Instinct"
+      ],
+      "meta": {
+        "hero_class": "Sorcerer",
+        "spellcast_trait": "Instinct"
+      },
+      "body_md": "*Play the Primal Origin if you want to extend the versatility of your spells in powerful ways.*\n\n### Foundation Feature\n\n**Manipulate Magic:** Your primal origin allows you to modify the essence of magic itself. After you cast a spell or make an attack using a weapon that deals magic damage, you can mark a Stress to do one of the following:\n\n- Extend the spell or attack’s reach by one range\n\n- Gain a +2 bonus to the action roll’s result\n\n- Double a damage die of your choice\n\n- Hit an additional target within range\n\n### Specialization Feature\n\n**Enchanted Aid:** You can enhance the magic of others with your essence. When you Help an Ally with a Spellcast Roll, you can roll a d8 as your advantage die. Once per long rest, after an ally has made a Spellcast Roll with your help, you can swap the results of their Duality Dice.\n\n### Mastery Feature\n\n**Arcane Charge:** You can gather magical energy to enhance your capabilities. When you take magic damage, you become Charged. Alternatively, you can spend 2 Hope to become Charged. When you successfully make an attack that deals magic damage while Charged, you can clear your Charge to either gain a +10 bonus to the damage roll or gain a +3 bonus to the Difficulty of a reaction roll the spell causes the target to make. You stop being Charged at your next long rest.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warrior",
+      "title": "Call of the Brave",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Warrior",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Warrior",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Call of the Brave if you want to use the might of your enemies to fuel your own power.*\n\n### Foundation Features\n\n**Courage:** When you fail a roll with Fear, you gain a Hope.\n\n**Battle Ritual:** Once per long rest, before you attempt something incredibly dangerous or face off against a foe who clearly outmatches you, describe what ritual you perform or preparations you make. When you do, clear 2 Stress and gain 2 Hope.\n\n### Specialization Feature\n\n**Rise to the Challenge:** You are vigilant in the face of mounting danger. While you have 2 or fewer Hit Points unmarked, you can roll a d20 as your Hope Die.\n\n### Mastery Feature\n\n**Camaraderie:** Your unwavering bravery is a rallying point for your allies. You can initiate a Tag Team Roll one additional time per session. Additionally, when an ally initiates a Tag Team Roll with you, they only need to spend 2 Hope to do so.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warrior",
+      "title": "Call of the Slayer",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Warrior",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Warrior",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Call of the Slayer if you want to strike down adversaries with immense force.*\n\n### Foundation Feature\n\n**Slayer:** You gain a pool of dice called Slayer Dice. On a roll with Hope, you can place a d6 on this card instead of gaining a Hope, adding the die to the pool. You can store a number of Slayer Dice equal to your Proficiency. When you make an attack roll or damage roll, you can spend any number of these Slayer Dice, rolling them and adding their result to the roll. At the end of each session, clear any unspent Slayer Dice on this card and gain a Hope per die cleared.\n\n### Specialization Feature\n\n**Weapon Specialist:** You can wield multiple weapons with dangerous ease. When you succeed on an attack, you can spend a Hope to add one of the damage dice from your secondary weapon to the damage roll. Additionally, once per long rest when you roll your Slayer Dice, reroll any 1s.\n\n### Mastery Feature\n\n**Martial Preparation:** You’re an inspirational warrior to all who travel with you. Your party gains access to the Martial Preparation downtime move. To use this move during a rest, describe how you instruct and train with your party. You and each ally who chooses this downtime move gain a d6 Slayer Die. A PC with a Slayer Die can spend it to roll the die and add the result to an attack or damage roll of their choice.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Wizard",
+      "title": "School of Knowledge",
+      "level": 1,
+      "cost": "Spellcast: Knowledge",
+      "tags": [
+        "Wizard",
+        "Subclass",
+        "Knowledge"
+      ],
+      "meta": {
+        "hero_class": "Wizard",
+        "spellcast_trait": "Knowledge"
+      },
+      "body_md": "*Play the School of Knowledge if you want a keen understanding of the world around you.*\n\n### Foundation Features\n\n**Prepared:** Take an additional domain card of your level or lower from a domain you have access to.\n\n**Adept:** When you Utilize an Experience, you can mark a Stress instead of spending a Hope. If you do, double your Experience modifier for that roll.\n\n### Specialization Features\n\n**Accomplished:** Take an additional domain card of your level or lower from a domain you have access to.\n\n**Perfect Recall:** Once per rest, when you recall a domain card in your vault, you can reduce its Recall Cost by 1.\n\n### Mastery Features\n\n**Brilliant:** Take an additional domain card of your level or lower from a domain you have access to.\n\n**Honed Expertise:** When you use an Experience, roll a d6. On a result of 5 or higher, you can use it without spending Hope.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Wizard",
+      "title": "School of War",
+      "level": 1,
+      "cost": "Spellcast: Knowledge",
+      "tags": [
+        "Wizard",
+        "Subclass",
+        "Knowledge"
+      ],
+      "meta": {
+        "hero_class": "Wizard",
+        "spellcast_trait": "Knowledge"
+      },
+      "body_md": "*Play the School of War if you want to utilize trained magic for violence.*\n\n### Foundation Features\n\n**Battlemage:** You’ve focused your studies on becoming an unconquerable force on the battlefield. Gain an additional Hit Point slot.\n\n**Face Your Fear:** When you succeed with Fear on an attack roll, you deal an extra 1d10 magic damage.\n\n### Specialization Features\n\n**Conjure Shield:** You can maintain a protective barrier of magic. While you have at least 2 Hope, you add your Proficiency to your Evasion.\n\n**Fueled by Fear:** The extra magic damage from your “Face Your Fear” feature increases to 2d10.\n\n### Mastery Features\n\n**Thrive in Chaos:** When you succeed on an attack, you can mark a Stress after rolling damage to force the target to mark an additional Hit Point.\n\n**Have No Fear:** The extra magic damage from your “Face Your Fear” feature increases to 3d10.",
+      "reference": "Daggerheart SRD"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Assassin",
+      "title": "Executioners Guild",
+      "level": 1,
+      "cost": "Spellcast: Agility",
+      "tags": [
+        "Assassin",
+        "Subclass",
+        "Agility"
+      ],
+      "meta": {
+        "hero_class": "Assassin",
+        "spellcast_trait": "Agility"
+      },
+      "body_md": "*Play the Executioners Guild if you want to strike down your targets with lethal precision.*\n\n### Foundation Features\n\n**First Strike:** The first time in a scene you succeed on an attack, you deal double damage.\n\n**Ambush:** Your “Marked for Death” feature uses d6s instead of d4s.\n\n### Specialization Features\n\n**Death Strike:** When you deal Severe damage to a creature, you can mark a Stress to force them to mark an additional Hit Point.\n\n**Scorpion’s Poise:** You gain a +2 bonus to your Evasion against attacks made by a creature you’ve Marked for Death.\n\n### Mastery Features\n\n**True Strike:** Once per long rest when you fail an attack, you can spend a Hope to make it a success instead.\n\n**Backstab:** Your “Marked for Death” feature uses d8s instead of d6s.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Assassin",
+      "title": "Poisoners Guild",
+      "level": 1,
+      "cost": "Spellcast: Knowledge",
+      "tags": [
+        "Assassin",
+        "Subclass",
+        "Knowledge"
+      ],
+      "meta": {
+        "hero_class": "Assassin",
+        "spellcast_trait": "Knowledge"
+      },
+      "body_md": "*Play the Poisoners Guild if you want to debilitate your targets with punishing afflictions.*\n\n### Foundation Feature\n\n**Toxic Concoctions:** Mark a Stress to place 1d4+1 tokens on this card. When you make a successful weapon attack, you can spend a token to afflict the target with a poison. You know these poisons:\n\n- Ghost Petal: The target becomes temporarily Vulnerable.\n\n- Grave Spore: The target must also mark a Stress.\n\n- Leech Weed: You deal an extra 1d6 damage on this attack. When you take a long rest, clear all unspent tokens.\n\n### Specialization Features\n\n**Poison Compendium:** You also know these poisons:\n\n- Midnight Vine: The target has disadvantage on attack rolls until it marks a Stress to clear this condition.\n\n- Gorgon Root: The target becomes temporarily Restrained.\n\n**Twin Fang:** When you afflict a target Marked for Death with a poison you know, you can spend an additional token to also inflict the effect of a second poison you know.\n\n### Mastery Features\n\n**Venomancer:** You also know these poisons:\n\n- Blight Seed: The target gains a −3 penalty to their damage thresholds until the end of the scene. This effect can’t stack.\n\n- Fear Leaf: You deal extra damage equal to the result of your Fear Die on this attack.\n\n- Corpse Thorn: The target gains disadvantage on reaction rolls until the end of the scene.\n\n**Adder’s Blessing:** You are immune to poisons and other toxins.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Brawler",
+      "title": "Juggernaut",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Brawler",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Brawler",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Juggernaut if you want to pulverize your opponents with crushing blows.*\n\n### Foundation Features\n\n**Rugged:** Gain a permanent +3 bonus to your Severe damage threshold.\n\n**Overwhelm:** When you succeed on an attack against a target, you can spend a Hope to throw the target within Close range or to force them to mark a Stress.\n\n### Specialization Features\n\n**Surrounded:** When you make an attack with a Melee weapon, you can spend any number of Hope to target an equal number of additional creatures within Melee range.\n\n**Eye for an Eye:** Once per rest when an adversary within Melee range forces you to mark any number of Hit Points, you can mark a Stress to force them to mark the same number of Hit Points.\n\n### Mastery Features\n\n**Pummeljoy:** When you critically succeed on a Melee weapon attack, you gain an additional Hope, clear an additional Stress, and gain a +1 bonus to your Proficiency for that attack.\n\n**Not Done Yet:** When you take Severe damage, you can gain a Hope or clear a Stress.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Brawler",
+      "title": "Martial Artist",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Brawler",
+        "Subclass"
+      ],
+      "meta": {
+        "hero_class": "Brawler",
+        "spellcast_trait": ""
+      },
+      "body_md": "*Play the Martial Artist if you want to use a variety of fighting styles to eliminate your foes.*\n\n### Foundation Feature\n\n**Stance Fighter:** You can channel your inner resolve to shift into martial stances that grant you special benefits in combat. Take the Martial Stances sheet and choose two martial stances from Tier 1. Each time you level up your character, choose an additional stance from your tier or lower.\n\n### Specialization Features\n\n**Keen Defenses:** When you’re targeted by an attack, you can spend a Focus to gain a bonus to your Evasion equal to your tier against the attack.\n\n**Focus Cannon:** Spend a Focus to make an Instinct Roll against an adversary within Far range. On a success, deal d20+3 magic damage using your Proficiency.\n\n### Mastery Features\n\n**Limit Breaker:** Once per rest, you can perform an unbelievable feat of athletic prowess, such as running across water, leaping between distant rooftops, or scaling a building without needing to roll. When you do, gain a Hope and clear a Stress.\n\n**Flow State:** You can mark a Stress instead of spending a Focus to shift into a different stance. Additionally, you can spend a Focus instead of marking a Stress to start a combo strike.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warlock",
+      "title": "Pact of the Endless",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Warlock",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Warlock",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Pact of the Endless if you want to stand strong against enemies and avoid death.*\n\n### Foundation Features\n\n**Patron’s Mantle:** Spend a Favor to cloak yourself in a terrifying aspect of your Patron that lasts until you take Severe damage or the scene ends. While this effect is active, you gain a bonus to your damage thresholds equal to your tier and have advantage on action rolls to intimidate a target.\n\n**Deathless Embrace:** Once per rest, spend any number of Favor to roll an equal number of Patron Dice. For each result of 4 or higher, clear a Hit Point.\n\n### Specialization Features\n\n**Harrowing Invocation:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to give them disadvantage on the roll. If the adversary fails the roll, they must also mark a Stress.\n\n**Damage Sink:** Once per rest, you can spend a Favor to halve incoming damage.\n\n### Mastery Features\n\n**Dark Aegis:** Once per long rest when you would take damage, you can spend a Favor instead of marking Hit Points.\n\n**Draining Bane:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to Drain them. When you do, they must mark a Stress, and you can clear a Stress. While Drained, the target uses a d12 instead of a d20 for attack rolls (including for advantage or disadvantage) until they fail a roll.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warlock",
+      "title": "Pact of the Wrathful",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Warlock",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Warlock",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Pact of the Wrathful if you want to destroy those who act against you.*\n\n### Foundation Features\n\n**Patron’s Fury:** Spend a Favor to imbue your attacks with your Patron’s power until you deal Severe damage or the scene ends. When you roll damage while this effect is active, you also roll a number of Patron Dice equal to your tier and add their total to the damage dealt.\n\n**Deadly Vengeance:** When you mark any number of Hit Points from an attack, you can spend a Favor to roll an equal number of Patron Dice. For each result of 4 or higher, the attacker marks a Hit Point.\n\n### Specialization Features\n\n**Menacing Reach:** Spend a Favor to increase the range of your primary weapon by one step (such as Melee to Very Close or Very Close to Close) to a maximum of Very Far range. This effect ends when you make a successful attack with that weapon.\n\n**Diminish My Foes:** When you succeed with Hope on an action roll against a target, you can spend any number of Favor to force the target to mark an equal number of Stress.\n\n### Mastery Features\n\n**Fearsome Attack:** Spend a Favor to reroll any number of your damage dice. You can continue spending Favor to use this feature on the same damage roll.\n\n**Otherworldly Ire:** Once per rest when you take damage, you can spend any number of Favor to roll that many Patron Dice and target a number of creatures within Close range equal to the highest result. Each target must mark a Hit Point.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Witch",
+      "title": "Hedge",
+      "level": 1,
+      "cost": "Spellcast: Knowledge",
+      "tags": [
+        "Witch",
+        "Subclass",
+        "Knowledge"
+      ],
+      "meta": {
+        "hero_class": "Witch",
+        "spellcast_trait": "Knowledge"
+      },
+      "body_md": "*Play the Hedge if you want to use your craft to empower yourself and your party.*\n\n### Foundation Features\n\n**Herbal Remedies:** When you or an ally in the scene clears 1 or more Hit Points or Stress as the result of using a consumable, increase the number cleared by 1.\n\n**Enchanted Talisman:** Once per rest, you can imbue a small item with your protective essence. Spend any number of Hope to place an equal number of tokens on this card. When the person holding the talisman takes damage, spend a token to reduce the number of Hit Points they mark by one. Clear all tokens from this card when you take a rest.\n\n### Specialization Features\n\n**Walk Between Worlds:** During a moment of calm, make a Spellcast Roll (13). Once per rest on a success, you can mark a Stress to step beyond the veil of death and converse with any nearby spirits. Place a number of tokens equal to your answers a question. When the last token is removed or at the end of the scene, you return to the Mortal Realm in the same spot you left it.\n\n**Vexing Malison:** You have advantage on attacks against Hexed creatures.\n\n### Mastery Feature\n\n**Circle of Power:** Once per rest, mark a circle on the ground outlining a Very Close area around you, and place a number of tokens equal to your Spellcast trait on this card. While within this circle, you and your allies gain a +2 bonus to damage thresholds, attack rolls, and Evasion. Remove a token each time you or an ally within the circle makes an action roll or evades an attack. This spell lasts until the last token is removed or you exit the circle.",
+      "reference": "Daggerheart: Hope & Fear"
+    },
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Witch",
+      "title": "Moon",
+      "level": 1,
+      "cost": "Spellcast: Instinct",
+      "tags": [
+        "Witch",
+        "Subclass",
+        "Instinct"
+      ],
+      "meta": {
+        "hero_class": "Witch",
+        "spellcast_trait": "Instinct"
+      },
+      "body_md": "*Play the Moon if you want to embody celestial power to amplify your magic.*\n\n### Foundation Feature\n\n**Night’s Glamour:** Make a Spellcast Roll (13) to Glamour yourself in a bewitching facade. While Glamoured, you have advantage on rolls that leverage your illusory appearance. Additionally, adversaries within Close range must mark a Stress to attack you. Unless you mark a Stress to maintain your Glamour, it drops when you mark a Hit Point or deal damage.\n\n### Specialization Features\n\n**Moonbeam:** Once per session, you can conjure a column of moonlight that illuminates the area within Close range until the end of the scene. While bathed in this moonlight, you and your allies gain a +1 bonus to Spellcast Rolls and can see through illusions.\n\n**Ire of Pale Light:** When a Hexed creature within Very Far range fails an attack, they must mark a Stress.\n\n### Mastery Feature\n\n**Lunar Phases:** At the beginning of each session, roll a d6 and place it on this card. You gain the matching effect until the end of session. Roll Phase Effect 1 New Spend a Hope to negate Minor damage. 2–3 Waxing +2 to damage rolls 4 Full +3 to damage thresholds 5–6 Waning +1 to Evasion Once per rest, you can spend a Hope to increase the value of this die by one. If you increase the value of a 6, it becomes a 1.",
+      "reference": "Daggerheart: Hope & Fear"
+    }
+  ]
+}

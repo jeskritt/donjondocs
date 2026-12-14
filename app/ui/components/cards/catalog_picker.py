@@ -13,6 +13,7 @@ from typing import Awaitable, Callable
 
 from nicegui import context as nicegui_context, ui
 
+from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.services.card_service import (
     CardServiceError,
@@ -34,14 +35,19 @@ async def open_catalog_picker_dialog(
     hero_vd: dict | None = None,
     default_card_type: str = "ability",
     default_category: str = "",
+    hero_domains: list[str] | None = None,
+    hero_level: int | None = None,
     on_added: Callable[[], Awaitable[None]],
 ) -> None:
     """Open the searchable split-pane Auto-Fill Card Catalog Picker dialog."""
+    is_daggerheart = config.family == SystemFamily.DAGGERHEART
+    hero_domain_set = {d.strip().lower() for d in (hero_domains or []) if d.strip()}
     picker_state: dict = {
         "card_type": default_card_type,
         "category": default_category,
         "scope": "all",
         "search": "",
+        "my_domains_only": bool(is_daggerheart and default_card_type == "domain" and hero_domain_set),
         "results": [],
         "selected": None,
         "added_ids": set(),
@@ -70,7 +76,20 @@ async def open_catalog_picker_dialog(
                 search=picker_state["search"] or None,
                 limit=250,
             )
-        picker_state["results"] = list(rows)
+        rows_list = list(rows)
+        if (
+            is_daggerheart
+            and picker_state["my_domains_only"]
+            and ctype == "domain"
+            and hero_domain_set
+        ):
+            rows_list = [
+                r
+                for r in rows_list
+                if (r.category or "").strip().lower() in hero_domain_set
+                and (hero_level is None or r.level is None or r.level <= hero_level)
+            ]
+        picker_state["results"] = rows_list
         if picker_state["results"]:
             cur_sel = picker_state["selected"]
             if cur_sel is None or not any(r.id == cur_sel.id for r in picker_state["results"]):
@@ -121,6 +140,13 @@ async def open_catalog_picker_dialog(
                 value="",
             ).props("dense outlined dark clearable").classes("flex-1 min-w-[200px]")
 
+            my_dom_sw = None
+            if is_daggerheart and hero_domain_set:
+                dom_lbl = f"My Domains ({', '.join(hero_domains or [])}) ≤ L{hero_level or 10}"
+                my_dom_sw = ui.switch(dom_lbl, value=picker_state["my_domains_only"]).props("dense").classes(
+                    "text-xs text-purple-200"
+                )
+
         @ui.refreshable
         def _results_list():
             rows = picker_state["results"]
@@ -155,7 +181,7 @@ async def open_catalog_picker_dialog(
                             if card.owner_id is not None:
                                 ui.badge("DM" if card.is_public else "Custom", color="purple-8").classes("text-[9px]")
                             if is_added:
-                                ui.badge("Added", color="emerald-8").classes("text-[9px]")
+                                ui.badge("Added", color="teal-9").classes("text-[9px]")
                         bits = [card.category or card.card_type]
                         if card.level is not None:
                             bits.append(f"L{card.level}")
@@ -200,18 +226,40 @@ async def open_catalog_picker_dialog(
                         ui.label(f"Source: {card.reference}").classes("text-[10px] text-slate-500 mt-1")
 
                 with ui.row().classes("w-full justify-end gap-2"):
-                    ui.button(
-                        "Add to Deck",
-                        icon="add",
-                        on_click=lambda: _do_add("deck"),
-                        color=None,
-                    ).props("outline no-caps").classes("text-slate-200 border-slate-600")
-                    ui.button(
-                        "Add & Pin",
-                        icon="push_pin",
-                        on_click=lambda: _do_add(config.pinned_zone_key),
-                        color=None,
-                    ).props("unelevated no-caps").classes("bg-rose-600 hover:bg-rose-500 text-white px-4")
+                    if is_daggerheart:
+                        if card.card_type == "domain":
+                            ui.button(
+                                "Add to Vault",
+                                icon="inventory_2",
+                                on_click=lambda: _do_add("vault"),
+                                color=None,
+                            ).props("outline no-caps").classes("text-slate-200 border-slate-600")
+                            ui.button(
+                                "Add to Loadout",
+                                icon="bolt",
+                                on_click=lambda: _do_add("loadout"),
+                                color=None,
+                            ).props("unelevated no-caps").classes("bg-purple-600 hover:bg-purple-500 text-white px-4")
+                        else:
+                            ui.button(
+                                "Add to Heritage & Features",
+                                icon="add",
+                                on_click=lambda: _do_add("active"),
+                                color=None,
+                            ).props("unelevated no-caps").classes("bg-purple-600 hover:bg-purple-500 text-white px-4")
+                    else:
+                        ui.button(
+                            "Add to Deck",
+                            icon="add",
+                            on_click=lambda: _do_add("deck"),
+                            color=None,
+                        ).props("outline no-caps").classes("text-slate-200 border-slate-600")
+                        ui.button(
+                            "Add & Pin",
+                            icon="push_pin",
+                            on_click=lambda: _do_add(config.pinned_zone_key),
+                            color=None,
+                        ).props("unelevated no-caps").classes("bg-rose-600 hover:bg-rose-500 text-white px-4")
 
         # Split-pane body
         with ui.row().classes("w-full flex-1 min-h-0 gap-3 flex-nowrap overflow-hidden"):
@@ -234,6 +282,8 @@ async def open_catalog_picker_dialog(
             picker_state["category"] = str(cat_sel.value or "")
             picker_state["scope"] = str(scope_sel.value or "all")
             picker_state["search"] = str(search_in.value or "").strip()
+            if my_dom_sw is not None:
+                picker_state["my_domains_only"] = bool(my_dom_sw.value)
             await _fetch_results()
             _results_list.refresh()
             _preview_pane.refresh()
@@ -242,6 +292,8 @@ async def open_catalog_picker_dialog(
         cat_sel.on_value_change(lambda _: _on_filter_change())
         scope_sel.on_value_change(lambda _: _on_filter_change())
         search_in.on_value_change(lambda _: _on_filter_change())
+        if my_dom_sw is not None:
+            my_dom_sw.on_value_change(lambda _: _on_filter_change())
 
         with ui.row().classes("w-full justify-between items-center pt-1 border-t border-slate-800 shrink-0"):
             ui.label(f"Showing up to 250 cards per filter").classes("text-[11px] text-slate-500")

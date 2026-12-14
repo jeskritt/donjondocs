@@ -70,6 +70,19 @@ class DrawSteelKitMeta(BaseModel):
     flavor: str = ""
 
 
+class DaggerheartCardMeta(BaseModel):
+    """Typed view of `card.meta` for Daggerheart Domain, Subclass, Beastform, and Stance cards."""
+
+    domain: str = ""  # Arcana, Blade, Bone, Codex, Dread, Grace, Midnight, Sage, Splendor, Valor
+    recall_cost: int = 0  # Stress marked to move from Vault -> Loadout during danger
+    card_kind: str = ""  # Ability | Spell | Grimoire
+    hero_class: str = ""  # Subclass parent class
+    spellcast_trait: str = ""  # Presence, Instinct, Knowledge, Finesse, Strength, Agility
+    tier: int | None = None  # Beastform / Martial Stance tier (1-4)
+    token_label: str = ""  # Optional custom token name (e.g. "Favor", "Tokens", "Prayer Dice")
+    expansion: str = ""  # Core | Hope & Fear
+
+
 # ---------------------------------------------------------------------------
 # Global Card Library schemas (`global_cards`)
 # ---------------------------------------------------------------------------

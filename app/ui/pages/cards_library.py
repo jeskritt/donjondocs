@@ -287,11 +287,18 @@ async def cards_library_page():
                 ).props("dense outlined dark clearable").classes("flex-1 min-w-[200px]")
 
                 async def _on_filter() -> None:
+                    system_changed = False
                     if sys_sel is not None:
-                        state["source"] = str(sys_sel.value or default_source)
+                        new_src = str(sys_sel.value or default_source)
+                        if new_src != state["source"]:
+                            state["source"] = new_src
+                            state["card_type"] = "all"
+                            state["category"] = ""
+                            system_changed = True
+                    if not system_changed:
+                        state["card_type"] = str(type_sel.value or "all")
+                        state["category"] = str(cat_sel.value or "")
                     state["scope"] = str(scope_sel.value or "all")
-                    state["card_type"] = str(type_sel.value or "all")
-                    state["category"] = str(cat_sel.value or "")
                     state["search"] = str(search_in.value or "").strip()
                     state["limit"] = 60
                     await _load_cards()
@@ -330,12 +337,12 @@ async def cards_library_page():
                                 with ui.row().classes("w-full items-center justify-between gap-1 -mt-1 -mb-1"):
                                     with ui.row().classes("items-center gap-1"):
                                         if card.owner_id is None:
-                                            ui.badge("Official", color="slate-7").classes("text-[9px]")
+                                            ui.badge("Official", color="blue-grey-8").classes("text-[9px]")
                                         elif card.is_public:
                                             author = state["owners"].get(card.owner_id, "DM")
-                                            ui.badge(f"Public • {author}", color="emerald-8").classes("text-[9px]")
+                                            ui.badge(f"Public • {author}", color="teal-9").classes("text-[9px]")
                                         else:
-                                            ui.badge("Private", color="purple-8").classes("text-[9px]")
+                                            ui.badge("Private", color="deep-purple-8").classes("text-[9px]")
 
                                     with ui.row().classes("items-center gap-0.5"):
                                         ui.button(

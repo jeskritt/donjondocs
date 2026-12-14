@@ -19,9 +19,10 @@ Tables mixing in `TimestampMixin` also carry `created_at` and `updated_at` (`Dat
 | Table | Purpose | Key fields |
 | --- | --- | --- |
 | `users` | Accounts with RBAC | `id`, `username` (unique), `email` (unique), `hashed_password`, `role`, `is_active`, `last_login` |
-| `characters` | Character sheets across all 9 `SheetStyle` values | `id`, `name`, `style` (enum), `owner_id` (FK users, CASCADE), `character_data` (JSON) |
+| `characters` | Character sheets across all 11 `SheetStyle` values | `id`, `name`, `style` (enum), `owner_id` (FK users, CASCADE), `character_data` (JSON) |
 | `character_allies` | Per-character allies, companions, vehicles, stat blocks | `id`, `character_id` (FK characters, CASCADE), `name`, `ally_type`, `body_md` |
 | `character_notes` | Per-character Markdown session notes | `id`, `character_id` (FK characters, CASCADE), `title`, `body_md` |
+| `character_cards` | Per-character modular card decks (Draw Steel, Daggerheart) | `id`, `character_id` (FK characters, CASCADE), `source_card_id`, `card_type`, `subtype`, `category`, `title`, `level`, `cost`, `tags` (JSON), `meta` (JSON), `body_md`, `zone`, `uses_current`, `uses_max`, `is_custom`, `sort_order` |
 | `creatures` | Shared/private bestiary catalog | `id`, `owner_id` (FK users, CASCADE), `name`, `body_md`, `creature_type`, `size`, `challenge_rating`, `habitat`, `is_public`, `columns` (1 or 2) |
 | `combat_encounter_groups` | Adventure folders grouping combat encounters | `id`, `owner_id` (FK users, CASCADE), `name`, `sort_order` |
 | `combat_encounters` | Saved combat tracker encounters | `id`, `owner_id` (FK users, CASCADE), `group_id` (FK groups, SET NULL), `name`, `sort_order`, `system_style` (string), `state_data` (JSON) |
@@ -39,8 +40,9 @@ Tables mixing in `TimestampMixin` also carry `created_at` and `updated_at` (`Dat
 | `global_combat_maneuver` | Seeded & custom A5e/Voidrunner maneuvers | `id`, `name`, `tradition`, `exertion`, `activation`, `tier`, `source`, `owner_id` |
 | `global_spell` | Seeded & custom spells, hacks, exploits & psionics | `id`, `name`, `level`, `school`, `classes`, `casting_time`, `range`, `components`, `duration`, `ritual`, `concentration`, `source`, `owner_id` |
 | `global_destiny` | Seeded & custom A5e destinies | `id`, `name`, `src_inspiration`, `inspiration_feat`, `fullfillment`, `source`, `owner_id` |
+| `global_cards` | Seeded official & DM/3rd-party shared cards (Draw Steel, Daggerheart) | `id`, `source`, `card_type`, `subtype`, `category`, `title`, `level`, `cost`, `tags` (JSON), `meta` (JSON), `body_md`, `reference`, `owner_id` (`NULL` = official), `is_public` |
 
-All ten `global_*` tables are populated from JSON catalogs in `data/` via `app/cli/ingest.py` (`owner_id IS NULL`), while user-created custom entries set `owner_id = user.id` and are included in backups.
+All eleven `global_*` tables are populated from JSON catalogs in `data/` via `app/cli/ingest.py` (`owner_id IS NULL`), while user-created custom entries set `owner_id = user.id` and are included in backups.
 
 ## ER diagram
 
@@ -49,6 +51,7 @@ erDiagram
   USER ||--o{ CHARACTER : owns
   CHARACTER ||--o{ CHARACTER_ALLY : has
   CHARACTER ||--o{ CHARACTER_NOTE : has
+  CHARACTER ||--o{ CHARACTER_CARD : holds
   USER ||--o{ CREATURE : owns
   USER ||--o{ COMBAT_ENCOUNTER_GROUP : owns
   USER ||--o{ COMBAT_ENCOUNTER : owns
@@ -103,5 +106,7 @@ erDiagram
 1. **`characters.character_data`:**
    - **5e-family systems** (`DND5E`, `DND5E_2024`, `A5E`, `UM5`, `VOIDRUNNER`, `SHADOWDARK`, `GENEFUNK`, `CARBON`) validate against `Character` (`app/schemas/char_sheet_specific.py`), including multiclass `classes`, `str_score`–`cha_score` (+ optional `vig_score`/`vigor_enabled` for UM5, `TEC`/`PEO` overrides for Carbon), `inventory` + `containers` + ammo tracking, `weapon_mastery_enabled` / `weapon_masteries_max`, `magic_resources` (`SLOTS`/`PERLEVEL`/`POINTS`/`SHADOWDARK`/`DARK`/`PSIONICS`), `spells`, `combat_maneuvers`, and stable UUID `.id` fields for drag-to-reorder.
    - **Shadowrun: Anarchy 2.0** (`SHADOWRUN_ANARCHY_2`) validates against `AnarchyCharacter` (`app/schemas/shadowrun_anarchy.py`) with 5 attributes, Edge, Essence, Nuyen, condition monitors, grouped skills with specializations/Risk Reduction, Shadow Amps, weapons/spells, and containers.
+   - **Draw Steel** (`DRAW_STEEL`) validates against `DrawSteelCharacter` (`app/schemas/draw_steel.py`) with 5 characteristics, Potency, negative Dying Stamina, Recoveries, Heroic Resource, Surges, Kits/Modifiers, grouped skills, and Downtime Projects.
+   - **Daggerheart** (`DAGGERHEART`) validates against `DaggerheartCharacter` (`app/schemas/daggerheart.py`) with 6 traits (and tier marks), upward-marked HP/Stress/Armor Slots, Hope & Scars, Proficiency, Active/Inventory Weapons, Active Armor, abstract Gold (`coins`/`handfuls`/`bags`/`chests`), Experiences, Class Resource, and optional Ranger Companion.
 2. **`combat_encounters.state_data`:** Validates against `CombatEncounterState` (`app/schemas/combat.py`) holding `mode` (`setup`/`play`), `round`, `active_slot_id`, `initiative_groups`, `combatants` (HP or SRA2 wound monitors, conditions with durations, concentration, keep/hidden flags, linked character/creature IDs, stat block Markdown).
 3. **`domains.header_stats`:** Validates as `list[DomainStatPill]` (`app/schemas/domain.py`), where each pill stores `{id, label, value, kind: "text"|"counter", unit}`.

@@ -14,10 +14,11 @@ from typing import Union
 
 from app.rule_systems import SheetStyle, SystemFamily, system_family_for
 from app.schemas.char_sheet_specific import Character
+from app.schemas.daggerheart import DaggerheartCharacter
 from app.schemas.draw_steel import DrawSteelCharacter
 from app.schemas.shadowrun_anarchy import AnarchyCharacter
 
-CharacterModel = Union[Character, AnarchyCharacter, DrawSteelCharacter]
+CharacterModel = Union[Character, AnarchyCharacter, DrawSteelCharacter, DaggerheartCharacter]
 
 
 def parse_character(style: SheetStyle, data: dict) -> CharacterModel:
@@ -27,4 +28,6 @@ def parse_character(style: SheetStyle, data: dict) -> CharacterModel:
         return AnarchyCharacter(**data)
     if family == SystemFamily.DRAW_STEEL:
         return DrawSteelCharacter(**data)
+    if family == SystemFamily.DAGGERHEART:
+        return DaggerheartCharacter(**data)
     return Character(**data)

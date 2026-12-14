@@ -47,8 +47,9 @@ def _blank_char(style: SheetStyle = SheetStyle.GENEFUNK, **overrides) -> Charact
 def test_system_specs_cover_every_sheet_style():
     """Every SheetStyle enum member has a complete SystemSpec entry."""
     assert set(SYSTEM_SPECS.keys()) == set(SheetStyle)
-    assert len(CREATOR_SYSTEM_SPECS) == 9
+    assert len(CREATOR_SYSTEM_SPECS) == 10
     assert system_family_for(SheetStyle.DRAW_STEEL) == SystemFamily.DRAW_STEEL
+    assert system_family_for(SheetStyle.DAGGERHEART) == SystemFamily.DAGGERHEART
     assert all(s.creator_visible for s in CREATOR_SYSTEM_SPECS)
     assert system_spec_for(SheetStyle.DND5E_2024).creator_visible is False
     assert system_spec_for(SheetStyle.DND5E_2024).origin_label == "Species"
