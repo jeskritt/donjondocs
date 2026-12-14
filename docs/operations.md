@@ -112,7 +112,7 @@ python cli.py restore --input backups/donjondocs-20261205.json --mode replace --
 
 Before writing any row, `restore_backup()` verifies:
 1. **Alembic revision match** (override with `--force`).
-2. **Character schemas** (`parse_character` across all 9 `SheetStyle` values).
+2. **Character schemas** (`parse_character` across all 11 `SheetStyle` values).
 3. **Combat encounter schemas** (`CombatEncounterState`).
 4. **Domain stat pill schemas** (`DomainStatPill`).
 

@@ -6,7 +6,7 @@ DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
-*Explore more views in the **[Screenshot Gallery](docs/gallery.md)** — Combat Tracker, Domains Tracker, D&D 2024 Weapon Mastery, 2-column PHB Creature Catalog, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Combat Maneuvers, and the Admin Panel.*
+*Explore more views in the **[Screenshot Gallery](docs/gallery.md)** — Daggerheart Sheet & Cards/Loadout, Draw Steel Combat Tracker & Malice Drawer, Domains Tracker, D&D 2024 Weapon Mastery, 2-column PHB Creature Catalog, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Combat Maneuvers, and the Admin Panel.*
 
 ## What it is
 
@@ -154,7 +154,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 15 screenshots — including Combat Encounter Builder & Difficulty Calculator, Combat Play Mode, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 17 screenshots — including Daggerheart Character Sheet & Cards/Loadout, Draw Steel Alternating Play Mode & Malice Drawer, Combat Encounter Builder & Difficulty Calculator, Domains, Shadowrun: Anarchy 2.0, PHB-styled Allies & Notes, Spells, Maneuvers, and the Admin Panel — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Eleven rulesets across ten system cards
 

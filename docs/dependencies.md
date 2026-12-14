@@ -68,7 +68,7 @@ flowchart TD
 
 ## Narrative
 
-- **Builders depend only on schemas.** Pure schema → view-model transformations with zero DB access, covering all 9 `SheetStyle` values (`dnd5e`, `a5e`, `shadowdark`, `um5`, `voidrunner`, `genefunk`, `carbon`, `shadowrun_anarchy`).
+- **Builders depend only on schemas.** Pure schema → view-model transformations with zero DB access, covering all 11 `SheetStyle` values (`dnd5e`, `a5e`, `shadowdark`, `um5`, `voidrunner`, `genefunk`, `carbon`, `shadowrun_anarchy`, `draw_steel`, `daggerheart`).
 - **Services depend on models + schemas, never on UI or API.** All DB reads/writes, RBAC, and Optimistic Concurrency Control live here.
 - **API routes are thin HTTP wrappers** translating `ServiceError` subclasses via the central `service_error_handler`.
 - **UI pages & components** delegate all persistence to `app/services/*` and use `app/ui/debounced_saver.py` (characters & combat) and `app/ui/domain_sync.py` (collaborative domains). `tests/test_phase2_layering.py` enforces that `app/ui/` never imports `sqlalchemy`, `app.cli`, or private `app.services._*`.

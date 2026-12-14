@@ -70,18 +70,20 @@ Public allow-list (`app/ui/middleware.py`): `/login`, `/register`, plus prefixes
 A character's core state lives in `characters.character_data` (JSON), validated via `app/schemas/registry.py::parse_character(style, data)`:
 - **5e family** (`DND5E`, `DND5E_2024`, `A5E`, `UM5`, `VOIDRUNNER`, `SHADOWDARK`, `GENEFUNK`, `CARBON`) shares `Character` (`app/schemas/char_sheet_specific.py`), `BaseSheetBuilder` subclasses (`app/builders/`), and `app/ui/components/sheet/*`.
 - **Shadowrun: Anarchy 2.0** (`SHADOWRUN_ANARCHY_2`) uses its own dedicated schema (`app/schemas/shadowrun_anarchy.py::AnarchyCharacter`), pure builder (`ShadowrunAnarchyBuilder`), and cards (`app/ui/components/sheet_anarchy/*`).
+- **Draw Steel** (`DRAW_STEEL`) uses `DrawSteelCharacter` (`app/schemas/draw_steel.py`), `DrawSteelBuilder`, `app/ui/components/sheet_draw_steel/*`, and the shared modular Card System (`global_cards` / `character_cards`, `CardSystemConfig`).
+- **Daggerheart** (`DAGGERHEART`, Core + Hope & Fear / SRD 2.0) uses `DaggerheartCharacter` (`app/schemas/daggerheart.py`), `DaggerheartBuilder`, `app/ui/components/sheet_daggerheart/*`, and the shared modular Card System (`loadout` [max 5] / `vault` / `active` zones + scoped DPCGL attribution footer).
 
 ```mermaid
 flowchart LR
-  CR["CharacterRecord\n(character_data JSON)"] -->|parse_character| CS["Character / AnarchyCharacter"]
+  CR["CharacterRecord\n(character_data JSON)"] -->|parse_character| CS["Character / Anarchy / DrawSteel / Daggerheart"]
   CS --> GB["get_builder(cs)"]
   GB --> VD["view_data dict"]
   VD --> R["@ui.refreshable cards"]
 ```
 
 - **Refresh-all save path (`app/ui/pages/character_sheet.py`):** `@ui.refreshable` handles register via `_track()` into `data_refresh_fns` and `style_refresh_fns`. Mutations go through `_save(updates)`, which updates memory immediately, refreshes dependent cards, and queues a coalesced write through **`DebouncedSaver`** (`app/ui/debounced_saver.py` — 400 ms debounce, 2 s max wait, disconnect flush, inline `Saving… / Saved / Retry` pill, and `flush_pending_saver` barrier so immediate `F5` reloads never see stale DB rows).
-- **Page tabs (Character / Allies & Stat Blocks / Notes):** Allies (`character_allies`) and Notes (`character_notes`) live in their own relational tables (`ally_service.py`, `note_service.py`) and render Markdown with an optional `.phb` parchment toggle persisted in `app.storage.user["phb_style"]`.
-- **Import / Export:** Versioned JSON envelope (`EXPORT_VERSION = 7` in `app/services/character_io.py`) including `character_data`, `allies`, and `notes` with an automatic migration chain for v3–v6 exports.
+- **Page tabs (Character / [Cards] / Allies & Stat Blocks / Notes):** Card-driven systems (Draw Steel, Daggerheart) mount a declarative Cards tab backed by `global_cards` / `character_cards` (`app/schemas/card_systems.py`, `app/services/card_service.py`, `app/ui/components/cards/*`, and `/cards`). Allies (`character_allies`) and Notes (`character_notes`) live in their own relational tables (`ally_service.py`, `note_service.py`) and render Markdown with an optional `.phb` parchment toggle persisted in `app.storage.user["phb_style"]`.
+- **Import / Export:** Versioned JSON envelope (`EXPORT_VERSION = 8` in `app/services/character_io.py`) including `character_data`, `allies`, `notes`, and `cards` with an automatic migration chain for older exports.
 
 ## Creature Catalog
 
@@ -117,4 +119,4 @@ Shared campaign-asset tracking sheets at `/domains` and `/domains/{domain_id}` s
 ## Database migrations & seeding
 
 - **Alembic (`alembic/versions/`):** Owns schema creation and upgrades across SQLite and PostgreSQL (`alembic upgrade head`). Only the unit test suite (`tests/conftest.py`) uses `Base.metadata.create_all`.
-- **Rulebook catalog seeding (`app/cli/ingest.py`):** All ten `global_*` lookup tables load from JSON catalogs in `data/`. Startup auto-ingest runs only on an empty database; subsequent updates use **Admin → Admin Panel → Reseed Global Data** or `python -m app.cli.ingest data/`.
+- **Rulebook catalog seeding (`app/cli/ingest.py`):** All eleven `global_*` lookup tables (including `global_cards`) load from JSON catalogs in `data/`. Startup auto-ingest runs only on an empty database; subsequent updates use **Admin → Admin Panel → Reseed Global Data** or `python -m app.cli.ingest data/`.
