@@ -533,9 +533,10 @@ def build_dice_roller_trigger() -> None:
                     kl_btn.tooltip("Keep Lowest (Disadvantage) — auto-sets 2d20kl if 0–1 d20 selected")
 
                 roll_btn = (
-                    ui.button("Roll", on_click=_do_standard_roll)
-                    .props('unelevated no-caps color=primary aria-label="Roll Dice"')
-                    .classes("flex-1 font-bold text-sm rounded-lg")
+                    ui.button("Roll", on_click=_do_standard_roll, color=None)
+                    .props('unelevated no-caps aria-label="Roll Dice"')
+                    .classes("flex-1 font-bold text-sm text-white rounded-lg")
+                    .style("background: #4F46E5;")
                 )
                 roll_btn.tooltip("Roll the current expression (defaults to 1d20 if empty)")
 
@@ -687,8 +688,9 @@ def build_dice_roller_trigger() -> None:
                         max=30,
                         precision=0,
                     )
-                    .props("dense outlined dark")
+                    .props('dense standout="bg-slate-800 text-white" dark hide-bottom-space')
                     .classes("w-14 text-xs")
+                    .style("max-height: 30px;")
                 )
                 thr_in.tooltip("Optional Test Threshold (leave blank/0 to just count total hits)")
                 thr_in.on_value_change(
