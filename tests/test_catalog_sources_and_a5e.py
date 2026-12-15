@@ -551,3 +551,42 @@ async def test_a5e_monster_templates_elite_and_horde_scaling(db_session, test_us
         selected_traits=[by_name["Reborn God Avatar"]],
     )
     assert avatar["monster_role"] == "standard"
+
+
+async def test_genefunk_npcs_and_legendary_max_hd_template(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
+    owner = UserContext.from_user(test_user)
+
+    gf_presets = await list_ally_presets(db_session, SheetStyle.GENEFUNK, owner)
+    assert len(gf_presets) >= 115
+    assert all(p.ally_type != "Trait" for p in gf_presets)
+
+    # Verify DR parsing on Shadows of Korea General NPC (ARU Officer: AC 22, DR 6, HP 78)
+    aru = next(p for p in gf_presets if p.name == "ARU Officer")
+    aru_p = parse_combat_stats(aru.body_md, SheetStyle.GENEFUNK)
+    assert aru_p["ac"] == 22 and aru_p["dr"] == 6 and aru_p["hp_max"] == 78 and aru_p["cr"] == "6"
+
+    # Verify Core CRB NPC + Legendary NPC template (Max Hit Dice + +3 CR)
+    hacker = next(p for p in gf_presets if p.name == "Adept Hacker")
+    h_p = parse_combat_stats(hacker.body_md, SheetStyle.GENEFUNK)
+    assert h_p["ac"] == 15 and h_p["dr"] == 2 and h_p["hp_max"] == 33 and h_p["cr"] == "2"
+
+    gf_tpls = await list_monster_templates(db_session, [SheetStyle.GENEFUNK], owner_id=test_user.id)
+    assert len(gf_tpls) == 1
+    leg_tpl = gf_tpls[0]
+    assert leg_tpl["name"] == "Legendary NPC (GeneFunk)"
+    assert leg_tpl["max_hit_dice"] is True and leg_tpl["cr_delta"] == 3
+
+    leg_hacker = apply_monster_templates_and_scaling(
+        base_name=hacker.name,
+        base_ac=h_p["ac"],
+        base_hp=h_p["hp_max"],
+        base_cr=h_p["cr"],
+        base_resistances="",
+        base_immunities="",
+        base_body_md=hacker.body_md,
+        selected_traits=[leg_tpl],
+    )
+    assert leg_hacker["name"] == "Legendary Adept Hacker"
+    assert leg_hacker["hp_max"] == 54  # 6d8 + 6 maximized = 48 + 6
+    assert leg_hacker["cr"] == "5"  # 2 + 3 CR steps

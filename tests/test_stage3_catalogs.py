@@ -34,7 +34,7 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 110
+    assert report1["files"] == 112
     assert report1["inserted"] > 9500
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
@@ -194,9 +194,12 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert len(gf_hacks) == 165
     assert any(h.name == "Mind Reader" and h.level == "1" for h in gf_hacks)
     assert any(h.name == "Puppeteer" and h.level == "5" and "Codehacker" in (h.classes or "") for h in gf_hacks)
+    assert len(gf_presets) >= 115
     assert any(p.name == "Basic Daemon AI" for p in gf_presets)
     assert any(p.name == "Driver 3.4" for p in gf_presets)
     assert any(p.name == "Quillion" for p in gf_presets)
+    assert any(p.name == "Adept Hacker" for p in gf_presets)
+    assert any(p.name == "ARU Officer" for p in gf_presets)
 
     # --- Carbon 2185 (Core Rulebook + Cities Sourcebook v1.1 + Interlinked, OGL 1.0a) ---
     cb_attrs = await list_attributes(db_session, SheetStyle.CARBON, owner_id=test_user.id)

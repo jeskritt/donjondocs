@@ -390,16 +390,17 @@ async def list_draw_steel_malice_sets(
 _TEMPLATE_CATEGORY_ORDER: dict[str, int] = {
     "SRD 5.1 Template": 0,
     "A5e Template": 1,
-    "Adversary Trait": 2,
-    "Animyst Trait": 3,
-    "Additional Equipment": 4,
-    "Bespoke Customization": 5,
-    "Martial Discipline": 6,
-    "Antecedent Mutation": 7,
-    "Grenade": 8,
+    "GeneFunk Template": 2,
+    "Adversary Trait": 3,
+    "Animyst Trait": 4,
+    "Additional Equipment": 5,
+    "Bespoke Customization": 6,
+    "Martial Discipline": 7,
+    "Antecedent Mutation": 8,
+    "Grenade": 9,
 }
 
-_HD_COUNT_RE = re.compile(r"\(\s*(\d{1,3})d\d+", re.IGNORECASE)
+_HD_COUNT_RE = re.compile(r"\(\s*(\d{1,3})d(\d{1,2})(?:\s*([+-])\s*(\d{1,4}))?\s*", re.IGNORECASE)
 _CR_LADDER: tuple[str, ...] = (
     "0", "1/8", "1/4", "1/2",
     *(str(i) for i in range(1, 31)),
@@ -432,6 +433,8 @@ async def list_monster_templates(
             delta_bits.append(f"+{int(tmeta['ac_delta'])} AC")
         if int(tmeta.get("hp_mult") or 1) > 1:
             delta_bits.append(f"×{int(tmeta['hp_mult'])} HP")
+        if tmeta.get("max_hit_dice"):
+            delta_bits.append("Max HD")
         if int(tmeta.get("cr_delta") or 0):
             delta_bits.append(f"+{int(tmeta['cr_delta'])} CR")
         if int(tmeta.get("hp_per_hd") or 0):
@@ -453,6 +456,7 @@ async def list_monster_templates(
             "cr_delta": int(tmeta.get("cr_delta") or 0),
             "hp_per_hd": int(tmeta.get("hp_per_hd") or 0),
             "hp_mult": max(1, int(tmeta.get("hp_mult") or 1)),
+            "max_hit_dice": bool(tmeta.get("max_hit_dice", False)),
             "cr_formula": str(tmeta.get("cr_formula") or ""),
             "set_monster_role": str(tmeta.get("set_monster_role") or ""),
             "vulnerabilities": str(tmeta.get("vulnerabilities") or ""),
@@ -590,15 +594,23 @@ def apply_monster_templates_and_scaling(
         hp = max(1, hp * 2)
         monster_role = "elite"
 
-    # Estimate hit dice count from base HP line for +HP/HD traits (e.g., Animyst: Ape)
+    # Estimate hit dice formula from base HP line for +HP/HD traits & Max Hit Dice templates (e.g., GeneFunk Legendary)
     hd_count = 0
+    max_hd_hp: int | None = None
     m_hd = _HD_COUNT_RE.search(base_body_md or "")
     if m_hd:
         hd_count = int(m_hd.group(1))
+        hd_die = int(m_hd.group(2))
+        hd_sign = m_hd.group(3)
+        hd_bonus = int(m_hd.group(4)) if m_hd.group(4) else 0
+        if hd_sign == "-":
+            hd_bonus = -hd_bonus
+        max_hd_hp = max(1, hd_count * hd_die + hd_bonus)
 
     ac_add = 0
     hp_add = 0
     hp_mult_total = 1
+    use_max_hd = False
     cr_add = 0
     cr_formula = ""
     vuln_adds: list[str] = []
@@ -612,6 +624,8 @@ def apply_monster_templates_and_scaling(
         tm = max(1, int(tr.get("hp_mult") or 1))
         if tm > 1 and not is_minion and mode != "a5e_horde":
             hp_mult_total *= tm
+        if tr.get("max_hit_dice") and not is_minion and mode != "a5e_horde":
+            use_max_hd = True
         if tr.get("cr_formula"):
             cr_formula = str(tr["cr_formula"])
         if tr.get("set_monster_role") and mode == "normal":
@@ -632,6 +646,8 @@ def apply_monster_templates_and_scaling(
     if mode == "minion_1hp":
         hp = 1
     else:
+        if use_max_hd and max_hd_hp is not None:
+            hp = max(hp, max_hd_hp)
         hp = max(1, (hp * hp_mult_total) + hp_add)
 
     if cr_formula == "squad" and cr:
