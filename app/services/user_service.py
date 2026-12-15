@@ -218,3 +218,33 @@ async def update_profile(
     await db.flush()
     await db.refresh(user)
     return user
+
+
+MAX_DICE_LOG_ENTRIES = 25
+
+
+async def update_user_preferences(
+    db: AsyncSession,
+    user_id: str,
+    patch: dict,
+    *,
+    commit: bool = True,
+) -> dict:
+    """Shallow-merge UI preferences into `User.preferences` and persist to DB.
+
+    Creates a fresh dict copy so SQLAlchemy JSON dirty-tracking always emits an UPDATE.
+    Automatically bounds `dice_log` to `MAX_DICE_LOG_ENTRIES` if present in `patch`.
+    """
+    user = await get_user_by_id(db, user_id)
+    merged: dict = dict(user.preferences or {})
+    for key, val in patch.items():
+        if key == "dice_log" and isinstance(val, list):
+            merged["dice_log"] = list(val[:MAX_DICE_LOG_ENTRIES])
+        else:
+            merged[key] = val
+    user.preferences = merged
+    if commit:
+        await db.commit()
+    else:
+        await db.flush()
+    return dict(merged)

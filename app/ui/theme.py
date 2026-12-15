@@ -258,6 +258,83 @@ def apply_global_styles():
                 -moz-column-count: 1 !important;
             }
         }
+
+        /* Floating non-blocking pop-up dice roller */
+        .dice-tray-popup {
+            position: fixed !important;
+            bottom: 1rem !important;
+            right: 1rem !important;
+            z-index: 2500 !important;
+            width: 400px !important;
+            max-width: calc(100vw - 1.5rem) !important;
+            max-height: calc(100vh - 5rem) !important;
+            background: rgba(22, 22, 36, 0.98) !important;
+            backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(99, 102, 241, 0.45) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+        }
+        .dice-die-tile {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem 0.15rem 0.25rem;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #27273c 0%, #1b1b2b 100%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .dice-die-tile:hover {
+            border-color: rgba(129, 140, 248, 0.75);
+            background: linear-gradient(180deg, #31314d 0%, #222238 100%);
+            transform: translateY(-1px);
+        }
+        .dice-die-tile:active {
+            transform: scale(0.96);
+        }
+        .dice-die-tile.is-active {
+            border-color: rgba(249, 115, 22, 0.85);
+            box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
+        }
+        .dice-count-badge {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 20px;
+            height: 17px;
+            padding: 0 5px;
+            border-radius: 5px;
+            background: #EA580C;
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 17px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+        }
+        .dice-roll-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 22px;
+            padding: 0 5px;
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+        }
     ''')
 
 

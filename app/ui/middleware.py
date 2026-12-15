@@ -69,4 +69,5 @@ class AuthMiddleware(BaseHTTPMiddleware):
             return _redirect_to_login(path)
 
         request.state.user = UserContext.from_user(user)
+        request.state.user_preferences = dict(user.preferences or {})
         return await call_next(request)

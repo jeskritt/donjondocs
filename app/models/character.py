@@ -8,7 +8,7 @@ Interactions:
 import uuid
 from typing import Optional
 
-from sqlalchemy import String, Boolean, Enum, JSON, ForeignKey
+from sqlalchemy import String, Boolean, Enum, JSON, ForeignKey, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base, TimestampMixin
@@ -42,6 +42,9 @@ class CharacterRecord(TimestampMixin, Base):
     # JSON column for dynamic schema dumping
     character_data: Mapped[dict] = mapped_column(
         JSON, nullable=False, default=dict
+    )
+    phb_style: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false(),
     )
 
     # Relationships

@@ -12,7 +12,7 @@ Interactions:
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import String, Boolean, Enum, DateTime
+from sqlalchemy import String, Boolean, Enum, DateTime, JSON, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base, TimestampMixin
@@ -50,6 +50,9 @@ class User(TimestampMixin, Base):
     )
     last_login: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, default=None,
+    )
+    preferences: Mapped[dict] = mapped_column(
+        JSON, nullable=False, default=dict, server_default=text("'{}'"),
     )
 
     # Relationships
