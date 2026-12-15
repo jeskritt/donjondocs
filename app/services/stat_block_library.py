@@ -107,6 +107,11 @@ def extract_ability_stat_block(row: GlobalAbility) -> dict:
         "a5e_monster": meta.get("a5e_monster") if isinstance(meta.get("a5e_monster"), dict) else None,
         "um5_monster": meta.get("um5_monster") if isinstance(meta.get("um5_monster"), dict) else None,
         "um5_trait": meta.get("um5_trait") if isinstance(meta.get("um5_trait"), dict) else None,
+        "template_meta": (
+            meta.get("template_meta")
+            if isinstance(meta.get("template_meta"), dict)
+            else (meta.get("um5_trait") if isinstance(meta.get("um5_trait"), dict) else None)
+        ),
         "cr": str(meta.get("cr") or (meta.get("a5e_monster") or {}).get("cr") or (meta.get("um5_monster") or {}).get("cr") or ""),
     }
 
@@ -381,14 +386,16 @@ async def list_draw_steel_malice_sets(
     return out
 
 
-_UM5_TRAIT_CATEGORY_ORDER: dict[str, int] = {
-    "Adversary Trait": 0,
-    "Animyst Trait": 1,
-    "Additional Equipment": 2,
-    "Bespoke Customization": 3,
-    "Martial Discipline": 4,
-    "Antecedent Mutation": 5,
-    "Grenade": 6,
+_TEMPLATE_CATEGORY_ORDER: dict[str, int] = {
+    "SRD 5.1 Template": 0,
+    "A5e Template": 1,
+    "Adversary Trait": 2,
+    "Animyst Trait": 3,
+    "Additional Equipment": 4,
+    "Bespoke Customization": 5,
+    "Martial Discipline": 6,
+    "Antecedent Mutation": 7,
+    "Grenade": 8,
 }
 
 _HD_COUNT_RE = re.compile(r"\(\s*(\d{1,3})d\d+", re.IGNORECASE)
@@ -398,20 +405,27 @@ _CR_LADDER: tuple[str, ...] = (
 )
 
 
-async def list_um5_adversary_traits(
+async def list_monster_templates(
     session: AsyncSession,
+    styles: SheetStyle | Sequence[SheetStyle],
     owner_id: str | None = None,
+    *,
+    primary_style: SheetStyle | None = None,
 ) -> list[dict]:
-    """Return all Ultramodern5 Adversary Traits, Equipment & Bespoke Customizations."""
-    rows = await list_abilities(session, SheetStyle.UM5, owner_id=owner_id)
+    """Return attachable Monster Templates / Adversary Traits across one or more 5e-family systems."""
+    target_styles: list[SheetStyle] = [styles] if isinstance(styles, SheetStyle) else list(styles)
+    if not target_styles:
+        return []
+    prim_val = (primary_style or target_styles[0]).value
+    rows = await list_abilities(session, target_styles, owner_id=owner_id)
     out: list[dict] = []
     for row in rows:
         info = extract_ability_stat_block(row)
-        tmeta = info.get("um5_trait")
+        tmeta = info.get("template_meta")
         if info.get("ally_type") != "Trait" or not tmeta:
             continue
-        cat = str(tmeta.get("category") or "Adversary Trait")
-        ref = (row.reference or "UM5 Xenobestiary").strip()
+        cat = str(tmeta.get("category") or "Template")
+        ref = (row.reference or "").strip()
         delta_bits = []
         if int(tmeta.get("ac_delta") or 0):
             delta_bits.append(f"+{int(tmeta['ac_delta'])} AC")
@@ -419,12 +433,15 @@ async def list_um5_adversary_traits(
             delta_bits.append(f"+{int(tmeta['cr_delta'])} CR")
         if int(tmeta.get("hp_per_hd") or 0):
             delta_bits.append(f"+{int(tmeta['hp_per_hd'])} HP/HD")
+        if tmeta.get("resistances") and not delta_bits:
+            delta_bits.append(f"Res: {tmeta['resistances']}")
         delta_s = f" · {', '.join(delta_bits)}" if delta_bits else ""
         out.append({
             "id": row.id,
             "name": row.name,
             "category": cat,
             "reference": ref,
+            "source_system": row.source or "",
             "label": f"[{cat}{delta_s}] {row.name}",
             "body_md": str(tmeta.get("body_md") or info.get("stat_block_md") or ""),
             "ac_delta": int(tmeta.get("ac_delta") or 0),
@@ -432,9 +449,24 @@ async def list_um5_adversary_traits(
             "hp_per_hd": int(tmeta.get("hp_per_hd") or 0),
             "resistances": str(tmeta.get("resistances") or ""),
             "immunities": str(tmeta.get("immunities") or ""),
+            "prefix_name": str(tmeta.get("prefix_name") or ""),
         })
-    out.sort(key=lambda x: (_UM5_TRAIT_CATEGORY_ORDER.get(x["category"], 99), x["name"].lower()))
+    out.sort(
+        key=lambda x: (
+            0 if x["source_system"] == prim_val else 1,
+            _TEMPLATE_CATEGORY_ORDER.get(x["category"], 99),
+            x["name"].lower(),
+        )
+    )
     return out
+
+
+async def list_um5_adversary_traits(
+    session: AsyncSession,
+    owner_id: str | None = None,
+) -> list[dict]:
+    """Return all Ultramodern5 Adversary Traits, Equipment & Bespoke Customizations."""
+    return await list_monster_templates(session, [SheetStyle.UM5], owner_id=owner_id)
 
 
 def _step_cr(cr_str: str, steps: int) -> str:
@@ -459,7 +491,7 @@ def _merge_csv_terms(base: str, additions: list[str]) -> str:
     return ", ".join(parts)
 
 
-def apply_um5_traits_and_minion(
+def apply_monster_templates_and_scaling(
     *,
     base_name: str,
     base_ac: int,
@@ -469,24 +501,35 @@ def apply_um5_traits_and_minion(
     base_immunities: str,
     base_body_md: str,
     selected_traits: Sequence[dict] = (),
-    as_minion: bool = False,
+    scaling_mode: str = "normal",
     minion_ac: int | None = None,
     minion_hp: int | None = None,
 ) -> dict:
-    """Apply UM5 Minion conversion and 0+ Adversary Traits/Customizations to a stat block.
+    """Apply 5e-family Minion scaling and 0+ Monster Templates / Adversary Traits to a stat block.
 
-    Pure helper used by the Combat Tracker Picker preview and commit flow:
-    - Minion mode applies listed `minion_ac` / `minion_hp` or UM5's generic `AC - 1, HP // 4`.
-    - Traits apply AC deltas, HP/HD deltas, explicit CR+N deltas, and resistance/immunity merges.
-    - Appends a clean `### Applied Traits / Templates` Markdown section to `body_md`.
+    Supported `scaling_mode` values:
+    - `"normal"`: keep base AC/HP.
+    - `"minion_1hp"`: 1-HP Minion (HP 1; takes no damage on a successful save against half-damage effects).
+    - `"minion_um5"`: UM5 Minion (listed `minion_ac`/`minion_hp` when available, otherwise `AC - 1, HP // 4`).
+
+    Templates/Traits apply AC deltas, HP/HD deltas (non-minion), explicit CR+N deltas,
+    resistance/immunity merges, suggested display name, and a formatted `### Applied Traits / Templates`
+    section appended to `body_md`.
     """
+    mode = (scaling_mode or "normal").strip().lower()
+    if mode not in {"normal", "minion_1hp", "minion_um5"}:
+        mode = "normal"
+    is_minion = mode in {"minion_1hp", "minion_um5"}
+
     ac = int(base_ac)
     hp = int(base_hp)
     cr = (base_cr or "").strip()
 
-    if as_minion:
+    if mode == "minion_um5":
         ac = int(minion_ac) if minion_ac is not None else max(1, ac - 1)
         hp = int(minion_hp) if minion_hp is not None else max(1, hp // 4)
+    elif mode == "minion_1hp":
+        hp = 1
 
     # Estimate hit dice count from base HP line for +HP/HD traits (e.g., Animyst: Ape)
     hd_count = 0
@@ -504,7 +547,7 @@ def apply_um5_traits_and_minion(
         ac_add += int(tr.get("ac_delta") or 0)
         cr_add += int(tr.get("cr_delta") or 0)
         hp_per_hd = int(tr.get("hp_per_hd") or 0)
-        if hp_per_hd and hd_count and not as_minion:
+        if hp_per_hd and hd_count and not is_minion:
             hp_add += hp_per_hd * hd_count
         if tr.get("resistances"):
             res_adds.append(str(tr["resistances"]))
@@ -512,7 +555,7 @@ def apply_um5_traits_and_minion(
             imm_adds.append(str(tr["immunities"]))
 
     ac = max(0, ac + ac_add)
-    hp = max(1, hp + hp_add)
+    hp = 1 if mode == "minion_1hp" else max(1, hp + hp_add)
     if cr and cr_add > 0:
         cr = _step_cr(cr, cr_add)
 
@@ -522,22 +565,28 @@ def apply_um5_traits_and_minion(
     # Suggested display name
     name = (base_name or "").strip()
     if selected_traits:
-        primary = str(selected_traits[0].get("name") or "").strip()
-        # Strip category prefixes like "Animyst: Ape" -> "Ape", "Alien: Khitin" -> "Khitin"
-        if ":" in primary:
-            primary = primary.split(":", 1)[1].strip()
-        primary = re.sub(r"\s*\(TL\d+[^)]*\)", "", primary).strip()
+        primary = str(selected_traits[0].get("prefix_name") or "").strip()
+        if not primary:
+            primary = str(selected_traits[0].get("name") or "").strip()
+            # Strip category prefixes like "Animyst: Ape" -> "Ape", "Alien: Khitin" -> "Khitin"
+            if ":" in primary:
+                primary = primary.split(":", 1)[1].strip()
+            primary = re.sub(r"\s*\(TL\d+[^)]*\)", "", primary).strip()
         if primary and primary.lower() not in name.lower():
             name = f"{primary} {name}"
-    if as_minion and "(minion)" not in name.lower():
+    if is_minion and "(minion)" not in name.lower():
         name = f"{name} (Minion)"
 
     # Append clean Markdown block for Play Mode stat-block viewer
     md = (base_body_md or "").rstrip()
     extra_lines: list[str] = []
-    if as_minion:
+    if mode == "minion_um5":
         extra_lines.append(
             f"> ***Minion Mode Active.*** AC {ac}, HP {hp} (3 minions count as 1 normal creature of the listed CR)."
+        )
+    elif mode == "minion_1hp":
+        extra_lines.append(
+            f"> ***Minion (1-HP Mode).*** AC {ac}, HP 1 (defeated by any hit; takes no damage on a successful saving throw against an effect that deals half damage on a save)."
         )
     if selected_traits:
         extra_lines.append("> ### Applied Traits / Templates")
@@ -573,3 +622,33 @@ def apply_um5_traits_and_minion(
         "immunities": immunities,
         "body_md": md,
     }
+
+
+def apply_um5_traits_and_minion(
+    *,
+    base_name: str,
+    base_ac: int,
+    base_hp: int,
+    base_cr: str,
+    base_resistances: str,
+    base_immunities: str,
+    base_body_md: str,
+    selected_traits: Sequence[dict] = (),
+    as_minion: bool = False,
+    minion_ac: int | None = None,
+    minion_hp: int | None = None,
+) -> dict:
+    """Backwards-compatible UM5 wrapper around `apply_monster_templates_and_scaling`."""
+    return apply_monster_templates_and_scaling(
+        base_name=base_name,
+        base_ac=base_ac,
+        base_hp=base_hp,
+        base_cr=base_cr,
+        base_resistances=base_resistances,
+        base_immunities=base_immunities,
+        base_body_md=base_body_md,
+        selected_traits=selected_traits,
+        scaling_mode="minion_um5" if as_minion else "normal",
+        minion_ac=minion_ac,
+        minion_hp=minion_hp,
+    )

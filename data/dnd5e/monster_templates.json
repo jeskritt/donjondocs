@@ -1,0 +1,106 @@
+{
+  "style": "Dungeons & Dragons 5e",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Half-Dragon (Black or Copper)",
+      "description": "SRD 5.1 Template: Grants blindsight 10 ft., darkvision 60 ft., acid resistance, Draconic, and Acid Breath (line).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to acid damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Acid Breath (line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+        "template_meta": {
+          "category": "SRD 5.1 Template",
+          "body_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to acid damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Acid Breath (line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "acid",
+          "immunities": "",
+          "prefix_name": "Half-Dragon"
+        }
+      },
+      "reference": "SRD 5.1 (Templates)"
+    },
+    {
+      "name": "Half-Dragon (Blue or Bronze)",
+      "description": "SRD 5.1 Template: Grants blindsight 10 ft., darkvision 60 ft., lightning resistance, Draconic, and Lightning Breath (line).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to lightning damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Lightning Breath (line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+        "template_meta": {
+          "category": "SRD 5.1 Template",
+          "body_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to lightning damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Lightning Breath (line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "lightning",
+          "immunities": "",
+          "prefix_name": "Half-Dragon"
+        }
+      },
+      "reference": "SRD 5.1 (Templates)"
+    },
+    {
+      "name": "Half-Dragon (Brass, Gold, or Red)",
+      "description": "SRD 5.1 Template: Grants blindsight 10 ft., darkvision 60 ft., fire resistance, Draconic, and Fire Breath (cone or line).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to fire damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Fire Breath (cone or line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+        "template_meta": {
+          "category": "SRD 5.1 Template",
+          "body_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to fire damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Fire Breath (cone or line) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "fire",
+          "immunities": "",
+          "prefix_name": "Half-Dragon"
+        }
+      },
+      "reference": "SRD 5.1 (Templates)"
+    },
+    {
+      "name": "Half-Dragon (Green)",
+      "description": "SRD 5.1 Template: Grants blindsight 10 ft., darkvision 60 ft., poison resistance, Draconic, and Poison Breath (cone).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to poison damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Poison Breath (cone) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+        "template_meta": {
+          "category": "SRD 5.1 Template",
+          "body_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to poison damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Poison Breath (cone) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "poison",
+          "immunities": "",
+          "prefix_name": "Half-Dragon"
+        }
+      },
+      "reference": "SRD 5.1 (Templates)"
+    },
+    {
+      "name": "Half-Dragon (Silver or White)",
+      "description": "SRD 5.1 Template: Grants blindsight 10 ft., darkvision 60 ft., cold resistance, Draconic, and Cold Breath (cone).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to cold damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Cold Breath (cone) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+        "template_meta": {
+          "category": "SRD 5.1 Template",
+          "body_md": "A beast, humanoid, giant, or monstrosity can become a half-dragon. It keeps its statistics, except as follows.\n\n**Senses.** Gains blindsight out to 10 feet and darkvision out to 60 feet.\n\n**Damage Resistance.** Gains resistance to cold damage.\n\n**Languages.** Speaks Draconic in addition to any other languages it knows.\n\n**New Action — Cold Breath (cone) (Recharge 5-6).** Gains the breath weapon of its dragon half based on size (if the base creature does not meet the optional CR prerequisite, recalculate CR):\n\n| Size | Breath Weapon | Optional Prerequisite |\n|---|---|---|\n| Large or smaller | As a wyrmling | Challenge 2 or higher |\n| Huge | As a young dragon | Challenge 7 or higher |\n| Gargantuan | As an adult dragon | Challenge 8 or higher |",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "cold",
+          "immunities": "",
+          "prefix_name": "Half-Dragon"
+        }
+      },
+      "reference": "SRD 5.1 (Templates)"
+    }
+  ]
+}

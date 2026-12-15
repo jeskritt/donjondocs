@@ -57,7 +57,8 @@ def _extract_labeled_value(clean_line: str, labels: tuple[str, ...]) -> str | No
     low = plain.lower()
     for lbl in labels:
         if low.startswith(lbl):
-            rest = plain[len(lbl):].lstrip(" :—–-").strip()
+            rest = re.sub(r"^[\s:]+", "", plain[len(lbl):])
+            rest = re.sub(r"^(?:—|–|-(?!\d))\s*", "", rest).strip()
             if rest:
                 return rest
     return None

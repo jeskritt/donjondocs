@@ -45,9 +45,9 @@ from app.services.combat_parser import extract_character_combat_stats, parse_com
 from app.services.session import service_session
 from app.services.stat_block_library import (
     StatBlockPreset,
-    apply_um5_traits_and_minion,
+    apply_monster_templates_and_scaling,
     list_ally_presets,
-    list_um5_adversary_traits,
+    list_monster_templates,
 )
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
@@ -71,14 +71,69 @@ async def open_catalog_picker_dialog(
     show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
     compat_styles = compatible_catalog_styles(style, "monsters")
-    load_um5_traits = (
-        not (sra2_mode or draw_steel_mode or daggerheart_mode or shadowdark_mode)
-        and (style == SheetStyle.UM5 or SheetStyle.UM5 in compat_styles)
-    )
+    five_e_mods_enabled = not (sra2_mode or draw_steel_mode or daggerheart_mode or shadowdark_mode)
     async with service_session() as session:
         presets = await list_ally_presets(session, style, user, include_styles=[style])
-        um5_traits = await list_um5_adversary_traits(session, owner_id=user.id) if load_um5_traits else []
-    um5_trait_by_id: dict[str, dict] = {t["id"]: t for t in um5_traits}
+        all_templates = (
+            await list_monster_templates(
+                session,
+                compat_styles,
+                owner_id=user.id,
+                primary_style=style,
+            )
+            if five_e_mods_enabled
+            else []
+        )
+    template_by_id: dict[str, dict] = {t["id"]: t for t in all_templates}
+
+    def _template_options_for_filter(
+        tpl_source: str,
+        active_styles: list[SheetStyle],
+        selected_ids: list[str] | None = None,
+    ) -> dict[str, str]:
+        keep_ids = set(selected_ids or [])
+        if tpl_source == "__all__":
+            return {t["id"]: t["label"] for t in all_templates}
+        if tpl_source and tpl_source != "__default__":
+            return {
+                t["id"]: t["label"]
+                for t in all_templates
+                if t["source_system"] == tpl_source or t["id"] in keep_ids
+            }
+        style_vals = {s.value for s in active_styles}
+        # Always include SRD 5.1 templates on D&D 2024 / 5e-family systems (unless exclusively browsing UM5)
+        if SheetStyle.DND5E in compat_styles and (SheetStyle.DND5E_2024 in active_styles or style != SheetStyle.UM5):
+            style_vals.add(SheetStyle.DND5E.value)
+        return {
+            t["id"]: t["label"]
+            for t in all_templates
+            if t["source_system"] in style_vals or t["id"] in keep_ids
+        }
+
+    def _template_source_options() -> dict[str, str]:
+        counts: dict[str, int] = {}
+        for t in all_templates:
+            ss = t["source_system"]
+            counts[ss] = counts.get(ss, 0) + 1
+        opts: dict[str, str] = {
+            "__default__": "Current System",
+            "__all__": f"All 5e Systems ({len(all_templates)})",
+        }
+        for s in compat_styles:
+            if s.value in counts:
+                opts[s.value] = f"{short_label_for_style(s)} ({counts[s.value]})"
+        return opts
+
+    def _scaling_options(m_ac: int | None = None, m_hp: int | None = None) -> dict[str, str]:
+        um5_lbl = (
+            f"UM5 Minion (listed: AC {m_ac}, HP {m_hp})"
+            if m_ac is not None and m_hp is not None
+            else "UM5 Minion (AC -1, HP ÷ 4)"
+        )
+        one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
+        if style == SheetStyle.UM5:
+            return {"normal": "Normal", "minion_um5": um5_lbl, "minion_1hp": one_hp_lbl}
+        return {"normal": "Normal", "minion_1hp": one_hp_lbl, "minion_um5": um5_lbl}
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -194,30 +249,39 @@ async def open_catalog_picker_dialog(
             keep_in = ui.checkbox("Keep (party NPC)", value=False).props("dense")
             hidden_in = ui.checkbox("Start Hidden (Wave / Reserve)", value=False).props("dense")
 
-        um5_mod_box = None
-        um5_minion_cb = None
-        um5_traits_sel = None
-        if load_um5_traits:
+        mod_box = None
+        scaling_sel = None
+        tpl_source_sel = None
+        templates_sel = None
+        if five_e_mods_enabled:
+            init_tpl_opts = _template_options_for_filter("__default__", [style])
             with ui.column().classes(
                 "w-full gap-1 mt-2 p-2 rounded border border-amber-500/30 bg-amber-950/15"
-            ) as um5_mod_box:
-                with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
-                    ui.label("Ultramodern5 Modifiers").classes(
-                        "text-xs font-semibold uppercase tracking-wider text-amber-300"
-                    )
-                    um5_minion_cb = ui.checkbox(
-                        "Minion (AC -1, HP ÷ 4)",
-                        value=False,
-                    ).props("dense color=amber")
-                if um5_traits:
-                    um5_traits_sel = ui.select(
-                        options={t["id"]: t["label"] for t in um5_traits},
+            ) as mod_box:
+                ui.label("Minion Scaling & Templates").classes(
+                    "text-xs font-semibold uppercase tracking-wider text-amber-300"
+                )
+                with ui.row().classes("w-full gap-2 items-center flex-wrap"):
+                    scaling_sel = ui.select(
+                        options=_scaling_options(),
+                        value="normal",
+                        label="Minion / Scaling",
+                    ).props("dense outlined options-dense").classes("flex-1 min-w-[200px]")
+                    if all_templates:
+                        tpl_source_sel = ui.select(
+                            options=_template_source_options(),
+                            value="__default__",
+                            label="Template Source",
+                        ).props("dense outlined options-dense").classes("flex-1 min-w-[160px]")
+                if all_templates:
+                    templates_sel = ui.select(
+                        options=init_tpl_opts,
                         value=[],
                         multiple=True,
                         with_input=True,
-                        label="Attach UM5 Traits / Templates (optional)",
+                        label="Attach Templates / Traits (optional)",
                     ).props("dense outlined options-dense use-chips clearable").classes("w-full")
-            um5_mod_box.set_visibility(style == SheetStyle.UM5)
+                    templates_sel.set_visibility(bool(init_tpl_opts))
 
         ui.separator().classes("my-2")
         ui.label("Auto-Parsed Combat Stats (editable before adding)").classes(
@@ -431,29 +495,41 @@ async def open_catalog_picker_dialog(
                 base_imm_v = parsed.get("immunities", "")
 
                 parsed_meta["um5_body_md"] = None
-                is_um5_ctx = um5_mod_box is not None and (
-                    style == SheetStyle.UM5 or preset.source_system == SheetStyle.UM5.value
-                )
-                if um5_mod_box is not None:
-                    um5_mod_box.set_visibility(is_um5_ctx)
-                if is_um5_ctx:
-                    um5_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
-                    m_ac = um5_m.get("minion_ac")
-                    m_hp = um5_m.get("minion_hp")
-                    if um5_minion_cb is not None:
-                        um5_minion_cb.text = (
-                            f"Minion (listed: AC {m_ac}, HP {m_hp})"
-                            if m_ac is not None and m_hp is not None
-                            else "Minion (AC -1, HP ÷ 4)"
-                        )
+                if five_e_mods_enabled and scaling_sel is not None:
+                    extra_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
+                    m_ac = extra_m.get("minion_ac")
+                    m_hp = extra_m.get("minion_hp")
+                    new_scale_opts = _scaling_options(
+                        int(m_ac) if m_ac is not None else None,
+                        int(m_hp) if m_hp is not None else None,
+                    )
+                    if scaling_sel.options != new_scale_opts:
+                        scaling_sel.options = new_scale_opts
+                        scaling_sel.update()
+                    # If user picked a UM5 stat block inside a non-UM5 encounter (on default source), include UM5 traits too
+                    if (
+                        templates_sel is not None
+                        and (tpl_source_sel is None or tpl_source_sel.value == "__default__")
+                        and preset.source_system == SheetStyle.UM5.value
+                    ):
+                        cur_sys_vals = list(systems_sel.value or []) if systems_sel is not None else [style.value]
+                        cur_styles = [SheetStyle(v) for v in cur_sys_vals if v in {s.value for s in compat_styles}] or [style]
+                        if SheetStyle.UM5 not in cur_styles:
+                            cur_styles.append(SheetStyle.UM5)
+                        refreshed_tpls = _template_options_for_filter("__default__", cur_styles, list(templates_sel.value or []))
+                        if templates_sel.options != refreshed_tpls:
+                            templates_sel.options = refreshed_tpls
+                            templates_sel.set_visibility(bool(refreshed_tpls))
+                            templates_sel.update()
+
                     chosen_traits = [
-                        um5_trait_by_id[tid]
-                        for tid in (um5_traits_sel.value or [] if um5_traits_sel is not None else [])
-                        if tid in um5_trait_by_id
+                        template_by_id[tid]
+                        for tid in (templates_sel.value or [] if templates_sel is not None else [])
+                        if tid in template_by_id
                     ]
-                    as_minion = bool(um5_minion_cb.value) if um5_minion_cb is not None else False
-                    if as_minion or chosen_traits:
-                        applied = apply_um5_traits_and_minion(
+                    s_mode = str(scaling_sel.value or "normal")
+                    if s_mode != "normal" or chosen_traits:
+                        applied = apply_monster_templates_and_scaling(
                             base_name=preset.name,
                             base_ac=base_ac_v,
                             base_hp=base_hp_v,
@@ -462,7 +538,7 @@ async def open_catalog_picker_dialog(
                             base_immunities=base_imm_v,
                             base_body_md=preset.body_md,
                             selected_traits=chosen_traits,
-                            as_minion=as_minion,
+                            scaling_mode=s_mode,
                             minion_ac=int(m_ac) if m_ac is not None else None,
                             minion_hp=int(m_hp) if m_hp is not None else None,
                         )
@@ -550,6 +626,12 @@ async def open_catalog_picker_dialog(
                     if book_sel.value not in new_books:
                         book_sel.value = "__all__"
                     book_sel.update()
+                if templates_sel is not None:
+                    tpl_src = str(tpl_source_sel.value or "__default__") if tpl_source_sel is not None else "__default__"
+                    new_tpls = _template_options_for_filter(tpl_src, chosen_styles, list(templates_sel.value or []))
+                    templates_sel.options = new_tpls
+                    templates_sel.set_visibility(bool(new_tpls))
+                    templates_sel.update()
                 _apply_source_filter()
 
             systems_sel.on_value_change(_on_systems_change)
@@ -559,11 +641,26 @@ async def open_catalog_picker_dialog(
             book_sel.on_value_change(_apply_source_filter)
         if tier_filter is not None:
             tier_filter.on_value_change(_apply_source_filter)
+        if tpl_source_sel is not None and templates_sel is not None:
+            def _on_tpl_source_change(_=None):
+                cur_sys_vals = list(systems_sel.value or []) if systems_sel is not None else [style.value]
+                cur_styles = [SheetStyle(v) for v in cur_sys_vals if v in {s.value for s in compat_styles}] or [style]
+                new_tpls = _template_options_for_filter(
+                    str(tpl_source_sel.value or "__default__"),
+                    cur_styles,
+                    list(templates_sel.value or []),
+                )
+                templates_sel.options = new_tpls
+                templates_sel.set_visibility(bool(new_tpls))
+                templates_sel.update()
+
+            tpl_source_sel.on_value_change(_on_tpl_source_change)
+
         sel.on_value_change(_sync_preview)
-        if um5_minion_cb is not None:
-            um5_minion_cb.on_value_change(_sync_preview)
-        if um5_traits_sel is not None:
-            um5_traits_sel.on_value_change(_sync_preview)
+        if scaling_sel is not None:
+            scaling_sel.on_value_change(_sync_preview)
+        if templates_sel is not None:
+            templates_sel.on_value_change(_sync_preview)
         _sync_preview()
 
         def _parse_tri(raw: str) -> list[int]:

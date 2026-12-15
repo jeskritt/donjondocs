@@ -22,8 +22,10 @@ from app.services.global_items_service import (
     list_weapons,
 )
 from app.services.stat_block_library import (
+    apply_monster_templates_and_scaling,
     apply_um5_traits_and_minion,
     list_ally_presets,
+    list_monster_templates,
     list_um5_adversary_traits,
 )
 from app.user_context import UserContext
@@ -363,3 +365,65 @@ async def test_um5_xenobestiary_adversary_traits_and_minion_helpers(db_session, 
     assert boosted["name"] == "Ape Commando"
     assert boosted["hp_max"] == 60  # 44 + (8 * 2)
     assert boosted["cr"] == "1"  # 1/2 -> 1 (+1 CR)
+
+
+async def test_srd_51_52_full_monsters_templates_and_tristate_minion_scaling(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
+    owner = UserContext.from_user(test_user)
+
+    # 1. Full SRD 5.1 bestiary (monsters + beasts + NPCs) with zero template leakage
+    dnd51_presets = await list_ally_presets(db_session, SheetStyle.DND5E, owner)
+    assert len(dnd51_presets) >= 315
+    assert all(p.ally_type != "Trait" for p in dnd51_presets)
+    vet51 = next(p for p in dnd51_presets if p.name == "Veteran")
+    vet51_p = parse_combat_stats(vet51.body_md, SheetStyle.DND5E)
+    assert vet51_p["ac"] == 17 and vet51_p["hp_max"] == 58 and vet51_p["cr"] == "3"
+
+    # 2. Full SRD 5.2 bestiary (234 Monsters A-Z + 92 Animals) including negative Initiative parsing
+    dnd52_presets = await list_ally_presets(db_session, SheetStyle.DND5E_2024, owner)
+    assert len(dnd52_presets) >= 325
+    assert any(p.name == "Ogre Zombie" for p in dnd52_presets)
+    z52 = next(p for p in dnd52_presets if p.name == "Zombie")
+    z52_p = parse_combat_stats(z52.body_md, SheetStyle.DND5E_2024)
+    assert z52_p["ac"] == 8 and z52_p["hp_max"] == 15 and z52_p["init_mod"] == -2
+    assert "### Actions" in z52.body_md and "Slam" in z52.body_md
+
+    # 3. SRD 5.1 Half-Dragon templates
+    srd_tpls = await list_monster_templates(db_session, [SheetStyle.DND5E], owner_id=test_user.id)
+    assert len(srd_tpls) == 5
+    red_hd = next(t for t in srd_tpls if "Red" in t["name"])
+    assert red_hd["resistances"] == "fire"
+
+    # 4. Apply Half-Dragon template + 1-HP Minion scaling
+    applied_1hp = apply_monster_templates_and_scaling(
+        base_name=vet51.name,
+        base_ac=vet51_p["ac"],
+        base_hp=vet51_p["hp_max"],
+        base_cr=vet51_p["cr"],
+        base_resistances="",
+        base_immunities="",
+        base_body_md=vet51.body_md,
+        selected_traits=[red_hd],
+        scaling_mode="minion_1hp",
+    )
+    assert applied_1hp["name"] == "Half-Dragon Veteran (Minion)"
+    assert applied_1hp["ac"] == 17
+    assert applied_1hp["hp_max"] == 1
+    assert applied_1hp["resistances"] == "fire"
+    assert "Minion (1-HP Mode)." in applied_1hp["body_md"]
+    assert "### Applied Traits / Templates" in applied_1hp["body_md"]
+
+    # 5. Apply UM5 Minion scaling to a D&D monster (for GMs who want less squishy minions)
+    applied_um5 = apply_monster_templates_and_scaling(
+        base_name=vet51.name,
+        base_ac=vet51_p["ac"],
+        base_hp=vet51_p["hp_max"],
+        base_cr=vet51_p["cr"],
+        base_resistances="",
+        base_immunities="",
+        base_body_md=vet51.body_md,
+        scaling_mode="minion_um5",
+    )
+    assert applied_um5["ac"] == 16  # 17 - 1
+    assert applied_um5["hp_max"] == 14  # 58 // 4
+    assert applied_um5["name"] == "Veteran (Minion)"

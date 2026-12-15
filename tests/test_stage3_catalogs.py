@@ -34,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 106
-    assert report1["inserted"] > 9000
+    assert report1["files"] == 109
+    assert report1["inserted"] > 9500
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -73,8 +73,10 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert extract_item_stat_block(airship)["ally_type"] == "Vehicle"
     warhorse = next(i for i in dnd24_items if i.name == "Warhorse")
     assert extract_item_stat_block(warhorse)["ally_type"] == "Mount"
-    assert len(dnd24_presets) >= 92
+    assert len(dnd24_presets) >= 325
     assert any(p.name == "Allosaurus" for p in dnd24_presets)
+    assert any(p.name == "Aboleth" for p in dnd24_presets)
+    assert any(p.name == "Ancient Red Dragon" for p in dnd24_presets)
     assert any(p.name == "Owl" for p in dnd24_presets)
 
     # --- D&D 5e 2014 (SRD 5.1) ---
@@ -85,6 +87,9 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert len(dnd_spells) == 319
     assert len(dnd_items) >= 170
     assert any(a.name == "Plate" and a.base_ac == 18 and a.dex_cap == 0 for a in dnd_armor)
+    assert len(dnd_presets) >= 315
+    assert any(p.name == "Aboleth" for p in dnd_presets)
+    assert any(p.name == "Veteran" for p in dnd_presets)
     assert any(p.name == "Mastiff" for p in dnd_presets)
     assert any(p.name == "Owl" for p in dnd_presets)
 
@@ -281,7 +286,7 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert SheetStyle.DND5E.value in sources
     dnd24_row = next(r for r in stats if r["source"] == SheetStyle.DND5E_2024.value)
     assert dnd24_row["spells"] == 339
-    assert dnd24_row["abilities"] == 92
+    assert dnd24_row["abilities"] == 326  # 92 Animals + 234 Monsters A-Z
     a5e_row = next(r for r in stats if r["source"] == SheetStyle.A5E.value)
     assert a5e_row["maneuvers"] >= 440
     assert a5e_row["spells"] >= 550

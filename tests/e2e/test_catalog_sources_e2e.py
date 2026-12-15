@@ -100,12 +100,11 @@ def test_um5_combat_picker_traits_and_minion(
     picker_input.fill("Basic Combatant")
     page.get_by_role("option", name=re.compile(r"UM5 Xenobestiary.*Basic Combatant")).first.click()
 
-    # Listed minion stats appear in checkbox label
-    minion_cb = page.get_by_role("checkbox", name=re.compile(r"Minion \(listed: AC 14, HP 5\)"))
-    expect(minion_cb).to_be_visible()
-    minion_cb.click()
+    # Listed minion stats appear in the Minion / Scaling selector
+    page.get_by_label("Minion / Scaling").click()
+    page.get_by_role("option", name=re.compile(r"UM5 Minion \(listed: AC 14, HP 5\)")).click()
 
-    traits_input = page.get_by_label("Attach UM5 Traits / Templates (optional)")
+    traits_input = page.get_by_label("Attach Templates / Traits (optional)")
     traits_input.click()
     traits_input.fill("Juggernaut")
     page.get_by_role("option", name=re.compile(r"Adversary Trait.*Juggernaut")).first.click()
@@ -118,5 +117,65 @@ def test_um5_combat_picker_traits_and_minion(
 
     page.get_by_role("button", name="Add to Encounter").click()
     expect(page.get_by_text("Juggernaut Basic Combatant (Minion)").first).to_be_visible()
+
+    assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+
+
+def test_dnd2024_combat_picker_1hp_minion_and_half_dragon_template(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    # 1. Create a D&D 5e (2024) encounter
+    page.goto(f"{base}/combat")
+    page.get_by_role("button", name="New Encounter").first.click()
+    expect(page.get_by_text("New Combat Encounter")).to_be_visible()
+
+    page.get_by_label("Encounter Name").fill("Redscale Citadel Gate")
+    page.get_by_label("Rule System").click()
+    page.get_by_role("option", name="Dungeons & Dragons 5e (2024)").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/combat/[0-9a-f-]+"))
+    expect(page.get_by_text("Redscale Citadel Gate")).to_be_visible()
+
+    # 2. Pick Warrior Veteran (SRD 5.2), apply 1-HP Minion + Half-Dragon (Brass, Gold, or Red) template
+    page.get_by_role("button", name="Add from Catalog / Stat Blocks").click()
+    expect(page.get_by_text("Add from Creature Catalog & System Stat Blocks")).to_be_visible()
+
+    picker_input = page.get_by_label("Choose creature / stat block")
+    picker_input.click()
+    picker_input.fill("Warrior Veteran")
+    page.get_by_role("option", name=re.compile(r"SRD 5\.2.*Warrior Veteran")).first.click()
+
+    page.get_by_label("Minion / Scaling").click()
+    page.get_by_role("option", name=re.compile(r"1-HP Minion")).click()
+
+    traits_input = page.get_by_label("Attach Templates / Traits (optional)")
+    traits_input.click()
+    traits_input.fill("Red")
+    page.get_by_role("option", name=re.compile(r"SRD 5\.1 Template.*Red")).first.click()
+    page.keyboard.press("Escape")
+
+    # Also switch Template Source to UM5 to prove cross-system template mixing on a D&D monster!
+    page.get_by_label("Template Source").click()
+    page.get_by_role("option", name=re.compile(r"UM5 \(129\)")).click()
+    traits_input.click()
+    traits_input.fill("Juggernaut")
+    page.get_by_role("option", name=re.compile(r"Adversary Trait.*Juggernaut")).first.click()
+    page.keyboard.press("Escape")
+
+    expect(page.get_by_label("Display Name")).to_have_value("Half-Dragon Warrior Veteran (Minion)")
+    expect(page.get_by_label("AC", exact=True)).to_have_value("19")
+    expect(page.get_by_label("HP", exact=True)).to_have_value("1")
+    expect(page.get_by_label("Resistances")).to_have_value("fire")
+
+    page.get_by_role("button", name="Add to Encounter").click()
+    expect(page.get_by_text("Half-Dragon Warrior Veteran (Minion)").first).to_be_visible()
 
     assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
