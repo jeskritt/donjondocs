@@ -212,6 +212,7 @@ def test_a5e_combat_picker_elite_scaling_and_skeleton_template(
     picker_input.click()
     picker_input.fill("Owlbear")
     page.get_by_role("option", name=re.compile(r"A5e MM\] Owlbear$")).first.click()
+    expect(page.get_by_label("Display Name")).to_have_value("Owlbear")
 
     base_hp = int(page.get_by_label("HP", exact=True).input_value())
     assert base_hp > 20
