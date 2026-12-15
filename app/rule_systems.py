@@ -209,3 +209,66 @@ def system_spec_for(style: SheetStyle) -> SystemSpec:
 def system_family_for(style: SheetStyle) -> SystemFamily:
     """Return the mechanical system family for a given `SheetStyle`."""
     return SYSTEM_SPECS[style].family
+
+
+# 5e-derived systems that share compatible AC/HP/CR/Spell/Equipment mechanics
+# and can cross-browse each other's seeded catalogs in pickers.
+FIVE_E_CATALOG_STYLES: tuple[SheetStyle, ...] = (
+    SheetStyle.DND5E_2024,
+    SheetStyle.DND5E,
+    SheetStyle.A5E,
+    SheetStyle.VOIDRUNNER,
+    SheetStyle.UM5,
+    SheetStyle.GENEFUNK,
+    SheetStyle.CARBON,
+)
+
+# Systems that share Level Up: A5e's Exertion & Combat Maneuver framework.
+A5E_MANEUVER_STYLES: tuple[SheetStyle, ...] = (
+    SheetStyle.A5E,
+    SheetStyle.VOIDRUNNER,
+)
+
+SYSTEM_SHORT_LABELS: dict[SheetStyle, str] = {
+    SheetStyle.DND5E_2024: "5e '24",
+    SheetStyle.DND5E: "5e '14",
+    SheetStyle.A5E: "A5e",
+    SheetStyle.VOIDRUNNER: "Voidrunner",
+    SheetStyle.UM5: "UM5",
+    SheetStyle.GENEFUNK: "GeneFunk",
+    SheetStyle.CARBON: "Carbon 2185",
+    SheetStyle.SHADOWDARK: "Shadowdark",
+    SheetStyle.SHADOWRUN_ANARCHY_2: "SRA2",
+    SheetStyle.DRAW_STEEL: "Draw Steel",
+    SheetStyle.DAGGERHEART: "Daggerheart",
+}
+
+
+def short_label_for_style(style_or_str: SheetStyle | str | None) -> str:
+    """Return a concise UI badge/label for a rule system."""
+    if isinstance(style_or_str, SheetStyle):
+        return SYSTEM_SHORT_LABELS.get(style_or_str, style_or_str.value)
+    raw = str(style_or_str or "").strip()
+    for st, lbl in SYSTEM_SHORT_LABELS.items():
+        if st.value == raw:
+            return lbl
+    return raw
+
+
+def compatible_catalog_styles(
+    style: SheetStyle,
+    kind: str = "general",
+) -> tuple[SheetStyle, ...]:
+    """Return compatible rule systems for cross-system catalog browsing, with `style` first.
+
+    - `combat_maneuvers`: A5e and Voidrunner cross-share maneuvers.
+    - All other kinds for 5e-family systems: all 7 5e-compatible systems.
+    - Non-5e systems (Shadowdark, SRA2, Draw Steel, Daggerheart): single-system only.
+    """
+    if kind == "combat_maneuvers":
+        if style in A5E_MANEUVER_STYLES:
+            return (style, *(s for s in A5E_MANEUVER_STYLES if s != style))
+        return (style,)
+    if style in FIVE_E_CATALOG_STYLES:
+        return (style, *(s for s in FIVE_E_CATALOG_STYLES if s != style))
+    return (style,)

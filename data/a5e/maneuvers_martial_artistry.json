@@ -1,0 +1,1113 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "combat_maneuvers",
+  "items": [
+    {
+      "name": "Overwatch",
+      "tier": "1",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "Keeping a watchful eye on an area with a shot prepared while waiting for your target is second nature to you. Choose a 10ft Square. You threaten those spaces with ranged attacks until the end of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Shadow Shot Stance",
+      "tier": "1",
+      "tradition": "Duskwood Sniper",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Through camouflage, positioning, and cover, you make yourself very difficult to spot with little effort. When you make ranged attacks while hidden, you do not automatically reveal yourself, forcing enemies to continue making Perception checks against your passive Stealth to locate you. Your speed becomes 10ft while you maintain this stance.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Sniper Shot",
+      "tier": "1",
+      "tradition": "Duskwood Sniper",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Patience pays off, and with careful calculations and an enemy foolish enough to stand still, you can strike with marvelous accuracy at incredible range. You may make a ranged attack, and any extra attacks you have with the attack action action. If you and your target have not moved since the start of your last turn, ignore disadvantage for attacking within your weapon’s long range until the end of your current turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Thread the Needle",
+      "tier": "1",
+      "tradition": "Duskwood Sniper",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Carefully timing your shots, you can aim for a tiny flaw in cover in order to strike your target as though it were not there. Your next ranged attack against a target with half or three quarters cover is made without the benefit of cover.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Pinning Shot",
+      "tier": "2",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Whether you pin your target by driving a bolt through their body or their clothing to bind them to a wall, your accuracy is frightening. Make a ranged attack against a target within your weapon’s range and force a Dexterity save if your attack deals damage. On a failure, your target becomes id=restrained until the start of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Quickshot Stance",
+      "tier": "2",
+      "tradition": "Duskwood Sniper",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Repositioning while under attack is an important skill for most, but for one who favors long range killing it becomes much more important. If you take the attack action with a ranged weapon against a target within 30ft, you may use your bonus action to make an additional ranged attack with disadvantage. You cannot use combat maneuvers on this bonus action attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Split the Arrow",
+      "tier": "2",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "R",
+      "description": "With uncanny speed and accuracy, you fire a second shot after a successful strike, targeting the same wound you’ve just inflicted. After landing a hit with a ranged weapon, you can use your reaction to fire another shot. This follow-up attack deals piercing damage equal to your Dexterity modifier plus Proficiency bonus.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Blinding Shot",
+      "tier": "3",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "A",
+      "description": "In some situations disrupting your target is a more reasonable expectation than killing them with one shot. Make a ranged weapon attack against a target within range to deal weapon damage and force a Constitution saving throw. On a failed save, your target is id=blinded for up to 1 minute or until an action is spent to clear the blood from their eyes. On a critical hit your target loses an eye permanently, regardless of the result of the saving throw.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Fade to Darkness",
+      "tier": "3",
+      "tradition": "Duskwood Sniper",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Carefully timing your shots to spend as little time as possible exposed from cover, you make it almost impossible to locate the source of fire. You must take this bonus action from cover before making any attacks on your turn. When you do so, you impose disadvantage on skill checks made to locate you until the start of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Silencing Shot",
+      "tier": "3",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "R",
+      "description": "Spellcasting is one of the most dangerous forms of combat one can employ against you, and you are prepared to punish it harshly. As a reaction to a creature casting a spell within your normal weapon range, you may make a ranged attack. If your attack hits, your target takes piercing damage equal to your Dexterity modifier plus Proficiency bonus and must make a concentration check against your combat maneuver DC. On a failed check, the spell is lost and their action is wasted.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Driving Shot",
+      "tier": "4",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "R",
+      "description": "Your accuracy and your knowledge of a creature’s center of gravity afford you an incredible ability to use ranged attacks to push enemies away by striking them just so. When you hit with a ranged attack against a target within your normal range, you can force them to make a Dexterity saving throw as a reaction. On a failed save, a medium or smaller target is pushed up to 15ft away from you. Large and larger targets are only moved 5ft.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Headshot",
+      "tier": "4",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Striking the brain of a creature can be a lethal shot, but in some cases it disorients, disables, or redirects an enemy to lash out at anyone within range. Make a ranged weapon attack which deals damage as normal. On a hit, your target must make an Intelligence save or become id=confused for up to 1 minute. Your target may make additional saving throws at the end of each of their turns to end this effect.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Vital Shot",
+      "tier": "4",
+      "tradition": "Duskwood Sniper",
+      "exertion": "4",
+      "activation": "A",
+      "description": "With intense focus and careful aim, you seek to inflict the maximum harm with minimal shots fired. Make a single ranged weapon attack as part of this action to strike a target within your weapon’s range. On a successful hit you deal double damage as if you had landed a critical hit. If you have three attacks from extra attack you instead deal triple damage. On a critical hit, all damage values are doubled.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Called Shot",
+      "tier": "5",
+      "tradition": "Duskwood Sniper",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With practice, incredible shots can be made with apparent ease. When you activate this maneuver, you take the Attack action and make a ranged weapon attack, as well as any additional attacks granted by Extra Attack. When making that first ranged attack, roll 2d20. 3d20 if you have advantage or disadvantage. If both dice, or at least two dice, would result in a hit on your target you instead land a critical hit.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Dispatch",
+      "tier": "5",
+      "tradition": "Duskwood Sniper",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Your skill and precision allow you to quickly and efficiently eliminate targets that are not a significant threat to you. Make a ranged attack as part of this action and deal damage normally. If your target’s CR is less than or equal to one half your level, rounded down, your target must make a Constitution saving throw or be immediately reduced to 0 HP.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Elemental Hammer",
+      "tier": "1",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "**Prerequisite:** Earth or Fire\n\nDrawing forth the power of your chosen element, you change your unarmed strike damage to match your chosen element. Fire for Fire, Thunder for Earth.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Fluid Motion",
+      "tier": "1",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "**Prerequisite:** Water or Air\n\nDrawing forth the power of your chosen element, you extend the reach of your unarmed strikes by 5ft. You do not have disadvantage while striking an enemy within 5ft of you when you use this stance.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Four Nations Defense",
+      "tier": "1",
+      "tradition": "Four Kingdoms",
+      "exertion": "2",
+      "activation": "R",
+      "description": "You may call on your element to gain one of the following benefits as a reaction to any situation these benefits would apply to:\n\n-\n\n**Water:** Gain an expertise die on a Dexterity saving throw against a combat maneuver.\n-\n\n**Earth:** Reroll a failed save to avoid being knocked Prone or reduce forced movement by 5ft.\n-\n\n**Fire:** When subject to overrun or press the attack, you may make a melee weapon attack in response.\n-\n\n**Air**: Reroll a failed saving throw or skill check to avoid or escape being Grappled or Restrained.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Four Nations Leap",
+      "tier": "1",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "A",
+      "description": "The four nations provide the following benefits when you expend 1 exertion while dashing:\n\n-\n\n**Water/Earth:** Your movement does not provoke opportunity attacks until the end of your next turn.\n-\n\n**Fire/Air:** You gain a +10ft movement speed bonus during this dash action and a 10ft increase to your jump height and distance until the end of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Elemental Defense",
+      "tier": "2",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "R",
+      "description": "**Prerequisite:** Water or Fire\n\nWhen you are attacked in melee, you may spend your reaction to reduce any damage taken by 1d10 + Wisdom modifier. The attacker takes Basic Melee damage of a type determined by your chosen element.\n\n-\n\n**Water:** Cold\n-\n\n**Fire:** Fire",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Steady Feet, Steady Mind",
+      "tier": "2",
+      "tradition": "Four Kingdoms",
+      "exertion": "2",
+      "activation": "R",
+      "description": "**Prerequisite:** Earth or Air\n\nWhen you would have your movement speed reduced by a failed saving throw, you may reroll the save as a reaction. You must take the results of this reroll, but your movement speed is not reduced even on a failed save.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "The Way is Blocked",
+      "tier": "2",
+      "tradition": "Four Kingdoms",
+      "exertion": "2",
+      "activation": "R",
+      "description": "When you enter any stance, you may call upon your elemental mastery to make the area within your reach difficult terrain. You use this reaction when you begin a stance, and the benefit continues until that stance ends.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Clear Space",
+      "tier": "3",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Prerequisite:** Water or Earth\n\nWhen you take the attack action, you can forgo one of your attacks to instead force a number of creatures equal to your proficiency bonus within 5ft of you to make a Strength or Dexterity save or take basic melee damage and be pushed back 15ft. On a successful save, they take no damage and are pushed 5ft.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Expel Weapon",
+      "tier": "3",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Prerequisite:** Fire or Air\n\nWhen you take the attack action, you can forgo one of your attacks to instead force a creature to make a Constitution or Intelligence save or have whatever they are holding drop from their hands and land up to 15ft away. If you have a free hand, you may catch the item as part of this action.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Four Nations Harmony",
+      "tier": "3",
+      "tradition": "Four Kingdoms",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "Channeling the elements you know into a powerful hybrid stance, you gain the following benefits based on your chosen element:\n\n-\n\n**Water:** Your unarmed strike gains an additional 10ft of reach. You do not have disadvantage when striking targets within 5ft.\n-\n\n**Earth:** Any creature that fails a Strength or Dexterity save against your combat maneuvers or focus features is also knocked Prone so long as you are using your unarmed strikes.\n-\n\n**Fire:** Your critical hit range increases by 1. If you already benefit from an increased critical range, it may not exceed 17-20 using this feature.\n-\n\n**Air:** You do not provoke opportunity attacks when you dash, and you gain a +10ft movement speed and jump distance increase on high or long jumps.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Elemental Impact",
+      "tier": "4",
+      "tradition": "Four Kingdoms",
+      "exertion": "2",
+      "activation": "A",
+      "description": "As an action, you may select a point within 60ft. All creatures within 10ft of that point must make a Dexterity saving throw to avoid taking damage equal to your unarmed strike. The type of damage is determined by your chosen element.\n\n-\n\n**Water:** Cold\n-\n\n**Earth:** Thunder\n-\n\n**Fire:** Fire\n-\n\n**Air:** Thunder",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Unbound Elements",
+      "tier": "4",
+      "tradition": "Four Kingdoms",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "You call upon the elements to avoid being trapped and to move freely. You gain the following benefits based on your chosen element:\n\n-\n\n**Water:** You are unaffected by difficult terrain and can move through hostile creatures’ spaces freely. Your movement does not provoke opportunity attacks.\n-\n\n**Earth:** Gain a Burrow speed equal to your movement speed. You also gain Blindsense of 10ft.\n-\n\n**Fire:** You may teleport a distance equal to your movement speed; this replaces your movement on your turn.\n-\n\n**Air:** You gain a Fly speed equal to your movement speed. If you end your turn hovering, you gain 1 level of fatigue.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Inescapable Judgement",
+      "tier": "5",
+      "tradition": "Four Kingdoms",
+      "exertion": "3",
+      "activation": "A",
+      "description": "**Prerequisite:** Water or Air\n\nAs an action, choose a creature within 60ft and siphon the air from their lungs or surround their head in a ball of water. That creature must make a Constitution saving throw or begin to suffocate. On a successful save, the target instead takes 4d8 + Wisdom modifier bludgeoning damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Step of Lava",
+      "tier": "5",
+      "tradition": "Four Kingdoms",
+      "exertion": "1",
+      "activation": "R",
+      "description": "**Prerequisite:** Earth or Fire\n\nAs a reaction to creating difficult terrain from any source, you are able to call upon deep power and burn your enemies as they traverse it. Any creature that starts its turn or enters a square of difficult terrain that you create on this turn takes Basic Melee damage as fire damage. This effect persists as long as the difficult terrain does, or for 1 minute.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Brand of the Sightless Eye Stance",
+      "tier": "1",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "With a subtle invocation of magic, you mark a target with a minor magic. Either as a reaction to striking a creature with a weapon on your turn or as a bonus action on your turn, you place your brand on an enemy creature. You gain advantage on insight and perception checks and know where the creature is so long as it is within 15ft, even if it is invisible.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Castigate",
+      "tier": "1",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "With a menacing glare, you invoke your foe’s misdeeds and chastise them for their wickedness. Make an intimidation check against your target’s combat maneuver DC. On a success, your target has disadvantage on making attack rolls against targets other than you until the end of your next turn. You may repeat this bonus action against the same target without expending exertion in the following round.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Judgment of Flame",
+      "tier": "1",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "A",
+      "description": "With a whispered prayer, your weapon glows red hot. Make an attack with a melee weapon. On a successful attack you deal Basic Melee damage, and your target takes ongoing fire damage equal to your proficiency modifier for a number of turns equal to your Wisdom or Charisma modifier, whichever is higher. Any creature can spend an action to end the ongoing damage early so long as they are within melee range of the burning target.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Zealous Strike",
+      "tier": "1",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "R",
+      "description": "With blazing eyes and eager movements, you seek to strike down your target before they’ve a chance to respond. As a reaction to taking the attack action on your turn, you may make a single melee weapon or unarmed attack. This attack does not apply your ability modifier to the damage roll, but can be used for other combat maneuvers, including basic maneuvers such as grappling your target.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Judgment of the Grave",
+      "tier": "2",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "After taking the attack action on your turn, you may strike the fear of eternity into the undead. As a bonus action, you brandish a holy sign, whether a symbol, tattoo, or gesture of divinity. Undead within 15ft must immediately make a Charisma save or become id=frightened for up to 1 minute. At the end of each of their turns, they may make an additional Charisma save to attempt to end the frightened condition.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Lamentations",
+      "tier": "2",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Calling out a lament to the dead, you work to set them to rest with invocations of the afterlife and lamentations of the loss they left in the world. As an action on your turn, you begin chanting a lamentation which continues until the end of your next turn. Any undead creature within 30ft of you as you chant must make a Charisma save or be id=confused until the end of your next turn.\n\nUndead with an Intelligence score of 12 or higher may attempt to make a Charisma save at the start of their turn to break free from the lamentations.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Strike Fear",
+      "tier": "2",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "A",
+      "description": "When you use this maneuver you make a melee weapon attack, along with any additional attacks afforded by Extra Attack. The first creature you hit this turn becomes id=rattled until the start of your next turn, unless they are immune to fear effects.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Strike the Spirit",
+      "tier": "2",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "As a bonus action, you may call forth a condemnation of possessor spirits in an attempt to exorcise them. So long as you remain in this stance, you deal additional damage to fiends and undead with the incorporeal trait equal to your Charisma modifier. In addition, if such a spirit is possessing another creature, your attacks on that entity instead strike the possessor spirit and do not harm the possessed creature.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Excoriate",
+      "tier": "3",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "With a baleful glare and a violent rebuke, you burn those whose offenses are great. Make an Intimidation check against your target’s combat maneuver DC. On a success, you deal 1d4 ongoing fire damage for up to 1 minute or until the target spends an action to repent.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Judgment of Light",
+      "tier": "3",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a whispered prayer, your weapon glows silver-gold. Make an attack with a melee weapon. On a successful attack, your weapon’s damage type becomes radiant and your target takes ongoing radiant damage equal to your proficiency modifier for a number of turns equal to your Wisdom or Charisma modifier, whichever is higher. This ongoing damage cannot be stopped by external means. If your target is possessed, this attack only deals damage to the possessor.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Strike of Silver",
+      "tier": "3",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "3",
+      "activation": "R",
+      "description": "With a swift prayer and a violent gesture, your weapon sings through the air with a threatening song. After landing a successful attack, you may use this reaction to impose a level of strife on your target for 1 minute. On a critical success, you may instead impose two levels of strife.\n\nYou may only inflict two levels of strife on a target, total, with this maneuver at any given time.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Baneful Strike",
+      "tier": "4",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "R",
+      "description": "After a failed assault, you pour all of your fervor into a single terrible strike. As a reaction to missing a fey, fiend, or undead with a melee weapon attack, take an additional attack with expertise. On a successful hit, you deal 3d6 additional damage and all of the attack’s damage is radiant damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Exorcism",
+      "tier": "4",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "A (Stance)",
+      "description": "As an action, you begin reciting a prayer or mantra that binds and burns nearby otherplanar entities. Choose a fey, fiend, or undead within 15ft, including any that are possessing a creature. That target must make a Charisma saving throw or be stunned until you end this effect. At the end of each of the creature’s turns, they may attempt a saving throw to end the effect early. If you or an ally deal damage to the target, the effect ends immediately unless you sprinkle holy water or press cold iron to the target’s flesh in order to deal the damage. You must spend your action each round reciting the prayer or mantra to maintain this effect which can last for up to 1 minute. If you successfully maintain the effect for the full minute, your target is exorcised from your current plane to the nearest appropriate plane.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Sacramental Blade",
+      "tier": "4",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "1",
+      "activation": "A",
+      "description": "As part of the attack action, you deal basic melee damage to yourself as you perform a sacrament on your weapon. So infused, your weapon attacks this round gain advantage against fey, fiends, and undead until the start of your next turn and deal radiant damage instead of the weapon’s normal damage type. In addition, if any fey, fiend, or undead deals damage to you with a melee attack before the start of your next turn, you may counterattack with your sacramental weapon as a reaction.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Final Judgement",
+      "tier": "5",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a final, decisive, strike, justice is fulfilled. As an action, you make a melee weapon attack against a target who must be bloodied. If they are under the effects of one of your brands or judgements, this attack roll is made with advantage. Your damage this attack is Radiant and your target must succeed at a Charisma saving throw or take an additional 10d6 radiant damage. On a successful save, the target takes half damage. A creature cannot be targeted by this maneuver again for 24 hours.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Slayer",
+      "tier": "5",
+      "tradition": "Inquisitor's Brand",
+      "exertion": "2",
+      "activation": "A",
+      "description": "As an action, you bring forth a devastating strike against your foes. As an action, you make a single attack against a Fey, Fiend, or Undead. On a successful hit, you deal normal weapon damage plus an additional 6d10 radiant damage. If your target makes a successful Charisma saving throw they take only half of the radiant damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Bodyguard Stance",
+      "tier": "1",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Instead of half cover, you provide three-quarters cover to allies within 5 feet of you.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Selfless Shove",
+      "tier": "1",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "R",
+      "description": "As a reaction to an ally within 5 feet of you and no more than one size larger than you being forced to make a saving throw against a harmful effect that targets an area, you may enter your ally’s space and shove them in any direction away from you a number of feet equal to 10 + 5 for every point of exertion spent on this maneuver, potentially removing them from the area of effect but subjecting you to it. This movement does not provoke opportunity attacks.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Stay Close",
+      "tier": "1",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Choose an ally within 5 feet of you when you activate this maneuver. Until the end of your turn, your ally can use their reaction to move up to their speed. They do not need to spend all of their movement at once, but they lose this benefit if they are ever more than 5 feet from you. Their movement may be simultaneous with yours.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Take the Hit",
+      "tier": "1",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "R",
+      "description": "In reaction to a creature within 5 feet of you being hit by an attack, you may use your reaction to swap places with them, becoming the target of the attack instead. This movement does not provoke opportunity attacks.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Bond Breaker",
+      "tier": "2",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "A",
+      "description": "When you activate this maneuver, you take the attack action as well as any attacks granted by Extra attack. At least one attack must be used to attempt to free another creature from the grappled or restrained condition. Creatures grappling or restraining your allies have disadvantage on saving throws made to maintain those conditions, and you have advantage on attacks against objects that are grappling or restraining your allies such as chains or manacles.\n\nIn addition, until the end of your turn, your speed is not reduced on account of dragging or carrying the creature.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Catch Ally",
+      "tier": "2",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "R",
+      "description": "When an ally you can see that is no more than one size larger than you falls, you may use your reaction to move up to your speed provided you end your movement within 5 feet of the path of your ally’s fall. Make a Strength saving throw against the DC of whatever effect caused your ally to fall. (Alternatively, make a DC 10 Strength saving throw if there is no clear DC). On a success, you grapple your ally and negate any falling damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Look Out!",
+      "tier": "2",
+      "tradition": "Selfless Sentinel",
+      "exertion": "2",
+      "activation": "R",
+      "description": "As a reaction to one of your allies within 30 feet of you being targeted by an attack or forced to make a saving throw against a harmful effect you can see, you may grant your ally the ability to immediately use their reaction to take the Dodge action.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "On Duty",
+      "tier": "2",
+      "tradition": "Selfless Sentinel",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "If you begin your turn charmed, frightened, rattled, or stunned, you may use your bonus action to end the condition. You can use this bonus action even if you are incapacitated.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Evacuate",
+      "tier": "3",
+      "tradition": "Selfless Sentinel",
+      "exertion": "2",
+      "activation": "A",
+      "description": "When you activate this maneuver, choose a number of non-hostile creatures other than yourself within 30 feet of you that you can see equal to your proficiency bonus. Each of those creatures may choose to immediately use their reaction to move up to their speed without provoking opportunity attacks. If they do so, they must use their entire movement attempting to move to safety. What is considered “safety” is subject to Narrator discretion, but typically, this means moving as far from obvious sources of danger as possible.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Not Another Step",
+      "tier": "3",
+      "tradition": "Selfless Sentinel",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "When you activate this maneuver, select an ally you can see within 30 feet of you. For 1 minute, hostile creatures must succeed on a Charisma saving throw the first time each round they try to move within 15 feet of your ally. On a failure, they are unable to move closer to your ally until the start of your next turn, but on a success, they become immune to this ability for 24 hours. This effect ends early if you are incapacitated.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Always Watching",
+      "tier": "4",
+      "tradition": "Selfless Sentinel",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "As a bonus action, you gain blindsight and tremorsense to a range of 30 feet until the end of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Patient Stance",
+      "tier": "4",
+      "tradition": "Selfless Sentinel",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "If you do not move on your turn, you gain an additional reaction. You must use this reaction before the start of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Prevent Passage",
+      "tier": "4",
+      "tradition": "Selfless Sentinel",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "Until the end of your next turn, you have advantage on saving throws to resist falling prone or being moved against your will, and other creatures have disadvantage on saving throws made to move through your space.\n\nIn addition, until the start of your next turn, your reach extends by 10 feet for the purposes of enemy creatures triggering opportunity attacks, and creatures provoke attacks of opportunity when they enter your threatened area. If you make an opportunity attack against a creature beyond your weapon’s normal reach, you may move up to 10 feet as part of your reaction to bring the creature within your weapon’s range. On a hit, the creature’s movement speed is reduced to 0.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Go Through Me",
+      "tier": "5",
+      "tradition": "Selfless Sentinel",
+      "exertion": "3",
+      "activation": "A",
+      "description": "When you activate this maneuver, choose an ally within 10 feet of you. For 1 minute, that ally cannot be targeted by attacks or harmful spells unless you are incapacitated, although they are not protected from area effects. This effect ends early if you use this maneuver on another creature or move more than 60 feet away from your chosen ally.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Make them Pay",
+      "tier": "5",
+      "tradition": "Selfless Sentinel",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "If an ally you can see has been reduced to 0 hit points by an enemy creature since the end of your last turn, you may use your bonus action to grant yourself advantage on all of your weapon attacks until the end of your next turn, and any of your weapon attacks that hit during that time are critical hits.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Dragon’s Hide Stance",
+      "tier": "1",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "As a bonus action, you take on the dragon’s hide stance, shifting your body into your opponents in such a way that you gain resistance to all damage taken while grappling. So long as you are actively grappling another creature, they take half of all damage dealt to you. This includes damage they do to you.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Haul",
+      "tier": "1",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You are able take advantage of a grappled creature’s body posture and struggle to carry you forward. While grappling, you may dash as a bonus action.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Improved Grab",
+      "tier": "1",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "R",
+      "description": "When you take the attack action and land a melee attack while you have at least one hand free, you may immediately spend your reaction to force your target to make a Strength or Dexterity saving throw to avoid being id=grappled.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Suplex",
+      "tier": "1",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "R",
+      "description": "As part of the attack action while you have a character grappled, you may attempt to suplex them. Spend your reaction to force your target to make a Dexterity saving throw to avoid being knocked id=prone. On a failed save they also take damage as if you struck them with an unarmed attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Crushing Grip",
+      "tier": "2",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "R",
+      "description": "With a serpent’s grip, you crush your enemy. As a reaction on your turn, you deal damage as if you’d hit the target with an unarmed attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Disabling Grip",
+      "tier": "2",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You wrench muscle and bone to stop an enemy from being able to attack. Choose a weapon or attack of a creature you are grappling, such as a bite attack or the use of a longsword. You inflict Basic Melee damage and the creature cannot use that method of attack until they escape the grapple or you use this ability, again, to target a different attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Unyielding Grip",
+      "tier": "2",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "R (Stance)",
+      "description": "When a grappled character would be pushed or pulled out of your threatened area, you can make a Strength save against the spell save or combat maneuver DC of the creature attempting to move your grappled target to keep them from getting moved. On a failure, you are instead moved with them and the grapple continues. Once you have activated this maneuver you are able to maintain it as a stance, making additional saves or getting moved with the target until they escape the grapple.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Wrenching Throw",
+      "tier": "2",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "R",
+      "description": "By pulling on your opponent’s center of gravity, you launch them just as they try to drive out of your grip. When an opponent escapes your grapple, you may use a reaction to throw them 10ft, +5ft for every size category smaller than you they are, -5ft for every size category larger. The target takes Basic Melee damage and must make a Dexterity save or wind up id=prone.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Flying Elbow",
+      "tier": "3",
+      "tradition": "Serpent's Grip",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You leap off an elevated position to deal increased damage to your target. As an action, you must move at least 10ft and then make an unarmed strike against an opponent. This attack deals an extra 1d6 of bludgeoning damage for every 5ft you fall or descend onto your opponent, though you take half of the damage. After making this attack, you may make any additional attacks from extra attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Giant Swing",
+      "tier": "3",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Planting your feet, you swing your enemy into his friend, slamming them both painfully. While grappling a creature, you may use them as an improvised weapon that you are proficient with against a creature within 5ft of you. On a successful hit, you deal 1d10 + Strength bludgeoning damage to both your target and your improvised weapon. When you take this action you may make this attack, plus any additional attacks from extra attack.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Pin",
+      "tier": "3",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "R",
+      "description": "As your enemy tries to escape your grip, you shift, pressing them all the harder. As a reaction to a creature successfully escaping your grapple, you can force them to reroll the saving throw. On a failed save, they remain grappled.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Skullcracker",
+      "tier": "3",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a sharp twist and a fast impact with the nearest object, you discombobulate your target. As part of your attack action, you may force your target to make a Strength or Dexterity saving throw, your choice. On a failure, the target takes Basic Melee damage and is blinded or deafened for a number of rounds equal to your proficiency modifier as you slam their head into the environment. They may make a Constitution save at the end of each of their turns to end this effect.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Hammerlock",
+      "tier": "4",
+      "tradition": "Serpent's Grip",
+      "exertion": "2",
+      "activation": "A",
+      "description": "By shifting your position into a devastating lock, you render your opponent impotent. As an action, you implement a submission maneuver that disables both you and your opponent. So long as you maintain the grapple, neither you nor your target may take actions, bonus actions, or reactions except to escape the grapple. On any failed attempt to escape the grapple your target takes your unarmed strike damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Large Stance",
+      "tier": "4",
+      "tradition": "Serpent's Grip",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "By focusing in on your opponent’s center of gravity, you are able to hold onto much larger foes than normal. While in the Large Stance, you are treated as one size category larger for the purposes of determining what size of enemy you are able to grapple.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Backbreaker",
+      "tier": "5",
+      "tradition": "Serpent's Grip",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Hauling a grappled enemy up into the air, you drop them, dramatically, onto your bent knee, seeking to end the fight in a brutally effective manner. Your grappled target must make a Constitution save or take 10d6 bludgeoning damage. On a successful saving throw, they take half damage and the grapple ends.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Piledriver",
+      "tier": "5",
+      "tradition": "Serpent's Grip",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Twisting your grip on your opponent, you leap into a sitting position to slam their head into the ground, using both your weight and theirs against them. Your grappled target must make a Strength or Dexterity saving throw to avoid taking your unarmed attack damage and being id=paralyzed for a number of rounds equal to your Constitution modifier. On a successful saving throw they are not paralyzed.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Blooddraw",
+      "tier": "1",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "A",
+      "description": "A precise cut can mean the difference between having almost no scar or bleeding to death. When making an attack with a piercing or slashing weapon, you may also inflict 1 ongoing damage for a number of rounds equal to your proficiency bonus. Any healing received or action spent using a healer’s kit or similar tool to staunch the bleeding ends the effect.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Get Back",
+      "tier": "1",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "R",
+      "description": "When another is wounded, disabled, or compromised, you are able to intervene more rapidly than most. As a reaction to seeing an ally within 10ft reach 0 hit points, become stunned, or get paralyzed, you can move into their square without provoking opportunity attacks. If you do so, your ally gains the benefits of three quarters cover from any and all attacks; full cover if you are at least one size category larger than they are.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Kidney Strike",
+      "tier": "1",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Most people are delightfully unaware of just how many nerves they possess within their internal organs, but you’re adept at teaching them. As part of the attack action, you may force your opponent to make a Constitution saving throw or have their movement speed reduced to 0 by the sudden and crippling pain of your strike. The target also gains disadvantage on saving throws to avoid becoming stunned or confused. This effect ends at the start of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Triage",
+      "tier": "1",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "With a quick and discerning eye, you ascertain how to quickly save your companion. You may stabilize an ally at 0 HP as a bonus action. If you have a healer’s satchel or similar tool available, they instead regain 1 HP.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Adrenal Surge",
+      "tier": "2",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "A",
+      "description": "By tending to your ally when they need you the most, you allow them to overcome terrible struggles. Make a DC 15 Medicine check. On a success, your target is able to ignore one level of fatigue or strife for 1 minute. If you have a healer’s satchel or similar tool readied, they may also spend 1 hit die.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Discombobulate",
+      "tier": "2",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "A",
+      "description": "While anyone in the world can aim for the head to try and disorient their opponent, those with a knowledge of where nerves lie and the position of the middle ear are more adept at it. As part of your attack action, you may make an attack with a bludgeoning weapon or unarmed attack to force your target to make a Constitution saving throw. On a failed save, they are id=confused for a number of rounds equal to your Intelligence modifier. They may repeat the save at the end of each of their turns.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Hamstring",
+      "tier": "2",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "R",
+      "description": "A swift cut along the back of the knee, or ankle, can severely hamper an enemy’s ability to move or even stand. As a reaction to making a successful attack with a slashing weapon, you can force your target to make a Constitution saving throw. On a failed save, their movement speed is reduced to half. A successful medicine check against your combat maneuver DC as an action, or any amount of magical healing, ends this effect. Otherwise, it lasts until your target’s next long rest.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Medic’s Burden",
+      "tier": "2",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You are very used to carrying other people off the battlefield. So long as you possess this maneuver, you can carry one creature of your size category or smaller without them counting as a bulky item. Using this maneuver occupies your free object interaction each round while carrying someone.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Careful Cleaning",
+      "tier": "3",
+      "tradition": "Surgeon's Precision",
+      "exertion": "1",
+      "activation": "A",
+      "description": "By spending an action, you can allow someone blinded, deafened, poisoned, or diseased within the last minute to make an additional saving throw against the effect with a bonus equal to your Intelligence modifier.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Deep Wounds",
+      "tier": "3",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "R",
+      "description": "After you make a successful melee attack with a slashing or piercing weapon, you may expend your reaction to inflict ongoing damage equal to your intelligence modifier for up to 1 minute or until the target receives magical healing.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Healer’s Touch",
+      "tier": "3",
+      "tradition": "Surgeon's Precision",
+      "exertion": "3",
+      "activation": "R",
+      "description": "Spend your reaction to provide 2d8+Proficiency healing to an adjacent willing or restrained creature. You must expend two charges of a healer’s kit to provide this healing.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Create Space",
+      "tier": "4",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "A",
+      "description": "As part of the attack action, you may forgo one or more of your attacks to use a healing potion or medicinal on an allied creature. If you first make a melee attack against a creature adjacent to your target, you also provide the benefit of the dodge or disengage action to your target until the end of their next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Emergency Extraction",
+      "tier": "4",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "R",
+      "description": "As a reaction to seeing a creature fall to 0 HP, you move up to half your speed. If you end this movement within 5ft of the creature that was reduced to 0 HP, you may immediately move an additional amount equal to half your speed while dragging the target. This movement does not provoke opportunity attacks.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Overdose",
+      "tier": "4",
+      "tradition": "Surgeon's Precision",
+      "exertion": "3",
+      "activation": "A",
+      "description": "As an action on your turn, you may expend 5 uses of a healer’s satchel, 3 doses of poison, or 2 uses of another medicinal item, in an attempt to force a creature into an overdose situation. When you do so,your target must make a Constitution saving throw. If you use poison, the saving throw is at disadvantage. On a successful save, the target is id=rattled and their movement speeds are reduced by 10ft. On a failed saving throw, the creature is overcome by the effects of the overdose and must spend their action retching, staring into the distance, or trying to maintain their balance. This effect lasts for up to 1 minute, and ends once the target makes 3 successful saving throws against it. They make their save at the start of each of their turns.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Resuscitate",
+      "tier": "5",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You may attempt to restore life to a recently deceased target. As an action, you may attempt to resuscitate a creature that has failed a 3rd death save since your last turn. Doing so requires you to be within 5ft of the target and provokes an opportunity attack. You immediately negate the target’s third failed death saving throw, allowing them to try again on their next turn. You may use this ability, again, if the target fails their third death saving throw, again, before the start of your next turn, at the cost of 1 exertion.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Slash Tendons",
+      "tier": "5",
+      "tradition": "Surgeon's Precision",
+      "exertion": "2",
+      "activation": "R",
+      "description": "As a reaction to a creature within reach making a melee attack against a creature that is not you, you may attempt to sever the tendons of the wrist, arm, tentacle, or other appendage making the attack. Make an opportunity attack, dealing damage as normal. The attacker must make a Constitution saving throw or lose the use of that attack option for 1 minute. On a successful save, the target is instead id=rattled for 1 minute.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Counterfire",
+      "tier": "1",
+      "tradition": "Thundering Bombard",
+      "exertion": "3",
+      "activation": "R",
+      "description": "As a reaction to being targeted by a melee weapon attack, you fire at point blank range. When you do so, you do not have disadvantage on the attack roll due to being within the threatened area of another creature. You must declare that you’re using this reaction when you have been targeted but before your attacker rolls. If your attack reduces your target’s HP to 0, their attack does not occur.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Defensive Rifle Stance",
+      "tier": "1",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You have learned to use a two handed firearm as a defensive weapon as much as an offensive one. While you maintain this stance and have a two handed firearm ready, you can use your reaction when a creature makes a melee attack against you to impose disadvantage on that attack. When you use this reaction, you are no longer at disadvantage when using your two handed firearm while within that creature’s threatened area until the end of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Disarming Shot",
+      "tier": "1",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "A",
+      "description": "By aiming for your target’s weapon, you hope to burn their hands and end the battle quickly. As part of the Attack action, replace one of your attacks and force your target to make a Dexterity saving throw. On a failed save they take one point of damage and drop an item they are holding.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Powder Burn",
+      "tier": "1",
+      "tradition": "Thundering Bombard",
+      "exertion": "2",
+      "activation": "A",
+      "description": "While within close proximity, you angle your weapon to allow the powder to sear your target. When making an attack against a target within 10ft, you deal an additional 2 points of fire damage and force your target to make a Dexterity saving throw. On a failed save, your target catches on fire and takes 1d4 damage at the end of each of their turns until they take an action to put the fire out. Swimming or otherwise being immersed in water also ends the effect. The burning lasts a number of rounds equal to your Dexterity modifier.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Breaching Blast",
+      "tier": "2",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "R",
+      "description": "You’ve learned that sometimes the best way to attack a target behind cover is to destroy the cover. When you miss a target that is behind cover, you may use your reaction to deal an amount of slashing damage equal to your Dexterity modifier to the target. Doing so reduces the quality of their cover by one step. If your target is behind full cover, you must still be able to target the space they are in for this maneuver to have any effect. This maneuver has no effect if the cover is more than 6 inches thick.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Quick Draw Stance",
+      "tier": "2",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "By readying a brace of weapons that you can easily fire and discard, you ready yourself for incredible violence. You may ready and fire as many firearms on your turn as you have attacks, plus one. This stance allows you to draw and fire a firearm for every attack you make, and end your turn with a firearm in your hand.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Shoot the Hostage",
+      "tier": "2",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "A",
+      "description": "As awful as it is, you have learned that sometimes firing through obstacles gives you the best chance of success. As an action, you may make an attack against your target which ignores cover provided by a living creature. However, the creature that provides cover takes an amount of damage equal to your Dexterity modifier.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Penetrating Shot",
+      "tier": "3",
+      "tradition": "Thundering Bombard",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With careful aim, or a bit too much powder, it’s possible to punch through multiple targets. As an action, choose a line of fire from your square. This line has a length equal to the first range increment of the firearm you have readied. Make an attack roll. The first three creatures in that line become the targets of your attack, and you may compare your attack roll against their AC. On a successful hit, deal damage as normal.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Post Up",
+      "tier": "3",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Your training in controlling lines of fire and the speed at which you can aim and fire a firearm is so precise that you are a true master of the use of cover. So long as you remain in this stance, you benefit from cover as if it were one grade higher.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Stopping Power",
+      "tier": "3",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "A",
+      "description": "By striking your target with a heavy slug, you are able to put them off balance. Replace one of your attacks in an Attack action with a special attack which reduces your target’s movement speed to 5ft until the start of your next turn. This attack deals damage equal to your proficiency modifier.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Center Mass",
+      "tier": "4",
+      "tradition": "Thundering Bombard",
+      "exertion": "2",
+      "activation": "R",
+      "description": "By aiming your shot above your target’s center of gravity, you are able to push them back and topple them. As a reaction to making a successful attack against a target, you may force them to make a Strength saving throw to avoid being pushed back 10ft and knocked prone. On a successful saving throw, the target is only pushed back 5ft.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Holepuncher",
+      "tier": "4",
+      "tradition": "Thundering Bombard",
+      "exertion": "3",
+      "activation": "A",
+      "description": "By overloading your weapon, you initiate a blast meant to knock doors off hinges and punch holes through walls. As an action, you prepare and fire a breaching charge into a two handed firearm that you have readied. Doing so allows you to make an attack roll against the DC to break down a door within 15ft of you or punch a hole large enough for a medium sized creature to crawl through in a wall no more than 6 inches thick. If a creature is within 5ft of the door or wall, on either side, they must make a Dexterity saving throw or take damage as if you hit them, twice, with the firearm. On a successful save, they take no damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Rigged Weapon",
+      "tier": "4",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "A",
+      "description": "In an act of desperation, you are able to overload a firearm in order to turn it into a makeshift grenade. As an action, you may overload a firearm with ammunition and throw it as an improvised weapon of its size, or place it somewhere deliberately. Choose an amount of time between immediately and three rounds. If you select immediately, the weapon explodes immediately after you throw it, otherwise it explodes on your turn during the round of your choosing. All creatures within 10ft, 15ft if using an energy firearm or an automatic firearm, must make a Dexterity saving throw or take three times the weapon’s damage. On a successful saving throw, they take half damage. Objects in the area take full damage.\n\nIf placed with a time of 2 rounds or more, objects in the area do not benefit from hardness to avoid damage. Using this maneuver destroys the firearm.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Explosive Blast",
+      "tier": "5",
+      "tradition": "Thundering Bombard",
+      "exertion": "3",
+      "activation": "A",
+      "description": "By overloading your weapon in a particularly foolish manner, you may expend all of the ammunition in a devastating blast. As an action, you overload your weapon with an additional three rounds of ammunition’s worth of resources before firing. This creates a 20ft cone of explosive force which deals damage equal to three successful attacks to all creatures in the cone and pushes them back 10ft. A successful Dexterity saving throw halves the damage and reduces the distance they’re pushed to 5ft. You take damage from this attack as if you succeeded the saving throw. Using this maneuver destroys your weapon.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Hammershot",
+      "tier": "5",
+      "tradition": "Thundering Bombard",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "By aiming to strike the same point on your target, again and again, you beat down their defenses with successive attacks. When you make an attack roll against a target, whether you hit or miss, your critical strike range against that target increases by 1. Successive attacks continue to increase your critical strike range to a maximum of 17-20. If you land a critical hit, roll a natural 1, or attack another target, your critical strike range increase is reset.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Longshot",
+      "tier": "1",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Bracing your firearm in the crook of your elbow, you line up your sights carefully. Forgo all other attacks this round to make a single long range shot with a one-handed firearm. You do not take disadvantage for distance and can fire up to 50ft past your weapon’s maximum range limit.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Make ‘em Dance",
+      "tier": "1",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "A",
+      "description": "An old trick with a cruel streak; you fire at a target’s feet to make them move where you desire. The target must make a wisdom save or moves 5ft in a direction you choose when you fire at their feet. If you have multiple attacks you can move them an additional 5ft with no additional saving throws at a cost of 1 ammunition per 5ft of movement.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Trickochet",
+      "tier": "1",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Two birds with one stone, or two enemies with one shot. After landing a hit with a firearm, use your reaction to choose a second target within 15ft to take damage equal to your Dexterity modifier.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Trickshooter’s Stance",
+      "tier": "1",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "With a moment’s preparation and a smirk, you can do with ease what makes others sweat with effort. As a bonus action, you take up the stance, gaining advantage to hit small targets with predictable trajectories or perform non combat tricks like snuffing out a line of candles with a bullet. Deal double damage to ropes, buttons, chains, locks, and other bindings without harming bound targets or people wearing the buttons, so long as you use a firearm.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Big Boom",
+      "tier": "2",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "R",
+      "description": "While most of the time you want your bullet to go into the enemy, sometimes a cask of gunfire or a barrel of oil is a more enticing target. When firing at a flammable liquid or explosive, your next shot is treated as fire damage and ignites the target on a successful hit. Exploding oil barrels, or kegs of whiskey and other spirits that explode, generally deal 1d6 fire damage per point of your proficiency bonus to creatures and objects within 10ft. Creatures in the area may make Dexterity saving throws to take no damage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Dazzling Spin",
+      "tier": "2",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Flashy moves and a spinning gun distract your target. Make a performance check as part of drawing a firearm against a target’s combat maneuver DC. On a success, the target is id=rattled until the end of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Diving Shot",
+      "tier": "2",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "A",
+      "description": "A leaping dive propels you forward as you fire on your target in mid-air. Move up to 5ft per point of your Strength modifier while taking the attack action. At the end of this movement you are id=prone. Any ranged attacks made against you during the movement or once you are prone are made with disadvantage until the start of your next turn.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Itching Finger",
+      "tier": "2",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "A",
+      "description": "So accustomed to the quick draw, you are primed for action at the drop of a hat. When you roll initiative, you can immediately draw and ready a one-handed firearm that is loaded and fire it at a target within range if you are not surprised. If you are surprised, you cannot ready a weapon, but if you already have a firearm ready you may still make an attack at a target within range.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Countershot",
+      "tier": "3",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "R",
+      "description": "With skill, or luck, or both, you fire with such accuracy you can shoot a projectile out of the air. As a reaction to someone making a ranged attack roll against you, fire a firearm against the target’s combat maneuver DC. On a success your attack negates theirs. On a critical success, you land a critical hit on the attacker. This maneuver has no effect on siege weapons, thrown boulders, or similarly sized projectiles.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Fan the Hammer",
+      "tier": "3",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "3",
+      "activation": "A",
+      "description": "By holding the trigger and repeatedly drawing the hammer of a revolver back with your free hand as quickly as possible, you trade accuracy for speed. So long as you are holding a revolver and not holding anything in your other hand, you can make up to six attacks as part of this action. Each attack is made with disadvantage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Mirrorshot",
+      "tier": "3",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Some things are just easier with a mirror, like parting one’s hair or shooting through cover when someone’s right around a corner. As a bonus action, you can use a reflective surface as small as a monocle to negate cover or concealment. So long as you have clear line of sight to the mirror, and the mirror has clear line of sight to your target, you ignore cover and concealment on attacks against your target.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Blindfire",
+      "tier": "4",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Sometimes the solution is just more bullets. If you have disadvantage from darkness or concealment, or because your target is invisible, expend 2 ammunition per attack you make as part of this attack action to negate the disadvantage.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Coverburst",
+      "tier": "4",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "A",
+      "description": "By rushing out of cover, you can briefly take your enemies by surprise. You must be in cover to take this action, which allows you to move up to 10ft without provoking opportunity attacks and take the attack action. So long as you are not in cover you make firearm attacks this turn with expertise.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Lucky Shot",
+      "tier": "4",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "Some people think it’s better to be good than lucky. Fortunately, you’re both. When you make an attack roll with disadvantage, you can expend your bonus action to roll a third d20 and take the highest of the three.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Bulletcatch",
+      "tier": "5",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "2",
+      "activation": "R",
+      "description": "Taking a hit dramatically, you wheel and turn before collapsing to the dust, just long enough to get your enemy close. When you are hit by a ranged attack, you can use your reaction to negate the damage. Whether you catch the bullet in your teeth or it hits a flask of whiskey in your pocket, or simply narrowly missed is up to you. Make a Performance check. If you beat the passive Insight of a creature who witnesses the fall, they believe you were killed, or desperately wounded, by the attack. Your first attack on your next turn against a creature you beat with your Performance check is made with advantage and is a critical hit if it hits the target.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Outdraw",
+      "tier": "5",
+      "tradition": "Trickshot Chicanery",
+      "exertion": "3",
+      "activation": "R",
+      "description": "With a sharp eye and steady hands, you prepare yourself to draw and fire in one smooth motion. You may ready an attack with a firearm that is currently holstered and expend exertion to use this ability only if the readied action is triggered. If you do, make your ranged attack roll with advantage. If both rolls would hit your target, you treat the attack as a critical hit. If one of the dice is a natural 20, you deal a triple damage critical hit. If both dice come up with natural 20s, you deal a quadruple damage critical hit.",
+      "reference": "Martial Artistry"
+    }
+  ]
+}

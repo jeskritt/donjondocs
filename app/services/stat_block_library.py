@@ -12,14 +12,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import re
+from typing import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.char_sheet import GlobalAbility, GlobalItem
-from app.rule_systems import SheetStyle
+from app.rule_systems import SheetStyle, short_label_for_style
 from app.services.creature_service import list_creatures_visible_to
 from app.services.global_items_service import list_abilities, list_items
 from app.user_context import UserContext
+
+_DESC_CR_RE = re.compile(r"\(\s*(?:Base\s+)?CR\s*([0-9]+(?:/[0-9]+)?)\s*\)", re.IGNORECASE)
 
 # Item `type` values (case-insensitive) that represent entities working *with*
 # a character and warrant seeding an Allies & Stat Blocks entry even when
@@ -52,6 +56,8 @@ class StatBlockPreset:
     creature_id: str | None = None
     challenge_rating: str = ""
     extra_meta: dict | None = None
+    source_system: str = ""
+    source_book: str = ""
 
 
 def _parse_json_dict(raw: str | None) -> dict | None:
@@ -98,6 +104,8 @@ def extract_ability_stat_block(row: GlobalAbility) -> dict:
         "malice_features": meta.get("malice_features") if isinstance(meta.get("malice_features"), list) else [],
         "dh_adversary": meta.get("dh_adversary") if isinstance(meta.get("dh_adversary"), dict) else None,
         "dh_environment": meta.get("dh_environment") if isinstance(meta.get("dh_environment"), dict) else None,
+        "a5e_monster": meta.get("a5e_monster") if isinstance(meta.get("a5e_monster"), dict) else None,
+        "cr": str(meta.get("cr") or (meta.get("a5e_monster") or {}).get("cr") or ""),
     }
 
 
@@ -160,16 +168,27 @@ async def list_ally_presets(
     session: AsyncSession,
     style: SheetStyle,
     current_user: UserContext,
+    *,
+    include_styles: Sequence[SheetStyle] | None = None,
+    references: Sequence[str] | None = None,
 ) -> list[StatBlockPreset]:
     """Return combined System Library + Creature Catalog stat blocks for `Allies & Stat Blocks`.
 
+    By default queries only `style` (all source books). Pass `include_styles` to
+    cross-browse compatible systems (e.g. D&D 2024 + D&D 2014 + A5e + Voidrunner),
+    and `references` to filter to specific source books.
+
     Shadowdark characters intentionally skip Vehicle items (matching `ally_type_options`).
     """
+    target_styles: list[SheetStyle] = list(include_styles) if include_styles else [style]
+    multi_system = len(target_styles) > 1
     presets: list[StatBlockPreset] = []
     seen_keys: set[str] = set()
 
-    # 1. System-scoped GlobalAbility stat blocks (e.g., Shadowrun Vehicles, Drones, Contacts, Spirits, Threats).
-    ability_rows = await list_abilities(session, style, owner_id=current_user.id)
+    # 1. System-scoped GlobalAbility stat blocks (e.g., 5e/A5e/Voidrunner Monsters, Shadowrun Threats, Draw Steel Monsters, Daggerheart Adversaries).
+    ability_rows = await list_abilities(
+        session, target_styles, owner_id=current_user.id, references=references
+    )
     for row in ability_rows:
         info = extract_ability_stat_block(row)
         stat_md = (info["stat_block_md"] or "").strip()
@@ -187,6 +206,15 @@ async def list_ally_presets(
         ds_m = info.get("ds_monster")
         dh_adv = info.get("dh_adversary")
         dh_env = info.get("dh_environment")
+        a5e_m = info.get("a5e_monster")
+        ref_tag = (row.reference or "").strip()
+        sys_short = short_label_for_style(row.source)
+        cr_str = (info.get("cr") or "").strip()
+        if not cr_str and row.description:
+            m_cr = _DESC_CR_RE.search(row.description)
+            if m_cr:
+                cr_str = m_cr.group(1)
+
         extra_meta: dict | None = ds_m
         if ds_m and style == SheetStyle.DRAW_STEEL:
             org_lbl = str(ds_m.get("organization") or "").title()
@@ -199,16 +227,42 @@ async def list_ally_presets(
             diff_val = dh_adv.get("difficulty", 11)
             bp_val = _DH_BP_COST_BY_TYPE.get(adv_t, 2)
             bp_lbl = "1 BP/grp" if adv_t == "minion" else f"{bp_val} BP"
-            lbl = f"[Adversary · T{t_val} {adv_t.title()} · Diff {diff_val} · {bp_lbl}] {row.name}"
+            book_part = f" · {ref_tag}" if ref_tag else ""
+            lbl = f"[Adversary · T{t_val} {adv_t.title()} · Diff {diff_val} · {bp_lbl}{book_part}] {row.name}"
             extra_meta = {"kind": "adversary", **dh_adv}
         elif dh_env and style == SheetStyle.DAGGERHEART:
             t_val = int(dh_env.get("tier") or 1)
             env_t = str(dh_env.get("env_type") or "Exploration")
             diff_lbl = str(dh_env.get("difficulty_label") or dh_env.get("difficulty") or "11")
-            lbl = f"[Environment · T{t_val} {env_t} · Diff {diff_lbl}] {row.name}"
+            book_part = f" · {ref_tag}" if ref_tag else ""
+            lbl = f"[Environment · T{t_val} {env_t} · Diff {diff_lbl}{book_part}] {row.name}"
             extra_meta = {"kind": "environment", **dh_env}
+        elif a5e_m:
+            role_raw = str(a5e_m.get("monster_role") or "standard").lower()
+            parts = []
+            if cr_str:
+                parts.append(f"CR {cr_str}")
+            if role_raw in {"elite", "horde", "heroic"}:
+                parts.append(role_raw.title())
+            elif a5e_m.get("legendary"):
+                parts.append("Legendary")
+            else:
+                parts.append(str(ally_type))
+            if ref_tag:
+                parts.append(ref_tag)
+            elif multi_system:
+                parts.append(sys_short)
+            lbl = f"[{' · '.join(parts)}] {row.name}"
+            extra_meta = dict(a5e_m)
         else:
-            lbl = f"[Library · {ally_type}] {row.name}"
+            parts = [str(ally_type)]
+            if cr_str:
+                parts.insert(0, f"CR {cr_str}")
+            if ref_tag:
+                parts.append(ref_tag)
+            elif multi_system:
+                parts.append(sys_short)
+            lbl = f"[{' · '.join(parts)}] {row.name}"
         presets.append(
             StatBlockPreset(
                 key=key,
@@ -217,12 +271,17 @@ async def list_ally_presets(
                 ally_type=str(ally_type),
                 body_md=stat_md,
                 source_group="Library",
+                challenge_rating=cr_str,
                 extra_meta=extra_meta,
+                source_system=row.source or "",
+                source_book=ref_tag,
             )
         )
 
     # 2. System-scoped GlobalItem stat blocks (e.g., UM5/Voidrunner Vehicles, A5e/5e Mounts & Companions).
-    item_rows = await list_items(session, style, owner_id=current_user.id)
+    item_rows = await list_items(
+        session, target_styles, owner_id=current_user.id, references=references
+    )
     for row in item_rows:
         info = extract_item_stat_block(row)
         stat_md = (info["stat_block_md"] or "").strip()
@@ -235,14 +294,19 @@ async def list_ally_presets(
         if key in seen_keys:
             continue
         seen_keys.add(key)
+        ref_tag = (row.reference or "").strip()
+        sys_short = short_label_for_style(row.source)
+        book_part = f" · {ref_tag}" if ref_tag else (f" · {sys_short}" if multi_system else "")
         presets.append(
             StatBlockPreset(
                 key=key,
-                label=f"[Library · {ally_type}] {row.name}",
+                label=f"[Library · {ally_type}{book_part}] {row.name}",
                 name=row.name,
                 ally_type=str(ally_type),
                 body_md=stat_md,
                 source_group="Library",
+                source_system=row.source or "",
+                source_book=ref_tag,
             )
         )
 
@@ -270,6 +334,8 @@ async def list_ally_presets(
                 source_group="Creature Catalog",
                 creature_id=cr.id,
                 challenge_rating=(cr.challenge_rating or "").strip(),
+                source_system="Creature Catalog",
+                source_book="Creature Catalog",
             )
         )
 

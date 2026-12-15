@@ -17,6 +17,7 @@ from nicegui import ui
 
 logger = logging.getLogger(__name__)
 
+from app.rule_systems import SheetStyle, compatible_catalog_styles, short_label_for_style
 from app.schemas.combat import (
     CombatEncounterState,
     Combatant,
@@ -64,8 +65,9 @@ async def open_catalog_picker_dialog(
     active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
     show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
+    compat_styles = compatible_catalog_styles(style, "monsters")
     async with service_session() as session:
-        presets = await list_ally_presets(session, style, user)
+        presets = await list_ally_presets(session, style, user, include_styles=[style])
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -73,7 +75,7 @@ async def open_catalog_picker_dialog(
     with dlg, ui.card().classes("w-full max-w-xl max-h-[88vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
         ui.label("Add from Creature Catalog & System Stat Blocks").classes("text-lg font-bold text-white mb-1")
 
-        if not presets:
+        if not presets and len(compat_styles) <= 1:
             ui.label(
                 "No stat blocks found for this system or your Creature Catalog yet. "
                 "Add creatures in the Creature Catalog or use 'Add Custom / PC'."
@@ -83,14 +85,19 @@ async def open_catalog_picker_dialog(
             return
 
         preset_by_label: dict[str, StatBlockPreset] = {}
-        for p in presets:
-            lbl = p.label
-            if lbl in preset_by_label:
-                n = 2
-                while f"{lbl} ({n})" in preset_by_label:
-                    n += 1
-                lbl = f"{lbl} ({n})"
-            preset_by_label[lbl] = p
+
+        def _rebuild_preset_map(loaded_presets: list[StatBlockPreset]) -> None:
+            preset_by_label.clear()
+            for p in loaded_presets:
+                lbl = p.label
+                if lbl in preset_by_label:
+                    n = 2
+                    while f"{lbl} ({n})" in preset_by_label:
+                        n += 1
+                    lbl = f"{lbl} ({n})"
+                preset_by_label[lbl] = p
+
+        _rebuild_preset_map(presets)
 
         source_filter = ui.toggle(
             options=(
@@ -112,10 +119,37 @@ async def open_catalog_picker_dialog(
                 value="All",
             ).props("dense unelevated size=sm color=deep-purple-8").classes("mb-2")
 
+        def _book_options() -> dict[str, str]:
+            books = sorted({
+                p.source_book for p in preset_by_label.values()
+                if p.source_group == "Library" and p.source_book
+            })
+            opts = {"__all__": f"All Source Books ({len(books)})" if books else "All Source Books"}
+            for b in books:
+                opts[b] = b
+            return opts
+
+        systems_sel = None
+        book_sel = None
+        with ui.row().classes("w-full gap-2 items-center mb-2 flex-wrap"):
+            if len(compat_styles) > 1:
+                sys_opts = {s.value: short_label_for_style(s) for s in compat_styles}
+                systems_sel = ui.select(
+                    options=sys_opts,
+                    value=[style.value],
+                    multiple=True,
+                    label="Rule Systems",
+                ).props("dense outlined options-dense use-chips").classes("flex-1 min-w-[200px]")
+            book_sel = ui.select(
+                options=_book_options(),
+                value="__all__",
+                label="Source Book",
+            ).props("dense outlined options-dense").classes("flex-1 min-w-[180px]")
+
         all_labels = list(preset_by_label.keys())
         sel = ui.select(
             options=all_labels,
-            value=all_labels[0],
+            value=all_labels[0] if all_labels else None,
             label="Choose creature / stat block",
             with_input=True,
         ).props("dense outlined").classes("w-full")
@@ -361,7 +395,8 @@ async def open_catalog_picker_dialog(
                     detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr"))
                     cr_in.set_value(detected_cr or "")
                 if role_in is not None:
-                    detected_role = parsed.get("monster_role", "standard")
+                    a5e_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
+                    detected_role = str(a5e_m.get("monster_role") or parsed.get("monster_role") or "standard").lower()
                     role_in.set_value(detected_role if detected_role in ("standard", "elite", "horde", "heroic") else "standard")
                 if heroic_lv_in is not None:
                     heroic_lv_in.set_value(0)
@@ -369,6 +404,7 @@ async def open_catalog_picker_dialog(
         def _apply_source_filter(_=None):
             want = source_filter.value
             want_tier = tier_filter.value if tier_filter is not None else "All"
+            want_book = book_sel.value if book_sel is not None else "__all__"
             if daggerheart_mode and want in {"Adversary", "Environment"}:
                 filtered = [
                     lbl for lbl, p in preset_by_label.items()
@@ -384,6 +420,12 @@ async def open_catalog_picker_dialog(
                     lbl for lbl, p in preset_by_label.items()
                     if want == "All" or p.source_group == want
                 ]
+            if want_book and want_book != "__all__":
+                filtered = [
+                    lbl for lbl in filtered
+                    if preset_by_label[lbl].source_group == "Creature Catalog"
+                    or preset_by_label[lbl].source_book == want_book
+                ]
             if daggerheart_mode and want_tier != "All":
                 t_int = int(want_tier)
                 filtered = [
@@ -391,12 +433,37 @@ async def open_catalog_picker_dialog(
                     if (preset_by_label[lbl].extra_meta or {}).get("tier") == t_int
                 ]
             sel.options = filtered
-            if filtered:
-                sel.value = filtered[0]
+            sel.value = filtered[0] if filtered else None
             sel.update()
             _sync_preview()
 
+        if systems_sel is not None:
+            async def _on_systems_change(_=None):
+                chosen_vals = list(systems_sel.value or [])
+                if not chosen_vals:
+                    chosen_styles = [style]
+                else:
+                    chosen_styles = [SheetStyle(v) for v in chosen_vals if v in {s.value for s in compat_styles}]
+                    if not chosen_styles:
+                        chosen_styles = [style]
+                async with service_session() as session:
+                    new_presets = await list_ally_presets(
+                        session, style, user, include_styles=chosen_styles
+                    )
+                _rebuild_preset_map(new_presets)
+                if book_sel is not None:
+                    new_books = _book_options()
+                    book_sel.options = new_books
+                    if book_sel.value not in new_books:
+                        book_sel.value = "__all__"
+                    book_sel.update()
+                _apply_source_filter()
+
+            systems_sel.on_value_change(_on_systems_change)
+
         source_filter.on_value_change(_apply_source_filter)
+        if book_sel is not None:
+            book_sel.on_value_change(_apply_source_filter)
         if tier_filter is not None:
             tier_filter.on_value_change(_apply_source_filter)
         sel.on_value_change(_sync_preview)

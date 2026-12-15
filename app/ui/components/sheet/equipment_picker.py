@@ -12,7 +12,7 @@ from __future__ import annotations
 from nicegui import ui
 
 from app.builders.carbon import parse_carbon_dr_from_notes
-from app.rule_systems import SheetStyle
+from app.rule_systems import SheetStyle, compatible_catalog_styles, short_label_for_style
 from app.schemas.ally import AllyCreate
 from app.schemas.char_sheet_global import InventoryContainer, WeaponAmmo
 from app.schemas.char_sheet_specific import CharacterAbilityEntry, InventoryItem
@@ -37,22 +37,25 @@ from app.ui.theme import DIALOG_CARD_STYLE
 async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> None:
     """Open the searchable library picker for Weapons, Armor, Items, or Upgrades."""
     cs_init = state["cs"]
-    async with service_session() as session:
-        style = cs_init.style
-        owner_id = user.id
-        if item_type == "weapon":
-            rows = await list_weapons(session, style, owner_id)
-        elif item_type == "armor":
-            rows = await list_armor(session, style, owner_id)
-        elif item_type == "upgrade":
-            all_items = await list_items(session, style, owner_id)
-            rows = [r for r in all_items if is_upgrade_row(r)]
-        else:
-            all_items = await list_items(session, style, owner_id)
+    style = cs_init.style
+    owner_id = user.id
+    compat_styles = compatible_catalog_styles(style, item_type)
+
+    async def _fetch_rows(chosen_styles: list[SheetStyle]) -> list:
+        async with service_session() as session:
+            if item_type == "weapon":
+                return list(await list_weapons(session, chosen_styles, owner_id))
+            if item_type == "armor":
+                return list(await list_armor(session, chosen_styles, owner_id))
+            if item_type == "upgrade":
+                all_items = await list_items(session, chosen_styles, owner_id)
+                return [r for r in all_items if is_upgrade_row(r)]
+            all_items = await list_items(session, chosen_styles, owner_id)
             if state["vd"]["style_flags"].get("show_upgrades"):
-                rows = [r for r in all_items if not is_upgrade_row(r)]
-            else:
-                rows = all_items
+                return [r for r in all_items if not is_upgrade_row(r)]
+            return list(all_items)
+
+    rows = await _fetch_rows([style])
 
     style_flags = state["vd"]["style_flags"]
     use_blood_tox = bool(style_flags.get("use_blood_toxicity", False))
@@ -62,23 +65,68 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
     with ui.dialog() as dialog, ui.card().classes("w-full max-w-lg").style(DIALOG_CARD_STYLE):
         ui.label(f"Add {picker_noun} from Library").classes("text-lg font-bold mb-2 text-white")
 
-        if not rows:
+        if not rows and len(compat_styles) <= 1:
             ui.label(f"No {picker_noun.lower()}s found. Run `python -m app.cli.ingest data/` to populate.").classes("text-yellow-400 text-sm")
             ui.button("Close", on_click=dialog.close).props("flat")
             dialog.open()
             return
 
-        # Disambiguate any custom row that shares a name with a global library row.
+        loaded_rows: list = list(rows)
         options: dict[str, object] = {}
-        for r in rows:
-            key = r.name
-            if key in options:
-                key = f"{r.name} (Custom)" if getattr(r, "owner_id", None) else f"{r.name} (Library)"
-                suffix = 2
-                while key in options:
-                    key = f"{r.name} ({suffix})"
-                    suffix += 1
-            options[key] = r
+
+        def _item_books(src_rows: list) -> dict[str, str]:
+            books = sorted({(getattr(r, "reference", None) or "").strip() for r in src_rows if (getattr(r, "reference", None) or "").strip()})
+            opts = {"__all__": f"All Source Books ({len(books)})" if books else "All Source Books"}
+            for b in books:
+                opts[b] = b
+            return opts
+
+        def _rebuild_options(want_book: str, want_cat: str, multi_sys: bool) -> list[str]:
+            options.clear()
+            filtered = [
+                r for r in loaded_rows
+                if (want_book == "__all__" or (getattr(r, "reference", None) or "").strip() == want_book)
+                and (want_cat == "All" or (getattr(r, "type", None) or "").startswith(want_cat))
+            ]
+            name_counts: dict[str, int] = {}
+            for r in filtered:
+                name_counts[r.name] = name_counts.get(r.name, 0) + 1
+            distinct_books = {(getattr(r, "reference", None) or "").strip() for r in filtered if (getattr(r, "reference", None) or "").strip()}
+            show_ref = multi_sys or len(distinct_books) > 1
+            for r in filtered:
+                ref_tag = (getattr(r, "reference", None) or "").strip()
+                if getattr(r, "owner_id", None):
+                    key = f"{r.name} (Custom)" if (show_ref or name_counts.get(r.name, 0) > 1) else r.name
+                elif (show_ref or name_counts.get(r.name, 0) > 1) and ref_tag:
+                    key = f"{r.name} [{ref_tag}]"
+                elif multi_sys and getattr(r, "source", None):
+                    key = f"{r.name} [{short_label_for_style(r.source)}]"
+                else:
+                    key = r.name
+                if key in options:
+                    suffix = 2
+                    base_k = key
+                    while f"{base_k} ({suffix})" in options:
+                        suffix += 1
+                    key = f"{base_k} ({suffix})"
+                options[key] = r
+            return list(options.keys())
+
+        systems_sel = None
+        book_sel = None
+        with ui.row().classes("w-full gap-2 items-center mb-2 flex-wrap"):
+            if len(compat_styles) > 1:
+                systems_sel = ui.select(
+                    options={s.value: short_label_for_style(s) for s in compat_styles},
+                    value=[style.value],
+                    multiple=True,
+                    label="Rule Systems",
+                ).props("dense outlined dark options-dense use-chips").classes("flex-1 min-w-[180px]")
+            book_sel = ui.select(
+                options=_item_books(loaded_rows),
+                value="__all__",
+                label="Source Book",
+            ).props("dense outlined dark options-dense").classes("flex-1 min-w-[160px]")
 
         cat_filter = None
         if item_type == "upgrade":
@@ -93,25 +141,41 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
                 label="Filter by Tier" if use_blood_tox else "Filter by Upgrade Type",
             ).props("dense outlined dark").classes("w-full mb-2")
 
+        init_keys = _rebuild_options("__all__", "All", False)
         selected = ui.select(
-            options=list(options.keys()),
+            options=init_keys,
             label=f"Choose {picker_noun.lower()}",
-            value=list(options.keys())[0],
+            value=init_keys[0] if init_keys else None,
             with_input=True,
         ).classes("w-full")
 
+        def _apply_filters(_=None):
+            want_book = book_sel.value if book_sel is not None else "__all__"
+            want_cat = cat_filter.value if cat_filter is not None else "All"
+            multi_sys = systems_sel is not None and len(systems_sel.value or []) > 1
+            filtered_keys = _rebuild_options(want_book, want_cat, multi_sys)
+            selected.options = filtered_keys
+            selected.value = filtered_keys[0] if filtered_keys else None
+            selected.update()
+
+        if book_sel is not None:
+            book_sel.on_value_change(_apply_filters)
         if cat_filter is not None:
-            def _on_cat_change(_=None):
-                want = cat_filter.value
-                filtered = [
-                    k for k, r in options.items()
-                    if want == "All" or (getattr(r, "type", None) or "").startswith(want)
-                ]
-                selected.options = filtered
-                if filtered:
-                    selected.value = filtered[0]
-                selected.update()
-            cat_filter.on_value_change(_on_cat_change)
+            cat_filter.on_value_change(_apply_filters)
+        if systems_sel is not None:
+            async def _on_sys_change(_=None):
+                vals = list(systems_sel.value or [])
+                chosen = [SheetStyle(v) for v in vals if v in {s.value for s in compat_styles}] or [style]
+                loaded_rows[:] = await _fetch_rows(chosen)
+                if book_sel is not None:
+                    bopts = _item_books(loaded_rows)
+                    book_sel.options = bopts
+                    if book_sel.value not in bopts:
+                        book_sel.value = "__all__"
+                    book_sel.update()
+                _apply_filters()
+
+            systems_sel.on_value_change(_on_sys_change)
 
         qty_inp = ui.number("Quantity", value=1, step=1, min=1).classes("w-full").props("dense") if item_type != "upgrade" else None
         container_sel = (
@@ -326,7 +390,9 @@ async def open_picker_dialog(state, char_id, user, _save, item_type: str) -> Non
 
             async def _confirm():
                 cs = state["cs"]
-                r = options[selected.value]
+                r = options.get(selected.value)
+                if r is None:
+                    return
                 attuned = bool(attuned_box.value) if attuned_box is not None else False
                 mastery_active = bool(mastery_box.value) if mastery_box is not None else False
                 chosen_container_id = (

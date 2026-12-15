@@ -15,6 +15,7 @@ from pathlib import Path
 
 from nicegui import app, ui
 
+from app.rule_systems import compatible_catalog_styles, short_label_for_style
 from app.schemas.ally import Ally, AllyCreate, AllyUpdate
 from app.schemas.char_sheet_global import SheetStyle
 from app.services.ally_service import (
@@ -131,23 +132,93 @@ def _render_allies(state, char_id, user):
     async def _open_editor(existing: Ally | None = None):
         cs = state.get("cs")
         style = cs.style if cs is not None else None
+        compat_styles = compatible_catalog_styles(style, "allies") if style is not None else ()
         presets = []
         if existing is None and style is not None:
             async with service_session() as session:
-                presets = await list_ally_presets(session, style, user)
+                presets = await list_ally_presets(session, style, user, include_styles=[style])
 
         with ui.dialog() as dialog, ui.card().classes("w-full max-w-lg").style(DIALOG_CARD_STYLE):
             ui.label("Edit Ally" if existing else "Add Ally").classes("text-lg font-bold mb-2 text-white")
 
             preset_select = None
-            preset_map = {p.label: p for p in presets}
-            if existing is None and presets:
+            preset_map: dict[str, object] = {}
+
+            def _rebuild_ally_map(loaded: list, want_book: str = "__all__") -> list[str]:
+                preset_map.clear()
+                for p in loaded:
+                    if want_book != "__all__" and p.source_group == "Library" and p.source_book != want_book:
+                        continue
+                    lbl = p.label
+                    if lbl in preset_map:
+                        n = 2
+                        while f"{lbl} ({n})" in preset_map:
+                            n += 1
+                        lbl = f"{lbl} ({n})"
+                    preset_map[lbl] = p
+                return ["Blank / Custom…"] + list(preset_map.keys())
+
+            if existing is None and (presets or len(compat_styles) > 1):
+                loaded_presets = list(presets)
+
+                def _ally_books(items: list) -> dict[str, str]:
+                    books = sorted({p.source_book for p in items if p.source_group == "Library" and p.source_book})
+                    opts = {"__all__": f"All Source Books ({len(books)})" if books else "All Source Books"}
+                    for b in books:
+                        opts[b] = b
+                    return opts
+
+                systems_sel = None
+                book_sel = None
+                with ui.row().classes("w-full gap-2 items-center mb-1 flex-wrap"):
+                    if len(compat_styles) > 1 and style is not None:
+                        systems_sel = ui.select(
+                            options={s.value: short_label_for_style(s) for s in compat_styles},
+                            value=[style.value],
+                            multiple=True,
+                            label="Rule Systems",
+                        ).props("dense outlined dark options-dense use-chips").classes("flex-1 min-w-[180px]")
+                    book_sel = ui.select(
+                        options=_ally_books(loaded_presets),
+                        value="__all__",
+                        label="Source Book",
+                    ).props("dense outlined dark options-dense").classes("flex-1 min-w-[160px]")
+
+                init_opts = _rebuild_ally_map(loaded_presets, "__all__")
                 preset_select = ui.select(
-                    options=["Blank / Custom…"] + list(preset_map.keys()),
+                    options=init_opts,
                     value="Blank / Custom…",
                     with_input=True,
                     label="Seed from Library or Creature Catalog (optional)",
                 ).props("dense outlined dark").classes("w-full mb-2")
+
+                def _refresh_ally_opts(_=None):
+                    want_book = book_sel.value if book_sel is not None else "__all__"
+                    opts = _rebuild_ally_map(loaded_presets, want_book)
+                    preset_select.options = opts
+                    if preset_select.value not in opts:
+                        preset_select.value = "Blank / Custom…"
+                    preset_select.update()
+
+                if book_sel is not None:
+                    book_sel.on_value_change(_refresh_ally_opts)
+                if systems_sel is not None and style is not None:
+                    async def _on_ally_sys_change(_=None):
+                        vals = list(systems_sel.value or [])
+                        chosen = [SheetStyle(v) for v in vals if v in {s.value for s in compat_styles}] or [style]
+                        async with service_session() as session:
+                            loaded_presets[:] = await list_ally_presets(
+                                session, style, user, include_styles=chosen
+                            )
+                        if book_sel is not None:
+                            bopts = _ally_books(loaded_presets)
+                            book_sel.options = bopts
+                            if book_sel.value not in bopts:
+                                book_sel.value = "__all__"
+                            book_sel.update()
+                        _refresh_ally_opts()
+
+                    systems_sel.on_value_change(_on_ally_sys_change)
 
             name_in = ui.input("Name", value=(existing.name if existing else "")).props("dense").classes("w-full")
             type_options = ally_type_options(style)

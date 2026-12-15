@@ -22,6 +22,7 @@ from app.schemas.user import UserCreate, UserUpdate
 from app.services.admin_service import (
     AdminServiceError,
     create_verified_admin_backup,
+    get_global_source_book_stats,
     get_global_table_stats,
     reseed_global_data,
 )
@@ -57,11 +58,13 @@ async def admin_users_page():
     me = current_user_context()
     users_data = []
     global_stats_data: list[dict] = []
+    source_book_stats_data: list[dict] = []
 
     async def load_global_stats():
-        nonlocal global_stats_data
+        nonlocal global_stats_data, source_book_stats_data
         async with service_session() as session:
             global_stats_data = await get_global_table_stats(session, me)
+            source_book_stats_data = await get_global_source_book_stats(session, me)
         global_stats_table.refresh()
 
     # -----------------------------------------------------------------------
@@ -529,6 +532,30 @@ async def admin_users_page():
                 row_key="source",
                 pagination={"rowsPerPage": 0},
             ).classes("w-full").props("dense flat bordered dark hide-bottom")
+
+            if source_book_stats_data:
+                with ui.expansion(
+                    f"Breakdown by Source Book ({len(source_book_stats_data)} books)",
+                    icon="menu_book",
+                ).classes("w-full mt-3 bg-slate-900/60 border border-slate-700/60 rounded"):
+                    book_cols = [
+                        {"name": "source", "label": "Rule System", "field": "source", "align": "left", "sortable": True},
+                        {"name": "reference", "label": "Source Book", "field": "reference", "align": "left", "sortable": True},
+                        {"name": "weapons", "label": "Weapons", "field": "weapons", "align": "center"},
+                        {"name": "armor", "label": "Armor", "field": "armor", "align": "center"},
+                        {"name": "items", "label": "Gear", "field": "items", "align": "center"},
+                        {"name": "spells", "label": "Spells", "field": "spells", "align": "center"},
+                        {"name": "maneuvers", "label": "Maneuvers", "field": "maneuvers", "align": "center"},
+                        {"name": "abilities", "label": "Monsters/Allies", "field": "abilities", "align": "center"},
+                        {"name": "cards", "label": "Cards", "field": "cards", "align": "center"},
+                        {"name": "total", "label": "Total", "field": "total", "align": "center", "sortable": True},
+                    ]
+                    ui.table(
+                        columns=book_cols,
+                        rows=source_book_stats_data,
+                        row_key="key",
+                        pagination={"rowsPerPage": 20},
+                    ).classes("w-full").props("dense flat bordered dark")
 
         global_stats_table()
 

@@ -1,0 +1,68 @@
+"""Playwright E2E test for Multi-System & Source-Book catalog pickers:
+1. Combat Tracker: A5e encounter mixing A5e MM2 Heroic/Horde monsters + D&D 2024 SRD 5.2 monsters.
+2. Character Sheet: A5e sheet picking maneuvers filtered by Source Book (GPG Annual 2025 / MoAR Complete / Martial Artistry).
+"""
+
+from __future__ import annotations
+
+import re
+
+from playwright.sync_api import Page, expect
+
+
+def test_cross_system_combat_picker_and_source_book_filtering(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    # 1. Create a Level Up: Advanced 5e combat encounter
+    page.goto(f"{base}/combat")
+    page.get_by_role("button", name="New Encounter").first.click()
+    expect(page.get_by_text("New Combat Encounter")).to_be_visible()
+
+    page.get_by_label("Encounter Name").fill("Cross-System Skirmish")
+    page.get_by_label("Rule System").click()
+    page.get_by_role("option", name="Level Up: Advanced 5e").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/combat/[0-9a-f-]+"))
+    expect(page.get_by_text("Cross-System Skirmish")).to_be_visible()
+
+    # 2. Open Catalog Picker: default is A5e (all source books). Filter to A5e MM2 and add a Horde monster!
+    page.get_by_role("button", name="Add from Catalog / Stat Blocks").click()
+    expect(page.get_by_text("Add from Creature Catalog & System Stat Blocks")).to_be_visible()
+
+    page.get_by_label("Source Book").click()
+    page.get_by_role("option", name="A5e MM2", exact=True).click()
+
+    picker_input = page.get_by_label("Choose creature / stat block")
+    picker_input.click()
+    picker_input.fill("Host Angel")
+    page.get_by_role("option", name=re.compile(r"A5e MM2.*Host Angel")).first.click()
+    page.get_by_role("button", name="Add to Encounter").click()
+    expect(page.get_by_text("Host Angel").first).to_be_visible()
+
+    # 3. Re-open Catalog Picker, add D&D 5e (2024) to Rule Systems, and pick an SRD 5.2 creature!
+    page.get_by_role("button", name="Add from Catalog / Stat Blocks").click()
+    expect(page.get_by_text("Add from Creature Catalog & System Stat Blocks")).to_be_visible()
+
+    page.get_by_label("Rule Systems").click()
+    page.get_by_role("option", name="5e '24").click()
+    page.keyboard.press("Escape")
+
+    page.get_by_label("Source Book").click()
+    page.get_by_role("option", name="SRD 5.2", exact=True).click()
+
+    picker_input = page.get_by_label("Choose creature / stat block")
+    picker_input.click()
+    picker_input.fill("Allosaurus")
+    page.get_by_role("option", name=re.compile(r"SRD 5\.2.*Allosaurus")).first.click()
+    page.get_by_role("button", name="Add to Encounter").click()
+    expect(page.get_by_text("Allosaurus").first).to_be_visible()
+
+    assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"

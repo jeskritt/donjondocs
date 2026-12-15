@@ -329,6 +329,9 @@ def _prepare_global_row(raw: dict) -> dict:
     for k in ("created_at", "updated_at"):
         if k in out:
             out[k] = _parse_iso(out.get(k))
+    # Legacy backups created before Global*.reference became NOT NULL may hold None.
+    if "reference" in out and out["reference"] is None:
+        out["reference"] = ""
     return out
 
 
