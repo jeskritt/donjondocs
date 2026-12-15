@@ -1,0 +1,1190 @@
+{
+  "style": "Voidrunner",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Academic",
+      "description": "Medium Humanoid (CR 1) — AC 13, HP 32, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Academic\n> *Medium Humanoid (CR 1)*\n> ___\n> - **Armor Class** 13 (synthweave)\n> - **Hit Points** 32 (5d8 + 10; bloodied 16)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Saving Throws** Int +5, Wis +3\n> - **Skills** Computers +5, Engineering +5, Investigation +3\n> - **Senses** passive Perception 11\n> - **Languages** any three\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***Vibroknife.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) thunder damage.\n>\n> ***Energy Blaster.*** Ranged Weapon Attack: +5 to hit, range 100/300, one target. Hit: 8 (2d4 + 3) fire damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Agent",
+      "description": "Medium Humanoid (CR 4) — AC 16, HP 67, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Agent\n> *Medium Humanoid (CR 4)*\n> ___\n> - **Armor Class** 16 (synthweave)\n> - **Hit Points** 67 (9d8 + 27; bloodied 33)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|16 (+3)|14 (+2)|16 (+3)|18 (+4)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Saving Throws** Dex +6, Int +4\n> - **Skills** Deception +6 (+1d6), Insight +5, Persuasion +6, Stealth +6 (+1d4)\n> - **Senses** passive Perception 13\n> - **Languages** any four\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Evasion.*** When the agent makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Sneak Attack (1/Turn).*** The agent deals an extra 17 (5d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the agent’s target is within 5 feet of an ally of the agent while the agent doesn’t have disadvantage on the attack.\n>\n> ### Actions\n> ***Vibroknife.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) thunder damage.\n>\n> ***Blaster.*** Ranged Weapon Attack: +6 to hit, range 50/150, one target. Hit: 9 (2d4 + 4) force damage.\n>\n> ### Bonus Actions\n> ***Fascinate.*** A creature that can see the agent within 30 feet makes a DC 14 Wisdom saving throw. On a failure, until the start of the agent’s next turn, attack rolls against the creature gain an expertise die and the creature has disadvantage on Perception checks.\n>\n> ***Viper Retainer (1).*** One creature within 5 feet must succeed on a DC 14 Constitution saving throw, taking 6 (1d12) poison damage on a failed save."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Assaultskull",
+      "description": "Small Undead (CR 2) — AC 13, HP 45, Speed 0 ft., fly 40 ft. (hover).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Assaultskull\n> *Small Undead (CR 2)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 45 (6d6 + 18; bloodied 22)\n> - **Speed** 0 ft., fly 40 ft. (hover)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|16 (+3)|17 (+3)|3 (-4)|15 (+2)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** Str +3\n> - **Skills** Intimidation +1 (+1d8), Perception +4 (+1d8)\n> - **Damage Resistances** necrotic\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, deafened, fatigue, frightened, paralyzed, poisoned, strife\n> - **Senses** darkvision 120 ft., passive Perception 18\n> - **Languages** understands the language of its creator but cannot speak\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Macabre.*** The assaultskull has advantage on Intimidation checks made against humanoids.\n>\n> ***Networking.*** When the assaultskull uses its Sensor Sweep, ally mechanoskulls within 500 feet are able to see with its blindsight.\n>\n> ### Actions\n> ***Mouthblade.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8+3) slashing damage.\n>\n> ***Eyelaser.*** Ranged Weapon Attack: +5 to hit, range 120/240 ft., one target. Hit: 7 (1d8+3) radiant damage.\n>\n> ***Elemental Blast (Recharge 6).*** The assaultskull unleashes elemental energies in a 30-foot-long, 5-foot-wide line, choosing which when it uses this attack (acid, cold, fire, or lightning). Each creature in that area makes a DC 13 Dexterity saving throw, taking 10 (2d8) elemental damage on a failure or half damage on a success.\n>\n> ### Bonus Actions\n> ***Hyperneedle (3/Day).*** Ranged Weapon Attack: +5 to hit, range 200/800 ft., one target. Hit: 10 (2d6+3) piercing damage.\n>\n> ***Sensor Sweep (Recharge 4–6).*** The assaultskull gains blindsight to a range of 60 feet until the start of its next turn.\n>\n> ### Reactions\n> ***Overclock (1/Day, While Bloodied).*** The assaultskull takes the Dash action when a creature misses it with an attack."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Astral Whale",
+      "description": "Titanic Monstrosity (CR 13) — AC 16, HP 912, Speed 0 ft., fly 60 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "13",
+        "a5e_monster": {
+          "cr": "13",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Astral Whale\n> *Titanic Monstrosity (CR 13)*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 912 (32d20 + 576; bloodied 456)\n> - **Speed** 0 ft., fly 60 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |50 (+20)|10 (+0)|46 (+18)|18 (+4)|16 (+3)|16 (+3)|\n> ___\n> - **Proficiency** +5; Maneuver DC 33\n> - **Damage Immunities** cold, thunder, psychic\n> - **Condition Immunities** prone\n> - **Senses** blindsight 1 zone, passive Perception 13\n> - **Languages** Astral Whale; telepathy 1 zone (no maximum distance with other astral whales)\n> - **Challenge** 13 (10,000 XP)\n> ___\n> ***Telepathic Vibrations.*** A starship or object that enters the zone of an astral whale or whales or starts its turn there makes a DC saving throw, taking 100 (3d10 × 10) thunder damage. Also on a failure, creatures aboard an affected starship are poisoned until the end of their next turns.\n>\n> ### Actions\n> ***Multiattack.*** The whale makes two tail attacks.\n>\n> ***Tail.*** Melee Weapon Attack: +25 to hit, reach melee, one target. Hit: 77 (5d20 + 20) bludgeoning damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Behemoth Tyrant",
+      "description": "Elite Legendary Gargantuan Monstrosity (Titan) (CR 15) — AC 18, HP 525, Speed 60 ft., swim 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "15",
+        "a5e_monster": {
+          "cr": "15",
+          "monster_role": "elite",
+          "legendary": true
+        },
+        "stat_block_md": "___\n> ## Behemoth Tyrant\n> *Elite Legendary Gargantuan Monstrosity (Titan) (CR 15)*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 525 (30d20 + 210; bloodied 212)\n> - **Speed** 60 ft., swim 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|10 (+0)|24 (+7)|6 (-2)|14 (+2)|10 (+0)|\n> ___\n> - **Proficiency** +5; Maneuver DC 20\n> - **Saving Throws** Con +12, Int +3, Wis +7\n> - **Condition Immunities** charmed, fatigue, frightened, stunned\n> - **Senses** blindsight 30 ft. (blind beyond that range with its mouth closed), passive Perception 12\n> - **Languages** —\n> - **Challenge** 15 (26,000 XP)\n> ___\n> Behemoth Weak Point: Mouth Eyes. While the behemoth’s mouth is open, the eyes inside its mouth can be targeted by any attack that can reach them (the behemoth is 60 feet tall). Attacks made against the inside of the behemoth’s mouth are made against AC 10. If the behemoth takes at least 15 damage from a single attack in this way, it closes its mouth.\n>\n> ***Legendary Resistance (3/Day).*** When the behemoth fails a saving throw, it can choose to succeed instead, provided it is not blinded. When it does so, it becomes petrified.\n>\n> ***Petrification.*** The behemoth can use an action to become petrified or return to its normal form while petrified. While petrified, it is indistinguishable from a statue. It can perceive its surroundings but can’t take actions other than to return to its normal form.\n>\n> ### Actions\n> ***Multiattack.*** The behemoth makes two claw attacks and one tail attack. If its mouth is open, it can replace one attack with a bite attack or a roar.\n>\n> ***Bite (While Mouth is Open).*** Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 33 (4d12 + 7) piercing damage plus 9 (2d8) poison damage. After a hit or miss, the behemoth’s mouth is closed.\n>\n> ***Claw.*** Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 17 (4d4 + 7) slashing damage.\n>\n> ***Tail.*** Melee Weapon Attack: +12 to hit, reach 20 ft., one target that has not grabbed onto the behemoth. Hit: 21 (4d6 + 7) bludgeoning damage, and the target must succeed on a DC 20 Strength saving throw or be knocked prone and pushed up to 10 feet directly away from the behemoth.\n>\n> ***Swat.*** The behemoth makes a claw attack against a creature that has grabbed onto it. On a success, the target is pushed into an unoccupied space within 5 feet of the behemoth and knocked prone, taking falling damage if appropriate. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex Thunderous Roar (While Bloodied, While Mouth is Open). The behemoth looses a roar in a 90-foot cone. Each creature in the area makes a DC 20 Constitution saving throw, taking 55 (10d10) thunder damage on a failure or half damage on a success. Also on a failure, a creature is deafened for 1 minute.\n>\n> ### Legendary Actions\n> The behemoth can take 2 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature’s turn. It regains spent legendary actions at the start of its turn.\n>\n> ***Claw.*** The behemoth makes a claw attack.\n>\n> ***Mouth.*** The behemoth opens or closes its mouth."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Bounty Hunter",
+      "description": "Medium Humanoid (CR 5) — AC 17, HP 60, Speed 30 ft., fly 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "a5e_monster": {
+          "cr": "5",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Bounty Hunter\n> *Medium Humanoid (CR 5)*\n> ___\n> - **Armor Class** 17 (composite armor)\n> - **Hit Points** 60 (8d8 + 24; bloodied 30)\n> - **Speed** 30 ft., fly 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|16 (+3)|12 (+1)|14 (+2)|12 (+1)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Saving Throws** Str +6, Dex +7\n> - **Skills** Athletics +5, Intimidation +4, Survival +5 (+1d6), Perception +5\n> - **Senses** passive Perception 15\n> - **Languages** any three\n> - **Challenge** 5 (700 XP)\n> ___\n> ***Bounty Hunter Gear.*** The bounty hunter’s jetpack grants them a flight speed (included in their statistics).\n>\n> ### Actions\n> ***Multiattack.*** The bounty hunter makes two attacks.\n>\n> ***Combat Chainsaw.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 3) slashing damage.\n>\n> ***Ion Cannon.*** Ranged Weapon Attack: +7 to hit, range 150/600, one target. Hit: 13 (2d8 + 4) fire damage.\n>\n> ***Netcaster.*** Ranged Weapon Attack: +7 to hit, range 30/120, one target. A corporeal Large or smaller creature that cannot move through a space one inch or smaller is restrained by a net until it is freed. A creature can use its action to make a DC 15 Strength check, freeing itself or another creature within its reach on a success. The net has AC 10, 15 hit points, and is immune to bludgeoning, poison, and psychic damage.\n>\n> ***Stun Grenade (3).*** Each creature within 15 feet of a point within 20 feet makes a DC 15 Dexterity saving throw, taking 10 (3d6) thunder damage on a failed save or half damage on a success. Also on a failed save, the target is rattled until the end of its next turn. A creature that fails the saving throw by 5 or more is stunned instead of rattled until the end of its next turn.\n>\n> ### Bonus Actions\n> ***Focus Fire.*** The bounty hunter chooses one creature they can see within 100 feet. The bounty hunter gains advantage on the next attack made against the creature before the beginning of the bounty hunter’s next turn. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Brainstorm",
+      "description": "Titanic Monstrosity (CR 8) — AC 14, HP 512, Speed 0 ft., fly 40 ft. (spacefaring slow).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "8",
+        "a5e_monster": {
+          "cr": "8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Brainstorm\n> *Titanic Monstrosity (CR 8)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 512 (25d20 + 250; bloodied 256)\n> - **Speed** 0 ft., fly 40 ft. (spacefaring slow)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |40 (+15)|12 (+2)|30 (+10)|16 (+3)|16 (+3)|18 (+4)|\n> ___\n> - **Proficiency** +3; Maneuver DC 26\n> - **Damage Immunities** bludgeoning, piercing, slashing\n> - **Condition Immunities** charmed, fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained\n> - **Senses** passive Perception\n> - **Languages** All, telepathy throughout zone\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ***Life Sense.*** The brainstorm knows the location of all living creatures within its zone and can overhear their speech.\n>\n> ***Mind Maze.*** Visibility inside the cloud is limited to a few thousand feet. When a starship tries to leave the brainstorm’s zone, the pilot must succeed on a DC 18 Intelligence saving throw. On a failure, the ship does not leave the zone.\n>\n> ***Scrambled Systems.*** While in the brainstorm’s zone, a starship is unable to use communications or take sensor readings.\n>\n> ### Actions\n> ***Multiattack.*** The brainstorm uses Buffeting Force and Psychic Storm.\n>\n> ***Buffeting Force.*** Each starship in the zone makes a DC 16 Constitution saving throw, taking 70 (2d6 × 10) force damage on a failure or half damage on a success.\n>\n> ***Psychic Storm.*** The brainstorm targets up to three creatures in the zone. Each target makes a DC 18 Charisma saving throw, taking 21 (6d6) psychic damage on a failure or half damage on a success.\n>\n> ***Domination.*** The brainstorm targets a creature within the zone or an adjacent zone. The target makes a DC 15 Wisdom saving throw; on a failure it is charmed by the brainstorm until the beginning of the anomaly’s next turn. While charmed, the target has a telepathic connection with the brainstorm and follows the brainstorm’s instructions. If a creature makes its saving throw or the effect ends for it, it is immune to Domination for the next 24 hours.\n>\n> ### Bonus Actions\n> ***Illusory Ship.*** The brainstorm creates an illusory copy of a starship. The starship appears in the brainstorm’s zone or in an adjacent zone. The brainstorm can move the starship at any speed and even make it appear to fire weapons but not deal damage. The illusion disappears if the brainstorm dismisses it or ends its turn without using a bonus action to maintain it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Cadet",
+      "description": "Medium Humanoid (CR 1/4) — AC 13, HP 19, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Cadet\n> *Medium Humanoid (CR 1/4)*\n> ___\n> - **Armor Class** 13 (synthweave)\n> - **Hit Points** 19 (3d8 + 6; bloodied 9)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|14 (+2)|14 (+2)|14 (+2)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Dex +4\n> - **Skills** Computers +4, Engineering +4\n> - **Senses** passive Perception 11\n> - **Languages** any two\n> - **Challenge** 1/4 (100 XP)\n> ___\n> ### Actions\n> ***Shock Mace.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) lightning damage.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +4 to hit, range 120/360, one target. Hit: 9 (2d6 + 2) piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Captain",
+      "description": "Medium Humanoid (CR 6) — AC 16, HP 105, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "a5e_monster": {
+          "cr": "6",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Captain\n> *Medium Humanoid (CR 6)*\n> ___\n> - **Armor Class** 16 (synthweave)\n> - **Hit Points** 105 (14d8 + 42; bloodied 52)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|16 (+3)|18 (+4)|14 (+2)|16 (+3)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Saving Throws** Dex +7, Int +7, Wis +5\n> - **Skills** Computers +7, Engineering +7, Intimidation +6, Persuasion +6\n> - **Senses** passive Perception 12\n> - **Languages** any three\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The captain makes one attack and uses Order.\n>\n> ***Heavy Saber.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.\n>\n> ***Blaster.*** Ranged Weapon Attack: +7 to hit, range 50/150, one target. Hit: 9 (2d4 + 4) force damage.\n>\n> ***Order.*** A creature of the captain’s choice within 100 feet of the captain uses their reaction to move up to their speed or take an action. The creature must be able to hear the captain and be under the captain’s command."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Civilian",
+      "description": "Medium Humanoid (CR 0) — AC 10, HP 4, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "0",
+        "a5e_monster": {
+          "cr": "0",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Civilian\n> *Medium Humanoid (CR 0)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 4 (1d8; bloodied 2)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 10\n> - **Skills** any one skill +2\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 0 (10 XP)\n> ___\n> ### Actions\n> ***Light Baton.*** Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Civilian Throng",
+      "description": "Huge Group of Medium Humanoids (CR 2) — AC 10, HP 45, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Civilian Throng\n> *Huge Group of Medium Humanoids (CR 2)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 45 (10d8; bloodied 22)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 10\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 2 (700 XP)\n> ___\n> ***Area Vulnerability.*** The mob takes double damage from any effect that targets an area.\n>\n> ***Mob Dispersal.*** When the mob is reduced to 0 hit points, it turns into 5 (1d6 + 2) civilians with 2 hit points.\n>\n> ***Mob.*** The mob is composed of 10 or more civilians. If it is subjected to a psionic ability, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with\n>\n> ***Medium or smaller creatures or objects.*** The mob can move through any opening large enough for one Medium creature.\n>\n> ### Actions\n> ***Light Batons.*** Melee Weapon Attack: +2 to hit, reach 5 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage, or half damage if the mob is bloodied.\n>\n> ***Debris.*** Ranged Weapon Attack: +2 to hit, range 10/30 ft., up to two targets. Hit: 10 (4d4) bludgeoning damage, or half damage if the mob is bloodied."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Cleaning Droid",
+      "description": "Medium Construct (CR 1) — AC 12, HP 58, Speed 25 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Cleaning Droid\n> *Medium Construct (CR 1)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 58 (9d8 + 18; bloodied 28)\n> - **Speed** 25 ft.\n> - **Initiative** Dex +0 (10), Insight -1 (9), Perception +1 (11)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|10 (+0)|15 (+2)|6 (-2)|8 (-1)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** Str +5, Dex +0, Con +5, Int –2, Wis –1, Cha –1\n> - **Skills** Perception +1\n> - **Damage Vulnerabilities** Lightning\n> - **Damage Resistances** Bludgeoning\n> - **Damage Immunities** Poison, Psychic\n> - **Senses** Blindsight 40 ft., passive Perception 11\n> - **Languages** —\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***Clean Sweep.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) Bludgeoning damage and target must succeed on a DC 12 Dexterity save or be knocked prone."
+      },
+      "reference": "Alpha Star Magazine #2"
+    },
+    {
+      "name": "Cloak Ray",
+      "description": "Large Monstrosity (CR 3) — AC 14, HP 52, Speed 0 ft., fly 60 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "3",
+        "a5e_monster": {
+          "cr": "3",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Cloak Ray\n> *Large Monstrosity (CR 3)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 52 (7d10 + 14; bloodied 26)\n> - **Speed** 0 ft., fly 60 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|18 (+4)|14 (+2)|5 (-3)|10 (+0)|5 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Damage Immunities** lightning\n> - **Senses** passive Perception 10\n> - **Languages** —\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Energy Drain.*** The cloak ray attaches itself to a target starship or other device that is huge or larger in the same zone. While a cloak ray is attached, the target’s attacks deal half damage, its shields cannot recharge, it cannot go to FTL, and the ray’s bite attack automatically hits the target. A creature operating in the same combat zone (or the target itself if it is a creature or has the mecha property) can use an action to make a DC 12 Strength check, detaching the ray on a success. While the ray is invisible and attached to a starship or device, a creature can use a bonus action to make a DC 12\n>\n> ***Engineering check to pinpoint the creature’s location.*** On a success, the creature ignores the ray’s invisibility until the ray detaches from its target.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +6 to hit, melee range, one target. Hit: 17 (2d12 + 4) piercing damage and the cloak ray attaches to the target (see Energy Drain). The attachment ends when the ray dies or chooses to end it (no action necessary).\n>\n> ***Tail.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage and the ray can immediately move to an adjacent combat zone.\n>\n> ***Cloak.*** The ray turns invisible until it attacks or is reduced to 0 hit points."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Contract Killer",
+      "description": "Medium Humanoid (CR 6) — AC 16, HP 93, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "a5e_monster": {
+          "cr": "6",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Contract Killer\n> *Medium Humanoid (CR 6)*\n> ___\n> - **Armor Class** 16 (synthweave)\n> - **Hit Points** 93 (11d8 + 44; bloodied 46)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|18 (+4)|18 (+4)|14 (+2)|14 (+2)|16 (+3)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Saving Throws** Dex +7, Int +5\n> - **Skills** Acrobatics +7 (+1d6), Deception +6 (+1d6), Stealth +7 (+1d6)\n> - **Senses** passive Perception 12\n> - **Languages** any three\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Assassinate.*** During the first turn of combat, the contract killer has advantage on attack rolls against any creature that hasn’t acted.\n>\n> ***Evasion.*** When the contract killer makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Sneak Attack (1/Turn).*** The contract killer deals an extra 21 (6d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the contract killer’s target is within 5 feet of an ally of the contract killer while the contract killer doesn’t have disadvantage on the attack.\n>\n> ### Actions\n> ***Multiattack.*** The contract killer makes two vibroknife attacks.\n>\n> ***Vibroknife.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) thunder damage.\n>\n> ***Long-Range Rifle.*** Ranged Weapon Attack: +7 to hit, range 240/720, one target. Hit: 11 (2d6 + 4) piercing damage.\n>\n> ### Reactions\n> ***Bullet Time.*** When targeted by a ranged attack by a creature they can see, the contract killer moves up to their speed. If this movement puts them in full cover, the attack automatically misses. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Crewmember",
+      "description": "Medium Humanoid (CR 1/8) — AC 12, HP 9, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/8",
+        "a5e_monster": {
+          "cr": "1/8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Crewmember\n> *Medium Humanoid (CR 1/8)*\n> ___\n> - **Armor Class** 12 (synthweave)\n> - **Hit Points** 9 (2d8; bloodied 4)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 10\n> - **Skills** Computers +2, Engineering +2\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ### Actions\n> ***Tactical Baton.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage.\n>\n> ***Pistol.*** Ranged Weapon Attack: +2 to hit, range 50/150, one target. Hit: 5 (2d4) piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Decoyskull",
+      "description": "Tiny Undead (CR 1) — AC 12, HP 18, Speed 0 ft., fly 30 ft. (hover).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Decoyskull\n> *Tiny Undead (CR 1)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 18 (4d4 + 8; bloodied 9)\n> - **Speed** 0 ft., fly 30 ft. (hover)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |7 (-2)|15 (+2)|14 (+2)|3 (-4)|12 (+1)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Dex +4\n> - **Skills** Deception +1 (+1d8) , Perception +3\n> - **Damage Resistances** necrotic\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, fatigue, frightened, paralyzed, poisoned, strife\n> - **Senses** darkvision 60 ft., passive Perception 13\n> - **Languages** understands the language of its creator but cannot speak\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Networking.*** When the decoyskull uses its Sensor Sweep, ally mechanoskulls within 500 feet are able to see with its blindsight.\n>\n> ### Actions\n> ***Slam.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) bludgeoning damage.\n>\n> ***Eyelaser.*** Ranged Weapon Attack: +4 to hit, range 120/240 ft., one target. Hit: 5 (1d6+2) radiant damage.\n>\n> ### Bonus Actions\n> ***Nimble Action.*** The decoyskull takes the Dash or Disengage action.\n>\n> ***Sensor Sweep (Recharge 4–6).*** The decoyskull gains blindsight to a range of 60 feet until the start of its next turn.\n>\n> ### Reactions\n> ***Self-Destruct.*** When an attack, effect, or spell would reduce the decoyskull to 0 hit points, it moves up to 20 feet and explodes with flames in a 20-foot radius. Each creature in that area makes a DC 12 Dexterity saving throw, taking 18 (4d8) fire damage on a failure or half damage on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Enforcer",
+      "description": "Medium Humanoid (CR 2) — AC 13, HP 45, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Enforcer\n> *Medium Humanoid (CR 2)*\n> ___\n> - **Armor Class** 13 (leather armor)\n> - **Hit Points** 45 (6d8 + 18; bloodied 22)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|12 (+1)|16 (+3)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Skills** Intimidation +2 (+1d4)\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 2 (450 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The enforcer makes two battle gauntlet attacks.\n>\n> ***Battle Gauntlet.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.\n>\n> ***Flamethrower.*** The enforcer projects fire in a 15 foot cone. Each creature in the area makes a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save or half damage on a success. Unattended flammable objects are ignited."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Engineer",
+      "description": "Medium Humanoid (CR 1) — AC 13, HP 32, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Engineer\n> *Medium Humanoid (CR 1)*\n> ___\n> - **Armor Class** 13 (synthweave)\n> - **Hit Points** 32 (5d8 + 10; bloodied 16)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Saving Throws** Int +5, Wis +3\n> - **Skills** Computers +5, Engineering +5, Investigation +3\n> - **Senses** passive Perception 11\n> - **Languages** any three\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***Vibroknife.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) thunder damage.\n>\n> ***Energy Blaster.*** Ranged Weapon Attack: +5 to hit, range 100/300, one target. Hit: 8 (2d4 + 3) fire damage.\n>\n> ### Variant Modifications\n> The engineer is skilled with machinery and devices. The engineer has a 1d6 expertise die on Engineering checks. The engineer has the following additional action:\n>\n> ***Concussion Grenade (2).*** Each creature within 15 feet of a point within 20 feet makes a DC 11 Dexterity saving throw, taking 10 (3d6) thunder damage on a failed save or half damage on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Exterminator Commander",
+      "description": "Elite Medium Construct (CR 6) — AC 16, HP 234, Speed 0 ft., fly 30 ft. (hover).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "a5e_monster": {
+          "cr": "6",
+          "monster_role": "elite",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Exterminator Commander\n> *Elite Medium Construct (CR 6)*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 234 (26d10 + 104; bloodied 117)\n> - **Speed** 0 ft., fly 30 ft. (hover)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|13 (+1)|12 (+1)|10 (+0)|1 (-5)|\n> ___\n> - **Proficiency** +3; Maneuver DC 14\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, fatigue, frightened, paralyzed, petrified, poisoned\n> - **Senses** blindsight 10 ft., passive Perception 13\n> - **Languages** Common, Machine\n> - **Challenge** 6 (4,600 XP)\n> ___\n> ***Loudspeaker.*** The exterminator drone can make its voice heard up to 300 feet away.\n>\n> ***Disintegration.*** A creature reduced to 0 hit points by an exterminator drone’s exterminate attack dies instantly, and does not roll death saving throws.\n>\n> ### Actions\n> ***Multiattack.*** The exterminator drone attacks twice with its laser.\n>\n> ***Laser.*** Ranged Weapon Attack: +7 to hit, range 60 ft., one target. Hit: 11 (3d6+1) radiant damage.\n>\n> ***Exterminate (Recharge 5-6).*** Ranged Weapon Attack: +7 to hit, range 60 ft., one target. Hit: 35 (5d12+3) radiant damage.\n>\n> ### Variant Modifications\n> Exterminators are sometimes led by a more powerful commander. The exterminator commander is an elite monster, equivalent to two CR 6 encounters (4,600 XP). It has 234 (26d10 + 104; bloodied 117) hit points. The exterminator commander has the following additional legendary actions which is can only use while bloodied:\n>\n> ***Elite Recovery.*** The exterminator commander ends one negative effect currently affecting it. It can use this action as long as it has at least 1 hit point, even while unconscious or incapacitated. The exterminator commander also gains the following action:\n>\n> ***Concentrate Fire.*** The exterminator commander designates a single target within range of its laser. All exterminators within 30 feet of the exterminator commander immediately make one laser attack against that target."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Exterminator Emperor",
+      "description": "Large Construct (CR 12) — AC 17, HP 196, Speed 0 ft., fly 30 ft. (hover).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "12",
+        "a5e_monster": {
+          "cr": "12",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Exterminator Emperor\n> *Large Construct (CR 12)*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Hit Points** 196 (30d10 + 30; bloodied 98)\n> - **Speed** 0 ft., fly 30 ft. (hover)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|12 (+1)|16 (+3)|18 (+4)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +4; Maneuver DC 15\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, fatigue, frightened, paralyzed, petrified, poisoned\n> - **Senses** blindsight 10 ft., passive Perception 14\n> - **Languages** Common, Machine\n> - **Challenge** 12 (8,400 XP)\n> ___\n> ***Loudspeaker.*** The exterminator emperor can make its voice heard up to 300 feet away.\n>\n> ***Disintegration.*** A creature reduced to 0 hit points by an exterminator emperor’s exterminate attack dies instantly, and does not roll death saving throws.\n>\n> ### Actions\n> ***Multiattack.*** The exterminator drone attacks twice with its laser.\n>\n> ***Laser.*** Ranged Weapon Attack: +9 to hit, range 60 ft., one target. Hit: 21 (6d6) radiant damage.\n>\n> ***Exterminate (Recharge 5-6).*** Ranged Weapon Attack: +7 to hit, range 60 ft., one target. Hit: 62 (8d12+10) radiant damage.\n>\n> ### Reactions\n> ***Defense Shield.*** When targeted by a ranged attack, the exterminator emperor activates a defensive forcefield which grants it a +2 AC bonus to that attack."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Functionary",
+      "description": "Medium Humanoid (CR 0) — AC 10, HP 4, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "0",
+        "a5e_monster": {
+          "cr": "0",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Functionary\n> *Medium Humanoid (CR 0)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 4 (1d8; bloodied 2)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 10\n> - **Skills** any one skill +2\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 0 (10 XP)\n> ___\n> ### Actions\n> ***Light Baton.*** Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage.\n>\n> ### Variant Modifications\n> The functionary is a part of a bureaucracy or an expert on a particular subject. The functionary has an Intelligence of 12 (+1) and makes Computers and Culture skill checks with a +3 bonus."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Giant Leech Creeper",
+      "description": "Medium Beast (CR 2) — AC 14, HP 45, Speed 10 ft., climb 10 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Giant Leech Creeper\n> *Medium Beast (CR 2)*\n> ___\n> - **Armor Class** 14 (11 while attached)\n> - **Hit Points** 45 (9d8; bloodied 23)\n> - **Speed** 10 ft., climb 10 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |15 (+3)|12 (+1)|12 (+1)|2 (-4)|8 (-1)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** —\n> - **Skills** Stealth +3\n> - **Senses** tremorsense 60 ft., passive Perception 9\n> - **Languages** —\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Amphibious.*** The giant leech creeper can breathe both air and water.\n>\n> ***Fire Fear.*** When the giant leech creeper comes within 3 feet of an open flame, it detaches if attached to a host.\n>\n> ### Actions\n> ***Latch On.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (2d6) piercing damage, and the giant leech creeper attaches to the target. A creature can use an action to make a DC 13 Strength saving throw to detach it, and it can detach itself as a bonus action.\n>\n> ***Blood Drain.*** The giant leech creeper drains blood from the creature it is attached to. The creature loses 15 (3d10) hit points. After the creeper has drained 60 hit points, it detaches itself and can’t use Blood Drain again until it finishes a rest. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Gregor Splatz",
+      "description": "Medium Humanoid (CR 4) — AC 14, HP 104, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Gregor Splatz\n> *Medium Humanoid (CR 4)*\n> ___\n> - **Armor Class** 14 (scales)\n> - **Hit Points** 104 (16d8 + 32; bloodied 52)\n> - **Speed** 30 ft.\n> - **Initiative** Dex +1 (11), Insight +0 (10), Perception +2 (12)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|15 (+2)|9 (-1)|10 (+0)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Str +2, Dex +1, Con +4, Int -1, Wis +0, Cha -1\n> - **Skills** Perception +2, Insight +2\n> - **Damage Resistances** Cold\n> - **Senses** passive Perception 12\n> - **Languages** Common\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Sniper.*** Gregor adds double his proficiency to Long-Range Rifle attack and damage rolls.\n>\n> ### Actions\n> ***Multiattack.*** Gregor attacks twice times with his Long-Range Rifle.\n>\n> ***Knife.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage.\n>\n> ***Long-Range Rifle.*** Ranged Weapon Attack: +5 to hit, range 240/720, one target. Hit: 16 (2d10 + 5) piercing damage.\n>\n> ### Bonus Actions\n> ***Slink.*** Gregor can take the Hide action as a bonus action.\n>\n> ### Reactions\n> ***Go to Ground.*** Trigger: A creature makes a ranged attack against Gregor. Response: Gregor’s AC increases by 2. Gregor may not make a multiattack for the rest of this round. VENDING MACHINE CHALLENGE ¼ MEDIUM CONSTRUCT 50 XP AC 10 HP 37 (5d8 + 15; bloodied 18) Speed 0 ft. Initiative Dex -5 (5), Insight -2 (8), Perception -2 (8) STR DEX CON INT WIS CHA 14 (+2) 1 (-5) 16 (+3) 6 (-2) 6 (-2) 6 (-2) Saving Throws Str +4, Dex -5, Con +5, Int –2, Wis –2, Cha –2 Skills Damage Immunities Poison, Psychic Damage Resistances Bludgeoning Damage Vulnerabilities Lightning Senses blindsight 40 ft., passive Perception 8 Languages —\n>\n> ### Actions\n> ***Multiattack.*** The vending machine attacks twice with its snack attack.\n>\n> ***Snack Attack.*** Ranged Weapon Attack: +1 to hit, 20/40 ft., one target. Hit: 3 (1d6) bludgeoning damage and DC8 Wisdom save (DC 12 if the target is raging). On a failure the target must attack the vending machine on their next turn."
+      },
+      "reference": "Alpha Star Magazine #2"
+    },
+    {
+      "name": "Gruhnka Hunter",
+      "description": "Large Aberration (CR 7) — AC 16, HP 93, Speed 40 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "7",
+        "a5e_monster": {
+          "cr": "7",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Gruhnka Hunter\n> *Large Aberration (CR 7)*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 93 (11d8 + 44; bloodied 46)\n> - **Speed** 40 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|20 (+5)|18 (+4)|7 (-2)|14 (+2)|6 (-2)|\n> ___\n> - **Proficiency** +3; Maneuver DC 16\n> - **Saving Throws** Dex +8\n> - **Skills** Perception +5, Stealth +8\n> - **Damage Immunities** psychic\n> - **Senses** passive Perception 15\n> - **Languages** —\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Psionic Hunter.*** The gruhnka hunter has advantage on saving throws against psionic effects. Track, Follow, Kill. The gruhnka hunter ignores difficult terrain when moving in the direction of prey marked by its Eyes of the Hunter ability.\n>\n> ***Psionic Mutation.*** Gruhnka hunters mutate when they devour psionic energy. They are found with one Psionic Mutation (see Table: Psionic Mutations).\n>\n> ### Actions\n> ***Multiattack.*** The gruhnka hunter attacks twice with its claws.\n>\n> ***Claws.*** Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 2) slashing damage and the target takes a wound that deals 5 (1d10) ongoing slashing damage. A creature can end the ongoing damage by staunching the wound as an action or by giving the target magical healing.\n>\n> ### Bonus Actions\n> ***Eyes of the Hunter (1/Day).*** The gruhnka hunter chooses a creature that it can see. The creature is marked as prey until the end of the encounter. When attacking this prey, the gruhnka hunter receives a +2 bonus to attack and deals an additional 1d6 piercing damage. A creature remains marked in this way until either it or the gruhnka hunter are incapacitated, dies, or either ends their turn out of line of sight from the other. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex\n>\n> ### Reactions\n> ***Devour and Adapt.*** If a gruhnka reduces a creature to 0 hit points, they manifest a new power if the creature was a psionic user or had a psionic equipment (see table “Psionic Mutations”). The gruhnka hunter increases its challenge rating by 1 for each additional Psionic Mutation."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Gruhnka Tadpole",
+      "description": "Tiny Aberration (CR 1/4) — AC 11, HP 13, Speed 20 ft., swim 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Gruhnka Tadpole\n> *Tiny Aberration (CR 1/4)*\n> ___\n> - **Armor Class** 11 (natural armor)\n> - **Hit Points** 13 (3d4 + 6; bloodied 6)\n> - **Speed** 20 ft., swim 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|14 (+2)|7 (-2)|12 (+1)|6 (-2)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Dex +4\n> - **Skills** Perception +3, Stealth +4\n> - **Damage Immunities** psychic\n> - **Senses** passive Perception 13\n> - **Languages** —\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Psionic Hunter.*** The gruhnka tadpole has advantage on saving throws against psionic effects. Track, Follow, Kill. The gruhnka tadpole ignores difficult terrain when moving in the direction of prey marked by its Eyes of the Hunter ability.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 3 (1d4) piercing damage.\n>\n> ### Bonus Actions\n> ***Eyes of the Hunter (1/Day).*** The gruhnka tadpole chooses a creature that it can see. The creature is marked as prey until the end of the encounter. When attacking this prey, the gruhnka tadpole receives a +2 bonus to attack and deals an additional 1d6 piercing damage. A creature remains marked in this way until either it or the gruhnka tadpole are incapacitated, dies, or either ends their turn out of line of sight from the other.\n>\n> ### Reactions\n> ***Devour and Adapt.*** If a gruhnka tadpole reduces a creature to 0 hit points, it can use its reaction to mutate into a Small gruhnka hunter."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hollow Folk",
+      "description": "Medium Monstrosity (CR 5) — AC 14, HP 84, Speed 30 ft. when attached; fly 40 ft. (hover) when unattached.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "a5e_monster": {
+          "cr": "5",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Hollow Folk\n> *Medium Monstrosity (CR 5)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 84 (13d8 + 26; bloodied 42)\n> - **Speed** 30 ft. when attached; fly 40 ft. (hover) when unattached\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|18 (+4)|14 (+2)|10 (+0)|14 (+2)|18 (+4)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Skills** Deception +7, Insight +5, Stealth +7\n> - **Damage Vulnerabilities** slashing (while unattached only)\n> - **Damage Resistances** bludgeoning\n> - **Senses** passive Perception 12\n> - **Languages** Common and 2 more; the languages known by the creature it is attached to\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Facade.*** When the hollow folk attaches to a creature, it takes on that creature’s appearance and voice and is indistinguishable from that creature.\n>\n> ***Slashing Sensitivity.*** When the hollow folk takes slashing damage while bloodied and attached to a creature, it detaches from that creature.\n>\n> ### Actions\n> ***Multiattack.*** While attached to a creature, the hollow folk makes 3 attacks with either its slam or a weapon.\n>\n> ***Slam (Attached Only).*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage.\n>\n> ***Weapon (Attached Only).*** The hollow folk uses a weapon carried by the attached target. It is considered proficient with the weapon.\n>\n> ### Bonus Actions\n> ***Attach (Unattached Only).*** Melee Weapon Attack: +7 to hit, reach 5 ft., one humanoid creature that has no attached hollow folk. Hit: The hollow folk plasters itself to the target, becoming grappled and taking on the target’s appearance. When the hollow folk is dealt damage while attached, it takes half the damage (rounded down) and the other half is dealt to the grappled target. Any effect that targets the hollow folk also targets the attached creature. The attached creature can be targeted separately. While the hollow folk is attached, it takes control of the target’s body. It uses its own actions, not the target’s. It shares the memories and languages of the attached creature but none of the creature’s skills or abilities. The hollow folk can detach itself at any time without using an action. The hollow folk detaches when it or the target dies. While attached, the target is conscious but helpless and doesn’t require food or water. It can make a Strength saving throw at the end of each of its turns. After two successes on this saving throw, the target frees itself and detaches the hollow folk. After two failures, the creature no longer makes saving throws to escape. While the hollow folk is attached to the target, the target gains a level of exhaustion every 5 days.\n>\n> ***Blood Drain (Attached Only).*** The hollow folk regains 10 hit points, and the attached creature gains a level of exhaustion. This exhaustion can’t be removed while the hollow folk is attached to the creature."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Id Puppeteer",
+      "description": "Small or Medium Humanoid (CR 9) — AC 12, HP 75, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "9",
+        "a5e_monster": {
+          "cr": "9",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Id Puppeteer\n> *Small or Medium Humanoid (CR 9)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 75 (10d8 + 30; bloodied 37)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|16 (+3)|10 (+0)|16 (+3)|20 (+5)|\n> ___\n> - **Proficiency** +4; Maneuver DC 14\n> - **Saving Throws** Wisdom +7, Charisma +9\n> - **Skills** Insight +7, Deception +9\n> - **Senses** passive Perception 13\n> - **Languages** Common\n> - **Challenge** 9 (5,000 XP)\n> ___\n> ***Damage Denial.*** When the puppeteer takes damage while one or more of its puppets is active, the puppeteer takes half the damage (rounding down) and any active id puppet each takes the other half.\n>\n> ***Uncontrolled Summoning.*** When the puppeteer makes a saving throw, takes damage, or undergoes extreme emotional stress, the puppeteer makes a DC 20 Wisdom saving throw. On a failure, an id puppet appears in an unoccupied space between 60 and 90 feet from the puppeteer. The id puppet acts on its own initiative and is hostile to all creatures, including the puppeteer. The id puppet vanishes after 1 hour. If either the id puppeteer or the id puppet is killed, the id puppet vanishes and does not return. Once an id puppeteer has summoned an id puppet, they can’t do so for 24 hours. Once their id puppet has been killed, they can never summon it again.\n>\n> ### Actions\n> ***Slam.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage plus 9 (2d8) psychic damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Inquisitor",
+      "description": "Medium Humanoid (CR 8) — AC 17, HP 112, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "8",
+        "a5e_monster": {
+          "cr": "8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Inquisitor\n> *Medium Humanoid (CR 8)*\n> ___\n> - **Armor Class** 17 (riot armor)\n> - **Hit Points** 112 (15d8 + 45; bloodied 5\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|16 (+3)|18 (+4)|18 (+4)|16 (+3)|\n> ___\n> - **Proficiency** +3; Maneuver DC 14\n> - **Saving Throws** Str +6, Int +7, Wis +7\n> - **Skills** Culture +6, Intimidation + 6 (+1d6), Insight +7 (+1d6), Investigation +7, Perception +7\n> - **Senses** passive Perception 17\n> - **Languages** any four\n> - **Challenge** 8 (3,900 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The inquisitor makes two attacks.\n>\n> ***Star Sword.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.\n>\n> ***Shotgun.*** Ranged Weapon Attack: +6 to hit, range 150/600, one target. Hit: 12 (2d8 + 3) piercing damage.\n>\n> ### Bonus Actions\n> ***Eye of Truth.*** One creature within 30 feet that can see the inquisitor makes a DC 14 Wisdom saving throw. On a failure, they are frightened until the end of their next turn.\n>\n> ***Grenade Cannon (3).*** Each creature within 15 feet of a point within 150 feet makes a DC 14 Dexterity saving throw, taking 10 (3d6) thunder damage on a failed save or half damage on a success. Also on a failed save, the target is rattled until the end of its next turn. A creature that fails the saving throw by 5 or more is stunned instead of rattled until the end of its next turn.\n>\n> ***Self Destruct Bomb (1).*** Each creature and object within 30 feet of the inquisitor takes 28 (8d6) thunder damage. Creatures other than the inquisitor make a DC 14 Dexterity saving throw, taking half damage on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Karthog",
+      "description": "Large Humanoid (CR 3) — AC 14, HP 84, Speed 30 ft. when attached; fly 40 ft. (hover) when unattached.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "3",
+        "a5e_monster": {
+          "cr": "3",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Karthog\n> *Large Humanoid (CR 3)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 84 (13d8 + 26; bloodied 42)\n> - **Speed** 30 ft. when attached; fly 40 ft. (hover) when unattached\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|14 (+2)|16 (+3)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 15\n> - **Skills** Stealth +4, Survival +2\n> - **Senses** passive Perception 10\n> - **Languages** Common or none\n> - **Challenge** 3 (450 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The karthog makes a greatclub attack and a grab attack. It can replace one attack with Fling.\n>\n> ***Greatclub.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage.\n>\n> ***Grab.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 10 (2d4 + 5) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15) and restrained while grappled. The karthog can have one creature grappled at a time. It can automatically hit a creature it is grappling with its Grab attack.\n>\n> ***Fling.*** The karthog throws one Medium or smaller object or creature it is grappling up to 30 feet. The target lands prone and takes 3 (1d6) bludgeoning damage for each 10 feet thrown. If the karthog throws the target at another creature, that creature makes a DC 12 Dexterity saving throw, taking the same damage on a failure."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Leech Creeper",
+      "description": "Tiny Beast (CR 1/8) — AC 13, HP 2, Speed 5 ft., climb 5 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Pet",
+        "cr": "1/8",
+        "a5e_monster": {
+          "cr": "1/8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Leech Creeper\n> *Tiny Beast (CR 1/8)*\n> ___\n> - **Armor Class** 13 (10 while attached)\n> - **Hit Points** 2 (1d4; bloodied 1)\n> - **Speed** 5 ft., climb 5 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |4 (-3)|16 (+3)|10 (+0)|2 (-4)|8 (-1)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** —\n> - **Skills** Stealth +5\n> - **Senses** tremorsense 60 ft., passive Perception 9\n> - **Languages** —\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ***Amphibious.*** The leech creeper can breathe both air and water.\n>\n> ***Fire Fear.*** When the leech creeper comes within 3 feet of an open flame, it detaches if attached to a host.\n>\n> ### Actions\n> ***Latch On.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 1 piercing damage, and the leech creeper attaches to the target. A creature can use an action to detach it by making a DC 13 Strength check, causing 1 piercing damage to the victim, and it can detach itself as a bonus action.\n>\n> ***Blood Drain.*** The leech creeper drains blood from the creature it is attached to. The creature loses 4 (1d8) hit points. After the creeper has drained 8 hit points, it detaches itself and can’t use Blood Drain again until it finishes a rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Longtongue Ravix",
+      "description": "Large Beast (CR 1) — AC 12, HP 33, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Longtongue Ravix\n> *Large Beast (CR 1)*\n> ___\n> - **Armor Class** 12 (Natural Armor)\n> - **Hit Points** 33 (6d10; bloodied 16)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|10 (+0)|2 (-4)|10 (+0)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Damage Immunities** poison\n> - **Condition Immunities** poisoned\n> - **Senses** Darkvision 30 ft, passive Perception 10\n> - **Languages** —\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Keen Hearing and Smell.*** The longtongue has advantage on Perception checks that rely on hearing and smell.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage plus 4 (1d8) poison damage and the target is grappled (escape DC 12). Until this grapple ends, the longtongue can’t bite another target.\n>\n> ***Swallow.*** The longtongue makes a bite attack against a\n>\n> ***Medium or smaller creature it is grappling.*** If the attack hits and she has not swallowed another creature, the target is swallowed and the grapple ends. A swallowed creature has total cover from attacks from outside the longtongue, it is blinded and restrained, and it takes 7 (2d6) acid damage at the beginning of each of her turns. If the longtongue dies, the target is no longer swallowed.\n>\n> ### Bonus Actions\n> ***Tongue Pull.*** The longtongue chooses a target within 15 feet and forces them to make a DC 12 Strength\n>\n> ***Saving Throw.*** On a failure, the target is pulled into a square adjacent to the longtongue."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Marine",
+      "description": "Medium Humanoid (CR 3) — AC 17, HP 60, Speed 30 ft., fly 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "3",
+        "a5e_monster": {
+          "cr": "3",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Marine\n> *Medium Humanoid (CR 3)*\n> ___\n> - **Armor Class** 17 (composite armor)\n> - **Hit Points** 60 (8d8 + 24; bloodied 30)\n> - **Speed** 30 ft., fly 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|16 (+3)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Str +5, Con +5\n> - **Skills** Athletics +5\n> - **Senses** darkvision 60 ft., passive Perception 11\n> - **Languages** any one\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Marine Gear.*** The marine’s jetpack and nightvision goggles grant them a flight speed and darkvision (included in their statistics).\n>\n> ### Actions\n> ***Multiattack.*** The marine makes two attacks.\n>\n> ***Star Sword.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.\n>\n> ***Phase Rifle.*** Ranged Weapon Attack: +3 to hit, range 120/360, one target. Hit: 9 (2d6 + 2) force damage.\n>\n> ***Concussion Grenade (3).*** Each creature within 15 feet of a point within 20 feet makes a DC 11 Dexterity saving throw, taking 10 (3d6) thunder damage on a failed save or half damage on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mayday",
+      "description": "Gargantuan Aberration (CR 4) — AC 14, HP 300, Speed 0 ft., fly 80 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Mayday\n> *Gargantuan Aberration (CR 4)*\n> ___\n> - **Armor Class** 14 (natural armor)\n> - **Hit Points** 300 (24d20 + 48; bloodied 150)\n> - **Speed** 0 ft., fly 80 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|14 (+2)|18 (+4)|6 (-2)|14 (+2)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Skills** Stealth +4\n> - **Condition Immunities** grappled\n> - **Senses** passive Perception 12\n> - **Languages** —\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Communicator.*** A mayday can eavesdrop on and perfectly replicate any electronic communication, but can’t modify its message or create original communications.\n>\n> ***False Appearance.*** While the mayday is motionless, it is indistinguishable from an inanimate object such as a space vessel.\n>\n> ***Sticky.*** A creature or object that touches the mayday is stuck to the mayday. A creature or vessel can use an action to make a DC 24 Strength check, freeing itself on a success. The effect also ends when the mayday chooses to end it or when the mayday dies.\n>\n> ### Actions\n> ***Multiattack.*** The mayday makes a pseudopod attack and a bite attack.\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, melee range, one target stuck to the mayday. Hit: 46 (4d20 + 4) piercing damage.\n>\n> ***Pseudopod.*** Melee Weapon Attack: +6 to hit, range short, one target not stuck to the mayday. Hit: 22 (4d8 + 4) bludgeoning damage, and the target is subjected to the mayday’s Sticky trait and pulled to melee range.\n>\n> ### Bonus Actions\n> ***Shapeshift.*** The mayday changes its form to resemble an object of its approximate size that it has seen before, such as a starship, space debris, or asteroid, or changes into its true form, which is a silvery blob. Objects it is carrying or stuck to are not transformed. While shapeshifted, its statistics are unchanged. It reverts to its true form if it dies."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Medic",
+      "description": "Medium Humanoid (CR 1) — AC 13, HP 32, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Medic\n> *Medium Humanoid (CR 1)*\n> ___\n> - **Armor Class** 13 (synthweave)\n> - **Hit Points** 32 (5d8 + 10; bloodied 16)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Saving Throws** Int +5, Wis +3\n> - **Skills** Computers +5, Engineering +5, Investigation +3\n> - **Senses** passive Perception 11\n> - **Languages** any three\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***Vibroknife.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) thunder damage.\n>\n> ***Energy Blaster.*** Ranged Weapon Attack: +5 to hit, range 100/300, one target. Hit: 8 (2d4 + 3) fire damage.\n>\n> ### Variant Modifications\n> The medic is trained in battlefield medicine. The medic is proficient with Medicine checks (+5) and has a 1d6 expertise die on such checks. The medic has the following additional action:\n>\n> ***First Aid (Recharge 6).*** One creature within 5 feet regains 14 (4d6) hit points."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mindspore Mushroom",
+      "description": "Medium Plant (CR 1/2) — AC 10, HP 13, Speed 5 ft., climb 5 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "a5e_monster": {
+          "cr": "1/2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Mindspore Mushroom\n> *Medium Plant (CR 1/2)*\n> ___\n> - **Armor Class** 10 (natural armor)\n> - **Hit Points** 13 (2d8 + 4; bloodied 6)\n> - **Speed** 5 ft., climb 5 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |8 (-1)|2 (-4)|14 (+2)|1 (-5)|8 (-1)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 9\n> - **Saving Throws** Int –2, Wis +1\n> - **Condition Immunities** blinded, charmed, deafened, fatigue, frightened, prone, restrained, stunned\n> - **Senses** blindsight 30 ft. (blind beyond this radius), passive Perception 9\n> - **Languages** —\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Death Spore.*** When the mushroom is killed, it immediately recharges and uses Spore.\n>\n> ***False Appearance.*** While motionless, the mindspore mushroom is indistinguishable from a normal fungus.\n>\n> ### Actions\n> ***Spore (Recharge 5–6).*** The mushroom releases a cloud of mindspores. Each creature within 20 feet makes a\n>\n> ***DC 12 Constitution saving throw.*** Creatures immune to poison and creatures with an Intelligence of 6 or less automatically succeed on this saving throw. On a failure, a creature is infected with the mindspores. On a success, a creature takes 9 (2d8) poison damage and is not infected.\n>\n> ***Enchanting Glimmer.*** The mushroom’s luminous fronds glitter with sinister light. A creature of the mushroom’s choice within 60 feet that can see it must succeed on a DC 12 Wisdom saving throw or be charmed by it until the end of its next turn. While charmed, a creature is incapacitated. On its turn, it moves up to its Speed towards the mushroom by the most direct route that avoids unavoidably damaging hazards."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Miner",
+      "description": "Medium Humanoid (CR 1/4) — AC 11, HP 13, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Miner\n> *Medium Humanoid (CR 1/4)*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 13 (2d8 + 4; bloodied 6)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|14 (+2)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Athletics +4, Engineering +2, Survival +2\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***Miner’s Pick.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mnemon",
+      "description": "Large Ooze (CR 4) — AC 7, HP 117, Speed 20 ft., climb 20 ft., swim 20 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Mnemon\n> *Large Ooze (CR 4)*\n> ___\n> - **Armor Class** 7\n> - **Hit Points** 117 (13d10 + 52; bloodied 58)\n> - **Speed** 20 ft., climb 20 ft., swim 20 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|4 (-3)|18 (+4)|14 (+2)|12 (+1)|14 (+2)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Skills** Deception +4, History +4 (+1d4)\n> - **Damage Immunities** acid; bludgeoning, piercing, slashing\n> - **Condition Immunities** blinded, deafened, grappled, fatigue, prone\n> - **Senses** blindsight 60 ft. (blind beyond this radius), passive Perception 11\n> - **Languages** Common, telepathy 180 ft.\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Acidic Body.*** A creature that touches the mnemon or hits it with a melee attack while within 5 feet takes 9 (2d8) acid damage.\n>\n> ***Amorphous.*** The mnemon can pass through an opening as narrow as 1 inch wide without squeezing.\n>\n> ***False Appearance.*** While motionless, the mnemon is indistinguishable from a black surface.\n>\n> ***Mind Sense.*** The mnemon knows the location of all creatures within 180 feet that understand a language.\n>\n> ***Ooze Nature.*** The mnemon doesn’t require air or sleep.\n>\n> ### Actions\n> ***Multiattack.*** The mnemon makes up to 3 pseudopod attacks against different creatures.\n>\n> ***Pseudopod.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 9 (2d8) acid damage, and the target is grappled (escape DC 13). Until this grapple ends, the target is covered with ooze. While covered with ooze, a target is restrained, can’t breathe or speak, and takes 9 (2d8) ongoing acid damage. The mnemon can’t attack a creature it is already grappling. If a creature that understands a language is killed while grappled by this attack, the mnemon gains the creature’s memories."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Noble",
+      "description": "Medium Humanoid (CR 1/4) — AC 11, HP 18, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Noble\n> *Medium Humanoid (CR 1/4)*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 18 (4d8; bloodied 9)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|12 (+1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Skills** Computers +2, Culture +2 (+1d4), History +2, Performance +3\n> - **Senses** passive Perception 10\n> - **Languages** any two\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***Dueling Sword.*** Melee Weapon Attack: +3 to hit, reach 5 ft, one target. Hit: 5 (1d8 + 1) bludgeoning damage.\n>\n> ***Laser Pistol.*** Ranged Weapon Attack: +3 to hit, range 100/300, one target. Hit: 6 (2d4 + 1) radiant damage. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Plague of Trubbies",
+      "description": "Huge Group of Tiny Monstrosities (CR 10) — AC 9, HP 175, Speed 15 ft., climb 15 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "10",
+        "a5e_monster": {
+          "cr": "10",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Plague of Trubbies\n> *Huge Group of Tiny Monstrosities (CR 10)*\n> ___\n> - **Armor Class** 9\n> - **Hit Points** 175 (50d4 + 50; bloodied 87)\n> - **Speed** 15 ft., climb 15 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|9 (-1)|12 (+1)|3 (-4)|12 (+1)|15 (+2)|\n> ___\n> - **Proficiency** +4; Maneuver DC 17\n> - **Senses** blindsight 30 ft., passive Perception 11\n> - **Languages** —\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Area Vulnerability.*** The plague takes double damage from any effect that targets an area.\n>\n> ***Horde.*** The plague is composed of 50 or more trubbies. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with\n>\n> ***Large or smaller creatures or objects.*** The plague can move through any opening large enough for one Tiny creature without squeezing.\n>\n> ***Horde Dispersal.*** When the plague is reduced to 0 hit points, it turns into 2 (1d4) trubbies with 3 hit points each, and 5 (2d4) trubbie buds with 1 hit point each.\n>\n> ***Spider Climb.*** The plague can use its climb speed even on difficult surfaces and upside down on ceilings.\n>\n> ***Supply Sense.*** A plague of trubbies can sense the location of organic material within 1 mile.\n>\n> ### Actions\n> ***Multiattack.*** The plague attacks twice with enzyme squirt and uses consume.\n>\n> ***Enzyme Squirt.*** Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (2d4+5) acid damage.\n>\n> ***Consume.*** Each creature within the plague’s space, makes a DC 17 Constitution saving throw, taking 35 (10d6) acid damage on a failed save or half damage on a success. For each creature damaged this way, the plague regains 5 hit points."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Blackguard",
+      "description": "Medium Humanoid (CR 12) — AC 18, HP 190, Speed 25 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "12",
+        "a5e_monster": {
+          "cr": "12",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Psionic Blackguard\n> *Medium Humanoid (CR 12)*\n> ___\n> - **Armor Class** 18 (power armor)\n> - **Hit Points** 190 (20d8 + 100; bloodied 95)\n> - **Speed** 25 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|20 (+5)|16 (+3)|20 (+5)|16 (+3)|\n> ___\n> - **Proficiency** +4; Maneuver DC 17\n> - **Saving Throws** Dex +8, Cha +7\n> - **Skills** Athletics +9, Insight +9, Intimidation +7 (+1d6), Perception +9\n> - **Damage Resistances** fire\n> - **Senses** tremorsense 5 ft., passive Perception 19\n> - **Languages** any three\n> - **Challenge** 12 (8,400 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The psionic blackguard makes two starsword attacks.\n>\n> ***Starsword.*** Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 10/30, one target. Hit: 11 (1d10 + 5) force damage plus 10 (3d6) fire damage.\n>\n> ### Bonus Actions\n> ***Crushing Weight.*** Ranged Psionic Attack: +8 to hit, no range limit, one target. Hit: 26 (4d12) force damage, or 52 (10d12) force damage against an object.\n>\n> ***Plyometric Leap.*** The psionic blackguard jumps up to 25 feet.\n>\n> ### Reactions\n> ***Deflection.*** If the psionic blackguard is wielding a medium blade and can see their attacker, they add 4 to their AC against one ranged attack that would hit them."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Knight",
+      "description": "Medium Humanoid (CR 9) — AC 18, HP 127, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "9",
+        "a5e_monster": {
+          "cr": "9",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Psionic Knight\n> *Medium Humanoid (CR 9)*\n> ___\n> - **Armor Class** 18\n> - **Hit Points** 127 (15d8 + 60; bloodied 63)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|18 (+4)|16 (+3)|18 (+4)|16 (+3)|\n> ___\n> - **Proficiency** +4; Maneuver DC 16\n> - **Saving Throws** Dex +8, Cha +7\n> - **Skills** Acrobatics +8, Insight +8, Perception +8, Persuasion +7 (+1d6)\n> - **Senses** darkvision 30 ft., tremorsense 5 ft., passive Perception 18\n> - **Languages** any three\n> - **Challenge** 9 (5,000 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The psionic knight makes two starsword attacks.\n>\n> ***Starsword.*** Melee or Ranged Weapon Attack: +8 to hit, reach 5 ft. or range 10/30, one target. Hit: 10 (1d10 + 4) force damage plus 10 (3d6) psychic damage.\n>\n> ### Bonus Actions\n> ***Accelerated Healing (4/Day).*** The psionic knight restores 16 (5d4 + 4) hit points to a creature within 60 feet.\n>\n> ***Reeling Pull.*** A Large or smaller target within 30 feet is pulled up to 30 feet straight towards the psionic knight. If the target is a creature, it may make a\n>\n> ***DC 16 Strength saving throw.*** On a success, it is not pulled.\n>\n> ***Kinetic Burst (Recharge 5–6).*** A creature within 60 feet of the psionic knight makes a DC 16 Dexterity saving throw, taking 19 (3d12) force damage and falling prone on a failed save or taking half damage and not falling prone on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Ravix",
+      "description": "Small Beast (CR 1/2) — AC 12, HP 21, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "1/2",
+        "a5e_monster": {
+          "cr": "1/2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Ravix\n> *Small Beast (CR 1/2)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 21 (6d6; bloodied 10)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|14 (+2)|10 (+0)|2 (-4)|10 (+0)|4 (-3)|\n> ___\n> - **Languages** —\n> - **Challenge** 1/2 (100 XP)\n> ___\n> Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex Proficiency +2; Maneuver DC 12 Senses darkvision 30 ft, passive Perception 10 Languages —\n>\n> ***Keen Hearing and Smell.*** The ravix has advantage on Perception checks that rely on hearing and smell.\n>\n> ***Pack Tactics.*** The ravix has advantage on attack rolls against a creature if at least one of the ravix’s allies is within 5 feet of the creature and the ally isn’t incapacitated.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Ruffian",
+      "description": "Medium Humanoid (CR 1/4) — AC 12, HP 19, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Ruffian\n> *Medium Humanoid (CR 1/4)*\n> ___\n> - **Armor Class** 12 (synthweave)\n> - **Hit Points** 19 (3d8 + 6; bloodied 9)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|12 (+1)|14 (+2)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Saving Throws** Dex +4\n> - **Skills** Deception +2, Intimidation +2\n> - **Senses** passive Perception 11\n> - **Languages** any two\n> - **Challenge** 1/4 (100 XP)\n> ___\n> ### Actions\n> ***Combat knife.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 1) piercing damage.\n>\n> ***Blaster.*** Ranged Weapon Attack: +4 to hit, range 120/360, one target. Hit: 6 (2d4 + 1) fire damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Saboteur",
+      "description": "Medium Humanoid (CR 4) — AC 15, HP 65, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Saboteur\n> *Medium Humanoid (CR 4)*\n> ___\n> - **Armor Class** 15 (canvas armor)\n> - **Hit Points** 65 (10d8 + 20; bloodied 32)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|16 (+3)|14 (+2)|12 (+1)|16 (+3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Saving Throws** Dex +6, Int +4\n> - **Skills** Culture +4, Deception +5, Stealth +6\n> - **Senses** passive Perception 11\n> - **Languages** any two\n> - **Challenge** 4 (2,300 XP)\n> ___\n> ***Evasion.*** When the smuggler makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Sneak Attack (1/Turn).*** The smuggler deals an extra 17 (5d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the smuggler’s target is within 5 feet of an ally of the smuggler while the smuggler doesn’t have disadvantage on the attack.\n>\n> ***On the Move.*** The smuggler adds an expertise die to initiative rolls and ability checks made to pilot vehicles.\n>\n> ### Actions\n> ***Combat Knife.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage.\n>\n> ***Blaster.*** Ranged Weapon Attack: +6 to hit, range 50/150, one target. Hit: 9 (2d4 + 4) force damage.\n>\n> ### Bonus Actions\n> ***Reflex Action (1/Encounter).*** The smuggler takes an extra action.\n>\n> ### Variant Modifications\n> The saboteur can act as both a spy and a demolitions expert. Instead of the Reflex Action bonus actions, the saboteur has the following actions:\n>\n> ***Mine (3).*** The saboteur sets a mine in an unoccupied space within 5 feet. The saboteur sets the circumstance under which it is detonated, such as after a certain amount of time or when a creature enters the space. While setting the mine, the saboteur can determine its effects when it detonates: Concussion: Each creature within 15 feet of the mine makes a DC 14 Dexterity saving throw, taking 10 (3d6) thunder damage on a failure or half damage on success. EMP: Each creature within 15 feet of the mine makes a DC 14 Dexterity saving throw. On a failure, any devices the creature is wearing or carrying cease to function for 1 turn. Unattended devices in that area automatically fail the save. Constructs in the area must also make a DC 14 Wisdom saving throw or be rattled until the end of their next turn. A construct that fails the saving throw by 5 or more is stunned instead of rattled. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Scrapbot",
+      "description": "Medium Construct (CR 2) — AC 16, HP 67, Speed 30 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Scrapbot\n> *Medium Construct (CR 2)*\n> ___\n> - **Armor Class** 16 (metal plates)\n> - **Hit Points** 67 (9d8 + 27; bloodied 33)\n> - **Speed** 30 ft\n> - **Initiative** Dex +3 (13), Insight +0 (10), Perception +2 (12)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|16 (+3)|8 (-1)|10 (+0)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** Str +6, Dex +3, Con +6, Int –1, Wis +0, Cha –1\n> - **Skills** Perception +2\n> - **Damage Vulnerabilities** Lightning\n> - **Damage Resistances** Bludgeoning\n> - **Damage Immunities** Poison, Psychic\n> - **Senses** blindsight 80 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 2 (450 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The scrapbot attacks twice with its junk jab.\n>\n> ***Junk Jab.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) Slashing damage.\n>\n> ### Bonus Actions\n> ***Barge.*** Dexterity Saving Throw: DC 12, a creature within 5 feet of the scrapbot. Failure: The creature is pushed back 5 feet. The scrapbot moves 5 feet towards it and makes junk jab attack.\n>\n> ### Reactions\n> ***Press Advantage.*** Trigger: a creature moves out of the scrapbot’s attack range. Response: The scrapbot makes a junk jab attack, then follows the creature for 20 feet. By Russ Morrissey"
+      },
+      "reference": "Alpha Star Magazine #2"
+    },
+    {
+      "name": "Serviceskull",
+      "description": "Tiny Undead (CR 1/8) — AC 12, HP 9, Speed 0 ft., fly 20 ft. (hover).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/8",
+        "a5e_monster": {
+          "cr": "1/8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Serviceskull\n> *Tiny Undead (CR 1/8)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 9 (2d4 + 4; bloodied 4)\n> - **Speed** 0 ft., fly 20 ft. (hover)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |9 (-1)|13 (+1)|12 (+1)|3 (-4)|10 (+0)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Damage Resistances** necrotic\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, fatigue, frightened, paralyzed, poisoned, strife\n> - **Senses** darkvision 60 ft., passive Perception 10\n> - **Languages** understands the language of its creator but cannot speak\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ***Networking.*** When the serviceskull uses its Sensor Sweep, ally mechanoskulls within 500 feet are able to see with its blindsight.\n>\n> ### Actions\n> ***Slam.*** Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+1) bludgeoning damage.\n>\n> ### Bonus Actions\n> ***Sensor Sweep (Recharge 4–6).*** The serviceskull gains blindsight to a range of 60 feet until the start of its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Smuggler",
+      "description": "Medium Humanoid (CR 4) — AC 15, HP 65, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "a5e_monster": {
+          "cr": "4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Smuggler\n> *Medium Humanoid (CR 4)*\n> ___\n> - **Armor Class** 15 (canvas armor)\n> - **Hit Points** 65 (10d8 + 20; bloodied 32)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|18 (+4)|16 (+3)|14 (+2)|12 (+1)|16 (+3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Saving Throws** Dex +6, Int +4\n> - **Skills** Culture +4, Deception +5, Stealth +6\n> - **Senses** passive Perception 11\n> - **Languages** any two\n> - **Challenge** 4 (2,300 XP)\n> ___\n> ***Evasion.*** When the smuggler makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Sneak Attack (1/Turn).*** The smuggler deals an extra 17 (5d6) damage when they hit with a weapon attack while they have advantage on the attack, or when the smuggler’s target is within 5 feet of an ally of the smuggler while the smuggler doesn’t have disadvantage on the attack.\n>\n> ***On the Move.*** The smuggler adds an expertise die to initiative rolls and ability checks made to pilot vehicles.\n>\n> ### Actions\n> ***Combat Knife.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4 + 4) slashing damage.\n>\n> ***Blaster.*** Ranged Weapon Attack: +6 to hit, range 50/150, one target. Hit: 9 (2d4 + 4) force damage.\n>\n> ### Bonus Actions\n> ***Reflex Action (1/Encounter).*** The smuggler takes an extra action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Spyskull",
+      "description": "Tiny Undead (CR 1) — AC 15, HP 27, Speed 0 ft., fly 40 ft. (hover), swim 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Spyskull\n> *Tiny Undead (CR 1)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 27(6d4 + 12; bloodied 13)\n> - **Speed** 0 ft., fly 40 ft. (hover), swim 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |7 (-2)|18 (+4)|15 (+2)|5 (-3)|14 (+2)|8 (-1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Saving Throws** Dex +6\n> - **Skills** Athletics +0 (+1d8), Perception +4 (+1d8), Stealth +6 (+1d8)\n> - **Damage Resistances** necrotic\n> - **Damage Immunities** poison, psychic\n> - **Condition Immunities** charmed, fatigue, frightened, paralyzed, poisoned, strife\n> - **Senses** darkvision 120 ft., passive Perception 18\n> - **Languages** understands the language of its creator but cannot speak\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Disturbing.*** When a humanoid creature looks at the spyskull, it makes a DC 12 Wisdom saving throw or becomes rattled for 1 minute. A creature that fails its save by 5 or more becomes frightened instead. On a success, the creature is immune to Disturbing for 24 hours.\n>\n> ### Actions\n> ***Slam.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d4+4) bludgeoning damage.\n>\n> ***Eyelaser.*** Ranged Weapon Attack: +6 to hit, range 120/240 ft., one target. Hit: 7 (1d6+4) radiant damage.\n>\n> ### Bonus Actions\n> ***Cunning Movements.*** The spyskull takes the Dash, Disengage, or Hide action.\n>\n> ***Sensor Sweep (Recharge 4–6).*** The spyskull gains blindsight to a range of 60 feet until the start of its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Star Shrike",
+      "description": "Large Monstrosity (CR 1) — AC 13, HP 30, Speed 40 ft., fly 60 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Star Shrike\n> *Large Monstrosity (CR 1)*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 30 (4d10 + 8; bloodied 15)\n> - **Speed** 40 ft., fly 60 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|14 (+2)|14 (+2)|10 (+0)|12 (+1)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Deception +3, Intimidation +3\n> - **Damage Immunities** cold, fire, radiant\n> - **Senses** passive Perception 10\n> - **Languages** Star Shrike, telepathy 1 zone\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Abhors Cold Vacuum.*** The shrike can’t fly through particularly cold areas of space, such as the void between solar systems.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, melee range, one target. Hit: 9 (2d6 + 2) piercing damage. If the target is a Large or smaller creature, it is grappled (escape DC 12).\n>\n> ***Radiation Burst (Recharge 5–6).*** Ranged Weapon Attack: +4 to hit, range average, one target. Hit: 17 (5d6) radiant damage.\n>\n> ### Reactions\n> ***Energy Absorption.*** When the shrike is subjected to fire or radiant damage, it immediately recharges and uses its radiation burst."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Sun Dragon",
+      "description": "Huge Dragon (CR 8) — AC 16, HP 612, Speed 40 ft., fly 80 ft. (spacefaring fast).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "8",
+        "a5e_monster": {
+          "cr": "8",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Sun Dragon\n> *Huge Dragon (CR 8)*\n> ___\n> - **Armor Class** 16 (natural armor)\n> - **Hit Points** 612 (35d20 + 245; bloodied 306)\n> - **Speed** 40 ft., fly 80 ft. (spacefaring fast)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|10 (+0)|24 (+7)|18 (+4)|16 (+3)|18 (+3)|\n> ___\n> - **Proficiency** +3; Maneuver DC 16\n> - **Saving Throws** Wis +6\n> - **Damage Immunities** radiant\n> - **Senses** passive Perception 13\n> - **Languages** Draconic\n> - **Challenge** 8 (90,000 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The dragon attacks once with its bite and twice with its claws.\n>\n> ***Bite.*** Melee Weapon Attack: +9 to hit, reach melee, one target. Hit: 42 (4d12 + 6) piercing damage.\n>\n> ***Claw.*** Melee Weapon Attack: +9 to hit, reach melee, one target. Hit: 20 (4d6 + 6) slashing damage.\n>\n> ***Sun Breath (Recharge 5–6).*** The dragon exhales radiant golden fire in a 10-foot wide line that extends to the end of the zone. Each creature or vessel in the area makes a DC 17 Dexterity saving throw, taking 105 (10d20) radiant damage on a failed save or half damage on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Swarm of Cloak Rays",
+      "description": "Huge Swarm of Monstrosities (CR 11) — AC 14, HP 625, Speed 0 ft., fly 60 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "11",
+        "a5e_monster": {
+          "cr": "11",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Swarm of Cloak Rays\n> *Huge Swarm of Monstrosities (CR 11)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 625 (50d20 + 100; bloodied 312)\n> - **Speed** 0 ft., fly 60 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |46 (+18)|18 (+4)|14 (+2)|5 (-3)|10 (+0)|5 (-3)|\n> ___\n> - **Proficiency** +5; Maneuver DC 31\n> - **Damage Immunities** lightning\n> - **Senses** passive Perception 10\n> - **Languages** —\n> - **Challenge** 11 (7,200 XP)\n> ___\n> ***Energy Drain.*** Until the target is no longer in the same zone as the swarm, the target’s attacks deal half damage, and the swarm’s bites attack automatically hits the target. The energy drain ends if the swarm takes damage while it is bloodied. While the swarm is invisible and energy draining a starship or device, a creature can use a bonus action to make a DC 12 Engineering check to pinpoint the swarm’s location. On a success, the creature ignores the swarm’s invisibility until the swarm detaches from this target.\n>\n> ***Swarm.*** The swarm can occupy another creature’s space and move through any opening large enough for a\n>\n> ***Large creature.*** It can’t gain HP or temporary hit points.\n>\n> ### Actions\n> ***Bites.*** Melee Weapon Attack: +23 to hit, close range, each non-cloak ray creature or vehicle in zone. Hit: 130 (2d12 × 10) piercing damage and the target is subject to Energy Drain. The effect ends when the swarm dies or chooses to end it on a target (no action necessary).\n>\n> ***Cloak.*** The swarm turns invisible until it attacks or is reduced to 0 hit points. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Swarm of Leech Creepers",
+      "description": "Medium Group of Tiny Beasts (CR 2) — AC 13, HP 10, Speed 5 ft., climb 5 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Swarm of Leech Creepers\n> *Medium Group of Tiny Beasts (CR 2)*\n> ___\n> - **Armor Class** 13 (10 while attached)\n> - **Hit Points** 10 (5d4; bloodied 5)\n> - **Speed** 5 ft., climb 5 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |4 (-3)|16 (+3)|10 (+0)|2 (-4)|8 (-1)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Saving Throws** —\n> - **Skills** Stealth +5\n> - **Senses** tremorsense 60 ft., passive Perception 9\n> - **Languages** —\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Amphibious.*** The swarm can breathe both air and water.\n>\n> ***Fire Fear.*** When the swarm comes within 3 feet of an open flame, it detaches if attached to a host.\n>\n> ***Swarm.*** The swarm is composed of 5 or more creatures. If it is subjected to a psionic power, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The swarm can move through any opening large enough for one tiny creature without squeezing.\n>\n> ***Area Vulnerability.*** The swarm takes double damage from any effect that targets an area.\n>\n> ***Swarm Dispersal.*** When the swarm is reduced to 0 hit points, it turns into 2 (1d4) leech creepers, each of which are bloodied.\n>\n> ### Actions\n> ***Latch On.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 5 piercing damage, or 2 piercing damage if the swarm is bloodied, and the swarm attaches to the target. A creature can use an action to detach it, and it can detach itself as a bonus action.\n>\n> ***Blood Drain.*** The swarm drains blood from the creature it is attached to. The creature loses 20 (5d8) hit points. After the swarm has drained 36 hit points, it detaches itself and can’t use Blood Drain again until it finishes a rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Swarm of Ravix Pups",
+      "description": "Medium Swarm of Tiny Beasts (CR 1/4) — AC 10, HP 17, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "1/4",
+        "a5e_monster": {
+          "cr": "1/4",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Swarm of Ravix Pups\n> *Medium Swarm of Tiny Beasts (CR 1/4)*\n> ___\n> - **Armor Class** 10\n> - **Hit Points** 17 (5d8-5; bloodied 8)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|8 (+1)|2 (-4)|10 (+0)|4 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 11\n> - **Damage Resistances** bludgeoning, piercing, slashing\n> - **Condition Immunities** charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious\n> - **Senses** Darkvision 30 ft, passive Perception 10\n> - **Languages** —\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Hearing and Smell.*** The swarm has advantage on Perception checks that rely on hearing and smell.\n>\n> ***Swarm.*** The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature. It can’t gain HP or temporary hit points.\n>\n> ### Actions\n> ***Hungry Swarming.*** Melee Weapon Attack: +2 to hit, reach 0 ft., one target. Hit: 7 (2d6 + 2) piercing damage or 3 (1d6) piercing damage if the swarm is bloodied. The target must succeed on a DC 11 Strength Saving Throw or be knocked prone."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Taurax",
+      "description": "Huge Beast (CR 6) — AC 12, HP 125, Speed 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "a5e_monster": {
+          "cr": "6",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Taurax\n> *Huge Beast (CR 6)*\n> ___\n> - **Armor Class** 12 (natural armor)\n> - **Hit Points** 125 (10d12 + 60; bloodied 62)\n> - **Speed** 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |26 (+8)|8 (-1)|22 (+6)|4 (-3)|12 (+1)|8 (-1)|\n> ___\n> - **Proficiency** +3; Maneuver DC 19\n> - **Senses** passive Perception 11\n> - **Languages** —\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ### Actions\n> ***Gore.*** Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 24 (3d10 + 8) piercing damage. If the target is Medium or smaller, it makes a DC 19\n>\n> ***Strength saving throw.*** On a failure, it is pushed up to 15 feet and falls prone.\n>\n> ***Stomp.*** Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 24 (3d10 + 8) bludgeoning damage.\n>\n> ***Stampede (Bloodied Only).*** The taurax moves up to its speed in a straight line. If it moves into the space of a Medium or smaller creature during this movement, it uses its stomp on the creature.\n>\n> ### Bonus Actions\n> ***Trample.*** The taurax makes a stomp attack against a prone creature."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Telethar",
+      "description": "Medium Humanoid (CR 1) — AC 13, HP 22, Speed 30 ft., fly 30 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "a5e_monster": {
+          "cr": "1",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Telethar\n> *Medium Humanoid (CR 1)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 22 (4d8 + 4; bloodied 11)\n> - **Speed** 30 ft., fly 30 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|12 (+1)|14 (+2)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Skills** Stealth +5\n> - **Senses** passive Perception 10\n> - **Languages** Common, Telethar\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Space Sense.*** The telethar knows the location of all unoccupied spaces within 30 feet.\n>\n> ***Voidwalker.*** The telethar doesn’t need to breathe and can survive in space.\n>\n> ### Actions\n> ***Claw.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage, or 10 (2d6 + 3) slashing damage if the attack is made with advantage.\n>\n> ***Drain Energy.*** The telethar touches an unattended, powered item, such as an energy weapon or a ship’s engine. The item is nonfunctional for 1 minute.\n>\n> ### Bonus Actions\n> Blink.. The telethar instantaneously teleports to a location it can see within 30 feet.\n>\n> ### Reactions\n> ***Reactive Teleport.*** When the telethar is attacked by a creature it can see, it uses Blink. It then is unable to use Blink on its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Trader",
+      "description": "Medium Humanoid (CR 1/2) — AC 12, HP 22, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "a5e_monster": {
+          "cr": "1/2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Trader\n> *Medium Humanoid (CR 1/2)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 22 (4d8 + 4; bloodied 11)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|12 (+1)|14 (+2)|14 (+2)|16 (+3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Culture +4, Insight +4, Perception +4, Persuasion +4\n> - **Senses** passive Perception 14\n> - **Languages** any three\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ### Actions\n> ***Mono-whip.*** Melee Weapon Attack: +4 to hit, reach 15 ft., one target. Hit: 5 (1d6 + 2) slashing damage.\n>\n> ***Jolt Pistol.*** Ranged Weapon Attack: +4 to hit, range 15, one target. Hit: 4 (1d4 + 2) lightning damage, and the target must succeed on a DC 12 Constitution saving throw or be knocked prone and rattled until the end of the trader’s next turn. A target that fails the saving throw by 5 or more is stunned instead of rattled."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Trooper",
+      "description": "Medium Humanoid (CR 1/2) — AC 16, HP 19, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "a5e_monster": {
+          "cr": "1/2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Trooper\n> *Medium Humanoid (CR 1/2)*\n> ___\n> - **Armor Class** 16 (riot armor)\n> - **Hit Points** 19 (3d8 + 6; bloodied 9)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|14 (+2)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Athletics +4, Survival +2\n> - **Senses** passive Perception 10\n> - **Languages** any one\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ### Actions\n> ***Shock Mace.*** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) lightning damage.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +3 to hit, range 120/360, one target. Hit: 8 (2d6 + 1) force damage.\n>\n> ### Bonus Actions\n> ***Tactical Movement.*** Until the end of the trooper’s turn, their Speed is halved and their movement doesn’t provoke opportunity attacks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Trooper Squad",
+      "description": "Large Group of Medium Humanoids (CR 5) — AC 16, HP 97, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "a5e_monster": {
+          "cr": "5",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Trooper Squad\n> *Large Group of Medium Humanoids (CR 5)*\n> ___\n> - **Armor Class** 16 (riot armor)\n> - **Hit Points** 97 (15d8 + 30; bloodied 48)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|14 (+2)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Proficiency** +3; Maneuver DC 12\n> - **Skills** Perception +3, Survival +3\n> - **Senses** passive Perception 13\n> - **Languages** any one\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Area Vulnerability.*** The squad takes double damage from any effect that targets an area.\n>\n> ***Squad Dispersal.*** When the squad is reduced to 0 hit points, it turns into 2 (1d4) troopers with 9 hit points each.\n>\n> ***Squad.*** The squad is composed of 5 or more troopers. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with\n>\n> ***Medium or smaller creatures or objects.*** The squad can move through any opening large enough for one Medium creature without squeezing.\n>\n> ### Actions\n> ***Shock Mace.*** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 31 (5d8 + 10) lightning damage, or half damage if the squad is bloodied.\n>\n> ***Assault Rifle.*** Ranged Weapon Attack: +4 to hit, range 120/360, one target. Hit: 8 (10d6 + 5) force damage.\n>\n> ### Bonus Actions\n> ***Tactical Movement.*** Until the end of the squad’s turn, their Speed is halved and their movement doesn’t provoke opportunity attacks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Trubbie",
+      "description": "Tiny Monstrosity (CR 0) — AC 9, HP 3, Speed 15 ft., climb 15 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "0",
+        "a5e_monster": {
+          "cr": "0",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Trubbie\n> *Tiny Monstrosity (CR 0)*\n> ___\n> - **Armor Class** 9\n> - **Hit Points** 3 (1d4 + 1; bloodied 2)\n> - **Speed** 15 ft., climb 15 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |3 (-4)|9 (-1)|12 (+1)|3 (-4)|12 (+1)|15 (+2)|\n> ___\n> - **Proficiency** +2; Maneuver DC 9\n> - **Senses** blindsight 30 ft., passive Perception 11\n> - **Languages** —\n> - **Challenge** 0 (10 XP)\n> ___\n> ***Spider Climb.*** The trubbie can use its climb speed even on difficult surfaces and upside down on ceilings.\n>\n> ***Supply Sense.*** The trubbie can sense the location of organic supplies within 1 mile.\n>\n> ### Actions\n> ***Enzyme Squirt.*** Melee Weapon Attack: +0 to hit, reach 5 ft., one target. Hit: 1 acid damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Trubbie Bud",
+      "description": "Tiny Monstrosity (CR 0) — AC 12, HP 1, Speed 30 ft. climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "0",
+        "a5e_monster": {
+          "cr": "0",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Trubbie Bud\n> *Tiny Monstrosity (CR 0)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 1 (1d4 - 2)\n> - **Speed** 30 ft. climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |1 (-5)|14 (+2)|7 (-2)|3 (-4)|10 (+0)|15 (+2)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Sleath +4 (+1d4)\n> - **Senses** blindsight 30 ft., passive Perception 10\n> - **Languages** —\n> - **Challenge** 0 (10 XP)\n> ___\n> ***Imminent Adulthood.*** A trubbie bud becomes a trubbie within 13 (2d12) hours.\n>\n> ***Spider Climb.*** The trubbie bud can use its climb speed even on difficult surfaces and upside down on ceilings.\n>\n> ***Supply Sense.*** A trubbie bud can sense the location of organic material within 1 mile.\n>\n> ### Actions\n> ***Enzyme Squirt.*** Melee Weapon Attack: +0 to hit, reach 5 ft., one target. Hit: 1 acid damage.\n>\n> ### Bonus Actions\n> ***Instinctive Hide.*** The trubbie bud takes the Hide action.\n>\n> ### Reactions\n> ***Flee.*** When the trubbie bud is missed by a melee attack, it can move up to its speed without provoking an attack of opportunity."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Underworld Boss",
+      "description": "Medium Humanoid (CR 7) — AC 16, HP 75, Speed 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "7",
+        "a5e_monster": {
+          "cr": "7",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Underworld Boss\n> *Medium Humanoid (CR 7)*\n> ___\n> - **Armor Class** 16 (forcefield armor)\n> - **Hit Points** 75 (10d8 + 30; bloodied 37)\n> - **Speed** 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|18 (+4)|16 (+3)|16 (+3)|16 (+3)|\n> ___\n> - **Proficiency** +3; Maneuver DC 16\n> - **Saving Throws** Dex +6, Int +6\n> - **Skills** Culture +6, Deception +6, Intimidation +6 (+1d6), Stealth +6\n> - **Senses** passive Perception 13\n> - **Languages** any two\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The underworld boss makes two attacks.\n>\n> ***Grab.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) bludgeoning damage and the target is grappled (escape DC 16). Until this grappled ends, the target is restrained.\n>\n> ***Stun Stick.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 5) lightning damage, and the target makes a DC 16 Constitution saving throw. On a failed save, the target is knocked prone and rattled until the end of the underworld boss’s next turn. A target that fails the saving throw by 5 or more is stunned instead of rattled.\n>\n> ***Sucker Punch.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d6 + 5) bludgeoning damage, or 29 (7d6 + 5) bludgeoning damage if the attack is made with advantage.\n>\n> ***Jolt Pistol.*** Ranged Weapon Attack: +6 to hit, range 15, one target. Hit: 5 (1d4 + 3) lightning damage, and the target must succeed on a DC 14 Constitution saving throw or be knocked prone and rattled until the end of the underworld boss’s next turn. A target that fails the saving throw by 5 or more is stunned instead of rattled.\n>\n> ### Reactions\n> ***Body Shield.*** When the underworld boss is the target of an attack by a creature they can see, they can switch places with a willing ally within 5 feet of them. If they do so, the ally is the target of the attack."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Void Dragon",
+      "description": "Legendary Titanic Dragon (CR 26) — AC 21, HP 2025, Speed 40 ft., fly 80 ft. (spacefaring fast).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "26",
+        "a5e_monster": {
+          "cr": "26",
+          "monster_role": "standard",
+          "legendary": true
+        },
+        "stat_block_md": "___\n> ## Void Dragon\n> *Legendary Titanic Dragon (CR 26)*\n> ___\n> - **Armor Class** 21 (natural armor)\n> - **Hit Points** 2025 (50d20 + 1500; bloodied 1012)\n> - **Speed** 40 ft., fly 80 ft. (spacefaring fast)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |50 (+20)|30 (+10)|50 (+20)|30 (+10)|40 (+15)|40 (+15)|\n> ___\n> - **Languages** —\n> - **Challenge** 26 (90,000 XP)\n> ___\n> Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex Proficiency +8; Maneuver DC 36 Damage Immunities cold, fire, radiant Condition Immunities charmed, frightened, stunned Senses truesight 1 zone, passive Perception 25 Languages Draconic, telepathy 1 zone\n>\n> ***Cloaked.*** While the dragon is conscious, it can’t be seen or detected from more than 1 zone away.\n>\n> ***Legendary Resistance (3/Day).*** When the dragon fails a saving throw, it can choose to succeed instead. When it does so, it loses its Cloaked trait until the end of its next turn.\n>\n> ### Actions\n> ***Multiattack.*** The dragon attacks once with its bite, twice with its claws, and once with its tail.\n>\n> ***Bite.*** Melee Weapon Attack: +28 to hit, reach 5 ft., one target. Hit: 62 (4d20 + 20) piercing damage plus 21 (2d20) necrotic damage.\n>\n> ***Claw.*** Melee Weapon Attack: +28 to hit, reach 5 ft., one target. Hit: 24 (4d6 + 20) slashing damage.\n>\n> ***Tail.*** Melee Weapon Attack: +28 to hit, reach 5 ft., one target. Hit: 46 (4d12 + 20) bludgeoning damage.\n>\n> ***Roar.*** The dragon roars, rattling subspace. Within the zone, each vessel and each non-dragon creature not inside a vessel makes a DC 46 Constitution saving throw. On a failure, the target takes 110 (10d20) sonic damage.\n>\n> ***Void Breath (Recharge 5–6).*** The dragon exhales necrotic fire in a 30-foot wide line that extends to the end of the zone. Each creature or vessel in the area makes a DC 26 Dexterity saving throw, taking 315 (30d20) necrotic damage on a failed save or half damage on a success. A vessel or machine reduced to 0 hit points is drained of energy and is completely disabled until it is repaired and refueled (a process taking 8 hours). A creature reduced to 0 hit points is put in suspended animation for 24 hours. While in suspended animation, it is asleep and can only be awakened by an 8-hour medical procedure in a medical facility.\n>\n> ### Legendary Actions\n> The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature’s turn. It regains spent legendary actions at the start of its turn.\n>\n> ***Claw.*** The dragon makes a claw attack.\n>\n> ***Gravitational Beckon.*** One target creature or vessel the dragon can see within 1 zone makes a DC 26\n>\n> ***Constitution saving throw.*** On a failure, the target moves straight toward the dragon into melee range.\n>\n> ***Haywire (Costs 2 Actions).*** The pilot of one vessel the dragon can see within 1 zone makes a DC 26\n>\n> ***Intelligence saving throw.*** On a failure, the vessel’s navigation system goes haywire for 1 minute. While haywire, whenever the vessel first moves on its turn, the pilot chooses a direction of travel. Roll a d20. On a 1–5, the vessel moves its full speed in the opposite direction. On a 6–10, the vessel moves its full speed perpendicular to its chosen direction (in a direction of the pilot’s choice: left, right, up, or down). On an 11–20, the vessel moves its full speed in the chosen direction. At the end of each of the ship’s turns, the pilot can repeat the saving throw, ending the effect early on a success."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Void Ghost",
+      "description": "Large Undead (CR 5) — AC 14, HP 90, Speed 40 ft., fly 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "a5e_monster": {
+          "cr": "5",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Void Ghost\n> *Large Undead (CR 5)*\n> ___\n> - **Armor Class** 14 (natural armor)\n> - **Hit Points** 90 (12d10 + 24; bloodied 45)\n> - **Speed** 40 ft., fly 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|14 (+2)|6 (-2)|10 (+0)|6 (-2)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Damage Resistances** psychic damage; damage from nonmagical, non-silvered weapons\n> - **Senses** darkvision 60 ft., passive Perception 11\n> - **Languages** understands Common but can’t speak.\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Void Form.*** The void ghost can enter and end its turn in other creatures’ spaces and pass through an opening as narrow as 1 inch wide without squeezing.\n>\n> ### Actions\n> ***Multiattack.*** The void ghost attacks twice with its beak.\n>\n> ***Beak.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 4) psychic damage.\n>\n> ***Imprint (In Void Cloud Only, 1/Day).*** The void ghost targets a creature within 5 feet, forcing it to make a DC 14\n>\n> ***Constitution saving throw.*** On a failure, the target takes a level of strife and gains the imprinted host template.\n>\n> ### Bonus Actions\n> ***Void Dash (1/Day).*** The void ghost moves up to its\n>\n> ***Speed.*** If it ends its movement adjacent to another creature, it can make 2 beak attacks.\n>\n> ### Reactions\n> ***Creature of the Void.*** Whenever the void ghost suffers psychic damage, it can use a reaction to draw power from the void. Its attacks inflict an additional 6 (2d6) psychic damage until the end of its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Void Leviathan",
+      "description": "Elite Titanic Monstrosity (CR 20) — AC 19, HP 2440, Speed 40 ft., fly 80 ft. (spacefaring average).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "20",
+        "a5e_monster": {
+          "cr": "20",
+          "monster_role": "elite",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Void Leviathan\n> *Elite Titanic Monstrosity (CR 20)*\n> ___\n> - **Armor Class** 19 (natural armor)\n> - **Hit Points** 2440 (80d20 + 1600; bloodied 1220)\n> - **Speed** 40 ft., fly 80 ft. (spacefaring average)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |50 (+20)|6 (-4)|50 (+20)|6 (-2)|20 (+5)|16 (+3)|\n> ___\n> - **Proficiency** +6; Maneuver DC 34\n> - **Saving Throws** Dex +2, Int +4, Wis +16\n> - **Skills** Stealth +2 (+1d10)\n> - **Damage Resistances** cold, necrotic\n> - **Condition Immunities** fatigue, poisoned, unconscious\n> - **Senses** blindsight 1 zone, passive Perception 20\n> - **Languages** —\n> - **Challenge** 20 (50,000 XP)\n> ___\n> ***Detect Life.*** The leviathan magically senses the general direction of living creatures up to 1 zone away.\n>\n> ***Elite Recovery.*** At the end of each of its turns while bloodied, the leviathan ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated.\n>\n> ***Energy Implosion.*** When the leviathan dies, it explodes, releasing the energy it has stolen from the universe. Each creature in the zone has all levels of fatigue removed, and creatures that died due to fatigue are restored to life with 1 hit point.\n>\n> ### Actions\n> ***Multiattack.*** The leviathan uses Entropy. It then attacks with its bite and makes two tentacle attacks.\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, close range, one target. Hit: 110 (2d10 × 10) piercing damage. If the target is grappled or held by the leviathan, the target is swallowed. A swallowed target has total cover from attacks from outside the leviathan, and it takes 110 (2d10 × 10) bludgeoning damage at the start of each of the leviathan’s turns. If the leviathan takes damage while bloodied, it expels everything it has swallowed into its zone.\n>\n> ***Tentacles.*** Melee Weapon Attack: +26 to hit, close range, one target. Hit: 70 (2d6 × 10) bludgeoning damage plus 70 (2d6 × 10) necrotic damage. If the target is a creature, it is grappled (escape DC 24). If the target is a vehicle or starship, it is grappled by the leviathan. Targets grappled in this way can attempt to escape as a DC 24 starfighter maneuver or system maneuver.\n>\n> ***Entropy.*** If the leviathan is grappling a creature, holding a vehicle, or has swallowed a creature or vehicle, it regains 110 (2d10 × 10) hit points. Each creature it is grappling or has swallowed, and each creature on a vehicle it is holding or has swallowed, takes one level of fatigue.\n>\n> ### Bonus Actions\n> ***Black Hole (While Bloodied).*** The leviathan creates a small, temporary black hole within 1 zone. A creature or device that the leviathan can see makes a DC 24 Constitution saving throw, taking 280 (8d6 × 10) necrotic damage on a failed save or half damage on a success. Until the beginning of the leviathan’s next turn, each starship or spacefaring creature in that zone must succeed on a DC 24 Strength saving throw when it tries to leave that zone, remaining in place on a failure."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Void Wisp",
+      "description": "Large Undead (CR 2) — AC 12, HP 45, Speed fly 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Void Wisp\n> *Large Undead (CR 2)*\n> ___\n> - **Armor Class** 12 (natural armor)\n> - **Hit Points** 45 (6d10 + 6; bloodied 22)\n> - **Speed** fly 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|14 (+2)|6 (-2)|10 (+0)|6 (-2)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Damage Resistances** psychic damage; damage from nonmagical, non-silvered weapons\n> - **Senses** darkvision 60 ft., passive Perception 11\n> - **Languages** understands Common but can’t speak.\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Void Form.*** The ghost can pass through and end its turn in other creatures’ spaces and pass through an opening as narrow as 1 inch wide without squeezing.\n>\n> ### Actions\n> ***Multiattack.*** The void ghost attacks twice with its beak.\n>\n> ***Beak.*** Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 2) psychic damage.\n>\n> ***Imprint (In Void Cloud Only, 1/Day).*** The void wisp targets a creature within 5 feet, forcing it to make a DC 14\n>\n> ***Constitution saving throw.*** On a failure, the target takes a level of strife and gains the imprinted host template.\n>\n> ### Bonus Actions\n> ***Void Dash (1/Day).*** The void wisp moves up to its\n>\n> ***Speed.*** If it ends its movement adjacent to another creature, it can make 2 beak attacks.\n>\n> ### Reactions\n> ***Creature of the Void.*** Whenever the void wisp suffers psychic damage, it can use a reaction to draw power from the void. Its attacks inflict an additional 1d6 psychic damage until the end of its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Voidmaw",
+      "description": "Large Monstrosity (CR 2) — AC 13, HP 45, Speed 0 ft., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Voidmaw\n> *Large Monstrosity (CR 2)*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 45 (6d10+12; bloodied 22)\n> - **Speed** 0 ft., fly 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|12 (+1)|14 (+2)|2 (-4)|10 (+0)|3 (-4)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Skills** Perception +2, Stealth +5\n> - **Senses** darkvision 60 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Duranium Teeth.*** Voidmaws do double damage to metallic objects and and robots.\n>\n> ***Voidbreather.*** Voidmaws do not need to breath and can exist in space or in atmospheres.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) piercing damage, or double damage to metallic objects or robots."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Voidmaw Alpha",
+      "description": "Elite Huge Monstrosity (CR 2) — AC 13, HP 90, Speed 0 ft., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "elite",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Voidmaw Alpha\n> *Elite Huge Monstrosity (CR 2)*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 90 (12d10+24; bloodied 45)\n> - **Speed** 0 ft., fly 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|12 (+1)|14 (+2)|2 (-4)|10 (+0)|3 (-4)|\n> ___\n> - **Proficiency** +2; Maneuver DC 14\n> - **Skills** Perception +2, Stealth +5\n> - **Senses** darkvision 60 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 2 (900 XP)\n> ___\n> ***Duranium Teeth.*** Voidmaws do double damage to metallic objects and and robots.\n>\n> ***Voidbreather.*** Voidmaws do not need to breath and can exist in space or in atmospheres.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) piercing damage, or double damage to metallic objects or robots.\n>\n> ### Variant Modifications\n> The voidmaw alpha is an elite monster, equivalent to two CR 2 monsters (900 XP). It is Huge and has 90 (12d10+24; bloodied 45) hit points. Its bite attack changes as follows:\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 17 (3d6+6) piercing damage, or double damage to metallic objects or anrobots. The voidmaw alpha has the following bonus action:\n>\n> ***Elite Recovery.*** The voidmaw alpha ends one negative effect currently affecting it as a bonus action. It can use this bonus action as long as it has at least 1 hit point, even while unconscious or incapacitated."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Voidmaw Swarm",
+      "description": "Gargantuan Group of Large Monstrosities (CR 10) — AC 13, HP 225, Speed 0 ft., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "10",
+        "a5e_monster": {
+          "cr": "10",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Voidmaw Swarm\n> *Gargantuan Group of Large Monstrosities (CR 10)*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Hit Points** 225 (30d10+60; bloodied 112)\n> - **Speed** 0 ft., fly 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |23 (+6)|12 (+1)|14 (+2)|2 (-4)|10 (+0)|3 (-4)|\n> ___\n> - **Proficiency** +4; Maneuver DC 16\n> - **Skills** Perception +2, Stealth +5\n> - **Damage Resistances** Bludgeoning, Piercing, Slashing\n> - **Condition Immunities** charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious\n> - **Senses** darkvision 60 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 10 (450 XP)\n> ___\n> ***Duranium Teech.*** Voidmaw swarms do double damage to metallic objects and anrobots.\n>\n> ***Voidbreather.*** Voidmaw swarms do not need to breath and can exist in space or in atmospheres.\n>\n> ***Swarm.*** The voidmaw swarm is composed of 5 or more creatures. If it is subjected to a spell, attack, or other effect that affects only one target, it takes any damage but ignores other effects. It can share its space with Medium or smaller creatures or objects. The squad can move through any opening large enough for one base creature without squeezing.\n>\n> ***Healing.*** Any action or trait that restores hit points restores five times the usual hit points, or half that if the squad is bloodied.\n>\n> ***Area Vulnerability.*** The voidmaw swarm takes double damage from any effect that targets an area.\n>\n> ***Swarm Dispersal.*** When the swarm is reduced to 0 hit points, it turns into 2 (1d4) voidmaws, each of which are bloodied .\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 55 (5d6+8) piercing damage, or double damage to metallic objects or anrobots. The swarm does half damage if it is bloodied. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Warstorm",
+      "description": "Medium Humanoid (CR 5) — AC 16, HP 85, Speed 30 ft., fly 60 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "a5e_monster": {
+          "cr": "5",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Warstorm\n> *Medium Humanoid (CR 5)*\n> ___\n> - **Armor Class** 16 (synthweave)\n> - **Hit Points** 85 (10d8 + 40; bloodied 42)\n> - **Speed** 30 ft., fly 60 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|18 (+4)|18 (+4)|18 (+4)|16 (+3)|14 (+2)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Saving Throws** Con +7, Int +7\n> - **Skills** Athletics +4, Insight +6, Perception +6, Science +7, Stealth +7\n> - **Damage Resistances** psychic\n> - **Senses** passive Perception 16\n> - **Languages** any two\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** The war storm makes two psionic blast attacks.\n>\n> ***Psionic Blast.*** Ranged Psionic Attack: +7 to hit, range 120 ft., one target. Hit: 10 (1d12 + 4) psychic damage. If the target is Medium or smaller, it is knocked prone.\n>\n> ### Bonus Actions\n> ***Boost of Speed (Recharge 6).*** Until the end of the war storm’s next turn, their Speed is doubled, they gain a +2 bonus to AC, they have advantage on Dexterity saving throws, attack rolls against them are made with disadvantage, and they gain one additional reaction.\n>\n> ***Vortex.*** The war storm creates a vortex of wind within 10 feet and direct it to move up to 30 feet. When a creature shares its space with the vortex for the first time during this movement, that creature makes a DC 15 Strength saving throw. On a failure, the creature is carried inside the vortex, taking 3 (1d6) bludgeoning damage for each 10 feet it is carried, and falls prone at the end of the movement as the vortex dissipates. The vortex can carry one Large creature or up to four Medium or smaller creatures."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Xenarch",
+      "description": "Medium Aberration (CR 12) — AC 13, HP 202, Speed 0 ft., fly 50 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "12",
+        "a5e_monster": {
+          "cr": "12",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Xenarch\n> *Medium Aberration (CR 12)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 202 (27d8 + 81; bloodied 101)\n> - **Speed** 0 ft., fly 50 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|16 (+3)|20 (+5)|18 (+4)|20 (+5)|\n> ___\n> - **Proficiency** +4; Maneuver DC 15\n> - **Saving Throws** Str +4, Wis +8, Cha +9\n> - **Skills** Deception +9, History +8, Insight +8, Perception +8, Persuasion +9\n> - **Damage Immunities** bludgeoning, piercing, slashing\n> - **Condition Immunities** fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained\n> - **Senses** darkvision 60 ft., passive Perception 18\n> - **Languages** Common, telepathy 120 ft.\n> - **Challenge** 12 (8,400 XP)\n> ___\n> ***Death Scream.*** When the xenarch dies, whether possessing a body or not, it unleashes a psychic scream. Each creature within 60 feet makes a DC 17 Wisdom saving throw, taking 33 (6d10) psychic damage on a failure or half damage on a success. Each creature that fails the saving throw gains fragmentary memories from the xenarch’s life, making History and Persuasion checks with advantage until the end of its next long rest.\n>\n> ***Incorporeal.*** The xenarch can move through creatures and objects. It takes 11 (2d10) force damage if it ends its turn inside an object.\n>\n> ***Spirit Nature.*** The xenarch doesn’t require air, sustenance, or sleep.\n>\n> ### Actions\n> ***Multiattack.*** The xenarch makes two mind spike attacks.\n>\n> ***Mind Spike.*** Melee Spell Attack: +9 to hit, reach 30 ft., one target. Hit: 27 (4d10 + 5) psychic damage.\n>\n> ***Telekinetic Shunt.*** Each creature within 10 feet makes a DC 17 Strength saving throw. On a failure, the creature is pushed 10 feet straight away from the xenarch and takes 33 (6d10) force damage. On a success, the creature takes half the damage and is not pushed.\n>\n> ***Possession.*** While not possessing a creature, the xenarch telepathically possesses one willing humanoid within 30 feet. The xenarch disappears into the possessed host creature’s body. The host is conscious and retains its statistics. It gains the xenarch’s telepathy, mind spike, and Telekinetic\n>\n> ***Shunt.*** While possessed, the host and the xenarch are in constant telepathic communication, and the host can choose to follow the xenarch’s commands. Also while possessed, the irises of the host’s eyes turn gold. While the xenarch is possessing a host, when the host takes damage the xenarch takes the same damage. While possessed, the xenarch is immune to non-damage effects and conditions. The xenarch’s possession ends when the xenarch or the host ends it as a bonus action or when the xenarch dies. If the possession ends while the xenarch is alive, the xenarch appears in an unoccupied space it can see within 30 feet of the host. Once the xenarch has possessed a creature for more than 24 hours, it gains further control over the host. The host can no longer choose to eject the xenarch, and the xenarch can control all the host’s activities. At the start of each turn, the host can make a DC 17\n>\n> ***Wisdom saving throw.*** On a success, the host regains control of its body until the end of its turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Xenid Hunter",
+      "description": "Medium or Small Monstrosity (CR 6) — AC 18, HP 105, Speed 40 ft., climb 40 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "a5e_monster": {
+          "cr": "6",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Xenid Hunter\n> *Medium or Small Monstrosity (CR 6)*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Hit Points** 105 (14d8 + 42; bloodied 52)\n> - **Speed** 40 ft., climb 40 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|18 (+4)|17 (+3)|12 (+1)|14 (+2)|7 (-2)|\n> ___\n> - **Proficiency** +3; Maneuver DC 15\n> - **Saving Throws** Dex +7, Con +6\n> - **Skills** Perception +4, Stealth +7\n> - **Damage Immunities** acid\n> - **Senses** darkvision 60 ft., passive Perception 14\n> - **Languages** —\n> - **Challenge** 6 (2,300 XP)\n> ___\n> Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex\n>\n> ***Caustic Blood.*** When the xenid takes damage of any type but psychic, each creature within 5 feet takes 5 (1d10) ongoing acid damage, until a creature takes an action to scrape off the corrosive blood. This acid damage also causes any armor worn to take a permanent and cumulative -1 penalty to AC. If the penalty reduces its AC to 10, the armor is destroyed.\n>\n> ***Evasion.*** When the xenid makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Fire Susceptibility.*** If the xenid takes fire damage, it takes a -2 penalty to its AC and Dexterity saving throws, and has disadvantage on its attacks, until the end of its next turn.\n>\n> ***Industrial Camouflage.*** The xenid has advantage on Stealth checks made to Hide in Industrial terrain.\n>\n> ***Sneak Attack (1/Turn).*** The xenid deals an extra 14 (4d6) damage when they hit with an attack while they advantage on the attack, or when the xenid’s target is within 5 feet of an ally of the xenid while it doesn’t have disadvantage on the attack\n>\n> ***Spider Climb.*** The xenid can use its climb speed even on difficult surfaces and upside down on ceilings.\n>\n> ***Vent Crawler.*** The xenid can move through spaces without squeezing as if it were one creature size smaller.\n>\n> ### Actions\n> ***Multiattack.*** The xenid attacks twice. If it hits with two claw attacks in the same turn against a Medium or smaller target, the target is grappled and restrained.\n>\n> ***Claw.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.\n>\n> ***Tail.*** Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 9 (1d10 + 4) piercing damage.\n>\n> ### Bonus Actions\n> ***Bite.*** Melee Weapon Attack: +7 to hit, reach 5 ft., one grappled target. Hit: 13 (2d8 + 4) piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Xenid Larvae",
+      "description": "Tiny Monstrosity (CR 1/2) — AC 12, HP 21, Speed 30 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "a5e_monster": {
+          "cr": "1/2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Xenid Larvae\n> *Tiny Monstrosity (CR 1/2)*\n> ___\n> - **Armor Class** 12\n> - **Hit Points** 21 (6d4 + 6; bloodied 5)\n> - **Speed** 30 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|13 (+1)|9 (-1)|11 (+0)|5 (-3)|\n> ___\n> - **Proficiency** +2; Maneuver DC 12\n> - **Skills** Perception +2, Stealth +4\n> - **Damage Immunities** acid\n> - **Senses** darkvision 60 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Caustic Blood.*** When the xenid takes damage of any type but psychic, each creature within 5 feet takes 5 (1d10) ongoing acid damage, until a creature takes an action to scrape off the corrosive blood. This acid damage also causes any armor worn to take a permanent and cumulative -1 penalty to AC. If the penalty reduces its AC to 10, the armor is destroyed.\n>\n> ***Fire Susceptibility.*** If the xenid takes fire damage, it takes a -2 penalty to its AC and Dexterity saving throws, and has disadvantage on its attacks, until the end of its next turn.\n>\n> ***Industrial Camouflage.*** The xenid has advantage on Stealth checks made to Hide in Industrial terrain.\n>\n> ***Spider Climb.*** The xenid can use its climb speed even on difficult surfaces and upside down on ceilings.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 0 ft., one target. Hit: 5 (1d6 + 2) piercing damage"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Xenid Queen",
+      "description": "Legendary Large Monstrosity (CR 13) — AC 20, HP 210, Speed 50 ft. (10 ft. while egg sac attached), climb 10 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "13",
+        "a5e_monster": {
+          "cr": "13",
+          "monster_role": "standard",
+          "legendary": true
+        },
+        "stat_block_md": "___\n> ## Xenid Queen\n> *Legendary Large Monstrosity (CR 13)*\n> ___\n> - **Armor Class** 20 (natural armor)\n> - **Hit Points** 210 (20d10 + 100; bloodied 105)\n> - **Speed** 50 ft. (10 ft. while egg sac attached), climb 10 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|16 (+3)|20 (+5)|14 (+2)|17 (+3)|9 (-1)|\n> ___\n> - **Proficiency** +5; Maneuver DC 18\n> - **Saving Throws** Dex +8, Con +10\n> - **Skills** Perception +8, Stealth +8\n> - **Damage Immunities** acid\n> - **Senses** darkvision 60 ft., passive Perception 18\n> - **Languages** —\n> - **Challenge** 13 (10,000 XP)\n> ___\n> ***Caustic Blood.*** When the xenid queen takes damage of any type but psychic, each creature within 5 feet takes 5 (1d10) ongoing acid damage, until a creature takes an action to scrape off the corrosive blood. This acid damage also causes any armor worn to take a permanent and cumulative -1 penalty to AC. If the penalty reduces its AC to 10, the armor is destroyed.\n>\n> ***Egg Sac.*** The xenid queen gains 20 temporary hit points at the start of each of its turns, as long as its egg sac is attached. When it becomes bloodied, the egg sac detaches, if it hadn’t already. The xenid queen regenerates its egg sac after a long rest.\n>\n> ***Evasion.*** When the xenid queen makes a Dexterity saving throw against an effect that deals half damage on a success, they take no damage on a success and half damage on a failure.\n>\n> ***Fire Susceptibility.*** If the xenid queen takes fire damage, it takes a -2 penalty to its AC and Dexterity saving throws, and has disadvantage on its attacks, until the end of its next turn.\n>\n> ***Legendary Resistance (3/Day).*** When the xenid queen fails a saving throw, it can choose to succeed instead. When it does, it sheds plates of chitinous armor with a spray of caustic blood, dealing 5 (1d10) ongoing acid damage to creatures within 5 feet. If it has no more uses of this ability its armor class is reduced to 16 until it finishes a long rest.\n>\n> ***Vent Crawler.*** The xenid queen can move through spaces without squeezing as if it were one creature size smaller.\n>\n> ### Actions\n> ***Multiattack.*** The xenid queen attacks three times. If it hits with two claw attacks in the same turn against a Large or smaller target, the target is grappled and restrained.\n>\n> ***Claw.*** Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) slashing damage.\n>\n> ***Tail.*** Melee Weapon Attack: +10 to hit, reach 15 ft., one target. Hit: 16 (2d10 + 5) piercing damage.\n>\n> ***Tail Spike.*** Ranged Weapon Attack: +10 to hit, range 60/120 ft., one target. Hit: 14 (2d8 + 5) piercing damage, plus 5 (1d10) acid damage.\n>\n> ### Bonus Actions\n> ***Bite.*** Melee Weapon Attack: +10 to hit, reach 10 ft., one grappled target. Hit: 32 (6d8 + 5) piercing damage.\n>\n> ### Reactions\n> ***Detach Egg Sac (Recharges on a long rest).*** When the xenid queen takes damage, it can sacrifice its egg sac, detaching it to reduce the damage taken to 0.\n>\n> ***Caustic Spray.*** When the xenid queen is hit by an attack from a creature it can see within 30 feet, it can direct a spray of caustic blood back at that creature. The creature makes a DC 18 Dexterity saving throw, taking 11 (2d10) acid damage and 5 (1d10) ongoing acid damage on a failed save, or half as much damage, and no ongoing damage, on a success.\n>\n> ### Legendary Actions\n> The xenid queen can take 3 legendary actions, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature’s turn. It regains spent legendary actions at the start of its turn.\n>\n> ***Lay Egg (only while Egg Sac is attached).*** The xenid queen lays a xenid egg, from which a xenid strangler hatches and rolls into initiative.\n>\n> ***Move (only when Egg Sac is detached).*** The xenid queen moves its speed without provoking attacks of opportunity.\n>\n> ***Attack.*** The xenid queen makes a claw, tail or tail spike attack.\n>\n> ***Bite (Costs 2 Actions).*** The xenid queen makes a bite attack against a grappled target."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Xenid Strangler",
+      "description": "Tiny Monstrosity (CR 2) — AC 13, HP 36, Speed 30 ft., climb 30 ft..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "a5e_monster": {
+          "cr": "2",
+          "monster_role": "standard",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Xenid Strangler\n> *Tiny Monstrosity (CR 2)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 36 (8d6 + 8; bloodied 18)\n> - **Speed** 30 ft., climb 30 ft.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|10 (+1)|6 (-2)|10 (+0)|3 (-4)|\n> ___\n> - **Proficiency** +2; Maneuver DC 13\n> - **Skills** Perception +2, Stealth +5\n> - **Damage Immunities** acid\n> - **Senses** darkvision 60 ft., passive Perception 12\n> - **Languages** —\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Caustic Blood.*** When the xenid strangler takes damage of any type but psychic, each creature within 5 feet takes 5 (1d10) ongoing acid damage, until a creature takes an action to scrape off the corrosive blood. This acid damage causes any armor worn to take a permanent and cumulative –1 penalty to AC. If the penalty reduces its AC to 10, the armor is destroyed.\n>\n> ***Fire Susceptibility.*** If the strangler takes fire damage, it takes a –2 penalty to its AC and Dexterity saving throws, and has disadvantage on its attacks, until the end of its next turn.\n>\n> ***Industrial Camouflage.*** The strangler has advantage on Stealth checks made to Hide in Industrial terrain.\n>\n> ***Spider Climb.*** The strangler can use its climb speed even on difficult surfaces and upside down on ceilings. Voidrunner's Codex Voidrunner's Codex Voidrunner's Codex\n>\n> ### Actions\n> ***Pounce.*** The strangler jumps a distance up to 20 feet, and makes a strangle attack with advantage if it moved at least 10 feet.\n>\n> ***Strangle.*** Melee Weapon Attack: +5 to hit, reach 0 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage, and if the target is Large or smaller it is blinded and unable to breath as the strangler wraps itself around the target’s face, head and neck. The strangler can’t strangle another target, and if this attack reduces a creature to 0 hit points, the target is stable, but unconscious until the strangler is removed, even after regaining hit points. Any creature can use its action to attempt to remove the strangler with a DC 13 Strength check.\n>\n> ***Squeeze.*** The strangler squeezes the neck of a creature it’s strangling. The target makes a DC 13 Strength saving throw, taking 13 (3d6 + 3) bludgeoning damage on a failed save, and half as much damage on a success. On a saving throw result of 5 or less, the target is reduced to 0 hit points. If squeeze reduces the target to 0 hit points, the target is stable, but unconscious until the strangler is removed, even after regaining hit points.\n>\n> ### Bonus Actions\n> ***Implant Embryo.*** The strangler implants a xenid embryo in the stomach of an unconscious beast, monstrosity or humanoid it’s strangling. After implanting an embryo, the strangler dies within 24 (2d12) hours, releasing the host creature.\n>\n> ### Reactions\n> ***Death Grip.*** When the strangler is removed from a creature it’s strangling, it can immediately use squeeze and the target has disadvantage on its saving throw. A creature attempting to remove an attached strangler can make a DC 13 Insight check. On a success, they see the strangler tensing, and can choose to abort the removal attempt."
+      },
+      "reference": "Voidrunner's Codex"
+    }
+  ]
+}

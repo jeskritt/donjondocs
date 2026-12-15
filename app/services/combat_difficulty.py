@@ -1260,8 +1260,10 @@ def _eval_dnd2014_xanathar(
             contributions=all_rows,
         )
 
-    # Branch 1: Solo Enemy (Xanathar's p.89 Solo Monster Challenge Rating table)
-    if len(roster.enemies) == 1:
+    # Branch 1: Solo Enemy (Xanathar's p.89 Solo Monster Challenge Rating table).
+    # Route lone Elite (counts as 2 monsters of base CR) or Horde foes through Branch 2's
+    # ratio table instead of comparing doubled/fractional CR against the nonlinear Solo table.
+    if len(roster.enemies) == 1 and roster.enemies[0].monster_role not in {"elite", "horde"}:
         boss = roster.enemies[0]
         eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
             boss.cr, role=boss.monster_role, heroic_level=boss.heroic_level

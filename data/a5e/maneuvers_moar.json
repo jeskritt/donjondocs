@@ -1,0 +1,357 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "combat_maneuvers",
+  "items": [
+    {
+      "name": "Forceful Defense",
+      "tier": "1",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "R",
+      "description": "**Requirement:** Unused spell slot of 1st level or higher or at least 2 unspent spell points\n\nYou respond to an incoming attack with a blast of magical force, driving your opponent back.\n\nWhen you would be hit by a melee attack, you may use your reaction to gain a +2 bonus to AC against the attack. If this causes the attack to miss, at your option the creature is pushed 10 feet away from you if it is Large-sized or smaller.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Infused Strike",
+      "tier": "1",
+      "tradition": "Cutting Omen",
+      "exertion": "2",
+      "activation": "A",
+      "description": "**Requirement:**Unused spell slot of 1st level or higher or at least 2 unspent spell points\n\nYou infuse your weapon with latent magical energy and strike with it.\n\nChoose a damage type dealt by a cantrip you know or a spell you have prepared. Make a melee attack with a weapon or unarmed strike. If the attack hits, it deals 1d6 additional damage of the chosen damage type.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Magical Reserves",
+      "tier": "1",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You draw upon the strength of your resolve to replenish your magical reserves, albeit at a cost.\n\nYou may restore spell slots by spending exertion at a rate of 3 exertion points per spell-level of the slot. For example, if you wished to restore a 2nd-level spell slot this way, you would need to expend 6 exertion points. Alternatively, you can restore spell points, spending 3 exertion points per 2 spell points. You may restore any number of spell slots and spell points this way, provided you have the exertion to pay for them.\n\nThe strain of this process takes a metaphysical toll. You take 1 point of necrotic damage per exertion points spent on this maneuver and your maximum hit points are reduced by the same amount until you finish a long rest. This damage cannot be reduced or prevented in any way.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Martial Caster Stance",
+      "tier": "1",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You steel your resolve and draw on your supernatural power, readying yourself for the battle to come.\n\nYou gain an expertise die on concentration checks. Additionally, you can cast spells with a casting time of 1 reaction during the same turn you cast a spell as a bonus action.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Accursed Strike",
+      "tier": "2",
+      "tradition": "Cutting Omen",
+      "exertion": "2",
+      "activation": "A",
+      "description": "**Requirement:**Unused spell slot of 1st level or higher or at least 2 unspent spell points\n\nYou whisper fell imprecations over your weapon and ready yourself to curse your foes as you wound them.\n\nMake a melee attack with a weapon or unarmed strike. If the attack hits, the target is affected by a randomly- determined effect from the table below in addition to the damage done by the attack. You are aware of which effect has affected the target.\n\n| d6 | Effect |\n|---|---|\n| 1 | The target is highlighted with magical light until the beginning of your next turn. Attacks against the target have advantage, it has disadvantage on stealth checks, and it cannot benefit from invisibility. |\n| 2 | The target is blinded until the beginning of your next turn. |\n| 3 | The target suffers disadvantage on Intelligence, Wisdom, and Charisma checks and saves until the beginning of your next turn. |\n| 4 | The target suffers disadvantage on Strength, Dexterity and Constitution checks and saves until the beginning of your next turn. |\n| 5 | The target is poisoned until the beginning of your next turn. |\n| 6 | The target takes 3d4 psychic damage and is rattled until the beginning of your next turn. |",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Spellcaster's Jab",
+      "tier": "2",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You have learned to flow straight out of the motions of a spell into a weapon attack.\n\nUse this maneuver after casting a spell with a casting time of 1 action that neither deals damage nor imposes conditions. You make a single melee weapon attack.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Transform Weapon",
+      "tier": "2",
+      "tradition": "Cutting Omen",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "**Requirement:**Unused spell slot of 1st level or higher or at least 2 unspent spell points\n\nYou transform your weapon into something more immediately useful.\n\nYou transform your weapon into another weapon you are proficient with. This change lasts only until the end of your turn. If your weapon has magical properties that could apply to its new form, they are still present. Otherwise, they are suppressed. A ranged weapon such as a bow or sling does not come with ammunition; you must provide it as normal.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Dissipating Counter",
+      "tier": "3",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "R",
+      "description": "**Requirement:** Unused spell slot of 3rd level or higher or at least 5 unspent spell points, spell from the abjuration school available to cast.\n\nYou weave a quick warding symbol with your weapon, cutting hostile magic out of the air.\n\nWhen you are targeted by a hostile spell with a visible ray or projectile (such as scorching ray, acid arrow, or magic missile) you may spend exertion equal to 1+ the spell’s level to counter it (spending 1 exertion to counter a cantrip). This maneuver has no effect on spells with an area of effect.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Ethereal Strike",
+      "tier": "3",
+      "tradition": "Cutting Omen",
+      "exertion": "2",
+      "activation": "A",
+      "description": "**Requirement:**Unused spell slot of 2nd level or higher or at least 3 unspent spell points, spell from the movement or teleportation schools available to cast.\n\nYou vanish and reappear next to your target, catching them off guard.\n\nYou teleport to an open space within 40 feet and make a single melee weapon attack with a 1d4 bonus on the attack roll. If you hit with this attack, the target is rattled until the end of its next turn.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Battle Mage Stance",
+      "tier": "4",
+      "tradition": "Cutting Omen",
+      "exertion": "1",
+      "activation": "A (Stance)",
+      "description": "**Prerequisite:** Extra Attack\n\nYou call upon your latent magical power to infuse your weapon attacks.\n\nWhen you use Extra Attack, you can replace any of the weapon attacks with a weaponry cantrip. However, each cantrip cast this way beyond the first each round costs you 2 points of exertion.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Penetrating Strike",
+      "tier": "4",
+      "tradition": "Cutting Omen",
+      "exertion": "2",
+      "activation": "A",
+      "description": "**Requirement:**Unused spell slot of 3rd level or higher or at least 5 unspent spell points, spell from the conjuration school available to cast.\n\nYou call upon your magical abilities to pass through an enemy’s defenses as if they were not there.\n\nYou make a single weapon attack against a target, with a +20 bonus to hit. This attack requires such intense focus that it cannot be augmented via other means such as a herald’s Divine Smite, a rogue's Sneak Attack, or any other spell or effect that would add additional effects to the attack. The attack cannot land a critical hit.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Absorb Energy",
+      "tier": "5",
+      "tradition": "Cutting Omen",
+      "exertion": "3",
+      "activation": "R",
+      "description": "**Requirement:** Unused spell slot of 4th level or higher or at least 6 unspent spell points, spell from the abjuration school available to cast.\n\nYou can absorb some of the magical energy of spells cast on you for your own purposes.\n\nUse this maneuver when you become the sole target of a spell. You recover a spell slot or number of spell points equal to half the minimum which is necessary to cast the spell, rounded down. For example, if you were hit with an acid arrow you could use this maneuver to recover a 1st- level spell slot or 1 spell point. If a cure wounds spell was cast on you with a 5th-level spell slot, you could recover 1 spell point (but not a spell slot). If you already have your full allotment of spell slots for the given level or if your spell points are at their maximum, any excess is lost. The triggering spell otherwise affects you as normal. You may not absorb energy from spells you cast on yourself.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Willful Resilience",
+      "tier": "5",
+      "tradition": "Cutting Omen",
+      "exertion": "3",
+      "activation": "A",
+      "description": "**Requirement:**Unused spell slot of 3rd level or higher or at least 5 unspent spell points, spell from the abjuration school available to cast.\n\nYou summon your will to purge harmful effects from yourself.\n\nYou end a single condition affecting you from the following list: blinded, charmed, confused, deafened, frightened, grappled, incapacitated, paralyzed, petrified, poisoned, rattled, restrained, slowed, stunned, or unconscious (provided you have at least 1 hit point). Even if the condition would normally prevent you from taking actions (such as being stunned, paralyzed, or unconscious), you may use this maneuver, but the exception from this maneuver does not extend to any other capabilities you possess. Alternatively, you may choose to end the effect of a spell affecting you if it was cast with a spell slot of 3rd level or lower.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Explosive Shot",
+      "tier": "1",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Requirements: **A bag of ball bearings, a ranged weapon ready to fire.\n\nYou hastily pack your shot with ball bearings (expending the bag) and fire it. Hit or miss, creatures within 5 feet of your target must make a Dexterity save against your maneuver DC or take piercing damage equal to half the damage done by your shot. (If the shot misses, roll damage as if it had hit to determine the damage from this maneuver.)",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Hurler's Stance",
+      "tier": "1",
+      "tradition": "Grinding Cog",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "**Requirement:**Must have a hand free.\n\nWhile you remain in this stance and meet the requirement, you can throw items such as alchemist’s fire, tanglefoot bags, and acid flasks as a bonus action after you take the Attack action.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Lock On",
+      "tier": "1",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "R",
+      "description": "**Requirements:**A set of manacles, not wielding a shield or two-handed weapon.\n\nWhen a creature up to one size category larger or smaller than you misses you with an attack, you may use your reaction to lock yourself to the creature with the manacles. As long as you and the creature are locked to each other this way, you are considered to be grappling each other. The target must break or escape the manacles as normal to escape the grapple, but you can end it as a bonus action.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Punishing Ground",
+      "tier": "1",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Requirement:** A bag of caltrops.\n\nYou quickly set yourself up with an impromptu defensive position. Choose two 5-foot squares adjacent to you. Each is covered in caltrops (expending the bag) and you gain the benefits of the Dodge action.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Blinding Pigment",
+      "tier": "2",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Requirements:** A paint pot or oil flask, a hand free\n\nMake a ranged weapon attack against a target within 15 feet of you with the paint pot or oil flask, expending it. On a hit, the target takes bludgeoning damage equal to 1d6 + your Dexterity modifier, is affected as if you had splashed them with the paint pot normally, and must make a Constitution save against your maneuver DC or be blinded until the end of its next turn.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Reel In",
+      "tier": "2",
+      "tradition": "Grinding Cog",
+      "exertion": "2",
+      "activation": "A",
+      "description": "**Requirement:** Rope with grappling hook, not wielding a two-handed weapon or shield.\n\nYou make a ranged weapon attack against a creature of Large size or smaller within 15 feet. On a hit, it must make a Strength save against your maneuver DC or be pulled to the closest space adjacent to you and you can make a weapon attack against it with advantage. A creature that succeeds on its save is pulled off-balance instead. It is treated as flanked and its walking speed is reduced by 5 until the end of its next turn.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Sharing Swig",
+      "tier": "2",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "A",
+      "description": "**Requirements:** A healing potion, a hand free\n\nYou quickly down half the potion and administer the other half to an ally in an adjacent space, expending it. Roll the healing done by the potion normally. You and your chosen ally each heal for half that much.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Brutal Disorientation",
+      "tier": "3",
+      "tradition": "Grinding Cog",
+      "exertion": "3",
+      "activation": "A",
+      "description": "**Requirements:** A hand free, a flash bomb, ability to attack for bludgeoning damage\n\nYou slam the flash bomb directly into the creature’s head as you strike from the other side with a bludgeoning attack. Make a melee weapon attack that deals bludgeoning damage. On a hit, you expend the flash bomb, taking 1d4 points of fire damage, and the target takes an additional 1d6 points of fire damage and must make a Constitution saving throw against your maneuver DC. A creature that fails is blinded, rattled, confused, and poisoned until the end of its next turn. A creature that succeeds is poisoned, rattled, and has disadvantage on Perception checks until the end of its next turn instead.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Pry Open",
+      "tier": "3",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "**Requirements:** A hand free, a crowbar\n\nMake a melee weapon attack against a creature within 5 feet of you that is wearing armor. On a hit, you wedge the crowbar into the joints of the armor and pry, snapping straps, distorting plates, and otherwise leaving your target exposed. Your target takes 1d4 points of bludgeoning damage and suffers a -2 penalty to their AC until they spend a minute fixing their armor. A creature can only suffer from one instance of the AC reduction of this ability at a time.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Battle Gadgeteer's Stance",
+      "tier": "4",
+      "tradition": "Grinding Cog",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Your gear is stowed for easy access and your hands are blindingly quick. While you remain in this stance, you can ignore the “a hand free” requirements of other Grinding Cog maneuvers.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Suffocating Sap",
+      "tier": "4",
+      "tradition": "Grinding Cog",
+      "exertion": "3",
+      "activation": "A",
+      "description": "**Requirements:** A hand free, a tanglefoot bag\n\nMake a ranged weapon attack against a creature within 15 feet with the tanglefoot bag, expending it. On a hit, the contents cover the creature’s head. The target is blinded and cannot breathe while its head is covered this way, and must either make a Strength save as an action against your maneuver DC or an allied creature can make a Medicine check as an action with the same DC to free its head from the sap. A creature that doesn’t need to breathe is still blinded. The sap can also be removed by damaging it as per the normal use of a tanglefoot bag.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Blazing Conflagration",
+      "tier": "5",
+      "tradition": "Grinding Cog",
+      "exertion": "3",
+      "activation": "A",
+      "description": "**Requirements:** A hand free, an oil flask, a flask of alchemist’s fire\n\nYou throw the oil and alchemist’s fire together at a square you can see within 30 feet (expending both). They shatter at the same time, splashing blazing liquid everywhere, instantly igniting unattended flammable objects in the affected area. Creatures within 5 feet of the selected square must make a Dexterity save against your Maneuver DC or take 4d6 points of fire damage and suffer 1d6 points of ongoing fire damage which persists for a minute or until an affected creature uses its action to make a DC 14 Dexterity save to extinguish the flames or is doused with at least 1 gallon of water. Creatures that succeed on their initial Dexterity save take half damage and do not suffer ongoing damage.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Spike Driver",
+      "tier": "5",
+      "tradition": "Grinding Cog",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "**Requirements:** A piercing melee weapon, a hammer, a hand free\n\nImmediately after hitting a target with a melee weapon that deals piercing damage, you may strike the pommel or haft with the hammer, driving the weapon further into the target. The target takes an additional 1d6 points of piercing damage, and you treat the initial attack roll as if you had rolled a result 2 better on the d20 (to a maximum of 20) potentially turning it into a critical hit.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Blinding Dust",
+      "tier": "1",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You expend a dose of basic poison to blow blinding dust into an opponent’s eyes. Choose a creature within 5 feet of you. It must make a Dexterity save against your maneuver DC or take 1d4 poison damage and be blinded until the end of your next turn.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Liquid Tinnitus",
+      "tier": "1",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You splash a toxic concoction that seeps into your foe’s ears. Choose a creature within 5 feet of you. It must make a Constitution save against your maneuver DC or be deafened and poisoned until the end of your next turn and deafened for an hour as its ears ring painfully and its balance is thrown off.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Sapping Toxin",
+      "tier": "1",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You expend a dose of basic poison to splash a creature with a toxin that saps its energy. Choose a creature within 5 feet of you. It must make a Constitution save against your maneuver DC or take 1d4 poison damage and gain a level of fatigue. If this would result in the creature having levels of fatigue that exceed your proficiency bonus the creature is rattled until the end of your next turn instead.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Virulent Stance",
+      "tier": "1",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You focus on your use of toxins making even relatively weak poisons into terrible hazards to your foes. The save DC of any named poison (such as curare or belladonna) you use while in this stance becomes your maneuver DC unless it was already higher.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Hampering Riposte",
+      "tier": "2",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "R",
+      "description": "In response to an attack, you lash out with a blade poisoned with a toxin that makes your enemy sluggish. Make a melee weapon attack with advantage and expend a dose of basic poison. On a hit, the target takes 1 point of slashing damage and must make a Constitution save against your maneuver DC. A creature that fails is slowed for one minute. A creature that succeeds is poisoned and rattled until the end of your next turn instead. A slowed creature may repeat the save at the end of each of its turns, ending the effect on a success.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Piercing Fangs",
+      "tier": "2",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Make a melee attack against a creature that is grappling you and expend a dose of basic poison. On a hit, the target takes normal weapon damage plus 2d4 poison damage and also takes 1d4 ongoing poison damage for the next minute or until an antitoxin is administered to it. The creature must also make a Constitution save or immediately release the grapple.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Toxic Goop",
+      "tier": "2",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Expend a dose of basic poison and a tanglefoot bag to make a ranged weapon attack against a creature within 20 feet. On a hit, the creature is grappled. It may take an action to make a Strength save at the beginning of each of its turns, freeing itself on a success. While it is grappled, it is also poisoned. The goop dissipates after a minute or can be destroyed (AC 13, hit points equal to your maneuver DC)",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Shrouding Haze",
+      "tier": "3",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Expend a smoke bomb and a dose of basic poison to create a toxic cloud that heavily obscures your space and other spaces within 5 feet and lightly obscures spaces within 10 feet. A creature that enters the cloud or starts its turn in the cloud must make a Constitution saving throw or become immediately confused and continue to be confused for one minute after it leaves the cloud. An affected creature can repeat the save at the end of each of its turns, ending the effect on a success. The cloud dissipates after one minute or if dispersed by a strong wind such as that produced by the gust of wind spell. You are immune to your own Shrouding Haze.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Warrior’s Bane",
+      "tier": "3",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "R",
+      "description": "In response to an attack from a creature within reach, make a melee weapon attack against the attacking creature and expend a dose of basic poison. On a hit, the creature must make a Constitution save or for the next minute, whenever it would make a melee attack, take the Dash action, or make a Strength or Dexterity check, it takes 2d6 acid damage. This effect can be ended early by administering an antitoxin.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Disturbing Venom",
+      "tier": "4",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Expend a dose of basic poison as part of a melee weapon attack. On a hit, the target must make a Wisdom saving throw, and on a failed save takes an additional 2d6 points of psychic damage and suffers a level of strife. A creature that succeeds on its save takes half damage and does not suffer a level of strife. If this would result in the creature having levels of strife that exceed your proficiency bonus the creature is frightened for one minute instead. A frightened creature may repeat the saving throw at the end of each of its turns, ending the effect on a success.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Viper Stance",
+      "tier": "4",
+      "tradition": "Viper's Fangs",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You focus, granting yourself the split-second reaction speed of a viper. If you could use a reaction but do not have your reaction available, you may spend an exertion point to gain an additional reaction this round. You may only use this ability once per round.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Mind Cracker",
+      "tier": "5",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You expend a dose of basic poison to blow toxic dust into an opponent’s face. Choose a creature within 5 feet of you. It must make a Dexterity save against your maneuver DC or take 2d8 poison damage and suffer disadvantage on all Intelligence, Wisdom, and Charisma saving throws and checks for the next minute.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Paralyzing Strike",
+      "tier": "5",
+      "tradition": "Viper's Fangs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Expend a dose of curare as part of a melee weapon attack. On a hit, the target takes an additional 2d6 poison damage and must make a Constitution saving throw. On a failed save, the target is paralyzed for one minute. On a successful save it is slowed instead. In either case, the target may repeat the save at the end of each of its turns, ending the effect on a success.",
+      "reference": "MoAR Complete"
+    }
+  ]
+}

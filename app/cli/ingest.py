@@ -78,10 +78,11 @@ _JSON_KIND_TO_MODEL = {
 def _cache_key_for(ModelCls, row_or_dict) -> str:
     """Return the idempotent upsert key for a seeded catalog row.
 
-    Most `Global*` tables key on `name`; `GlobalCard` keys on
-    `(card_type, category, title)` so same-named traits/abilities across
-    different ancestries or classes (e.g. Devil vs Dragon Knight `Wings`)
-    upsert independently without colliding.
+    Most `Global*` tables key on `(name, reference)` so entries from different
+    source books or 3rd-party publishers in the same system coexist cleanly on
+    name collisions. `GlobalCard` keys on `(card_type, category, title)` so
+    same-named traits/abilities across ancestries or classes upsert
+    independently without colliding.
     """
     if ModelCls is GlobalCard:
         if isinstance(row_or_dict, dict):
@@ -96,8 +97,8 @@ def _cache_key_for(ModelCls, row_or_dict) -> str:
             str(getattr(row_or_dict, "title", "")).strip().lower(),
         ))
     if isinstance(row_or_dict, dict):
-        return str(row_or_dict["name"])
-    return str(row_or_dict.name)
+        return f"{row_or_dict['name']}||{str(row_or_dict.get('reference') or '').strip()}"
+    return f"{row_or_dict.name}||{str(getattr(row_or_dict, 'reference', '') or '').strip()}"
 
 
 async def _load_existing_by_name(session, ModelCls, style: SheetStyle) -> dict[str, object]:
@@ -178,6 +179,9 @@ async def ingest_json_file(session, filepath: str) -> dict[str, int]:
                 parsed_row[k] = str(v)
             else:
                 parsed_row[k] = v
+
+        if "reference" in valid_cols and not parsed_row.get("reference"):
+            parsed_row["reference"] = ""
 
         # For JSON armor rows that supply numeric `base_ac` directly (e.g. SRA2
         # flat armor ratings), preserve it rather than running 5e AC regex parsing.

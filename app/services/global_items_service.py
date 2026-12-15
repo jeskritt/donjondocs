@@ -24,62 +24,177 @@ from app.models.char_sheet import (
 from app.schemas.char_sheet_global import SheetStyle, CustomWeaponInput, CustomArmorInput, CustomItemInput
 
 
+def _normalize_style_values(style: SheetStyle | Sequence[SheetStyle]) -> list[str]:
+    if isinstance(style, SheetStyle):
+        return [style.value]
+    seen: list[str] = []
+    for s in style:
+        val = s.value if isinstance(s, SheetStyle) else str(s)
+        if val and val not in seen:
+            seen.append(val)
+    return seen
+
+
 async def _list_global(
     session: AsyncSession,
     model_cls,
-    style: SheetStyle,
+    style: SheetStyle | Sequence[SheetStyle],
     owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
 ) -> Sequence:
-    stmt = select(model_cls).where(
-        model_cls.source == style.value,
-    ).where(
+    source_vals = _normalize_style_values(style)
+    if not source_vals:
+        return []
+    source_cond = (
+        model_cls.source == source_vals[0]
+        if len(source_vals) == 1
+        else model_cls.source.in_(source_vals)
+    )
+    stmt = select(model_cls).where(source_cond).where(
         or_(
             model_cls.owner_id.is_(None),
             model_cls.owner_id == owner_id,
         )
-    ).order_by(model_cls.name)
+    )
+    if references is not None:
+        ref_list = [r for r in references if r is not None]
+        if ref_list:
+            stmt = stmt.where(model_cls.reference.in_(ref_list))
+    stmt = stmt.order_by(model_cls.name, model_cls.reference, model_cls.source)
     result = await session.execute(stmt)
     return result.scalars().all()
 
 
-async def list_weapons(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalWeapon]:
-    return await _list_global(session, GlobalWeapon, style, owner_id)
+async def list_source_books(
+    session: AsyncSession,
+    model_cls,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+) -> list[str]:
+    """Return sorted distinct non-empty source book (`reference`) names for the given systems."""
+    source_vals = _normalize_style_values(style)
+    if not source_vals:
+        return []
+    source_cond = (
+        model_cls.source == source_vals[0]
+        if len(source_vals) == 1
+        else model_cls.source.in_(source_vals)
+    )
+    stmt = (
+        select(model_cls.reference)
+        .distinct()
+        .where(source_cond)
+        .where(
+            or_(
+                model_cls.owner_id.is_(None),
+                model_cls.owner_id == owner_id,
+            )
+        )
+        .order_by(model_cls.reference)
+    )
+    rows = (await session.execute(stmt)).scalars().all()
+    return [r for r in rows if (r or "").strip()]
 
 
-async def list_armor(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalArmor]:
-    return await _list_global(session, GlobalArmor, style, owner_id)
+async def list_weapons(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalWeapon]:
+    return await _list_global(session, GlobalWeapon, style, owner_id, references=references)
 
 
-async def list_items(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalItem]:
-    return await _list_global(session, GlobalItem, style, owner_id)
+async def list_armor(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalArmor]:
+    return await _list_global(session, GlobalArmor, style, owner_id, references=references)
 
 
-async def list_classes(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalClass]:
-    return await _list_global(session, GlobalClass, style, owner_id)
+async def list_items(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalItem]:
+    return await _list_global(session, GlobalItem, style, owner_id, references=references)
 
 
-async def list_skills(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalSkill]:
-    return await _list_global(session, GlobalSkill, style, owner_id)
+async def list_classes(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalClass]:
+    return await _list_global(session, GlobalClass, style, owner_id, references=references)
 
 
-async def list_attributes(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalAttribute]:
-    return await _list_global(session, GlobalAttribute, style, owner_id)
+async def list_skills(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalSkill]:
+    return await _list_global(session, GlobalSkill, style, owner_id, references=references)
 
 
-async def list_destinies(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalDestiny]:
-    return await _list_global(session, GlobalDestiny, style, owner_id)
+async def list_attributes(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalAttribute]:
+    return await _list_global(session, GlobalAttribute, style, owner_id, references=references)
 
 
-async def list_spells(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalSpell]:
-    return await _list_global(session, GlobalSpell, style, owner_id)
+async def list_destinies(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalDestiny]:
+    return await _list_global(session, GlobalDestiny, style, owner_id, references=references)
 
 
-async def list_abilities(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalAbility]:
-    return await _list_global(session, GlobalAbility, style, owner_id)
+async def list_spells(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalSpell]:
+    return await _list_global(session, GlobalSpell, style, owner_id, references=references)
 
 
-async def list_combat_maneuvers(session: AsyncSession, style: SheetStyle, owner_id: str | None = None) -> Sequence[GlobalCombatManeuver]:
-    return await _list_global(session, GlobalCombatManeuver, style, owner_id)
+async def list_abilities(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalAbility]:
+    return await _list_global(session, GlobalAbility, style, owner_id, references=references)
+
+
+async def list_combat_maneuvers(
+    session: AsyncSession,
+    style: SheetStyle | Sequence[SheetStyle],
+    owner_id: str | None = None,
+    *,
+    references: Sequence[str] | None = None,
+) -> Sequence[GlobalCombatManeuver]:
+    return await _list_global(session, GlobalCombatManeuver, style, owner_id, references=references)
 
 
 async def add_custom_weapon(

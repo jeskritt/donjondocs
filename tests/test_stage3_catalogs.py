@@ -34,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 97
-    assert report1["inserted"] > 7200
+    assert report1["files"] == 116
+    assert report1["inserted"] > 11000
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -73,8 +73,10 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert extract_item_stat_block(airship)["ally_type"] == "Vehicle"
     warhorse = next(i for i in dnd24_items if i.name == "Warhorse")
     assert extract_item_stat_block(warhorse)["ally_type"] == "Mount"
-    assert len(dnd24_presets) >= 92
+    assert len(dnd24_presets) >= 325
     assert any(p.name == "Allosaurus" for p in dnd24_presets)
+    assert any(p.name == "Aboleth" for p in dnd24_presets)
+    assert any(p.name == "Ancient Red Dragon" for p in dnd24_presets)
     assert any(p.name == "Owl" for p in dnd24_presets)
 
     # --- D&D 5e 2014 (SRD 5.1) ---
@@ -85,6 +87,9 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert len(dnd_spells) == 319
     assert len(dnd_items) >= 170
     assert any(a.name == "Plate" and a.base_ac == 18 and a.dex_cap == 0 for a in dnd_armor)
+    assert len(dnd_presets) >= 315
+    assert any(p.name == "Aboleth" for p in dnd_presets)
+    assert any(p.name == "Veteran" for p in dnd_presets)
     assert any(p.name == "Mastiff" for p in dnd_presets)
     assert any(p.name == "Owl" for p in dnd_presets)
 
@@ -121,7 +126,7 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     floater = next(i for i in um5_items if i.name == "Security Floater")
     assert extract_item_stat_block(floater)["ally_type"] == "Drone"
     assert any(i.name == "SEED — Model Baal-002" for i in um5_items)
-    assert len(um5_presets) >= 100
+    assert len(um5_presets) >= 450
     emp = next(p for p in um5_presets if p.name == "Emperor")
     assert "MINOTAUR BATTLE ARMOR" not in emp.body_md
     assert any(p.name == "XR-0 Bodyguard Android" for p in um5_presets)
@@ -189,9 +194,12 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert len(gf_hacks) == 165
     assert any(h.name == "Mind Reader" and h.level == "1" for h in gf_hacks)
     assert any(h.name == "Puppeteer" and h.level == "5" and "Codehacker" in (h.classes or "") for h in gf_hacks)
+    assert len(gf_presets) >= 115
     assert any(p.name == "Basic Daemon AI" for p in gf_presets)
     assert any(p.name == "Driver 3.4" for p in gf_presets)
     assert any(p.name == "Quillion" for p in gf_presets)
+    assert any(p.name == "Adept Hacker" for p in gf_presets)
+    assert any(p.name == "ARU Officer" for p in gf_presets)
 
     # --- Carbon 2185 (Core Rulebook + Cities Sourcebook v1.1 + Interlinked, OGL 1.0a) ---
     cb_attrs = await list_attributes(db_session, SheetStyle.CARBON, owner_id=test_user.id)
@@ -281,9 +289,11 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert SheetStyle.DND5E.value in sources
     dnd24_row = next(r for r in stats if r["source"] == SheetStyle.DND5E_2024.value)
     assert dnd24_row["spells"] == 339
-    assert dnd24_row["abilities"] == 92
+    assert dnd24_row["abilities"] == 326  # 92 Animals + 234 Monsters A-Z
     a5e_row = next(r for r in stats if r["source"] == SheetStyle.A5E.value)
-    assert a5e_row["maneuvers"] >= 160
+    assert a5e_row["maneuvers"] >= 440
+    assert a5e_row["spells"] >= 550
+    assert a5e_row["abilities"] >= 800
     assert a5e_row["destinies"] == 10
 
 

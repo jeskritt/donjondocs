@@ -1,0 +1,1104 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "combat_maneuvers",
+  "items": [
+    {
+      "name": "Frigid Strike",
+      "tier": "1",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "A",
+      "description": "With a shivering whisper of clouding breath, you strike at your target and shift the chill onto them.\n\nMake a melee weapon attack. If you deal damage, your target’s Speed is reduced by 15 feet until the end of your next turn.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Grasp of the Storm",
+      "tier": "1",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a sharp gesture, you reach out toward a nearby foe, sending a hand made of lightning to violently draw them in.\n\nMake a single melee weapon attack against a creature within 15 feet. The range of this attack increases to 15 feet and deals lightning damage. The target must then make a Strength saving throw, whether you dealt damage or not, or be pulled up to 10 feet closer to you.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Malicious Mark",
+      "tier": "1",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You shift your attention to magically make your opponent easier to combat.\n\nAs a bonus action, you can mark a creature within 15 feet with a sigil. Alternatively, you may activate this stance by expending your reaction after dealing weapon damage, marking the creature you damaged. While a target is marked in this way, any attempt to use the Help action against that target is a bonus action, rather than an action. This stance ends early if you wish to mark another creature or if the target is more than 30 feet away from you.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Warding Flourish",
+      "tier": "1",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a mystical flourish of your weapon you create a shield of force around a nearby ally.\n\nChoose an ally within 15 feet that you can see. As long as that ally stays within 15 feet of you, they increase their AC by 2. You can only ward one creature at a time, and cannot use this ward on yourself. This effect ends if you can no longer take actions.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Blazing Pursuit",
+      "tier": "2",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "R",
+      "description": "With fiery heat, you pursue a fleeing foe.\n\nIf a creature moves out of your reach, you may expend your reaction to move in the same direction up to 20 feet and make a single melee attack against the creature if they are within your reach. This movement does not provoke attacks of opportunity, and your weapon attacks deal fire damage, as well as its original types, until the end of your next turn.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Duelist’s Sigil",
+      "tier": "2",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Drawing a fingertip across your weapon, you briefly inscribe a glowing mark before you strike your opponent, which reminds them of your threat when they seek to engage others.\n\nAs part of this stance, you trace a rune onto a melee weapon. Your mark is transferred to the next creature you successfully hit with the inscribed weapon. If the marked creature attempts to attack any other target but you, it takes force damage equal to your Intelligence modifier, regardless of whether the attack hits. This stance ends early if you wish to mark another creature or if the target is more than 30 feet away from you.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Mystic Feint",
+      "tier": "2",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "R",
+      "description": "For a moment you distort your enemy’s perception, causing them to overextend themselves.\n\nWhen a creature makes a melee attack roll against you, you can use your reaction to gain an expertise die to your AC against that creature. This increase only applies to the attacking creature and ends at the start of your next turn. Once the attack is resolved, you may choose to switch spaces with the target. This movement does not provoke opportunity attacks.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Quickening",
+      "tier": "2",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "R",
+      "description": "As enemies draw near, you summon magic to enhance your response time.\n\nYou can expend your reaction to gain advantage on your initiative check.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Arcane Dismissal",
+      "tier": "3",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a violent arc of your weapon you batter your foes away like pieces across the chessboard.\n\nChoose up to three creatures within your reach to make Strength saving throws. On a failed save, the target takes basic melee damage and is pushed back 15 feet in a straight line.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Groundshatter",
+      "tier": "3",
+      "tradition": "Arcane Knight",
+      "exertion": "3",
+      "activation": "A",
+      "description": "With a mighty swing, you strike the ground and unleash a powerful burst of energy.\n\nWhen you use this ability, choose an adjacent square. When you strike this square a 50 feet long, 5 feet wide, line of difficult terrain appears in the direction of your choosing. You may also choose to make the square you’ve chosen the center of a 40-foot line. Creatures and objects within the line when it is created take basic melee damage. Striking a surface that is 1 foot thick or less, such as a rooftop or bridge, severely damages it, causing creatures and objects in the area of effect to fall.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Reactive Ward",
+      "tier": "3",
+      "tradition": "Arcane Knight",
+      "exertion": "1",
+      "activation": "R",
+      "description": "At the sight of incoming danger, you briefly call up a warding shield around yourself and nearby allies.\n\nWhen you or an ally within 15 feet are targeted by a spell with a duration of 1 round or less, you may briefly manifest a 5-foot-square shield centered in front of the target. The creature gains threequarters cover against the spell, potentially turning a hit into a miss. You may also spend up to a total of 3 exertion on this reaction, protecting one extra creature within range for each additional point spent.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Dimensional Strike",
+      "tier": "4",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You teleport mid-attack, taking your enemy off guard.\n\nYou teleport a distance up to your Speed. If there is a creature within your reach, you can make a single melee weapon attack, which you gain expertise on.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Flame Burst",
+      "tier": "4",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "R",
+      "description": "With a broad slash of your weapon you conjure forth flames that flicker threateningly.\n\nAfter dealing damage with a melee weapon, select three squares within your reach. These squares erupt into flames 5 feet high and count as difficult terrain and until the end of your next turn. Creatures that start their turn within the flames take fire damage as though hit by your weapon, as does any creature that attempts to move through the flames.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Grasping Gauntlet",
+      "tier": "4",
+      "tradition": "Arcane Knight",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Balling your hand into a fist, you speak a word of power and conjure a large, translucent gauntlet that seizes up your enemy.\n\nChoose a creature of no more than one size category larger than you that is within 30 feet. The target must then make a Strength or Dexterity saving throw. On a failure, you deal basic melee damage and the target becomes grappled by a gauntleted hand made of force. This effect requires concentration as though it were a spell.\n\nYou may use your bonus action each turn to maintain the grapple for up to a number of rounds equal to half your level. When you maintain a grapple, the target takes basic melee damage on your turn. A creature that becomes grappled while in the air remains in its current square, even though its flight speed becomes 0, though at the Narrator’s discretion it may have to make a saving throw or fall once it is no longer grappled.\n\nAt the beginning of each of its turns, a creature grappled by this maneuver can make a Strength saving throw, ending the effect on itself on a success. This effect also ends early if you target another creature with the gauntlet or if you move more than 45 feet from the target.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Argent Strike",
+      "tier": "5",
+      "tradition": "Arcane Knight",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You disorient your enemy with a concussive burst of silver light.\n\nMake a melee weapon attack. On a hit, the target is blinded and deafened and can’t benefit from either blindsight or tremorsense, in addition to taking the weapon damage.\n\nAt the beginning of each of its turns, a creature affected by this maneuver can make a Constitution saving throw, ending the effect on itself on a success.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Stormrider",
+      "tier": "5",
+      "tradition": "Arcane Knight",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Calling the power of the storm to your weapon, you fling yourself across the battlefield and drag lightning from the sky onto your foes.\n\nAs an action, teleport up to your Speed to an unoccupied space you can see. All enemies within 10 feet of the space must make a Constitution saving throw or take lightning damage as if hit by your weapon and be pushed back 5 feet.\n\n*Gate Pass Gazette #9*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Bounding Charge",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "1",
+      "activation": "A",
+      "description": "If you have Extra Attack, you may use this maneuver in place of one attack. You command your animal companion to move up to its base movement speed in a straight line toward a creature. If your animal companion ends this movement within melee range, it makes one attack against that creature. Your animal companion cannot take the Dash action and this maneuver on the same turn.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Fetch!",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Choose a creature of the up to one size category larger than your animal companion within 20 feet. When your animal companion next makes a melee attack against that creature, it can also use its bonus action to make a Grapple maneuver against that creature. On a success, your animal companion may move 10 feet toward you, dragging the creature along with it.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Get Back!",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "When a creature successfully damages your animal companion, you order it to retreat. As long as it can hear you, your companion moves up to its Speed toward you in the most direct course it is able to, stopping at the end of its movement or when you are between it and the creature that injured it (whichever comes first). It can also choose to move up to twice its Speed, taking a level of fatigue in the process. This movement does not provoke attacks of opportunity from creatures your animal companion can see.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Vigilant Stance",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You command your animal companion to take a stance. While this stance is active, your animal companion only adds half your proficiency bonus to its attack and damage rolls. However, it also adds half your proficiency bonus to its AC.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Coordinated Trip",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You command your animal companion to make a Knockdown maneuver against a creature within its reach. If you are also within melee reach of the creature, choose one of the following benefits:\n\n- The maneuver DC for the attack is increased by 1d4\n- Your animal companion may use Knockdown on a creature one size category larger than it normally would.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Goading Stance",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "You command your animal companion to tactically lower its guard. While this stance is active, all melee attack rolls against your animal companion are made with an expertise die of 1d6. On a successful hit, the attacking creature takes damage equal to twice your proficiency bonus as your companion bites and claws at it.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Wild Strikes",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You command your animal companion to attack wildly on its turn. Your animal companion may take the Attack action to make a number of natural weapon attacks equal to your proficiency bonus. All of these attacks are made at disadvantage.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Howl of Challenge",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "On your animal companion’s turn, it makes a melee attack against a creature as it roars, howls, or makes some similar threatening noise. All hostile creatures within 30 feet of your animal companion must make a Wisdom saving throw. On a failure, they have disadvantage to attack any creature that is not your animal companion until the start of your animal companion’s next turn.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Quick Switch",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "You command your animal companion to switch places with a creature within 5 feet of it. This movement does not provoke opportunity attacks. If the creature you command your animal companion to switch places with is unwilling, it may make a Dexterity saving throw. On a success, it is not moved.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Warning Cry",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "When a creature makes a weapon attack against your animal companion, your warning causes your companion to shift position, gaining a bonus to AC equal to your proficiency bonus and possibly turning a hit into a miss.\n\nYour animal companion cannot benefit from this maneuver and Vigilant Stance at the same time. Instead it gains the higher bonus of the two against the triggering attack, after which it benefits from Vigilant Stance as normal.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Attack in Tandem",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "**Prerequisite:** Beast Unity Combat Tradition\n\nYou and your animal companion must both take this stance to gain its benefits. When you make a melee attack against a creature, your animal companion gains advantage on attack rolls against that creature until the start of your next turn.\n\nIn addition, your animal companion has advantage on saving throws and it takes half as much damage as normal.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Bring the Mighty Low",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "When a creature of up to one size category larger than your animal companion makes a melee attack against it, you command your animal companion to respond by harrying the attacker’s movements. If the creature’s attack hits, it deals an additional damage die and must make a Dexterity saving throw or fall prone. On a miss, it must make the saving throw at disadvantage.\n\nIf the attacking creature is two size categories larger than your animal companion, you may direct your animal companion to get under the creature’s feet and take that creature’s basic melee damage (in addition to any potential damage from the attack) in order to force it to make the Dexterity saving throw as above.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Heroic Substitution",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "Seeing a loved one in danger can provoke acts of extreme heroism. When damage from a successful attack roll would reduce your animal companion’s hit points to 0, you may move up to your base speed to position yourself between your companion and the attack, moving your companion 5 feet if necessary, and take the damage of the attack instead. This maneuver does not cost your animal companion’s reaction.\n\n*(Gate Pass Gazette #6)*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Fortifying Reassurance",
+      "tier": "5",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "**Prerequisite:** Beast Unity Combat Tradition\n\nIf you are within 20 feet when your animal companion is hit by an attack, you can use your reaction to call out and help it regain its fighting spirit. As long as it is able to hear you, your animal companion regains hit points equal to your level.\n\nIf your animal companion benefits from this feature and is charmed, poisoned, or restrained, it can use its action on its next turn to end those conditions.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Strike From Below",
+      "tier": "5",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "If you have Extra Attack, you may use this maneuver in place of one attack.\n\nYou command your animal companion to leap at a flying creature and target its means of flight. Your animal companion may move up to 20 feet to get into position and gains a vertical jump height equal to half its Speed for the purposes of striking the target creature. The creature is forced to make a Dexterity saving throw. On a failure, its flight speed is reduced by half until healed and it immediately plummets to the ground (or 60 feet, whichever comes first) and takes falling damage as usual. On a success, it takes damage equal to your proficiency bonus. Creatures more than 1 size category larger than your animal companion make this save with advantage.\n\nRegardless of the result, after performing the maneuver, your animal companion lands in an unoccupied square of your choice that is adjacent to the one directly below the target, taking fall damage as normal. If there are no unoccupied adjacent squares, your animal companion falls either into the square directly below the target creature (which may, in turn, fall on your companion) or onto the creature in the adjacent occupied square of your choice. Both the creature that falls into an occupied square and its occupant take double the normal amount of fall damage before the falling creature is shunted into the closest unoccupied space.\n\n*Gate Pass Gazette #6*",
+      "reference": "GPG Annual 2022"
+    },
+    {
+      "name": "Don't Hit Me",
+      "tier": "1",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "R",
+      "description": "Even a well-told lie of being harmless only works if you’re really believing it when you tell it—and in the midst of a pitched fight it’s easy to muster some real feeling to briefly fool a foe.\n\nWhen a creature makes an attack against you, you can use your reaction to make a Deception or nonmusical Performance check with disadvantage , opposed by its Insight check. On a success, the creature is briefly perplexed and targets a different creature with the attack instead.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Jovial Stance",
+      "tier": "1",
+      "tradition": "Comedic Jabs",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "Just the right amount of lightness to a warrior’s step can frustrate an opponent and make them easy to trick.\n\nYou gain an expertise die on Acrobatics and nonmusical Performance checks.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Pie to the Face",
+      "tier": "1",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "The extremely rapid delivery of food can be not only hilariously satisfying, but also give a warrior an edge in combat.\n\nWhen you activate this maneuver, you take the Attack action and make a weapon attack, as well as any additional attacks granted by Extra Attack. This weapon attack must target a creature and be made using an improvised weapon that includes food or is made out of Supply (such as a pie, bowl of stew, flagon of mead, or other container filled with nourishment). On a hit, the creature is blinded until either the start of its next turn or until it uses its reaction to wipe its eyes clean (whichever is first). Until the creature uses a bonus action to entirely clean its face, you gain an expertise die on Intimidation checks made against the creature.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Quick Spill",
+      "tier": "1",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "With daring-do and practiced grace you seamlessly fling an obstacle across the floor with surprising swiftness. With some extra effort, you can distract from the violent intent.\n\nYou spread Ball Bearings, Caltrops, or Oil into a 5-foot square. If a creature is in the area, it makes a Dexterity saving throw with advantage (or normally if you spend an additional 1 exertion). On a failure against ball bearings or oil the creature falls prone , or on a failure against caltrops it takes 1d4 piercing damage that reduces its Speed by 10 feet until it regains at least 1 hit point.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Pratfall Pull",
+      "tier": "2",
+      "tradition": "Comedic Jabs",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Physical comedy resonates best if performed in tandem, and with the right footwork even the unsuspecting can be made into an impromptu stage partner. When you fall prone you can use your reaction to make a Knockdown basic maneuver against an adjacent creature, forcing it to make a Dexterity saving throw or fall prone with you.\n\n*(Gate Pass Gazette #19)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Splash of Humor",
+      "tier": "2",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "There’s truth to the old adage that practice makes perfect—and you have endlessly practiced splashing people.\n\nYou splash an Acid Vial, Alchemist's Fire, or similar liquid onto a target within 5 feet of you, but instead of you making an attack roll, the target makes a Dexterity saving throw. On a successful save, your attack is successful. On a failure, it is a critical hit.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "This Is Yours",
+      "tier": "2",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "A",
+      "description": "A good warrior is ready for anything, but even the most experienced opponents don’t expect to receive a gift.\n\nMake a Persuasion or nonmusical Performance check opposed by the Insight check of a creature within reach. On a success, as long as the creature has a free hand and is able to understand you, it takes the object you offer to it. On a success by 5 or more, the creature does not need to be able to understand you.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Just A Giggle",
+      "tier": "3",
+      "tradition": "Comedic Jabs",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Inversion is at the heart of humor, and nothing upends a no-holdsbarred fight faster than a solid joke.\n\nChoose a creature able to see you and make a nonmusical Performance check opposed by its Insight check. On a success, your antics force it to laugh uncontrollably, making it incapacitated until the start of your next turn. After you have used Just a Giggle against a creature, until the end of combat it has advantage on Insight checks to resist this maneuver.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Old Pal",
+      "tier": "3",
+      "tradition": "Comedic Jabs",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Sometimes putting on a friendly face and sidling up to an enemy thirsting for your blood is just unexpected enough to work.\n\nMake a Deception check opposed by the Insight check of a creature able to see you. On a success, until the end of your next turn the creature treats you as an ally (instead of an enemy) for the purposes of traits and other effects. The creature can still target you with attacks, and the effects of this combat maneuver end early if you damage it.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Partner Fall",
+      "tier": "3",
+      "tradition": "Comedic Jabs",
+      "exertion": "2",
+      "activation": "R",
+      "description": "The art of the pratfall is to make the dive to the floor spectacular, and nothing impresses like taking somebody down with you.\n\nWhen a creature no more than one size category larger than you uses a basic combat maneuver against you or targets you with a melee attack, you can use your reaction to fall prone and force the creature to make a Dexterity saving throw with disadvantage or also fall prone.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Rolling with the Punches",
+      "tier": "3",
+      "tradition": "Comedic Jabs",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "Suffering in silence is the worst—pain is far easier to bear when you can laugh it off.\n\nAs long as you are able to speak, did not cast a spell with vocalized components on your last turn, and have an ally who can hear and respond to you, once per round you can reduce the damage you take from an attack or spell by an amount equal to your proficiency bonus.\n\nIn addition, when you use this stance to reduce the damage you take, you can choose to fall prone to reduce the amount of damage you take by an amount equal to twice your proficiency bonus.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Quick, Drink This",
+      "tier": "4",
+      "tradition": "Comedic Jabs",
+      "exertion": "3",
+      "activation": "A",
+      "description": "No matter how deadly or serious an opponent is, if they can drink, you can splash something down their throat with superlative timing.\n\nMake a Persuasion check opposed by the Insight check of a creature within your reach. On a success, the creature drinks whatever item you are offering to it, whether that is a potion, poison, or otherwise. Any alchemical item (such as an Acid Flask or Alchemist's Fire) deals four times as much damage as normal when a creature drinks it in this way, although any ongoing damage is only dealt twice.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Really Very Funny",
+      "tier": "4",
+      "tradition": "Comedic Jabs",
+      "exertion": "4",
+      "activation": "A",
+      "description": "A little bit of slipping, an ungainly flip, or a teetering and unlikely turn disorients even the most perceptive of opponents.\n\nUntil the end of your next turn, creatures able to see your routine have disadvantage on Insight checks and saving throws made against enchantment spells.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Instant Allyship",
+      "tier": "5",
+      "tradition": "Comedic Jabs",
+      "exertion": "3",
+      "activation": "R",
+      "description": "The art of battle is driven as much by the minds of combatants as it is their muscles, and you have made it your business to get into a foe’s head, even if only for a brief moment\n\nWhen a creature makes an attack against you, you can use your reaction to make a Deception check with advantage opposed by its Insight check. On a success, the creature is briefly perplexed and not sure you’re an enemy, targeting a different creature with the attack instead.\n\nIn addition, until the end of your next turn the creature treats you as an ally (instead of an enemy) for the purposes of traits and other effects, and it cannot target you with attacks. The effects of this combat maneuver end early if you damage it.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Make Them Laugh",
+      "tier": "5",
+      "tradition": "Comedic Jabs",
+      "exertion": "6",
+      "activation": "A",
+      "description": "With unmatched enthusiasm you undertake a fantastic bit of comedic gymnastics—flipping off of walls, slipping into cartwheels, landing in splits, and otherwise making a grand fool of yourself to the absolute delight of those able to see your exhausting display.\n\nMake a nonmusical Performance check, gaining a number of rapt onlookers equal to half the result (at the Narrator’s discretion, the amount of potential onlookers may be limited by your location). At the end of your routine, roll 1d20 and add 1 per rapt onlooker. On a result of 20 or higher, you gain inspiration. If you do not roll a natural 20 on either roll, you suffer a level of fatigue . Rapt onlookers (including those who are enemies) have disadvantage on Perception and Insight checks until the start of your next turn.\n\n*Gate Pass Gazette #19*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Blackguard's Blight",
+      "tier": "1",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "With a hissing malediction, you place your curse upon a specific foe. Before the start of your next turn, when you hit a creature with a melee weapon attack you can choose to lay a curse on it. It must make a Wisdom saving throw or be unable to gain advantage on attack rolls against you for a number of rounds equal to your Charisma modifier. This curse can only be applied to one creature at a time.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Dreadful Edge",
+      "tier": "1",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Foul magic makes your strikes unnerving. Make a melee weapon attack . On a hit, the target makes a Wisdom saving throw or is rattled for a number of rounds equal to your Charisma modifier.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Grasping Shadows",
+      "tier": "1",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "A",
+      "description": "At your behest, the shadows themselves grip at your foes, pulling and dragging like quicksand. Choose 4 squares within 20 feet of you that are in dim light or darkness . These squares become areas of magical darkness which are treated as difficult terrain and can’t be illuminated except by magic, such as the light spell. This effect lasts until the end of your next turn.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Shadowy Feint",
+      "tier": "1",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Lashing out at your target gives you a moment to escape amongst concealing shadows. After making a successful melee attack, you may use your reaction to deal basic melee damage instead of normal weapon damage. When you do so, you can move up to 15 feet without provoking opportunity attacks.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Green-Flame Strike",
+      "tier": "2",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You draw your hand along your blade, limning it in hellish flame. As a bonus action, you coat your weapon in green flame, causing your next successful melee weapon attack before the end of your next turn to potentially strike two targets within reach. The first target takes damage normally. The second target must make a Dexterity saving throw or take necrotic damage equal to half the damage dealt to the first target.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Living Shadow",
+      "tier": "2",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "Severing yourself from your own shadow, you place it at your opponent’s back! Choose a square within 15 feet. Until the start of your next turn, your shadow (AC 10, 1 hp) occupies the chosen space and has a range of 5 feet. It cannot attack, but it can serve as a flanking partner for you and one other creature that you designate when using this maneuver.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Necrotic Grip",
+      "tier": "2",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "R",
+      "description": "Your grip can wither flesh from bone. When you are grappling an opponent, you can use your reaction to deal necrotic damage equal to 1d8 + your Charisma modifier in place of basic melee damage.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Blooddrinker",
+      "tier": "3",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a baleful word and a vicious strike, you draw the very lifeforce from your target. As a special action, make a single melee weapon attack against your target. In addition to dealing damage on a hit, you also steal one of the target’s hit dice, two on a critical hit. You may also expend up to 3 hit dice as part of making this attack, including any hit dice you steal, to recover hit points as if you had taken a short rest. If your target is cursed, you may instead expend up to 3 hit dice to add 3d8 necrotic damage to this attack.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Fell Spines",
+      "tier": "3",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Flesh and bone obey your command and form spines along your forearm. Flinging your arm out, you launch the bony projectiles into your opponents. Choose a number of targets up to your proficiency bonus in a 15 foot cone. Each must make a Dexterity save or take damage equal to your basic melee damage and become rattled until the start of its next turn. This damage is considered both necrotic and piercing. On a successful save, the target does not take the damage, but is still rattled until the start of its next turn.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Life Drinker",
+      "tier": "3",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a baleful word and a vicious strike you draw the very lifeforce from your target. Make a melee weapon attack roll. A creature damaged by this attack makes a Constitution saving throw, and on a failure you gain hit points equal to one of its hit dice + your Constitution modifier (two on a critical hit) as if you had taken a short rest. This does not deal additional damage, but does expend the hit die if the creature is capable of spending them.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Mistfade Retreat",
+      "tier": "3",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "R",
+      "description": "As your foe’s deadly attack falls upon you, your form becomes mist and shadow. When you take damage from a melee attack, you can move 15 feet without provoking opportunity attacks .\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Deathgrip",
+      "tier": "4",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "A",
+      "description": "A phantasmal force manifests around your weapon, waiting to wrap itself around a foe. Make a melee weapon attack . On a hit, the target must make a Strength saving throw or take additional necrotic damage equal to your base melee damage and become restrained until the beginning of your next turn.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Hungry Ghosts Stance",
+      "tier": "4",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "You draw up the dead to do your horrible bidding. Choose a number of squares equal to your Charisma modifier within 30 feet. These squares become occupied with shadowy apparitions, which have an AC equal to 10 + your Charisma modifier your Maneuver DC and 10 hit points. Each apparition has its own reaction for the purpose of making opportunity attacks , which it makes using your attack bonus, but cannot help flank. On a hit, the creature takes damage equal to your Charisma modifier and you gain hit points equal to the damage dealt. You can also use your own reaction to direct an apparition to make another opportunity attack if it has already used its own.\n\nWhile maintaining this stance, you can forgo your movement to instead move any apparition the same number of squares. This can be split among multiple apparitions, as long as you have the movement available. The apparitions must stay within 30 feet of you or they vanish. This stance ends early if all apparitions are destroyed.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Vicious Blade",
+      "tier": "4",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You enchant your weapon with clinging shadows. Until the end of your next turn, the next creature you damage with a melee weapon attack makes a Constitution saving throw or takes additional necrotic damage equal to your base melee damage for a number of rounds equal to your Charisma modifier.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Darkstalkers Stance",
+      "tier": "5",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "A (Stance)",
+      "description": "**Prerequisite:** Extra Attack\n\nYou draw forth the unquiet dead and force them to your bidding. Choose a number of squares equal to your Charisma modifier within 30 feet. Each square becomes occupied by a spirit entity with an AC equal to 10 + your Charisma modifier, 20 hit points, and vulnerability to radiant damage. Each entity also has a reach of 5 feet and its own reaction for the purposes of making opportunity attacks , which it makes using your attack bonus and base melee damage. The entities cannot use any movement and cannot flank. The squares they occupy are considered difficult terrain to any creature except you.\n\nAdditionally, while this stance is active, as part of the Attack action you can forgo any number of weapon attacks available to you to instead direct a chosen entity to attack using your attack modifier and weapon damage. This stance ends early if all entities are destroyed.\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Skull Taker",
+      "tier": "5",
+      "tradition": "Eldritch Blackguard",
+      "exertion": "3",
+      "activation": "A",
+      "description": "Channeling your dark power into a single brutal attack, you attempt to decapitate your target. Make a melee weapon attack. On a hit, your attack becomes a critical hit, and if your attack would have already been a critical hit the creature makes a Constitution saving throw. On a failure, it takes an additional 10d10 damage. On a success, it takes half damage.**Prerequisite**:\n\nExtra Attack (2)\n\n*Gate Pass Gazette #11*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Challenger's Strike",
+      "tier": "1",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a confident blow, you taunt your foe into rapt attention. When you activate this maneuver, you take the Attack action and make a weapon attack, as well as any additional attacks grated by Extra Attack, against a single creature. On a hit, make a Persuasion check against the creature’s passive Insight. On a success, the creature has disadvantage on attacks made against creatures other than you until the end of your next turn.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Engender Doubt",
+      "tier": "1",
+      "tradition": "Gallant Heart",
+      "exertion": "1",
+      "activation": "R",
+      "description": "You second-guess your enemies as they flounder, worsening their resolve. When a creature misses you with a melee weapon attack, you can use your reaction to disparage its performance. The creature makes a Wisdom saving throw or it is rattled until the end of its next turn.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Socialite Stance",
+      "tier": "1",
+      "tradition": "Gallant Heart",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "With dignified mien and impeccable politesse, you carry yourself with a sense of grandeur. You gain an expertise die on Persuasion checks made in combat.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Stylish Tumble",
+      "tier": "1",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You dive past your enemy with such grace that they are left gawking. When you activate this maneuver, you take the Tumble action. You may make a Charisma saving throw instead of a Dexterity saving throw against the target’s combat maneuver DC. If you have proficiency with Performance, you gain an expertise die on the save. This expertise die increases to 1d6 if you have a specialization in acting or dancing. Only one speciality can apply to this roll. On a success, the creature can’t take opportunity attacks against you until the beginning of your next turn.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Honorable Bout",
+      "tier": "2",
+      "tradition": "Gallant Heart",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "You lock eyes with a worthy foe and challenge them to an honest trade of blows. Choose one creature within 30 feet of you that can see or hear you and has a clear path to you. Make a Persuasion check against the creature’s passive Insight. On a success, you and the creature are fixated on each other until the end of your next turn, and it must spend its next turn safely moving as close to you as possible. While fixated in this way, you have disadvantage on attacks against creatures other than the creature, and the creature has disadvantage on attacks against creatures other than you.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Overconfident Gambit",
+      "tier": "2",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "R",
+      "description": "With utter certainty, you announce your impending success and the impressive means by which you’ll achieve it. The sheer audacity of the attempt makes it that much more inspiring if you succeed. When you take the Attack or Tumble actions or use a Basic Maneuver, but before any dice are rolled, you can use your reaction to activate this maneuver. When using this maneuver, you can’t gain the benefits of any expertise die for attack rolls, ability checks, or saving throws made during the triggering action. If you succeed, all allies (other than you) within 30 feet that were able to see you do so gain advantage on their next attack roll, ability check, or saving throw if it is made within a number of rounds equal to your Charisma modifier. If the roll for the triggering action is a critical success, this duration becomes 1 minute.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Wink and Smile",
+      "tier": "2",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "A tossed rose, a blown kiss—you acknowledge someone whose eye was caught by your swagger. Choose one creature within 30 feet that can see you. Make a Performance check against the creature’s passive Insight. On a success, the creature is fixated on you until the start of your next turn.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Formal Introduction",
+      "tier": "3",
+      "tradition": "Gallant Heart",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You announce yourself, why you’re here, and what you’re about to do. From your opponent’s reaction, you can take their measure. When you activate this maneuver, choose one creature that has rolled initiative, shares a language with you, and hasn’t had damage dealt to it by you in this combat. You reveal your name, as well as one piece of critical information about you (such as a notable title, your current objective, or a dark secret). Make a Persuasion check against the creature’s passive Deception. On a success, the chosen creature reveals the same information about itself to the best of its knowledge and ability. On a failure, the creature shares misleading information. This maneuver can only reveal new information about a creature once every 24 hours and only once per combat.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Sporting Chance",
+      "tier": "3",
+      "tradition": "Gallant Heart",
+      "exertion": "3",
+      "activation": "R",
+      "description": "Confident in your ability to prevail, you handicap yourself, granting your opponent a chance at victory and renewing your resolve. Choose one creature within your reach. The creature gains an expertise die on attacks against you until the end of your next turn. For this duration, you gain advantage on saving throws against being frightened, fixated, charmed, or rattled. Additionally, if you are currently affected by any of these conditions, you can immediately roll a save against one of them, potentially ending the effect early.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "To My Side",
+      "tier": "3",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You beckon someone to your side with infectious fervor, be they stranger or comrade-in-arms. Choose one conscious non-hostile creature within 30 feet of you that can see you. The creature can use its reaction to move up to its Speed in a straight line toward you. This movement does not provoke opportunity attacks. If the creature enters your reach, you can use your reaction to draw one item and administer it to the creature if it is willing. The item must be a potion, medicine, or some other beneficial consumable.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Bravado Taunt",
+      "tier": "4",
+      "tradition": "Gallant Heart",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You open your guard in a brazen display of confidence, daring your foes to strike you. Each hostile creature of your choice whose reach you are within must succeed on a Charisma saving throw or use its reaction to make one weapon attack targeting you. You gain 10 temporary hit points for each attack that misses, up to a maximum of misses equal to your Charisma modifier. If any of the creatures are within your range, you can then make one melee weapon attack against one of the creatures as part of this maneuver.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Impeccable Presence",
+      "tier": "4",
+      "tradition": "Gallant Heart",
+      "exertion": "4",
+      "activation": "BA (Stance)",
+      "description": "The icon of decorum, your presence leaves no doubt of your whereabouts. When you have the attention you seek, you can add extra flourish that makes hearts swoon. Allies within 30 feet of you are always aware of your location, regardless of effects or cover that would obfuscate you. You can target them and they can target you as if you can see or hear each other. Additionally, you are always aware of the location of any creature fixated on you, and you can target them as if you can see or hear them. Finally, if you willingly end this stance on your turn, any creature fixated on you is also rattled for as long as they are fixated in that way.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Triumphant Return",
+      "tier": "4",
+      "tradition": "Gallant Heart",
+      "exertion": "3",
+      "activation": "R",
+      "description": "Not to be kept down, you return to the battle, defiant and ready for more. If you are at 0 hit points and regain hit points, such as from a maneuver, effect, or spell, you can use your reaction to immediately stand up from being prone without spending movement. Additionally, choose up to three creatures that can see you. Each creature gains an expertise die to the next attack roll, ability check, or saving throw it makes within 1 minute. You can use this reaction even if you are incapacitated.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Captivating Speech",
+      "tier": "5",
+      "tradition": "Gallant Heart",
+      "exertion": "5",
+      "activation": "A",
+      "description": "Through moving words, you stir the hearts of your allies and captivate your enemies so completely that your allies go unseen. When you activate this maneuver, roll a Persuasion check. Then choose up to six creatures within 30 feet of you that can hear you. You can choose which of the following two effects to apply to each target. If your Persuasion check was equal to or greater than the creature’s passive Insight, the creature must make a Wisdom saving throw against your Persuasion check result, or it is fixated on you for 1 minute. This effect requires concentration like a spell and ends early if you lose concentration, drop to 0 hit points, or if the creature can no longer hear you. While fixated in this way, any ally who is not within 10 feet of you is considered to be hidden from the creature. An ally remains hidden until they reveal their position, such as by touching or attacking the creature or producing a lot of noise. The creature gains temporary hit points equal to your roll. Additionally, choose from frightened, fixated, or charmed. The creature is immune to the chosen condition for a number of rounds equal to your Charisma modifier. If it is currently under the effects of one of these conditions, the effects are suppressed for the duration, though they resume when the effect ends. Time spent suppressed counts against a condition’s duration. You can only choose one condition each time you use this maneuver.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "To The Death",
+      "tier": "5",
+      "tradition": "Gallant Heart",
+      "exertion": "4",
+      "activation": "BA",
+      "description": "A duel is not fittingly dramatic without the proper stakes. You lock blades with a worthy foe, and fight to the bitter end. To the winner goes the glory. Choose one creature within 30 feet that can see or hear you, whose CR is no less than half your level, and has a clear path to you. Make a Persuasion check against the creature’s passive Insight. On a success, you and the creature enter a duel and are fixated on each other until either you or the challenged creature dies, drops to 0 hit points or otherwise becomes incapacitated, or either ends their turn out of line of sight from the other. It also ends if you use this maneuver on a different creature. At the beginning of each of your turns, you both must move closer to each other if your opponent is not within your reach for a melee weapon attack or attempt to overcome an effect or obstacle that blocks you from doing so. Once within range, you and the creature must make at least one melee weapon attack against each other on your turns. Neither of you can willingly target other creatures and both of you gain a +4 bonus to your AC and saving throws against against attacks or effects made by other creatures. If one creature drops to 0 hit points during the duel, the other creature gains an expertise die to attack and damage rolls for the rest of the combat.\n\n*(Gate Pass Gazette #21)*",
+      "reference": "GPG Annual 2023"
+    },
+    {
+      "name": "Hamstring [1 Point]",
+      "tier": "1",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You slow your quarry down and keep them from escaping by hobbling their legs or wings. Make a single ranged weapon attack against a creature. On a hit, the target takes an additional 1d6 damage and its Speed is reduced by 10 feet until the start of your next turn. If the creature has multiple movement speeds, pick one.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Resteady [2 Points]",
+      "tier": "1",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "R",
+      "description": "You catch yourself about to blunder, steady yourself, and adjust your aim. When you make an attack roll but before you know the result of your attack, you can use your reaction to reroll that attack, taking the new result.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Stoic Stance [2 Points]",
+      "tier": "1",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "You ignore distractions and focus on the task at hand. You gain an expertise die to all saving throws to resist the frightened and rattled conditions.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Thread the Needle [2 Points]",
+      "tier": "1",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You see through all distractions and obstacles to strike true. When you activate this maneuver, you take the Attack action and make a ranged weapon attack, as well as any additional attacks granted by Extra Attack. Until the start of your next turn, your ranged attack rolls ignore half cover and treat three-quarters cover as half cover instead.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Harrying Shots [1 Point]",
+      "tier": "2",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Your precise attacks lead an opponent when you want them to go. Until the start of your next turn, when you hit a creature with a ranged weapon attack, you can forgo damage to instead drive it into an adjacent unoccupied square of your choice. This movement does not provoke opportunity attacks. If this movement would drive a creature off a cliff or into a similar hazard, it makes a Dexterity saving throw with advantage. On a success, it isn’t forced to move.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "On Task [2 Points]",
+      "tier": "2",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Despite any number of intrusions into your mind or distractions surrounding you, your mind is unimpeded and on task. When an effect causes you to be charmed or confused, you can use your reaction to prevent it.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Run Down [2 Points]",
+      "tier": "2",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "With your quarry in sight, you make a final sprint to close the distance and strike like a predator pouncing on its prey. Move up to your Speed in a straight line. If at the end of your movement there is a creature within your reach, you can take the Attack action with a melee weapon, as well as any additional attacks granted by Extra Attack. The first attack you make as part of this maneuver has advantage.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Overwatch [1 Point]",
+      "tier": "3",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Attentive and watchful, you snap off a shot at whatever dared to try and catch you by surprise. When you are surprised, you may immediately draw a ranged or thrown weapon and make a single ranged weapon attack at the start of initiative.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Singular Focus [2 Points]",
+      "tier": "3",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "No obstacle can impede you, and no noise can distract you—there is only you, your quarry, and your determination to bring it down. When you activate this maneuver, choose a creature you can see. Until the beginning of your next turn, weapon attacks you make against the chosen creature ignore any condition, effect, or circumstance that would impose disadvantage.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Stalking Crouch [2 Points]",
+      "tier": "3",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Amidst the chaos of combat, you set your attention on your quarry while keeping yourself hidden from them. While in combat, choose a creature you can see. You take the Hide action, rolling your Stealth check with advantage. The chosen creature’s passive Perception is considered to be reduced by 5 for the purposes of detecting you, while other creatures consider theirs to be reduced by 3. As long as you remain hidden and do not move more than half your Speed in a round, any creatures trying to actively detect you make their Perception checks with disadvantage.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Hunting Stance [3 Points]",
+      "tier": "4",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA (Stance)",
+      "description": "The hunter must be focused and swift to bring down their prey. When you enter this stance, choose a creature you can see. You gain an expertise die on on attack rolls made against the chosen creature and make all attack rolls against other creatures with disadvantage. Your Speed increases by 10 feet when moving closer to the chosen creature, so long as you can see it, but your passive Perception against other creatures is reduced by 3. While in this stance, you can use a bonus action to choose a different creature to target.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Merciless Ambush [3 Points]",
+      "tier": "4",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You’ve waited until just the right moment to spring your ambush and bring down your quarry. When you activate this maneuver, choose a creature you are currently hidden from and take the Attack action and make a weapon attack, as well as any additional attacks granted by Extra Attack. Any attacks you make in this way are made with advantage (instead of only the first as normal for surprised creatures) and each deals one additional weapon damage die.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Predict Movements [1 Point]",
+      "tier": "4",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Even the swiftest and most erratic quarries have predictable patterns in their movements for the hawk-eyed hunter. Until the beginning of your next turn, any creature that you target with a ranged weapon attack does not add its Dexterity modifier to its Armor Class for the purposes of these attacks.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Blood Tracking [2 Points]",
+      "tier": "5",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Every shifted blade of grass and drop of blood tells a story that betrays the prey to the hunter. You quickly scan your surroundings and pinpoint your quarry. You immediately know the precise location of every living creature within 60 feet that is currently below its maximum hit points and do not treat such creatures as hidden.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Split the Arrow [3 Points]",
+      "tier": "5",
+      "tradition": "Unerring Hawk",
+      "exertion": "1",
+      "activation": "A",
+      "description": "Prerequisites: Extra Attack (2) With one true strike, you are able to rapidly repeat the same movements and land the rest of your strikes on the same exact spot. When you successfully hit a creature with a ranged weapon attack, you can use your reaction to zero in on the target. Until the beginning of your next turn, if you make additional weapon attacks against the same creature you gain an expertise die on the attack, and on a hit your attack becomes a critical hit. If your attack would already have been a critical hit, the target takes additional damage equal to twice your proficiency bonus and is knocked prone.\n\n*(Gate Pass Gazette #28)*",
+      "reference": "GPG Annual 2024"
+    },
+    {
+      "name": "Dole Out the Pain Stance",
+      "tier": "1",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "(stance) You keep an eye out for opportunities to increase your basic maneuver damage. Whenever you successfully use a basic maneuver, you can use your reaction to add your proficiency bonus to the maneuver’s basic melee damage.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Explosive Escape",
+      "tier": "1",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You muster a boost of energy to dodge or escape a grapple. You take the Dodge action. If you make a saving throw to avoid being grappled before your next turn, you instead gain a 1d6 expertise die to the save. On a success, you can make a melee weapon attack, as well as any additional attacks granted by Extra Attack, against the creature that tried to grapple you.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Heady Lock",
+      "tier": "1",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You position yourself to increase your accuracy hitting a grappled target. When you activate this maneuver, you take the Attack action and attempt the Grapple basic maneuver, as well as any additional attacks granted by Extra Attack. Your target has disadvantage on its saving throw to avoid being grappled. On a failure, you grapple the creature and gain an expertise die to all attacks you make against it until the grapple ends.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Wrapped Fist",
+      "tier": "1",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "1",
+      "activation": "R",
+      "description": "You use your speed and practiced movements to increase the damage of a basic maneuver. When you successfully use a basic maneuver, you can use your reaction to add your Dexterity modifier to the maneuver’s basic melee damage.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Digit Snap",
+      "tier": "2",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "R",
+      "description": "You deal mind-numbing pain to a grappled enemy. After a successful grapple against a creature with fingers or toes, you use your reaction to bend, break, or severely sprain one of the target’s fingers or toes. The grappled creature makes a Constitution saving throw or it is distracted by the pain and suffers the agonized condition until the end of its next turn. On a success, the creature is rattled instead. This maneuver also applies to creatures with stranger anatomy, such as pincers or tentacles, at your Narrator’s discretion, but not against creatures with no joints or bones, such as oozes.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Ear Box",
+      "tier": "2",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You rattle or deafen an opponent with a single blow. Make a weapon attack or use a basic maneuver against a creature that can hear. On a hit or success, the creature is deafened or rattled (your choice) until the end of your next turn.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Sleeping Choke",
+      "tier": "2",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "1–3",
+      "activation": "A",
+      "description": "You knock a grappled opponent unconscious. You use the Grapple basic maneuver on a creature. On a successful grapple, roll 1d10 plus 1d10 for each exertion point spent to activate this maneuver. A creature with fewer hit points than the result falls unconscious, while a creature with more hit points remains conscious but is rattled until the grapple ends. In addition, while the target remains grappled and conscious, on each subsequent turn you can spend 1 exertion point to roll 2d10 to add to the result. When the cumulative result is greater than the creature’s hit points, the creature falls unconscious. Targets rendered unconscious by this maneuver remain so for 1 minute, or until they take damage or someone uses an action to physically wake them. Creatures that do not need to breathe do not fall unconscious because of this maneuver. Agonized\n\n- An agonized creature has disadvantage on Strength, Dexterity, and Constitution ability checks.\n\n- An agonized creature is unable to maintain concentration, and automatically fails ability checks made to do so.\n\n- A creature immune to the rattled condition is immune to the agonized condition.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Packaged Bundle",
+      "tier": "3",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You grapple and restrain an enemy. Take the Attack action to use the grapple basic maneuver, as well as any other attacks granted by Extra Attack. On a successful grapple, the target is restrained (though you are not), until the grapple ends.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Painful Break",
+      "tier": "3",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You make a crippling strike that hampers an enemy’s ability to attack. Make a melee weapon attack or a ranged attack with a thrown melee weapon. On hit, the creature attacks with disadvantage until it benefits from magical healing of 3rd level or higher, or until it regains all lost hit points.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Weaving Retribution",
+      "tier": "3",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "R",
+      "description": "You dodge and counter an opponent’s attack. When a creature within reach targets you with a melee attack, you can use your reaction to give it disadvantage on the attack. If the attack misses, you can immediately make one attack against that opponent with advantage.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Exposing Pin",
+      "tier": "4",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You grapple and restrain an enemy in a compromising position. You use the grapple basic maneuver. On a successful grapple, you pin the target, and both you and the target are restrained until the grapple ends. In addition, damage dealt to the target while grappled like this increases by 1 damage die (or by 1d4 if there are no damage dice, e.g. basic melee damage). The damage type of this additional damage is psychic.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Heads Up Stance",
+      "tier": "4",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "stance You find ways to move up in the initiative count. At initiative 20 in combat you can reroll your initiative, taking the new result if it is higher than your previous initiative.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Shin Splinter",
+      "tier": "4",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "3",
+      "activation": "R",
+      "description": "You impair an enemy’s ability to move. When you hit a creature with a melee attack, you can use your reaction to make a melee weapon attack against it. On a hit, the target’s speed is reduced by half until it benefits from restorative healing of 5th level or higher, or until it regains all lost hit points.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Krotonic Charge",
+      "tier": "5",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You charge the enemy and connect multiple times to inspire your allies. When you activate this maneuver, you move 10 feet in a straight line, take the Attack action and make a weapon attack, as well as any additional attacks granted by Extra Attack. If you hit at least twice, you and all allies within 15 feet that can see you each gain an expertise die on your next attack.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Pinning Cradle",
+      "tier": "5",
+      "tradition": "Bone, Sinew, and Blood",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "You continuously crush a grappled opponent. Use the grapple basic maneuver. On a successful grapple, you also pin your target. Until the end of the grapple, both you and the target are restrained, and the target suffers one level of fatigue at the start of each of its turns. A target cannot gain more than 4 levels of fatigue from this maneuver, and fatigue suffered from this maneuver can be recovered after completing a short or long rest, whether in a haven or not.\n\n*(Gate Pass Gazette #39)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Duelist's Dance",
+      "tier": "1",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "When you enter this stance, choose a creature you can see within 30 feet and make a Performance check. You and your target become fixated on each other for 1 minute or until you no longer have line of sight to each other. While a creature is fixated on you in this way, you do not provoke opportunity attacks from that creature, and they make any combat maneuver saves against your maneuvers using the result of your Performance check in place of your combat maneuver DC. Fixated\n\n- A fixated creature has disadvantage on Investigation and Perception checks to perceive or examine creatures or objects other than the source of its fixation.\n\n- A fixated creature must spend 2 feet of movement for every 1 foot of movement away from the source of its fixation.\n\n- A creature that is immune to being charmed is also immune to being fixated.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Enchulfa",
+      "tier": "1",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "You artfully spin with your partner, swapping positions. Choose a creature you can see within 10 feet that is currently fixated on you. Your target must make a Dexterity saving throw. On a failed save you and your target switch places, this movement does not provoke attacks of opportunity.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Piercing Intro",
+      "tier": "1",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "A",
+      "description": "You select your dance partner with a graceful strike they can’t ignore. Make a melee weapon attack roll using the result of a Performance check instead of an attack bonus. If this attack hits, the target becomes fixated on you for 1 minute or until either you or the target are incapacitated, dies, or either ends their turn out of line of sight from the other.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Whirling Retreat",
+      "tier": "1",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "R",
+      "description": "As your partner advances you dance back, keeping the range on your terms. When a creature fixated on you moves closer to you, you can make a Performance check as a reaction. For every 5 points in your result, you may immediately move 5 feet away from your target. If you are also fixated on the target, the movement penalty still applies. This movement does not provoke attacks of opportunity.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Cante Fluster",
+      "tier": "2",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Your witty banter is not mere bravado, it is a tool to fluster and distract. A target creature that can hear and understand you within 30 feet must make a Charisma saving throw. On a failed save they become rattled for 1 minute or until they lose line of sight to you.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Change Partners",
+      "tier": "2",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "A",
+      "description": "You ditch your partner in favor of a new one, leaving the old one on the backfoot. Choose a creature fixated on you and another target creature within 30 feet. The fixated creature loses their fixation, and the next attack they make before the start of your next turn is made with disadvantage. The other target creature makes a Charisma saving throw, and on a failed save becomes fixated on you for 1 minute or until they no longer have line of sight to you.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Swift Braceo",
+      "tier": "2",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "R",
+      "description": "Your partner is caught in the flow, keep your arms moving and take advantage. When you hit a creature fixated on you, you may perform this maneuver as a reaction to add your Charisma bonus on the next attack roll you make this turn with an unarmed strike or offhand weapon attack against the same target. If that attack hits, it deals an amount of additional damage equal to your Charisma bonus.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Flamboyant Performance",
+      "tier": "3",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "You grab the stage and refuse to let go, growing in tempo and flow so long as you can go uninterrupted. When you enter this stance, choose any number of creatures you can see within 30 feet. Creatures you chose in this way become fixated on you for as long as you remain in this stance. If you take damage from an attack while in this stance or there are no creatures fixated on you, the stance ends. You gain cumulative benefits whenever you begin your turn in this stance. 1st Turn: You gain a 10-foot bonus to your movement speed and you do not provoke attacks of opportunity from creatures fixated on you. 2nd Turn: You gain a +2 bonus to AC for attacks made by creatures fixated on you. 3rd Turn: You gain advantage on saving throws for spells and effects from creatures fixated on you. 4th Turn: You make attacks against creatures fixated on you with advantage.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Flamenco Step",
+      "tier": "3",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "A",
+      "description": "Your partner may be far, but not far enough to escape your rhythm. You move up to 30 feet towards a creature fixated on you and immediately take the attack action targeting the fixated creature with any attacks made this way. This movement does not provoke attacks of opportunity.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Graceful Parry",
+      "tier": "3",
+      "tradition": "Whirling Dancer",
+      "exertion": "1",
+      "activation": "R",
+      "description": "You’re in control of this dance, and your injury is not in the steps. When a creature fixated on you makes a weapon attack targeting you, you can add the result of an expertise die to your AC for that attack as a reaction. If the triggering attack misses, you may immediately move up to 20 feet without provoking attacks of opportunity.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Aerial Silks",
+      "tier": "4",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "With twisting leaps and graceful kicks you dance through the air as if flying. While in this stance, you gain a special fly speed equal to your walking speed. This special fly speed is not true flight, and relies on constant acrobatic leaps and kicks. You may use this fly speed so long as you are within 10 feet of a solid surface you can kick off from, and you fall as normal on the end of each of your turns if airborne. “Solid surfaces” include the tops of the heads of other creatures, and you do not provoke attacks of opportunity in this stance. Maintaining this stance is exhausting, and you suffer 1 level of fatigue for each minute spent in it.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Danse Macabre",
+      "tier": "4",
+      "tradition": "Whirling Dancer",
+      "exertion": "3",
+      "activation": "R",
+      "description": "Your allure turns sinister as you artfully cut, a macabre waltz to terrify the next amateur on your dance card. Make this maneuver when you hit a creature fixated on you with a weapon attack. Your target and other creatures of your choice within 10 feet must make a Wisdom saving throw. On a failed save creatures become both fixated on you and Frightened of you for 1 minute, or until you are no longer within their line of sight.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Toss the Rose",
+      "tier": "4",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "A",
+      "description": "With a whirl and flourish you catch your partner’s weapon and toss it into the crowd. Make a Performance check, then make a Disarm maneuver against an adjacent target using the result of your Performance check in place of your combat maneuver DC. On a failed save, you disarm your target of a held item and throw it up to 20 feet in any direction. If that item is a weapon with the thrown weapon property, you may instead make a ranged weapon attack using the disarmed weapon. Creatures currently fixated on you make their saving throw against this maneuver at disadvantage.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Suite Finale",
+      "tier": "5",
+      "tradition": "Whirling Dancer",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "It is time to end this dance, and you will take your partner through a breathtaking masterpiece suite before their ultimate end. When you enter this stance, choose a creature you can see within 30 feet. You and the chosen creature become fixated on each other for 1 minute or until you no longer have line of sight to each other. While a creature is fixated on you in this way, you do not provoke opportunity attacks from that creature. This stance immediately ends if there are no creatures fixated on you. You gain cumulative benefits whenever you begin your turn in this stance. 1st Turn: Creatures fixated on you must make a Charisma saving throw. On a failed save creatures become Charmed by you. Creatures charmed in this way immediately lose the charmed condition if you hit them with an attack. 2nd Turn: Attacks made by creatures fixated on you are made with disadvantage. 3rd Turn: Creatures fixated on you must make a Wisdom saving throw. On a failed save creatures also become Frightened of you for as long as they remain fixated. 4th Turn: Successful attacks you make against creatures fixated on you score critical hits.\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    },
+    {
+      "name": "Upstage",
+      "tier": "5",
+      "tradition": "Whirling Dancer",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You twirl and glide around your partner so gracefully that their attempts to fight back against you seem slow and oafish. Choose a creature currently fixated on you and make a Performance check. So long as your chosen creature remains fixated on you, you may use the result of your Performance check in place of your AC for attacks they make against you. Masked Vigilante Hero to some, menace to others, this mysterious stranger enacts their own version of justice with a bright smile and witty rapport. MASKED VIGILANTE CHALLENGE 3 MEDIUM UNDEAD 700 XP AC 16 (padded leather) HP 59 (9d8 + 18; bloodied 29) Speed 35 ft., climb 30 ft. STR DEX CON INT WIS CHA 13 (+1) 18 (+4) 14 (+2) 14 (+2) 16 (+3) 20 (+5) Proficiency +3; Maneuver DC 15 Saving Throws Str +1, Dex +7, Con +2, Int +2, Wis +3, Cha +8 Skills Deception +8, Performance +8, Persuasion +8 Damage Immunities poisoned Condition Immunities fatigue, poisoned Senses passive Perception 13 Languages Common, any two other languages Combat Maneuvers (8 exertion/Rest). The vigilante knows the Whirling Dancer combat tradition. They can spend exertion to activate the following combat maneuvers: Whirling Dancer: duelist’s dance (1st), piercing intro (1st), whirling retreat (1st), run down (2nd), graceful parry (3rd) ACTIONS Multiattack. The vigilante attacks once with their rapier and once with their dagger, or throws two daggers. Rapier. Melee Attack: +7, reach 5 ft. Hit: 8 (1d8 + 3) piercing damage. Dagger. Melee Attack: +7, reach 5 ft. Hit: 5 (1d4 + 3) slashing damage. Piercing Intro (1 exertion). The vigilante makes\n\n*(Gate Pass Gazette #38)*",
+      "reference": "GPG Annual 2025"
+    }
+  ]
+}

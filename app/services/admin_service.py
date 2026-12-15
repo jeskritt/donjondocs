@@ -112,6 +112,39 @@ async def get_global_table_stats(
     return out
 
 
+async def get_global_source_book_stats(
+    session: AsyncSession,
+    current_user: UserContext,
+) -> list[dict[str, int | str]]:
+    """Return seeded (`owner_id IS NULL`) row counts grouped by `(rule_system, source_book)`."""
+    _require_admin(current_user)
+    by_key: dict[tuple[str, str], dict[str, int]] = {}
+    for col_key, model in _GLOBAL_TABLES:
+        stmt = (
+            select(model.source, model.reference, func.count())
+            .where(model.owner_id.is_(None))
+            .group_by(model.source, model.reference)
+        )
+        rows = (await session.execute(stmt)).all()
+        for src, ref, cnt in rows:
+            key = (src or "(unspecified)", (ref or "").strip() or "(unspecified)")
+            bucket = by_key.setdefault(key, {k: 0 for k, _ in _GLOBAL_TABLES})
+            bucket[col_key] = int(cnt)
+
+    out: list[dict[str, int | str]] = []
+    for (src_name, ref_name) in sorted(by_key.keys()):
+        counts = by_key[(src_name, ref_name)]
+        total = sum(counts.values())
+        out.append({
+            "key": f"{src_name}||{ref_name}",
+            "source": src_name,
+            "reference": ref_name,
+            **counts,
+            "total": total,
+        })
+    return out
+
+
 async def reseed_global_data(
     session: AsyncSession,
     current_user: UserContext,

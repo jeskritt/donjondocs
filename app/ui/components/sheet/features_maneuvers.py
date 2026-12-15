@@ -13,6 +13,7 @@ list; the trailing edit/delete buttons sit outside the clickable area.
 from nicegui import ui
 
 from app.schemas.char_sheet_specific import CharacterCombatManeuver
+from app.rule_systems import SheetStyle, compatible_catalog_styles, short_label_for_style
 from app.services.global_items_service import list_combat_maneuvers
 from app.services.reorder_helpers import (
     MANEUVER_SORT_OPTIONS,
@@ -171,28 +172,108 @@ def _render_maneuvers_tab(state, cs, maneuvers_data, maneuvers, _save, user=None
 
 
 async def _open_add_maneuver(state, _save, tradition_options, user=None):
-    lib_rows = []
+    cur_style = state["cs"].style
+    compat_styles = compatible_catalog_styles(cur_style, "combat_maneuvers")
+    owner_id = user.id if user else None
     async with service_session() as session:
-        lib_rows = await list_combat_maneuvers(session, state["cs"].style, owner_id=user.id if user else None)
+        lib_rows = list(await list_combat_maneuvers(session, [cur_style], owner_id=owner_id))
 
-    with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
+    with ui.dialog() as dialog, ui.card().classes('w-full max-w-lg').style(DIALOG_CARD_STYLE):
         ui.label("Add Combat Maneuver").classes('text-lg font-bold mb-2 text-white')
 
-        lib_select = None
-        lib_map = {}
-        if lib_rows:
-            for r in lib_rows:
+        lib_map: dict[str, object] = {}
+        loaded_rows: list = list(lib_rows)
+
+        def _maneuver_books(rows) -> dict[str, str]:
+            books = sorted({(getattr(r, "reference", None) or "").strip() for r in rows if (getattr(r, "reference", None) or "").strip()})
+            opts = {"__all__": f"All Source Books ({len(books)})" if books else "All Source Books"}
+            for b in books:
+                opts[b] = b
+            return opts
+
+        def _build_maneuver_map(rows, want_book: str, multi_sys: bool) -> list[str]:
+            lib_map.clear()
+            filtered = [
+                r for r in rows
+                if want_book == "__all__" or (getattr(r, "reference", None) or "").strip() == want_book
+            ]
+            name_counts: dict[str, int] = {}
+            for r in filtered:
+                name_counts[r.name] = name_counts.get(r.name, 0) + 1
+            distinct_books = {(getattr(r, "reference", None) or "").strip() for r in filtered if (getattr(r, "reference", None) or "").strip()}
+            show_ref = multi_sys or len(distinct_books) > 1
+            for r in filtered:
                 deg = f"Deg {r.tier}" if r.tier else ""
                 trad = r.tradition or ""
-                tag = " · ".join(p for p in (deg, trad) if p)
+                ref_tag = (getattr(r, "reference", None) or "").strip()
+                parts = [p for p in (deg, trad) if p]
+                if (show_ref or name_counts.get(r.name, 0) > 1) and ref_tag:
+                    parts.append(ref_tag)
+                elif multi_sys and getattr(r, "source", None):
+                    parts.append(short_label_for_style(r.source))
+                tag = " · ".join(parts)
                 lbl = f"{r.name} ({tag})" if tag else r.name
+                if lbl in lib_map:
+                    n = 2
+                    while f"{lbl} [{n}]" in lib_map:
+                        n += 1
+                    lbl = f"{lbl} [{n}]"
                 lib_map[lbl] = r
+            return ["Custom…"] + list(lib_map.keys())
+
+        systems_sel = None
+        book_sel = None
+        lib_select = None
+        if lib_rows or len(compat_styles) > 1:
+            with ui.row().classes("w-full gap-2 items-center mb-1 flex-wrap"):
+                if len(compat_styles) > 1:
+                    systems_sel = ui.select(
+                        options={s.value: short_label_for_style(s) for s in compat_styles},
+                        value=[cur_style.value],
+                        multiple=True,
+                        label="Rule Systems",
+                    ).props("dense outlined dark options-dense use-chips").classes("flex-1 min-w-[180px]")
+                book_sel = ui.select(
+                    options=_maneuver_books(loaded_rows),
+                    value="__all__",
+                    label="Source Book",
+                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[160px]")
+
+            init_opts = _build_maneuver_map(loaded_rows, "__all__", False)
             lib_select = ui.select(
-                options=["Custom…"] + list(lib_map.keys()),
+                options=init_opts,
                 value="Custom…",
                 with_input=True,
                 label="Pick from Library (optional)",
             ).props('dense outlined dark').classes('w-full mb-2')
+
+            def _refresh_maneuver_options(_=None):
+                want_book = book_sel.value if book_sel is not None else "__all__"
+                multi_sys = systems_sel is not None and len(systems_sel.value or []) > 1
+                opts = _build_maneuver_map(loaded_rows, want_book, multi_sys)
+                lib_select.options = opts
+                if lib_select.value not in opts:
+                    lib_select.value = "Custom…"
+                lib_select.update()
+
+            if book_sel is not None:
+                book_sel.on_value_change(_refresh_maneuver_options)
+
+            if systems_sel is not None:
+                async def _on_man_sys_change(_=None):
+                    vals = list(systems_sel.value or [])
+                    chosen = [SheetStyle(v) for v in vals if v in {s.value for s in compat_styles}] or [cur_style]
+                    async with service_session() as session:
+                        loaded_rows[:] = list(await list_combat_maneuvers(session, chosen, owner_id=owner_id))
+                    if book_sel is not None:
+                        bopts = _maneuver_books(loaded_rows)
+                        book_sel.options = bopts
+                        if book_sel.value not in bopts:
+                            book_sel.value = "__all__"
+                        book_sel.update()
+                    _refresh_maneuver_options()
+
+                systems_sel.on_value_change(_on_man_sys_change)
 
         inp_name    = ui.input("Name").classes('w-full')
         inp_degree  = ui.number("Degree", value=1, min=1, max=5, step=1).classes('w-full').props('dense')

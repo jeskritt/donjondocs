@@ -109,6 +109,28 @@ Toggle **PHB style** on any 5e-family sheet to render Markdown Allies, Companion
 
 ![Character Notes and Backstory in PHB Style](images/notes.png)
 
+### Cross-System & Source-Book Pickers
+
+Every 5e-family picker (Combat Tracker, Spells, Combat Maneuvers, Equipment, and Allies) defaults to the active system across all seeded source books and lets you filter by **Source Book** or mix compatible **Rule Systems** on the fly — for example, dropping **Level Up: A5e MM2** Horde, Elite, Heroic, or Variant monsters directly into a **D&D 5e (2014)** encounter alongside Xanathar's difficulty math.
+
+![Cross-System and Source Book Combat Picker using A5e MM2 Monsters in D&D 2014](images/cross_system_source_picker.png)
+
+### Kobold Press Bestiaries, Minion / Horde / Elite Scaling & Cross-System Templates
+
+All four core **Kobold Press OGL 1.0a** bestiaries (**1,557 monsters** across *Tome of Beasts*, *Creature Codex*, *Tome of Beasts 2*, and *Tome of Beasts 3*) sit cleanly under distinct Source Books alongside full **SRD 5.1** (**317**) and **SRD 5.2** (**326**) bestiaries, **A5e MM1 & MM2** (**900+**), **UM5 Xenobestiary** (**406**), **Carbon 2185** (**111**), and **GeneFunk 2090** (**91**). Every 5e-family encounter includes a unified **Minion / Scaling** selector (`Normal`, `1-HP Minion`, `UM5 Minion`, `A5e Horde`, `A5e Elite`) and a cross-system **Template Source** catalog (**149 templates & traits** across SRD 5.1 Half-Dragons, A5e MM1/MM2 templates, UM5 Adversary Traits, and GeneFunk Legendary NPCs) — here turning a *Kobold Press: Tome of Beasts* **Shadow Fey Duelist** into a **Skeletal Shadow Fey Duelist (Elite)** inside a **D&D 5e (2024)** encounter with live HP, CR, vulnerability, immunity, and PHB stat-block updates.
+
+![Kobold Press Tome of Beasts Monster with A5e Elite Scaling and Cross-System Template Source](images/kobold_press_elite_templates_picker.png)
+
+![Play Mode PHB Stat Block with Kobold Press Actions, A5e Elite Recovery, and Cross-System Skeleton Template](images/kobold_press_elite_play_mode.png)
+
+### Ultramodern5 Xenobestiary — Minions & Adversary Traits / Templates
+
+Ultramodern5 encounters unlock **406 Xenobestiary** adversaries, aliens, robots, mechs, and vehicles (deduplicated with **UM5 REDUX 1.2**) plus **129 Adversary Traits, Animyst Traits, Additional Equipment, Bespoke Customizations, Martial Disciplines, and Antecedent Mutations**. Pick **UM5 Minion** (applying listed minion stats or `AC -1, HP ÷ 4`) or **1-HP Minion** in the unified **Minion / Scaling** selector, choose your **Template Source**, and attach one or more Traits to live-compute AC, HP, CR, and resistance/immunity updates — and append a formatted **Applied Traits / Templates** section directly onto the Play Mode stat block.
+
+![Ultramodern5 Minion Scaling and Adversary Traits Picker](images/um5_traits_minion_picker.png)
+
+![Ultramodern5 Play Mode Stat Block with Minion Mode and Applied Traits](images/um5_combat_play_traits.png)
+
 ### Encounter Builder, Multi-System Difficulty Calculator & Play Mode
 
 Switch live among **D&D 2014 DMG**, **Xanathar's Guide**, **D&D 2024 XP Budget**, **Level Up: A5e (MoMe + MoMe II Elite/Horde/Heroic)**, and **Forge of Foes** (plus **Shadowdark 1:1 LV**), inspect per-combatant `Party / Enemy / Exclude` overrides, and run fast initiative-ordered turns in **Play Mode**.

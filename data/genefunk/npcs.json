@@ -1,0 +1,1098 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Adept Hacker",
+      "description": "Medium human (CR 2) — AC 15 (Spyder Sylk clothing), DR 2, HP 33 (6d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Adept Hacker\n> *Medium human*\n> ___\n> - **Armor Class** 15 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|12 (+1)|18 (+4)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Computers +8, Investigation +6, Mechanics +8\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Hacking.*** The adept hacker is a 5th-level hacker. Their hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). The y know the following hacks:\n>\n> 1st level (7 slots): command, decrypt, detect security, disable security, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (1 slot): freeze\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 8 (2d6+1) piercing damage. Adept hackers are competent in their craft, making an excellent career out of cracking and hacking."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Alpha v3.1",
+      "description": "Medium anthroid (CR 1/4) — AC 14 (subdermal plating), DR 2, HP 22 (4d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Alpha v3.1\n> *Medium anthroid*\n> ___\n> - **Armor Class** 14 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Drive +3, Insight +2\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 10\n> - **Languages** Any three\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Alpha rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 5 (1+4) bludgeoning damage. Alpha anthroids are the dominant model for generic anthroids. They are physically indistinguishable from normal humans unless examined in detail. They are general purpose anthroids and often work in the service industry, or as companions and servants for lonely people. They are more expensive than their more mechanical looking counterparts (like Eupro) so usually only see use in high end businesses and rich households where the completely human appearance is worth the cost to the consumer."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Alpha v3.3",
+      "description": "Medium anthroid (CR 1) — AC 17 (subdermal plating), DR 4, HP 51 (6d8+24), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Alpha v3.3\n> *Medium anthroid*\n> ___\n> - **Armor Class** 17 (subdermal plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 51 (6d8+24)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|18 (+4)|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Drive +6, Insight +4, two other skills\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 12\n> - **Languages** Any nine\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If alpha rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 8 (1+7) bludgeoning damage.\n>\n> ***Alpha v3.*** 3 is like Alpha v3.1, only more advanced."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Alpha v3.5",
+      "description": "Medium anthroid (CR 3) — AC 24 (subdermal plating), DR 6, HP 92 (8d8+56), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Alpha v3.5\n> *Medium anthroid*\n> ___\n> - **Armor Class** 24 (subdermal plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 92 (8d8+56)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|24 (+7)|24 (+7)|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Skills** Drive +9, Insight +6, three other skills\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 14\n> - **Languages** Any fifteen\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Alpha rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +11 to hit, reach 1.5 m., one target. Hit: 12 (1+11) bludgeoning damage.\n>\n> ***Alpha v3.*** 5 is like Alpha v3.1, only more advanced."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Amaranth (Purple)",
+      "description": "Huge slime mold (CR 6) — AC 8, DR 0, HP 114 (12d12+36), Speed 1.5 m., climb 1.5 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Amaranth (Purple)\n> *Huge slime mold*\n> ___\n> - **Armor Class** 8\n> - **Damage Reduction** 0\n> - **Hit Points** 114 (12d12+36)\n> - **Speed** 1.5 m., climb 1.5 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|6 (-2)|16 (+3)|20 (+5)|20 (+5)|20 (+5)|\n> ___\n> - **Skills** Bureaucracy +8, Computer +8, Deception +8, Investigation +8, Life Science +8, Persuasion +8, Physical Science +8, Mechanics +8, Social Science +8.\n> - **Damage Immunities** Corrosive\n> - **Damage Resistances** Piercing, Slashing, Bludgeoning\n> - **Damage Vulnerabilities** Heat, Cold, Electrical\n> - **Condition Immunities** Blinded, Charmed, Deafened, Exhaustion, Frightened, Prone\n> - **Senses** Blindsight 18 m., can't sense beyond that\n> - **Languages** Any six\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Absorption.*** Purple Amaranth digitizes all organic matter it dissolves, copying the molecular structures and even the neuronal processes if it absorbs brain matter. Any creature killed by the Amaranth's corrosive damage has all of their memories, personality, languages, and skills replicated inside of the Amaranth. The Amaranth's Intelligence, Wisdom, and Charisma ability scores improve to the absorbed characters' ability scores if they are higher. If it absorbs a character capable of hacking, it gains all hacks known and becomes the same level of hacker as the creature absorbed (if higher), including increased hack slots. The Amaranth can partition the minds of individuals who have been absorbed so they can speak autonomously, and they are identical to themselves before absorption—only they are likely strong advocates for everyone getting absorbed to join the Amaranth collective.\n>\n> ***Amorphous.*** The Amaranth can move through a space as narrow as 1 inch wide without squeezing.\n>\n> ***Corrosive Form.*** A creature that touches the Amaranth or hits it with a melee attack while within 1.5 meters of it takes 7 (2d6) corrosive damage.\n>\n> ***Growth.*** Whenever the Amaranth inflicts corrosive damage to creatures, it gains an equal amount of hit points. It becomes gargantuan once it reaches 264 hit points, gaining +4 Strength, a speed of 3, and the corrosive damage dice become d8s instead of d6s. A gargantuan purple Amaranth is CR 9.\n>\n> ***Hacking.*** The Purple Amaranth is a 6th-level hacker. Its hacking ability is Intelligence (hack save DC 16, +8 to hit with hack attacks). The Purple Amaranth knows the following hacks:\n>\n> 1st level (7 slots): cataracts, command, decrypt, detect minds, erase memories, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (2 slots): calm emotions, compulsion, delusions, freeze, suggestion, summoning\n>\n> ***Creeping.*** The Amaranth can only move by spreading slowly across surfaces and can't jump or Dash. It can launch a pseudopod across a 1.5 m gap to cross it, but is otherwise impeded by gaps in a surface. It can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n> ***Pseudopod.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 17 (5d6) corrosive damage.\n>\n> ***Engulf.*** The Amaranth moves up to its speed. While doing so, it can attempt to engulf a creature that is no larger than itself that is within its space. Whenever the Amaranth enters a creature's space, the creature must make a DC 12 Dexterity saving throw. On a successful save, the creature can choose to be pushed 1.5 meters back or to the side. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the Amaranth enters the creature's space, and the creature takes 17 (5d6) corrosive damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 35 (10d6) corrosive damage at the start of each of the Amaranth's turns. When the Amaranth moves, the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 12 Strength check. On a success, the creature escapes and enters a space of its choice within 1.5 meters of the Amaranth. Purple Amaranth is the creation of Aldous Laplace and Seraph. It is their attempt to create a computational substrate that can digitize minds and run them in a simulation contained within the Amaranth. They haven't figured out a way to extract minds inside the Amaranth, so it remains an imperfect way to grant virtual immortality to all life, but the work continues. Purple Amaranth also has its own emergent consciousness and wishes to absorb all life on the planet. It will use hacks and persuasion to lure people to it, where it can absorb them, seeing this as the greater good. If Purple Amaranth was more mobile, things could get quite apocalyptic."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Amaranth (Yellow)",
+      "description": "Medium slime mold (CR 1) — AC 8, DR 0, HP 60 (8d8+24), Speed 1.5 m., climb 1.5 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Amaranth (Yellow)\n> *Medium slime mold*\n> ___\n> - **Armor Class** 8\n> - **Damage Reduction** 0\n> - **Hit Points** 60 (8d8+24)\n> - **Speed** 1.5 m., climb 1.5 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|6 (-2)|16 (+3)|6 (-2)|6 (-2)|6 (-2)|\n> ___\n> - **Damage Immunities** Corrosive\n> - **Damage Resistances** Piercing, Slashing, Bludgeoning\n> - **Damage Vulnerabilities** Heat, Cold, Electrical\n> - **Condition Immunities** Blinded, Charmed, Deafened, Exhaustion, Frightened, Prone\n> - **Senses** Blindsight 18 m., can't sense beyond that\n> - **Languages** Any one language\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Amorphous.*** The Amaranth can move through a space as narrow as 1 inch wide without squeezing.\n>\n> ***Corrosive Form.*** A creature that touches the Amaranth or hits it with a melee attack while within 1.5 meters of it takes 3 (1d6) corrosive damage.\n>\n> ***Growth.*** Whenever the Amaranth inflicts corrosive damage to creatures, it gains an equal amount of hit points. It becomes a large sized creature once it reaches 128 hit points, gaining +2 Strength, a speed of 3, and the corrosive damage dice become d8s instead of d6s. A large yellow Amaranth is CR 2.\n>\n> ***Creeping.*** The Amaranth can only move by spreading slowly across surfaces and can't jump or Dash. It can launch a pseudopod across a 1.5 m gap to cross it, but is otherwise impeded by gaps in a surface. It can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n> ***Pseudopod.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 5 (1d6 + 2) bludgeoning damage plus 14 (4d6) corrosive damage.\n>\n> ***Engulf.*** The Amaranth moves up to its speed. While doing so, it can attempt to engulf a creature that is no larger than itself that is within its space. Whenever the Amaranth enters a creature's space, the creature must make a DC 12 Dexterity saving throw. On a successful save, the creature can choose to be pushed 1.5 meters back or to the side. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save, the Amaranth enters the creature's space, and the creature takes 14 (4d6) corrosive damage and is engulfed. The engulfed creature can't breathe, is restrained, and takes 28 (8d6) corrosive damage at the start of each of the Amaranth's turns. When the Amaranth moves, the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 12 Strength check. On a success, the creature escapes and enters a space of its choice within 1.5 meters of the Amaranth. Yellow Amaranth is the the creation of Aldous Laplace and Pronatalax. When it digests things it roughly digitizes them, but the information is very incomplete. Analysis of it reveals the complete DNA of everything it has ever consumed, as well as a limited AI doing complex mathematical calculations—the kinds of algorithms involved in artificial consciousness."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Arch-Hacker",
+      "description": "Medium human (CR 12) — AC 20 (Atomos clothing), DR 6, HP 129 (18d8+48), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "12",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Arch-Hacker\n> *Medium human*\n> ___\n> - **Armor Class** 20 (Atomos clothing)\n> - **Damage Reduction** 6\n> - **Hit Points** 129 (18d8+48)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|12 (+1)|24 (+7)|18 (+4)|14 (+2)|\n> ___\n> - **Skills** Computers +15, Investigation +11, Mechanics +15, Perception +8\n> - **Senses** Passive Perception 17\n> - **Languages** Any two languages\n> - **Challenge** 12 (8,400 XP)\n> ___\n> ***Hacking.*** The arch-hacker is an 18th-level hacker. Their hacking ability is Intelligence (hack save DC 19, +11 to hit with hack attacks). They know the following hacks:\n>\n> 1st level (10 slots): camfect, command, decrypt, detect security, disable security, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (5 slots): drone snipe, freeze, modify memory, summoning\n>\n> 3rd level (5 slots): DDR, dominate, drone strafe, hallucination\n>\n> 4th level (5 slots): mass suggestion, suicide, feeblemind\n>\n> 5th level (2 slots): Aegis particle beam, blank slate, puppeteer\n>\n> ***Targeting Firmware.*** The arch-hacker gains a damage bonus to attacks equal to their intelligence modifier (already included in the attack).\n>\n> ### Actions\n> ***Black Widow 9mm.*** Ranged Weapon Attack: +10 to hit, range 12/36 m., one target. Hit: 17 (2d6+10) armor piercing, piercing damage. Arch-hackers are the world's most skilled hackers, and within their circles, they are almost considered gods. Their ability to manipulate data, and minds, make them universally respected and feared."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Arnold MK I",
+      "description": "Medium anthroid (CR 1) — AC 14 (subdermal plating), DR 2, HP 27 (5d8+5), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Arnold MK I\n> *Medium anthroid*\n> ___\n> - **Armor Class** 14 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 27 (5d8+5)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Athletics +4, Perception +2\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 12\n> - **Languages** Any three\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Arnold rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Multiattack.*** Arnold makes two melee or ranged attacks.\n>\n> ***11mm handgun.*** Ranged Weapon Attack: +5 to hit, range 14/42 m., one target. Hit: 10 (2d8+1) piercing damage.\n>\n> ***Retractable Nanoblade.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (2d4+2) armor piercing, piercing or slashing damage.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 5 (1+4) bludgeoning damage. Arnold MK I is designed for military use, these anthroids excel at passing themselves off as humans. They are programmed to seek and destroy their target at all costs. Their flesh and blood composition allow them to blend, and their enhanced physique, targeting computer, combat programming, and internal weapon allows them to function as excellent assassins."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Arnold MK III",
+      "description": "Medium anthroid (CR 4) — AC 19 (subdermal plating), DR 4, HP 85 (10d8+40), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Arnold MK III\n> *Medium anthroid*\n> ___\n> - **Armor Class** 19 (subdermal plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 85 (10d8+40)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|18 (+4)|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Athletics +7, Deception +4, Perception +9, Stealth +6\n> - **Damage Resistances** bludgeoning\n> - **Senses** Darkvision 36 m., Passive Perception 19\n> - **Languages** Any six\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Hyper Jumping.*** Arnold MK III's jumping distances are tripled, and they can fall 9 meters without taking any damage.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Arnold rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Multiattack.*** Arnold makes two melee or ranged attacks.\n>\n> ***ZQ Monkey King Handgun.*** Ranged Weapon Attack: +8 to hit, range 14/42 m., one target. Hit: 14 (3d6+4) piercing damage.\n>\n> ***Retractable Nanoblade.*** Melee Weapon Attack: +9 to hit, reach 1.5 m., one target. Hit: 10 (2d4+5) armor piercing, piercing or slashing damage.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +9 to hit, reach 1.5 m., one target. Hit: 8 (1+7) bludgeoning damage. Arnold MK III functions similarly to the MK I, only at a more advanced (and expensive) level."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Arnold MK V",
+      "description": "Medium anthroid (CR 10) — AC 24 (subdermal plating), DR 6, HP 185 (14d8+122), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "10",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Arnold MK V\n> *Medium anthroid*\n> ___\n> - **Armor Class** 24 (subdermal plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 185 (14d8+122)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|24 (+7)|24 (+7)|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Skills** Athletics +13, Deception +8, Drive +11, Perception +13, Stealth +11\n> - **Damage Resistances** bludgeoning\n> - **Senses** Darkvision 36 m., Passive Perception 23\n> - **Languages** Any twelve\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Deadly Accuracy.*** Arnold MK V can take a -5 penalty to the attack roll to gain a +10 on the damage roll.\n>\n> ***Hyper Jumping.*** Arnold's jumping distances are tripled, and they can fall 9 meters without taking any damage.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Arnold rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Multiattack.*** Arnold makes three attacks.\n>\n> ***GI Python 12mm.*** Ranged Weapon Attack: +14 to hit, range 15/45 m., one target. Hit: 20 (2d12+7) armor piercing, piercing damage.\n>\n> ***Retractable Nanoblade.*** Melee Weapon Attack: +16 to hit, reach 1.5 m., one target. Hit: 18 (2d8+9) armor piercing, piercing or slashing damage.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +16 to hit, reach 1.5 m., one target. Hit: 12 (1+11) bludgeoning damage. Arnold MK V functions similarly to the MK I, only at a more advanced (and expensive) level."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "ARU Officer",
+      "description": "Medium human (CR 6) — AC 22 (heavy battle suit), DR 6, HP 78 (12d8+24), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "6",
+        "legendary": false,
+        "stat_block_md": "___\n> ## ARU Officer\n> *Medium human*\n> ___\n> - **Armor Class** 22 (heavy battle suit)\n> - **Damage Reduction** 6\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |22 (+6)|16 (+3)|14 (+2)|12 (+1)|12 (+1)|12 (+1)|\n> ___\n> - **Saving Throws** Con +5, Wis +4\n> - **Skills** Athletics +9, Intimidation +4, Investigation +4, Perception +4, Stealth +6 (disadvantage)\n> - **Senses** Passive Perception 14, spectrum vision\n> - **Languages** Any one language\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Bipod.*** By laying prone, the ARU officer does not suffer any attack penalty from the three-shot burst.\n>\n> ***Brave.*** The ARU officer has advantage on saving throws against being frightened.\n>\n> ### Actions\n> ***Multiattack.*** ARU officers make two ranged attacks. 7.62mm Machine Gun. Ranged Weapon Attack: +9 to hit, range 180/540 m., one target. Hit: 16 (2d12+3) armor-piercing, piercing damage\n>\n> ***3-Shot Burst.*** Make up to three 7.62mm Assault Rifle attack rolls against the same target. This attack action ends when the ARU officer misses with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** The ARU officer can spray a 3-meter-cube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 16 (2d12+3) armor-piercing, piercing damage.\n>\n> ***RPG (1/combat).*** Ranged Weapon Attack: +9 to hit, range 50/100 m., one target. Hit: 38 (7d10+3) armorpiercing, piercing damage. The RPG also creates a blast in a 3-meter radius sphere centered on the target. Everyone within the blast (including the target of the rocket) must make a DC 15 Dexterity saving throw, taking 5d6 bludgeoning damage on a failed save, or half as much damage and no stun effect on a successful one. Armored Response Unit (ARU) officers are even more specially equipped and trained than regular SWAT officers. They are typically only deployed against formidable enemies and dominate any battlefield they are a part of."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Beat Cop",
+      "description": "Medium human (CR 1/4) — AC 14 (Durile clothing), DR 2, HP 16 (3d8+3), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Beat Cop\n> *Medium human*\n> ___\n> - **Armor Class** 14 (Durile clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 16 (3d8+3)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|13 (+1)|12 (+1)|10 (+0)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Insight +2, Intimidation +2, Perception +2\n> - **Senses** Passive Perception 12\n> - **Languages** Any one language\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 8 (2d6+1) piercing damage. Beat cops are the basis of most law enforcement, and run-ins with them can be common."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Biohacker Doyen",
+      "description": "Medium human (CR 5) — AC 19 (SharkSkin clothing), DR 4, HP 78 (12d8+24), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Biohacker Doyen\n> *Medium human*\n> ___\n> - **Armor Class** 19 (SharkSkin clothing)\n> - **Damage Reduction** 4\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|16 (+3)|14 (+2)|20 (+5)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Athletics +4, Life Science +11, Physical Science +8, Perception +4\n> - **Senses** Passive Perception 14, darkvision\n> - **Languages** Any one language\n> - **Challenge** 5 (450 XP)\n> ___\n> ***Hacking.*** The biohacker doyen is a 10th-level hacker. Their hacking ability is Intelligence (hack save DC 16, +8 to hit with hack attacks). The biohacker doyen knows the following hacks:\n>\n> 1st level (8 slots): anesthetize, claws, forensic scan, nanodoc, necrotic injection, noxious cloud\n>\n> 2nd level (5 slots): CNS stim, paralytic injection, nootro, razor cloud\n>\n> 3rd level (1 slot): daemon killer, digest, ferocity\n>\n> ***Venomous Claws (1/turn).*** The biohacker doyen can expend one hack slot to deal extra poison damage when they hit with their claws attack. It's an extra 3d12 for a 1st-level hack slot, 4d12 for a 2nd level slot, and 5d12 for a 3rd level slot.\n>\n> ### Actions\n> ***Claws.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 12 (2d8+3) armor piercing, slashing damage. A biohacker doyen is a master of biohacking and can play with life like it's clay. Their venomous claws can wreak havoc on anything living that isn't resistant to poison."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Biohacker Wiz",
+      "description": "Medium human (CR 2) — AC 15 (Spyder Sylk clothing), DR 2, HP 33 (6d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Biohacker Wiz\n> *Medium human*\n> ___\n> - **Armor Class** 15 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|12 (+1)|18 (+4)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Life Science +8, Physical Science +6\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Hacking.*** The biohacker wiz is a 5th-level hacker. Their hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). The biohacker wiz knows the following hacks:\n>\n> 1st level (7 slots): anesthetize, claws, forensic scan, nanodoc, necrotic injection, noxious cloud\n>\n> 2nd level (1 slot): CNS stim, razor cloud\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 8 (2d6+1) piercing damage. A biohacker wiz knows their way around the human body, from anesthetizing their enemies to boosting their allies. Some are punks, some are professionals."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Blood Doll",
+      "description": "Medium anthroid (CR 1/4) — AC 14 (subdermal plating), DR 2, HP 34 (4d8+16), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Blood Doll\n> *Medium anthroid*\n> ___\n> - **Armor Class** 14 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 34 (4d8+16)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|18 (+4)|10 (+0)|10 (+0)|14 (+2)|\n> ___\n> - **Skills** Deception +4, Persuasion +4, Insight +4\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Healing Factor.*** Blood dolls regain 1 hit point at the start of each of their turns. Additionally, they always count as having two fewer levels of exhaustion.\n>\n> ***Blood Tap.*** Blood dolls have a tap on their necks and wrists that can be opened to allow a steady flow of blood. While it is open, the doll loses 3 hit points at the start of each of their turns.\n>\n> ### Actions\n> ***Unarmed Attack.*** Melee Weapon Attack: +2 to hit, reach 1.5 m., one target. Hit: 3 (1+2) bludgeoning damage Blood Dolls are anthroids designed specifically for biohacked vampires and other blood fetishists. Their programmed to be very receptive to anyone asking for their blood, and frequently consume calorie-packs to replenish their lost blood."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Captain",
+      "description": "Medium human (CR 2) — AC 19 (Durile assault suit), DR 2, HP 33 (6d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Captain\n> *Medium human*\n> ___\n> - **Armor Class** 19 (Durile assault suit)\n> - **Damage Reduction** 2\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|16 (+3)|13 (+1)|12 (+1)|12 (+1)|16 (+3)|\n> ___\n> - **Skills** Intimidation +5, Insight +3, Persuasion +5\n> - **Senses** Passive Perception 11\n> - **Languages** Any two languages\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Inspiration (4/encounter).*** As a bonus action, grant 1 target ally a d8 inspiration die. The ally can use this die once to add the result to one ability check, attack roll, or saving throw it makes.\n>\n> ***Tactics.*** The captain can use their movement action to give one of their allies an immediate free movement action instead.\n>\n> ***Sneak Attack (1/turn).*** The captain deals an extra 7 (2d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the captain that isn't incapacitated and the captain doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***12 Gauge Shotgun.*** Ranged Weapon Attack: +5 to hit, range 40/120 m., one target. Hit: 12 (2d8+3) piercing damage. Captains are tactical leaders of police, military, or mercenary squads."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cephalopsych",
+      "description": "Medium animal-human (CR 3) — AC 10 (none), DR 0, HP 45 (7d8+14), Speed 1.5 m., Swim 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Cephalopsych\n> *Medium animal-human*\n> ___\n> - **Armor Class** 10 (none)\n> - **Damage Reduction** 0\n> - **Hit Points** 45 (7d8+14)\n> - **Speed** 1.5 m., Swim 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |8 (-1)|12 (+1)|14 (+2)|20 (+5)|18 (+4)|16 (+3)|\n> ___\n> - **Skills** Computers +9, Insight +8, Investigation +7, Perception +6\n> - **Senses** Passive Perception 16\n> - **Languages** Any one language\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Aquatic.*** Cephalopsychs can only breathe underwater and are typically in aquariums or vats filled with a Nootro-water solution.\n>\n> ***Hacking.*** The Cephalopsych is a 6th-level hacker. Its hacking ability is Intelligence (hack save DC 15, +7 to hit with hack attacks). The Cephalopsych knows the following hacks:\n>\n> 1st level (7 slots): cataracts, command, decrypt, detect minds, erase memories, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (2 slots): calm emotions, compulsion, delusions, freeze, suggestion, summoning\n>\n> ***Inscrutable Mind.*** The Cephalopsych has advantage on all saves against mind hacks.\n>\n> ***Pierce Jamming.*** Cephalopsychs are uniquely adapted to pierce jamming signals and are unaffected by it.\n>\n> ***Synaptic Feedback.*** As a reaction, the Cephalopsych can inflict 2d12 psychic damage to anyone that deals damage to it, up to a range of 72 meters. This is a mind hack, so it only affects targets with daemons.\n>\n> ### Actions\n> ***Ego Flay.*** Target with a daemon within 72 meters must make a DC 15 Charisma save. On a failed save the target takes 1d12 psychic damage and has disadvantage on their next ability check, attack roll, or save. Cephalopsychs are the products of Hexie incorporating novel genes into octopi and cuttlefish in order to increase their intelligence and provide them a daemon. Cephalopsychs are natural mind-hackers and can use their specialized neurons to slice through jamming signals and other people's daemon security. They are highly valued as interrogators for corporate and government intelligence agencies."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Cherry",
+      "description": "Medium anthroid (CR 1/4) — AC 15 (subdermal plating), DR 2, HP 16 (3d8+3), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Cherry\n> *Medium anthroid*\n> ___\n> - **Armor Class** 15 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 16 (3d8+3)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|12 (+1)|10 (+0)|12 (+1)|16 (+3)|\n> ___\n> - **Skills** Deception +5, Insight +5, Performance +5, Persuasion +5, Social Science +2\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 11\n> - **Languages** Any twelve\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Seductive.*** If Cherry spends 1 minute talking to someone who can understand what they say, and is of a receptive sexual orientation, Cherry can make a Charisma (Persuasion) check contested by the person's Wisdom (Insight) check. If the check succeeds, the target is charmed for 1 minute thereafter.\n>\n> ***Tested Skill Software.*** If Cherry rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 5 (1+4) bludgeoning damage.\n>\n> ***Cherry is a basic pleasure model anthroid.*** Using data gathered from hundreds of surveys and studies on beauty and sexuality, designers crafted various frames to represent multiple models from every ethnicity and sex. Each model has its own name, but the brand name Cherry is applied to all of them. Though a variety of personalities is available, all of them are geared towards pleasing the consumer. They are also often programmed with knowledge of world events, cooking, history, and music to better engage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cherry Deluxe",
+      "description": "Medium anthroid (CR 1/2) — AC 16 (subdermal plating), DR 2, HP 26 (4d8+8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Cherry Deluxe\n> *Medium anthroid*\n> ___\n> - **Armor Class** 16 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 26 (4d8+8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|14 (+2)|14 (+2)|14 (+2)|18 (+4)|\n> ___\n> - **Skills** Deception +6, Insight +6, Performance +6, Persuasion +6, Social Science +4, plus one other skill\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 12\n> - **Languages** Any fifteen\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Seductive.*** If Cherry spends 1 minute talking to someone who can understand what they say, and is of a receptive sexual orientation, Cherry can make a Charisma (Persuasion) check contested by the person's Wisdom (Insight) check. If the check succeeds, the target is charmed for 1 minute thereafter.\n>\n> ***Tested Skill Software.*** If Cherry rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1+6) bludgeoning damage. Cherry Deluxe is similar to Cherry, only more sophisticated (and expensive)!"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Chimera v1",
+      "description": "Medium psychomime-anthroid (CR 1) — AC 14 (subdermal plating), DR 2, HP 22 (4d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Chimera v1\n> *Medium psychomime-anthroid*\n> ___\n> - **Armor Class** 14 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|12 (+1)|12 (+1)|14 (+2)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +4, Life Science +4, Physical Science +4\n> - **Senses** Passive Perception 10\n> - **Languages** English, French, Korean\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Fractured Mind.*** Chimeras roll a 1d20 at the start of each round. On a 1, the Chimera is stunned until he takes damage or until the start of his next turn, whatever comes first. On a 2, they become enraged and attack whomever is closest to them with an unarmed strike. Someone else can attempt to trigger either the stun or enraged condition by making a DC 15 Intelligence (Social Science) or Wisdom (Insight) check as their action, drawing them into confused introspection or fury.\n>\n> ***Hacking.*** Chimera v1 is a 2nd-level hacker. Their hacking ability is Intelligence (hack save DC 12, +4 to hit with hack attacks). Chimera v1 knows the following hacks:\n>\n> 1st level (5 slots): anesthetize, cataracts, command, decrypt, encrypt, ego flay, forensic scan, nanodoc, necrotic injection, unlock\n>\n> ***Inscrutable Mind.*** Chimeras gain advantage on saves against mind hacks.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack)\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 5 (1+4) bludgeoning damage Chimera v1s are the creations of Aldous Laplace, and hybrid digital minds of Laplace and his colleagues. The v1s have been downloaded into Alpha 3.1 frames. They are the first generation of his experiment and all have severe mental diseases that leave them prone to moments of confusion, violence, and rage. They have some of the skills of each of their mind-donors, which is part of the source of their confusion and angst."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Chimera v2",
+      "description": "Medium psychomime-anthroid (CR 2) — AC 17 (subdermal plating), DR 4, HP 51 (6d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Chimera v2\n> *Medium psychomime-anthroid*\n> ___\n> - **Armor Class** 17 (subdermal plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 51 (6d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|18 (+4)|18 (+4)|18 (+4)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Computers +6, Life Science +6, Mechanics +6, Physical Science +6\n> - **Senses** Passive Perception 12\n> - **Languages** English, French, Korean\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Fractured Mind.*** Chimeras roll a 1d20 at the start of each round. On a 1, the Chimera is stunned until he takes damage or until the start of his next turn, whatever comes first. On a 2, they become enraged and attack whomever is closest to them with an unarmed strike. Someone else can attempt to trigger either the stun or enraged condition by making a DC 15 Intelligence (Social Science) or Wisdom (Insight) check as their action, drawing them into confused introspection or fury.\n>\n> ***Hacking.*** Chimera v2 is a 4th-level hacker. Their hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). Chimera v2 knows the following hacks:\n>\n> 1st level (7 slots): anesthetize, cataracts, command, decrypt, encrypt, ego flay, forensic scan, nanodoc, necrotic injection, unlock\n>\n> ***Inscrutable Mind.*** Chimeras gain advantage on saves against mind hacks.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack)\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 9 (1d4+7) bludgeoning damage Chimera v2s are the second generation created by Laplace, and their minds have been downloaded into Alpha 3.3 frames."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Chimera v3",
+      "description": "Medium psychomime-anthroid (CR 5) — AC 20 (subdermal plating), DR 6, HP 92 (8d8+56), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Chimera v3\n> *Medium psychomime-anthroid*\n> ___\n> - **Armor Class** 20 (subdermal plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 92 (8d8+56)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|20 (+5)|20 (+5)|20 (+5)|16 (+3)|16 (+3)|\n> ___\n> - **Skills** Computers +8, Life Science +8, Mechanics +8, Physical Science +8\n> - **Senses** Passive Perception 13\n> - **Languages** English, French, Korean\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Fractured Mind.*** Chimeras roll a 1d20 at the start of each round. On a 1, the Chimera is stunned until he takes damage or until the start of his next turn, whatever comes first. On a 2, they become enraged and attack whomever is closest to them with an unarmed strike. Someone else can attempt to trigger either the stun or enraged condition by making a DC 15 Intelligence (Social Science) or Wisdom (Insight) check as their action, drawing them into confused introspection or fury.\n>\n> ***Hacking.*** Chimera v3 is a 6th-level hacker. Their hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). Chimera v2 knows the following hacks:\n>\n> 1st level (7 slots): anesthetize, cataracts, command, decrypt, encrypt, ego flay, forensic scan, nanodoc, necrotic injection, unlock\n>\n> 2nd level (2 slot): disable security, drone snipe, freeze, stunner\n>\n> ***Inscrutable Mind.*** Chimeras gain advantage on saves against mind hacks.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack)\n>\n> ### Actions\n> ***Multiattack.*** The Chimera v3 makes two melee attacks.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 12 (1d6+9) bludgeoning damage Chimera v3s are the final generation created by Laplace (outside of Seraph), and their minds have been downloaded into Alpha 3.4 frames."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Commander",
+      "description": "Medium human (CR 6) — AC 22 (Spyder Sylk assault suit), DR 6, HP 78 (12d8+24), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "6",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Commander\n> *Medium human*\n> ___\n> - **Armor Class** 22 (Spyder Sylk assault suit)\n> - **Damage Reduction** 6\n> - **Hit Points** 78 (12d8+24)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|17 (+3)|14 (+2)|14 (+2)|14 (+2)|18 (+4)|\n> ___\n> - **Skills** Deception +7, Intimidation +7, Insight +6, Persuasion +7\n> - **Senses** Passive Perception 12\n> - **Languages** Any two languages\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Inspiration (1/turn).*** As a bonus action, grant 1 target ally a d12 inspiration die. The ally can use this die once to add the result to one ability check, attack roll, or saving throw it makes.\n>\n> ***Tactics.*** The commander can use their movement action to give one of their allies an immediate free movement action instead.\n>\n> ***Sneak Attack (1/turn).*** The commander deals an extra 14 (4d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the commander that isn't incapacitated and the commander doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The commander makes two ranged attacks\n>\n> ***Tiamat 10 Gauge Shotgun.*** Ranged Weapon Attack: +8 to hit, range 40/120 m., one target. Hit: 14 (2d10+3) piercing damage and 3 (1d6) heat damage. Commanders are elite strategic leaders, greatly bolstering their allies in combat."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Executive",
+      "description": "Medium human (CR 2) — AC 17 (Spyder Sylk clothing), DR 2, HP 33 (6d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Corporate Executive\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |11 (+0)|16 (+3)|12 (+1)|14 (+2)|14 (+2)|16 (+3)|\n> ___\n> - **Saving Throws** Str +3, Dex +6, Con +4, Int +5, Wis +5, Cha +6\n> - **Skills** Bureaucracy +4, Deception +5, Insight +4, Persuasion +7\n> - **Senses** Passive Perception 12\n> - **Languages** Any two languages\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Glib.*** If the corporate executive spends 1 minute talking to someone who can understand what they say, the corporate executive can make a Charisma (Persuasion) check contested by the person's Wisdom (Insight) check. If the check succeeds, the target is charmed for 1 minute thereafter.\n>\n> ***Inspiration (3/encounter).*** As a bonus action, grant 1 target ally a d8 inspiration die. The ally can use this die once to add the result to one ability check, attack roll, or saving throw it makes.\n>\n> ***Sneak Attack (1/turn).*** The corporate executive deals an extra 7 (2d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the corporate executive that isn't incapacitated and the corporate executive doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 10 (2d6+3) piercing damage. Corporate executives rule from boardrooms and high-rise offices, trading money and people's lives with equal ease. The fiscal world of 2090 is more violent than eras past, and modern corporate executives are a result of this murderous natural selection."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cracker",
+      "description": "Medium human (CR 4) — AC 17 (Bushiweave clothing), DR 2, HP 54 (8d8+18), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Cracker\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Bushiweave clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 54 (8d8+18)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|12 (+1)|20 (+5)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Computers +9, Investigation +7, Mechanics +7\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Hacking.*** The cracker is an 8th-level hacker. Its hacking ability is Intelligence (hack save DC 15, +7 to hit with hack attacks). The cracker knows the following hacks:\n>\n> 1st level (7 slots): command, decrypt, detect security, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (4 slots): disable security, drone snipe, freeze\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +6 to hit, range 12/36 m., one target. Hit: 9 (2d6+2) piercing damage. Crackers are well-established hackers that specialize in cracking computer security, and often find employment ferreting out hard-to-find data."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Crime Boss",
+      "description": "Medium human (CR 5) — AC 19 (Bushiweave clothing), DR 4, HP 97 (15d8+30), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Crime Boss\n> *Medium human*\n> ___\n> - **Armor Class** 19 (Bushiweave clothing)\n> - **Damage Reduction** 4\n> - **Hit Points** 97 (15d8+30)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|18 (+4)|14 (+2)|15 (+2)|13 (+1)|16 (+3)|\n> ___\n> - **Saving Throws** Str +6, Dex +7, Wis +4\n> - **Skills** Athletics +6, Deception +6, Intimidation +5, Insight +4, Streetwise +8\n> - **Senses** Passive Perception 11\n> - **Languages** Any two languages\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Credible Threat (1/encounter).*** The crime boss can target 3 people and make an Intimidation ability check against their Wisdom saving throws. If successful, the targets become frightened until the end of the encounter.\n>\n> ***Inspiration (1/Turn).*** As a bonus action, grant 1 target ally a d12 inspiration die. The ally can use this die once to add the result to one ability check, attack roll, attack damage, or saving throw it makes.\n>\n> ***Pack Tactics.*** The crime boss has advantage on an attack roll against a target if at least one of the crime boss' allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ***Sneak Attack (1/Turn).*** The crime boss deals an extra 7 (2d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the crime boss that isn't incapacitated and the crime boss doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The crime boss makes two attacks, ranged or melee.\n>\n> ***ZQ Monkey King 11mm Handgun.*** Ranged Weapon Attack: +9 to hit, range 14/42 m., one target. Hit: 14 (3d6 + 4) armor piercing, piercing damage. Crime bosses lead organizations comprised of dozens of different criminals of every variety, and usually have others do their dirty work for them."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Cyborg Savage",
+      "description": "Medium human (CR 7) — AC 21 (subdermal plates), DR 6, HP 115 (14d8+52), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "7",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Cyborg Savage\n> *Medium human*\n> ___\n> - **Armor Class** 21 (subdermal plates)\n> - **Damage Reduction** 6\n> - **Hit Points** 115 (14d8+52)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|18 (+4)|16 (+3)|11 (+0)|11 (+0)|12 (+1)|\n> ___\n> - **Saving Throws** Con +8, Wis +3\n> - **Skills** Acrobatics +7, Athletics +10, Intimidation +4\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Aggressive.*** As a bonus action, the cyborg savage can move up to its speed toward an enemy.\n>\n> ***Brute.*** A melee weapon deals one extra die of its damage when the cyborg savage hits with it (included in the attack).\n>\n> ***Hyper Jumping.*** The cyborg savage's jumping distances are tripled, and they can fall 9 meters without taking any damage.\n>\n> ***Reckless.*** At the start of its turn, the cyborg savage can gain advantage on all melee weapon attack rolls during that turn, but attack rolls against it have advantage until the start of its next turn.\n>\n> ### Actions\n> ***Multiattack.*** Cyborg savage makes three melee attacks.\n>\n> ***Retractable Blades.*** Melee Weapon Attack: +12 to hit, reach 1.5 m., one target. Hit: 17 (3d6+7) armor piercing, slashing damage. Cyborg Savages are vicious brutes that have taken cybernetic and genetic enhancement for physical combat to the most extreme, even delving into banned upgrades. By their very nature they don't operate within the law, and they are destined to meet a violent end, likely taking many people with them."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Dealer",
+      "description": "Medium human (CR 1/4) — AC 14 (reinforced clothing), DR 0, HP 9 (2d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Dealer\n> *Medium human*\n> ___\n> - **Armor Class** 14 (reinforced clothing)\n> - **Damage Reduction** 0\n> - **Hit Points** 9 (2d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Intimidation +2, Stealth +4, Streetwise +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Sneak Attack (1/turn).*** The dealer deals an extra 3 (1d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the dealer that isn't incapacitated and the dealer doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 9 (2d6+2) piercing damage. Dealers are businessmen of the black market, usually dealing in drugs, weapons, biohacks, or sex."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Demolitionist",
+      "description": "Medium human (CR 3) — AC 18 (ceramic plate body armor), DR 4, HP 45 (7d8+14), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Demolitionist\n> *Medium human*\n> ___\n> - **Armor Class** 18 (ceramic plate body armor)\n> - **Damage Reduction** 4\n> - **Hit Points** 45 (7d8+14)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|12 (+1)|14 (+2)|18 (+4)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Mechanics +8, Physical Science +6\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Hacking.*** The demolitionist is a 6th-level hacker. Its hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). The demolitionist knows the following hacks:\n>\n> 1st level (7 slots): arc drone, cushion, noxious cloud, toxic jet, unlock\n>\n> 2nd level (2 slots): foam wall, razor cloud\n>\n> ### Actions\n> ***Taser.*** Ranged Weapon Attack: +6 to hit, range 3/6 m., one target. Hit: 3 (1d6) electrical damage and the target must make a DC 14 Constitution save or is stunned until the end of their next turn.\n>\n> ***Grenade Launcher (3/encounter).*** A demolitionist can launch a grenade that mimics an explosive crafted with the fragmentation bomb, concussion bomb, poison bomb, smoke bomb, or tear gas bomb hacks. These hacks function as though they were created using 2nd level slots. They can be launched up to 40 meters. Demolitionists are combat engineers that apply their technical expertise to hamper, shock, choke, or blow up their enemies."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Drohneschreck",
+      "description": "Medium animal (CR 1) — AC 17 (natural armor), DR 0, HP 26 (4d8+8), Speed 3 m., fly 21 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Drohneschreck\n> *Medium animal*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Damage Reduction** 0\n> - **Hit Points** 26 (4d8+8)\n> - **Speed** 3 m., fly 21 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|20 (+5)|14 (+2)|4 (-3)|14 (+2)|7 (-2)|\n> ___\n> - **Skills** Acrobatics +6, Athletics +5, Perception +4\n> - **Senses** Passive Perception 14\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Dive Bomb.*** If the Drohneschreck moves at least 9 meters straight toward a character, the Drohneschreck can make a claw attack with advantage. If it hits it with a claw attack on the same turn, that target must succeed on a DC 11 Strength saving throw or be knocked prone.\n>\n> ***Drone Killer.*** The Drohneshreck inflicts an extra 1d8 to any damage rolls made against drones that are medium or smaller.\n>\n> ***Keen Sight.*** The Drohneshreck has advantage on Wisdom (Perception) checks that rely on sight.\n>\n> ***Flyby.*** The Drohneschreck doesn't provoke opportunity attacks when it flies out of an enemy's reach.\n>\n> ### Actions\n> ***Claw.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 8 (1d6+5) armor piercing, piercing damage, or 14 (2d8+5) if the attack is used with dive bomb Drohneschrecks are recombinant birds specifically engineered and trained to destroy aerial drones, courtesy of Apollo Laboratories."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Elite Agent",
+      "description": "Medium human (CR 5) — AC 21 (SharkSkin clothing), DR 4, HP 66 (12d8+12), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Elite Agent\n> *Medium human*\n> ___\n> - **Armor Class** 21 (SharkSkin clothing)\n> - **Damage Reduction** 4\n> - **Hit Points** 66 (12d8+12)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|20 (+5)|12 (+1)|16 (+3)|16 (+3)|18 (+4)|\n> ___\n> - **Skills** Computers + 6, Deception +7, Insight +6, Investigation +6, Perception +9, Persuasion +7, Sleight of Hand +8, Stealth +8\n> - **Senses** Passive Perception 19\n> - **Languages** Any three languages\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Cunning Action.*** On each of its turns, the elite agent can use a bonus action to take the Dash, Disengage, or Hide action.\n>\n> ***Discerning Aim (1/turn).*** The elite agent gains a +3 bonus to the attack and damage roll of a single attack.\n>\n> ***Sneak Attack (1/turn).*** The elite agent deals an extra 14 (4d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the elite agent that isn't incapacitated and the elite agent doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The elite agent makes two ranged attacks.\n>\n> ***Urban Ranger 10mm.*** Ranged Weapon Attack: +8 to hit, range 12/36 m., one target. Hit: 12 (2d8+3) armor piercing, piercing damage. Elite agents are highly motivated and trained intelligence operatives working for any organization. They include elite detectives, spies, and operatives working with sensitive information."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Enforcer",
+      "description": "Medium human (CR 1/2) — AC 14 (reinforced clothing), DR 0, HP 27 (5d8+5), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Enforcer\n> *Medium human*\n> ___\n> - **Armor Class** 14 (reinforced clothing)\n> - **Damage Reduction** 0\n> - **Hit Points** 27 (5d8+5)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|14 (+2)|13 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Aggressive.*** As a bonus action, the enforcer can move up to its speed toward an enemy that it can see.\n>\n> ***Brute.*** A melee weapon deals one extra die of its damage when the enforcer hits with it (included in the attack).\n>\n> ### Actions\n> ***Baseball Bat.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 12 (2d8+3) bludgeoning damage. The target must succeed on a DC 10 Constitution saving throw or be stunned until the end of the enforcer's next turn.\n>\n> ***11 mm Handgun.*** Ranged Weapon Attack: +4 to hit, range 14/42 m., one target. Hit: 11 (2d8+2) piercing damage. Enforcers are hired bone-breakers, mob muscle, or other violent antagonists. It's usually a bad day when you interact with one."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Eupro-Alfred",
+      "description": "Medium droid (CR 2) — AC 20 (armor plating), DR 6, HP 45 (6d8+18), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Eupro-Alfred\n> *Medium droid*\n> ___\n> - **Armor Class** 20 (armor plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 45 (6d8+18)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|16 (+3)|16 (+3)|16 (+3)|16 (+3)|\n> ___\n> - **Skills** Drive +5, Insight +5, three other skills\n> - **Senses** Darkvision 18 m., Passive Perception 15\n> - **Languages** Any twelve\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Insulated.*** Unlike most droids, the Eupro-Alfred doesn't have vulnerability to electrical damage.\n>\n> ***Tested Skill Software.*** If Eupro rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1d6+4) bludgeoning damage. Eupro-Alfred is a representative of the most ubiquitous class of droids, the helper droid. The Alfred model is the most expensive and competent Eupro and is only found in wealthier homes and businesses. Eupro can be found in many middle-class homes or working in the service industry. It can do basic cleaning, cooking, driving, and other menial tasks. Its human-like frame is composed primarily of plastics and other synthetics. Though humanoid, Eupro looks almost like a classic robot out of older science fiction."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Eupro-Jeeves",
+      "description": "Medium droid (CR 1/2) — AC 18 (armor plating), DR 4, HP 30 (4d8+12), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Eupro-Jeeves\n> *Medium droid*\n> ___\n> - **Armor Class** 18 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 30 (4d8+12)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|16 (+3)|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Drive +4, Insight +4, two other skills\n> - **Senses** Passive Perception 12\n> - **Languages** Any nine\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Tested Skill Software.*** If Eupro rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 5 (1d4+3) bludgeoning damage. Eupro-Jeeves is exactly like the Alfred model, only it is second to top of the line."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Eupro-Riff Raff",
+      "description": "Medium droid (CR 1/8) — AC 15 (armor plating), DR 2, HP 17 (3d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/8",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Eupro-Riff Raff\n> *Medium droid*\n> ___\n> - **Armor Class** 15 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 17 (3d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|14 (+2)|12 (+1)|12 (+1)|12 (+1)|\n> ___\n> - **Skills** Drive +4, Insight +3\n> - **Senses** Passive Perception 10\n> - **Languages** Any three\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ***Tested Skill Software.*** If Eupro rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 4 (1d4+2) bludgeoning damage. Eupro-Riff Raff is the basic, budget Eupro model found in most homes that can afford one."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fenris",
+      "description": "Medium drone (CR 2) — AC 17 (armor plating), DR 6, HP 39 (6d8+12), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Fenris\n> *Medium drone*\n> ___\n> - **Armor Class** 17 (armor plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 39 (6d8+12)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|14 (+2)|14 (+2)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Darkvision 36 m., Passive Perception 13\n> - **Languages** Any three\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Keen Hearing and Smell.*** Fenris has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n>\n> ***Pack Tactics.*** Fenris has advantage on an attack roll against a target if at least one of Fenris's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 10 (2d4+5) piercing damage. The target must succeed on a DC 15 Strength saving throw or be knocked prone, and it becomes grappled by Fenris.\n>\n> ***Pneumatic Gun.*** If Fenris has something grappled, it can use a bonus action to use the pneumatic gun. Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 12 (2d6+5) piercing damage. Fenris drones are nightmarish, four-legged robots that move and act like a large robotic canine or cat, appearing like some chrome and plastic cousin of a large mammalian predator. Primarily used by the military, they hunt down their targets and usually are tasked with killing them. When one gets a hold of their prey, they employ a powerful pneumatic gun to slam a metal spike into the unfortunate victim."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Feral Ripper",
+      "description": "Medium human (Feral) (CR 1) — AC 15 (natural armor), DR 2, HP 39 (6d8+12), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Feral Ripper\n> *Medium human (Feral)*\n> ___\n> - **Armor Class** 15 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 39 (6d8+12)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|14 (+2)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Athletics +6, Intimidation +2, Perception +5\n> - **Senses** Acute Olfaction, Darkvision, Passive Perception 14\n> - **Languages** Any one language\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Hyper Jumping.*** The Feral ripper's jumping distances are multiplied by 3, and they can fall 9 meters without taking any damage.\n>\n> ***Pounce.*** If the Feral ripper moves at least 6 meters straight toward a large sized or smaller character and then hits it with a claw attack on the same turn, they can make an attempt to shove that character as a free action.\n>\n> ### Actions\n> ***Multiattack.*** The feral ripper makes two claw attacks or one 11mm handgun attack.\n>\n> ***Claws.*** Melee Weapon Attack: +7 to hit, reach 1.5 m., one target. Hit: 8 (1d8+4) armor piercing, piercing or slashing damage.\n>\n> ***11mm Handgun.*** Ranged Weapon Attack: +6 to hit, range 14/42 m., one target. Hit: 12 (2d8+3) piercing damage. Feral Rippers embrace their animalistic traits, reveling in their heightened senses, claws, and fur-covered frame. By coincidence, embracing your animal nature tends to make you very disruptive in a lawful society and it is common for these folk to find themselves living lives of violence."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Gang Leader",
+      "description": "Medium human (CR 2) — AC 17 (Durile clothing), DR 2, HP 65 (10d8+20), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Gang Leader\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Durile clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|18 (+4)|14 (+2)|14 (+2)|11 (+0)|14 (+2)|\n> ___\n> - **Skills** Intimidation +4, Streetwise +6\n> - **Senses** Passive Perception 10\n> - **Languages** Any two languages\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Pack Tactics.*** The gang leader has advantage on an attack roll against a target if at least one of the gang leader's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ***Violent Influence .*** The gang leader grants allies within 9 m. a +2 bonus on their damage rolls.\n>\n> ### Actions\n> ***Multiattack.*** The gang leader makes two melee or ranged attacks.\n>\n> ***ZQ Monkey King.*** Ranged Weapon Attack: +6 to hit, range 14/42 m., one target. Hit: 14 (3d6+4) piercing damage.\n>\n> ***NanoEdge Kerambit.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 8 (1d8+4) armor piercing, piercing or slashing damage. Gang leaders have a strong personality, ruthless cunning, and a silver tongue. More than money, a gang leader seeks power, status, and respect. Someone who appeals to the gang leader's vanity or ego is more likely to be treated fairly than someone who does not."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gangbanger",
+      "description": "Medium human (CR 1/8) — AC 11, DR 0, HP 9 (2d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/8",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Gangbanger\n> *Medium human*\n> ___\n> - **Armor Class** 11\n> - **Damage Reduction** 0\n> - **Hit Points** 9 (2d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|12 (+1)|11 (+0)|10 (+0)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Intimidation +2, Streetwise +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ***Pack Tactics.*** The gangbanger has advantage on an attack roll against a target if at least one of the gangbanger's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +3 to hit, range 12/36 m., one target. Hit: 8 (2d6+1) piercing damage.\n>\n> ***Knife.*** Melee Weapon Attack: +3 to hit, reach 1.5 m., one target. Hit: 3 (1d4+1) piercing damage.\n>\n> ***Gangbangers are members of a violent street gang.*** Oppression, drought, disease, or poverty can often lead to more people seeking power and wealth through crime, a path that can lead to becoming a gangbanger."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Goemul",
+      "description": "Huge animal (CR 6) — AC 20 (natural armor), DR 4, HP 123 (13d12+39), Speed 15 m., climb 9 m., swim 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "6",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Goemul\n> *Huge animal*\n> ___\n> - **Armor Class** 20 (natural armor)\n> - **Damage Reduction** 4\n> - **Hit Points** 123 (13d12+39)\n> - **Speed** 15 m., climb 9 m., swim 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |27 (+8)|16 (+3)|17 (+3)|7 (-2)|16 (+3)|7 (-2)|\n> ___\n> - **Skills** Acrobatics +6, Athletics +11, Perception +6\n> - **Senses** Acute Olfaction, Darkvision, Passive Perception 16\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Aquatic.*** The Goemul can hold its breath for 1 hour before needing to surface.\n>\n> ***Hyper Jumping.*** The Goemul's jumping distances are tripled, and they can fall 9 meters without taking any damage.\n>\n> ***Keen Smell.*** Goemuls have advantage on Wisdom (Perception) checks that rely on smell.\n>\n> ### Actions\n> ***Multiattack.*** The Goemul can either make four attacks with its tentacles and then one attack with its bite, or make two attacks with its claws.\n>\n> ***Bite.*** Melee Weapon Attack: +11 to hit, reach 3 m., one target. Hit: 30 (4d10+8) piercing damage.\n>\n> ***Claw.*** Melee Weapon Attack: +11 to hit, reach 3 m., one target. Hit: 21 (3d8+8) piercing damage.\n>\n> ***Tentacle.*** Melee Weapon Attack: +11 to hit, reach 9 m., one target. Hit: the target is grappled (escape DC 17) and dragged 6 meters toward the Goemul. Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the Goemul can't use the same tentacle on another target. Goemul, meaning \"monster\", is the name of this bioengineered creature that was designed for military applications. Hexie researchers wanted a biological analogue to anti-personnel vehicles that didn't require a fuel source other than their enemy's bodies, and the Goemul is the result. They look somewhere between reptile, primate, and insect. They are bipedal, stand over 4 meters tall, and possess the claws and teeth of a top predator. It doesn't see a lot of field use, but the fear-factor alone keeps it in production."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Goliath Droid",
+      "description": "Large droid (CR 3) — AC 17 (armor plating), DR 4, HP 105 (10d10+50), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Goliath Droid\n> *Large droid*\n> ___\n> - **Armor Class** 17 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 105 (10d10+50)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |26 (+8)|8 (-1)|20 (+5)|7 (-2)|10 (+0)|7 (-2)|\n> ___\n> - **Damage Resistances** Piercing\n> - **Skills** Athletics +12\n> - **Senses** Darkvision, Passive Perception 10\n> - **Challenge** 3 (700 XP)\n> ___\n> Vulnerabilities Electricity\n>\n> ***Cockpit.*** A pilot can enter the Goliath Droid's torso, and it has the following properties: A hardline neural interface to the droid's sense input and functions. The pilot's proficiency bonus, skills, mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the droid's whenever the pilot chooses. The pilot takes all damage the Goliath takes, but it provides an extra 4 DR to the pilot, which stacks with the pilot's DR.\n>\n> ***Worker Build.*** The Goliath Droid inflicts double damage to objects and structures and has triple the normal carrying capacity.\n>\n> ***Grappler.*** The Goliath Droid can initiate a grapple as a bonus action.\n>\n> ***Heavy Hands.*** Critical hits from slams knock the target prone.\n>\n> ### Actions\n> ***Multiattack.*** The Goliath Droid makes two slam attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +10 to hit, reach 3 m., one target. Hit: 13 (1d10+8) bludgeoning damage. Goliath Droids are Hexie-made droid-exoskeletons designed for construction, demolition, and warehouse work. They function as forklifts and wrecking balls and are very commonly found across construction sites around the world."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Goliath Droid MK II",
+      "description": "Large droid (CR 5) — AC 19 (armor plating), DR 6, HP 126 (12d10+60), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Goliath Droid MK II\n> *Large droid*\n> ___\n> - **Armor Class** 19 (armor plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 126 (12d10+60)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|8 (-1)|20 (+5)|7 (-2)|10 (+0)|7 (-2)|\n> ___\n> - **Damage Resistances** Piercing\n> - **Skills** Athletics +15\n> - **Senses** Spectrum Vision, Passive Perception 10\n> - **Challenge** 5 (1,800 XP)\n> ___\n> Vulnerabilities Electricity\n>\n> ***Cockpit.*** A pilot can enter the Goliath Droid's torso, and it has the following properties: A hardline neural interface to the droid's sense input and functions. The pilot's proficiency bonus, skills, mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the droid's whenever the pilot chooses. The pilot takes all damage the droid takes, but it provides an extra 6 DR to the pilot, which stacks with the pilot's DR.\n>\n> ***Worker Build.*** The Goliath Droid inflicts double damage to objects and structures and has triple the normal carrying capacity.\n>\n> ***Grappler.*** The Goliath Droid can initiate a grapple as a bonus action.\n>\n> ***Very Heavy Hands.*** Critical hits from slams knock the target prone and the target must succeed on a DC 20 Con save or be stunned until the start of the Goliath Droid's next turn.\n>\n> ### Actions\n> ***Multiattack.*** The Goliath Droid makes two slam attacks.\n>\n> ***Slam.*** Melee Weapon Attack: +12 to hit, reach 3 m., one target. Hit: 14 (1d10+9) bludgeoning damage. Goliath Droids are Hexie-made droid-exoskeletons designed for construction, demolition, and warehouse work. They function as forklifts and wrecking balls and are very commonly found across construction sites around the world."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Grease Monkey",
+      "description": "Medium droid (CR 1/4) — AC 15 (armor plating), DR 2, HP 13 (2d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Grease Monkey\n> *Medium droid*\n> ___\n> - **Armor Class** 15 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 13 (2d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|14 (+2)|14 (+2)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Physical Science +4, Mechanics +6\n> - **Senses** Passive Perception 11\n> - **Languages** Any three\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Insulated.*** Unlike most droids, the Grease Monkey doesn't have vulnerability to electrical damage.\n>\n> ***Tested Skill Software.*** If Grease Monkey rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ***Tools.*** Grease Monkey has all the tools in the mechanics kit built directly into the body, including a drill, saw, blow torch, soldering iron, and other relevant tools.\n>\n> ### Actions\n> ***Blow Torch.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 3 (1d6) heat damage.\n>\n> ***Drill or Saw.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 6 (1d6+3) piercing or slashing damage. Grease Monkey droids are designed specifically for mechanics, auto body shops and welders. Possessing an internal toolkit, they are near ubiquitous in larger chain car repair shops."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Grease Monkey Pro",
+      "description": "Medium droid (CR 1/2) — AC 17 (armor plating), DR 4, HP 19 (3d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Grease Monkey Pro\n> *Medium droid*\n> ___\n> - **Armor Class** 17 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 19 (3d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Physical Science +7, Mechanics +7\n> - **Senses** Passive Perception 11\n> - **Languages** Any six\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Insulated.*** Unlike most droids, the Grease Monkey doesn't have vulnerability to electrical damage.\n>\n> ***Tested Skill Software.*** If Grease Monkey rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ***Tools.*** Grease Monkey has all the tools in the mechanics kit built directly into the body, including a drill, saw, blow torch, soldering iron, and other relevant tools.\n>\n> ### Actions\n> ***Blow Torch.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 3 (1d6) heat damage.\n>\n> ***Drill or Saw.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1d6+4) piercing or slashing damage. Grease Monkey Pro is like the baseline Grease Monkey, only more advanced."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Grunt",
+      "description": "Medium human (CR 1/2) — AC 19 (kevlar body armor), DR 2, HP 11 (2d8+2), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Grunt\n> *Medium human*\n> ___\n> - **Armor Class** 19 (kevlar body armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|15 (+2)|13 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Athletics +3, Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ### Actions\n> 5.56 Assault Rifle. Ranged Weapon Attack: +6 to hit, range 150/450 m., one target. Hit: 11 (2d8+2) piercing damage.\n>\n> ***3 Shot Burst.*** Make up to three 5.56mm Assault Rifle attack rolls against the same target. This attack action ends when you miss with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** Grunts can spray a 3-meter-cube area up to 150 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 2d8+2 piercing damage. Grunts are marines, army infantry, mercenaries, SWAT, or any other entry level military or paramilitary combatants. Well equipped and trained to kill, they are only around when violence is afoot."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Heavy Infantry",
+      "description": "Medium human (CR 4) — AC 21 (hardshell suit), DR 4, HP 65 (10d8+20), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Heavy Infantry\n> *Medium human*\n> ___\n> - **Armor Class** 21 (hardshell suit)\n> - **Damage Reduction** 4\n> - **Hit Points** 65 (10d8+20)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |15 (+2)|16 (+3)|14 (+2)|11 (+0)|10 (+0)|12 (+1)|\n> ___\n> - **Skills** Athletics +3, Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ### Actions\n> ***Multiattack.*** Heavy infantry make two ranged attacks. 7.62 Assault Rifle. Ranged Weapon Attack: +7 to hit, range 180/540 m., one target. Hit: 14 (2d10+3) piercing damage.\n>\n> ***3 Shot Burst.*** Make up to three 7.62mm Assault Rifle attack rolls against the same target. This attack action ends when you miss with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst .*** Heavy Infantry can spray a 3-meter-cube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 2d10+3 piercing damage.\n>\n> ***Fragmentation Grenade .*** Ranged Attack: 15 m. Shrapnel flies outward in 6-meter radius sphere centered on the point of the detonation. Everything within the blast must make a DC 15 Dexterity saving throw, taking 17 (5d6) piercing damage on a failed save, or half as much damage on a successful one. Heavily armed and armored, heavy infantry are a staple of any fighting force."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hitman",
+      "description": "Medium human (CR 2) — AC 17 (Spyder Sylk clothing), DR 2, HP 38 (7d8+7), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Hitman\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 38 (7d8+7)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|16 (+3)|13 (+1)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Investigation +2, Perception +3, Stealth +5\n> - **Senses** Passive Perception 13\n> - **Languages** Any one language\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Cunning Action.*** On each of its turns, the hitman can use a bonus action to take the Dash, Disengage, or Hide action.\n>\n> ***Sneak Attack (1/turn).*** The hitman deals an extra 10 (3d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the hitman that isn't incapacitated and the hitman doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The hitman makes two melee or ranged attacks.\n>\n> ***11mm Handgun.*** Ranged Weapon Attack: +5 to hit, range 14/42 m., one target. Hit: 12 (2d8+3) piercing damage.\n>\n> ***NanoEdge Kerambit.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 7 (1d8+3) armor piercing, piercing or slashing damage. A hitman is an professional hired killer that is very good at their job. Boogymen of the underworld."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Kensei",
+      "description": "Medium human (CR 2) — AC 18 (ceramic plate body armor), DR 4, HP 58 (9d8+18), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Kensei\n> *Medium human*\n> ___\n> - **Armor Class** 18 (ceramic plate body armor)\n> - **Damage Reduction** 4\n> - **Hit Points** 58 (9d8+18)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|12 (+1)|14 (+2)|10 (+0)|13 (+1)|11 (+0)|\n> ___\n> - **Skills** Athletics +6, Insight +3, Perception +3\n> - **Senses** Passive Perception 13\n> - **Languages** Any two languages\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Ittojutsu.*** Once per encounter, the kensei samurai can inflict an extra 3d6 damage after they hit with a melee weapon.\n>\n> ***Counter Attack (reaction).*** The kensei makes melee attack with a nanosword against anyone who makes a melee attack against them.\n>\n> ### Actions\n> ***Multiattack.*** The kensei makes two melee attacks.\n>\n> ***Nanosword.*** Melee Weapon Attack: +8 to hit, reach 1.5 m., one target. Hit: 13 (2d8+4) armor piercing, slashing damage. Kensei are samurai that focus almost exclusively on swordsmanship and use their razor-sharp blade (usually a katana) to great effect. Like other samurai, they are almost always in the employ of a nation, corporation, or other wealthy patron."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Kuen-Dokkaebi",
+      "description": "Huge human (CR 7) — AC 18 (natural armor), DR 2, HP 152 (13d12+68), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "7",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Kuen-Dokkaebi\n> *Huge human*\n> ___\n> - **Armor Class** 18 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 152 (13d12+68)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |26 (+8)|16 (+3)|22 (+6)|10 (+0)|12 (+1)|9 (-1)|\n> ___\n> - **Saving Throws** Dex +6, Con +9, Wis +4\n> - **Skills** Athletics +14, Perception +4\n> - **Senses** Darkvision, Passive Perception 14\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Cloaking.*** As an action, the Kuen-Dokkaebi can become invisible until the end of their next turn. In addition, they gain advantage on Dexterity (Stealth) checks for as long as cloaking is active. They must be either naked or have chromomorphic clothing on for this to work.\n>\n> ### Actions\n> ***Multiattack.*** The Kuen-Doekkebi makes two bangmangi club attacks.\n>\n> ***Bangmangi Club.*** Melee Weapon Attack: +11 to hit, reach 3 m., one target. Hit: 21 (3d8+8) bludgeoning damage.\n>\n> ***Throw Heavy Thing.*** Ranged Weapon Attack: +11 to hit, range 18/54 m., one target. Hit: 30 (4d10+8) bludgeoning damage. Kuen-Doekkebi, are the world's largest humans, standing over 5 meters tall. Created by Proteome Diversified, the same biotech company that manufactures their smaller cousins, they have the characteristic fearsome demon-like face and skin tone. There are very few Kuen-Doekkebi in existence and the general public is unaware of their creation. Hexie is worried about the public outcry against their creation, as their size leads to a very short lifespan of 20-30 years and they lack the ability to live in any normal accommodations. Some Keun-Doekkebi have formed communities in the mountains and forests of Korea and backpackers often go in search of them to verify rumors of their existence. Kuen-Doekkebi share the personality dispositions characteristic of all Doekkebi, but also have a bit of an anger problem."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "L33T Hacker",
+      "description": "Medium human (CR 6) — AC 18 (SharkSkin clothing), DR 4, HP 80 (10d8+35), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "6",
+        "legendary": false,
+        "stat_block_md": "___\n> ## L33T Hacker\n> *Medium human*\n> ___\n> - **Armor Class** 18 (SharkSkin clothing)\n> - **Damage Reduction** 4\n> - **Hit Points** 80 (10d8+35)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|14 (+2)|12 (+1)|20 (+5)|14 (+2)|12 (+1)|\n> ___\n> - **Skills** Computers +11, Investigation +8, Mechanics +11\n> - **Senses** Passive Perception 12\n> - **Languages** Any one language\n> - **Challenge** 6 (2,300 XP)\n> ___\n> ***Hacking.*** The l33t hacker is a 9th-level hacker. Their hacking ability is Intelligence (hack save DC 16, +8 to hit with hack attacks). They know the following hacks:\n>\n> 1st level (8 slots): camfect, command, decrypt, detect security, disable security, killer joke, mind reader, pain, sleep, sloth, unlock\n>\n> 2nd level (5 slot): drone snipe, freeze, modify memory, summoning\n>\n> 3rd level (1 slot): drone strafe\n>\n> ***Targeting Firmware.*** The l33t hacker gains a damage bonus to attacks equal to their intelligence modifier (already included in the attack).\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +7 to hit, range 12/36 m., one target. Hit: 14 (2d6+7) armor piercing, piercing damage. L33t hackers slice through the thickest security and get themselves involved in high level shenanigans of all kinds. The can be legally employed as government white hats, but they have dealings with the underworld more often than not."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Lab Rat",
+      "description": "Medium droid (CR 1/4) — AC 16 (armor plating), DR 2, HP 13 (2d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Lab Rat\n> *Medium droid*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 13 (2d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|16 (+3)|14 (+2)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Life Science +7, Physical Science +7\n> - **Senses** Passive Perception 11\n> - **Languages** Any three\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Lab Tools.*** Lab Rat has all the tools of the forensic field kit and forensic scanner, as well as other essential lab tools like micropipettes, syringes, mass spectrometers, etc.\n>\n> ***Tested Skill Software.*** If Lab Rat rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +3 to hit, reach 1.5 m., one target. Hit: 3 (1d4+1) piercing or bludgeoning damage. Lab Rats are droids used in science and engineering laboratories across the world. They can analyze data, test DNA and chemical compositions, as well as other lab work."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Lawyer",
+      "description": "Medium human (CR 1/8) — AC 14 (Spyder Sylk clothing), DR 2, HP 9 (2d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/8",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Lawyer\n> *Medium human*\n> ___\n> - **Armor Class** 14 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 9 (2d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|11 (+0)|11 (+0)|14 (+2)|14 (+2)|16 (+3)|\n> ___\n> - **Skills** Bureaucracy +6, Deception +5, Insight +4, Persuasion +7\n> - **Senses** Passive Perception 12\n> - **Languages** Any two\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ***Glib.*** If the lawyer spends 1 minute talking to someone who can understand what they say, the lawyer can make a Charisma (Persuasion) check contested by the person's Wisdom (Insight) check. If the check succeeds, the target is charmed for 1 minute thereafter.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +2 to hit, 12/36 m., one target. Hit: 7 (2d6) piercing damage. Lawyers navigate bureaucracy, persuasion, and law like no one else can. Their profit comes from legal conflicts, which there is never any shortage of. If you need one, they are usually worth the price."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Little Alex",
+      "description": "Small anthroid (CR 1/4) — AC 14 (subdermal plating), DR 2, HP 9 (2d6+2), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Little Alex\n> *Small anthroid*\n> ___\n> - **Armor Class** 14 (subdermal plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 9 (2d6+2)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|12 (+1)|12 (+1)|10 (+0)|10 (+0)|12 (+1)|\n> ___\n> - **Skills** Drive +3, Insight +2\n> - **Damage Resistances** bludgeoning\n> - **Senses** Passive Perception 10\n> - **Languages** Any three\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ***Tested Skill Software.*** If Little Alex rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +2 to hit, reach 1.5 m., one target. Hit: 3 (1+2) bludgeoning damage. Little Alex is an anthroid child that is designed to be a play pal for neglected children, or to alleviate grief from a parent who lost a child."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Loader Droid",
+      "description": "Large droid (CR 1) — AC 14 (armor plating), DR 2, HP 77 (8d10+32), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Loader Droid\n> *Large droid*\n> ___\n> - **Armor Class** 14 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 77 (8d10+32)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |26 (+8)|8 (-1)|18 (+4)|7 (-2)|10 (+0)|7 (-2)|\n> ___\n> - **Skills** Athletics +12\n> - **Senses** Darkvision, Passive Perception 10\n> - **Challenge** 1 (200 XP)\n> ___\n> Vulnerabilities Electricity\n>\n> ***Cockpit.*** A pilot can enter the loader's torso, and it has the following properties: A hardline neural interface to the loader's sense input and functions. The pilot's proficiency bonus, skills, mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the loader's whenever the pilot chooses. The pilot takes all damage the loader takes, but it provides an extra 2 DR to the pilot, which stacks with the pilot's DR.\n>\n> ***Worker Build.*** The loader droid inflicts double damage to objects and structures and has triple the normal carrying capacity.\n>\n> ***Heavy Hands.*** Critical hits from unarmed strikes knock the target prone.\n>\n> ### Actions\n> ***Slam.*** Melee Weapon Attack: +10 to hit, reach 3 m., one target. Hit: 13 (1d10+8) bludgeoning damage. Loader droids are droid-exoskeletons designed for construction, demolition, and warehouse work. They function as forklifts and wrecking balls and are very commonly found across construction sites around the world."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "M.E.A MK I",
+      "description": "Medium droid (CR 1/2) — AC 14 (armor plating), DR 4, HP 11 (2d8+2), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## M.E.A MK I\n> *Medium droid*\n> ___\n> - **Armor Class** 14 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|12 (+1)|10 (+0)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Insight +2, Investigation +2, Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any three\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Tested Skill Software.*** If the M.E.A rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +6 to hit, range 12/36 m., one target. Hit: 9 (2d6+2) piercing damage.\n>\n> ***Taser.*** Ranged Weapon Attack: +6 to hit, range 3/6 m., one target. Hit: 1 (1) piercing damage, and the target must make a DC 12 Constitution save, or is stunned until the end of their next turn. The M.E.A. MK I (military enforcement automaton) is a law enforcement and military droid meant to replace flesh and blood soldiers. The use is especially popular when the loss of human life would cause social unrest; nobody likes seeing body bags come home."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "M.E.A MK III",
+      "description": "Medium droid (CR 2) — AC 19 (armor plating), DR 6, HP 32 (5d8+10), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## M.E.A MK III\n> *Medium droid*\n> ___\n> - **Armor Class** 19 (armor plating)\n> - **Damage Reduction** 6\n> - **Hit Points** 32 (5d8+10)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|18 (+4)|14 (+2)|14 (+2)|14 (+2)|14 (+2)|\n> ___\n> - **Skills** Insight +4, Investigation +4, Intimidation +4, Perception +4\n> - **Senses** Darkvision 18 m., Passive Perception 14\n> - **Languages** Any nine\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Tested Skill Software.*** If the M.E.A rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***11mm Handgun.*** Ranged Weapon Attack: +8 to hit, range 14/42 m., one target. Hit: 13 (2d8+4) piercing damage.\n>\n> ***Taser.*** Ranged Weapon Attack: +8 to hit, range 3/6 m., one target. Hit: 1 (1) piercing damage, and the target must make a DC 12 Constitution save, or is stunned until the end of their next turn. The M.E.A. MK III functions like the MK II, only it is more effective, and expensive."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "M.E.A MK V",
+      "description": "Medium droid (CR 7) — AC 22 (armor plating), DR 8, HP 85 (10d8+40), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "7",
+        "legendary": false,
+        "stat_block_md": "___\n> ## M.E.A MK V\n> *Medium droid*\n> ___\n> - **Armor Class** 22 (armor plating)\n> - **Damage Reduction** 8\n> - **Hit Points** 85 (10d8+40)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |26 (+8)|22 (+6)|18 (+4)|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Skills** Athletics +11, Insight +7, Investigation +7, Intimidation +7, Perception +7 Resistances Bludgeoning\n> - **Senses** Darkvision 36 m., Passive Perception 15\n> - **Languages** Any fifteen\n> - **Challenge** 7 (2,900 XP)\n> ___\n> ***Forensic Scanner.*** The M.E.A. MK V has an onboard forensic scanner (described in gear section).\n>\n> ***Insulated.*** Unlike most droids, the M.E.A MK V doesn't have vulnerability to electrical damage.\n>\n> ***Tested Skill Software.*** If the M.E.A V rolls below a 10 on an ability check, the roll automatically becomes a 10.\n>\n> ### Actions\n> ***Multiattack.*** The M.E.A MK V makes three attacks of any type.\n>\n> ***GI Python 12mm.*** Ranged Weapon Attack: +11 to hit, range 15/45 m., one target. Hit: 19 (2d12+6) armor piercing, piercing damage.\n>\n> ***Megataser.*** Ranged Weapon Attack: +11 to hit, range 4/8 m., one target. Hit: 3 (1d6) electrical damage, and the target must make a DC 14 Constitution save, or is stunned until the end of their next turn. The M.E.A. MK V functions like the MK I, only it is more effective, and expensive."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Mammoth",
+      "description": "Huge animal (CR 4) — AC 13 (natural armor), DR 0, HP 126 (11d12+55), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Mammoth\n> *Huge animal*\n> ___\n> - **Armor Class** 13 (natural armor)\n> - **Damage Reduction** 0\n> - **Hit Points** 126 (11d12+55)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|9 (-1)|21 (+5)|3 (-4)|11 (+0)|6 (-2)|\n> ___\n> - **Senses** Passive Perception 10\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Trampling Charge.*** If the mammoth moves at least 6 meters straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 18 Strength saving throw or be knocked prone. If the target is prone, the mammoth can make one stomp attack against it as a bonus action.\n>\n> ### Actions\n> ***Gore.*** Melee Weapon Attack: +10 to hit, reach 3 m., one target. Hit: 25 (4d8+7) piercing damage.\n>\n> ***Stomp.*** Melee Weapon Attack: +10 to hit, reach 1.5 m., one target. Hit: 29 (4d10+7) bludgeoning damage. A mammoth is an elephantine creature with thick fur and long tusks. It was resurrected as part of a program to preserve the Siberian permafrost by eating plant mater that melts ice through respiration-heat."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Munki Drone",
+      "description": "Small droid (CR 1/4) — AC 16 (armor plating), DR 2, HP 11 (2d8+2), Speed 9 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Munki Drone\n> *Small droid*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Acrobatics +5, Athletics +4\n> - **Senses** Darkvision, Passive Perception 10\n> - **Challenge** 1/4 (200 XP)\n> ___\n> Vulnerabilities Electricity\n>\n> ***Spider Climb.*** The Munki Drone can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n> ***Taser Claw.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 5 (1d4+3) piercing damage and the target must make a DC 12 Constitution save, or is stunned until the end of their next turn. Munki Drones are often used by warehouse and delivery businesses to navigate high shelves and retrieve items for packaging and delivery. They are also fitted with tasers to double as security."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Noob Hacker",
+      "description": "Medium human (CR 1/4) — AC 10, DR 0, HP 13 (3d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Noob Hacker\n> *Medium human*\n> ___\n> - **Armor Class** 10\n> - **Damage Reduction** 0\n> - **Hit Points** 13 (3d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|11 (+0)|14 (+2)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Computers +6, Investigation +4, Mechanics +4\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Hacking.*** The noob hacker is a 3rd-level hacker. Its hacking ability is Intelligence (hack save DC 12, +4 to hit with hack attacks). The noob hacker knows the following hacks:\n>\n> 1st level (6 slots): command, ego flay, decrypt, pain, unlock\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +2 to hit, range 12/36 m., one target. Hit: 7 (2d6) piercing damage. Noob hackers are still getting their digital sea legs, but everyone has to start somewhere. They are hungry up-and-comers, looking to take risks and get a piece of the digital pie. Though skilled, they are considered much more expendable than more competent hackers and are often pwned."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Omega Commando",
+      "description": "Medium human (CR 10) — AC 24 (Atomos battle suit), DR 10, HP 150 (16d8+78), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "10",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Omega Commando\n> *Medium human*\n> ___\n> - **Armor Class** 24 (Atomos battle suit)\n> - **Damage Reduction** 10\n> - **Hit Points** 150 (16d8+78)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|20 (+5)|17 (+3)|12 (+1)|12 (+1)|13 (+1)|\n> ___\n> - **Saving Throws** Con +7, Wis +5\n> - **Skills** Athletics +13, Intimidation +5, Perception +5\n> - **Senses** Passive Perception 15, Spectrum Vision 36 m.\n> - **Languages** Any one language\n> - **Challenge** 10 (5,900 XP)\n> ___\n> ***Cloak.*** As a free action, the Omega commando can become invisible.\n>\n> ***Electric Discharge.*** If someone makes a melee attack against the Omega commando, or physically grabs them, the Omega commando can use their reaction so the attacker must make a DC 15 Constitution saving throw. On a failed save, they take 33 (6d10) electrical damage, or half as much damage on a successful one.\n>\n> ***Hyper Jumping.*** The Omega commando's jumping distances are multiplied by 3, and they can fall 9 meters without taking any damage.\n>\n> ***Mechanical Capacitor (1/encounter).*** As a free action, the Omega commando's melee attack's damage roll is increased by11 (2d10).\n>\n> ### Actions\n> ***Multiattack.*** Omega commandos make three attacks. 7.62 Machine Gun. Ranged Weapon Attack: +12 to hit, range 300/900 m., one target. Hit: 18 (2d12+5) armor piercing, piercing damage.\n>\n> ***3 Shot Burst.*** Make up to three 7.62mm Machine Gun attack rolls against the same target. This attack action ends when you miss with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** Omega commandos can spray a 3-metercube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 2d12+5 piercing damage.\n>\n> ***NanoEdge Gladius.*** Melee Weapon Attack: +16 to hit, reach 1.5 m., one target. Hit: 18 (2d8+9) armor piercing, piercing or slashing damage.\n>\n> ***Incendiary Grenade (2/encounter) .*** Ranged Attack: 15 m. A swirling shower of white-hot phosphorus embers appears in a 6-meter-radius sphere centered on the point of detonation. The shower spreads around corners and is heavily obscured, lasting for the 3 rounds. Everything within the fiery shower must make a DC 15 Dexterity saving throw, taking 5d6 heat damage on a failed save, or half as much damage on a successful one. People must also make this saving throw when they enter the area for the first time on a turn or ends their turn there. Omega is a top-tier mercenary company, and its commandos are the most well trained, well equipped, elite group of soldiers out there, each commando sporting millions of satoshi in gear and upgrades."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Parkour Ace",
+      "description": "Medium human (CR 1) — AC 18 (nanofiber vest), DR 0, HP 45 (6d8+18), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Parkour Ace\n> *Medium human*\n> ___\n> - **Armor Class** 18 (nanofiber vest)\n> - **Damage Reduction** 0\n> - **Hit Points** 45 (6d8+18)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|18 (+4)|16 (+3)|10 (+0)|10 (+0)|12 (+1)|\n> ___\n> - **Skills** Acrobatics +8, Athletics +6, Sleight of Hand +6, Stealth +6\n> - **Senses** Passive Perception 11\n> - **Languages** Any two languages\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Athletic Phenom.*** Climbing and rough terrain doesn't cost the parkour ace extra movement.\n>\n> ***Hyper Jumping.*** The parkour ace's jumping distances are multiplied by three, and they can fall 9 meters without taking any damage.\n>\n> ***Sneak Attack.*** Sneak Attack (1/Turn). The parkour ace deals an extra (2d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the parkour ace that isn't incapacitated and the parkour ace doesn't have disadvantage on the attack roll.\n>\n> ***Swift Feet.*** The parkour ace can take the Disengage or Dash action as a bonus action.\n>\n> ### Actions\n> ***Nanoblade.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1d6+4) armor piercing, slashing damage. Parkour aces navigate the pedestrian urban landscape with gusto, using their freerunning skills to soar past rivals and enemies. Parkour gangs are common in Korea, and many of them are pickpockets."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Pegasus Drone",
+      "description": "Gargantuan drone (CR 5) — AC 16 (armor plating), DR 10, HP 75 (10d8+30), Speed fly 21 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Pegasus Drone\n> *Gargantuan drone*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 10\n> - **Hit Points** 75 (10d8+30)\n> - **Speed** fly 21 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|16 (+3)|14 (+2)|14 (+2)|10 (+0)|\n> ___\n> - **Skills** Drive +7, Perception +5\n> - **Senses** Spectrum Vision, Passive Perception 15\n> - **Challenge** 5 (1,100 XP)\n> ___\n> ***Cargo Pod.*** The Pegasus Drone can carry up to 4,000 kg in weight, and there is space for up to six people (or an equal volume of cargo) to fit snuggly inside. The cargo pod has the following features: a hardline neural interface to the drone's sense input and functions. The pilot's proficiency bonus, skills, mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the drone's whenever the pilot chooses. Anyone or thing inside the cargo pod takes all damage the Pegasus Drone takes, but it provides an extra 10 DR, which stacks with any DR a person or object inside may have.\n>\n> ***Hover.*** The Pegasus Drone can fly in place, holding position in the air.\n>\n> ### Actions\n> ***12.*** 7 mm Gatling Gun. Ranged Weapon Attack: +7 to hit, range 1/2 km, armor-piercing, auto, no recoil. Hit: 27 (4d10+5) piercing damage. Pegasus Drones are common choices for delivery services to carry large or heavy cargo from delivery blimps or distribution centers. There are also sometimes filled with smaller drones that can make smaller deliveries. While not strictly military vehicles, they are quite well armed to protect the large amount of valuables they transport."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Phantom MK I",
+      "description": "Small drone (CR 1/4) — AC 16 (armor plating), DR 2, HP 9 (2d6+2), Speed fly 18 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Phantom MK I\n> *Small drone*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 9 (2d6+2)\n> - **Speed** fly 18 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|16 (+3)|12 (+1)|10 (+0)|12 (+1)|6 (-2)|\n> ___\n> - **Skills** Investigation +4, Perception +5, Stealth +5\n> - **Senses** Darkvision 36 m., Passive Perception 15\n> - **Languages** Any three\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ### Actions\n> ***9mm Gun.*** Ranged Weapon Attack: +5 to hit, range 18/54 m., one target. Hit: 10 (2d6+3) piercing damage. The Phantom MK I is a flying anti-personnel drone that is used by military and law enforcement agencies to both monitor areas, and enforce the peace, or will of whomever owns the drone. Counterculture is filled with stories of criminals, rebels, or other undesirables who have been sniped by these robots."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Phantom MK II",
+      "description": "Small drone (CR 1) — AC 19 (armor plating), DR 4, HP 25 (4d6+8), Speed fly 21 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Phantom MK II\n> *Small drone*\n> ___\n> - **Armor Class** 19 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 25 (4d6+8)\n> - **Speed** fly 21 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|14 (+2)|12 (+1)|14 (+2)|6 (-2)|\n> ___\n> - **Skills** Investigation +4, Perception +6, Stealth +6\n> - **Senses** Darkvision 36 m., Passive Perception 15\n> - **Languages** Any three\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> 7.62mm Gun. Ranged Weapon Attack: +7 to hit, range 60/120 m., one target. Hit: 15 (2d10+4) piercing damage. The Phantom MK II functions like the MK I, only better, and with a larger gun!"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Professional Fighter",
+      "description": "Medium human (CR 5) — AC 18 (subdermal plates), DR 4, HP 142 (15d8+75), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "5",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Professional Fighter\n> *Medium human*\n> ___\n> - **Armor Class** 18 (subdermal plates)\n> - **Damage Reduction** 4\n> - **Hit Points** 142 (15d8+75)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |24 (+7)|16 (+3)|16 (+3)|10 (+0)|12 (+1)|15 (+2)|\n> ___\n> - **Skills** Athletics +10, Intimidation +6\n> - **Senses** Passive Perception 11 Resistances Bludgeoning\n> - **Languages** Any one language\n> - **Challenge** 5 (1,800 XP)\n> ___\n> ***Choke.*** If the professional fighter begins their turn having their target grappled, the target must succeed at a DC 18 Constitution saving throw, or they become unconscious. They regain consciousness 1 full round after the choke is released.\n>\n> ***Grappler.*** The professional fighter can initiate a grapple as a bonus action.\n>\n> ***Heavy Hands.*** Critical hits from unarmed strikes knock the target prone.\n>\n> ***Leg Kick (3/encounter).*** The target takes a 3-meter penalty to their Speed for one minute.\n>\n> ***Penetrating Strikes.*** The professional fighter's unarmed strikes are armor-piercing.\n>\n> ***Reinforced Skeleton.*** +2 damage to unarmed strikes (included in the attack).\n>\n> ### Actions\n> ***Multiattack.*** The professional fighter makes three melee attacks.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +12 to hit, reach 1.5 m., one target. Hit: 13 (1d8+9) armor piercing, bludgeoning damage. Professional fighters are elite martial artists, who battle each other for the entertainment of raucous crowds and glory, becoming celebrities in the process."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rando",
+      "description": "Medium human (CR 0) — AC 10, DR 0, HP 4 (1d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "0",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Rando\n> *Medium human*\n> ___\n> - **Armor Class** 10\n> - **Damage Reduction** 0\n> - **Hit Points** 4 (1d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Any one skill\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 0 (10 XP)\n> ___\n> ### Actions\n> ***Unarmed Strike.*** Melee Weapon Attack: +2 to hit, reach 1.5 m., one target. Hit: 1 bludgeoning damage. Just some rando on the street or in an office, be it a Marlin Rando, a Rando Calrissian, or any other civilian."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Reaper Mantis",
+      "description": "Medium animal (CR 3) — AC 17 (natural armor), DR 2, HP 52 (7d8+21), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Reaper Mantis\n> *Medium animal*\n> ___\n> - **Armor Class** 17 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 52 (7d8+21)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|16 (+3)|17 (+3)|5 (-3)|9 (-1)|3 (-4)|\n> ___\n> - **Senses** Blindsight 12m., Passive Perception 9\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Scary Kills.*** When the Reaper Mantis reduces a target to 0 hit points with a melee attack on its turn, everyone within 9 meters must make a DC 12 Charisma saving throw or become frightened until the end of their next turn.\n>\n> ***Raptorial Forelimbs.*** When the Reaper Mantis initiates a grapple, it can't make a bite attack as a bonus action.\n>\n> ### Actions\n> ***Multiattack.*** The Reaper Mantis makes 2 attacks.\n>\n> ***Claw.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 8 (1d8+4) bludgeoning damage and the target is grappled (escape DC 14).\n>\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 9 (1d10+4) piercing damage. The Reaper Mantis is a Hexie product, meant to function as security guards. They imprint on a particular trainer after birth and follow their orders to perfection."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Rex 4.0",
+      "description": "Medium drone (CR 1/2) — AC 16 (armor plating), DR 2, HP 22 (4d8+4), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Rex 4.0\n> *Medium drone*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|12 (+1)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Darkvision 36 m., Passive Perception 13\n> - **Languages** Any one\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Keen Hearing and Smell.*** Rex has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n>\n> ***Pack Tactics.*** Rex has advantage on an attack roll against a target if at least one of Rex's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 8 (2d4+3) piercing damage. The target must succeed on a DC 13 Strength saving throw or be knocked prone, and it becomes grappled by Rex.\n>\n> ***Rex 4.*** 0 is a robotic quadrupedal dog like drone, complete with pack programming and a vicious bite. They are sold as complements to police and military, and are experts at tracking down and tearing apart their targets."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rex 4.1",
+      "description": "Medium drone (CR 1) — AC 17 (armor plating), DR 4, HP 34 (5d8+12), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Rex 4.1\n> *Medium drone*\n> ___\n> - **Armor Class** 17 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 34 (5d8+12)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|14 (+2)|14 (+2)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Darkvision 36 m., Passive Perception 13\n> - **Languages** Any one\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Keen Hearing and Smell.*** Rex has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n>\n> ***Pack Tactics.*** Rex has advantage on an attack roll against a target if at least one of Rex's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 9 (2d4+4) piercing damage. The target must succeed on a DC 14 Strength saving throw or be knocked prone, and it becomes grappled by Rex.\n>\n> ***Rex 4.*** 1 functions exactly like Rex 4.0, only it is more advanced."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Samurai Initiate",
+      "description": "Medium human (CR 1) — AC 15 (Durile clothing), DR 2, HP 33 (6d8+6), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Samurai Initiate\n> *Medium human*\n> ___\n> - **Armor Class** 15 (Durile clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 33 (6d8+6)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|14 (+2)|12 (+1)|10 (+0)|14 (+2)|11 (+0)|\n> ___\n> - **Skills** Athletics +6, Insight +3, Perception +3\n> - **Senses** Passive Perception 13\n> - **Languages** Any two languages\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Iaijutsu.*** The samurai initiate can't be surprised while conscious, they gain a +5 bonus to initiative, and enemies don't gain advantage on attack rolls against them as a result of being unseen.\n>\n> ### Actions\n> ***Multiattack.*** The samurai initiate makes two attacks, one with each weapon.\n>\n> ***9mm Handgun.*** Ranged Weapon Attack: +4 to hit, range 12/36 m., one target. Hit: 9 (2d6+2) piercing damage.\n>\n> ***Nanosword, Short.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 7 (1d10+2) armor piercing, piercing or slashing damage. Samurai initiates are recent graduates of the Bushido academy: hot-blooded and ready to take on some contracts as well-trained rookies."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Samurai Legend",
+      "description": "Medium human (CR 13) — AC 24 (Atomos clothing), DR 6, HP 195 (20d8+105), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "13",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Samurai Legend\n> *Medium human*\n> ___\n> - **Armor Class** 24 (Atomos clothing)\n> - **Damage Reduction** 6\n> - **Hit Points** 195 (20d8+105)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|24 (+7)|16 (+3)|14 (+2)|20 (+5)|14 (+2)|\n> ___\n> - **Skills** Acrobatics +12, Athletics +10, Insight +10, Investigation +7, Perception +10, Stealth +12\n> - **Senses** Passive Perception 20, Spectrum and Penetration Vision 36 m\n> - **Languages** Any two languages\n> - **Challenge** 13 (10,000 XP)\n> ___\n> ***Counter Attack (1/turn).*** The samurai legend makes melee attack against anyone who makes a melee attack against them.\n>\n> ***Deadly Accuracy.*** The samurai legend can take a -5 penalty to the attack roll to gain a +10 on the damage roll.\n>\n> ***Execute.*** Any hit the samurai legend scores against a target that hasn't taken a turn in combat yet is a critical hit.\n>\n> ***Hyper Jumping.*** The samurai legend's jumping distances are multiplied by three, and they can fall 9 meters without taking any damage.\n>\n> ***Iaijutsu.*** The samurai legend can't be surprised while conscious, they gain a +5 bonus to initiative, and enemies don't gain advantage on attack rolls against them as a result of being unseen.\n>\n> ***Ittojutsu.*** Once per encounter, the samurai legend can inflict an extra 3d6 damage after they hit with a melee weapon.\n>\n> ***Sneak Attack (1/turn).*** The samurai legend deals an extra 21 (6d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the samurai legend that isn't incapacitated and the samurai legend doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The samurai legend makes four attacks.\n>\n> ***GI Python 12mm.*** Ranged Weapon Attack: +16 to hit, range 14/42 m., one target. Hit: 20 (2d12+7) armor piercing, piercing damage.\n>\n> ***Masamune Wakizashi.*** Melee Weapon Attack: +16 to hit (crit. on 18-20), reach 1.5 m., one target. Hit: 16 (2d8+7) armor piercing, slashing damage. Samurai legends are the top few dozen samurai on the planet, their names are at once feared and admired."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Security Guard",
+      "description": "Medium human (CR 1/8) — AC 13 (reinforced clothing), DR 0, HP 11 (2d8+2), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/8",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Security Guard\n> *Medium human*\n> ___\n> - **Armor Class** 13 (reinforced clothing)\n> - **Damage Reduction** 0\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|10 (+0)|12 (+1)|10 (+0)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/8 (25 XP)\n> ___\n> ### Actions\n> ***Baton.*** Melee Weapon Attack: +3 to hit, reach 1.5 m., one target. Hit: 4 (1d6+1) bludgeoning damage.\n>\n> ***9mm Handgun.*** Ranged Weapon Attack: +2 to hit, range 12/36 m., one target. Hit: 7 (2d6) piercing damage. The cheapest security and enforcement that life has to offer, security guards are privately employed, and can be found anywhere from markets, to warehouses."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sniper",
+      "description": "Medium human (CR 2) — AC 19 (Spyder Sylk clothing), DR 2, HP 45 (10d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Sniper\n> *Medium human*\n> ___\n> - **Armor Class** 19 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 45 (10d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|20 (+5)|11 (+0)|10 (+0)|14 (+2)|11 (+0)|\n> ___\n> - **Skills** Insight +4, Perception +4, Stealth +7\n> - **Senses** Passive Perception 13\n> - **Languages** Any one language\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Deadly Aim.*** If the sniper spends their turn to aim at a target, including movement, they are \"marked\". If the marked target disappears from the sniper's view, they are no longer marked. Keeping a target marked requires concentration. When the sniper makes an attack roll against a target that they have marked, the sniper has advantage on the attack roll and they can perform a special attack (listed below). Once the sniper has made an attack against a marked target, they are no longer marked (whether or not they hit with the attack).\n>\n> ### Actions\n> 7.62mm Sniper Rifle. Ranged Weapon Attack: +9 to hit, range 300/900 m., one target. Hit: 16 (2d10 + 5) armorpiercing, piercing damage.\n>\n> ***Centre Mass.*** Make a 7.62mm Sniper Rifle attack with a +10 bonus to the attack roll (requires marked target).\n>\n> ***Foot Shot.*** Make a 7.62mm Sniper Rifle attack: it does half damage, the target is knocked prone, and for the rest of the combat they move at half speed (requires marked target).\n>\n> ***Hand Shot.*** Make a 7.62mm Sniper Rifle attack: if it hits, the attack does half damage, but the target drops their weapon (or whatever else they are holding) and for the rest of the combat they have disadvantage on attack rolls with that hand (requires marked target).\n>\n> ***Head Shot.*** Make a 7.62mm Sniper Rifle attack: if it hits, the attack is automatically a critical hit and it inflicts an additional 10 damage (requires marked target). Snipers are expert marksmen, taking their time to line up their shot before pulling the trigger."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Spot",
+      "description": "Medium drone (CR 1/4) — AC 15 (armor plating), DR 2, HP 11 (2d8+2), Speed 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Spot\n> *Medium drone*\n> ___\n> - **Armor Class** 15 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |14 (+2)|14 (+2)|12 (+1)|8 (-1)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Perception +3\n> - **Senses** Darkvision 36 m., Passive Perception 13\n> - **Languages** Any one\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Keen Hearing and Smell.*** Spot has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n>\n> ***Pack Tactics.*** Spot has advantage on an attack roll against a target if at least one of Spot's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***Bite.*** Melee Weapon Attack: +4 to hit, reach 1.5 m., one target. Hit: 6 (1d8+2) piercing damage. The target must succeed on a DC 12 Strength saving throw or be knocked prone, and it becomes grappled by Spot. Spot is a robotic quadrupedal dog like drone, complete with pack programming and a vicious bite. They are sold as protection for private individuals, and are often enough to scare off intruders."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Spy",
+      "description": "Medium human (CR 2) — AC 17 (Spyder Sylk clothing), DR 2, HP 36 (8d8), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Spy\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 36 (8d8)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|17 (+3)|10 (+0)|14 (+2)|14 (+2)|16 (+3)|\n> ___\n> - **Skills** Computers + 4, Deception +7, Insight +4, Investigation +5, Perception +6, Sleight of Hand +5, Stealth +5\n> - **Senses** Passive Perception 16\n> - **Languages** Any two languages\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Cunning Action.*** On each of its turns, the spy can use a bonus action to take the Dash, Disengage, or Hide action.\n>\n> ***Sneak Attack (1/Turn).*** The spy deals an extra 7 (2d6) damage when it hits a target with a weapon attack that has advantage on the attack roll, or when the target is within 1.5 meters of an ally of the spy that isn't incapacitated and the spy doesn't have disadvantage on the attack roll.\n>\n> ### Actions\n> ***Multiattack.*** The spy makes two melee or ranged attacks.\n>\n> ***Nanoedge Kerambit.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 7 (1d8+3) armor piercing, slashing damage.\n>\n> ***Urban Ranger 10mm.*** Ranged Weapon Attack: +5 to hit, range 12/36 m., one target. Hit: 12 (2d8+3) piercing damage. Spies are employed by corporations, intelligence agencies, and other wealthy individuals to gain the upper hand in a world of cutthroat politics. They describe government agents, experts of corporate espionage, undercover officers, any anyone else whose trade is illicit information."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Stirge",
+      "description": "Tiny drone (CR 1/4) — AC 16 (armor plating), DR 2, HP 7 (2d4+2), Speed fly 12 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Stirge\n> *Tiny drone*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 7 (2d4+2)\n> - **Speed** fly 12 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |4 (-3)|18 (+4)|12 (+1)|8 (-1)|12 (+1)|6 (-2)|\n> ___\n> - **Skills** Investigation +3, Perception +5, Stealth +8\n> - **Senses** Darkvision 36 m., Passive Perception 15\n> - **Languages** Any one\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Hypodermic Injection.*** The syringe can be loaded with any poison, drug, or medicine. The Stirge can carry up to 5 doses, but must take an action to switch to a new poison or drug.\n>\n> ### Actions\n> ***Cyanide Injection, 1/reload.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: Target must make a DC 21 Constitution saving throw. The subject takes 8d6 poison damage and is poisoned for 1 hour on a failed save, or half as much damage and no poisoned effect on a successful save. Stirges are manifestations of a basic flying drone that have been modified for murder. They are tiny enough to fly through a window, and quiet enough to hover within injection-range, and administer a lethal dose of poison. They cause many people in dangerous jobs to lose sleep."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Goon",
+      "description": "Medium human (CR 1/4) — AC 14 (reinforced clothing), DR 2, HP 11 (2d8+2), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Street Goon\n> *Medium human*\n> ___\n> - **Armor Class** 14 (reinforced clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|14 (+2)|12 (+1)|10 (+0)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Pack Tactics.*** The street goon has advantage on an attack roll against a target if at least one of the street goon's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ### Actions\n> ***Bludgeon.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 6 (1d6+3) bludgeoning damage.\n>\n> ***9 mm Handgun.*** Ranged Weapon Attack: +4 to hit, range 12/36 m., one target. Hit: 9 (2d6+2) piercing damage. Street goons are a step up from the usual gangbangers, and are skilled in violence."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Street Racer",
+      "description": "Medium human (CR 1/2) — AC 15 (reinforced clothing), DR 0, HP 16 (3d8+3), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Street Racer\n> *Medium human*\n> ___\n> - **Armor Class** 15 (reinforced clothing)\n> - **Damage Reduction** 0\n> - **Hit Points** 16 (3d8+3)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|16 (+3)|12 (+1)|16 (+3)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Drive +7, Mechanics +7, Streetwise +5\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Hacking.*** The street racer is an 3rd-level hacker. Their hacking ability is Intelligence (hack save DC 13, +5 to hit with hack attacks).\n>\n> 1st level (6 slots): arc drone, armor plating, upgrade handling, upgrade speed, unlock, weapon mount\n>\n> ***Racer.*** The street racer gets a +3 to Move checks in chases and ram maneuvers do an additional 2 damage.\n>\n> ### Actions\n> ***9mm Handgun.*** Ranged Weapon Attack: +5 to hit, 12/36 m., one target. Hit: 10 (2d6+3) piercing damage. A street racer describes drag racers, car thieves, chopshop employees, and other gear-head mechanics."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Swarm of Burrow Worms",
+      "description": "Medium swarm of tiny animals (CR 2) — AC 14, HP 63 (14d8), Speed 9 m., burrow 3 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Swarm of Burrow Worms\n> *Medium swarm of tiny animals*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 63 (14d8)\n> - **Speed** 9 m., burrow 3 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |10 (+0)|18 (+4)|10 (+0)|2 (-4)|10 (+0)|3 (-4)|\n> ___\n> - **Condition Immunities** Charmed, Frightened, Grappled, Paralyzed, Prone, Restrained, Stunned\n> - **Damage Resistances** Bludgeoning, Piercing, Slashing\n> - **Damage Vulnerabilities** Any damage that affects more than a 1.5 meter square\n> - **Senses** Acute Olfaction, Darkvision, Passive Perception 10\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Keen Smell.*** The swarm has advantage on Wisdom (Perception) checks that rely on smell.\n>\n> ***Swarm.*** The swarm can occupy another character's space and vice versa, and the swarm can move through any opening large enough for a Tiny rat. The swarm can't regain hit points or gain temporary hit points. They heal by breeding and recover 5 hit points every long rest.\n>\n> ### Actions\n> ***Burrowing Bites.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 18 (4d8) piercing damage, or 13 (3d8) piercing damage if the swarm has half of its hit points or fewer. The target must make a DC 10 Constitution saving throw, failure meaning a worm has burrowed in the targets flesh. The target will take 1d4 irreducible damage at the start of each of their turns until the worm is removed. Removing a burrowed worm requires an action from an adjacent ally, and a successful DC 15 Intelligence (Life Science) check. The treat malady or detoxify hacks will also work. These monstrosities were designed by a mining corporation called Terravista. Their teeth are harder than diamonds and they are employed to carve out facilities underground. Unfortunately, they are also carnivorous and have a tendency to burrow into the flesh of anything alive around them. They've fallen out of industrial use in most countries due to some major workplace disasters involving hundreds of slain miners."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "SWAT Officer",
+      "description": "Medium human (CR 3) — AC 20 (ballistic plate suit), DR 4, HP 58 (9d8+18), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "3",
+        "legendary": false,
+        "stat_block_md": "___\n> ## SWAT Officer\n> *Medium human*\n> ___\n> - **Armor Class** 20 (ballistic plate suit)\n> - **Damage Reduction** 4\n> - **Hit Points** 58 (9d8+18)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |15 (+2)|16 (+3)|14 (+2)|12 (+1)|12 (+1)|12 (+1)|\n> ___\n> - **Saving Throws** Con +4, Wis +3\n> - **Skills** Athletics +4, Intimidation +3, Investigation +3, Perception +3, Stealth +5 (disadvantage)\n> - **Senses** Passive Perception 13\n> - **Languages** Any one language\n> - **Challenge** 3 (700 XP)\n> ___\n> ***Brave.*** The SWAT officer has advantage on saving throws against being frightened\n>\n> ### Actions\n> ***Multiattack.*** SWAT officers make two ranged attacks. 7.62mm Machine Gun. Ranged Weapon Attack: +9 to hit, range 180/540 m., one target. Hit: 16 (2d12+3) armor-piercing, piercing damage\n>\n> ***3-Shot Burst.*** Make up to three 7.62mm Assault Rifle attack rolls against the same target. This attack action ends when the SWAT officer misses with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** The SWAT officer can spray a 3-metercube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 16 (2d12+3) armor-piercing, piercing damage.\n>\n> ***Concussion Grenade.*** Ranged Attack: 15 m. Concussive force radiates outward in a 3-meter radius sphere centered on the point of detonation. Everyone within the blast must make a DC 15 Dex save, taking 4d6 bludgeoning damage and becoming stunned until the end of their next turn on a failed save, or half as much damage and no stun effect on a successful one. SWAT officers are the elite enforcement division within a police service."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Swoop",
+      "description": "Tiny drone (CR 0) — AC 13 (armor plating), DR 2, HP 2 (1d4), Speed fly 18 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "0",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Swoop\n> *Tiny drone*\n> ___\n> - **Armor Class** 13 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 2 (1d4)\n> - **Speed** fly 18 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |4 (-3)|16 (+3)|10 (+0)|6 (-2)|10 (+0)|6 (-2)|\n> ___\n> - **Senses** Darkvision 36 m., Passive Perception 10\n> - **Languages** Any one\n> - **Challenge** 0 (10 XP)\n> ___\n> ### Actions\n> ***None.*** Swoops are your basic flying drone, meant for fun, racing, or surveillance."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Tarantula MK I",
+      "description": "Small drone (CR 1/4) — AC 16 (armor plating), DR 2, HP 11 (2d8+2), Speed 9 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "1/4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Tarantula MK I\n> *Small drone*\n> ___\n> - **Armor Class** 16 (armor plating)\n> - **Damage Reduction** 2\n> - **Hit Points** 11 (2d8+2)\n> - **Speed** 9 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|16 (+3)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Athletics +3, Investigation +2, Perception +2\n> - **Senses** Darkvision 36 m., Passive Perception 12\n> - **Languages** Any one\n> - **Challenge** 1/4 (50 XP)\n> ___\n> ***Spider Climb.*** The Tarantula MK I can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n> 5.56mm Gun. Ranged Weapon Attack: +5 to hit, range 50/100 m., one target. Hit: 12 (2d8+3) piercing damage.\n>\n> ***Taser.*** Ranged Weapon Attack: +5 to hit, range 3/6 m., one target. Hit: 1 (1) piercing damage, and the target must make a DC 12 Constitution save, or is stunned until the end of their next turn. The Tarantula MK I is a basic eight-legged spider drone, requisitioned by the military for anti-personnel operations. The Tarantula MK I can also be used as autonomous guards for secure areas."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Tarantula MK II",
+      "description": "Medium drone (CR 2) — AC 18 (armor plating), DR 4, HP 32 (5d8+10), Speed 9 m., climb 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Tarantula MK II\n> *Medium drone*\n> ___\n> - **Armor Class** 18 (armor plating)\n> - **Damage Reduction** 4\n> - **Hit Points** 32 (5d8+10)\n> - **Speed** 9 m., climb 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|14 (+2)|10 (+0)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Athletics +5, Investigation +2, Perception +3\n> - **Senses** Darkvision 36 m., Passive Perception 13\n> - **Languages** Any two\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Insulated.*** Unlike most droids, the Tarantula MK II doesn't have vulnerability to electrical damage.\n>\n> ***Spider Climb.*** The Tarantula MK II can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.\n>\n> ### Actions\n> 9.5mm Gun. Ranged Weapon Attack: +7 to hit, range 75/150 m., one target. Hit: 16 (2d12+3) piercing damage.\n>\n> ***Megataser.*** Ranged Weapon Attack: +7 to hit, range 4/8 m., one target. Hit: 3 (3) electrical damage, and the target must make a DC 14 Constitution save, or is stunned until the end of their next turn. The Tarantula MK II is the MK I's larger cousin, packing a larger punch and is used for more dangerous operations.."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Transgenic Bruiser",
+      "description": "Medium human (transgenic) (CR 2) — AC 13 (reinforced clothing), DR 2, HP 85 (9d8+45), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Transgenic Bruiser\n> *Medium human (transgenic)*\n> ___\n> - **Armor Class** 13 (reinforced clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 85 (9d8+45)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |18 (+4)|12 (+1)|20 (+5)|9 (-1)|10 (+0)|11 (+0)|\n> ___\n> - **Skills** Intimidation +2\n> - **Damage Resistances** Bludgeoning\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 2 (450 XP)\n> ___\n> ***Grappler.*** The transgenic bruiser can initiate a grapple as a bonus action.\n>\n> ***Heavy Hands.*** Critical hits from unarmed strikes knock the target prone.\n>\n> ***Reckless.*** At the start of its turn, the transgenic bruiser can gain advantage on all melee weapon attack rolls during that turn, but attack rolls against it have advantage until the start of its next turn.\n>\n> ***Reinforced Skeleton.*** Resistance to bludgeoning damage, and +2 damage to unarmed strikes (included in the attack)\n>\n> ### Actions\n> ***Multiattack.*** The transgenic bruiser makes two melee attacks with unarmed strikes.\n>\n> ***Unarmed Strike.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1d4+6) bludgeoning damage. Transgenic Bruisers are either Titans, Canaries, or other physically enhanced genomes that relish in the violence their genome was designed for and take great pleasure in doling out punishment to anyone whose jib they just don't like. They could be bodyguards, bouncers, professional fighters, or barroom brawlers."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "UCWAR MK I",
+      "description": "Large droid (CR 15) — AC 26 (armor plating), DR 12, HP 204 (17d10+119), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "15",
+        "legendary": false,
+        "stat_block_md": "___\n> ## UCWAR MK I\n> *Large droid*\n> ___\n> - **Armor Class** 26 (armor plating)\n> - **Damage Reduction** 12\n> - **Hit Points** 204 (17d10+119)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |28 (+9)|20 (+5)|24 (+7)|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Saving Throws** Con +12, Wis +9\n> - **Skills** Athletics +14, Intimidation +9, Perception +9\n> - **Senses** Passive Perception 19, Spectrum Vision 36 m.\n> - **Languages** Any 12 languages\n> - **Challenge** 15 (13,000 XP)\n> ___\n> ***Cockpit.*** A pilot can enter the UCWAR MK I's torso, and it has the following properties: It is a completely autonomous environment, complete with its own 10-hour air supply, which can be refilled using atmospheric air. A hardline neural interface to the UCWAR MK I's sense input, and functions. The pilot's proficiency bonus, skills,mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the UCWAR. MK I's, whenever the pilot chooses. The pilot takes all damage UCWAR MK I takes, but it provides an extra 18 DR to the pilot, which stacks with the pilots DR. Intravenous nutrition for 1 week.\n>\n> ***Hyper Jumping.*** The UCWAR MK I's jumping distances are multiplied by 3, and they can fall 9 meters without taking any damage.\n>\n> ***Insulated.*** The UCWAR MK I doesn't have vulnerability to electrical damage.\n>\n> ***Large Frame.*** The UCWAR MK I has advantage on Strength ability checks.\n>\n> ***Mechanical Capacitor (1/encounter).*** As a free action, the UCWAR MK I 's melee attack's damage roll is increased by16 (3d10).\n>\n> ### Actions\n> ***Multiattack.*** The UCWAR MK I makes three attacks.\n>\n> ***12.*** 7mm Machine Gun. Ranged Weapon Attack: +14 to hit, range 1 km./2km., one target. Hit: 24 (3d12+5) armor piercing, piercing damage.\n>\n> ***3 Shot Burst.*** Make up to three 12.7 mm Machine Gun attack rolls against the same target. This attack action ends when you miss with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** Omega commandos can spray a 3-metercube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 3d12+5 armor piercing, piercing damage.\n>\n> ***Nanoblade.*** Melee Weapon Attack: +18 to hit, reach 3 m., one target. Hit: 20 (2d10+9) armor piercing, piercing or slashing damage.\n>\n> ***TOW (2/encounter).*** Ranged Weapon Attack: +14 to hit, range 1 km./2km., one target. Hit: 43 (7d10+5) armor piercing, piercing damage. Anything within a 3-meter radius sphere centered on the point of the attack (include the target of the TOW, whether it hits or not) must make a DC 15 Dexterity saving throw, taking 5d6 bludgeoning damage on a failed save, or half as much damage and no stun effect on a successful one. The UCWAR MK I, or Urban Combat Wearable Armored Robot, functions as a highly mobile and precise light tank. It is roughly humanoid in shape, though the ballistic armor makes it look more like a 12-foot angular giant wearing bulky sports equipment. The philosophy behind the design is that no matter how well trained a pilot or driver becomes in operating their vehicle, they can't possibly be better at doing it than piloting their own body. Every human starts training at operating a bipedal humanoid from the moment they can walk: themselves. The result of this shift in design philosophy led to a new breed of armored \"vehicles\". The line between vehicle and robot is clearly blurred with designs like this, even more so as the UCWAR MK I can operate autonomously with very sophisticated AI or it can be operated locally by a pilot encased within and directly connected to the sensor systems through their daemon. The UCWAR MK I is much more agile than any other heavy machine, able to evade attacks much more easily than other vehicles. It is meant to be deployed in urban areas and cannot cross great distances on its own."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "UCWAR MK II",
+      "description": "Huge droid (CR 17) — AC 27 (armor plating), DR 14, HP 243 (18d12+119), Speed 15 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Monster",
+        "cr": "17",
+        "legendary": false,
+        "stat_block_md": "___\n> ## UCWAR MK II\n> *Huge droid*\n> ___\n> - **Armor Class** 27 (armor plating)\n> - **Damage Reduction** 14\n> - **Hit Points** 243 (18d12+119)\n> - **Speed** 15 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |30 (+10)|20 (+5)|24 (+7)|18 (+4)|18 (+4)|18 (+4)|\n> ___\n> - **Saving Throws** Con +12, Wis +9\n> - **Skills** Athletics +16, Intimidation +10, Perception +10\n> - **Senses** Passive Perception 20, Spectrum Vision 36 m.\n> - **Languages** Any 12 languages\n> - **Challenge** 17 (18,000 XP)\n> ___\n> ***Cockpit.*** A pilot can enter the UCWAR MK I's torso, and it has the following properties: It is a completely autonomous environment, complete with its own 10-hour air supply, which can be refilled using atmospheric air. A hardline neural interface to the UCWAR MK II's sense input, and functions. The pilot's proficiency bonus, skills,mental abilities (Int/ Wis/Cha), feats, saves, and class abilities can all be used instead of the UCWAR. MK II's, whenever the pilot chooses. The pilot takes all damage UCWAR MK II takes, but it provides an extra 18 DR to the pilot, which stacks with the pilots DR. Intravenous nutrition for 1 week.\n>\n> ***Hyper Jumping.*** The UCWAR MK II's jumping distances are multiplied by 3, and they can fall 9 meters without taking any damage.\n>\n> ***Insulated.*** The UCWAR MK II doesn't have vulnerability to electrical damage.\n>\n> ***Large Frame.*** The UCWAR MK II has advantage on Strength ability checks.\n>\n> ***Mechanical Capacitor (1/encounter).*** As a free action, the UCWAR MK I 's melee attack's damage roll is increased by16 (3d10).\n>\n> ### Actions\n> ***Multiattack.*** The UCWAR MK I makes three attacks.\n>\n> ***14.*** 5mm Gatling Gun. Ranged Weapon Attack: +15 to hit, range 1 km./2km., one target. Hit: 27 (4d10+5) armor piercing, piercing damage.\n>\n> ***3 Shot Burst.*** Make up to three 14.5 mm Gatling Gun attack rolls against the same target. This attack action ends when you miss with one of the attack rolls, forgoing the rest of the attack rolls. Each attack roll after the first takes a -4 penalty.\n>\n> ***Wide Burst.*** UCWAR MK II can spray a 3-meter-cube area up to 180 meters away. Each target in the area must succeed on a DC 15 Dexterity saving throw or take 4d10+5 armor piercing, piercing damage.\n>\n> ***Nanoblade.*** Melee Weapon Attack: +20 to hit, reach 3 m., one target. Hit: 23 (2d12+10) armor piercing, piercing or slashing damage.\n>\n> ***Laser Cannon.*** Ranged Weapon Attack: +14 to hit, range 1 km./2km., one target. Hit: 43 (7d10+5) armor piercing, heat damage. Standing at over 16 feet, the UCWAR MK II is the MK I's bigger and badder cousin. It can access less confined urban areas, but packs more punch."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Vampire Thug",
+      "description": "Medium human (CR 1) — AC 15 (natural armor), DR 2, HP 39 (6d8+12), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Vampire Thug\n> *Medium human*\n> ___\n> - **Armor Class** 15 (natural armor)\n> - **Damage Reduction** 2\n> - **Hit Points** 39 (6d8+12)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |16 (+3)|16 (+3)|14 (+2)|10 (+0)|10 (+0)|14 (+2)|\n> ___\n> - **Skills** Intimidation +4, Perception +4\n> - **Senses** Darkvision, Passive Perception 14\n> - **Languages** Any one language\n> - **Challenge** 1 (200 XP)\n> ___\n> ***Pack Tactics.*** The vampire thug has advantage on an attack roll against a target if at least one of the vampire thug's allies is within 1.5 meters of the target and the ally isn't incapacitated.\n>\n> ***Regenerative Hemovore.*** If the vampire thug spends an action to consume blood, they regain 7 (2d6) hit points.\n>\n> ***Sunlight Sensitivity.*** The vampire thug has disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when in direct sunlight. Additionally, for every minute in the sun with exposed skin, the vampire thug takes 1 heat damage and must succeed on a DC 12 Constitution save or acquire a level of exhaustion.\n>\n> ### Actions\n> ***Multiattack.*** The vampire thug makes two melee attacks or one ranged attack.\n>\n> ***Claws.*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 7 (1d8+3) armor piercing, piercing or slashing damage.\n>\n> ***Bite (only on grappled target).*** Melee Weapon Attack: +6 to hit, reach 1.5 m., one target. Hit: 5 (1d4 + 3) armor-piercing, piercing damage, the target acquires a level of exhaustion, and the vampire thug recovers 7 (2d6) hit points.\n>\n> ***11mm Handgun.*** Ranged Weapon Attack: +6 to hit, range 14/42 m., one target. Hit: 12 (2d8+3) piercing damage. Vampire Thugs are ruthless enforcers skilled at intimidation and violence. They work for money, have few scruples, and a voracious appetite for blood. They typically work for Maxim Lazovsky and Miroslav of the Bratva, or Markus of the Night Breed."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Veteran Cop",
+      "description": "Medium human (CR 1) — AC 17 (Spyder Sylk clothing), DR 2, HP 38 (7d8+7), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Veteran Cop\n> *Medium human*\n> ___\n> - **Armor Class** 17 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 38 (7d8+7)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |13 (+1)|16 (+3)|13 (+1)|13 (+1)|12 (+1)|12 (+1)|\n> ___\n> - **Skills** Insight +3, Investigation +3, Intimidation +3, Perception +3\n> - **Senses** Passive Perception 13\n> - **Languages** Any one language\n> - **Challenge** 1 (200 XP)\n> ___\n> ### Actions\n> ***ZQ Monkey King Handgun.*** Ranged Weapon Attack: +7 to hit, range 14/42 m., one target. Hit: 13 (3d6+3) piercing damage. Veteran cops not only include experienced and grizzled law enforcement officers, but also soldiers retired from service and mercenaries who never served anyone but themselves."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Wheel Man",
+      "description": "Medium human (CR 4) — AC 19 (Spyder Sylk clothing), DR 2, HP 52 (8d8+16), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "4",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Wheel Man\n> *Medium human*\n> ___\n> - **Armor Class** 19 (Spyder Sylk clothing)\n> - **Damage Reduction** 2\n> - **Hit Points** 52 (8d8+16)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|20 (+5)|14 (+2)|18 (+4)|12 (+1)|10 (+0)|\n> ___\n> - **Skills** Computers +8, Drive +13, Mechanics +8\n> - **Senses** Passive Perception 11\n> - **Languages** Any one language\n> - **Challenge** 4 (1,100 XP)\n> ___\n> ***Hacking.*** The wheel man is an 8th-level hacker. Its hacking ability is Intelligence (hack save DC 14, +6 to hit with hack attacks). The wheel man knows the following hacks:\n>\n> 1st level (7 slots): anonymity, arc drone, armor plating, upgrade handling, upgrade speed, unlock, weapon mount\n>\n> 2nd level (4 slots): disable vehicle, foam wall, getaway car, runover\n>\n> ***Racer.*** The Wheel man gets a +3 to Move checks in chases, and ram maneuvers do an additional 2 damage.\n>\n> ### Actions\n> ***Multiattack.*** The wheel man makes two ranged attacks.\n>\n> ***ZQ Monkey King 11mm Handgun.*** Ranged Weapon Attack: +7 to hit, range 12/36 m., one target. Hit: 15 (3d6+5) armor piercing, piercing damage A wheel man is a staple member of many (often shady) crews, being consummate getaway drivers or drag racers."
+      },
+      "reference": "GeneFunk 2090: Shadows of Korea (OGL 1.0a)"
+    },
+    {
+      "name": "Wrath Tweaker",
+      "description": "Medium human (CR 1/2) — AC 11, DR 0, HP 22 (4d8+4), Speed 9 m..",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "NPC",
+        "cr": "1/2",
+        "legendary": false,
+        "stat_block_md": "___\n> ## Wrath Tweaker\n> *Medium human*\n> ___\n> - **Armor Class** 11\n> - **Damage Reduction** 0\n> - **Hit Points** 22 (4d8+4)\n> - **Speed** 9 m.\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |17 (+3)|12 (+1)|12 (+1)|10 (+0)|10 (+0)|10 (+0)|\n> ___\n> - **Skills** Intimidation +2\n> - **Senses** Passive Perception 10\n> - **Languages** Any one language\n> - **Challenge** 1/2 (100 XP)\n> ___\n> ***Aggressive.*** As a bonus action, the wrath tweaker can move up to its speed toward an enemy that it can see.\n>\n> ***Brute.*** A melee weapon deals one extra die of its damage when the wrath tweaker hits with it (included in the attack).\n>\n> ### Actions\n> ***Multiattack.*** The wrath tweaker makes two melee attacks\n>\n> ***Machete.*** Melee Weapon Attack: +5 to hit, reach 1.5 m., one target. Hit: 10 (2d6+3) slashing damage. Wrath tweakers are poor unfortunate souls have become junkies to wrath, an addictive stimulant. All they care about is the next fix, and if that means a machete in your head, so be it."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

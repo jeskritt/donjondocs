@@ -1,0 +1,30 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Legendary NPC (GeneFunk)",
+      "reference": "GeneFunk 2090 CRB (Templates)",
+      "description": "GeneFunk 2090 Template (CRB p. 277): Maximizes Hit Dice HP, +3 CR, 3 Legendary Actions, Legendary Save (1/Day), and Max-Damage Legendary Attack (Recharge 4–6).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Turns any standard GeneFunk 2090 NPC into a Legendary boss (CRB p. 277).\n\n**Max Hit Dice.** All hit dice are maximized instead of averaged (e.g., 10d8 + 20 becomes 80 + 20 = 100 HP).\n\n**Increased Challenge.** Challenge Rating increases by +3 steps.\n\n**Legendary Actions (3/Round).** Gains 3 legendary actions usable at the end of another creature's turn (e.g., making an attack or taking a special action). Regains spent uses at the start of its turn.\n\n**Legendary Saving Throw (1/Day).** Once per day, automatically succeeds on a failed saving throw.\n\n**Legendary Attack (Recharge 4–6).** Deals maximum damage on its damage roll.",
+        "template_meta": {
+          "category": "GeneFunk Template",
+          "body_md": "Turns any standard GeneFunk 2090 NPC into a Legendary boss (CRB p. 277).\n\n**Max Hit Dice.** All hit dice are maximized instead of averaged (e.g., 10d8 + 20 becomes 80 + 20 = 100 HP).\n\n**Increased Challenge.** Challenge Rating increases by +3 steps.\n\n**Legendary Actions (3/Round).** Gains 3 legendary actions usable at the end of another creature's turn (e.g., making an attack or taking a special action). Regains spent uses at the start of its turn.\n\n**Legendary Saving Throw (1/Day).** Once per day, automatically succeeds on a failed saving throw.\n\n**Legendary Attack (Recharge 4–6).** Deals maximum damage on its damage roll.",
+          "ac_delta": 0,
+          "cr_delta": 3,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "max_hit_dice": true,
+          "vulnerabilities": "",
+          "resistances": "",
+          "immunities": "",
+          "condition_immunities": "",
+          "prefix_name": "Legendary"
+        }
+      }
+    }
+  ]
+}

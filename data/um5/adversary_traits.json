@@ -1,0 +1,2457 @@
+{
+  "style": "Ultramodern 5e",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Autoloader (TL2)",
+      "description": "Additional Equipment: The adversary is considered to have a free hand for the purposes of loading ammunition.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary is considered to have a free hand for the purposes of loading ammunition.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary is considered to have a free hand for the purposes of loading ammunition.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Energy Shield (TL5, CR+1)",
+      "description": "Additional Equipment: The adversary possesses a shimmering barrier granting the adversary immunity to all damage for six attacks. After the sixth attack, every additional attack possesses a cumulative 2",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary possesses a shimmering barrier granting the adversary immunity to all damage for six attacks. After the sixth attack, every additional attack possesses a cumulative 20% chance of breaking the shield. Once the shield falls, it cannot be reactivated for five minutes.\n\n| 20 |\n| 8th Attack | 1d100cs>40 |\n| 9th Attack | 1d100cs>60 |\n| 10th Attack | 1d100cs>80 |\n| 11th Attack | Shield Offline for 5min. |\n| | |",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary possesses a shimmering barrier granting the adversary immunity to all damage for six attacks. After the sixth attack, every additional attack possesses a cumulative 20% chance of breaking the shield. Once the shield falls, it cannot be reactivated for five minutes.\n\n| 20 |\n| 8th Attack | 1d100cs>40 |\n| 9th Attack | 1d100cs>60 |\n| 10th Attack | 1d100cs>80 |\n| 11th Attack | Shield Offline for 5min. |\n| | |",
+          "ac_delta": 0,
+          "cr_delta": 1,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Gas Mask (TL1)",
+      "description": "Additional Equipment: The adversary is immune to all inhaled poisons.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary is immune to all inhaled poisons.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary is immune to all inhaled poisons.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Grappling Hook (TL0)",
+      "description": "Additional Equipment: With an action, the adversary connects a cable with a surface up to 30 feet away. Using movement on their turn, they can retract the cable, allowing them to traverse vertical surfa",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "With an action, the adversary connects a cable with a surface up to 30 feet away. Using movement on their turn, they can retract the cable, allowing them to traverse vertical surfaces.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "With an action, the adversary connects a cable with a surface up to 30 feet away. Using movement on their turn, they can retract the cable, allowing them to traverse vertical surfaces.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Holo-Projector (TL4)",
+      "description": "Additional Equipment: The adversary uses an action to project an image over their body. This can either make them look like someone else (granting advantage with all Deception checks) or be invisible al",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary uses an action to project an image over their body. This can either make them look like someone else (granting advantage with all Deception checks) or be invisible altogether until they suffer damage or make any form of attack. Once down, it cannot reactivate for five minutes.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary uses an action to project an image over their body. This can either make them look like someone else (granting advantage with all Deception checks) or be invisible altogether until they suffer damage or make any form of attack. Once down, it cannot reactivate for five minutes.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Hover Pack (TL4)",
+      "description": "Additional Equipment: The antigravity pack the adversary uses allows a permanent fly speed of 10 feet, though the adversary cannot float higher than 10 feet off the ground.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The antigravity pack the adversary uses allows a permanent fly speed of 10 feet, though the adversary cannot float higher than 10 feet off the ground.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The antigravity pack the adversary uses allows a permanent fly speed of 10 feet, though the adversary cannot float higher than 10 feet off the ground.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Jet Pack (TL4)",
+      "description": "Additional Equipment: The adversary gains a fly speed of 60 feet with a total flying time of ten minutes.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary gains a fly speed of 60 feet with a total flying time of ten minutes.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary gains a fly speed of 60 feet with a total flying time of ten minutes.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Jumping Boots (TL3)",
+      "description": "Additional Equipment: The adversary can jump three times the normal distance, though they can’t jump farther than their remaining movement would allow.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can jump three times the normal distance, though they can’t jump farther than their remaining movement would allow.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary can jump three times the normal distance, though they can’t jump farther than their remaining movement would allow.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Language Translator (TL3)",
+      "description": "Additional Equipment: This permits the adversary to communicate with any creature that has a language.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This permits the adversary to communicate with any creature that has a language.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "This permits the adversary to communicate with any creature that has a language.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Light Projector (TL1)",
+      "description": "Additional Equipment: Modern torches do not employ fragile bulbs but instead use electronically regulated light- emitting diodes that make the end product more efficient, brighter, and more durable for ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Modern torches do not employ fragile bulbs but instead use electronically regulated light- emitting diodes that make the end product more efficient, brighter, and more durable for the wilderness adventurer. It employs a miniature electrical generator and capacitor. By either shaking the light or winding a crank, the capacitor charges, allowing the unit to power its LED transmitter. The light illuminates a 60-foot cone from the user. It lasts 10 minutes before fading out and requiring a recharge (one minute).",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "Modern torches do not employ fragile bulbs but instead use electronically regulated light- emitting diodes that make the end product more efficient, brighter, and more durable for the wilderness adventurer. It employs a miniature electrical generator and capacitor. By either shaking the light or winding a crank, the capacitor charges, allowing the unit to power its LED transmitter. The light illuminates a 60-foot cone from the user. It lasts 10 minutes before fading out and requiring a recharge (one minute).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Magnetic Boots (TL3)",
+      "description": "Additional Equipment: If within freefall or a zero-gravity environment, the adversary can walk on metallic surfaces, including walls and ceilings.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "If within freefall or a zero-gravity environment, the adversary can walk on metallic surfaces, including walls and ceilings.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "If within freefall or a zero-gravity environment, the adversary can walk on metallic surfaces, including walls and ceilings.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Med-Pack (TL3)",
+      "description": "Additional Equipment: The adversary can use an action to heal themselves or an ally for 2d8+8 hit points. This is a one-use device.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can use an action to heal themselves or an ally for 2d8+8 hit points. This is a one-use device.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary can use an action to heal themselves or an ally for 2d8+8 hit points. This is a one-use device.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Night Vision Goggles (TL2)",
+      "description": "Additional Equipment: The adversary gains Darkvision to 60 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary gains Darkvision to 60 feet.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary gains Darkvision to 60 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Personal Glider (TL1)",
+      "description": "Additional Equipment: As an action, the adversary deploys wings that grant flight via a glide ratio of 2:1 (descend 1 foot for every 2 feet of horizontal movement).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "As an action, the adversary deploys wings that grant flight via a glide ratio of 2:1 (descend 1 foot for every 2 feet of horizontal movement).",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "As an action, the adversary deploys wings that grant flight via a glide ratio of 2:1 (descend 1 foot for every 2 feet of horizontal movement).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Radio Communicator (TL2)",
+      "description": "Additional Equipment: The adversary can communicate with any ally within five miles for free on their turn.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can communicate with any ally within five miles for free on their turn.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary can communicate with any ally within five miles for free on their turn.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Shock Absorber Belt (TL4)",
+      "description": "Additional Equipment: This device allows the adversary to ignore the first 30 feet of fall damage.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This device allows the adversary to ignore the first 30 feet of fall damage.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "This device allows the adversary to ignore the first 30 feet of fall damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Speed Loader (TL0)",
+      "description": "Additional Equipment: As much talent as technology, the adversary can load one round of ammunition into a breech or loading weapon for free at the beginning of their turn.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "As much talent as technology, the adversary can load one round of ammunition into a breech or loading weapon for free at the beginning of their turn.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "As much talent as technology, the adversary can load one round of ammunition into a breech or loading weapon for free at the beginning of their turn.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Targeting Visor (TL3)",
+      "description": "Additional Equipment: The adversary gains a +1 bonus to attack rolls with ranged weapons and advantage on Perception checks.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary gains a +1 bonus to attack rolls with ranged weapons and advantage on Perception checks.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary gains a +1 bonus to attack rolls with ranged weapons and advantage on Perception checks.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Teleporter (TL5)",
+      "description": "Additional Equipment: As a bonus action, the adversary can switch their subsequent movement on that same turn into teleportation, appearing in an empty location they can see within range.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "As a bonus action, the adversary can switch their subsequent movement on that same turn into teleportation, appearing in an empty location they can see within range.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "As a bonus action, the adversary can switch their subsequent movement on that same turn into teleportation, appearing in an empty location they can see within range.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Thermal Cutter (TL2)",
+      "description": "Additional Equipment: As an action, the adversary can cut through metal or stone, enabling bypassing door locks or creating new pathways (1-inch-thick material per minute).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "As an action, the adversary can cut through metal or stone, enabling bypassing door locks or creating new pathways (1-inch-thick material per minute).",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "As an action, the adversary can cut through metal or stone, enabling bypassing door locks or creating new pathways (1-inch-thick material per minute).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Tracker Beacon (TL2)",
+      "description": "Additional Equipment: As an action, the adversary can touch a target, placing a marker that allows the adversary to locate them anywhere within 1 mile. A DC15 Perception check is required to locate and ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "As an action, the adversary can touch a target, placing a marker that allows the adversary to locate them anywhere within 1 mile. A DC15 Perception check is required to locate and remove the tracker.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "As an action, the adversary can touch a target, placing a marker that allows the adversary to locate them anywhere within 1 mile. A DC15 Perception check is required to locate and remove the tracker.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Vacuum Suit (TL2 / TL4)",
+      "description": "Additional Equipment: The adversary’s armor is actually a spacesuit that provides breathable air. Hitting the adversary with a natural 20, inflicting piercing damage punctures the suit and reduces the b",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary’s armor is actually a spacesuit that provides breathable air. Hitting the adversary with a natural 20, inflicting piercing damage punctures the suit and reduces the breathable air to only until the end of the adversary’s next turn.\n\nIf TL4, the suit automatically seals itself against such attacks.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "The adversary’s armor is actually a spacesuit that provides breathable air. Hitting the adversary with a natural 20, inflicting piercing damage punctures the suit and reduces the breathable air to only until the end of the adversary’s next turn.\n\nIf TL4, the suit automatically seals itself against such attacks.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Wall Clingers (TL2)",
+      "description": "Additional Equipment: If the adversary has two free hands, they gain a climb speed equal to half their normal speed.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "If the adversary has two free hands, they gain a climb speed equal to half their normal speed.",
+        "um5_trait": {
+          "category": "Additional Equipment",
+          "body_md": "If the adversary has two free hands, they gain a climb speed equal to half their normal speed.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Alien: Khitin",
+      "description": "Adversary Trait: A khitin increases its ground speed to 40 feet, has darkvision out to 60 feet, possesses a climb speed of 25 feet, and gains a +1 bonus to AC from its chitinous exoskeleton.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A khitin increases its ground speed to 40 feet, has darkvision out to 60 feet, possesses a climb speed of 25 feet, and gains a +1 bonus to AC from its chitinous exoskeleton.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "A khitin increases its ground speed to 40 feet, has darkvision out to 60 feet, possesses a climb speed of 25 feet, and gains a +1 bonus to AC from its chitinous exoskeleton.",
+          "ac_delta": 1,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 REDUX 1.2 (Traits)"
+    },
+    {
+      "name": "Alien: Konoe",
+      "description": "Adversary Trait: A konoe possesses darkvision to 60 feet. It automatically knows the location of all creatures not underground within 30 feet and possesses all-around vision. A konoe is vulnerable ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A konoe possesses darkvision to 60 feet. It automatically knows the location of all creatures not underground within 30 feet and possesses all-around vision. A konoe is vulnerable to basic compounds, suffering ongoing damage each round in contact with high-pH substances until cleaned (saltwater 1, baking soda 3, bleach 5, sodium hydroxide 7). Whenever a konoe makes a melee attack, no matter the number of attacks it makes, it can make one additional melee attack as part of the same action.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "A konoe possesses darkvision to 60 feet. It automatically knows the location of all creatures not underground within 30 feet and possesses all-around vision. A konoe is vulnerable to basic compounds, suffering ongoing damage each round in contact with high-pH substances until cleaned (saltwater 1, baking soda 3, bleach 5, sodium hydroxide 7). Whenever a konoe makes a melee attack, no matter the number of attacks it makes, it can make one additional melee attack as part of the same action.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 REDUX 1.2 (Traits)"
+    },
+    {
+      "name": "Animate: Brainless",
+      "description": "Adversary Trait: Animates can be robots or magical constructs. Unlike other robots, animates lack any form of intelligence and cannot make decisions—they only follow their programming.\n\n**Brainless",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Animates can be robots or magical constructs. Unlike other robots, animates lack any form of intelligence and cannot make decisions—they only follow their programming.\n\n**Brainless**. An animate is immune to being charmed, frightened, paralyzed, or poisoned, and it cannot suffer exhaustion. It can only be blinded or deafened from a computer- or electronic-based ability. It is also immune to poison and psychic damage. Reduce the Int, Wis, and Cha of this creature to 1 (-5).",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Animates can be robots or magical constructs. Unlike other robots, animates lack any form of intelligence and cannot make decisions—they only follow their programming.\n\n**Brainless**. An animate is immune to being charmed, frightened, paralyzed, or poisoned, and it cannot suffer exhaustion. It can only be blinded or deafened from a computer- or electronic-based ability. It is also immune to poison and psychic damage. Reduce the Int, Wis, and Cha of this creature to 1 (-5).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": "poison and psychic"
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Berserker",
+      "description": "Adversary Trait: These adversaries become more dangerous as they or their allies take damage, driven by a primal hunger for combat.\n\nSelect TWO of the following benefits.\n\n**Frenzied Strikes**. The",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "These adversaries become more dangerous as they or their allies take damage, driven by a primal hunger for combat.\n\nSelect TWO of the following benefits.\n\n**Frenzied Strikes**. The adversary deals an additional 2 damage with melee attacks for every 10 HP it is missing (to max bonus equal to its number of hit dice.\n\n**Pack Fury**. When an ally within 10 feet is reduced to 0 HP, the beserker gains advantage on all attack rolls until the end of its next turn.\n\n**Berserker Charge**. The adversary can Dash as a bonus action if it is moving toward an enemy.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "These adversaries become more dangerous as they or their allies take damage, driven by a primal hunger for combat.\n\nSelect TWO of the following benefits.\n\n**Frenzied Strikes**. The adversary deals an additional 2 damage with melee attacks for every 10 HP it is missing (to max bonus equal to its number of hit dice.\n\n**Pack Fury**. When an ally within 10 feet is reduced to 0 HP, the beserker gains advantage on all attack rolls until the end of its next turn.\n\n**Berserker Charge**. The adversary can Dash as a bonus action if it is moving toward an enemy.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Bioengineered",
+      "description": "Adversary Trait: Bioengineered adversaries are the result of genetic tampering or experimental enhancement. They are stronger, faster, and more resilient than their natural counterparts, often bear",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Bioengineered adversaries are the result of genetic tampering or experimental enhancement. They are stronger, faster, and more resilient than their natural counterparts, often bearing physical mutations that set them apart. Select TWO of the following benefits.\n\n**Increased Speed**. The creature’s walking speed increases by 10 feet.\n\n**Toughened Hide**. The creature gains a +2 bonus to AC.\n\n**Regeneration**. The creature regains hit points at the start of its turn equal to the number of its Hit Dice unless it is reduced to 0 hit points.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Bioengineered adversaries are the result of genetic tampering or experimental enhancement. They are stronger, faster, and more resilient than their natural counterparts, often bearing physical mutations that set them apart. Select TWO of the following benefits.\n\n**Increased Speed**. The creature’s walking speed increases by 10 feet.\n\n**Toughened Hide**. The creature gains a +2 bonus to AC.\n\n**Regeneration**. The creature regains hit points at the start of its turn equal to the number of its Hit Dice unless it is reduced to 0 hit points.",
+          "ac_delta": 2,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Bird of Prey",
+      "description": "Adversary Trait: Some creatures are born for the skies, constantly in flight as they stalk their prey.\n\n**Natural Flight**. The bird has a flying speed equal to twice its walking speed and cannot b",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Some creatures are born for the skies, constantly in flight as they stalk their prey.\n\n**Natural Flight**. The bird has a flying speed equal to twice its walking speed and cannot be knocked prone while airborne.\n\n**Aerial Agility**. The creature has advantage on Dexterity saving throws while flying.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Some creatures are born for the skies, constantly in flight as they stalk their prey.\n\n**Natural Flight**. The bird has a flying speed equal to twice its walking speed and cannot be knocked prone while airborne.\n\n**Aerial Agility**. The creature has advantage on Dexterity saving throws while flying.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Chronomancer",
+      "description": "Adversary Trait: Chronomancer adversaries manipulate time, disorienting enemies and altering the flow of battle.\n\n**Haste Surge**. The chronomancer can take an additional attack action on its turn,",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Chronomancer adversaries manipulate time, disorienting enemies and altering the flow of battle.\n\n**Haste Surge**. The chronomancer can take an additional attack action on its turn, but no actions on its turn can be a multiattack.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Chronomancer adversaries manipulate time, disorienting enemies and altering the flow of battle.\n\n**Haste Surge**. The chronomancer can take an additional attack action on its turn, but no actions on its turn can be a multiattack.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Demon",
+      "description": "Adversary Trait: Despite assumptions, demons are not automatically evil. A demon resides in an alternate dimension similar to an exalted, except a demon generally won’t need to answer to a higher b",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Despite assumptions, demons are not automatically evil. A demon resides in an alternate dimension similar to an exalted, except a demon generally won’t need to answer to a higher being and generally enjoys more independence.\n\nDemons come in all shapes and sizes, including being virtually indistinguishable to humans.\n\nIts alignment need not change.\n\n**Hellion**. A demon has damage resistance to cold, lightning, poison, as well as bludgeoning, piercing, and slashing from nonmagical attacks It is immune to nonmagical fire damage. A demon also has advantage with saving throws against spells and other spell effects.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Despite assumptions, demons are not automatically evil. A demon resides in an alternate dimension similar to an exalted, except a demon generally won’t need to answer to a higher being and generally enjoys more independence.\n\nDemons come in all shapes and sizes, including being virtually indistinguishable to humans.\n\nIts alignment need not change.\n\n**Hellion**. A demon has damage resistance to cold, lightning, poison, as well as bludgeoning, piercing, and slashing from nonmagical attacks It is immune to nonmagical fire damage. A demon also has advantage with saving throws against spells and other spell effects.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "cold",
+          "immunities": "nonmagical fire"
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Drone",
+      "description": "Adversary Trait: Drones are usually robots or otherwise mindless automatons built or gathered in massive numbers, designed to overwhelm opponents in enormity rather than capabilities. Certain losse",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Drones are usually robots or otherwise mindless automatons built or gathered in massive numbers, designed to overwhelm opponents in enormity rather than capabilities. Certain losses in combat are expected.\n\n**More Than Expected**. A drone has disadvantage on Strength, Dexterity, and Constitution saving throws. When fielding creatures with the minion property, increase the number of minions to 4 instead of 3 for each group of minions.\n\n**Resistances**. A drone gains damage resistances lightning, poison. A drone gains condition immunities charmed, exhaustion, frightened, paralyzed, petrified, and poisoned",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Drones are usually robots or otherwise mindless automatons built or gathered in massive numbers, designed to overwhelm opponents in enormity rather than capabilities. Certain losses in combat are expected.\n\n**More Than Expected**. A drone has disadvantage on Strength, Dexterity, and Constitution saving throws. When fielding creatures with the minion property, increase the number of minions to 4 instead of 3 for each group of minions.\n\n**Resistances**. A drone gains damage resistances lightning, poison. A drone gains condition immunities charmed, exhaustion, frightened, paralyzed, petrified, and poisoned",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Exalted",
+      "description": "Adversary Trait: To be exalted equates to being blessed by some higher power or inhabiting a higher plan of existence. This creature may be deified itself or a foot soldier from another world norma",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "To be exalted equates to being blessed by some higher power or inhabiting a higher plan of existence. This creature may be deified itself or a foot soldier from another world normal people would ascribe as heaven.\n\n**Angelic**. An exalted has damage resistance to radiant as well as bludgeoning, piercing, and slashing from nonmagical attacks Exalted also weigh half as much and possess wings granting a fly speed equal to its ground speed. Exalted weapons count as magical.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "To be exalted equates to being blessed by some higher power or inhabiting a higher plan of existence. This creature may be deified itself or a foot soldier from another world normal people would ascribe as heaven.\n\n**Angelic**. An exalted has damage resistance to radiant as well as bludgeoning, piercing, and slashing from nonmagical attacks Exalted also weigh half as much and possess wings granting a fly speed equal to its ground speed. Exalted weapons count as magical.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "radiant",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Exterminator",
+      "description": "Adversary Trait: A Terminator is an unstoppable killing machine designed to destroy its target with mechanical efficiency.\n\n**Unstoppable Advance**. The exterminator is immune to being frightened, ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A Terminator is an unstoppable killing machine designed to destroy its target with mechanical efficiency.\n\n**Unstoppable Advance**. The exterminator is immune to being frightened, grappled, or restrained, and difficult terrain does not impede its movement.\n\n**Hunter’s Focus**. The exterminator uses an action to mark a creature it can see as its target. It gains advantage on attack rolls against the target, and the target has disadvantage on Stealth checks while within 120 feet of the exterminator.\n\n**Unstoppable**. The exterminator does not fall unconsious when reduced to 0 hit points; it can only be killed if it fails three death saves.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "A Terminator is an unstoppable killing machine designed to destroy its target with mechanical efficiency.\n\n**Unstoppable Advance**. The exterminator is immune to being frightened, grappled, or restrained, and difficult terrain does not impede its movement.\n\n**Hunter’s Focus**. The exterminator uses an action to mark a creature it can see as its target. It gains advantage on attack rolls against the target, and the target has disadvantage on Stealth checks while within 120 feet of the exterminator.\n\n**Unstoppable**. The exterminator does not fall unconsious when reduced to 0 hit points; it can only be killed if it fails three death saves.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Fae",
+      "description": "Adversary Trait: This creature is among the feyfolk, from a world general adverse to technology, though some exceptions may occur. These can include elves and any other mythological creatures.\n\n**U",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This creature is among the feyfolk, from a world general adverse to technology, though some exceptions may occur. These can include elves and any other mythological creatures.\n\n**Unworldly**. A fae has advantage on saving throws against spells and other magical effects. It also has darkvision 60 feet and has advantage with Dexterity ability checks and saving throws.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "This creature is among the feyfolk, from a world general adverse to technology, though some exceptions may occur. These can include elves and any other mythological creatures.\n\n**Unworldly**. A fae has advantage on saving throws against spells and other magical effects. It also has darkvision 60 feet and has advantage with Dexterity ability checks and saving throws.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Fanatic",
+      "description": "Adversary Trait: Fanatics believe absolutely in their chosen path. They will risk everything, including their lives, in the pursuit of the task before them. They are often, but not always, religiou",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Fanatics believe absolutely in their chosen path. They will risk everything, including their lives, in the pursuit of the task before them. They are often, but not always, religious zealots.\n\n**For the Cause**. A fanatic has advantage on Constitution and Wisdom saving throws and is immune to being frightened. In addition, when a fanatic is reduced to 0 hit points or less, all fanatics in line of sight of it may move up to 30 feet as a reaction.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Fanatics believe absolutely in their chosen path. They will risk everything, including their lives, in the pursuit of the task before them. They are often, but not always, religious zealots.\n\n**For the Cause**. A fanatic has advantage on Constitution and Wisdom saving throws and is immune to being frightened. In addition, when a fanatic is reduced to 0 hit points or less, all fanatics in line of sight of it may move up to 30 feet as a reaction.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Guerrilla",
+      "description": "Adversary Trait: Guerillas avoid presenting themselves as a target. They are often underequipped and undermanned, offsetting that deficiency with stealth. They will prefer quick attacks and maneuve",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Guerillas avoid presenting themselves as a target. They are often underequipped and undermanned, offsetting that deficiency with stealth. They will prefer quick attacks and maneuverability over straight open gunplay.\n\n**Dirty Fighter**. The guerilla has advantage with Dexterity (Stealth) checks. It also gains an additional +2 bonus to AC from cover (+4 and +7 respectively). It also inflicts +2 extra damage when making ranged attacks from cover.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Guerillas avoid presenting themselves as a target. They are often underequipped and undermanned, offsetting that deficiency with stealth. They will prefer quick attacks and maneuverability over straight open gunplay.\n\n**Dirty Fighter**. The guerilla has advantage with Dexterity (Stealth) checks. It also gains an additional +2 bonus to AC from cover (+4 and +7 respectively). It also inflicts +2 extra damage when making ranged attacks from cover.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Hive",
+      "description": "Adversary Trait: A hive shares one mind or has many minds synchronized to operate as one in the combat arena. Most often seen with robots, insectoid aliens, and creepy transdimensional waveform bei",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A hive shares one mind or has many minds synchronized to operate as one in the combat arena. Most often seen with robots, insectoid aliens, and creepy transdimensional waveform beings.\n\n**We Are One**. Every hive unit knows the location of all other hive units within 3 miles. A member of a hive can use its action to grant another hive advantage on one attack roll, ability check, or skill check on its turn (pick one). Hive adversaries cannot receive more than one benefit per round.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "A hive shares one mind or has many minds synchronized to operate as one in the combat arena. Most often seen with robots, insectoid aliens, and creepy transdimensional waveform beings.\n\n**We Are One**. Every hive unit knows the location of all other hive units within 3 miles. A member of a hive can use its action to grant another hive advantage on one attack roll, ability check, or skill check on its turn (pick one). Hive adversaries cannot receive more than one benefit per round.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Hulk",
+      "description": "Adversary Trait: A hulk is big, really big. This size does not necessarily have an effect on its disposition or skin color. This size should be explained in some way (a different race, a supernatur",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "A hulk is big, really big. This size does not necessarily have an effect on its disposition or skin color. This size should be explained in some way (a different race, a supernatural ability).\n\n**Goliath**. The hulk increases its size by one step (Small to Medium to Large to Huge). It cannot be larger than Huge. Reach for melee attacks increase by 5 feet for every size category over Medium. Adjust hit dice and HP accordingly.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "A hulk is big, really big. This size does not necessarily have an effect on its disposition or skin color. This size should be explained in some way (a different race, a supernatural ability).\n\n**Goliath**. The hulk increases its size by one step (Small to Medium to Large to Huge). It cannot be larger than Huge. Reach for melee attacks increase by 5 feet for every size category over Medium. Adjust hit dice and HP accordingly.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Hunter",
+      "description": "Adversary Trait: Hunters learn from their prey, growing more dangerous as combat progresses.\n\n**Tracking Instinct**. The hunter has advantage on attack rolls against a creature it damaged on its pr",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Hunters learn from their prey, growing more dangerous as combat progresses.\n\n**Tracking Instinct**. The hunter has advantage on attack rolls against a creature it damaged on its previous turn.\n\n**Evolving Hunter**. The hunter has proficiency with Wisdom (Survival) and has advantage with Survival checks when tracking creatures.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Hunters learn from their prey, growing more dangerous as combat progresses.\n\n**Tracking Instinct**. The hunter has advantage on attack rolls against a creature it damaged on its previous turn.\n\n**Evolving Hunter**. The hunter has proficiency with Wisdom (Survival) and has advantage with Survival checks when tracking creatures.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Husk",
+      "description": "Adversary Trait: Husks are cybernetically augmented undead, controlled by an alien or machine intelligence.\n\n**Synthetic Undead**. The husk is considered both undead and a construct for the purpose",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Husks are cybernetically augmented undead, controlled by an alien or machine intelligence.\n\n**Synthetic Undead**. The husk is considered both undead and a construct for the purposes of spells and abilities. The husk gains damage resistances Acid, Cold, Fire, Lightning, Thunder. The husk gains damage immunities Necrotic and Poison. The husk gains condition immunities Charmed, Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained.\n\n**Shockwave Pulse**. When the husk dies, it emits a pulse of electricity. All creatures within 10 feet must make a DC 12 Dexterity saving throw or take 1d10 lightning damage.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Husks are cybernetically augmented undead, controlled by an alien or machine intelligence.\n\n**Synthetic Undead**. The husk is considered both undead and a construct for the purposes of spells and abilities. The husk gains damage resistances Acid, Cold, Fire, Lightning, Thunder. The husk gains damage immunities Necrotic and Poison. The husk gains condition immunities Charmed, Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained.\n\n**Shockwave Pulse**. When the husk dies, it emits a pulse of electricity. All creatures within 10 feet must make a DC 12 Dexterity saving throw or take 1d10 lightning damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Ironclad",
+      "description": "Adversary Trait: Occasionally, an opponent may not be particularly well trained but maybe particularly well funded. They may possess better weapons and armor either because of the economy or becaus",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Occasionally, an opponent may not be particularly well trained but maybe particularly well funded. They may possess better weapons and armor either because of the economy or because of their position in the army. This is despite deficiencies in other fields.\n\n**Tough Guy**. An ironclad gains resistance to bludgeoning, slashing, and piercing damage from nonmagical attacks It also gains +1 damage if any its damage dice roll the maximum result.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Occasionally, an opponent may not be particularly well trained but maybe particularly well funded. They may possess better weapons and armor either because of the economy or because of their position in the army. This is despite deficiencies in other fields.\n\n**Tough Guy**. An ironclad gains resistance to bludgeoning, slashing, and piercing damage from nonmagical attacks It also gains +1 damage if any its damage dice roll the maximum result.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "bludgeoning, slashing, and piercing",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Juggernaut",
+      "description": "Adversary Trait: Juggernauts are adversaries wearing powered or mechanized armor, enhancing their physical abilities and turning them into walking tanks.\n\n**Powered Exoskeleton**. The juggernaut ga",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Juggernauts are adversaries wearing powered or mechanized armor, enhancing their physical abilities and turning them into walking tanks.\n\n**Powered Exoskeleton**. The juggernaut gains a +2 bonus to AC and advantage on Strength checks and saving throws.\n\n**Exo-Suit**. The juggernaut gains a climb speed equal to its normal speed.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Juggernauts are adversaries wearing powered or mechanized armor, enhancing their physical abilities and turning them into walking tanks.\n\n**Powered Exoskeleton**. The juggernaut gains a +2 bonus to AC and advantage on Strength checks and saving throws.\n\n**Exo-Suit**. The juggernaut gains a climb speed equal to its normal speed.",
+          "ac_delta": 2,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Lurker",
+      "description": "Adversary Trait: Lurkers are masters of stealth, equipped with optical cloaking technology or innate abilities to remain unseen, striking from the shadows when least expected.\n\n**Optical Cloak**. W",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Lurkers are masters of stealth, equipped with optical cloaking technology or innate abilities to remain unseen, striking from the shadows when least expected.\n\n**Optical Cloak**. While the lurker remains motionless, it is invisible. It can make a Dexterity (Stealth) check with advantage when moving at half its speed.\n\n**Shadow Retreat**. When the lurker takes damage, it can use its reaction to turn invisible until the start of its next turn or until it attacks again.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Lurkers are masters of stealth, equipped with optical cloaking technology or innate abilities to remain unseen, striking from the shadows when least expected.\n\n**Optical Cloak**. While the lurker remains motionless, it is invisible. It can make a Dexterity (Stealth) check with advantage when moving at half its speed.\n\n**Shadow Retreat**. When the lurker takes damage, it can use its reaction to turn invisible until the start of its next turn or until it attacks again.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Mob",
+      "description": "Adversary Trait: Mobs supply courage and strength through numbers. A mob is populated by underequipped, untrained individuals and must offset that by overwhelming their foes. They are often civilia",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Mobs supply courage and strength through numbers. A mob is populated by underequipped, untrained individuals and must offset that by overwhelming their foes. They are often civilians.\n\n**Group Confidence**. If mob creatures outnumber their opponents by 2-to-1 or more, each mob creature has advantage on attack rolls but cannot inflict a critical hit.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Mobs supply courage and strength through numbers. A mob is populated by underequipped, untrained individuals and must offset that by overwhelming their foes. They are often civilians.\n\n**Group Confidence**. If mob creatures outnumber their opponents by 2-to-1 or more, each mob creature has advantage on attack rolls but cannot inflict a critical hit.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Psionic",
+      "description": "Adversary Trait: Psionic adversaries wield mental powers that allow them to manipulate their surroundings or control the minds of their enemies.\n\n**Psychic Resistance**. The psionic has resistance ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Psionic adversaries wield mental powers that allow them to manipulate their surroundings or control the minds of their enemies.\n\n**Psychic Resistance**. The psionic has resistance to psychic damage and advantage on saving throws against being charmed or frightened.\n\n**Mind Thrust (Recharge 5–6)**: The creature can target one enemy it can see within 30 feet. The target must make an Intelligence saving throw (DC 13) or take 4d8 psychic damage and be stunned until the end of its next turn.\n\n**Telekinetic Force**. As a bonus action, the creature can move an object or creature within 30 feet up to 10 feet. A creature must succeed on a Strength saving throw (DC 13) to resist.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Psionic adversaries wield mental powers that allow them to manipulate their surroundings or control the minds of their enemies.\n\n**Psychic Resistance**. The psionic has resistance to psychic damage and advantage on saving throws against being charmed or frightened.\n\n**Mind Thrust (Recharge 5–6)**: The creature can target one enemy it can see within 30 feet. The target must make an Intelligence saving throw (DC 13) or take 4d8 psychic damage and be stunned until the end of its next turn.\n\n**Telekinetic Force**. As a bonus action, the creature can move an object or creature within 30 feet up to 10 feet. A creature must succeed on a Strength saving throw (DC 13) to resist.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "psychic",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Regimented Unit",
+      "description": "Adversary Trait: Regimented units work as a team and must deploy in numbers in an encounter to be effective. On their own, they’re useless. Unlike a mob, however, regimented forces have undergone t",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Regimented units work as a team and must deploy in numbers in an encounter to be effective. On their own, they’re useless. Unlike a mob, however, regimented forces have undergone training to work together, and as such, are not known for acts of stupidity, like breaking from a line.\n\n**Reliable Backup**. The regimented unit gains a +2 bonus to AC while within five feet of another allied regimented unit (this does not stack). In addition, if one unit moves, it can disengage one allied regimented unit within five feet and pull it up to 20 feet.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Regimented units work as a team and must deploy in numbers in an encounter to be effective. On their own, they’re useless. Unlike a mob, however, regimented forces have undergone training to work together, and as such, are not known for acts of stupidity, like breaking from a line.\n\n**Reliable Backup**. The regimented unit gains a +2 bonus to AC while within five feet of another allied regimented unit (this does not stack). In addition, if one unit moves, it can disengage one allied regimented unit within five feet and pull it up to 20 feet.",
+          "ac_delta": 2,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Rotter",
+      "description": "Adversary Trait: This creature was once alive, and now it is not. It may be a brainless zombie or a fully aware creature annoyed at its lack of a pulse.\n\n**Living Impaired**. A rotter is immune to ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This creature was once alive, and now it is not. It may be a brainless zombie or a fully aware creature annoyed at its lack of a pulse.\n\n**Living Impaired**. A rotter is immune to necrotic and poison damage and is immune to being charmed, frightened, or poisoned. It is also immune to exhaustion. Its attacks can inflict necrotic damage instead of its normal damage.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "This creature was once alive, and now it is not. It may be a brainless zombie or a fully aware creature annoyed at its lack of a pulse.\n\n**Living Impaired**. A rotter is immune to necrotic and poison damage and is immune to being charmed, frightened, or poisoned. It is also immune to exhaustion. Its attacks can inflict necrotic damage instead of its normal damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": "necrotic and poison"
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Scavenger",
+      "description": "Adversary Trait: Scavengers are resourceful enemies who thrive in ruined, war-torn, or abandoned environments, avoiding conflict while using their environment to their advantage.\n\n**Scrap Camouflag",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Scavengers are resourceful enemies who thrive in ruined, war-torn, or abandoned environments, avoiding conflict while using their environment to their advantage.\n\n**Scrap Camouflage**. The scavenger has advantage on Dexterity (Stealth) checks while in ruins or urban environments.\n\n**Greedy Opportunist**. The scavenger has proficiency with Sleight of Hand and can use it has a Bonus action.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Scavengers are resourceful enemies who thrive in ruined, war-torn, or abandoned environments, avoiding conflict while using their environment to their advantage.\n\n**Scrap Camouflage**. The scavenger has advantage on Dexterity (Stealth) checks while in ruins or urban environments.\n\n**Greedy Opportunist**. The scavenger has proficiency with Sleight of Hand and can use it has a Bonus action.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Shifter",
+      "description": "Adversary Trait: Shifters bend reality, flickering between dimensions or manipulating space to evade and attack unpredictably.\n\n**Insubstantial Form**. The shifter can move through other creatures ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Shifters bend reality, flickering between dimensions or manipulating space to evade and attack unpredictably.\n\n**Insubstantial Form**. The shifter can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.\n\n**Dimensional Blink**. As a bonus action, the adversary can teleport up to 20 feet to an unoccupied space it can see.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Shifters bend reality, flickering between dimensions or manipulating space to evade and attack unpredictably.\n\n**Insubstantial Form**. The shifter can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.\n\n**Dimensional Blink**. As a bonus action, the adversary can teleport up to 20 feet to an unoccupied space it can see.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Super",
+      "description": "Adversary Trait: This creature possesses unnatural abilities foreign to science. Some might consider this individual a superhero but heroic tendencies are entirely optional. Select one of the follo",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This creature possesses unnatural abilities foreign to science. Some might consider this individual a superhero but heroic tendencies are entirely optional. Select one of the following options.\n\n**Bulletproof**. A single hit must inflict damage equal or greater than the creature’s Hit Dice to inflict damage.\n\n**Digger**. The creature gains a burrow speed of 30 feet.\n\n**Elasticity**. The reach of the creature’s melee attacks increase by 10 feet.\n\n**Energy Beam**. Replace any ranged attacks the creature has with radiant energy emitters that emanate from hands. Other than damage type, the weapons act the same as original ranged weapons.\n\n**Flight**. The target gains fly 60\n\n**Healer**. The creature regains 1 hit point per Hit Die it has at the beginning of its turn as long as it has 1 hit point.\n\n**Shapechanger**. The creature can use polymorph on itself as an action, per the spell.\n\n**Sprinter**. The creature’s ground speed increases to 200 feet.\n\n**Vanish**. As an action, the creature can turn invisible per the spell. Once visible, the creature cannot go invisible again for five minutes.\n\n**Warp**. The creature can with an action teleport to any location it sees as many times per day as its Hit Dice.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "This creature possesses unnatural abilities foreign to science. Some might consider this individual a superhero but heroic tendencies are entirely optional. Select one of the following options.\n\n**Bulletproof**. A single hit must inflict damage equal or greater than the creature’s Hit Dice to inflict damage.\n\n**Digger**. The creature gains a burrow speed of 30 feet.\n\n**Elasticity**. The reach of the creature’s melee attacks increase by 10 feet.\n\n**Energy Beam**. Replace any ranged attacks the creature has with radiant energy emitters that emanate from hands. Other than damage type, the weapons act the same as original ranged weapons.\n\n**Flight**. The target gains fly 60\n\n**Healer**. The creature regains 1 hit point per Hit Die it has at the beginning of its turn as long as it has 1 hit point.\n\n**Shapechanger**. The creature can use polymorph on itself as an action, per the spell.\n\n**Sprinter**. The creature’s ground speed increases to 200 feet.\n\n**Vanish**. As an action, the creature can turn invisible per the spell. Once visible, the creature cannot go invisible again for five minutes.\n\n**Warp**. The creature can with an action teleport to any location it sees as many times per day as its Hit Dice.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Survivalist",
+      "description": "Adversary Trait: Survivalists are rugged, self-sufficient enemies who thrive in hostile environments and use their surroundings to their advantage.\n\n**Environmental Adaptation**. The survivalist ha",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Survivalists are rugged, self-sufficient enemies who thrive in hostile environments and use their surroundings to their advantage.\n\n**Environmental Adaptation**. The survivalist has advantage on saving throws against effects related to the terrain, such as extreme cold, heat, or difficult terrain hazards.\n\n**Resourceful Defense**. The survivalist can use the Dodge action as a bonus action.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Survivalists are rugged, self-sufficient enemies who thrive in hostile environments and use their surroundings to their advantage.\n\n**Environmental Adaptation**. The survivalist has advantage on saving throws against effects related to the terrain, such as extreme cold, heat, or difficult terrain hazards.\n\n**Resourceful Defense**. The survivalist can use the Dodge action as a bonus action.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Temporal",
+      "description": "Adversary Trait: Temporal anomalies are creatures that seem to exist partially out of sync with time itself, creating disorienting effects for those who face them.\n\n**Blurred Form**. Ranged attack ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Temporal anomalies are creatures that seem to exist partially out of sync with time itself, creating disorienting effects for those who face them.\n\n**Blurred Form**. Ranged attack rolls against the adversary have disadvantage unless the attacker has blindsight or truesight.\n\n**Time Warp (Recharge 6)**. As a reaction, the adversary can force an opponent to reroll a successful attack or saving throw.",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Temporal anomalies are creatures that seem to exist partially out of sync with time itself, creating disorienting effects for those who face them.\n\n**Blurred Form**. Ranged attack rolls against the adversary have disadvantage unless the attacker has blindsight or truesight.\n\n**Time Warp (Recharge 6)**. As a reaction, the adversary can force an opponent to reroll a successful attack or saving throw.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Trained",
+      "description": "Adversary Trait: After years in some form of military, these adversaries know to maximize their effectiveness when with others equally trained. Unlike a regimented unit, these are closer to pure so",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "After years in some form of military, these adversaries know to maximize their effectiveness when with others equally trained. Unlike a regimented unit, these are closer to pure soldiers and do not have to be linked arm-and-arm to be effective.\n\n**Encouraging Reaction**. When a trained adversary scores a critical hit or is killed, the next allied trained adversary within line of sight has advantage on its next attack roll",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "After years in some form of military, these adversaries know to maximize their effectiveness when with others equally trained. Unlike a regimented unit, these are closer to pure soldiers and do not have to be linked arm-and-arm to be effective.\n\n**Encouraging Reaction**. When a trained adversary scores a critical hit or is killed, the next allied trained adversary within line of sight has advantage on its next attack roll",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Volatile",
+      "description": "Adversary Trait: Volatile adversaries are dangerously unstable, either physically or chemically, creating explosive risks in combat.\n\n**Explosive Death**. When reduced to 0 HP, the adversary explod",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Volatile adversaries are dangerously unstable, either physically or chemically, creating explosive risks in combat.\n\n**Explosive Death**. When reduced to 0 HP, the adversary explodes, forcing all creatures within range to make a DC 14 Dexterity saving throw or take bludgeoning damage equal to half it’s hit dice (for example, a creature 4d8 hit dice suffers 2d8 bludgeoning damage. The range of the explosive is based on size (Small-5 feet; Medium-10 feet; Large-15 feet; Huge-20 feet; etc.)",
+        "um5_trait": {
+          "category": "Adversary Trait",
+          "body_md": "Volatile adversaries are dangerously unstable, either physically or chemically, creating explosive risks in combat.\n\n**Explosive Death**. When reduced to 0 HP, the adversary explodes, forcing all creatures within range to make a DC 14 Dexterity saving throw or take bludgeoning damage equal to half it’s hit dice (for example, a creature 4d8 hit dice suffers 2d8 bludgeoning damage. The range of the explosive is based on size (Small-5 feet; Medium-10 feet; Large-15 feet; Huge-20 feet; etc.)",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Ape",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Ape**. This animyst possesses a climb speed of 20 and +2 HP per Hit Die.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Ape**. This animyst possesses a climb speed of 20 and +2 HP per Hit Die.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 2,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Badger",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Badger**. This animyst has darkvision to 60 feet and advantage on Wisdom (Perception) checks that rely on smell.\n\nIt’s speed increases by 5 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Badger**. This animyst has darkvision to 60 feet and advantage on Wisdom (Perception) checks that rely on smell.\n\nIt’s speed increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Bat",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Bat**. This animyst has blindsight 30 feet and advantage on Wisdom (Perception) checks that rely on hearing. It also gains a fly of 30 feet, though its ground speed is reduced to 20 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Bat**. This animyst has blindsight 30 feet and advantage on Wisdom (Perception) checks that rely on hearing. It also gains a fly of 30 feet, though its ground speed is reduced to 20 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Bear",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Bear**. This animyst has advantage on all Wisdom (Animal Handling) and Wisdom (Survival) skill checks and has darkvision to 60 feet. It’s speed increases by 5 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Bear**. This animyst has advantage on all Wisdom (Animal Handling) and Wisdom (Survival) skill checks and has darkvision to 60 feet. It’s speed increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Boar",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Boar**. Once per day, if this animyst is reduced to 0 hit points, it is reduced to 1 hit point instead. It’s speed increases by 5 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Boar**. Once per day, if this animyst is reduced to 0 hit points, it is reduced to 1 hit point instead. It’s speed increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Crocodile",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Crocodile**. This animyst can hold its breath for a number of minutes equal to its Constitution score. It also gains a swim of 30 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Crocodile**. This animyst can hold its breath for a number of minutes equal to its Constitution score. It also gains a swim of 30 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Elephant",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Elephant**. This animyst is Large. Its speed is 20 feet. It also gains +1 HP per Hit Die.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Elephant**. This animyst is Large. Its speed is 20 feet. It also gains +1 HP per Hit Die.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 1,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Frog",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Frog**. This animyst can breathe air and water and has darkvision to 60 feet. It can also use Dexterity instead of Strength when jumping and is considered having moved 10 feet before performing any jump.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Frog**. This animyst can breathe air and water and has darkvision to 60 feet. It can also use Dexterity instead of Strength when jumping and is considered having moved 10 feet before performing any jump.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Goat",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Goat**. This animyst has advantage with all saving throws to prevent from being knocked prone. It gains a +5 bonus to speed, increasing by another 5 feet when committing a Dash action.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Goat**. This animyst has advantage with all saving throws to prevent from being knocked prone. It gains a +5 bonus to speed, increasing by another 5 feet when committing a Dash action.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Hawk",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Hawk**. This animyst has advantage on Wisdom (Perception) checks that rely on sight. It gains fly of 50 feet, though ground speed is reduced to 20 feet. It also has advantage with Dexterity (Stealth) checks when flying.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Hawk**. This animyst has advantage on Wisdom (Perception) checks that rely on sight. It gains fly of 50 feet, though ground speed is reduced to 20 feet. It also has advantage with Dexterity (Stealth) checks when flying.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Horse",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Horse**. This animyst increases its ground speed by +10 feet. It also has advantage with all saving throws to prevent being knocked prone.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Horse**. This animyst increases its ground speed by +10 feet. It also has advantage with all saving throws to prevent being knocked prone.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Opossum",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Opossum**. This animyst has darkvision to 60 feet. It has advantage on saving throws against poison and damage resistance poison. Its ground speed increases by 5 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Opossum**. This animyst has darkvision to 60 feet. It has advantage on saving throws against poison and damage resistance poison. Its ground speed increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "poison",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Rabbit",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Rabbit**. This animyst has a burrow of 30 feet. If it moves from a standing start, its speed is 40 for that action. It can also use Dexterity instead of Strength when jumping. It’s ground speed increases by 5 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Rabbit**. This animyst has a burrow of 30 feet. If it moves from a standing start, its speed is 40 for that action. It can also use Dexterity instead of Strength when jumping. It’s ground speed increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Rat",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Rat**. This animyst has advantage on Wisdom (Perception) checks that rely on smell and is immune to disease.\n\nIt also gains a +5-foot bonus to speed and darkvision to 60 feet.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Rat**. This animyst has advantage on Wisdom (Perception) checks that rely on smell and is immune to disease.\n\nIt also gains a +5-foot bonus to speed and darkvision to 60 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Shark",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Shark**. This animyst has blindsight to 60 feet and gains a swim of 40 feet. It also gains a +1 bonus to attack any creature that does not have maximum hit points. It can breathe underwater.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Shark**. This animyst has blindsight to 60 feet and gains a swim of 40 feet. It also gains a +1 bonus to attack any creature that does not have maximum hit points. It can breathe underwater.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Tiger",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Tiger**. This animyst has darkvision to 60 feet, a +5-foot bonus to speed, and has advantage on Wisdom (Perception) checks that rely on smell. It also reduces 20 feet from any fall and has advantage to Strength (Athletics) checks when jumping.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Tiger**. This animyst has darkvision to 60 feet, a +5-foot bonus to speed, and has advantage on Wisdom (Perception) checks that rely on smell. It also reduces 20 feet from any fall and has advantage to Strength (Athletics) checks when jumping.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Turtle",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Turtle**. This animyst gains a +1 bonus to AC, darkvision to 60 feet, and can breathe underwater.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Turtle**. This animyst gains a +1 bonus to AC, darkvision to 60 feet, and can breathe underwater.",
+          "ac_delta": 1,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Animyst: Wolf",
+      "description": "Animyst Trait: An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. S",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Wolf**. This animyst gains a +5-foot bonus to speed, which increases to 10 feet when using the Dash action. It has advantage with Wisdom (Perception) checks that rely on hearing or smell. It gains a +2 bonus to damage rolls with melee attacks.",
+        "um5_trait": {
+          "category": "Animyst Trait",
+          "body_md": "An animyst is a hybrid of beast and human. Any additional benefits depend on the beast. The common quality between all of them is any melee attack is considered a natural attack. Select one of the following:\n\n**Wolf**. This animyst gains a +5-foot bonus to speed, which increases to 10 feet when using the Dash action. It has advantage with Wisdom (Perception) checks that rely on hearing or smell. It gains a +2 bonus to damage rolls with melee attacks.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Claws",
+      "description": "Antecedent Mutation: Increase slam damage by +2; gains climb 30 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Increase slam damage by +2; gains climb 30 ft.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Increase slam damage by +2; gains climb 30 ft.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Digitigrade",
+      "description": "Antecedent Mutation: The tenant has advantage on Strength (Athletics) checks when performing a jump. It can reduce a fall by 30 feet if not Incapacitated.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The tenant has advantage on Strength (Athletics) checks when performing a jump. It can reduce a fall by 30 feet if not Incapacitated.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "The tenant has advantage on Strength (Athletics) checks when performing a jump. It can reduce a fall by 30 feet if not Incapacitated.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Extended Arms",
+      "description": "Antecedent Mutation: Slam reach increases by 5 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Slam reach increases by 5 feet.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Slam reach increases by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Extra Arm",
+      "description": "Antecedent Mutation: Gain an extra attack with multiattack.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Gain an extra attack with multiattack.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Gain an extra attack with multiattack.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Extra Leg",
+      "description": "Antecedent Mutation: Speed increases by 5 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Speed increases by 5 ft.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Speed increases by 5 ft.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Gills",
+      "description": "Antecedent Mutation: The tenant can breathe underwater; gains swim 30 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The tenant can breathe underwater; gains swim 30 ft.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "The tenant can breathe underwater; gains swim 30 ft.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Mandible",
+      "description": "Antecedent Mutation: The tenant’s slam turns into a bite and increases damage by 1 die.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The tenant’s slam turns into a bite and increases damage by 1 die.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "The tenant’s slam turns into a bite and increases damage by 1 die.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Quills",
+      "description": "Antecedent Mutation: Any creature making a melee attack on the tenant suffers 2 points of damage.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any creature making a melee attack on the tenant suffers 2 points of damage.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Any creature making a melee attack on the tenant suffers 2 points of damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Scales",
+      "description": "Antecedent Mutation: Increase AC to 17.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Increase AC to 17.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Increase AC to 17.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Tail",
+      "description": "Antecedent Mutation: The tenant has advantage with Dexterity (Acrobatics) checks, and its slam attack gains +2 bonus to damage.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The tenant has advantage with Dexterity (Acrobatics) checks, and its slam attack gains +2 bonus to damage.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "The tenant has advantage with Dexterity (Acrobatics) checks, and its slam attack gains +2 bonus to damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Third Eye",
+      "description": "Antecedent Mutation: Gain blindsight 30 ft.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Gain blindsight 30 ft.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Gain blindsight 30 ft.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Wings",
+      "description": "Antecedent Mutation: Gain fly 30 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Gain fly 30 feet.",
+        "um5_trait": {
+          "category": "Antecedent Mutation",
+          "body_md": "Gain fly 30 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Aquatic Adaptation",
+      "description": "Bespoke Customization: The adversary is granted a swim speed equal to their walking speed and the ability to hold their breath for up to 5 minutes.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary is granted a swim speed equal to their walking speed and the ability to hold their breath for up to 5 minutes.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary is granted a swim speed equal to their walking speed and the ability to hold their breath for up to 5 minutes.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Battlefield Medic",
+      "description": "Bespoke Customization: The adversary can use an action to restore 10 hit points to itself or an ally within 5 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can use an action to restore 10 hit points to itself or an ally within 5 feet.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary can use an action to restore 10 hit points to itself or an ally within 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Beastmaster’s Bond",
+      "description": "Bespoke Customization: The adversary has proficiency with Wisdom (Animal Handling) and increases the speed of any mount they are riding by 5 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency with Wisdom (Animal Handling) and increases the speed of any mount they are riding by 5 feet.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency with Wisdom (Animal Handling) and increases the speed of any mount they are riding by 5 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Bluffing Prowess",
+      "description": "Bespoke Customization: The adversary has proficiency and advantage with Charisma (Deception).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency and advantage with Charisma (Deception).",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency and advantage with Charisma (Deception).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Brute Force",
+      "description": "Bespoke Customization: The adversary gains resistance to bludgeoning damage.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary gains resistance to bludgeoning damage.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary gains resistance to bludgeoning damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "bludgeoning",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Convincing Argument",
+      "description": "Bespoke Customization: The adversary has proficiency and advantage with Charisma (Persuasion).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency and advantage with Charisma (Persuasion).",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency and advantage with Charisma (Persuasion).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Cyborg",
+      "description": "Bespoke Customization: Any melee or 1-handed ranged weapons the adversary possesses can be cybernetic implants instead. These weapons are hidden until deployed for free on the adversary’s turn and cannot",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any melee or 1-handed ranged weapons the adversary possesses can be cybernetic implants instead. These weapons are hidden until deployed for free on the adversary’s turn and cannot be disarmed.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "Any melee or 1-handed ranged weapons the adversary possesses can be cybernetic implants instead. These weapons are hidden until deployed for free on the adversary’s turn and cannot be disarmed.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Distracting Display",
+      "description": "Bespoke Customization: The adversary has proficiency with Charisma (Performance) and two musical instruments.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency with Charisma (Performance) and two musical instruments.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency with Charisma (Performance) and two musical instruments.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Emergency Assistant",
+      "description": "Bespoke Customization: The adversary can use its action to make a Wisdom (Medicine) check to stabilize a creature or restore 1d4 hit points without needing additional tools.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can use its action to make a Wisdom (Medicine) check to stabilize a creature or restore 1d4 hit points without needing additional tools.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary can use its action to make a Wisdom (Medicine) check to stabilize a creature or restore 1d4 hit points without needing additional tools.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Empathic Bond",
+      "description": "Bespoke Customization: The adversary can sense the emotional state of creatures within 30 feet, granting advantage on Insight checks against them.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can sense the emotional state of creatures within 30 feet, granting advantage on Insight checks against them.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary can sense the emotional state of creatures within 30 feet, granting advantage on Insight checks against them.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Fearless",
+      "description": "Bespoke Customization: The adversary is immune to fear.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary is immune to fear.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary is immune to fear.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Fleet-Footed",
+      "description": "Bespoke Customization: Increases the adversary’s speed by 10 feet.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Increases the adversary’s speed by 10 feet.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "Increases the adversary’s speed by 10 feet.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Grappler’s Pin",
+      "description": "Bespoke Customization: If the adversary grapples a creature, it is restrained instead of just grappled.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "If the adversary grapples a creature, it is restrained instead of just grappled.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "If the adversary grapples a creature, it is restrained instead of just grappled.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Heavy Lifter",
+      "description": "Bespoke Customization: The adversary can carry, push, or pull double their standard capacity.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can carry, push, or pull double their standard capacity.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary can carry, push, or pull double their standard capacity.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Heightened Awareness",
+      "description": "Bespoke Customization: The adversary has advantage on saving throws against illusions and effects that obscure vision.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has advantage on saving throws against illusions and effects that obscure vision.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has advantage on saving throws against illusions and effects that obscure vision.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Intuitive Counter",
+      "description": "Bespoke Customization: The adversary has proficiency and advantage with Wisdom (Insight).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency and advantage with Wisdom (Insight).",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency and advantage with Wisdom (Insight).",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Keen Observer",
+      "description": "Bespoke Customization: The adversary has advantage on Wisdom (Perception) checks and cannot be surprised.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has advantage on Wisdom (Perception) checks and cannot be surprised.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has advantage on Wisdom (Perception) checks and cannot be surprised.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Linguist",
+      "description": "Bespoke Customization: The adversary learns three additional languages.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary learns three additional languages.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary learns three additional languages.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Natural Leader",
+      "description": "Bespoke Customization: Once per turn, the adversary can use a bonus action to grant an ally within 30 feet advantage on their next attack roll.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Once per turn, the adversary can use a bonus action to grant an ally within 30 feet advantage on their next attack roll.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "Once per turn, the adversary can use a bonus action to grant an ally within 30 feet advantage on their next attack roll.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Natural Naturalist",
+      "description": "Bespoke Customization: The adversary has proficiency with Intelligence (Nature) checks and gains resistance to one damage type (acid, cold, fire, lightning, or thunder) tied to the terrain.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency with Intelligence (Nature) checks and gains resistance to one damage type (acid, cold, fire, lightning, or thunder) tied to the terrain.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency with Intelligence (Nature) checks and gains resistance to one damage type (acid, cold, fire, lightning, or thunder) tied to the terrain.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Perfect Eyesight",
+      "description": "Bespoke Customization: The adversary doesn’t suffer disadvantage to attacks made at long range.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary doesn’t suffer disadvantage to attacks made at long range.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary doesn’t suffer disadvantage to attacks made at long range.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Perfect Recall",
+      "description": "Bespoke Customization: The adversary can remember any detail it has seen or heard, granting advantage on checks related to history or recalling information.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary can remember any detail it has seen or heard, granting advantage on checks related to history or recalling information.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary can remember any detail it has seen or heard, granting advantage on checks related to history or recalling information.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Pinpoint Marksman",
+      "description": "Bespoke Customization: The adversary’s ranged attacks ignore half and three-quarters cover.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary’s ranged attacks ignore half and three-quarters cover.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary’s ranged attacks ignore half and three-quarters cover.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Silent Movement",
+      "description": "Bespoke Customization: The adversary has advantage on Dexterity (Stealth) checks when moving silently.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has advantage on Dexterity (Stealth) checks when moving silently.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has advantage on Dexterity (Stealth) checks when moving silently.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Silver Tongue",
+      "description": "Bespoke Customization: The adversary has advantage on Charisma (Deception) and Charisma (Persuasion) checks.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has advantage on Charisma (Deception) and Charisma (Persuasion) checks.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has advantage on Charisma (Deception) and Charisma (Persuasion) checks.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Strategic Recall",
+      "description": "Bespoke Customization: The adversary has proficiency with Intelligence (History) and has advantage when checking to recall information about the immediate area or opponents.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency with Intelligence (History) and has advantage when checking to recall information about the immediate area or opponents.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency with Intelligence (History) and has advantage when checking to recall information about the immediate area or opponents.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Tracker’s Instinct",
+      "description": "Bespoke Customization: The adversary has proficiency with Wisdom (Survival). It can take 1 minute to deduce recent activity in an area.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The adversary has proficiency with Wisdom (Survival). It can take 1 minute to deduce recent activity in an area.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "The adversary has proficiency with Wisdom (Survival). It can take 1 minute to deduce recent activity in an area.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Wall Runner",
+      "description": "Bespoke Customization: This grants the ability to move along vertical surfaces for up to 10 feet as part of the adversary’s movement.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "This grants the ability to move along vertical surfaces for up to 10 feet as part of the adversary’s movement.",
+        "um5_trait": {
+          "category": "Bespoke Customization",
+          "body_md": "This grants the ability to move along vertical surfaces for up to 10 feet as part of the adversary’s movement.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Concussion Grenade",
+      "description": "Grenade: **Concussion Grenade**. Creatures within a 20-foot radius must make a DC 15 Constitution saving throw or be stunned until the end of their next turn.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "**Concussion Grenade**. Creatures within a 20-foot radius must make a DC 15 Constitution saving throw or be stunned until the end of their next turn.",
+        "um5_trait": {
+          "category": "Grenade",
+          "body_md": "**Concussion Grenade**. Creatures within a 20-foot radius must make a DC 15 Constitution saving throw or be stunned until the end of their next turn.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Flashbang Grenade",
+      "description": "Grenade: **Flashbang Grenade**. Creatures within a 30-foot radius must make a DC 16 Constitution saving throw or be blinded and deafened until the end of their next turn.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "**Flashbang Grenade**. Creatures within a 30-foot radius must make a DC 16 Constitution saving throw or be blinded and deafened until the end of their next turn.",
+        "um5_trait": {
+          "category": "Grenade",
+          "body_md": "**Flashbang Grenade**. Creatures within a 30-foot radius must make a DC 16 Constitution saving throw or be blinded and deafened until the end of their next turn.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Smoke Grenade",
+      "description": "Grenade: **Smoke Grenade**. Creates a 15-foot-radius cloud of smoke that heavily obscures the area for 1 minute. Wind disperses the smoke.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "**Smoke Grenade**. Creates a 15-foot-radius cloud of smoke that heavily obscures the area for 1 minute. Wind disperses the smoke.",
+        "um5_trait": {
+          "category": "Grenade",
+          "body_md": "**Smoke Grenade**. Creates a 15-foot-radius cloud of smoke that heavily obscures the area for 1 minute. Wind disperses the smoke.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Capoeira",
+      "description": "Martial Discipline: -\n\nThe grandmaster can use the Disengage action as a bonus action. -\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster has advantage on all Dexterity saving throws.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster can use the Disengage action as a bonus action. -\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster has advantage on all Dexterity saving throws.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster can use the Disengage action as a bonus action. -\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster has advantage on all Dexterity saving throws.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Drunken Boxing",
+      "description": "Martial Discipline: -\n\nThe grandmaster gains temporary hit points equal to their Hit Dice. -\n\nThe grandmaster does not inflict double dice damage when scoring a critical hit; instead, they gain one ad",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster gains temporary hit points equal to their Hit Dice. -\n\nThe grandmaster does not inflict double dice damage when scoring a critical hit; instead, they gain one additional unarmed melee attacks as part of the same action (max two attacks gained this way per turn). -\n\nEach time a creature misses, the grandmaster’s AC increases by +1 (max +3); if a creature misses at the max AC bonus, this bonus reverts to 0, and the grandmaster gains an unarmed melee attack as a reaction against the triggering target.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster gains temporary hit points equal to their Hit Dice. -\n\nThe grandmaster does not inflict double dice damage when scoring a critical hit; instead, they gain one additional unarmed melee attacks as part of the same action (max two attacks gained this way per turn). -\n\nEach time a creature misses, the grandmaster’s AC increases by +1 (max +3); if a creature misses at the max AC bonus, this bonus reverts to 0, and the grandmaster gains an unarmed melee attack as a reaction against the triggering target.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Eagle Claw",
+      "description": "Martial Discipline: -\n\nIf the grandmaster hits a creature, they can instead inflict half damage and grapple the target. -\n\nAt the beginning of the grandmaster’s turn, as a bonus action, any enemy they",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nIf the grandmaster hits a creature, they can instead inflict half damage and grapple the target. -\n\nAt the beginning of the grandmaster’s turn, as a bonus action, any enemy they are grappling suffers 5 damage. -\n\nAny time the grandmaster inflicts a critical hit on a creature, the target suffers half the hit damage at the beginning of its turn.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nIf the grandmaster hits a creature, they can instead inflict half damage and grapple the target. -\n\nAt the beginning of the grandmaster’s turn, as a bonus action, any enemy they are grappling suffers 5 damage. -\n\nAny time the grandmaster inflicts a critical hit on a creature, the target suffers half the hit damage at the beginning of its turn.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Iron Palm",
+      "description": "Martial Discipline: -\n\nThe grandmaster gains a +2 bonus to melee damage rolls. -\n\nIf scoring a critical hit, the grandmaster maximizes one damage die. -\n\nIf the grandmaster attempts to damage obstacle",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster gains a +2 bonus to melee damage rolls. -\n\nIf scoring a critical hit, the grandmaster maximizes one damage die. -\n\nIf the grandmaster attempts to damage obstacles like doors or tables, double the number of damage dice.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster gains a +2 bonus to melee damage rolls. -\n\nIf scoring a critical hit, the grandmaster maximizes one damage die. -\n\nIf the grandmaster attempts to damage obstacles like doors or tables, double the number of damage dice.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Karate",
+      "description": "Martial Discipline: -\n\nThe grandmaster’s soft attack attack rolls have advantage. -\n\nThe grandmaster can spend 30 feet of movement to gain a +1 bonus to AC until the beginning of their next turn. -\n\nT",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster’s soft attack attack rolls have advantage. -\n\nThe grandmaster can spend 30 feet of movement to gain a +1 bonus to AC until the beginning of their next turn. -\n\nThe grandmaster can use an action to make a single kick attack with advantage. Kung-Fu. Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 26 (5d6 + 8) bludgeoning damage.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster’s soft attack attack rolls have advantage. -\n\nThe grandmaster can spend 30 feet of movement to gain a +1 bonus to AC until the beginning of their next turn. -\n\nThe grandmaster can use an action to make a single kick attack with advantage. Kung-Fu. Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 26 (5d6 + 8) bludgeoning damage.",
+          "ac_delta": 1,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Long Fist",
+      "description": "Martial Discipline: -\n\nThe grandmaster gains a +1 bonus to melee damage rolls. -\n\nThe grandmaster’s reach increases by 5 feet. -\n\nIf the grandmaster hits a creature with an opportunity attack, they ca",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster gains a +1 bonus to melee damage rolls. -\n\nThe grandmaster’s reach increases by 5 feet. -\n\nIf the grandmaster hits a creature with an opportunity attack, they can disengage from all other creatures and move within 5 feet of that target.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster gains a +1 bonus to melee damage rolls. -\n\nThe grandmaster’s reach increases by 5 feet. -\n\nIf the grandmaster hits a creature with an opportunity attack, they can disengage from all other creatures and move within 5 feet of that target.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Monkey Kung-Fu",
+      "description": "Martial Discipline: The grandmaster gains four “monkey points” after rolling for initiative. Any unused monkey points are lost. The grandmaster can use a monkey point in the following ways.\n\n(a) knock",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The grandmaster gains four “monkey points” after rolling for initiative. Any unused monkey points are lost. The grandmaster can use a monkey point in the following ways.\n\n(a) knock a Medium target or smaller prone as a reaction to it missing on a melee attack against the grandmaster;\n\n(b) automatically pass a Dexterity saving throw;\n\n(c) take only half damage from an enemy attack as a reaction, or\n\n(d) double the grandmaster proficiency bonus (+5) and gain advantage on their next Strength (Athletics) or Dexterity (Acrobatics) check.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "The grandmaster gains four “monkey points” after rolling for initiative. Any unused monkey points are lost. The grandmaster can use a monkey point in the following ways.\n\n(a) knock a Medium target or smaller prone as a reaction to it missing on a melee attack against the grandmaster;\n\n(b) automatically pass a Dexterity saving throw;\n\n(c) take only half damage from an enemy attack as a reaction, or\n\n(d) double the grandmaster proficiency bonus (+5) and gain advantage on their next Strength (Athletics) or Dexterity (Acrobatics) check.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Muay Thai",
+      "description": "Martial Discipline: The grandmaster modifies the following attacks.\n\n-\n\nPunch. Hit: 13 (2d4+8); make two punch attacks in place of one normal soft attack. -\n\nElbow. The grandmaster can use an elbow wi",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "The grandmaster modifies the following attacks.\n\n-\n\nPunch. Hit: 13 (2d4+8); make two punch attacks in place of one normal soft attack. -\n\nElbow. The grandmaster can use an elbow with their kung-fu action. If so, roll all damage dice twice and take the higher values. -\n\nJump Kick. If the grandmaster moves at least 10 feet towards its target before making its kung-fu attack, it’s damage increases to 19 (2d10+8). -\n\nRoundhouse Kick. The grandmaster loses advantage with their multiattack, but the damage increases to 19 (2d10 + 8). -\n\nKnee. A hit Medium-sized target is pushed 5 feet. If the target hits an obstacle, it takes 5 damage.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "The grandmaster modifies the following attacks.\n\n-\n\nPunch. Hit: 13 (2d4+8); make two punch attacks in place of one normal soft attack. -\n\nElbow. The grandmaster can use an elbow with their kung-fu action. If so, roll all damage dice twice and take the higher values. -\n\nJump Kick. If the grandmaster moves at least 10 feet towards its target before making its kung-fu attack, it’s damage increases to 19 (2d10+8). -\n\nRoundhouse Kick. The grandmaster loses advantage with their multiattack, but the damage increases to 19 (2d10 + 8). -\n\nKnee. A hit Medium-sized target is pushed 5 feet. If the target hits an obstacle, it takes 5 damage.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Praying Mantis",
+      "description": "Martial Discipline: -\n\nThe grandmaster gains a +1 bonus to AC. -\n\nIf an enemy misses on a melee attack against the grandmaster, the grandmaster can make a single melee attack against that target as a ",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster gains a +1 bonus to AC. -\n\nIf an enemy misses on a melee attack against the grandmaster, the grandmaster can make a single melee attack against that target as a reaction—on a hit, the grandmaster inflicts half damage. If they score a critical hit, the target has disadvantage on its next melee attack against the grandmaster. -\n\nThe grandmaster has advantage against attempts to be moved against their will.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster gains a +1 bonus to AC. -\n\nIf an enemy misses on a melee attack against the grandmaster, the grandmaster can make a single melee attack against that target as a reaction—on a hit, the grandmaster inflicts half damage. If they score a critical hit, the target has disadvantage on its next melee attack against the grandmaster. -\n\nThe grandmaster has advantage against attempts to be moved against their will.",
+          "ac_delta": 1,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Snake Style",
+      "description": "Martial Discipline: -\n\nAt the beginning of the grandmaster’s turn, for free, select one creature the grandmaster can see to gain a +1 bonus to AC against it until the beginning of the grandmaster’s ne",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nAt the beginning of the grandmaster’s turn, for free, select one creature the grandmaster can see to gain a +1 bonus to AC against it until the beginning of the grandmaster’s next turn. -\n\nIf the grandmaster rolls a 1 on any damage die with its first attack with mulitattack, they gain an additional melee attack against the same target as part of that action.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nAt the beginning of the grandmaster’s turn, for free, select one creature the grandmaster can see to gain a +1 bonus to AC against it until the beginning of the grandmaster’s next turn. -\n\nIf the grandmaster rolls a 1 on any damage die with its first attack with mulitattack, they gain an additional melee attack against the same target as part of that action.",
+          "ac_delta": 1,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Taekwondo",
+      "description": "Martial Discipline: -\n\nIf the grandmaster is not grappled or if their legs are unrestrained, they gains a +4 damage bonus with Kung-Fu hits. -\n\nIf the grandmaster moves at least 20 feet towards a crea",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nIf the grandmaster is not grappled or if their legs are unrestrained, they gains a +4 damage bonus with Kung-Fu hits. -\n\nIf the grandmaster moves at least 20 feet towards a creature and makes a multiattack, the first attack automatically hits. -\n\nIf the grandmaster scores a critical hit against a target their size or smaller, the grandmaster inflicts maximum damage. This can only be done once after initiative is rolled.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nIf the grandmaster is not grappled or if their legs are unrestrained, they gains a +4 damage bonus with Kung-Fu hits. -\n\nIf the grandmaster moves at least 20 feet towards a creature and makes a multiattack, the first attack automatically hits. -\n\nIf the grandmaster scores a critical hit against a target their size or smaller, the grandmaster inflicts maximum damage. This can only be done once after initiative is rolled.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Tai Chi",
+      "description": "Martial Discipline: -\n\nIf a creature’s melee attack roll against the grandmaster misses, the difference between the attack result and the grandmaster’s AC becomes a damage bonus on their next melee at",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nIf a creature’s melee attack roll against the grandmaster misses, the difference between the attack result and the grandmaster’s AC becomes a damage bonus on their next melee attack (max 5 damage). This attack must be made on the grandmaster’s next turn against the target that missed the grandmaster. -\n\nIf a creature’s melee attack roll against the grandmaster is a natural 1, they can knock the target prone and make a melee attack as a reaction.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nIf a creature’s melee attack roll against the grandmaster misses, the difference between the attack result and the grandmaster’s AC becomes a damage bonus on their next melee attack (max 5 damage). This attack must be made on the grandmaster’s next turn against the target that missed the grandmaster. -\n\nIf a creature’s melee attack roll against the grandmaster is a natural 1, they can knock the target prone and make a melee attack as a reaction.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    },
+    {
+      "name": "Tiger Claw",
+      "description": "Martial Discipline: -\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster can spend 20 feet of movement and move to occupy the same space as their opponent— the grandmaster no longer occupi",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "-\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster can spend 20 feet of movement and move to occupy the same space as their opponent— the grandmaster no longer occupies a space around said opponent, and allies can attack through the grandmaster. Any target occupying the grandmaster’s space cannot use the Disengage action. -\n\nIf the grandmaster hits a target, the grandmaster can can use a bonus action to inflict additional 8 slashing damage. This damage is not part of the same attack action and thus is not multiplied with a critical hit.",
+        "um5_trait": {
+          "category": "Martial Discipline",
+          "body_md": "-\n\nThe grandmaster gains a +5 bonus to speed. -\n\nThe grandmaster can spend 20 feet of movement and move to occupy the same space as their opponent— the grandmaster no longer occupies a space around said opponent, and allies can attack through the grandmaster. Any target occupying the grandmaster’s space cannot use the Disengage action. -\n\nIf the grandmaster hits a target, the grandmaster can can use a bonus action to inflict additional 8 slashing damage. This damage is not part of the same attack action and thus is not multiplied with a critical hit.",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "resistances": "",
+          "immunities": ""
+        }
+      },
+      "reference": "UM5 Xenobestiary (Traits)"
+    }
+  ]
+}

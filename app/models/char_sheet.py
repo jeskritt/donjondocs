@@ -8,7 +8,7 @@ Interactions:
 
 import uuid
 from typing import Optional
-from sqlalchemy import String, Integer, Boolean, ForeignKey, UniqueConstraint
+from sqlalchemy import String, Integer, Boolean, ForeignKey, Index, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base, TimestampMixin
@@ -19,14 +19,15 @@ def generate_uuid() -> str:
 class GlobalAbility(Base, TimestampMixin):
     __tablename__ = "global_ability"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_ability_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_ability_name_source_ref_owner'),
+        Index('ix_global_ability_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     source: Mapped[str] = mapped_column(String)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     features: Mapped[Optional[str]] = mapped_column(String, nullable=True) # JSON list or comma separated
     owner_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("users.id"), nullable=True)
 
@@ -34,13 +35,13 @@ class GlobalAbility(Base, TimestampMixin):
 class GlobalClass(Base, TimestampMixin):
     __tablename__ = "global_class"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_class_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_class_name_source_ref_owner'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     hit_dice: Mapped[str] = mapped_column(String)
     primary_ability: Mapped[str] = mapped_column(String)
     saving_throws: Mapped[str] = mapped_column(String)
@@ -52,14 +53,14 @@ class GlobalClass(Base, TimestampMixin):
 class GlobalAttribute(Base, TimestampMixin):
     __tablename__ = "global_attribute"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_attribute_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_attribute_name_source_ref_owner'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     alias: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     source: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     owner_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("users.id"), nullable=True)
 
@@ -67,7 +68,7 @@ class GlobalAttribute(Base, TimestampMixin):
 class GlobalSkill(Base, TimestampMixin):
     __tablename__ = "global_skill"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_skill_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_skill_name_source_ref_owner'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
@@ -76,7 +77,7 @@ class GlobalSkill(Base, TimestampMixin):
     # rulebook list example in-play uses rather than a definition paragraph.
     example_uses: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     specialties: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     attribute: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     source: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     owner_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("users.id"), nullable=True)
@@ -85,13 +86,14 @@ class GlobalSkill(Base, TimestampMixin):
 class GlobalItem(Base, TimestampMixin):
     __tablename__ = "global_item"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_item_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_item_name_source_ref_owner'),
+        Index('ix_global_item_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     weight: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     value: Mapped[Optional[str]] = mapped_column(String, nullable=True)
@@ -106,13 +108,14 @@ class GlobalItem(Base, TimestampMixin):
 class GlobalWeapon(Base, TimestampMixin):
     __tablename__ = "global_weapon"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_weapon_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_weapon_name_source_ref_owner'),
+        Index('ix_global_weapon_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     damage: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     damage_type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
@@ -127,13 +130,14 @@ class GlobalWeapon(Base, TimestampMixin):
 class GlobalArmor(Base, TimestampMixin):
     __tablename__ = "global_armor"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_armor_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_armor_name_source_ref_owner'),
+        Index('ix_global_armor_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     armor_class: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     # Numeric breakdown driving AC computation. base_ac is the armor's flat
@@ -156,13 +160,14 @@ class GlobalArmor(Base, TimestampMixin):
 class GlobalCombatManeuver(Base, TimestampMixin):
     __tablename__ = "global_combat_maneuver"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_combat_maneuver_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_combat_maneuver_name_source_ref_owner'),
+        Index('ix_global_combat_maneuver_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     tradition: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     exertion: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     activation: Mapped[Optional[str]] = mapped_column(String, nullable=True)
@@ -173,13 +178,14 @@ class GlobalCombatManeuver(Base, TimestampMixin):
 class GlobalSpell(Base, TimestampMixin):
     __tablename__ = "global_spell"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_spell_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_spell_name_source_ref_owner'),
+        Index('ix_global_spell_source_ref', 'source', 'reference'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     level: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     school: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     classes: Mapped[Optional[str]] = mapped_column(String, nullable=True)
@@ -195,13 +201,13 @@ class GlobalSpell(Base, TimestampMixin):
 class GlobalDestiny(Base, TimestampMixin):
     __tablename__ = "global_destiny"
     __table_args__ = (
-        UniqueConstraint('name', 'source', 'owner_id', name='uq_global_destiny_name_source_owner'),
+        UniqueConstraint('name', 'source', 'reference', 'owner_id', name='uq_global_destiny_name_source_ref_owner'),
     )
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
     name: Mapped[str] = mapped_column(String)
     description: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reference: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    reference: Mapped[str] = mapped_column(String, nullable=False, default="", server_default="")
     src_inspiration: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     inspiration_feat: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     fullfillment: Mapped[Optional[str]] = mapped_column(String, nullable=True)

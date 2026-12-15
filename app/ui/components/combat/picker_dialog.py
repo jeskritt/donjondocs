@@ -17,6 +17,7 @@ from nicegui import ui
 
 logger = logging.getLogger(__name__)
 
+from app.rule_systems import SheetStyle, compatible_catalog_styles, short_label_for_style
 from app.schemas.combat import (
     CombatEncounterState,
     Combatant,
@@ -42,7 +43,12 @@ from app.services.combat_difficulty import (
 from app.services.combat_engine import generate_combatant_names
 from app.services.combat_parser import extract_character_combat_stats, parse_combat_stats
 from app.services.session import service_session
-from app.services.stat_block_library import StatBlockPreset, list_ally_presets
+from app.services.stat_block_library import (
+    StatBlockPreset,
+    apply_monster_templates_and_scaling,
+    list_ally_presets,
+    list_monster_templates,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
@@ -64,8 +70,94 @@ async def open_catalog_picker_dialog(
     active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
     show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
+    compat_styles = compatible_catalog_styles(style, "monsters")
+    five_e_mods_enabled = not (sra2_mode or draw_steel_mode or daggerheart_mode or shadowdark_mode)
     async with service_session() as session:
-        presets = await list_ally_presets(session, style, user)
+        presets = await list_ally_presets(session, style, user, include_styles=[style])
+        all_templates = (
+            await list_monster_templates(
+                session,
+                compat_styles,
+                owner_id=user.id,
+                primary_style=style,
+            )
+            if five_e_mods_enabled
+            else []
+        )
+    template_by_id: dict[str, dict] = {t["id"]: t for t in all_templates}
+
+    def _template_options_for_filter(
+        tpl_source: str,
+        active_styles: list[SheetStyle],
+        selected_ids: list[str] | None = None,
+    ) -> dict[str, str]:
+        keep_ids = set(selected_ids or [])
+        if tpl_source == "__all__":
+            return {t["id"]: t["label"] for t in all_templates}
+        if tpl_source and tpl_source != "__default__":
+            return {
+                t["id"]: t["label"]
+                for t in all_templates
+                if t["source_system"] == tpl_source or t["id"] in keep_ids
+            }
+        style_vals = {s.value for s in active_styles}
+        # Voidrunner shares A5e templates; D&D 2024 shares SRD 5.1 templates
+        if SheetStyle.VOIDRUNNER in active_styles and SheetStyle.A5E in compat_styles:
+            style_vals.add(SheetStyle.A5E.value)
+        if SheetStyle.DND5E in compat_styles and (SheetStyle.DND5E_2024 in active_styles or style != SheetStyle.UM5):
+            style_vals.add(SheetStyle.DND5E.value)
+        return {
+            t["id"]: t["label"]
+            for t in all_templates
+            if t["source_system"] in style_vals or t["id"] in keep_ids
+        }
+
+    def _template_source_options() -> dict[str, str]:
+        counts: dict[str, int] = {}
+        for t in all_templates:
+            ss = t["source_system"]
+            counts[ss] = counts.get(ss, 0) + 1
+        opts: dict[str, str] = {
+            "__default__": "Current System",
+            "__all__": f"All 5e Systems ({len(all_templates)})",
+        }
+        for s in compat_styles:
+            if s.value in counts:
+                opts[s.value] = f"{short_label_for_style(s)} ({counts[s.value]})"
+        return opts
+
+    def _scaling_options(m_ac: int | None = None, m_hp: int | None = None) -> dict[str, str]:
+        um5_lbl = (
+            f"UM5 Minion (listed: AC {m_ac}, HP {m_hp})"
+            if m_ac is not None and m_hp is not None
+            else "UM5 Minion (AC -1, HP ÷ 4)"
+        )
+        one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
+        a5e_horde_lbl = "A5e Horde (HP 8 + CR + CON, +CR dmg)"
+        a5e_elite_lbl = "A5e Elite (2× HP, Elite Recovery, 2× CR)"
+        if is_a5e_style(style):
+            return {
+                "normal": "Normal",
+                "a5e_horde": a5e_horde_lbl,
+                "a5e_elite": a5e_elite_lbl,
+                "minion_1hp": one_hp_lbl,
+                "minion_um5": um5_lbl,
+            }
+        if style == SheetStyle.UM5:
+            return {
+                "normal": "Normal",
+                "minion_um5": um5_lbl,
+                "minion_1hp": one_hp_lbl,
+                "a5e_horde": a5e_horde_lbl,
+                "a5e_elite": a5e_elite_lbl,
+            }
+        return {
+            "normal": "Normal",
+            "minion_1hp": one_hp_lbl,
+            "minion_um5": um5_lbl,
+            "a5e_horde": a5e_horde_lbl,
+            "a5e_elite": a5e_elite_lbl,
+        }
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -73,7 +165,7 @@ async def open_catalog_picker_dialog(
     with dlg, ui.card().classes("w-full max-w-xl max-h-[88vh] overflow-y-auto").style(DIALOG_CARD_STYLE):
         ui.label("Add from Creature Catalog & System Stat Blocks").classes("text-lg font-bold text-white mb-1")
 
-        if not presets:
+        if not presets and len(compat_styles) <= 1:
             ui.label(
                 "No stat blocks found for this system or your Creature Catalog yet. "
                 "Add creatures in the Creature Catalog or use 'Add Custom / PC'."
@@ -83,14 +175,19 @@ async def open_catalog_picker_dialog(
             return
 
         preset_by_label: dict[str, StatBlockPreset] = {}
-        for p in presets:
-            lbl = p.label
-            if lbl in preset_by_label:
-                n = 2
-                while f"{lbl} ({n})" in preset_by_label:
-                    n += 1
-                lbl = f"{lbl} ({n})"
-            preset_by_label[lbl] = p
+
+        def _rebuild_preset_map(loaded_presets: list[StatBlockPreset]) -> None:
+            preset_by_label.clear()
+            for p in loaded_presets:
+                lbl = p.label
+                if lbl in preset_by_label:
+                    n = 2
+                    while f"{lbl} ({n})" in preset_by_label:
+                        n += 1
+                    lbl = f"{lbl} ({n})"
+                preset_by_label[lbl] = p
+
+        _rebuild_preset_map(presets)
 
         source_filter = ui.toggle(
             options=(
@@ -112,10 +209,37 @@ async def open_catalog_picker_dialog(
                 value="All",
             ).props("dense unelevated size=sm color=deep-purple-8").classes("mb-2")
 
+        def _book_options() -> dict[str, str]:
+            books = sorted({
+                p.source_book for p in preset_by_label.values()
+                if p.source_group == "Library" and p.source_book
+            })
+            opts = {"__all__": f"All Source Books ({len(books)})" if books else "All Source Books"}
+            for b in books:
+                opts[b] = b
+            return opts
+
+        systems_sel = None
+        book_sel = None
+        with ui.row().classes("w-full gap-2 items-center mb-2 flex-wrap"):
+            if len(compat_styles) > 1:
+                sys_opts = {s.value: short_label_for_style(s) for s in compat_styles}
+                systems_sel = ui.select(
+                    options=sys_opts,
+                    value=[style.value],
+                    multiple=True,
+                    label="Rule Systems",
+                ).props("dense outlined options-dense use-chips").classes("flex-1 min-w-[200px]")
+            book_sel = ui.select(
+                options=_book_options(),
+                value="__all__",
+                label="Source Book",
+            ).props("dense outlined options-dense").classes("flex-1 min-w-[180px]")
+
         all_labels = list(preset_by_label.keys())
         sel = ui.select(
             options=all_labels,
-            value=all_labels[0],
+            value=all_labels[0] if all_labels else None,
             label="Choose creature / stat block",
             with_input=True,
         ).props("dense outlined").classes("w-full")
@@ -148,6 +272,40 @@ async def open_catalog_picker_dialog(
             num_copies_in = ui.checkbox("Number copies (1, 2…)", value=False).props("dense")
             keep_in = ui.checkbox("Keep (party NPC)", value=False).props("dense")
             hidden_in = ui.checkbox("Start Hidden (Wave / Reserve)", value=False).props("dense")
+
+        mod_box = None
+        scaling_sel = None
+        tpl_source_sel = None
+        templates_sel = None
+        if five_e_mods_enabled:
+            init_tpl_opts = _template_options_for_filter("__default__", [style])
+            with ui.column().classes(
+                "w-full gap-1 mt-2 p-2 rounded border border-amber-500/30 bg-amber-950/15"
+            ) as mod_box:
+                ui.label("Minion Scaling & Templates").classes(
+                    "text-xs font-semibold uppercase tracking-wider text-amber-300"
+                )
+                with ui.row().classes("w-full gap-2 items-center flex-wrap"):
+                    scaling_sel = ui.select(
+                        options=_scaling_options(),
+                        value="normal",
+                        label="Minion / Scaling",
+                    ).props("dense outlined options-dense").classes("flex-1 min-w-[200px]")
+                    if all_templates:
+                        tpl_source_sel = ui.select(
+                            options=_template_source_options(),
+                            value="__default__",
+                            label="Template Source",
+                        ).props("dense outlined options-dense").classes("flex-1 min-w-[160px]")
+                if all_templates:
+                    templates_sel = ui.select(
+                        options=init_tpl_opts,
+                        value=[],
+                        multiple=True,
+                        with_input=True,
+                        label="Attach Templates / Traits (optional)",
+                    ).props("dense outlined options-dense use-chips clearable").classes("w-full")
+                    templates_sel.set_visibility(bool(init_tpl_opts))
 
         ui.separator().classes("my-2")
         ui.label("Auto-Parsed Combat Stats (editable before adding)").classes(
@@ -277,7 +435,14 @@ async def open_catalog_picker_dialog(
         imm_in = None if daggerheart_mode else ui.input("Immunities", value="").props("dense outlined").classes("w-full mt-1")
         cimm_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
 
-        parsed_meta: dict = {"light_count": 2, "serious_count": 1, "ds_extra": {}, "dh_extra": {}}
+        parsed_meta: dict = {
+            "light_count": 2,
+            "serious_count": 1,
+            "ds_extra": {},
+            "dh_extra": {},
+            "um5_body_md": None,
+            "monster_role": "standard",
+        }
 
         def _sync_preview(_=None):
             preset = preset_by_label.get(sel.value)
@@ -347,9 +512,86 @@ async def open_catalog_picker_dialog(
                 parsed_meta["light_count"] = int(parsed.get("light_count", 2))
                 parsed_meta["serious_count"] = int(parsed.get("serious_count", 1))
             else:
-                hp_in.set_value(parsed.get("hp_max", 10))
-                ac_in.set_value(parsed.get("ac", 10))
+                base_hp_v = int(parsed.get("hp_max", 10))
+                base_ac_v = int(parsed.get("ac", 10))
                 dr_in.set_value(parsed.get("dr", 0))
+                detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr")) or ""
+                base_vuln_v = parsed.get("vulnerabilities", "")
+                base_res_v = parsed.get("resistances", "")
+                base_imm_v = parsed.get("immunities", "")
+                base_cimm_v = parsed.get("condition_immunities", "")
+                extra_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
+                detected_role = str(extra_m.get("monster_role") or parsed.get("monster_role") or "standard").lower()
+                if detected_role not in ("standard", "elite", "horde", "heroic"):
+                    detected_role = "standard"
+
+                parsed_meta["um5_body_md"] = None
+                if five_e_mods_enabled and scaling_sel is not None:
+                    m_ac = extra_m.get("minion_ac")
+                    m_hp = extra_m.get("minion_hp")
+                    new_scale_opts = _scaling_options(
+                        int(m_ac) if m_ac is not None else None,
+                        int(m_hp) if m_hp is not None else None,
+                    )
+                    if scaling_sel.options != new_scale_opts:
+                        scaling_sel.options = new_scale_opts
+                        scaling_sel.update()
+                    # If user picked a UM5 stat block inside a non-UM5 encounter (on default source), include UM5 traits too
+                    if (
+                        templates_sel is not None
+                        and (tpl_source_sel is None or tpl_source_sel.value == "__default__")
+                        and preset.source_system == SheetStyle.UM5.value
+                    ):
+                        cur_sys_vals = list(systems_sel.value or []) if systems_sel is not None else [style.value]
+                        cur_styles = [SheetStyle(v) for v in cur_sys_vals if v in {s.value for s in compat_styles}] or [style]
+                        if SheetStyle.UM5 not in cur_styles:
+                            cur_styles.append(SheetStyle.UM5)
+                        refreshed_tpls = _template_options_for_filter("__default__", cur_styles, list(templates_sel.value or []))
+                        if templates_sel.options != refreshed_tpls:
+                            templates_sel.options = refreshed_tpls
+                            templates_sel.set_visibility(bool(refreshed_tpls))
+                            templates_sel.update()
+
+                    chosen_traits = [
+                        template_by_id[tid]
+                        for tid in (templates_sel.value or [] if templates_sel is not None else [])
+                        if tid in template_by_id
+                    ]
+                    s_mode = str(scaling_sel.value or "normal")
+                    if s_mode != "normal" or chosen_traits:
+                        applied = apply_monster_templates_and_scaling(
+                            base_name=preset.name,
+                            base_ac=base_ac_v,
+                            base_hp=base_hp_v,
+                            base_cr=detected_cr,
+                            base_vulnerabilities=base_vuln_v,
+                            base_resistances=base_res_v,
+                            base_immunities=base_imm_v,
+                            base_condition_immunities=base_cimm_v,
+                            base_monster_role=detected_role,
+                            base_body_md=preset.body_md,
+                            selected_traits=chosen_traits,
+                            scaling_mode=s_mode,
+                            minion_ac=int(m_ac) if m_ac is not None else None,
+                            minion_hp=int(m_hp) if m_hp is not None else None,
+                        )
+                        name_in.set_value(applied["name"])
+                        base_hp_v = applied["hp_max"]
+                        base_ac_v = applied["ac"]
+                        detected_cr = normalize_cr(applied["cr"]) or detected_cr
+                        detected_role = applied["monster_role"]
+                        if vuln_in is not None:
+                            vuln_in.set_value(applied["vulnerabilities"])
+                        if res_in is not None:
+                            res_in.set_value(applied["resistances"])
+                        if imm_in is not None:
+                            imm_in.set_value(applied["immunities"])
+                        if cimm_in is not None:
+                            cimm_in.set_value(applied["condition_immunities"])
+                        parsed_meta["um5_body_md"] = applied["body_md"]
+
+                hp_in.set_value(base_hp_v)
+                ac_in.set_value(base_ac_v)
                 if shadowdark_mode and lv_in is not None:
                     sd_lv = parsed.get("level")
                     if sd_lv is None and preset.challenge_rating:
@@ -358,17 +600,17 @@ async def open_catalog_picker_dialog(
                             sd_lv = max(0, min(20, int(raw_lv)))
                     lv_in.set_value(sd_lv)
                 elif cr_in is not None:
-                    detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr"))
                     cr_in.set_value(detected_cr or "")
+                parsed_meta["monster_role"] = detected_role
                 if role_in is not None:
-                    detected_role = parsed.get("monster_role", "standard")
-                    role_in.set_value(detected_role if detected_role in ("standard", "elite", "horde", "heroic") else "standard")
+                    role_in.set_value(detected_role)
                 if heroic_lv_in is not None:
                     heroic_lv_in.set_value(0)
 
         def _apply_source_filter(_=None):
             want = source_filter.value
             want_tier = tier_filter.value if tier_filter is not None else "All"
+            want_book = book_sel.value if book_sel is not None else "__all__"
             if daggerheart_mode and want in {"Adversary", "Environment"}:
                 filtered = [
                     lbl for lbl, p in preset_by_label.items()
@@ -384,6 +626,12 @@ async def open_catalog_picker_dialog(
                     lbl for lbl, p in preset_by_label.items()
                     if want == "All" or p.source_group == want
                 ]
+            if want_book and want_book != "__all__":
+                filtered = [
+                    lbl for lbl in filtered
+                    if preset_by_label[lbl].source_group == "Creature Catalog"
+                    or preset_by_label[lbl].source_book == want_book
+                ]
             if daggerheart_mode and want_tier != "All":
                 t_int = int(want_tier)
                 filtered = [
@@ -391,15 +639,65 @@ async def open_catalog_picker_dialog(
                     if (preset_by_label[lbl].extra_meta or {}).get("tier") == t_int
                 ]
             sel.options = filtered
-            if filtered:
-                sel.value = filtered[0]
+            sel.value = filtered[0] if filtered else None
             sel.update()
             _sync_preview()
 
+        if systems_sel is not None:
+            async def _on_systems_change(_=None):
+                chosen_vals = list(systems_sel.value or [])
+                if not chosen_vals:
+                    chosen_styles = [style]
+                else:
+                    chosen_styles = [SheetStyle(v) for v in chosen_vals if v in {s.value for s in compat_styles}]
+                    if not chosen_styles:
+                        chosen_styles = [style]
+                async with service_session() as session:
+                    new_presets = await list_ally_presets(
+                        session, style, user, include_styles=chosen_styles
+                    )
+                _rebuild_preset_map(new_presets)
+                if book_sel is not None:
+                    new_books = _book_options()
+                    book_sel.options = new_books
+                    if book_sel.value not in new_books:
+                        book_sel.value = "__all__"
+                    book_sel.update()
+                if templates_sel is not None:
+                    tpl_src = str(tpl_source_sel.value or "__default__") if tpl_source_sel is not None else "__default__"
+                    new_tpls = _template_options_for_filter(tpl_src, chosen_styles, list(templates_sel.value or []))
+                    templates_sel.options = new_tpls
+                    templates_sel.set_visibility(bool(new_tpls))
+                    templates_sel.update()
+                _apply_source_filter()
+
+            systems_sel.on_value_change(_on_systems_change)
+
         source_filter.on_value_change(_apply_source_filter)
+        if book_sel is not None:
+            book_sel.on_value_change(_apply_source_filter)
         if tier_filter is not None:
             tier_filter.on_value_change(_apply_source_filter)
+        if tpl_source_sel is not None and templates_sel is not None:
+            def _on_tpl_source_change(_=None):
+                cur_sys_vals = list(systems_sel.value or []) if systems_sel is not None else [style.value]
+                cur_styles = [SheetStyle(v) for v in cur_sys_vals if v in {s.value for s in compat_styles}] or [style]
+                new_tpls = _template_options_for_filter(
+                    str(tpl_source_sel.value or "__default__"),
+                    cur_styles,
+                    list(templates_sel.value or []),
+                )
+                templates_sel.options = new_tpls
+                templates_sel.set_visibility(bool(new_tpls))
+                templates_sel.update()
+
+            tpl_source_sel.on_value_change(_on_tpl_source_change)
+
         sel.on_value_change(_sync_preview)
+        if scaling_sel is not None:
+            scaling_sel.on_value_change(_sync_preview)
+        if templates_sel is not None:
+            templates_sel.on_value_change(_sync_preview)
         _sync_preview()
 
         def _parse_tri(raw: str) -> list[int]:
@@ -450,7 +748,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         hp_max=hp_max_v,
                         hp_current=hp_max_v,
@@ -504,7 +802,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         hp_max=pool_max,
                         hp_current=pool_max,
@@ -538,7 +836,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         init_mod=init_mod_val,
                         vulnerabilities=(vuln_in.value or "").strip()[:500],
@@ -561,7 +859,11 @@ async def open_catalog_picker_dialog(
                         if (lv_in is not None and lv_in.value not in (None, ""))
                         else None
                     )
-                    role_val = (role_in.value or "standard") if role_in is not None else "standard"
+                    role_val = (
+                        (role_in.value or "standard")
+                        if role_in is not None
+                        else str(parsed_meta.get("monster_role") or "standard")
+                    )
                     heroic_val = (
                         max(0, min(20, int(heroic_lv_in.value or 0)))
                         if (heroic_lv_in is not None and role_val == "heroic")
@@ -575,7 +877,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         init_mod=init_mod_val,
                         hp_max=hp_val,

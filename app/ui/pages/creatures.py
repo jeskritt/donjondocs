@@ -45,6 +45,7 @@ from app.services.creature_service import (
 from app.services.session import service_session
 from app.ui.auth import current_user_context
 from app.ui.async_helpers import defer_load
+from app.ui.components.creature_library_seed import open_creature_library_seed_dialog
 from app.ui.components.header import build_header
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.components.sidebar import build_sidebar
@@ -136,33 +137,41 @@ async def creatures_page():
             out.append(r)
         return out
 
-    def _open_editor(existing: dict | None):
-        """Open the create/edit dialog. `existing` None → create, else patch."""
-        is_new = existing is None
-        seed_body = _read_template() if is_new else existing["body_md"]
-        # Decompose the comma-joined type into a list for the multi-select.
-        initial_types = (
-            [t.strip() for t in (existing["creature_type"].split(",") if existing else []) if t.strip()]
-            if not is_new else []
-        )
+    def _open_editor(existing: dict | None, seeded: dict | None = None):
+        """Open the create/edit dialog. `existing` None → create, else patch.
 
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-3xl").style(DIALOG_CARD_STYLE):
+        When `seeded` is supplied for a new creature (via "Clone from Library"),
+        pre-populates name, metadata, and Markdown body from the seeded library entry.
+        """
+        is_new = existing is None
+        src = existing if not is_new else (seeded or {})
+        seed_body = (src.get("body_md") if src else None) if not is_new or seeded else _read_template()
+        if seed_body is None:
+            seed_body = _read_template()
+        # Decompose the comma-joined type into a list for the multi-select.
+        raw_types = src.get("creature_type") or ""
+        initial_types = [t.strip() for t in raw_types.split(",") if t.strip()]
+
+        with ui.context.client.content:
+            dialog = ui.dialog()
+            dialog.on("hide", lambda: dialog.delete() if not dialog.is_deleted else None)
+        with dialog, ui.card().classes("w-full max-w-3xl").style(DIALOG_CARD_STYLE):
             ui.label("New Creature" if is_new else "Edit Creature").classes(
                 "text-lg font-bold mb-2 text-white"
             )
 
-            name_in = ui.input("Name*", value=(existing["name"] if existing else "")).props("dense").classes("w-full")
+            name_in = ui.input("Name*", value=(src.get("name") or "")).props("dense").classes("w-full")
 
             with ui.row().classes("w-full gap-2"):
                 size_in = ui.select(
                     options=list(CREATURE_SIZES),
-                    value=(existing["size"] if existing and existing["size"] in CREATURE_SIZES else None),
+                    value=(src.get("size") if src.get("size") in CREATURE_SIZES else None),
                     label="Size",
                     with_input=True,
                 ).props("dense").classes("flex-1")
                 cr_in = ui.input(
                     "Challenge Rating",
-                    value=(existing["challenge_rating"] if existing else ""),
+                    value=(src.get("challenge_rating") or ""),
                     placeholder="0, 1/8, 1/4, 1/2, 1, 2, …",
                 ).props("dense").classes("flex-1")
 
@@ -176,14 +185,14 @@ async def creatures_page():
 
             habitat_in = ui.input(
                 "Habitat",
-                value=(existing["habitat"] if existing else "Any"),
+                value=(src.get("habitat") or "Any"),
                 placeholder="Any (or comma-separated list)",
             ).props("dense").classes("w-full")
 
             with ui.row().classes("w-full items-center gap-4"):
                 public_in = ui.checkbox(
                     "Public — visible to all logged-in users",
-                    value=(existing["is_public"] if existing else False),
+                    value=(bool(existing["is_public"]) if existing else False),
                 )
                 ui.label("Columns:").classes("text-sm text-gray-400 ml-4")
                 columns_in = ui.toggle(
@@ -210,22 +219,39 @@ async def creatures_page():
                         return
                     body_in.set_value(_read_template((e.value or "Monster").lower()))
 
-                with ui.row().classes("w-full items-center gap-2 -mt-1"):
-                    ui.label("Seed template:").classes("text-xs text-gray-500")
-                    ui.select(
-                        options=[
-                            "Monster",
-                            "A5e Monster",
-                            "Cyberpunk 5e NPC",
-                            "Shadowdark Monster",
-                            "Daggerheart Adversary",
-                            "Daggerheart Environment",
-                            "Vehicle",
-                            "Shadowrun Threat",
-                        ],
-                        value="Monster",
-                        on_change=_swap_template,
-                    ).props("dense options-dense").classes("w-48")
+                def _apply_library_seed(payload: dict[str, str]):
+                    name_in.set_value(payload.get("name") or "")
+                    body_in.set_value(payload.get("body_md") or "")
+                    sz = payload.get("size") or ""
+                    size_in.set_value(sz if sz in CREATURE_SIZES else None)
+                    raw_t = payload.get("creature_type") or ""
+                    type_in.set_value([t.strip() for t in raw_t.split(",") if t.strip()])
+                    cr_in.set_value(payload.get("challenge_rating") or "")
+                    notify_success(f"Seeded {payload.get('name')!r} from System Library")
+
+                with ui.row().classes("w-full items-center justify-between gap-2 -mt-1 flex-wrap"):
+                    with ui.row().classes("items-center gap-2"):
+                        ui.label("Seed template:").classes("text-xs text-gray-500")
+                        ui.select(
+                            options=[
+                                "Monster",
+                                "A5e Monster",
+                                "Cyberpunk 5e NPC",
+                                "Shadowdark Monster",
+                                "Daggerheart Adversary",
+                                "Daggerheart Environment",
+                                "Vehicle",
+                                "Shadowrun Threat",
+                            ],
+                            value="Monster",
+                            on_change=_swap_template,
+                        ).props("dense options-dense").classes("w-48")
+                    ui.button(
+                        "Seed from System Library…",
+                        icon="menu_book",
+                        on_click=lambda: open_creature_library_seed_dialog(user, _apply_library_seed),
+                        color=None,
+                    ).props("flat dense").classes("text-amber-300")
 
             async def _apply_parser():
                 """Run the parser against the current textarea content and
@@ -438,7 +464,15 @@ async def creatures_page():
         """
         with ui.row().classes("w-full items-center justify-between mb-4 gap-3 flex-wrap"):
             ui.label("Creature Catalog").classes("text-2xl font-bold text-white")
-            with ui.row().classes("gap-2 items-center"):
+            with ui.row().classes("gap-2 items-center flex-wrap"):
+                ui.button(
+                    "Clone from Library",
+                    icon="menu_book",
+                    on_click=lambda: open_creature_library_seed_dialog(
+                        user,
+                        lambda payload: _open_editor(None, seeded=payload),
+                    ),
+                ).props("unelevated").style("background: #B45309 !important; border-radius: 8px;")
                 ui.button("Import", icon="upload", on_click=_open_import_dialog).props(
                     "unelevated"
                 ).style("background: #374151 !important; border-radius: 8px;")
@@ -488,8 +522,8 @@ async def creatures_page():
         rows = _visible_rows()
         if not rows:
             ui.label(
-                "No creatures yet. Click 'New Creature' to author one, or "
-                "'Import' to load an exported .json."
+                "No creatures yet. Click 'New Creature' to author one, 'Clone from Library' "
+                "to seed from built-in bestiaries, or 'Import' to load an exported .json."
             ).classes("text-gray-400 italic mt-4")
             return
 
