@@ -581,6 +581,8 @@ def apply_monster_templates_and_scaling(
     cr_int = max(0, int(round(cr_float)))
     con_mod = _parse_con_mod_from_md(base_body_md)
     monster_role = (base_monster_role or "standard").strip().lower()
+    already_elite = monster_role == "elite"
+    already_horde = monster_role == "horde"
 
     if mode == "minion_um5":
         ac = int(minion_ac) if minion_ac is not None else max(1, ac - 1)
@@ -588,10 +590,12 @@ def apply_monster_templates_and_scaling(
     elif mode == "minion_1hp":
         hp = 1
     elif mode == "a5e_horde":
-        hp = max(1, 8 + cr_int + con_mod)
+        if not already_horde:
+            hp = max(1, 8 + cr_int + con_mod)
         monster_role = "horde"
     elif mode == "a5e_elite":
-        hp = max(1, hp * 2)
+        if not already_elite:
+            hp = max(1, hp * 2)
         monster_role = "elite"
 
     # Estimate hit dice formula from base HP line for +HP/HD traits & Max Hit Dice templates (e.g., GeneFunk Legendary)
@@ -692,23 +696,33 @@ def apply_monster_templates_and_scaling(
             f"> ***Minion (1-HP Mode).*** AC {ac}, HP 1 (defeated by any hit; takes no damage on a successful saving throw against an effect that deals half damage on a save)."
         )
     elif mode == "a5e_horde":
-        con_s = f"+{con_mod}" if con_mod >= 0 else str(con_mod)
-        dmg_note = f"+{cr_int}" if cr_int > 0 else "+0"
-        extra_lines.append(
-            f"> ***A5e Horde Monster (MM2).*** HP {hp} (8 + CR {cr or '0'} + CON {con_s}; bloodied {max(1, hp // 2)}). "
-            f"Takes 1 simple action per round (no Multiattack, bonus actions, legendary actions, or damaging traits), "
-            f"adds **{dmg_note}** to damage rolls, and triggers saving throws or special hit effects only on a critical hit. "
-            f"(Encounter value: 40% XP at CR 1–4, 20% XP at CR 5–20.)"
-        )
+        if already_horde:
+            extra_lines.append(
+                f"> ***A5e Horde Monster (Already Horde).*** Base stat block is already a Horde monster (HP {hp} kept as-is)."
+            )
+        else:
+            con_s = f"+{con_mod}" if con_mod >= 0 else str(con_mod)
+            dmg_note = f"+{cr_int}" if cr_int > 0 else "+0"
+            extra_lines.append(
+                f"> ***A5e Horde Monster (MM2).*** HP {hp} (8 + CR {cr or '0'} + CON {con_s}; bloodied {max(1, hp // 2)}). "
+                f"Takes 1 simple action per round (no Multiattack, bonus actions, legendary actions, or damaging traits), "
+                f"adds **{dmg_note}** to damage rolls, and triggers saving throws or special hit effects only on a critical hit. "
+                f"(Encounter value: 40% XP at CR 1–4, 20% XP at CR 5–20.)"
+            )
     elif mode == "a5e_elite":
-        extra_lines.append(
-            f"> ***A5e Elite Monster (MM1).*** HP {hp} (2× base HP; bloodied {max(1, hp // 2)}). "
-            f"Counts as two standard monsters of CR {cr or '?'} (2× encounter CR/XP) and deals roughly +50% damage (e.g., extra attack or enhanced bloodied phase)."
-        )
-        extra_lines.append(">")
-        extra_lines.append(
-            "> ***Elite Recovery (Bloodied Only).*** When first bloodied (and as a legendary/bloodied action if desired), the creature ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated."
-        )
+        if already_elite:
+            extra_lines.append(
+                f"> ***A5e Elite Monster (Already Elite).*** Base stat block is already an Elite monster (HP {hp} kept as-is; not re-doubled)."
+            )
+        else:
+            extra_lines.append(
+                f"> ***A5e Elite Monster (MM1).*** HP {hp} (2× base HP; bloodied {max(1, hp // 2)}). "
+                f"Counts as two standard monsters of CR {cr or '?'} (2× encounter CR/XP) and deals roughly +50% damage (e.g., extra attack or enhanced bloodied phase)."
+            )
+            extra_lines.append(">")
+            extra_lines.append(
+                "> ***Elite Recovery (Bloodied Only).*** When first bloodied (and as a legendary/bloodied action if desired), the creature ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated."
+            )
     if selected_traits:
         extra_lines.append("> ### Applied Traits / Templates")
         for tr in selected_traits:

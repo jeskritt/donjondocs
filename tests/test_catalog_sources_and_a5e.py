@@ -590,3 +590,66 @@ async def test_genefunk_npcs_and_legendary_max_hd_template(db_session, test_user
     assert leg_hacker["name"] == "Legendary Adept Hacker"
     assert leg_hacker["hp_max"] == 54  # 6d8 + 6 maximized = 48 + 6
     assert leg_hacker["cr"] == "5"  # 2 + 3 CR steps
+
+
+def test_elite_and_horde_edge_case_guards_and_xanathar_lone_elite():
+    from app.schemas.combat import CombatEncounterState, Combatant
+    from app.services.combat_difficulty import evaluate_encounter_difficulty
+
+    # 1. Double-Elite guard: already-Elite monster keeps its HP (no 4x doubling)
+    already_elite = apply_monster_templates_and_scaling(
+        base_name="Ancient Aboleth",
+        base_ac=17,
+        base_hp=342,
+        base_cr="11",
+        base_resistances="",
+        base_immunities="",
+        base_monster_role="elite",
+        base_body_md="> ## Ancient Aboleth",
+        scaling_mode="a5e_elite",
+    )
+    assert already_elite["hp_max"] == 342
+    assert already_elite["monster_role"] == "elite"
+    assert "Already Elite" in already_elite["body_md"]
+
+    # Already-Horde guard: bespoke Horde HP is preserved
+    already_horde = apply_monster_templates_and_scaling(
+        base_name="Host Angel",
+        base_ac=14,
+        base_hp=16,
+        base_cr="5",
+        base_resistances="radiant",
+        base_immunities="",
+        base_monster_role="horde",
+        base_body_md="> ## Host Angel",
+        scaling_mode="a5e_horde",
+    )
+    assert already_horde["hp_max"] == 16
+    assert already_horde["monster_role"] == "horde"
+    assert "Already Horde" in already_horde["body_md"]
+
+    # 2. Xanathar's lone Elite routes through Multi-Monster ratio math and equals 2x Standard monsters of base CR
+    cfg = {
+        "calculator": "dnd2014_xanathar",
+        "party_mode": "manual",
+        "manual_party_size": 4,
+        "manual_party_level": 5,
+    }
+    st_elite = CombatEncounterState(
+        difficulty=cfg,
+        combatants=[
+            Combatant(id="e1", name="Elite Owlbear", disposition="enemy", cr="3", monster_role="elite", hp_max=118, hp_current=118, ac=13),
+        ],
+    )
+    st_two_std = CombatEncounterState(
+        difficulty=cfg,
+        combatants=[
+            Combatant(id="s1", name="Owlbear 1", disposition="enemy", cr="3", monster_role="standard", hp_max=59, hp_current=59, ac=13),
+            Combatant(id="s2", name="Owlbear 2", disposition="enemy", cr="3", monster_role="standard", hp_max=59, hp_current=59, ac=13),
+        ],
+    )
+    res_elite = evaluate_encounter_difficulty(st_elite, SheetStyle.DND5E)
+    res_two = evaluate_encounter_difficulty(st_two_std, SheetStyle.DND5E)
+    assert "PC-equiv" in res_elite.primary_metric_label
+    assert res_elite.primary_value == res_two.primary_value
+    assert res_elite.difficulty_label == res_two.difficulty_label

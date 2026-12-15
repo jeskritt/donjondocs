@@ -441,6 +441,7 @@ async def open_catalog_picker_dialog(
             "ds_extra": {},
             "dh_extra": {},
             "um5_body_md": None,
+            "monster_role": "standard",
         }
 
         def _sync_preview(_=None):
@@ -600,6 +601,7 @@ async def open_catalog_picker_dialog(
                     lv_in.set_value(sd_lv)
                 elif cr_in is not None:
                     cr_in.set_value(detected_cr or "")
+                parsed_meta["monster_role"] = detected_role
                 if role_in is not None:
                     role_in.set_value(detected_role)
                 if heroic_lv_in is not None:
@@ -857,7 +859,11 @@ async def open_catalog_picker_dialog(
                         if (lv_in is not None and lv_in.value not in (None, ""))
                         else None
                     )
-                    role_val = (role_in.value or "standard") if role_in is not None else "standard"
+                    role_val = (
+                        (role_in.value or "standard")
+                        if role_in is not None
+                        else str(parsed_meta.get("monster_role") or "standard")
+                    )
                     heroic_val = (
                         max(0, min(20, int(heroic_lv_in.value or 0)))
                         if (heroic_lv_in is not None and role_val == "heroic")
