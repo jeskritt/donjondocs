@@ -22,8 +22,7 @@ from app.schemas.user import UserCreate, UserUpdate
 from app.services.admin_service import (
     AdminServiceError,
     create_verified_admin_backup,
-    get_global_source_book_stats,
-    get_global_table_stats,
+    get_global_catalog_overview,
     reseed_global_data,
 )
 from app.services.user_service import (
@@ -34,6 +33,7 @@ from app.services.user_service import (
     reset_password,
     update_user,
 )
+from app.ui.async_helpers import defer_load
 from app.ui.auth import current_user_context
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
@@ -59,12 +59,13 @@ async def admin_users_page():
     users_data = []
     global_stats_data: list[dict] = []
     source_book_stats_data: list[dict] = []
+    stats_loaded = False
 
     async def load_global_stats():
-        nonlocal global_stats_data, source_book_stats_data
+        nonlocal global_stats_data, source_book_stats_data, stats_loaded
         async with service_session() as session:
-            global_stats_data = await get_global_table_stats(session, me)
-            source_book_stats_data = await get_global_source_book_stats(session, me)
+            global_stats_data, source_book_stats_data = await get_global_catalog_overview(session, me)
+        stats_loaded = True
         global_stats_table.refresh()
 
     # -----------------------------------------------------------------------
@@ -507,6 +508,11 @@ async def admin_users_page():
 
         @ui.refreshable
         def global_stats_table():
+            if not stats_loaded:
+                with ui.row().classes("items-center gap-2 py-2 text-sm text-gray-400"):
+                    ui.spinner("dots", size="sm", color="indigo")
+                    ui.label("Loading rulebook statistics…")
+                return
             if not global_stats_data:
                 ui.label("No seeded global rule data found yet. Click 'Reseed Global Data' to populate.").classes("text-sm text-gray-400 italic")
                 return
@@ -559,6 +565,9 @@ async def admin_users_page():
 
         global_stats_table()
 
-    # Load data on page load
-    await load_users()
-    await load_global_stats()
+    # Defer DB queries until after initial paint so remote Postgres latency never hits NiceGUI's 3s response_timeout.
+    async def _initial_load():
+        await load_users()
+        await load_global_stats()
+
+    defer_load(_initial_load)
