@@ -43,7 +43,7 @@ SRA2_RISK_TABLE: dict[int, dict[Sra2RiskLevel, int | None]] = {
 }
 
 _DICE_TERM_RE = re.compile(
-    r"^(?P<count>\d*)d(?P<sides>\d+)(?:(?P<keep>kh|kl|dh|dl)(?P<keep_n>\d*))?$",
+    r"^(?P<count>\d*)d(?P<sides>\d+)(?:(?P<keep>kh|kl|dh|dl)(?P<keep_n>\d*))?(?:cs>=?(?P<crit_n>\d+))?$",
     re.IGNORECASE,
 )
 _INT_TERM_RE = re.compile(r"^\d+$")
@@ -167,11 +167,13 @@ def _tokenize_standard_expr(raw: str) -> list[tuple[int, str]]:
 def roll_standard_expression(
     expr: str,
     *,
+    crit_min: int = 20,
     rng: random.Random | None = None,
 ) -> dict[str, Any]:
-    """Safely parse and roll a polyhedral dice expression (`2d20kh + 1d4 + 3`, `4d6kh3`, etc.)."""
+    """Safely parse and roll a polyhedral dice expression (`2d20kh + 1d4 + 3`, `4d6kh3`, `1d20cs>=19`)."""
     tokens = _tokenize_standard_expr(expr)
     r = _pick_rng(rng)
+    crit_threshold = max(2, min(20, int(crit_min)))
 
     total = 0
     total_dice = 0
@@ -179,6 +181,9 @@ def roll_standard_expression(
     normalized_parts: list[str] = []
     has_nat20 = False
     has_nat1 = False
+    expanded_crit_hit: int | None = None
+    has_d20_term = False
+    has_inline_crit = False
 
     for term_idx, (sign, body) in enumerate(tokens):
         m_dice = _DICE_TERM_RE.match(body)
@@ -188,6 +193,7 @@ def roll_standard_expression(
             sides = int(m_dice.group("sides"))
             keep_op = (m_dice.group("keep") or "").lower()
             keep_n_str = m_dice.group("keep_n") or ""
+            crit_n_str = m_dice.group("crit_n") or ""
 
             if count < 1 or count > MAX_DICE_PER_TERM:
                 raise DiceExpressionError(
@@ -202,6 +208,16 @@ def roll_standard_expression(
                 raise DiceExpressionError(
                     f"Total dice in one roll cannot exceed {MAX_TOTAL_DICE}."
                 )
+
+            term_crit_min = crit_threshold
+            if crit_n_str:
+                parsed_crit = int(crit_n_str)
+                if parsed_crit < 2 or parsed_crit > sides:
+                    raise DiceExpressionError(
+                        f"Crit threshold must be between 2 and {sides} in '{body}'."
+                    )
+                term_crit_min = min(term_crit_min, parsed_crit) if sides == 20 else parsed_crit
+                has_inline_crit = True
 
             raw_rolls = [r.randint(1, sides) for _ in range(count)]
             kept_indices: set[int] = set(range(count))
@@ -228,15 +244,24 @@ def roll_standard_expression(
                     ranked = sorted(range(count), key=lambda i: raw_rolls[i])
                     kept_indices = set(ranked[drop_n:])
 
+            if sides == 20 and sign > 0:
+                has_d20_term = True
+
             rolls_detail: list[dict[str, Any]] = []
             subtotal = 0
             for i, val in enumerate(raw_rolls):
                 kept = i in kept_indices
+                is_crit_die = False
                 if kept:
                     subtotal += val
                     if sides == 20 and sign > 0:
                         if val == 20:
                             has_nat20 = True
+                            is_crit_die = True
+                        elif val >= term_crit_min:
+                            is_crit_die = True
+                            if expanded_crit_hit is None or term_crit_min < expanded_crit_hit:
+                                expanded_crit_hit = term_crit_min
                         elif val == 1:
                             has_nat1 = True
                 rolls_detail.append(
@@ -246,12 +271,14 @@ def roll_standard_expression(
                         "kept": kept,
                         "is_max": val == sides,
                         "is_min": val == 1,
+                        "is_crit": is_crit_die,
                     }
                 )
 
             total += sign * subtotal
             keep_label = f"{keep_op}{keep_n_str}" if keep_op else ""
-            term_expr = f"{count}d{sides}{keep_label}"
+            crit_label = f"cs>={crit_n_str}" if crit_n_str else ""
+            term_expr = f"{count}d{sides}{keep_label}{crit_label}"
             if term_idx == 0:
                 normalized_parts.append(f"-{term_expr}" if sign < 0 else term_expr)
             else:
@@ -284,9 +311,16 @@ def roll_standard_expression(
         raise DiceExpressionError(f"Unrecognized term '{body}'. Use formats like 2d20kh + 1d4 + 3.")
 
     clean_formula = " ".join(normalized_parts)
+    display_formula = (
+        f"{clean_formula} · Crit {crit_threshold}+"
+        if crit_threshold < 20 and has_d20_term and not has_inline_crit
+        else clean_formula
+    )
     badges: list[dict[str, str]] = []
     if has_nat20:
         badges.append({"label": "NAT 20!", "tone": "crit"})
+    elif expanded_crit_hit is not None:
+        badges.append({"label": f"CRIT! ({expanded_crit_hit}+)", "tone": "crit"})
     if has_nat1:
         badges.append({"label": "NAT 1", "tone": "fumble"})
 
@@ -295,12 +329,17 @@ def roll_standard_expression(
         "timestamp": _now_hhmmss(),
         "mode": "standard",
         "mode_label": "d20",
-        "formula": clean_formula,
+        "formula": display_formula,
         "headline": str(total),
         "total": total,
+        "crit_min": crit_threshold,
         "badges": badges,
         "terms": terms_out,
-        "reroll_payload": {"mode": "standard", "expr": clean_formula},
+        "reroll_payload": {
+            "mode": "standard",
+            "expr": clean_formula,
+            "crit_min": crit_threshold,
+        },
     }
 
 
@@ -802,4 +841,4 @@ def reroll_entry(
             rng=rng,
         )
     expr = str(payload.get("expr") or entry.get("formula") or "1d20")
-    return roll_standard_expression(expr, rng=rng)
+    return roll_standard_expression(expr, crit_min=int(payload.get("crit_min", 20)), rng=rng)

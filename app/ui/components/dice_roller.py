@@ -171,6 +171,7 @@ def build_dice_roller_trigger() -> None:
         # Standard tray state
         "dice_counts": {s: 0 for s in STANDARD_DICE_SIDES},
         "std_mod": 0,
+        "std_crit_min": 20,  # 20 | 19 | 18
         "keep_mode": "none",  # "none" | "kh" | "kl"
         "auto_bumped_d20": False,
         "formula": "",
@@ -341,11 +342,21 @@ def build_dice_roller_trigger() -> None:
                 if not expr:
                     expr = "1d20"
                 try:
-                    entry = roll_standard_expression(expr)
+                    entry = roll_standard_expression(expr, crit_min=int(state["std_crit_min"]))
                 except DiceExpressionError as exc:
                     notify_error(str(exc))
                     return
                 _record_roll(entry)
+
+            def _cycle_crit() -> None:
+                cur = int(state["std_crit_min"])
+                state["std_crit_min"] = 19 if cur == 20 else (18 if cur == 19 else 20)
+                _controls_section.refresh()
+
+            def _reset_crit() -> None:
+                if int(state["std_crit_min"]) != 20:
+                    state["std_crit_min"] = 20
+                    _controls_section.refresh()
 
             with ui.row().classes("w-full items-center gap-1 no-wrap"):
                 formula_in = (
@@ -357,10 +368,29 @@ def build_dice_roller_trigger() -> None:
                     .classes("flex-1 font-mono text-sm")
                 )
                 formula_in.tooltip(
-                    "Roll expression (e.g. 2d20kh + 1d4 + 3, 4d6kh3). Press Enter to roll."
+                    "Roll expression (e.g. 2d20kh + 1d4 + 3, 4d6kh3, 1d20cs>=19). Press Enter to roll."
                 )
                 formula_in.on_value_change(lambda e: state.__setitem__("formula", e.value or ""))
                 formula_in.on("keydown.enter", lambda _: _do_standard_roll())
+
+                crit_min = int(state["std_crit_min"])
+                crit_lbl = "Crit 20" if crit_min == 20 else f"Crit {crit_min}+"
+                crit_expanded = crit_min < 20
+                crit_btn = (
+                    ui.button(crit_lbl, on_click=_cycle_crit, color=None)
+                    .props('dense no-caps unelevated size=xs aria-label="d20 Crit Range"')
+                    .classes("px-2 py-1.5 font-mono text-[11px] font-semibold rounded-md shrink-0")
+                    .style(
+                        "background: rgba(245,158,11,0.28); color: #FDE68A; border: 1px solid rgba(245,158,11,0.75);"
+                        if crit_expanded
+                        else "background: #252538; color: #94A3B8; border: 1px solid rgba(148,163,184,0.22);"
+                    )
+                )
+                crit_btn.on("contextmenu.prevent", lambda _: _reset_crit())
+                crit_btn.tooltip(
+                    f"d20 Critical Range ({'20 only' if crit_min == 20 else f'{crit_min}–20'}). "
+                    "Left-click cycles 20 → 19+ → 18+ · Right-click resets to 20"
+                )
 
                 clr_tray_btn = (
                     ui.button(icon="backspace", on_click=_clear_standard_tray, color=None)
@@ -989,8 +1019,11 @@ def build_dice_roller_trigger() -> None:
                                 kept = bool(d.get("kept", True))
                                 is_max = bool(d.get("is_max"))
                                 is_min = bool(d.get("is_min"))
+                                is_crit = bool(d.get("is_crit"))
                                 if not kept:
                                     st = "background: rgba(51,65,85,0.35); color: #64748B; text-decoration: line-through;"
+                                elif is_crit and not is_max:
+                                    st = "background: rgba(245,158,11,0.28); color: #FDE68A; border: 1.5px solid #F59E0B;"
                                 elif is_max:
                                     st = "background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.55);"
                                 elif is_min:

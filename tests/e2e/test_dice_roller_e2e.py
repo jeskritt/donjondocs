@@ -52,10 +52,22 @@ def test_dice_roller_foundry_tray_all_modes_and_log_persistence(
     plus_btn.click()
     expect(formula_input).to_have_value("2d20kh + 3")
 
-    # Roll and verify log entry renders
+    # Cycle d20 Crit Range pill: Crit 20 -> Crit 19+ -> Crit 18+ -> right-click reset -> Crit 19+
+    crit_pill = tray.get_by_role("button", name="d20 Crit Range")
+    expect(crit_pill).to_have_text("Crit 20")
+    crit_pill.click()
+    expect(crit_pill).to_have_text("Crit 19+")
+    crit_pill.click()
+    expect(crit_pill).to_have_text("Crit 18+")
+    crit_pill.click(button="right")
+    expect(crit_pill).to_have_text("Crit 20")
+    crit_pill.click()
+    expect(crit_pill).to_have_text("Crit 19+")
+
+    # Roll and verify log entry renders with expanded crit label
     tray.get_by_role("button", name="Roll Dice").click()
     expect(tray.get_by_text("Roll Log (1/25)")).to_be_visible()
-    expect(tray.get_by_text("2d20kh + 3").first).to_be_visible()
+    expect(tray.get_by_text("2d20kh + 3 · Crit 19+").first).to_be_visible()
 
     # 3. Switch to Shadowrun: Anarchy 2.0 mode and roll a pool
     tray.get_by_role("button", name="SRA2", exact=True).click()

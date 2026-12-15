@@ -117,6 +117,37 @@ def test_roll_standard_kl_and_nat20_and_4d6kh3_and_slash_r():
     assert e_drop["total"] == 15
 
 
+def test_roll_standard_expanded_crit_range_and_inline_cs():
+    # Champion Fighter Lv 3: Crit 19+ triggers CRIT! (19+) on a 19
+    e_19 = roll_standard_expression("1d20 + 7", crit_min=19, rng=_FixedRng([19]))
+    assert e_19["total"] == 26
+    assert "Crit 19+" in e_19["formula"]
+    assert any(b["label"] == "CRIT! (19+)" for b in e_19["badges"])
+    assert e_19["terms"][0]["rolls"][0]["is_crit"] is True
+
+    # Champion Fighter Lv 15: Crit 18+ triggers CRIT! (18+) on an 18, and NAT 20! on a 20
+    e_18 = roll_standard_expression("1d20 + 7", crit_min=18, rng=_FixedRng([18]))
+    assert any(b["label"] == "CRIT! (18+)" for b in e_18["badges"])
+
+    e_20 = roll_standard_expression("1d20 + 7", crit_min=18, rng=_FixedRng([20]))
+    assert any(b["label"] == "NAT 20!" for b in e_20["badges"])
+
+    # Dropped 19 on 2d20kl does NOT trigger an expanded crit!
+    e_dis = roll_standard_expression("2d20kl + 5", crit_min=19, rng=_FixedRng([19, 11]))
+    assert e_dis["total"] == 16
+    assert e_dis["badges"] == []
+
+    # Inline Foundry/Roll20 syntax `1d20cs>=19 + 4` works too
+    e_inline = roll_standard_expression("1d20cs>=19 + 4", rng=_FixedRng([19]))
+    assert e_inline["total"] == 23
+    assert any(b["label"] == "CRIT! (19+)" for b in e_inline["badges"])
+
+    # Re-roll preserves crit_min in reroll_payload
+    replayed = reroll_entry(e_19, rng=_FixedRng([19]))
+    assert replayed["crit_min"] == 19
+    assert any(b["label"] == "CRIT! (19+)" for b in replayed["badges"])
+
+
 @pytest.mark.parametrize(
     "bad_expr",
     [
