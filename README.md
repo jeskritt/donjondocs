@@ -188,7 +188,8 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 - Toggle **PHB style** on 5e-family sheets to render Allies and Notes in Player's Handbook typography.
 
 ### Creature Catalog (`/creatures`)
-- Build your own bestiary with **Monster (5e)**, **A5e Monster**, **Cyberpunk 5e NPC (DR)**, **Shadowdark Monster**, **Daggerheart Adversary**, **Daggerheart Environment**, **Vehicle**, or **Shadowrun Threat** stat-block templates, PHB styling, dedicated single-creature viewer pages (`/creatures/{id}`), and a 1-column / 2-column layout toggle.
+- Build your own bestiary with **Monster (5e)**, **A5e Monster**, **Cyberpunk 5e NPC (DR)**, **Shadowdark Monster**, **Daggerheart Adversary**, **Daggerheart Environment**, **Vehicle**, or **Shadowrun Threat** stat-block templates — or click **Clone from Library** / **Seed from System Library** to pull any built-in monster, adversary, or vehicle from DonjonDocs' seeded system libraries (optionally baking 5e **Minion / Horde / Elite** scaling and cross-system **Templates / Traits** straight into the Markdown) to homebrew, customize, or port to another system.
+- Includes PHB styling, dedicated single-creature viewer pages (`/creatures/{id}`), and a 1-column / 2-column layout toggle.
 - Keep creatures private or flip **Public** to share read-only with your group (anyone can one-click **Copy** a public creature into their own editable catalog).
 - Paste a stat block and click **Update from stat block** to auto-extract name, size, type, and CR.
 - Search/filter by name, type, or size, and export/import single creatures as JSON.

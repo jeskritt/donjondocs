@@ -235,3 +235,64 @@ def test_a5e_combat_picker_elite_scaling_and_skeleton_template(
     expect(page.get_by_text("Skeletal Owlbear (Elite)").first).to_be_visible()
 
     assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+
+
+def test_creature_catalog_clone_from_library_with_scaling_and_templates(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    """Seed a Kobold Press monster into /creatures with A5e Elite scaling + cross-system Skeleton template baked in."""
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    page.goto(f"{base}/creatures")
+    expect(page.get_by_role("button", name="Clone from Library")).to_be_visible()
+    page.get_by_role("button", name="Clone from Library").click()
+    expect(page.get_by_text("Seed Creature from System Library")).to_be_visible()
+
+    # Filter Source Book to Kobold Press: Tome of Beasts and pick Shadow Fey Duelist
+    page.get_by_label("Source Book").click()
+    page.get_by_role("option", name="Kobold Press: Tome of Beasts", exact=True).click()
+
+    picker_in = page.get_by_label("Choose monster / stat block")
+    picker_in.click()
+    picker_in.fill("Shadow Fey Duelist")
+    page.get_by_role("option", name=re.compile(r"Kobold Press: Tome of Beasts.*Shadow Fey Duelist")).first.click()
+
+    # Apply A5e Elite scaling + cross-system A5e Skeleton template
+    page.get_by_label("Minion / Scaling").click()
+    page.get_by_role("option", name=re.compile(r"A5e Elite")).click()
+
+    page.get_by_label("Template Source").click()
+    page.get_by_role("option", name=re.compile(r"^A5e \(14\)")).click()
+
+    tpl_in = page.get_by_label("Attach Templates / Traits (optional)")
+    tpl_in.click()
+    tpl_in.fill("Skeleton")
+    page.get_by_role("option", name=re.compile(r"A5e Template.*Skeleton")).first.click()
+    page.keyboard.press("Escape")
+
+    expect(page.get_by_text(re.compile(r"Preview: Skeletal Shadow Fey Duelist \(Elite\)"))).to_be_visible()
+    page.get_by_role("button", name="Load into Editor").click()
+
+    # Verify New Creature editor opened with baked metadata + Markdown body
+    expect(page.get_by_label("Name*")).to_have_value("Skeletal Shadow Fey Duelist (Elite)")
+    expect(page.get_by_label("Challenge Rating")).to_have_value("6")
+    body_val = page.get_by_label("Body (Markdown)").input_value()
+    assert "> ## Skeletal Shadow Fey Duelist (Elite)" in body_val
+    assert "**Hit Points** 234" in body_val
+    assert "A5e Elite Monster (MM1)" in body_val
+    assert "Applied Traits / Templates" in body_val
+
+    # Save to Creature Catalog and verify it appears and expands cleanly
+    page.get_by_role("button", name="Save").click()
+    expect(page.get_by_text("Skeletal Shadow Fey Duelist (Elite)").first).to_be_visible()
+    page.get_by_text("Skeletal Shadow Fey Duelist (Elite)").first.click()
+    expect(page.get_by_text("A5e Elite Monster (MM1)")).to_be_visible()
+    expect(page.get_by_text("Applied Traits / Templates")).to_be_visible()
+
+    assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+

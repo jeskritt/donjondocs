@@ -719,3 +719,49 @@ async def test_kobold_press_ogl_bestiaries_source_filtering_and_cross_system(db_
     )
     assert len(cross) == 356
 
+
+async def test_creature_library_seed_payload_with_scaling_and_cross_system_templates(
+    db_session, test_user
+):
+    from app.ui.components.creature_library_seed import build_seeded_creature_payload
+
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "dnd5e"))
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
+    owner = UserContext.from_user(test_user)
+
+    tob = await list_ally_presets(
+        db_session, SheetStyle.DND5E, owner, references=["Kobold Press: Tome of Beasts"]
+    )
+    duelist = next(p for p in tob if p.name == "Shadow Fey Duelist")
+
+    # 1. Plain seed preserves full stat block and extracts canonical metadata
+    plain = build_seeded_creature_payload(duelist, SheetStyle.DND5E)
+    assert plain["name"] == "Shadow Fey Duelist"
+    assert plain["size"] == "Medium"
+    assert plain["creature_type"] == "Humanoid"
+    assert plain["challenge_rating"] == "6"
+    assert plain["source_label"] == "Kobold Press: Tome of Beasts"
+
+    # 2. Baking A5e Elite + A5e Skeleton template updates heading, HP, defenses, and appended sections
+    a5e_tpls = await list_monster_templates(
+        db_session, [SheetStyle.A5E], owner_id=test_user.id, primary_style=SheetStyle.A5E
+    )
+    skel = next(t for t in a5e_tpls if t["name"] == "Skeleton")
+    baked = build_seeded_creature_payload(
+        duelist,
+        SheetStyle.DND5E,
+        scaling_mode="a5e_elite",
+        selected_templates=[skel],
+    )
+    assert baked["name"] == "Skeletal Shadow Fey Duelist (Elite)"
+    assert "> ## Skeletal Shadow Fey Duelist (Elite)" in baked["body_md"]
+    assert "A5e Elite Monster (MM1)" in baked["body_md"]
+    assert "Applied Traits / Templates" in baked["body_md"]
+    # Verify baked header lines parse back cleanly for future Combat Tracker import!
+    reparsed = parse_combat_stats(baked["body_md"], SheetStyle.DND5E)
+    assert reparsed["hp_max"] == 234
+    assert reparsed["ac"] == 17
+    assert "bludgeoning" in (reparsed.get("vulnerabilities") or "").lower()
+    assert "poison" in (reparsed.get("immunities") or "").lower()
+
+
