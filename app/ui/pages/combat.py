@@ -59,6 +59,7 @@ from app.ui.components.combat.landing_dialogs import (
 )
 from app.ui.components.combat.play_view import render_play_view
 from app.ui.components.combat.setup_view import render_setup_view
+from app.ui.components.dice_roller import set_active_dice_system
 from app.ui.components.header import build_header
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.components.sheet.reorder_ui import (
@@ -579,6 +580,7 @@ async def combat_workspace_page(encounter_id: str, mode: str | None = None):
         page_state["all_encounters"] = [_enc_to_meta(e) for e in all_rows]
         page_state["error"] = None
         page_state["loaded"] = True
+        set_active_dice_system(enc_meta["system_style"])
         _header.refresh()
         _workspace_body.refresh()
 

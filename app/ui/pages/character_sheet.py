@@ -9,6 +9,7 @@ from app.ui.debounced_saver import (
 )
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
+from app.ui.components.dice_roller import set_active_dice_system
 from app.ui.components.sidebar import build_sidebar
 from app.builders import get_builder
 from app.rule_systems import SystemFamily, system_family_for
@@ -21,6 +22,7 @@ from app.services.character_service import (
     merge_character_updates_local,
     rest_character,
     save_character_data_fast,
+    set_character_phb_style,
     update_character,
     update_character_identity,
 )
@@ -109,6 +111,7 @@ async def character_sheet_page(char_id: str):
         return
 
     family = system_family_for(char_record.style)
+    set_active_dice_system(char_record.style)
     is_anarchy = family == SystemFamily.SHADOWRUN_ANARCHY_2
     is_draw_steel = family == SystemFamily.DRAW_STEEL
     is_daggerheart = family == SystemFamily.DAGGERHEART
@@ -121,6 +124,8 @@ async def character_sheet_page(char_id: str):
         "features_tab": "Abilities",
         "features_source_tab": None,
         "equipment_tab": "Weapons",
+        # Per-character PHB parchment styling persisted on CharacterRecord.phb_style.
+        "phb_style": bool(getattr(char_record, "phb_style", False)),
         # Active page tab. Survives `_save` re-renders the same way the
         # features/equipment subtabs do.
         "active_page": PAGE_CHARACTER,
@@ -365,18 +370,26 @@ async def character_sheet_page(char_id: str):
                                   on_click=lambda _, k=kind: _open_rest_dialog(k)
                                   ).props('flat dense').classes('text-gray-300')
 
-                    def _toggle_phb(e):
-                        # PHB style is a viewing preference scoped to the user.
-                        # Persist via app.storage.user (server-side, per-account)
-                        # then refresh the panels that consume it.
-                        app.storage.user["phb_style"] = bool(e.value)
+                    async def _toggle_phb(e):
+                        # PHB style is persisted per character on CharacterRecord.phb_style
+                        # so it survives deploys and stays scoped to each sheet.
+                        new_val = bool(e.value)
+                        state["phb_style"] = new_val
                         for fn in style_refresh_fns:
                             fn.refresh()
+                        try:
+                            async with service_session() as session:
+                                await set_character_phb_style(session, char_id, new_val, user)
+                        except CharacterServiceError as exc:
+                            notify_error(exc.message)
+
                     ui.switch(
                         "PHB style",
-                        value=bool(app.storage.user.get("phb_style", False)),
+                        value=bool(state.get("phb_style", False)),
                         on_change=_toggle_phb,
-                    ).props('dense').classes('text-xs text-gray-300')
+                    ).props('dense').classes('text-xs text-gray-300').tooltip(
+                        "Toggle classic PHB parchment formatting for this character's Allies & Notes"
+                    )
 
     if is_anarchy:
         _top_bar_handle = _render_anarchy_top_bar(state, char_id, user, _save, _apply_rest)

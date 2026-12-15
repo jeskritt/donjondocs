@@ -11,7 +11,7 @@ A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** 
 - [Draw Steel](#draw-steel)
 - [D&D 5e (2024 & 2014), Level Up: A5e & 5e-Family Systems](#dd-5e-2024--2014-level-up-a5e--5e-family-systems)
 - [Shadowrun: Anarchy 2.0](#shadowrun-anarchy-20)
-- [Campaign Tools — Creature Catalog, Domains & Admin](#campaign-tools--creature-catalog-domains--admin)
+- [Campaign Tools — Dice Roller, Creature Catalog, Domains & Admin](#campaign-tools--dice-roller-creature-catalog-domains--admin)
 
 ---
 
@@ -151,9 +151,40 @@ Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Ru
 
 ---
 
-## Campaign Tools — Creature Catalog, Domains & Admin
+## Campaign Tools — Dice Roller, Creature Catalog, Domains & Admin
 
-Cross-system GM and group-management tools shared across your whole campaign.
+Cross-system player and GM tools shared across your whole campaign.
+
+### Multi-System Floating Dice Roller & Roll Log
+
+Always one click away from the top navigation bar on any page, the floating non-blocking **Dice Roller** auto-selects the active system on Character Sheets and Combat Encounters, lets you switch between all **four rule engines** in one click, and persists your last **25 rolls** in the database (complete with color-coded die chips and 1-click **Re-roll**).
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>d20 / 5e-Family Polyhedral Tray</strong><br/>
+      Foundry-style 7-die SVG tray (left-click <code>+1</code> / right-click <code>-1</code>), smart <code>KH</code>/<code>KL</code> Advantage auto-bump, 1-click cycling <code>Crit 20 → 19+ → 18+</code> pill (right-click reset), and arbitrary formula support (<code>4d6kh3</code>, <code>cs&gt;=19</code>).<br/><br/>
+      <img src="images/dice_roller_standard.png" alt="Standard Polyhedral d20 Dice Roller with KH Advantage and Crit 19+" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Shadowrun: Anarchy 2.0 Dice Pool</strong><br/>
+      d6 pool &amp; <strong>Risk Dice</strong> (2× hits) with official Risk Table presets, <strong>Risk Reduction (RR 0–3)</strong> canceling Risk <code>1</code>s, <code>Dis 6 / 5+ / Adv 4+</code> hit targets, optional Threshold net hits, and Glitch escalation.<br/><br/>
+      <img src="images/dice_roller_sra2.png" alt="Shadowrun Anarchy 2.0 Dice Roller with Risk Dice, Risk Reduction and Glitches" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Draw Steel Power Roll &amp; Utility Dice</strong><br/>
+      <code>2d10</code> Power Roll with Characteristic modifier, 5-state <strong>Double Bane → Double Edge</strong> tier/bonus bar, automatic <strong>Tier 1–3</strong> &amp; <strong>Natural 19–20 Critical</strong> callouts, plus quick <code>1d10 Init</code>, <code>1d10</code>, <code>1d6</code>, and <code>1d3</code> buttons.<br/><br/>
+      <img src="images/dice_roller_draw_steel.png" alt="Draw Steel 2d10 Power Roll Dice Roller with Crits, Tiers and Initiative" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Daggerheart Duality Dice &amp; GM d20</strong><br/>
+      Gold <strong>Hope d12</strong> + Purple <strong>Fear d12</strong> Duality roller with <strong>Critical Success</strong> doubles, <code>Adv (+1d6)</code> / <code>Disadv (-1d6)</code> toggle, quick <strong>GM 1d20 / Adv / Dis</strong> strip, and 1-click jump to polyhedral damage dice.<br/><br/>
+      <img src="images/dice_roller_daggerheart.png" alt="Daggerheart Duality Dice Roller with Hope, Fear, Critical Success and GM d20" />
+    </td>
+  </tr>
+</table>
 
 ### Creature Catalog (2-Column PHB Layout)
 

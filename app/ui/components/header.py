@@ -13,6 +13,7 @@ from app.config import get_settings
 from app.user_roles import UserRole
 from app.ui.auth import current_user_context
 from app.ui.components.brand_icon import render_brand_icon
+from app.ui.components.dice_roller import build_dice_roller_trigger
 
 
 def build_header():
@@ -42,8 +43,9 @@ def build_header():
                     "flat no-caps"
                 ).classes("text-slate-400")
 
-        # Right: User menu
+        # Right: Dice roller trigger + User menu
         with ui.row().classes("items-center gap-2"):
+            build_dice_roller_trigger()
             username = me.username
             role = me.role.value
 

@@ -691,3 +691,17 @@ async def import_character(
     await session.commit()
     await session.refresh(new_char)
     return new_char
+
+
+async def set_character_phb_style(
+    session: AsyncSession,
+    character_id: str,
+    enabled: bool,
+    current_user: UserContext,
+) -> CharacterRecord:
+    """Persist the per-character PHB parchment styling preference."""
+    char = await get_character(session, character_id, current_user)
+    char.phb_style = bool(enabled)
+    await session.commit()
+    await session.refresh(char)
+    return char

@@ -1,29 +1,32 @@
 """
 AI Helper Docstring
-Purpose: The universal collapsing left UI bar tracking app locations (Home, Tickets, Administration views). Quasar drawer in mini-mode hides labels and shrinks to icons-only; the user's collapse preference persists in `app.storage.user["sidebar_collapsed"]`.
+Purpose: The universal collapsing left UI bar tracking app locations (Home, Characters, Creatures, Card Library, Combat Tracker, Domains, Admin views). Quasar drawer in mini-mode hides labels and shrinks to icons-only; the user's collapse preference persists in the database via `User.preferences["sidebar_collapsed"]`.
 Interactions:
 - Connects tightly via routing paths natively via NiceGUI navigation functions.
-- Reads/writes `app.storage.user["sidebar_collapsed"]` for the collapse state (same per-user storage as `phb_style`; never enters character_data).
+- Reads `current_user_preferences()["sidebar_collapsed"]` (loaded in `AuthMiddleware` with zero extra per-page queries) and writes updates via `update_user_preferences()`.
 """
 
 """Side navigation component."""
 
-from nicegui import app, ui
+from nicegui import ui
 
+from app.services.session import service_session
+from app.services.user_service import update_user_preferences
 from app.user_roles import UserRole
-from app.ui.auth import current_user_context
+from app.ui.auth import current_user_context, current_user_preferences
 
 
 def build_sidebar():
     """Build the left navigation drawer.
 
     The drawer renders in Quasar mini-mode when
-    `app.storage.user["sidebar_collapsed"]` is True: width collapses to ~56px,
-    icons remain visible, labels hide. Toggle button at the top flips the
-    preference and re-renders the drawer body in place.
+    `User.preferences["sidebar_collapsed"]` is True: width collapses to ~56px,
+    icons remain visible, labels hide. Toggle button at the top persists the
+    preference to the DB and re-renders the drawer body in place.
     """
     me = current_user_context()
-    collapsed = bool(app.storage.user.get("sidebar_collapsed", False))
+    prefs = current_user_preferences()
+    collapsed = bool(prefs.get("sidebar_collapsed", False))
 
     # Mini-mode width tuned so each icon button still centres cleanly. The
     # `mini` prop alone collapses the drawer; we also set the width prop so
@@ -37,17 +40,24 @@ def build_sidebar():
         # Toggle button — chevron flips with state.
         toggle_icon = "chevron_right" if collapsed else "chevron_left"
 
-        def _toggle_sidebar():
-            app.storage.user["sidebar_collapsed"] = not bool(
-                app.storage.user.get("sidebar_collapsed", False)
-            )
+        async def _toggle_sidebar():
+            new_val = not bool(prefs.get("sidebar_collapsed", False))
+            prefs["sidebar_collapsed"] = new_val
+            try:
+                async with service_session() as session:
+                    await update_user_preferences(
+                        session, me.id, {"sidebar_collapsed": new_val},
+                    )
+            except Exception:
+                pass
             ui.navigate.reload()  # cleanest way to re-render with new Quasar props
 
-        ui.button(
+        toggle_btn = ui.button(
             icon=toggle_icon,
             on_click=_toggle_sidebar,
             color=None,
         ).props("flat round dense").classes("ml-auto mb-2 text-slate-400")
+        toggle_btn.tooltip("Expand sidebar" if collapsed else "Collapse sidebar")
 
         if not collapsed:
             ui.label("Navigation").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")

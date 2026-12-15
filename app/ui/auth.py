@@ -55,3 +55,18 @@ def current_user_context() -> UserContext:
             "reachable without going through AuthMiddleware?"
         )
     return user
+
+
+def current_user_preferences() -> dict:
+    """Return the mutable per-request snapshot of `User.preferences` attached by `AuthMiddleware`.
+
+    Falls back to an empty dict if called outside a protected page request.
+    """
+    request = getattr(context.client, "request", None)
+    if request is None:
+        return {}
+    prefs = getattr(request.state, "user_preferences", None)
+    if not isinstance(prefs, dict):
+        prefs = {}
+        request.state.user_preferences = prefs
+    return prefs

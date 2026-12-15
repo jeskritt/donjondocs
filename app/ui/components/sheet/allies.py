@@ -385,7 +385,7 @@ def _render_allies(state, char_id, user):
                 ui.separator()
                 if ally.body_md.strip():
                     # Shadowrun: Anarchy 2.0 sheets never use 5e PHB parchment styling.
-                    use_phb = bool(app.storage.user.get("phb_style")) and state.get("vd", {}).get("style_flags", {}).get("show_phb_toggle", True)
+                    use_phb = bool(state.get("phb_style", False)) and state.get("vd", {}).get("style_flags", {}).get("show_phb_toggle", True)
                     color_class = "phb" if use_phb else "text-gray-200"
                     render_markdown(ally.body_md, classes=f"w-full px-2 py-1 {color_class}")
                 else:
