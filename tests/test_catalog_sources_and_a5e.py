@@ -653,3 +653,69 @@ def test_elite_and_horde_edge_case_guards_and_xanathar_lone_elite():
     assert "PC-equiv" in res_elite.primary_metric_label
     assert res_elite.primary_value == res_two.primary_value
     assert res_elite.difficulty_label == res_two.difficulty_label
+
+
+async def test_kobold_press_ogl_bestiaries_source_filtering_and_cross_system(db_session, test_user):
+    kp_files = [
+        "monsters_kp_tob.json",
+        "monsters_kp_cc.json",
+        "monsters_kp_tob2.json",
+        "monsters_kp_tob3.json",
+    ]
+    for fn in kp_files:
+        assert (REPO_DATA_DIR / "dnd5e" / fn).exists(), f"Missing {fn}"
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "dnd5e"))
+
+    owner = UserContext.from_user(test_user)
+
+    # Verify all 4 Kobold Press Source Books appear cleanly under D&D 5e
+    sources = await list_source_books(db_session, GlobalAbility, SheetStyle.DND5E, test_user.id)
+    for expected_ref in (
+        "Kobold Press: Tome of Beasts",
+        "Kobold Press: Creature Codex",
+        "Kobold Press: Tome of Beasts 2",
+        "Kobold Press: Tome of Beasts 3",
+    ):
+        assert expected_ref in sources
+
+    # Source Book filtering per Kobold Press volume
+    tob = await list_ally_presets(
+        db_session, SheetStyle.DND5E, owner, references=["Kobold Press: Tome of Beasts"]
+    )
+    cc = await list_ally_presets(
+        db_session, SheetStyle.DND5E, owner, references=["Kobold Press: Creature Codex"]
+    )
+    tob2 = await list_ally_presets(
+        db_session, SheetStyle.DND5E, owner, references=["Kobold Press: Tome of Beasts 2"]
+    )
+    tob3 = await list_ally_presets(
+        db_session, SheetStyle.DND5E, owner, references=["Kobold Press: Tome of Beasts 3"]
+    )
+    assert len(tob) == 421
+    assert len(cc) == 356
+    assert len(tob2) == 383
+    assert len(tob3) == 397
+
+    # Spot-check ToB 2023 preferred + repaired speed + restored prefix + 2016 exclusive
+    sea_dragon = next(p for p in tob if p.name == "Adult Sea Dragon")
+    assert "40 ft., fly 80 ft., swim 60 ft." in sea_dragon.body_md
+    parsed_sd = parse_combat_stats(sea_dragon.body_md, SheetStyle.DND5E)
+    assert parsed_sd["ac"] == 19 and parsed_sd["hp_max"] == 275 and parsed_sd["cr"] == "18"
+    assert any(p.name == "Kobold Alchemist" for p in tob)
+    assert any(p.name == "Zaratan" for p in tob)
+    assert any(p.name == "Akyishigal" for p in tob)
+
+    # Verify Berberoka (ToB 3) action split fix
+    berberoka = next(p for p in tob3 if p.name == "Berberoka")
+    assert "### Actions" in berberoka.body_md
+
+    # Verify cross-system browsing from an A5e encounter can pull Kobold Press monsters
+    cross = await list_ally_presets(
+        db_session,
+        SheetStyle.A5E,
+        owner,
+        include_styles=[SheetStyle.DND5E],
+        references=["Kobold Press: Creature Codex"],
+    )
+    assert len(cross) == 356
+

@@ -1,0 +1,26 @@
+OPEN GAME LICENSE Version 1.0a
+
+The Kobold Press monster catalog files in this directory (`data/dnd5e/monsters_kp_*.json`)
+contain Open Game Content derived from Kobold Press's 5th Edition bestiaries via the Open5e
+Open Game Content API under the Open Game License v 1.0a. Product Identity (artwork, trade
+dress, setting lore, and proper names designated as Product Identity) is excluded.
+
+Section 15 COPYRIGHT NOTICE
+Open Game License v 1.0a Copyright 2000, Wizards of the Coast, LLC.
+System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.; Authors Mike Mearls,
+Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb,
+Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax
+and Dave Arneson.
+Tome of Beasts. Copyright 2016, Open Design; Authors Chris Harris, Dan Dillon, Rodrigo Garcia
+Carmona, and Wolfgang Baur.
+Tome of Beasts (2023 Edition). Copyright 2023, Open Design LLC; Authors Dan Dillon, Chris Harris,
+Rodrigo Garcia Carmona, and Wolfgang Baur.
+Creature Codex. Copyright 2018, Open Design LLC; Authors Wolfgang Baur, Dan Dillon, Richard Green,
+James Haeck, Chris Harris, Jeremy Hochhalter, James Introcaso, Chris Lockey, Shawn Merwin, and
+Jon Sawatsky.
+Tome of Beasts 2. Copyright 2020, Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch,
+Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, and
+Mike Welham.
+Tome of Beasts 3. Copyright 2022, Open Design LLC; Authors Wolfgang Baur, Celeste Conowitch,
+Darrin Drader, James Introcaso, Philip Larwood, Jeff Lee, Kelly Pawlik, Brian Suskind, and
+Mike Welham.
