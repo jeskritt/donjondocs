@@ -43,7 +43,12 @@ from app.services.combat_difficulty import (
 from app.services.combat_engine import generate_combatant_names
 from app.services.combat_parser import extract_character_combat_stats, parse_combat_stats
 from app.services.session import service_session
-from app.services.stat_block_library import StatBlockPreset, list_ally_presets
+from app.services.stat_block_library import (
+    StatBlockPreset,
+    apply_um5_traits_and_minion,
+    list_ally_presets,
+    list_um5_adversary_traits,
+)
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
@@ -66,8 +71,14 @@ async def open_catalog_picker_dialog(
     show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
     compat_styles = compatible_catalog_styles(style, "monsters")
+    load_um5_traits = (
+        not (sra2_mode or draw_steel_mode or daggerheart_mode or shadowdark_mode)
+        and (style == SheetStyle.UM5 or SheetStyle.UM5 in compat_styles)
+    )
     async with service_session() as session:
         presets = await list_ally_presets(session, style, user, include_styles=[style])
+        um5_traits = await list_um5_adversary_traits(session, owner_id=user.id) if load_um5_traits else []
+    um5_trait_by_id: dict[str, dict] = {t["id"]: t for t in um5_traits}
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -182,6 +193,31 @@ async def open_catalog_picker_dialog(
             num_copies_in = ui.checkbox("Number copies (1, 2…)", value=False).props("dense")
             keep_in = ui.checkbox("Keep (party NPC)", value=False).props("dense")
             hidden_in = ui.checkbox("Start Hidden (Wave / Reserve)", value=False).props("dense")
+
+        um5_mod_box = None
+        um5_minion_cb = None
+        um5_traits_sel = None
+        if load_um5_traits:
+            with ui.column().classes(
+                "w-full gap-1 mt-2 p-2 rounded border border-amber-500/30 bg-amber-950/15"
+            ) as um5_mod_box:
+                with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
+                    ui.label("Ultramodern5 Modifiers").classes(
+                        "text-xs font-semibold uppercase tracking-wider text-amber-300"
+                    )
+                    um5_minion_cb = ui.checkbox(
+                        "Minion (AC -1, HP ÷ 4)",
+                        value=False,
+                    ).props("dense color=amber")
+                if um5_traits:
+                    um5_traits_sel = ui.select(
+                        options={t["id"]: t["label"] for t in um5_traits},
+                        value=[],
+                        multiple=True,
+                        with_input=True,
+                        label="Attach UM5 Traits / Templates (optional)",
+                    ).props("dense outlined options-dense use-chips clearable").classes("w-full")
+            um5_mod_box.set_visibility(style == SheetStyle.UM5)
 
         ui.separator().classes("my-2")
         ui.label("Auto-Parsed Combat Stats (editable before adding)").classes(
@@ -311,7 +347,13 @@ async def open_catalog_picker_dialog(
         imm_in = None if daggerheart_mode else ui.input("Immunities", value="").props("dense outlined").classes("w-full mt-1")
         cimm_in = None if (draw_steel_mode or daggerheart_mode) else ui.input("Condition Immunities", value="").props("dense outlined").classes("w-full mt-1")
 
-        parsed_meta: dict = {"light_count": 2, "serious_count": 1, "ds_extra": {}, "dh_extra": {}}
+        parsed_meta: dict = {
+            "light_count": 2,
+            "serious_count": 1,
+            "ds_extra": {},
+            "dh_extra": {},
+            "um5_body_md": None,
+        }
 
         def _sync_preview(_=None):
             preset = preset_by_label.get(sel.value)
@@ -381,9 +423,61 @@ async def open_catalog_picker_dialog(
                 parsed_meta["light_count"] = int(parsed.get("light_count", 2))
                 parsed_meta["serious_count"] = int(parsed.get("serious_count", 1))
             else:
-                hp_in.set_value(parsed.get("hp_max", 10))
-                ac_in.set_value(parsed.get("ac", 10))
+                base_hp_v = int(parsed.get("hp_max", 10))
+                base_ac_v = int(parsed.get("ac", 10))
                 dr_in.set_value(parsed.get("dr", 0))
+                detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr")) or ""
+                base_res_v = parsed.get("resistances", "")
+                base_imm_v = parsed.get("immunities", "")
+
+                parsed_meta["um5_body_md"] = None
+                is_um5_ctx = um5_mod_box is not None and (
+                    style == SheetStyle.UM5 or preset.source_system == SheetStyle.UM5.value
+                )
+                if um5_mod_box is not None:
+                    um5_mod_box.set_visibility(is_um5_ctx)
+                if is_um5_ctx:
+                    um5_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
+                    m_ac = um5_m.get("minion_ac")
+                    m_hp = um5_m.get("minion_hp")
+                    if um5_minion_cb is not None:
+                        um5_minion_cb.text = (
+                            f"Minion (listed: AC {m_ac}, HP {m_hp})"
+                            if m_ac is not None and m_hp is not None
+                            else "Minion (AC -1, HP ÷ 4)"
+                        )
+                    chosen_traits = [
+                        um5_trait_by_id[tid]
+                        for tid in (um5_traits_sel.value or [] if um5_traits_sel is not None else [])
+                        if tid in um5_trait_by_id
+                    ]
+                    as_minion = bool(um5_minion_cb.value) if um5_minion_cb is not None else False
+                    if as_minion or chosen_traits:
+                        applied = apply_um5_traits_and_minion(
+                            base_name=preset.name,
+                            base_ac=base_ac_v,
+                            base_hp=base_hp_v,
+                            base_cr=detected_cr,
+                            base_resistances=base_res_v,
+                            base_immunities=base_imm_v,
+                            base_body_md=preset.body_md,
+                            selected_traits=chosen_traits,
+                            as_minion=as_minion,
+                            minion_ac=int(m_ac) if m_ac is not None else None,
+                            minion_hp=int(m_hp) if m_hp is not None else None,
+                        )
+                        name_in.set_value(applied["name"])
+                        base_hp_v = applied["hp_max"]
+                        base_ac_v = applied["ac"]
+                        detected_cr = normalize_cr(applied["cr"]) or detected_cr
+                        if res_in is not None:
+                            res_in.set_value(applied["resistances"])
+                        if imm_in is not None:
+                            imm_in.set_value(applied["immunities"])
+                        parsed_meta["um5_body_md"] = applied["body_md"]
+
+                hp_in.set_value(base_hp_v)
+                ac_in.set_value(base_ac_v)
                 if shadowdark_mode and lv_in is not None:
                     sd_lv = parsed.get("level")
                     if sd_lv is None and preset.challenge_rating:
@@ -392,7 +486,6 @@ async def open_catalog_picker_dialog(
                             sd_lv = max(0, min(20, int(raw_lv)))
                     lv_in.set_value(sd_lv)
                 elif cr_in is not None:
-                    detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr"))
                     cr_in.set_value(detected_cr or "")
                 if role_in is not None:
                     a5e_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
@@ -467,6 +560,10 @@ async def open_catalog_picker_dialog(
         if tier_filter is not None:
             tier_filter.on_value_change(_apply_source_filter)
         sel.on_value_change(_sync_preview)
+        if um5_minion_cb is not None:
+            um5_minion_cb.on_value_change(_sync_preview)
+        if um5_traits_sel is not None:
+            um5_traits_sel.on_value_change(_sync_preview)
         _sync_preview()
 
         def _parse_tri(raw: str) -> list[int]:
@@ -517,7 +614,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         hp_max=hp_max_v,
                         hp_current=hp_max_v,
@@ -571,7 +668,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         hp_max=pool_max,
                         hp_current=pool_max,
@@ -605,7 +702,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         init_mod=init_mod_val,
                         vulnerabilities=(vuln_in.value or "").strip()[:500],
@@ -642,7 +739,7 @@ async def open_catalog_picker_dialog(
                         visible=not bool(hidden_in.value),
                         source_kind=src_kind,  # type: ignore[arg-type]
                         source_id=src_id,
-                        stat_block_md=preset.body_md,
+                        stat_block_md=parsed_meta.get("um5_body_md") or preset.body_md,
                         group_id=chosen_gid,
                         init_mod=init_mod_val,
                         hp_max=hp_val,

@@ -21,7 +21,11 @@ from app.services.global_items_service import (
     list_spells,
     list_weapons,
 )
-from app.services.stat_block_library import list_ally_presets
+from app.services.stat_block_library import (
+    apply_um5_traits_and_minion,
+    list_ally_presets,
+    list_um5_adversary_traits,
+)
 from app.user_context import UserContext
 from app.user_roles import UserRole
 
@@ -260,3 +264,102 @@ async def test_a5e_and_voidrunner_expanded_catalogs_and_errata(db_session, test_
     book_stats = await get_global_source_book_stats(db_session, admin_ctx)
     assert any(r["source"] == SheetStyle.A5E.value and r["reference"] == "A5e MM2" and r["abilities"] >= 150 for r in book_stats)
     assert any(r["source"] == SheetStyle.A5E.value and r["reference"] == "MoAR Complete" and r["spells"] >= 110 for r in book_stats)
+
+
+async def test_um5_xenobestiary_adversary_traits_and_minion_helpers(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
+    owner = UserContext.from_user(test_user)
+
+    # 1. Xenobestiary + REDUX adversaries & vehicles ingested without trait leakage
+    um5_presets = await list_ally_presets(db_session, SheetStyle.UM5, owner)
+    xeno = [p for p in um5_presets if p.source_book == "UM5 Xenobestiary"]
+    redux = [p for p in um5_presets if p.source_book == "UM5 REDUX 1.2"]
+    assert len(xeno) == 406
+    assert len(redux) >= 20
+    assert all(p.ally_type != "Trait" for p in um5_presets)
+
+    # Vehicles & Mechs are available as Vehicle presets; Drones as Drone presets
+    assert sum(1 for p in xeno if p.ally_type == "Vehicle") >= 70
+    assert sum(1 for p in xeno if p.ally_type == "Drone") >= 25
+
+    # Basic Combatant comes from Xenobestiary (not duplicated in REDUX 1.2) with explicit minion stats
+    bc_matches = [p for p in um5_presets if p.name == "Basic Combatant"]
+    assert len(bc_matches) == 1
+    bc = bc_matches[0]
+    assert bc.source_book == "UM5 Xenobestiary"
+    assert (bc.extra_meta or {}).get("minion_ac") == 14
+    assert (bc.extra_meta or {}).get("minion_hp") == 5
+    bc_parsed = parse_combat_stats(bc.body_md, SheetStyle.UM5)
+    assert bc_parsed["ac"] == 15 and bc_parsed["hp_max"] == 22
+
+    # 2. Adversary Traits / Templates catalog
+    traits = await list_um5_adversary_traits(db_session, owner_id=test_user.id)
+    assert len(traits) == 129
+    trait_by_name = {t["name"]: t for t in traits}
+    assert {
+        "Adversary Trait",
+        "Animyst Trait",
+        "Additional Equipment",
+        "Bespoke Customization",
+        "Martial Discipline",
+        "Antecedent Mutation",
+        "Grenade",
+    } <= {t["category"] for t in traits}
+    assert trait_by_name["Juggernaut"]["ac_delta"] == 2
+    assert "psychic" in trait_by_name["Psionic"]["resistances"].lower()
+    assert trait_by_name["Energy Shield (TL5, CR+1)"]["cr_delta"] == 1
+    assert trait_by_name["Animyst: Ape"]["hp_per_hd"] == 2
+
+    # 3. Apply listed Minion stats + Juggernaut + Psionic to Basic Combatant
+    applied_minion = apply_um5_traits_and_minion(
+        base_name=bc.name,
+        base_ac=bc_parsed["ac"],
+        base_hp=bc_parsed["hp_max"],
+        base_cr=bc.challenge_rating or "1/2",
+        base_resistances=bc_parsed.get("resistances", ""),
+        base_immunities=bc_parsed.get("immunities", ""),
+        base_body_md=bc.body_md,
+        selected_traits=[trait_by_name["Juggernaut"], trait_by_name["Psionic"]],
+        as_minion=True,
+        minion_ac=bc.extra_meta.get("minion_ac"),
+        minion_hp=bc.extra_meta.get("minion_hp"),
+    )
+    assert applied_minion["name"] == "Juggernaut Basic Combatant (Minion)"
+    assert applied_minion["ac"] == 16  # 14 (listed minion AC) + 2 (Juggernaut)
+    assert applied_minion["hp_max"] == 5  # listed minion HP
+    assert "psychic" in applied_minion["resistances"].lower()
+    assert "Minion Mode Active." in applied_minion["body_md"]
+    assert "### Applied Traits / Templates" in applied_minion["body_md"]
+    assert "***Juggernaut (Adversary Trait).***" in applied_minion["body_md"]
+    assert "***Psionic (Adversary Trait).***" in applied_minion["body_md"]
+
+    # 4. Generic Minion fallback (AC - 1, HP // 4)
+    fallback_minion = apply_um5_traits_and_minion(
+        base_name="Drone",
+        base_ac=16,
+        base_hp=40,
+        base_cr="2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Drone\n> - **Hit Points** 40 (8d8 + 4)",
+        as_minion=True,
+    )
+    assert fallback_minion["ac"] == 15
+    assert fallback_minion["hp_max"] == 10
+    assert fallback_minion["name"] == "Drone (Minion)"
+
+    # 5. Non-minion CR step (+1 CR Energy Shield) + per-HD HP (+2 HP/HD Animyst: Ape)
+    boosted = apply_um5_traits_and_minion(
+        base_name="Commando",
+        base_ac=15,
+        base_hp=44,
+        base_cr="1/2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Commando\n> - **Hit Points** 44 (8d8 + 8)",
+        selected_traits=[trait_by_name["Animyst: Ape"], trait_by_name["Energy Shield (TL5, CR+1)"]],
+        as_minion=False,
+    )
+    assert boosted["name"] == "Ape Commando"
+    assert boosted["hp_max"] == 60  # 44 + (8 * 2)
+    assert boosted["cr"] == "1"  # 1/2 -> 1 (+1 CR)

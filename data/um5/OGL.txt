@@ -3,6 +3,7 @@ OPEN GAME LICENSE Version 1.0a
 The JSON catalog files in this directory (`data/um5/*.json`) contain Open Game Content derived from
 Dias Ex Machina Games' Ultramodern5 product line under the Open Game License v 1.0a:
 - Ultramodern5 REDUX (Version 1.2) — Core classes, skills, Vigor/DARK magic paths, and antagonists/machines
+- UM5-Xenobestiary — Adversaries, Aliens, Mechs, Outsiders, Robots, Vehicles, Fantasy creatures, and Adversary Traits/Customizations
 - UM5-Armoury (2026) — Weapons, modular weapons, armour, mechs, drones, gear, cybernetics, and vehicles
 - Ultramodern5: Desert Power — Desert-world weapons, survival armour, kinetic shields, gear, and aircraft
 - NeuroSpasta — Freediver class, Dive Talents, Programs, SEEDs/Firewalls, and robotics stat blocks
@@ -13,6 +14,7 @@ Section 15 COPYRIGHT NOTICE
 Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.
 System Reference Document 5.0 Copyright 2016, Wizards of the Coast, Inc.
 Ultramodern5 REDUX Copyright © 2020 Dias Ex Machina Games (Chris Tavares Dias).
+UM5-Xenobestiary Copyright © 2025 Dias Ex Machina Games (Chris Tavares Dias).
 UM5-Armoury Copyright © 2026 Dias Ex Machina Games (Chris Tavares Dias).
 Ultramodern5: Desert Power Copyright © 2019-2020 Dias Ex Machina Games (Chris Tavares Dias).
 NeuroSpasta Copyright © 2016-2020 Dias Ex Machina Games (Chris Tavares Dias).

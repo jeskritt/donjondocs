@@ -66,3 +66,57 @@ def test_cross_system_combat_picker_and_source_book_filtering(
     expect(page.get_by_text("Allosaurus").first).to_be_visible()
 
     assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+
+
+def test_um5_combat_picker_traits_and_minion(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    # 1. Create an Ultramodern 5e encounter
+    page.goto(f"{base}/combat")
+    page.get_by_role("button", name="New Encounter").first.click()
+    expect(page.get_by_text("New Combat Encounter")).to_be_visible()
+
+    page.get_by_label("Encounter Name").fill("UM5 Warehouse Raid")
+    page.get_by_label("Rule System").click()
+    page.get_by_role("option", name="Ultramodern 5e").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/combat/[0-9a-f-]+"))
+    expect(page.get_by_text("UM5 Warehouse Raid")).to_be_visible()
+
+    # 2. Open Catalog Picker, pick Basic Combatant, toggle Minion & attach Juggernaut trait
+    page.get_by_role("button", name="Add from Catalog / Stat Blocks").click()
+    expect(page.get_by_text("Add from Creature Catalog & System Stat Blocks")).to_be_visible()
+
+    picker_input = page.get_by_label("Choose creature / stat block")
+    picker_input.click()
+    picker_input.fill("Basic Combatant")
+    page.get_by_role("option", name=re.compile(r"UM5 Xenobestiary.*Basic Combatant")).first.click()
+
+    # Listed minion stats appear in checkbox label
+    minion_cb = page.get_by_role("checkbox", name=re.compile(r"Minion \(listed: AC 14, HP 5\)"))
+    expect(minion_cb).to_be_visible()
+    minion_cb.click()
+
+    traits_input = page.get_by_label("Attach UM5 Traits / Templates (optional)")
+    traits_input.click()
+    traits_input.fill("Juggernaut")
+    page.get_by_role("option", name=re.compile(r"Adversary Trait.*Juggernaut")).first.click()
+    page.keyboard.press("Escape")
+
+    # Verify live auto-updated preview fields
+    expect(page.get_by_label("Display Name")).to_have_value("Juggernaut Basic Combatant (Minion)")
+    expect(page.get_by_label("AC", exact=True)).to_have_value("16")
+    expect(page.get_by_label("HP", exact=True)).to_have_value("5")
+
+    page.get_by_role("button", name="Add to Encounter").click()
+    expect(page.get_by_text("Juggernaut Basic Combatant (Minion)").first).to_be_visible()
+
+    assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"

@@ -109,6 +109,20 @@ Toggle **PHB style** on any 5e-family sheet to render Markdown Allies, Companion
 
 ![Character Notes and Backstory in PHB Style](images/notes.png)
 
+### Cross-System & Source-Book Pickers
+
+Every 5e-family picker (Combat Tracker, Spells, Combat Maneuvers, Equipment, and Allies) defaults to the active system across all seeded source books and lets you filter by **Source Book** or mix compatible **Rule Systems** on the fly — for example, dropping **Level Up: A5e MM2** Horde, Elite, Heroic, or Variant monsters directly into a **D&D 5e (2014)** encounter alongside Xanathar's difficulty math.
+
+![Cross-System and Source Book Combat Picker using A5e MM2 Monsters in D&D 2014](images/cross_system_source_picker.png)
+
+### Ultramodern5 Xenobestiary — Minions & Adversary Traits / Templates
+
+Ultramodern5 encounters unlock **406 Xenobestiary** adversaries, aliens, robots, mechs, and vehicles (deduplicated with **UM5 REDUX 1.2**) plus **129 Adversary Traits, Animyst Traits, Additional Equipment, Bespoke Customizations, Martial Disciplines, and Antecedent Mutations**. Toggle **Minion** mode (applying listed minion stats or `AC -1, HP ÷ 4`) and attach one or more Traits to live-compute AC, HP, CR, and resistance/immunity updates — and append a formatted **Applied Traits / Templates** section directly onto the Play Mode stat block.
+
+![Ultramodern5 Minion Toggle and Adversary Traits Picker](images/um5_traits_minion_picker.png)
+
+![Ultramodern5 Play Mode Stat Block with Minion Mode and Applied Traits](images/um5_combat_play_traits.png)
+
 ### Encounter Builder, Multi-System Difficulty Calculator & Play Mode
 
 Switch live among **D&D 2014 DMG**, **Xanathar's Guide**, **D&D 2024 XP Budget**, **Level Up: A5e (MoMe + MoMe II Elite/Horde/Heroic)**, and **Forge of Foes** (plus **Shadowdark 1:1 LV**), inspect per-combatant `Party / Enemy / Exclude` overrides, and run fast initiative-ordered turns in **Play Mode**.
