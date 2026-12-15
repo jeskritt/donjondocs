@@ -101,7 +101,9 @@ async def open_catalog_picker_dialog(
                 if t["source_system"] == tpl_source or t["id"] in keep_ids
             }
         style_vals = {s.value for s in active_styles}
-        # Always include SRD 5.1 templates on D&D 2024 / 5e-family systems (unless exclusively browsing UM5)
+        # Voidrunner shares A5e templates; D&D 2024 shares SRD 5.1 templates
+        if SheetStyle.VOIDRUNNER in active_styles and SheetStyle.A5E in compat_styles:
+            style_vals.add(SheetStyle.A5E.value)
         if SheetStyle.DND5E in compat_styles and (SheetStyle.DND5E_2024 in active_styles or style != SheetStyle.UM5):
             style_vals.add(SheetStyle.DND5E.value)
         return {
@@ -131,9 +133,31 @@ async def open_catalog_picker_dialog(
             else "UM5 Minion (AC -1, HP ÷ 4)"
         )
         one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
+        a5e_horde_lbl = "A5e Horde (HP 8 + CR + CON, +CR dmg)"
+        a5e_elite_lbl = "A5e Elite (2× HP, Elite Recovery, 2× CR)"
+        if is_a5e_style(style):
+            return {
+                "normal": "Normal",
+                "a5e_horde": a5e_horde_lbl,
+                "a5e_elite": a5e_elite_lbl,
+                "minion_1hp": one_hp_lbl,
+                "minion_um5": um5_lbl,
+            }
         if style == SheetStyle.UM5:
-            return {"normal": "Normal", "minion_um5": um5_lbl, "minion_1hp": one_hp_lbl}
-        return {"normal": "Normal", "minion_1hp": one_hp_lbl, "minion_um5": um5_lbl}
+            return {
+                "normal": "Normal",
+                "minion_um5": um5_lbl,
+                "minion_1hp": one_hp_lbl,
+                "a5e_horde": a5e_horde_lbl,
+                "a5e_elite": a5e_elite_lbl,
+            }
+        return {
+            "normal": "Normal",
+            "minion_1hp": one_hp_lbl,
+            "minion_um5": um5_lbl,
+            "a5e_horde": a5e_horde_lbl,
+            "a5e_elite": a5e_elite_lbl,
+        }
 
     with ui.context.client.content:
         dlg = ui.dialog()
@@ -491,12 +515,17 @@ async def open_catalog_picker_dialog(
                 base_ac_v = int(parsed.get("ac", 10))
                 dr_in.set_value(parsed.get("dr", 0))
                 detected_cr = normalize_cr(preset.challenge_rating) or normalize_cr(parsed.get("cr")) or ""
+                base_vuln_v = parsed.get("vulnerabilities", "")
                 base_res_v = parsed.get("resistances", "")
                 base_imm_v = parsed.get("immunities", "")
+                base_cimm_v = parsed.get("condition_immunities", "")
+                extra_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
+                detected_role = str(extra_m.get("monster_role") or parsed.get("monster_role") or "standard").lower()
+                if detected_role not in ("standard", "elite", "horde", "heroic"):
+                    detected_role = "standard"
 
                 parsed_meta["um5_body_md"] = None
                 if five_e_mods_enabled and scaling_sel is not None:
-                    extra_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
                     m_ac = extra_m.get("minion_ac")
                     m_hp = extra_m.get("minion_hp")
                     new_scale_opts = _scaling_options(
@@ -534,8 +563,11 @@ async def open_catalog_picker_dialog(
                             base_ac=base_ac_v,
                             base_hp=base_hp_v,
                             base_cr=detected_cr,
+                            base_vulnerabilities=base_vuln_v,
                             base_resistances=base_res_v,
                             base_immunities=base_imm_v,
+                            base_condition_immunities=base_cimm_v,
+                            base_monster_role=detected_role,
                             base_body_md=preset.body_md,
                             selected_traits=chosen_traits,
                             scaling_mode=s_mode,
@@ -546,10 +578,15 @@ async def open_catalog_picker_dialog(
                         base_hp_v = applied["hp_max"]
                         base_ac_v = applied["ac"]
                         detected_cr = normalize_cr(applied["cr"]) or detected_cr
+                        detected_role = applied["monster_role"]
+                        if vuln_in is not None:
+                            vuln_in.set_value(applied["vulnerabilities"])
                         if res_in is not None:
                             res_in.set_value(applied["resistances"])
                         if imm_in is not None:
                             imm_in.set_value(applied["immunities"])
+                        if cimm_in is not None:
+                            cimm_in.set_value(applied["condition_immunities"])
                         parsed_meta["um5_body_md"] = applied["body_md"]
 
                 hp_in.set_value(base_hp_v)
@@ -564,9 +601,7 @@ async def open_catalog_picker_dialog(
                 elif cr_in is not None:
                     cr_in.set_value(detected_cr or "")
                 if role_in is not None:
-                    a5e_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
-                    detected_role = str(a5e_m.get("monster_role") or parsed.get("monster_role") or "standard").lower()
-                    role_in.set_value(detected_role if detected_role in ("standard", "elite", "horde", "heroic") else "standard")
+                    role_in.set_value(detected_role)
                 if heroic_lv_in is not None:
                     heroic_lv_in.set_value(0)
 

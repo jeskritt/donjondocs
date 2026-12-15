@@ -427,3 +427,127 @@ async def test_srd_51_52_full_monsters_templates_and_tristate_minion_scaling(db_
     assert applied_um5["ac"] == 16  # 17 - 1
     assert applied_um5["hp_max"] == 14  # 58 // 4
     assert applied_um5["name"] == "Veteran (Minion)"
+
+
+async def test_a5e_monster_templates_elite_and_horde_scaling(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
+    owner = UserContext.from_user(test_user)
+
+    # 1. All 14 official A5e MM1 + MM2 templates ingested, with zero leakage into monster presets
+    a5e_presets = await list_ally_presets(db_session, SheetStyle.A5E, owner)
+    assert all(p.ally_type != "Trait" for p in a5e_presets)
+
+    a5e_tpls = await list_monster_templates(db_session, [SheetStyle.A5E], owner_id=test_user.id)
+    assert len(a5e_tpls) == 14
+    by_name = {t["name"]: t for t in a5e_tpls}
+    assert {
+        "Dragon Lich", "Half-Dragon (A5e)", "Merfolk", "Sahuagin", "Skeleton", "Zombie", "Squad (5–10 Creatures)",
+        "Carcine", "Polychromatic Dragon", "Runic Guardian", "Reborn God Avatar",
+        "Infested (The Skar)", "Intelligent Arachnid", "Drowner (Zombie)",
+    } == set(by_name.keys())
+
+    # Pick a standard A5e monster (Owlbear, CR 3)
+    owlbear = next(p for p in a5e_presets if p.name == "Owlbear")
+    ob_p = parse_combat_stats(owlbear.body_md, SheetStyle.A5E)
+    assert ob_p["cr"] == "3" and ob_p["hp_max"] > 0
+
+    # 2. Official A5e Elite scaling (2x HP, Elite Recovery, monster_role = elite)
+    elite_ob = apply_monster_templates_and_scaling(
+        base_name=owlbear.name,
+        base_ac=ob_p["ac"],
+        base_hp=ob_p["hp_max"],
+        base_cr=ob_p["cr"],
+        base_resistances="",
+        base_immunities="",
+        base_body_md=owlbear.body_md,
+        scaling_mode="a5e_elite",
+    )
+    assert elite_ob["name"] == "Owlbear (Elite)"
+    assert elite_ob["hp_max"] == ob_p["hp_max"] * 2
+    assert elite_ob["monster_role"] == "elite"
+    assert "A5e Elite Monster (MM1)." in elite_ob["body_md"]
+    assert "Elite Recovery (Bloodied Only)." in elite_ob["body_md"]
+
+    # 3. Official A5e Horde scaling (MM2: HP = 8 + CR + CON mod, monster_role = horde)
+    horde_ob = apply_monster_templates_and_scaling(
+        base_name=owlbear.name,
+        base_ac=ob_p["ac"],
+        base_hp=ob_p["hp_max"],
+        base_cr="3",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |20 (+5)|12 (+1)|17 (+3)|3 (-4)|12 (+1)|7 (-2)|",
+        scaling_mode="a5e_horde",
+    )
+    assert horde_ob["name"] == "Owlbear (Horde)"
+    assert horde_ob["hp_max"] == 14  # 8 + 3 + 3
+    assert horde_ob["monster_role"] == "horde"
+    assert "A5e Horde Monster (MM2)." in horde_ob["body_md"]
+
+    # 4. Skeleton template (vulnerabilities, immunities, condition immunities, prefix)
+    skel_ob = apply_monster_templates_and_scaling(
+        base_name="Owlbear",
+        base_ac=13,
+        base_hp=59,
+        base_cr="3",
+        base_resistances="",
+        base_immunities="",
+        base_body_md=owlbear.body_md,
+        selected_traits=[by_name["Skeleton"]],
+    )
+    assert skel_ob["name"] == "Skeletal Owlbear"
+    assert "bludgeoning" in skel_ob["vulnerabilities"].lower()
+    assert "poison" in skel_ob["immunities"].lower()
+    assert "fatigue" in skel_ob["condition_immunities"].lower()
+
+    # 5. Carcine (+2 AC, +1 CR) and Squad (x5 HP, CR = ceil(old*4)+2)
+    carcine = apply_monster_templates_and_scaling(
+        base_name="Frost Giant",
+        base_ac=15,
+        base_hp=138,
+        base_cr="8",
+        base_resistances="",
+        base_immunities="cold",
+        base_body_md="> ## Frost Giant",
+        selected_traits=[by_name["Carcine"]],
+    )
+    assert carcine["ac"] == 17 and carcine["cr"] == "9"
+
+    squad = apply_monster_templates_and_scaling(
+        base_name="Guard",
+        base_ac=16,
+        base_hp=11,
+        base_cr="1/2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Guard",
+        selected_traits=[by_name["Squad (5–10 Creatures)"]],
+    )
+    assert squad["hp_max"] == 55  # 11 * 5
+    assert squad["cr"] == "4"  # ceil(0.5 * 4) + 2
+
+    # 6. Runic Guardian promotes to Elite; Reborn God Avatar demotes Elite -> Standard
+    runic = apply_monster_templates_and_scaling(
+        base_name="Stone Guardian",
+        base_ac=17,
+        base_hp=178,
+        base_cr="10",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Stone Guardian",
+        selected_traits=[by_name["Runic Guardian"]],
+    )
+    assert runic["monster_role"] == "elite"
+
+    avatar = apply_monster_templates_and_scaling(
+        base_name="Gloriana",
+        base_ac=20,
+        base_hp=400,
+        base_cr="25",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Gloriana",
+        base_monster_role="elite",
+        selected_traits=[by_name["Reborn God Avatar"]],
+    )
+    assert avatar["monster_role"] == "standard"

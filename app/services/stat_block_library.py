@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import math
 import re
 from typing import Sequence
 
@@ -429,10 +430,14 @@ async def list_monster_templates(
         delta_bits = []
         if int(tmeta.get("ac_delta") or 0):
             delta_bits.append(f"+{int(tmeta['ac_delta'])} AC")
+        if int(tmeta.get("hp_mult") or 1) > 1:
+            delta_bits.append(f"×{int(tmeta['hp_mult'])} HP")
         if int(tmeta.get("cr_delta") or 0):
             delta_bits.append(f"+{int(tmeta['cr_delta'])} CR")
         if int(tmeta.get("hp_per_hd") or 0):
             delta_bits.append(f"+{int(tmeta['hp_per_hd'])} HP/HD")
+        if str(tmeta.get("set_monster_role") or "").lower() == "elite":
+            delta_bits.append("Elite")
         if tmeta.get("resistances") and not delta_bits:
             delta_bits.append(f"Res: {tmeta['resistances']}")
         delta_s = f" · {', '.join(delta_bits)}" if delta_bits else ""
@@ -447,8 +452,13 @@ async def list_monster_templates(
             "ac_delta": int(tmeta.get("ac_delta") or 0),
             "cr_delta": int(tmeta.get("cr_delta") or 0),
             "hp_per_hd": int(tmeta.get("hp_per_hd") or 0),
+            "hp_mult": max(1, int(tmeta.get("hp_mult") or 1)),
+            "cr_formula": str(tmeta.get("cr_formula") or ""),
+            "set_monster_role": str(tmeta.get("set_monster_role") or ""),
+            "vulnerabilities": str(tmeta.get("vulnerabilities") or ""),
             "resistances": str(tmeta.get("resistances") or ""),
             "immunities": str(tmeta.get("immunities") or ""),
+            "condition_immunities": str(tmeta.get("condition_immunities") or ""),
             "prefix_name": str(tmeta.get("prefix_name") or ""),
         })
     out.sort(
@@ -491,6 +501,42 @@ def _merge_csv_terms(base: str, additions: list[str]) -> str:
     return ", ".join(parts)
 
 
+def _cr_to_float(cr_str: str) -> float:
+    s = (cr_str or "").strip()
+    if not s:
+        return 0.0
+    if "/" in s:
+        num, _, den = s.partition("/")
+        try:
+            return float(num) / float(den)
+        except (ValueError, ZeroDivisionError):
+            return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
+
+
+def _parse_con_mod_from_md(body_md: str) -> int:
+    """Extract CON modifier from a 5e/A5e Markdown ability table (`|STR|DEX|CON|...`)."""
+    lines = [ln.lstrip("> ").strip() for ln in (body_md or "").splitlines()]
+    for i in range(len(lines) - 2):
+        hdr, sep, val = lines[i], lines[i + 1], lines[i + 2]
+        if "|" in hdr and "---" in sep and "|" in val:
+            headers = [c.replace("*", "").strip().upper() for c in hdr.strip("|").split("|")]
+            values = [c.replace("*", "").strip() for c in val.strip("|").split("|")]
+            if "CON" in headers:
+                idx = headers.index("CON")
+                if idx < len(values):
+                    m = re.search(r"\(\s*([+-]?\d+)", values[idx])
+                    if m:
+                        return int(m.group(1))
+                    m_sc = re.search(r"\b(\d{1,2})\b", values[idx])
+                    if m_sc:
+                        return (int(m_sc.group(1)) - 10) // 2
+    return 0
+
+
 def apply_monster_templates_and_scaling(
     *,
     base_name: str,
@@ -504,32 +550,45 @@ def apply_monster_templates_and_scaling(
     scaling_mode: str = "normal",
     minion_ac: int | None = None,
     minion_hp: int | None = None,
+    base_vulnerabilities: str = "",
+    base_condition_immunities: str = "",
+    base_monster_role: str = "standard",
 ) -> dict:
-    """Apply 5e-family Minion scaling and 0+ Monster Templates / Adversary Traits to a stat block.
+    """Apply 5e-family Minion/Horde/Elite scaling and 0+ Monster Templates / Adversary Traits.
 
     Supported `scaling_mode` values:
     - `"normal"`: keep base AC/HP.
     - `"minion_1hp"`: 1-HP Minion (HP 1; takes no damage on a successful save against half-damage effects).
     - `"minion_um5"`: UM5 Minion (listed `minion_ac`/`minion_hp` when available, otherwise `AC - 1, HP // 4`).
-
-    Templates/Traits apply AC deltas, HP/HD deltas (non-minion), explicit CR+N deltas,
-    resistance/immunity merges, suggested display name, and a formatted `### Applied Traits / Templates`
-    section appended to `body_md`.
+    - `"a5e_horde"`: Level Up A5e Horde Monster Template (MM2 pp. 265–266: `HP = 8 + CR + CON mod`,
+      1 action/round, `+CR` damage bonus, special effects on crit only, `monster_role = "horde"`).
+    - `"a5e_elite"`: Level Up A5e Elite Monster conversion (MM1 pp. 7, 508: `2× HP`, Elite Recovery
+      when bloodied, `monster_role = "elite"` / counts as 2× encounter CR).
     """
     mode = (scaling_mode or "normal").strip().lower()
-    if mode not in {"normal", "minion_1hp", "minion_um5"}:
+    if mode not in {"normal", "minion_1hp", "minion_um5", "a5e_horde", "a5e_elite"}:
         mode = "normal"
     is_minion = mode in {"minion_1hp", "minion_um5"}
 
     ac = int(base_ac)
     hp = int(base_hp)
     cr = (base_cr or "").strip()
+    cr_float = _cr_to_float(cr)
+    cr_int = max(0, int(round(cr_float)))
+    con_mod = _parse_con_mod_from_md(base_body_md)
+    monster_role = (base_monster_role or "standard").strip().lower()
 
     if mode == "minion_um5":
         ac = int(minion_ac) if minion_ac is not None else max(1, ac - 1)
         hp = int(minion_hp) if minion_hp is not None else max(1, hp // 4)
     elif mode == "minion_1hp":
         hp = 1
+    elif mode == "a5e_horde":
+        hp = max(1, 8 + cr_int + con_mod)
+        monster_role = "horde"
+    elif mode == "a5e_elite":
+        hp = max(1, hp * 2)
+        monster_role = "elite"
 
     # Estimate hit dice count from base HP line for +HP/HD traits (e.g., Animyst: Ape)
     hd_count = 0
@@ -539,28 +598,52 @@ def apply_monster_templates_and_scaling(
 
     ac_add = 0
     hp_add = 0
+    hp_mult_total = 1
     cr_add = 0
+    cr_formula = ""
+    vuln_adds: list[str] = []
     res_adds: list[str] = []
     imm_adds: list[str] = []
+    cimm_adds: list[str] = []
 
     for tr in selected_traits:
         ac_add += int(tr.get("ac_delta") or 0)
         cr_add += int(tr.get("cr_delta") or 0)
+        tm = max(1, int(tr.get("hp_mult") or 1))
+        if tm > 1 and not is_minion and mode != "a5e_horde":
+            hp_mult_total *= tm
+        if tr.get("cr_formula"):
+            cr_formula = str(tr["cr_formula"])
+        if tr.get("set_monster_role") and mode == "normal":
+            monster_role = str(tr["set_monster_role"]).strip().lower()
         hp_per_hd = int(tr.get("hp_per_hd") or 0)
-        if hp_per_hd and hd_count and not is_minion:
+        if hp_per_hd and hd_count and not is_minion and mode != "a5e_horde":
             hp_add += hp_per_hd * hd_count
+        if tr.get("vulnerabilities"):
+            vuln_adds.append(str(tr["vulnerabilities"]))
         if tr.get("resistances"):
             res_adds.append(str(tr["resistances"]))
         if tr.get("immunities"):
             imm_adds.append(str(tr["immunities"]))
+        if tr.get("condition_immunities"):
+            cimm_adds.append(str(tr["condition_immunities"]))
 
     ac = max(0, ac + ac_add)
-    hp = 1 if mode == "minion_1hp" else max(1, hp + hp_add)
+    if mode == "minion_1hp":
+        hp = 1
+    else:
+        hp = max(1, (hp * hp_mult_total) + hp_add)
+
+    if cr_formula == "squad" and cr:
+        squad_cr = min(30, max(1, int(math.ceil(cr_float * 4.0)) + 2))
+        cr = str(squad_cr)
     if cr and cr_add > 0:
         cr = _step_cr(cr, cr_add)
 
+    vulnerabilities = _merge_csv_terms(base_vulnerabilities, vuln_adds)
     resistances = _merge_csv_terms(base_resistances, res_adds)
     immunities = _merge_csv_terms(base_immunities, imm_adds)
+    condition_immunities = _merge_csv_terms(base_condition_immunities, cimm_adds)
 
     # Suggested display name
     name = (base_name or "").strip()
@@ -576,6 +659,10 @@ def apply_monster_templates_and_scaling(
             name = f"{primary} {name}"
     if is_minion and "(minion)" not in name.lower():
         name = f"{name} (Minion)"
+    elif mode == "a5e_horde" and "(horde)" not in name.lower():
+        name = f"{name} (Horde)"
+    elif mode == "a5e_elite" and "(elite)" not in name.lower():
+        name = f"{name} (Elite)"
 
     # Append clean Markdown block for Play Mode stat-block viewer
     md = (base_body_md or "").rstrip()
@@ -587,6 +674,24 @@ def apply_monster_templates_and_scaling(
     elif mode == "minion_1hp":
         extra_lines.append(
             f"> ***Minion (1-HP Mode).*** AC {ac}, HP 1 (defeated by any hit; takes no damage on a successful saving throw against an effect that deals half damage on a save)."
+        )
+    elif mode == "a5e_horde":
+        con_s = f"+{con_mod}" if con_mod >= 0 else str(con_mod)
+        dmg_note = f"+{cr_int}" if cr_int > 0 else "+0"
+        extra_lines.append(
+            f"> ***A5e Horde Monster (MM2).*** HP {hp} (8 + CR {cr or '0'} + CON {con_s}; bloodied {max(1, hp // 2)}). "
+            f"Takes 1 simple action per round (no Multiattack, bonus actions, legendary actions, or damaging traits), "
+            f"adds **{dmg_note}** to damage rolls, and triggers saving throws or special hit effects only on a critical hit. "
+            f"(Encounter value: 40% XP at CR 1–4, 20% XP at CR 5–20.)"
+        )
+    elif mode == "a5e_elite":
+        extra_lines.append(
+            f"> ***A5e Elite Monster (MM1).*** HP {hp} (2× base HP; bloodied {max(1, hp // 2)}). "
+            f"Counts as two standard monsters of CR {cr or '?'} (2× encounter CR/XP) and deals roughly +50% damage (e.g., extra attack or enhanced bloodied phase)."
+        )
+        extra_lines.append(">")
+        extra_lines.append(
+            "> ***Elite Recovery (Bloodied Only).*** When first bloodied (and as a legendary/bloodied action if desired), the creature ends one negative effect currently affecting it. It can do so as long as it has at least 1 hit point, even while unconscious or incapacitated."
         )
     if selected_traits:
         extra_lines.append("> ### Applied Traits / Templates")
@@ -618,8 +723,11 @@ def apply_monster_templates_and_scaling(
         "ac": ac,
         "hp_max": hp,
         "cr": cr,
+        "vulnerabilities": vulnerabilities,
         "resistances": resistances,
         "immunities": immunities,
+        "condition_immunities": condition_immunities,
+        "monster_role": monster_role if monster_role in {"standard", "elite", "horde", "heroic"} else "standard",
         "body_md": md,
     }
 

@@ -179,3 +179,58 @@ def test_dnd2024_combat_picker_1hp_minion_and_half_dragon_template(
     expect(page.get_by_text("Half-Dragon Warrior Veteran (Minion)").first).to_be_visible()
 
     assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+
+
+def test_a5e_combat_picker_elite_scaling_and_skeleton_template(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    # 1. Create a Level Up: Advanced 5e encounter
+    page.goto(f"{base}/combat")
+    page.get_by_role("button", name="New Encounter").first.click()
+    expect(page.get_by_text("New Combat Encounter")).to_be_visible()
+
+    page.get_by_label("Encounter Name").fill("Crypt of the Skeletal Owlbear")
+    page.get_by_label("Rule System").click()
+    page.get_by_role("option", name="Level Up: Advanced 5e").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/combat/[0-9a-f-]+"))
+    expect(page.get_by_text("Crypt of the Skeletal Owlbear")).to_be_visible()
+
+    # 2. Pick Owlbear (A5e MM), apply A5e Elite scaling + Skeleton template
+    page.get_by_role("button", name="Add from Catalog / Stat Blocks").click()
+    expect(page.get_by_text("Add from Creature Catalog & System Stat Blocks")).to_be_visible()
+
+    picker_input = page.get_by_label("Choose creature / stat block")
+    picker_input.click()
+    picker_input.fill("Owlbear")
+    page.get_by_role("option", name=re.compile(r"A5e MM\] Owlbear$")).first.click()
+
+    base_hp = int(page.get_by_label("HP", exact=True).input_value())
+    assert base_hp > 20
+
+    page.get_by_label("Minion / Scaling").click()
+    page.get_by_role("option", name=re.compile(r"A5e Elite")).click()
+
+    traits_input = page.get_by_label("Attach Templates / Traits (optional)")
+    traits_input.click()
+    traits_input.fill("Skeleton")
+    page.get_by_role("option", name=re.compile(r"A5e Template.*Skeleton")).first.click()
+    page.keyboard.press("Escape")
+
+    expect(page.get_by_label("Display Name")).to_have_value("Skeletal Owlbear (Elite)")
+    expect(page.get_by_label("HP", exact=True)).to_have_value(str(base_hp * 2))
+    expect(page.get_by_label("Vulnerabilities")).to_have_value("bludgeoning")
+    expect(page.get_by_label("Immunities", exact=True)).to_have_value("poison")
+
+    page.get_by_role("button", name="Add to Encounter").click()
+    expect(page.get_by_text("Skeletal Owlbear (Elite)").first).to_be_visible()
+
+    assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
