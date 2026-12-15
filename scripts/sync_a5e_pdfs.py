@@ -579,6 +579,182 @@ def _parse_statblock_lines(
     }
 
 
+_VARIANT_HDR_RE = re.compile(
+    r"^(?:[A-Z]\s+)?(?:([A-Z][A-Za-z'’ \-]{1,42})\s+)?Variant:\s*(.*)$"
+)
+
+# Regexes to extract mechanical overrides from A5e/Voidrunner variant paragraphs
+_VAR_CR_XP_RE = re.compile(
+    r"(?:equivalent\s+to\s+two\s+CR\s+|is\s+(?:a\s+)?CR\s+|Challenge\s+(?:Rating\s+)?)([0-9]+(?:/[0-9]+)?)"
+    r"(?:\s+(?:horde|elite|heroic)\s+monster|\s+monsters?|\s+encounters?)?"
+    r"(?:\s*\(([0-9,]+\s*XP)\))?",
+    re.I,
+)
+_VAR_HP_RE = re.compile(
+    r"(?:has|with)\s+(\d{1,4}\s*\([^)]{3,45}\)|\d{1,4})\s+hit\s+points",
+    re.I,
+)
+_VAR_AC_RE = re.compile(
+    r"\b(?:AC|Armor Class)\s+(\d{1,2}(?:\s*\([^)]{2,30}\))?)",
+)
+_VAR_SIZE_RE = re.compile(
+    r"\b(?:It\s+is|is\s+a)\s+(Tiny|Small|Medium|Large|Huge|Gargantuan|Titanic)\b",
+)
+
+
+def _extract_variant_overrides(joined_v: str, base_cr: str, base_role: str) -> dict:
+    """Parse CR, XP, HP, AC, Size, and Role overrides from a variant paragraph."""
+    role = base_role
+    if re.search(r"is a heroic monster|HEROIC FEATURES|Heroic Hit Dice|starts at monster level", joined_v, re.I):
+        role = "heroic"
+    elif re.search(r"is an elite monster", joined_v, re.I):
+        role = "elite"
+    elif re.search(r"\bhorde monster\b", joined_v, re.I):
+        role = "horde"
+
+    cr = base_cr
+    xp = ""
+    m_cr = _VAR_CR_XP_RE.search(joined_v)
+    if m_cr:
+        cr = m_cr.group(1).strip()
+        xp = (m_cr.group(2) or "").strip()
+
+    hp = ""
+    m_hp = _VAR_HP_RE.search(joined_v)
+    if m_hp:
+        hp = re.sub(r"\s+", " ", m_hp.group(1)).strip()
+
+    ac = ""
+    m_ac = _VAR_AC_RE.search(joined_v)
+    if m_ac:
+        ac = re.sub(r"\s+", " ", m_ac.group(1)).strip()
+
+    size = ""
+    m_sz = _VAR_SIZE_RE.search(joined_v)
+    if m_sz:
+        size = m_sz.group(1).strip()
+
+    return {"role": role, "cr": cr, "xp": xp, "hp": hp, "ac": ac, "size": size}
+
+
+def _apply_overrides_to_stat_lines(stat_lines: list[str], ov: dict) -> list[str]:
+    """Apply HP/AC overrides directly onto cloned base stat_lines before formatting."""
+    out = list(stat_lines)
+    if ov["ac"]:
+        for idx, ln in enumerate(out[:14]):
+            if ln.startswith(("AC ", "Armor Class ")):
+                out[idx] = f"AC {ov['ac']}"
+                break
+    if ov["hp"]:
+        for idx, ln in enumerate(out[:14]):
+            if ln.startswith(("HP ", "Hit Points ")):
+                out[idx] = f"HP {ov['hp']}"
+                break
+    return out
+
+
+def _apply_overrides_to_type_line(type_line: str, ov: dict) -> str:
+    res = type_line
+    if ov["size"]:
+        res = re.sub(
+            r"\b(?:TINY|SMALL|MEDIUM|LARGE|HUGE|GARGANTUAN|TITANIC)\b",
+            ov["size"].upper(),
+            res,
+            count=1,
+            flags=re.I,
+        )
+    return res
+
+
+def _build_variant_from_fallback_md(
+    v_name: str,
+    base_item: dict,
+    v_lines: list[str],
+    ref_book: str,
+) -> dict:
+    """Build a standalone variant entry when the base stat block lives in another book (e.g. MM1 Ancient Dragon -> MM2 Great Wyrm)."""
+    base_md = base_item["features"]["stat_block_md"]
+    base_meta = base_item["features"].get("a5e_monster") or {}
+    base_cr = str(base_meta.get("cr") or base_item["features"].get("cr") or "0")
+    base_role = str(base_meta.get("monster_role") or "standard")
+    joined_v = re.sub(r"([a-z])-\s+([a-z])", r"\1\2", " ".join(v_lines))
+    ov = _extract_variant_overrides(joined_v, base_cr, base_role)
+
+    lines = base_md.splitlines()
+    new_lines: list[str] = []
+    for ln in lines:
+        if ln.startswith("> ## "):
+            new_lines.append(f"> ## {v_name}")
+        elif ln.startswith("> *") and "(CR " in ln:
+            sub = ln[3:-1]
+            if ov["size"]:
+                sub = re.sub(r"\b(?:Tiny|Small|Medium|Large|Huge|Gargantuan|Titanic)\b", ov["size"], sub, count=1)
+            if ov["role"] == "elite" and not sub.lower().startswith("elite "):
+                sub = f"Elite {sub}"
+            elif ov["role"] == "horde" and not sub.lower().startswith("horde "):
+                sub = f"Horde {sub}"
+            elif ov["role"] == "heroic" and not sub.lower().startswith("heroic "):
+                sub = f"Heroic {sub}"
+            sub = re.sub(r"\(CR\s+[^)]+\)", f"(CR {ov['cr']})", sub)
+            new_lines.append(f"> *{sub}*")
+        elif ov["ac"] and ln.startswith("> - **Armor Class** "):
+            new_lines.append(f"> - **Armor Class** {ov['ac']}")
+        elif ov["hp"] and ln.startswith("> - **Hit Points** "):
+            new_lines.append(f"> - **Hit Points** {ov['hp']}")
+        elif ln.startswith("> - **Challenge** ") and (ov["cr"] != base_cr or ov["xp"]):
+            xp_part = f" ({ov['xp']})" if ov["xp"] else ""
+            new_lines.append(f"> - **Challenge** {ov['cr']}{xp_part}")
+        else:
+            new_lines.append(ln)
+
+    # Append formatted variant modifications
+    new_lines.append(">")
+    new_lines.append(f"> ### Variant Modifications (from {base_item['name']})")
+    feat_re = re.compile(r"^([A-Z][A-Za-z0-9'’\-/ ]{1,55}(?:\s*\([^)]{1,45}\))?)\.\s+(.+)$")
+    entries: list[tuple[str | None, list[str]]] = []
+    for vl in v_lines:
+        m = feat_re.match(vl)
+        if m and not m.group(1).startswith(("Hit", "On a", "If ", "When ", "While ", "At ", "The ", "Each ", "A ", "An ", "In ", "For ", "Otherwise", "It ", "This ", "That ")):
+            entries.append((m.group(1).strip(), [m.group(2).strip()]))
+        elif entries:
+            if entries[-1][1][-1].endswith("-"):
+                entries[-1][1][-1] = entries[-1][1][-1][:-1] + vl
+            else:
+                entries[-1][1].append(vl)
+        else:
+            entries.append((None, [vl]))
+    for fn, fparts in entries:
+        body = re.sub(r"([a-z])-\s+([a-z])", r"\1\2", re.sub(r"\s+", " ", " ".join(fparts))).strip()
+        if fn:
+            new_lines.append(f"> ***{fn}.*** {body}")
+        elif body:
+            new_lines.append(f"> {body}")
+        new_lines.append(">")
+    while new_lines and new_lines[-1] == ">":
+        new_lines.pop()
+
+    summary_ac = re.search(r"(\d+)", ov["ac"]).group(1) if ov["ac"] and re.search(r"(\d+)", ov["ac"]) else "?"
+    summary_hp = re.search(r"(\d+)", ov["hp"]).group(1) if ov["hp"] and re.search(r"(\d+)", ov["hp"]) else "?"
+    role_prefix = f"{ov['role'].title()} " if ov["role"] in {"elite", "horde", "heroic"} else ""
+    summary = f"{role_prefix}Variant of {base_item['name']} (CR {ov['cr']}) — AC {summary_ac}, HP {summary_hp}."
+    return {
+        "name": v_name,
+        "description": summary,
+        "features": {
+            "stat_block_only": True,
+            "ally_type": "Monster",
+            "cr": ov["cr"],
+            "a5e_monster": {
+                "cr": ov["cr"],
+                "monster_role": ov["role"],
+                "legendary": bool(base_meta.get("legendary", False)),
+            },
+            "stat_block_md": "\n".join(new_lines),
+        },
+        "reference": ref_book,
+    }
+
+
 def extract_bestiary_pdf(
     pdf_path: Path,
     start_page: int,
@@ -586,6 +762,7 @@ def extract_bestiary_pdf(
     ref_book: str,
     *,
     header_y: float = 42.0,
+    fallback_bases: dict[str, dict] | None = None,
 ) -> list[dict]:
     """Extract all monster stat blocks (plus Heroic/Elite variants) from an A5e/Voidrunner bestiary PDF."""
     doc = fitz.open(pdf_path)
@@ -680,68 +857,25 @@ def extract_bestiary_pdf(
 
     monsters: list[dict] = []
     seen_names: set[str] = set()
+    # Keep parsed base blueprints by lowercase name so variants referencing an earlier monster in the same PDF resolve cleanly
+    parsed_bases: dict[str, tuple[str, str, str, list[str], str]] = {}
 
     for idx_s, (s_i, raw_name, cr_str, type_line, xp_str, body_start) in enumerate(starts):
         next_s = starts[idx_s + 1][0] if idx_s + 1 < len(starts) else total
         chunk = [all_lines[k][1] for k in range(body_start, next_s)]
 
-        # Trim narrative lore after stat block ends (Combat, Legends and Lore, next monster intro, Variant)
+        # Pass 1: Extract the base stat block lines (stopping cleanly at Combat / Variant / narrative lore)
         stat_lines: list[str] = []
-        variant_chunks: list[tuple[str, list[str]]] = []
-
-        # Walk chunk looking for stop markers or Variant headers
         j = 0
         seen_actions_or_traits = False
         while j < len(chunk):
             ln = chunk[j]
             if ln in _SECTION_HEADINGS:
                 seen_actions_or_traits = True
-            # Check for Variant block ("Guardian Nimbus Variant: Bonded Guardian Nimbus" OR "Variant: Arcanocordyceps Citizen")
-            m_var = re.match(r"^(?:[A-Z][A-Za-z'’ \-]{1,40}\s+)?Variant:\s*(.*)$", ln)
-            if m_var:
-                var_title = m_var.group(1).strip()
-                j += 1
-                if not var_title and j < len(chunk):
-                    var_title = chunk[j].strip()
-                    j += 1
-                # Collect variant lines until next stop marker or another Variant
-                v_lines: list[str] = []
-                in_heroic_feats = False
-                while j < len(chunk):
-                    vln = chunk[j]
-                    if re.match(r"^(?:[A-Z][A-Za-z'’ \-]{1,40}\s+)?Variant:", vln):
-                        break
-                    if vln.strip().upper() == "HEROIC FEATURES":
-                        in_heroic_feats = True
-                        v_lines.append(vln)
-                        j += 1
-                        continue
-                    if vln in _STAT_STOP_PREFIXES or re.match(r"^(?:Legends and Lore|Sample Encounters|.+ Encounters)$", vln):
-                        break
-                    # Stop at a new sidebar or monster family intro title once we've seen the variant body
-                    # (never break on Level N: or Heroic ... lines)
-                    if (
-                        v_lines
-                        and not re.match(r"^(?:Level\s+\d+|Heroic\s+|The\s+|It\s+|When\s+|While\s+|Once\s+|As\s+|At\s+|Each\s+|A\s+|An\s+)", vln)
-                        and re.match(r"^[A-Z][A-Za-züé'’\-]+(?:\s+[A-Za-z'’\-]+){0,3}$", vln)
-                        and not vln.endswith((".", ":", ","))
-                        and vln not in _SECTION_HEADINGS
-                    ):
-                        # Only break if we already finished Heroic Features (or never entered one and have >=4 lines)
-                        # AND next line starts narrative prose (not HEROIC FEATURES or Level N:)
-                        if j + 1 < len(chunk) and chunk[j + 1].strip().upper() != "HEROIC FEATURES" and not re.match(r"^(?:Level\s+\d+|Heroic\s+)", chunk[j + 1]):
-                            if in_heroic_feats or len(v_lines) >= 6:
-                                break
-                    v_lines.append(vln)
-                    j += 1
-                if var_title and v_lines:
-                    variant_chunks.append((var_title, v_lines))
-                continue
-
-            # Stop stat block at Combat / Legends and Lore / Encounters / Signs / Behavior / Names
+            if _VARIANT_HDR_RE.match(ln):
+                break
             if ln in _STAT_STOP_PREFIXES or re.match(r"^(?:Legends and Lore|.+ Encounters|.+ Signs|.+ Behavior|Sample Names|Monster Signs)$", ln):
                 break
-            # Stop at a new chapter/monster narrative title after we've seen Actions/Traits
             if seen_actions_or_traits and len(stat_lines) > 12:
                 if (
                     re.match(r"^[A-Z][A-Za-z'’\-]+(?:\s+(?:of|the|in|and|or|[A-Z][A-Za-z'’\-]+)){0,4}$", ln)
@@ -759,45 +893,119 @@ def extract_bestiary_pdf(
         if base_entry is None:
             continue
 
-        # Dedup within the same PDF just in case
+        base_role = base_entry["features"]["a5e_monster"]["monster_role"]
         nm_key = base_entry["name"].lower()
+        parsed_bases[nm_key] = (cr_str, type_line, xp_str, stat_lines, base_role)
         if nm_key not in seen_names:
             seen_names.add(nm_key)
             monsters.append(base_entry)
 
-        # Emit Heroic / Elite / Horde variants as dedicated selectable entries!
-        for v_title, v_lines in variant_chunks:
-            joined_v = " ".join(v_lines)
-            is_heroic_var = bool(re.search(r"is a heroic monster|HEROIC FEATURES|Heroic Hit Dice", joined_v, re.I))
-            is_elite_var = bool(re.search(r"is an elite monster", joined_v, re.I))
-            is_horde_var = bool(re.search(r"horde monster", joined_v, re.I))
-            if not (is_heroic_var or is_elite_var or is_horde_var):
+        # Pass 2: Scan the ENTIRE chunk (including after Combat!) for ALL `Variant:` blocks
+        variant_chunks: list[tuple[str, str, list[str]]] = []
+        v_idx = 0
+        while v_idx < len(chunk):
+            m_var = _VARIANT_HDR_RE.match(chunk[v_idx])
+            if not m_var:
+                v_idx += 1
                 continue
+            explicit_base = (m_var.group(1) or "").strip()
+            var_title = (m_var.group(2) or "").strip()
+            v_idx += 1
+            if not var_title and v_idx < len(chunk):
+                var_title = chunk[v_idx].strip()
+                v_idx += 1
+            # Clean stray trailing/leading punctuation or page-tab artifact
+            var_title = re.sub(r"\s+", " ", var_title).strip()
+            v_lines: list[str] = []
+            saw_heroic_intro = False
+            in_heroic_feats = False
+            while v_idx < len(chunk):
+                vln = chunk[v_idx]
+                if _VARIANT_HDR_RE.match(vln):
+                    break
+                if vln.strip().upper() == "HEROIC FEATURES":
+                    in_heroic_feats = True
+                    v_lines.append(vln)
+                    v_idx += 1
+                    continue
+                if "heroic monster" in vln.lower() or "following heroic features" in vln.lower():
+                    saw_heroic_intro = True
+                if vln in _STAT_STOP_PREFIXES or re.match(r"^(?:Legends and Lore|Sample Encounters|.+ Encounters|.+ Signs|.+ Behavior|Sample Names|Monster Signs)$", vln):
+                    break
+                # Stop at a sidebar or new monster family heading (e.g. "Nülda gold", "Dragons", "Fey Dragon")
+                # Never break while waiting for HEROIC FEATURES right after heroic intro, or on Level N: lines.
+                if (
+                    v_lines
+                    and not (saw_heroic_intro and not in_heroic_feats)
+                    and not re.match(r"^(?:Level\s+\d+|Heroic\s+|The\s+|It\s+|When\s+|While\s+|Once\s+|As\s+|At\s+|Each\s+|A\s+|An\s+|Instead\s+|In\s+|If\s+|For\s+|Some\s+|Any\s+|All\s+|On\s+|Until\s+|You\s+|Creatures\s+|Actions|Bonus|Reactions|Traits|Legendary)", vln)
+                    and re.match(r"^[A-Z][A-Za-züé'’\-]+(?:\s+(?:of|the|in|and|or|[A-Za-z'’\-]+)){0,3}$", vln)
+                    and not vln.endswith((".", ":", ",", ";"))
+                    and vln not in _SECTION_HEADINGS
+                ):
+                    if v_idx + 1 < len(chunk):
+                        nxt = chunk[v_idx + 1].strip()
+                        if nxt.upper() != "HEROIC FEATURES" and not re.match(r"^(?:Level\s+\d+|Heroic\s+)", nxt):
+                            # Look ahead to confirm we aren't just skipping a running family header mid-sentence
+                            if v_lines[-1].endswith((".", "!", "?", ")")):
+                                break
+                v_lines.append(vln)
+                v_idx += 1
+            if var_title and v_lines:
+                variant_chunks.append((explicit_base, var_title, v_lines))
+
+        # Emit ALL concrete variants (Heroic, Elite, Horde, AND Standard) with overrides applied!
+        for explicit_base, v_title, v_lines in variant_chunks:
             v_clean_name = v_title.strip()
-            if not v_clean_name or v_clean_name.lower() in seen_names:
+            if not v_clean_name or len(v_clean_name) > 70 or v_clean_name.lower() in seen_names:
                 continue
-            v_cr = cr_str
-            m_vcr = re.search(r"\bCR\s+([0-9]+(?:/[0-9]+)?)\b", joined_v)
-            if m_vcr:
-                v_cr = m_vcr.group(1)
-            if is_heroic_var:
-                v_entry = _parse_statblock_lines(
-                    v_clean_name, v_cr, type_line, xp_str, stat_lines, ref_book,
-                    force_role="heroic",
-                    heroic_lines=v_lines,
-                )
-            elif is_horde_var:
-                v_entry = _parse_statblock_lines(
-                    v_clean_name, v_cr, type_line, xp_str, stat_lines, ref_book,
-                    force_role="horde",
-                    variant_notes=v_lines,
-                )
+            # Skip purely meta-guidance sections like "Other Corpses"
+            if v_clean_name.lower() in {"other corpses"}:
+                continue
+
+            joined_v = re.sub(r"([a-z])-\s+([a-z])", r"\1\2", " ".join(v_lines))
+
+            # Resolve base monster: explicit prefix in current PDF -> explicit prefix in fallback (MM1) -> preceding base
+            resolved_pdf_base = None
+            resolved_fallback = None
+            if explicit_base:
+                eb_low = explicit_base.lower()
+                if eb_low in parsed_bases:
+                    resolved_pdf_base = parsed_bases[eb_low]
+                elif fallback_bases and eb_low in fallback_bases:
+                    resolved_fallback = fallback_bases[eb_low]
+                else:
+                    # Try fuzzy suffix/prefix match in parsed_bases or fallback_bases
+                    for k, val in parsed_bases.items():
+                        if k == eb_low or k.endswith(f" {eb_low}") or eb_low in k:
+                            resolved_pdf_base = val
+                            break
+                    if resolved_pdf_base is None and fallback_bases:
+                        for k, val in fallback_bases.items():
+                            if k == eb_low or eb_low in k:
+                                resolved_fallback = val
+                                break
+
+            if resolved_fallback is not None:
+                v_entry = _build_variant_from_fallback_md(v_clean_name, resolved_fallback, v_lines, ref_book)
             else:
-                v_entry = _parse_statblock_lines(
-                    v_clean_name, v_cr, type_line, xp_str, stat_lines, ref_book,
-                    force_role="elite",
-                    variant_notes=v_lines,
-                )
+                b_cr, b_type, b_xp, b_stat_lines, b_role = resolved_pdf_base or (cr_str, type_line, xp_str, stat_lines, base_role)
+                ov = _extract_variant_overrides(joined_v, b_cr, b_role)
+                ov_stat_lines = _apply_overrides_to_stat_lines(b_stat_lines, ov)
+                ov_type = _apply_overrides_to_type_line(b_type, ov)
+                ov_xp = ov["xp"] or (b_xp if ov["cr"] == b_cr else "")
+                is_heroic_section = bool(re.search(r"HEROIC FEATURES|Heroic Hit Dice|Heroic Proficiency", joined_v, re.I))
+                if is_heroic_section:
+                    v_entry = _parse_statblock_lines(
+                        v_clean_name, ov["cr"], ov_type, ov_xp, ov_stat_lines, ref_book,
+                        force_role=ov["role"],
+                        heroic_lines=v_lines,
+                    )
+                else:
+                    v_entry = _parse_statblock_lines(
+                        v_clean_name, ov["cr"], ov_type, ov_xp, ov_stat_lines, ref_book,
+                        force_role=ov["role"],
+                        variant_notes=v_lines,
+                    )
             if v_entry:
                 seen_names.add(v_entry["name"].lower())
                 monsters.append(v_entry)
@@ -1100,10 +1308,20 @@ def extract_gpg_maneuvers_and_spells() -> tuple[list[dict], list[dict]]:
 def main() -> None:
     import sys
     only_mm2 = "--only-mm2" in sys.argv
+    skip_gpg = "--skip-gpg" in sys.argv
+
+    # Load MM1 base stat blocks so MM2 variants referencing MM1 creatures (e.g. Ancient Earth Dragon -> Earth Great Wyrm) inherit full stats!
+    mm1_fallback: dict[str, dict] = {}
+    mm1_file = OUT_A5E / "monsters_mm1.json"
+    if mm1_file.exists():
+        for it in json.loads(mm1_file.read_text(encoding="utf-8")).get("items", []):
+            mm1_fallback[it["name"].strip().lower()] = it
 
     # 1. Monstrous Menagerie II (bestiary p.15–279 + Appendix B Heroic Monsters p.285–295)
     mm2_path = PDF_BASE / "Level_Up_Monstrous_Menagerie_II.pdf"
-    mm2_items = extract_bestiary_pdf(mm2_path, start_page=15, end_page=295, ref_book="A5e MM2")
+    mm2_items = extract_bestiary_pdf(
+        mm2_path, start_page=15, end_page=295, ref_book="A5e MM2", fallback_bases=mm1_fallback
+    )
     mm2_items.sort(key=lambda x: x["name"].lower())
     (OUT_A5E / "monsters_mm2.json").write_text(
         json.dumps({"style": STYLE_A5E, "kind": "abilities", "items": mm2_items}, indent=2, ensure_ascii=False) + "\n",
@@ -1118,26 +1336,29 @@ def main() -> None:
         return
 
     # 2. Gate Pass Gazette Annuals 2022-2025
-    gpg_man, gpg_spl = extract_gpg_maneuvers_and_spells()
-    (OUT_A5E / "maneuvers_gpg.json").write_text(
-        json.dumps({"style": STYLE_A5E, "kind": "combat_maneuvers", "items": gpg_man}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    (OUT_A5E / "spells_gpg.json").write_text(
-        json.dumps({"style": STYLE_A5E, "kind": "spells", "items": gpg_spl}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Wrote maneuvers_gpg.json ({len(gpg_man)}) & spells_gpg.json ({len(gpg_spl)})")
+    if not skip_gpg:
+        gpg_man, gpg_spl = extract_gpg_maneuvers_and_spells()
+        (OUT_A5E / "maneuvers_gpg.json").write_text(
+            json.dumps({"style": STYLE_A5E, "kind": "combat_maneuvers", "items": gpg_man}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        (OUT_A5E / "spells_gpg.json").write_text(
+            json.dumps({"style": STYLE_A5E, "kind": "spells", "items": gpg_spl}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Wrote maneuvers_gpg.json ({len(gpg_man)}) & spells_gpg.json ({len(gpg_spl)})")
 
     # 3. Voidrunner's Codex Ch. 8 Alien Bestiary & NPCs + Alpha Star Magazine #2
     vr_existing = json.loads((OUT_VR / "allies_library.json").read_text(encoding="utf-8"))["items"]
     vr_existing_names = {it["name"].strip().lower() for it in vr_existing}
+    vr_fallback = {it["name"].strip().lower(): it for it in vr_existing}
 
     vr_codex = extract_bestiary_pdf(
         PDF_BASE / r"Voidrunner\LevelUp_VoidrunnersCodex_Digital-2.pdf",
         start_page=288,
         end_page=367,
         ref_book="Voidrunner's Codex",
+        fallback_bases=vr_fallback,
     )
     vr_asm2 = extract_bestiary_pdf(
         PDF_BASE / r"Voidrunner\Alpha Star Magazine\Alpha_Star_Magazine_Issue_2_(A5E).pdf",

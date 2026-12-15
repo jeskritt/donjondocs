@@ -165,7 +165,7 @@ async def test_a5e_and_voidrunner_expanded_catalogs_and_errata(db_session, test_
     mm1 = [p for p in a5e_presets if p.source_book == "A5e MM"]
     mm2 = [p for p in a5e_presets if p.source_book == "A5e MM2"]
     assert len(mm1) >= 650
-    assert len(mm2) >= 150
+    assert len(mm2) >= 250
 
     # Verify MM1 Elite & Legendary parsing
     aboleth = next(p for p in mm1 if p.name == "Aboleth")
@@ -174,15 +174,31 @@ async def test_a5e_and_voidrunner_expanded_catalogs_and_errata(db_session, test_
     assert (anc_aboleth.extra_meta or {}).get("monster_role") == "elite"
     assert parse_combat_stats(anc_aboleth.body_md, SheetStyle.A5E)["monster_role"] == "elite"
 
-    # Verify MM2 Horde & Heroic monsters with per-level advancement
+    # Verify MM2 Horde, Heroic, and Variant monsters (including MM1-inherited Great Wyrms)
     horde_mm2 = [p for p in mm2 if (p.extra_meta or {}).get("monster_role") == "horde"]
     heroic_mm2 = [p for p in mm2 if (p.extra_meta or {}).get("monster_role") == "heroic"]
-    assert len(horde_mm2) >= 20
-    assert len(heroic_mm2) >= 5
+    assert len(horde_mm2) >= 45
+    assert len(heroic_mm2) >= 20
     nimbus = next(p for p in heroic_mm2 if "Guardian Nimbus" in p.name)
     assert "Heroic Advancement" in nimbus.body_md
     assert "Level 1:" in nimbus.body_md
     assert parse_combat_stats(nimbus.body_md, SheetStyle.A5E)["monster_role"] == "heroic"
+
+    # Spot-check MM2 variant stat overrides (Elite, Horde, Heroic, and MM1-base Great Wyrm)
+    mouthless = next(p for p in mm2 if p.name == "The Mouthless One")
+    ml_stats = parse_combat_stats(mouthless.body_md, SheetStyle.A5E)
+    assert ml_stats["cr"] == "26" and ml_stats["hp_max"] == 630 and ml_stats["monster_role"] == "elite"
+
+    citizen = next(p for p in mm2 if p.name == "Arcanocordyceps Citizen")
+    cit_stats = parse_combat_stats(citizen.body_md, SheetStyle.A5E)
+    assert cit_stats["cr"] == "2" and cit_stats["hp_max"] == 12 and cit_stats["monster_role"] == "horde"
+
+    earth_gw = next(p for p in mm2 if p.name == "Earth Great Wyrm")
+    egw_stats = parse_combat_stats(earth_gw.body_md, SheetStyle.A5E)
+    assert egw_stats["cr"] == "24" and egw_stats["hp_max"] == 851 and egw_stats["monster_role"] == "elite"
+
+    wdh = next(p for p in heroic_mm2 if p.name == "Wing Devil Henchman")
+    assert "Level 1:" in wdh.body_md and "Level 10:" in wdh.body_md
 
     # --- A5e Maneuvers (AG + GPG Annuals 2022-2025 + MoAR Complete + Martial Artistry, deduped) ---
     a5e_mans = await list_combat_maneuvers(db_session, SheetStyle.A5E, owner_id=test_user.id)
@@ -210,11 +226,18 @@ async def test_a5e_and_voidrunner_expanded_catalogs_and_errata(db_session, test_
     razor = next(s for s in a5e_spells if s.name == "Razor Whirlwind" and s.reference == "MoAR Complete")
     assert "Dexterity" in (razor.description or "")
 
-    # --- Voidrunner Alien Bestiary ---
+    # --- Voidrunner Alien Bestiary & Variants ---
     vr_presets = await list_ally_presets(db_session, SheetStyle.VOIDRUNNER, owner)
-    assert len(vr_presets) >= 60
+    assert len(vr_presets) >= 80
     assert any(p.name == "Astral Whale" for p in vr_presets)
     assert any(p.name == "Behemoth Tyrant" for p in vr_presets)
+    ext_cmd = next(p for p in vr_presets if p.name == "Exterminator Commander")
+    ext_stats = parse_combat_stats(ext_cmd.body_md, SheetStyle.VOIDRUNNER)
+    assert ext_stats["cr"] == "6" and ext_stats["hp_max"] == 234 and ext_stats["monster_role"] == "elite"
+    vm_alpha = next(p for p in vr_presets if p.name == "Voidmaw Alpha")
+    assert parse_combat_stats(vm_alpha.body_md, SheetStyle.VOIDRUNNER)["hp_max"] == 90
+    assert any(p.name == "Engineer" for p in vr_presets)
+    assert any(p.name == "Saboteur" for p in vr_presets)
 
     # --- Cross-system A5e + D&D 2024 monsters & A5e + Voidrunner maneuvers ---
     mixed_presets = await list_ally_presets(
