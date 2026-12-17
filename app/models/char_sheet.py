@@ -8,7 +8,7 @@ Interactions:
 
 import uuid
 from typing import Optional
-from sqlalchemy import String, Integer, Boolean, ForeignKey, Index, UniqueConstraint
+from sqlalchemy import String, Integer, Boolean, ForeignKey, Index, UniqueConstraint, false as sa_false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base, TimestampMixin
@@ -195,6 +195,7 @@ class GlobalSpell(Base, TimestampMixin):
     duration: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     ritual: Mapped[bool] = mapped_column(Boolean, default=False)
     concentration: Mapped[bool] = mapped_column(Boolean, default=False)
+    rare: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=sa_false())
     source: Mapped[str] = mapped_column(String)
     owner_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("users.id"), nullable=True)
 

@@ -23,8 +23,21 @@ from app.schemas.char_sheet_specific import (
     ExtraResource,
     MagicResource,
 )
-from app.rule_systems import SheetStyle, compatible_catalog_styles, short_label_for_style
-from app.services.global_items_service import list_spells
+from app.rule_systems import (
+    SheetStyle,
+    compatible_catalog_styles,
+    is_a5e_style,
+    short_label_for_style,
+)
+from app.services.global_items_service import (
+    extract_spell_classes,
+    extract_spell_levels,
+    extract_spell_schools,
+    filter_spell_catalog_rows,
+    format_spell_picker_label,
+    list_spells,
+    normalize_spell_level,
+)
 from app.services.reorder_helpers import (
     SPELL_SORT_OPTIONS,
     reorder_by_ordered_ids,
@@ -220,7 +233,12 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
         # Local @ui.refreshable lets a checkbox toggle re-render the list
         # immediately without threading a refresh handle through the
         # features.py dispatcher.
-        filt = state.setdefault("spell_filters", {"prepared": False, "concentration": False, "ritual": False})
+        filt = state.setdefault(
+            "spell_filters",
+            {"prepared": False, "concentration": False, "ritual": False, "rare": False},
+        )
+        filt.setdefault("rare", False)
+        show_rare_ui = is_a5e_style(cs.style) or any(s.get("rare") for s in spells)
 
         @ui.refreshable
         def _spells_section():
@@ -247,9 +265,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
             with ui.row().classes('w-full items-center justify-between flex-wrap gap-2 mb-1'):
                 with ui.row().classes('items-center gap-3 flex-wrap'):
                     ui.label("Filter:").classes('text-xs text-gray-500')
-                    for key, label in ((("prepared", prepared_label),
-                                        ("concentration", "Concentration"),
-                                        ("ritual", ritual_label))):
+                    filter_defs = [
+                        ("prepared", prepared_label),
+                        ("concentration", "Concentration"),
+                        ("ritual", ritual_label),
+                    ]
+                    if show_rare_ui and not is_hacking:
+                        filter_defs.append(("rare", "Rare"))
+                    for key, label in filter_defs:
                         def _on_change(e, k=key):
                             filt[k] = bool(e.value)
                             _spells_section.refresh()
@@ -280,6 +303,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                     if (not filt["prepared"]      or s.get("prepared"))
                     and (not filt["concentration"] or s.get("concentration"))
                     and (not filt["ritual"]        or s.get("ritual"))
+                    and (not filt.get("rare")      or s.get("rare"))
                 ]
                 if not visible_spells:
                     ui.label(f"No {spell_noun.lower()}s match the active filters.").classes('text-gray-500 italic text-sm py-1')
@@ -305,6 +329,8 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                     name_classes = 'text-sm flex-1'
                                     name_classes += ' text-white font-bold' if sp.get('prepared') else ' text-gray-300'
                                     ui.label(sp_name).classes(name_classes)
+                                    if sp.get('rare'):
+                                        ui.badge('Rare', color='amber-9').props('dense').tooltip('Rare Spell')
                                     if sp.get('ritual'):
                                         ui.badge('R', color='purple').props('dense')
                                     ui.label(sp.get('casting_time') or '—').classes('w-20 text-gray-400 text-xs')
@@ -320,7 +346,7 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                 ui.button(icon='delete', on_click=_rm_spell).props('flat round dense color=negative')
                             desc_row = ui.column().classes('w-full pl-8 py-1 gap-1 border-b border-gray-800').set_visibility(False)
                             with desc_row:
-                                render_detail_pairs([
+                                detail_rows = [
                                     ("Level", "Cantrip" if sp['level'] == 0 else str(sp['level'])),
                                     (school_label, sp.get('school')),
                                     (cast_label, sp.get('casting_time')),
@@ -328,9 +354,14 @@ def _render_magic_tab(state, cs, magic, _save, user=None):
                                     ("Duration", sp.get('duration')),
                                     ("Concentration", "Yes" if sp.get('concentration') else "No"),
                                     (ritual_label, "Yes" if sp.get('ritual') else "No"),
+                                ]
+                                if sp.get('rare'):
+                                    detail_rows.append(("Rarity", "Rare"))
+                                detail_rows.extend([
                                     ("Resource", sp.get('resource_name')),
                                     (prepared_label, "Yes" if sp.get('prepared') else "No"),
                                 ])
+                                render_detail_pairs(detail_rows)
                                 render_plain_markdown(sp.get('description'))
                             info_row.on('click', lambda dr=desc_row: toggle_element_display(dr))
                     if is_custom_sort:
@@ -592,7 +623,7 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
 
     selected_school = {"value": ""}
 
-    with ui.dialog() as dialog, ui.card().classes('w-full max-w-lg').style(DIALOG_CARD_STYLE):
+    with ui.dialog() as dialog, ui.card().classes('w-full max-w-xl').style(DIALOG_CARD_STYLE):
         ui.label(f"Add {spell_noun}").classes('text-lg font-bold mb-2 text-white')
 
         lib_map: dict[str, object] = {}
@@ -605,28 +636,37 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                 opts[b] = b
             return opts
 
-        def _build_spell_map(rows, want_book: str, multi_sys: bool) -> list[str]:
+        def _build_spell_map(
+            rows,
+            want_book: str,
+            want_level: str,
+            want_class: str,
+            want_school: str,
+            want_rarity: str,
+            multi_sys: bool,
+        ) -> list[str]:
             lib_map.clear()
-            filtered = [
-                r for r in rows
-                if want_book == "__all__" or (getattr(r, "reference", None) or "").strip() == want_book
-            ]
+            filtered = filter_spell_catalog_rows(
+                rows,
+                book=want_book,
+                level=want_level,
+                spell_class=want_class,
+                school=want_school,
+                rarity=want_rarity,
+            )
             name_counts: dict[str, int] = {}
             for r in filtered:
                 name_counts[r.name] = name_counts.get(r.name, 0) + 1
             distinct_books = {(getattr(r, "reference", None) or "").strip() for r in filtered if (getattr(r, "reference", None) or "").strip()}
             show_ref = multi_sys or len(distinct_books) > 1
             for r in filtered:
-                lvl_tag = "Cantrip" if str(r.level or "0").strip() in {"0", "Cantrip", "cantrip"} else f"Lvl {r.level}"
-                school_tag = r.school or ""
-                ref_tag = (getattr(r, "reference", None) or "").strip()
-                parts = [p for p in (lvl_tag, school_tag) if p]
-                if (show_ref or name_counts.get(r.name, 0) > 1) and ref_tag:
-                    parts.append(ref_tag)
-                elif multi_sys and getattr(r, "source", None):
-                    parts.append(short_label_for_style(r.source))
-                meta = " · ".join(parts)
-                lbl = f"{r.name} ({meta})" if meta else r.name
+                lbl = format_spell_picker_label(
+                    r,
+                    show_ref=show_ref,
+                    name_is_ambiguous=name_counts.get(r.name, 0) > 1,
+                    multi_sys=multi_sys,
+                    style_short_label=short_label_for_style(r.source) if getattr(r, "source", None) else "",
+                )
                 if lbl in lib_map:
                     n = 2
                     while f"{lbl} [{n}]" in lib_map:
@@ -637,6 +677,10 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
 
         systems_sel = None
         book_sel = None
+        level_sel = None
+        class_sel = None
+        school_sel = None
+        rarity_sel = None
         lib_select = None
         if lib_rows or len(compat_styles) > 1:
             with ui.row().classes("w-full gap-2 items-center mb-1 flex-wrap"):
@@ -646,32 +690,82 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                         value=[cur_style.value],
                         multiple=True,
                         label="Rule Systems",
-                    ).props("dense outlined dark options-dense use-chips").classes("flex-1 min-w-[180px]")
+                    ).props("dense outlined dark options-dense use-chips").classes("flex-1 min-w-[160px]")
                 book_sel = ui.select(
                     options=_spell_books(loaded_rows),
                     value="__all__",
                     label="Source Book",
-                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[160px]")
+                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[150px]")
 
-            init_opts = _build_spell_map(loaded_rows, "__all__", False)
+            has_rare_rows = any(bool(getattr(r, "rare", False)) for r in loaded_rows) or is_a5e_style(cur_style)
+            with ui.row().classes("w-full gap-2 items-center mb-1 flex-wrap"):
+                level_sel = ui.select(
+                    options=extract_spell_levels(loaded_rows),
+                    value="__all__",
+                    label="Level",
+                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[105px]")
+                class_opts = extract_spell_classes(loaded_rows)
+                class_sel = ui.select(
+                    options=class_opts,
+                    value="__all__",
+                    label="Class",
+                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[115px]")
+                if len(class_opts) <= 1:
+                    class_sel.set_visibility(False)
+                school_opts = extract_spell_schools(loaded_rows)
+                school_sel = ui.select(
+                    options=school_opts,
+                    value="__all__",
+                    label="School",
+                ).props("dense outlined dark options-dense").classes("flex-1 min-w-[115px]")
+                if len(school_opts) <= 1:
+                    school_sel.set_visibility(False)
+                if not is_hacking:
+                    rarity_sel = ui.select(
+                        options={
+                            "standard": "Standard Only",
+                            "all": "All (Incl. Rare)",
+                            "rare": "Rare Only",
+                        },
+                        value="standard",
+                        label="Rarity",
+                    ).props("dense outlined dark options-dense").classes("flex-1 min-w-[125px]")
+                    if not has_rare_rows:
+                        rarity_sel.set_visibility(False)
+
+            init_opts = _build_spell_map(loaded_rows, "__all__", "__all__", "__all__", "__all__", "standard", False)
             lib_select = ui.select(
                 options=init_opts,
                 value="Custom…",
                 with_input=True,
-                label="Pick from Library (optional)",
+                label=f"Pick from Library ({len(init_opts) - 1} matching)",
             ).props('dense outlined dark').classes('w-full mb-2')
 
             def _refresh_spell_options(_=None):
                 want_book = book_sel.value if book_sel is not None else "__all__"
+                want_level = level_sel.value if level_sel is not None else "__all__"
+                want_class = class_sel.value if class_sel is not None else "__all__"
+                want_school = school_sel.value if school_sel is not None else "__all__"
+                want_rarity = rarity_sel.value if (rarity_sel is not None and rarity_sel.visible) else "standard"
                 multi_sys = systems_sel is not None and len(systems_sel.value or []) > 1
-                opts = _build_spell_map(loaded_rows, want_book, multi_sys)
+                opts = _build_spell_map(
+                    loaded_rows,
+                    want_book,
+                    want_level,
+                    want_class,
+                    want_school,
+                    want_rarity,
+                    multi_sys,
+                )
                 lib_select.options = opts
+                lib_select.props(f'label="Pick from Library ({len(opts) - 1} matching)"')
                 if lib_select.value not in opts:
                     lib_select.value = "Custom…"
                 lib_select.update()
 
-            if book_sel is not None:
-                book_sel.on_value_change(_refresh_spell_options)
+            for _ctl in (book_sel, level_sel, class_sel, school_sel, rarity_sel):
+                if _ctl is not None:
+                    _ctl.on_value_change(_refresh_spell_options)
 
             if systems_sel is not None:
                 async def _on_spell_sys_change(_=None):
@@ -679,12 +773,28 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                     chosen = [SheetStyle(v) for v in vals if v in {s.value for s in compat_styles}] or [cur_style]
                     async with service_session() as session:
                         loaded_rows[:] = list(await list_spells(session, chosen, owner_id=owner_id))
-                    if book_sel is not None:
-                        bopts = _spell_books(loaded_rows)
-                        book_sel.options = bopts
-                        if book_sel.value not in bopts:
-                            book_sel.value = "__all__"
-                        book_sel.update()
+                    for sel, opts_fn in (
+                        (book_sel, _spell_books),
+                        (level_sel, extract_spell_levels),
+                        (class_sel, extract_spell_classes),
+                        (school_sel, extract_spell_schools),
+                    ):
+                        if sel is not None:
+                            new_opts = opts_fn(loaded_rows)
+                            sel.options = new_opts
+                            if sel.value not in new_opts:
+                                sel.value = "__all__"
+                            if sel in (class_sel, school_sel):
+                                sel.set_visibility(len(new_opts) > 1)
+                            sel.update()
+                    if rarity_sel is not None:
+                        any_rare = any(bool(getattr(r, "rare", False)) for r in loaded_rows) or any(
+                            is_a5e_style(s) for s in chosen
+                        )
+                        rarity_sel.set_visibility(any_rare)
+                        if not any_rare:
+                            rarity_sel.value = "standard"
+                        rarity_sel.update()
                     _refresh_spell_options()
 
                 systems_sel.on_value_change(_on_spell_sys_change)
@@ -705,6 +815,9 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
         with ui.row().classes('w-full gap-4'):
             inp_ritual = ui.checkbox("Take Your Time (Software)" if is_hacking else "Ritual")
             inp_conc   = ui.checkbox("Concentration")
+            inp_rare   = ui.checkbox("Rare")
+            if is_hacking:
+                inp_rare.set_visibility(False)
         resource_names = [r['name'] for r in resources]
         inp_res    = ui.select(resource_names + [None], label="Resource", value=resource_names[0] if resource_names else None).classes('w-full')
         _prep_label = "River" if any(r.get('magic_type') == MagicType.DARK.value for r in resources) else "Prepared"
@@ -715,11 +828,12 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                 row = lib_map.get(lib_select.value)
                 if row is None:
                     selected_school["value"] = ""
+                    inp_rare.set_value(False)
                     return
                 inp_name.set_value(row.name)
-                raw_lvl = str(row.level or "0").strip().lower()
+                raw_lvl = normalize_spell_level(row.level)
                 try:
-                    lvl_num = 0 if raw_lvl.startswith("cantrip") else int(raw_lvl)
+                    lvl_num = int(raw_lvl) if raw_lvl.isdigit() else 0
                 except ValueError:
                     lvl_num = 0
                 inp_level.set_value(max(0, min(9, lvl_num)))
@@ -730,6 +844,7 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                 inp_dur.set_value(row.duration or "")
                 inp_ritual.set_value(bool(row.ritual))
                 inp_conc.set_value(bool(row.concentration))
+                inp_rare.set_value(bool(getattr(row, "rare", False)))
 
             lib_select.on_value_change(_on_lib_pick)
 
@@ -750,6 +865,7 @@ async def _open_add_spell(state, _save, resources, user=None, *, spell_noun: str
                     duration=(inp_dur.value or "").strip(),
                     ritual=bool(inp_ritual.value),
                     concentration=bool(inp_conc.value),
+                    rare=bool(inp_rare.value),
                     resource_name=inp_res.value,
                     prepared=bool(inp_prep.value),
                 )
@@ -784,6 +900,9 @@ def _open_edit_spell(state, _save, resources, spell_id, *, spell_noun: str = "Sp
         with ui.row().classes('w-full gap-4'):
             inp_ritual = ui.checkbox("Take Your Time (Software)" if is_hacking else "Ritual", value=spell_obj.ritual)
             inp_conc   = ui.checkbox("Concentration", value=spell_obj.concentration)
+            inp_rare   = ui.checkbox("Rare", value=bool(getattr(spell_obj, "rare", False)))
+            if is_hacking:
+                inp_rare.set_visibility(False)
         resource_names = [r['name'] for r in resources]
         options = list(resource_names)
         if spell_obj.resource_name and spell_obj.resource_name not in options:
@@ -811,6 +930,7 @@ def _open_edit_spell(state, _save, resources, spell_id, *, spell_noun: str = "Sp
                     duration=(inp_dur.value or "").strip(),
                     ritual=bool(inp_ritual.value),
                     concentration=bool(inp_conc.value),
+                    rare=bool(inp_rare.value),
                     resource_name=inp_res.value,
                     prepared=bool(inp_prep.value),
                 )
