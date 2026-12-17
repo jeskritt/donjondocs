@@ -803,9 +803,22 @@ def sync_vehicles_and_expansion_gear() -> int:
             "reference": "A5e ZEITGEIST",
         })
 
+    # Exclude (name, reference) pairs already seeded in data/a5e/equipment.json
+    # (e.g., the 14 core AG vehicles already present with full malfunction stat blocks).
+    existing_eq_keys: set[tuple[str, str]] = set()
+    eq_path = OUT_A5E / "equipment.json"
+    if eq_path.exists():
+        eq_data = json.loads(eq_path.read_text(encoding="utf-8"))
+        for row in eq_data.get("items", []):
+            existing_eq_keys.add(
+                ((row.get("name") or "").strip().lower(), (row.get("reference") or "").strip().lower())
+            )
+
     # Deduplicate by (name, reference) — always preserve structured Vehicle stat-block entries!
     dedup: dict[tuple[str, str], dict] = {}
     for it in items:
+        if (it["name"].strip().lower(), it["reference"].strip().lower()) in existing_eq_keys:
+            continue
         k = (it["name"].strip().lower(), it["reference"])
         prev = dedup.get(k)
         if prev is None:

@@ -37,7 +37,13 @@ System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.; Author
 Level Up: Advanced 5th Edition Adventurer's Guide. Copyright 2021, EN Publishing. www.levelup5e.com
 Level Up: Advanced 5th Edition Trials & Treasures. Copyright 2021, EN Publishing. www.levelup5e.com
 Level Up: Advanced 5th Edition Monstrous Menagerie. Copyright 2021, EN Publishing. www.levelup5e.com
+Level Up: Advanced 5th Edition Dungeon Delver's Guide. Copyright 2022, EN Publishing. www.levelup5e.com
+Adventures in Zeitgeist: A Setting of Steam and Sorcery. Copyright 2022, EN Publishing.
+Level Up: Advanced 5th Edition To Save A Kingdom. Copyright 2023, EN Publishing. www.levelup5e.com
 Level Up: Advanced 5th Edition Monstrous Menagerie II. Copyright 2024, EN Publishing. www.levelup5e.com
+Level Up: Advanced 5th Edition Planestrider's Journal. Copyright 2024, EN Publishing. www.levelup5e.com
+Level Up: Advanced 5th Edition Pets & Sidekicks: A Guide to Heroic Companions. Copyright 2025, EN Publishing. www.levelup5e.com
+Level Up: Advanced 5th Edition Secrets of the Tome. Copyright 2026, EN Publishing. www.levelup5e.com
 Level Up: Advanced Fifth Edition Gate Pass Gazette Annual 2022. Copyright 2022, EN Publishing. www.levelup5e.com
 Level Up: Advanced Fifth Edition Gate Pass Gazette Annual 2023. Copyright 2023, EN Publishing. www.levelup5e.com
 Level Up: Advanced Fifth Edition Gate Pass Gazette Annual 2024. Copyright 2024, EN Publishing. www.levelup5e.com
@@ -48,4 +54,6 @@ Secrets of the Selkies. Copyright 2023, Speaks and Spells Publishing; Author Cla
 
 CREATIVE COMMONS ATTRIBUTION 4.0 NOTICES
 This work includes material taken from the A5E System Reference Document (A5ESRD) by EN Publishing and available at A5ESRD.com, based on Level Up: Advanced 5th Edition, available at www.levelup5e.com. The A5ESRD is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+This work includes material taken from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
 This work includes material taken from Martial Artistry: A Compendium of Combat for A5e and 5e Compatible Games created by Rachel Williamson, the Steampunkette. This work is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.

@@ -34,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 116
-    assert report1["inserted"] > 11000
+    assert report1["files"] == 133
+    assert report1["inserted"] > 13000
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -291,10 +291,10 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert dnd24_row["spells"] == 339
     assert dnd24_row["abilities"] == 326  # 92 Animals + 234 Monsters A-Z
     a5e_row = next(r for r in stats if r["source"] == SheetStyle.A5E.value)
-    assert a5e_row["maneuvers"] >= 440
-    assert a5e_row["spells"] >= 550
-    assert a5e_row["abilities"] >= 800
-    assert a5e_row["destinies"] == 10
+    assert a5e_row["maneuvers"] >= 470
+    assert a5e_row["spells"] >= 1290
+    assert a5e_row["abilities"] >= 1380
+    assert a5e_row["destinies"] == 20
 
 
 def test_all_json_catalogs_match_postgres_column_types():

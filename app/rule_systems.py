@@ -229,6 +229,14 @@ A5E_MANEUVER_STYLES: tuple[SheetStyle, ...] = (
     SheetStyle.VOIDRUNNER,
 )
 
+
+def is_a5e_style(style: SheetStyle | str | None) -> bool:
+    """Return True if `style` uses the Level Up: A5e family (A5e or Voidrunner)."""
+    if isinstance(style, SheetStyle):
+        return style in A5E_MANEUVER_STYLES
+    raw = str(style or "").strip()
+    return any(s.value == raw for s in A5E_MANEUVER_STYLES)
+
 SYSTEM_SHORT_LABELS: dict[SheetStyle, str] = {
     SheetStyle.DND5E_2024: "5e '24",
     SheetStyle.DND5E: "5e '14",
