@@ -6,7 +6,7 @@ DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
-*Explore all 32 views — grouped by game system — in the **[Screenshot Gallery](docs/gallery.md)**: Daggerheart Sheet, Cards/Loadout, Battle Points & Spotlight/Fear Play Mode; Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer; 5e/A5e Sheets, D&D 2024 Weapon Mastery, Cross-System/Source-Book Pickers, Kobold Press Bestiaries with Elite/Minion Scaling & Cross-System Templates, UM5 Adversary Traits & Multi-System Combat Tracker; Shadowrun: Anarchy 2.0; Multi-System Floating Dice Roller; 2-column PHB Creature Catalog; Domains Tracker; and the Admin Panel.*
+*Explore all 33 views — grouped by game system — in the **[Screenshot Gallery](docs/gallery.md)**: Daggerheart Sheet, Cards/Loadout, Battle Points & Spotlight/Fear Play Mode; Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer; 5e/A5e Sheets, D&D 2024 Weapon Mastery, Cross-System/Source-Book Pickers, Kobold Press Bestiaries with Elite/Minion Scaling & Cross-System Templates, UM5 Adversary Traits & Multi-System Combat Tracker; Shadowrun: Anarchy 2.0; Multi-System Floating Dice Roller; 2-column PHB Creature Catalog with First-Class Minion Roles; Domains Tracker; and the Admin Panel.*
 
 ## What it is
 
@@ -156,7 +156,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 28 screenshots — organized by game system — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 33 screenshots — organized by game system — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Eleven rulesets across ten system cards
 
