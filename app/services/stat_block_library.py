@@ -344,17 +344,30 @@ async def list_ally_presets(
         if style == SheetStyle.SHADOWDARK and inferred_ally_type == "Vehicle":
             continue
         tag = cr.creature_type or inferred_ally_type
+        c_role = (getattr(cr, "monster_role", None) or "standard").strip().lower()
+        role_meta = {"monster_role": c_role} if c_role and c_role != "standard" else None
+        role_labels = {
+            "elite": "Elite",
+            "horde": "Horde",
+            "heroic": "Heroic",
+            "minion_1hp": "1-HP Minion",
+            "minion_um5": "UM5 Minion",
+            "minion_um5_drone": "UM5 Drone",
+            "minion_mcdm": "MCDM Minion",
+        }
+        role_sfx = f" · {role_labels[c_role]}" if c_role in role_labels else ""
         key = f"catalog:creature:{cr.id}"
         presets.append(
             StatBlockPreset(
                 key=key,
-                label=f"[Creature Catalog · {tag}] {cr.name}",
+                label=f"[Creature Catalog · {tag}{role_sfx}] {cr.name}",
                 name=cr.name,
                 ally_type=inferred_ally_type,
                 body_md=cr.body_md or "",
                 source_group="Creature Catalog",
                 creature_id=cr.id,
                 challenge_rating=(cr.challenge_rating or "").strip(),
+                extra_meta=role_meta,
                 source_system="Creature Catalog",
                 source_book="Creature Catalog",
             )
@@ -541,6 +554,39 @@ def _parse_con_mod_from_md(body_md: str) -> int:
     return 0
 
 
+def _mcdm_minion_hp(cr_str: str) -> int:
+    """MCDM *Flee, Mortals!* Minion HP by CR (4 at CR 0, 5 at 1/8, 6 at 1/4, 7 at 1/2, 7 + CR for CR 1+)."""
+    s = (cr_str or "").strip()
+    if s in {"", "0"}:
+        return 4
+    if s == "1/8":
+        return 5
+    if s == "1/4":
+        return 6
+    if s == "1/2":
+        return 7
+    cr_f = _cr_to_float(s)
+    if cr_f < 0.1:
+        return 4
+    if cr_f < 0.2:
+        return 5
+    if cr_f < 0.4:
+        return 6
+    if cr_f < 0.9:
+        return 7
+    return max(8, 7 + int(round(cr_f)))
+
+
+def _has_um5_drone_trait(selected_traits: Sequence[dict], base_body_md: str) -> bool:
+    """Return True if the UM5 Drone adversary trait (*More Than Expected*, 4:1 minions) is present."""
+    for tr in selected_traits:
+        tnm = str(tr.get("name") or "").strip().lower()
+        tbody = str(tr.get("body_md") or "").lower()
+        if tnm == "drone" or tnm.endswith(": drone") or "more than expected" in tbody:
+            return True
+    return "more than expected" in (base_body_md or "").lower()
+
+
 def apply_monster_templates_and_scaling(
     *,
     base_name: str,
@@ -562,17 +608,20 @@ def apply_monster_templates_and_scaling(
 
     Supported `scaling_mode` values:
     - `"normal"`: keep base AC/HP.
-    - `"minion_1hp"`: 1-HP Minion (HP 1; takes no damage on a successful save against half-damage effects).
-    - `"minion_um5"`: UM5 Minion (listed `minion_ac`/`minion_hp` when available, otherwise `AC - 1, HP // 4`).
+    - `"minion_1hp"`: 1-HP Minion (HP 1; takes no damage on a successful save against half-damage effects; 4:1 CR/XP).
+    - `"minion_um5"`: UM5 Minion (listed `minion_ac`/`minion_hp` when available, otherwise `AC - 1, HP // 4`;
+      3:1 CR/XP, or 4:1 automatically when the UM5 Drone *More Than Expected* trait is present).
+    - `"minion_mcdm"`: MCDM *Flee, Mortals!* Minion (HP 4–7 for CR < 1 or 7 + CR for CR 1+; dies on any attack hit
+      or failed save with overkill cleave & group attacks; 5:1 CR 0–4, 8:1 CR 5–8, 10:1 CR 9+).
     - `"a5e_horde"`: Level Up A5e Horde Monster Template (MM2 pp. 265–266: `HP = 8 + CR + CON mod`,
       1 action/round, `+CR` damage bonus, special effects on crit only, `monster_role = "horde"`).
     - `"a5e_elite"`: Level Up A5e Elite Monster conversion (MM1 pp. 7, 508: `2× HP`, Elite Recovery
       when bloodied, `monster_role = "elite"` / counts as 2× encounter CR).
     """
     mode = (scaling_mode or "normal").strip().lower()
-    if mode not in {"normal", "minion_1hp", "minion_um5", "a5e_horde", "a5e_elite"}:
+    if mode not in {"normal", "minion_1hp", "minion_um5", "minion_mcdm", "a5e_horde", "a5e_elite"}:
         mode = "normal"
-    is_minion = mode in {"minion_1hp", "minion_um5"}
+    is_minion = mode in {"minion_1hp", "minion_um5", "minion_mcdm"}
 
     ac = int(base_ac)
     hp = int(base_hp)
@@ -583,12 +632,20 @@ def apply_monster_templates_and_scaling(
     monster_role = (base_monster_role or "standard").strip().lower()
     already_elite = monster_role == "elite"
     already_horde = monster_role == "horde"
+    already_mcdm_minion = monster_role == "minion_mcdm"
+    has_drone = _has_um5_drone_trait(selected_traits, base_body_md)
 
     if mode == "minion_um5":
         ac = int(minion_ac) if minion_ac is not None else max(1, ac - 1)
         hp = int(minion_hp) if minion_hp is not None else max(1, hp // 4)
+        monster_role = "minion_um5_drone" if has_drone else "minion_um5"
     elif mode == "minion_1hp":
         hp = 1
+        monster_role = "minion_1hp"
+    elif mode == "minion_mcdm":
+        if not already_mcdm_minion:
+            hp = _mcdm_minion_hp(cr)
+        monster_role = "minion_mcdm"
     elif mode == "a5e_horde":
         if not already_horde:
             hp = max(1, 8 + cr_int + con_mod)
@@ -597,6 +654,8 @@ def apply_monster_templates_and_scaling(
         if not already_elite:
             hp = max(1, hp * 2)
         monster_role = "elite"
+    elif monster_role == "minion_um5" and has_drone:
+        monster_role = "minion_um5_drone"
 
     # Estimate hit dice formula from base HP line for +HP/HD traits & Max Hit Dice templates (e.g., GeneFunk Legendary)
     hd_count = 0
@@ -688,13 +747,31 @@ def apply_monster_templates_and_scaling(
     md = (base_body_md or "").rstrip()
     extra_lines: list[str] = []
     if mode == "minion_um5":
-        extra_lines.append(
-            f"> ***Minion Mode Active.*** AC {ac}, HP {hp} (3 minions count as 1 normal creature of the listed CR)."
-        )
+        if has_drone:
+            extra_lines.append(
+                f"> ***Minion Mode Active (UM5 Drone).*** AC {ac}, HP {hp} (4 Drone minions count as 1 normal creature of the listed CR — *More Than Expected*)."
+            )
+        else:
+            extra_lines.append(
+                f"> ***Minion Mode Active.*** AC {ac}, HP {hp} (3 minions count as 1 normal creature of the listed CR)."
+            )
     elif mode == "minion_1hp":
         extra_lines.append(
-            f"> ***Minion (1-HP Mode).*** AC {ac}, HP 1 (defeated by any hit; takes no damage on a successful saving throw against an effect that deals half damage on a save)."
+            f"> ***Minion (1-HP Mode).*** AC {ac}, HP 1 (defeated by any hit; takes no damage on a successful saving throw against an effect that deals half damage on a save; 4 minions count as 1 standard creature of the listed CR)."
         )
+    elif mode == "minion_mcdm":
+        div = 5 if cr_float <= 4.0 else (8 if cr_float <= 8.0 else 10)
+        if already_mcdm_minion:
+            extra_lines.append(
+                f"> ***MCDM Minion (Already Minion).*** Base stat block is already a Minion (HP {hp} kept as-is; {div} minions count as 1 standard creature of CR {cr or '0'})."
+            )
+        else:
+            extra_lines.append(
+                f"> ***MCDM Minion (Flee, Mortals! Style).*** AC {ac}, HP {hp} (dies on any attack hit or failed save; "
+                f"excess weapon damage cleaves to nearby minions within reach/line; no critical hits or Multiattack; "
+                f"up to 5 minions may combine into a Group Attack at +1 to hit per joining minion; "
+                f"{div} minions count as 1 standard creature of CR {cr or '0'})."
+            )
     elif mode == "a5e_horde":
         if already_horde:
             extra_lines.append(
@@ -748,6 +825,16 @@ def apply_monster_templates_and_scaling(
         sep = "\n> ___\n" if md else ""
         md = f"{md}{sep}" + "\n".join(extra_lines)
 
+    valid_roles = {
+        "standard",
+        "elite",
+        "horde",
+        "heroic",
+        "minion_1hp",
+        "minion_um5",
+        "minion_um5_drone",
+        "minion_mcdm",
+    }
     return {
         "name": name,
         "ac": ac,
@@ -757,7 +844,7 @@ def apply_monster_templates_and_scaling(
         "resistances": resistances,
         "immunities": immunities,
         "condition_immunities": condition_immunities,
-        "monster_role": monster_role if monster_role in {"standard", "elite", "horde", "heroic"} else "standard",
+        "monster_role": monster_role if monster_role in valid_roles else "standard",
         "body_md": md,
     }
 

@@ -38,9 +38,12 @@ class TestMigrateCreatureData:
         with pytest.raises(CreatureServiceError, match="newer than supported"):
             migrate_creature_data({}, EXPORT_VERSION + 1)
 
+    def test_v1_migrates_to_v2_with_default_monster_role(self):
+        out = migrate_creature_data({"name": "Legacy Goblin"}, 1)
+        assert out["name"] == "Legacy Goblin"
+        assert out["monster_role"] == "standard"
+
     def test_rejects_missing_migrator(self):
-        """Today the chain is empty (v1 only). A hypothetical v0 input
-        would have no migrator registered → reject explicitly."""
-        if EXPORT_VERSION <= 1:
-            with pytest.raises(CreatureServiceError, match="No migration available"):
-                migrate_creature_data({}, 0)
+        """A hypothetical v0 input has no migrator registered → reject explicitly."""
+        with pytest.raises(CreatureServiceError, match="No migration available"):
+            migrate_creature_data({}, 0)

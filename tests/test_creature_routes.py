@@ -186,3 +186,71 @@ async def test_filter_by_type_substring(client: AsyncClient, test_user):
     rows = r.json()
     assert len(rows) == 1
     assert rows[0]["name"] == "B1"
+
+
+@pytest.mark.asyncio
+async def test_creature_monster_role_crud_copy_export_import_and_combat_preset(
+    client: AsyncClient, db_session, test_user
+):
+    """Explicit `monster_role` persists across create/patch/copy/export/import and flows into Combat Picker presets."""
+    from app.rule_systems import SheetStyle
+    from app.services.stat_block_library import list_ally_presets
+    from app.user_context import UserContext
+
+    client.cookies = auth_cookies(test_user)
+
+    # Create with explicit MCDM Minion role even though body_md has zero minion text!
+    r_create = await client.post(
+        "/api/creatures",
+        json={
+            "name": "Kobold Tiro",
+            "creature_type": "Humanoid",
+            "size": "Small",
+            "challenge_rating": "1/8",
+            "monster_role": "minion_mcdm",
+            "body_md": "> ## Kobold Tiro\n> **AC** 12\n> **HP** 5\n",
+        },
+    )
+    assert r_create.status_code == 201, r_create.text
+    created = r_create.json()
+    assert created["monster_role"] == "minion_mcdm"
+
+    # Combat Tracker / Allies preset carries extra_meta["monster_role"] directly.
+    presets = await list_ally_presets(db_session, SheetStyle.DND5E, UserContext.from_user(test_user))
+    match = next(p for p in presets if p.creature_id == created["id"])
+    assert match.extra_meta == {"monster_role": "minion_mcdm"}
+    assert "MCDM Minion" in match.label
+
+    # Copy preserves monster_role.
+    r_copy = await client.post(f"/api/creatures/{created['id']}/copy")
+    assert r_copy.status_code == 201
+    assert r_copy.json()["monster_role"] == "minion_mcdm"
+
+    # Patch updates monster_role.
+    r_patch = await client.patch(
+        f"/api/creatures/{created['id']}",
+        json={"monster_role": "minion_um5_drone"},
+    )
+    assert r_patch.status_code == 200
+    assert r_patch.json()["monster_role"] == "minion_um5_drone"
+
+    # Export -> import preserves monster_role, and legacy v1 import defaults to "standard".
+    r_exp = await client.get(f"/api/creatures/{created['id']}/export")
+    assert r_exp.status_code == 200
+    env = json.loads(r_exp.content)
+    assert env["creature_data"]["monster_role"] == "minion_um5_drone"
+
+    r_imp = await client.post(
+        "/api/creatures/import",
+        files={"file": ("c.json", io.BytesIO(r_exp.content), "application/json")},
+    )
+    assert r_imp.status_code == 201
+    assert r_imp.json()["monster_role"] == "minion_um5_drone"
+
+    v1_env = json.dumps({"version": 1, "creature_data": {"name": "Old V1", "body_md": ""}}).encode()
+    r_v1 = await client.post(
+        "/api/creatures/import",
+        files={"file": ("v1.json", io.BytesIO(v1_env), "application/json")},
+    )
+    assert r_v1.status_code == 201
+    assert r_v1.json()["monster_role"] == "standard"

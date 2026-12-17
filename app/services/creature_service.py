@@ -86,6 +86,7 @@ async def create_creature(
         creature_type=payload.creature_type,
         size=payload.size,
         challenge_rating=payload.challenge_rating,
+        monster_role=payload.monster_role,
         habitat=payload.habitat,
         is_public=payload.is_public,
         columns=payload.columns,
@@ -146,6 +147,7 @@ async def copy_creature(
         creature_type=source.creature_type,
         size=source.size,
         challenge_rating=source.challenge_rating,
+        monster_role=source.monster_role,
         habitat=source.habitat,
         is_public=False,  # always reset on copy
         columns=source.columns,

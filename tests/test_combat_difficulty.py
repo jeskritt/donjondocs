@@ -543,3 +543,217 @@ async def test_api_combat_difficulty_endpoint_and_rbac(
         headers={"Cookie": other_cookie},
     )
     assert resp_403.status_code == 403
+
+
+# ---------------------------------------------------------------------------
+# 11. Cross-Calculator Horde & Minion Scaling (A5e Horde, 1-HP, UM5, UM5 Drone, MCDM)
+# ---------------------------------------------------------------------------
+
+def test_a5e_horde_exact_equivalence_across_all_5e_calculators():
+    """MoMe II p.266: 5× CR 5 Horde == 1× CR 5 Standard; 5× CR 2 Horde == 2× CR 2 Standard across all 5 calculators."""
+    pcs5 = _pcs(5, 5, 5, 5)
+    std_1x5 = CombatEncounterState(combatants=pcs5 + _enemies("5"))
+    horde_5x5 = CombatEncounterState(combatants=pcs5 + _enemies(*(["5"] * 5), role="horde"))
+    std_2x2 = CombatEncounterState(combatants=pcs5 + _enemies("2", "2"))
+    horde_5x2 = CombatEncounterState(combatants=pcs5 + _enemies(*(["2"] * 5), role="horde"))
+
+    for calc in FIVE_E_CALCULATORS:
+        if calc == "dnd2014_xanathar":
+            # Solo CR 5 uses Solo table, while 5× Horde uses Multi table (base_eq * 0.2 * 5 == 1× base_eq).
+            r_h5 = evaluate_encounter_difficulty(horde_5x5, SheetStyle.DND5E, calculator_override=calc)
+            assert r_h5.primary_value == pytest.approx(5.0, abs=0.02)  # Lv 5 vs CR 5 is 5:1 -> 5.0 PC-equiv
+            r_s2 = evaluate_encounter_difficulty(std_2x2, SheetStyle.DND5E, calculator_override=calc)
+            r_h2 = evaluate_encounter_difficulty(horde_5x2, SheetStyle.DND5E, calculator_override=calc)
+            assert r_h2.primary_value == pytest.approx(r_s2.primary_value, abs=0.02)
+        else:
+            r_s5 = evaluate_encounter_difficulty(std_1x5, SheetStyle.DND5E, calculator_override=calc)
+            r_h5 = evaluate_encounter_difficulty(horde_5x5, SheetStyle.DND5E, calculator_override=calc)
+            assert r_h5.primary_value == pytest.approx(r_s5.primary_value, abs=0.01), f"{calc} 5xCR5 mismatch"
+            assert r_h5.difficulty_label == r_s5.difficulty_label
+
+            r_s2 = evaluate_encounter_difficulty(std_2x2, SheetStyle.DND5E, calculator_override=calc)
+            r_h2 = evaluate_encounter_difficulty(horde_5x2, SheetStyle.DND5E, calculator_override=calc)
+            assert r_h2.primary_value == pytest.approx(r_s2.primary_value, abs=0.01), f"{calc} 5xCR2 mismatch"
+            assert r_h2.difficulty_label == r_s2.difficulty_label
+
+    # D&D 2014 DMG secondary metric shows effective bodies vs raw headcount for Hordes.
+    dmg_h5 = evaluate_encounter_difficulty(horde_5x5, SheetStyle.DND5E, calculator_override="dnd2014_dmg")
+    mult_metric = dict(dmg_h5.secondary_metrics)["Multiplier"]
+    assert "×1 " in mult_metric and "1 eff. foes / 5 bodies" in mult_metric
+
+    # Forge of Foes Tier 1: CR 4 Horde vs four Lv 4 PCs does NOT falsely trigger 'potentially deadly on its own'.
+    fof_t1 = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=_pcs(4, 4, 4, 4) + _enemies("4", "4", role="horde")),
+        SheetStyle.DND5E,
+        calculator_override="forge_of_foes",
+    )
+    assert not any("potentially deadly on its own" in w for w in fof_t1.warnings)
+
+    # D&D 2024: 10× CR 5 Horde (2.0 eff foes <= 8) should NOT trigger 'prefer fragile foes' warning.
+    d24_h = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=_pcs(5, 5, 5, 5) + _enemies(*(["5"] * 10), role="horde")),
+        SheetStyle.DND5E_2024,
+    )
+    assert not any("prefer fragile foes" in w for w in d24_h.warnings)
+
+    # Xanathar's CR 21+ Horde scales from base_eq * 0.2 and warns using base CR (not eff_cr).
+    xge_22 = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=_pcs(10, 10, 10, 10) + _enemies("22", role="horde")),
+        SheetStyle.DND5E,
+        calculator_override="dnd2014_xanathar",
+    )
+    assert any("CR 22" in w for w in xge_22.warnings)
+
+
+def test_um5_and_drone_minions_and_partials_across_all_5e_calculators():
+    """UM5 p.268: 3× UM5 Minions == 1× Standard; 4× UM5 Drone Minions == 1× Standard; partials scale cleanly."""
+    pcs5 = _pcs(5, 5, 5, 5)
+    std_1 = CombatEncounterState(combatants=pcs5 + _enemies("2"))
+    um5_3 = CombatEncounterState(combatants=pcs5 + _enemies("2", "2", "2", role="minion_um5"))
+    um5_2 = CombatEncounterState(combatants=pcs5 + _enemies("2", "2", role="minion_um5"))
+    drone_4 = CombatEncounterState(combatants=pcs5 + _enemies("2", "2", "2", "2", role="minion_um5_drone"))
+
+    for calc in ("dnd2014_dmg", "dnd2024", "a5e", "forge_of_foes"):
+        r_std = evaluate_encounter_difficulty(std_1, SheetStyle.UM5, calculator_override=calc)
+        r_3 = evaluate_encounter_difficulty(um5_3, SheetStyle.UM5, calculator_override=calc)
+        r_4d = evaluate_encounter_difficulty(drone_4, SheetStyle.UM5, calculator_override=calc)
+        assert r_3.primary_value == pytest.approx(r_std.primary_value, abs=0.01), f"{calc} 3xUM5 mismatch"
+        assert r_4d.primary_value == pytest.approx(r_std.primary_value, abs=0.01), f"{calc} 4xDrone mismatch"
+
+    # Partials: 2× CR 2 UM5 Minions = 2/3 of 450 XP = 300 XP exact, ×1.0 in DMG -> 300 Adj XP.
+    dmg_2 = evaluate_encounter_difficulty(um5_2, SheetStyle.UM5, calculator_override="dnd2014_dmg")
+    assert dmg_2.primary_value == 300.0
+    assert dict(dmg_2.secondary_metrics)["Raw XP"].startswith("300 XP")
+
+    # Boss + 1 UM5 Minion (1.33 eff bodies -> rounds to 1 -> ×1.0) vs Boss + 2 UM5 Minions (1.67 -> rounds to 2 -> ×1.5).
+    dmg_boss_1 = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=pcs5 + _enemies("2") + _enemies("2", role="minion_um5")),
+        SheetStyle.UM5,
+        calculator_override="dnd2014_dmg",
+    )
+    assert dmg_boss_1.primary_value == 600.0  # (450 + 150) * 1.0
+
+    dmg_boss_2 = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=pcs5 + _enemies("2") + _enemies("2", "2", role="minion_um5")),
+        SheetStyle.UM5,
+        calculator_override="dnd2014_dmg",
+    )
+    assert dmg_boss_2.primary_value == 1125.0  # (450 + 300) * 1.5
+
+    # Lone UM5 minion in Xanathar's routes to Multi table (0.33 PC-equiv), NOT Solo Boss table!
+    xge_lone = evaluate_encounter_difficulty(
+        CombatEncounterState(combatants=pcs5 + _enemies("2", role="minion_um5")),
+        SheetStyle.UM5,
+        calculator_override="dnd2014_xanathar",
+    )
+    assert "Multiple Monsters" in dict(xge_lone.secondary_metrics)["Mode"]
+    assert xge_lone.primary_value == pytest.approx(1.0 / 3.0, abs=0.02)
+
+
+def test_1hp_minions_across_all_5e_calculators_and_a5e_tier1():
+    """1-HP Minions (4:1): 4 minions == 1 standard monster across all 5 calculators, including A5e Tier 1 step-up."""
+    # Tier 1 party (Lv 2): CR 1/2 steps up to CR 1 in A5e; 4× CR 1/2 1-HP Minions == 1× CR 1/2 Standard (CR 1.0)!
+    pcs2 = _pcs(2, 2, 2, 2)
+    std_half = CombatEncounterState(combatants=pcs2 + _enemies("1/2"))
+    min_4 = CombatEncounterState(combatants=pcs2 + _enemies("1/2", "1/2", "1/2", "1/2", role="minion_1hp"))
+    for calc in ("dnd2014_dmg", "dnd2024", "a5e", "forge_of_foes"):
+        rs = evaluate_encounter_difficulty(std_half, SheetStyle.DND5E, calculator_override=calc)
+        rm = evaluate_encounter_difficulty(min_4, SheetStyle.DND5E, calculator_override=calc)
+        assert rm.primary_value == pytest.approx(rs.primary_value, abs=0.01), f"{calc} 4x1HP mismatch"
+
+    # A5e Tier 1 specifically yields 1.0 effective CR for 4× CR 1/2 1-HP minions (each stepped 1.0 * 0.25 = 0.25).
+    r_a5e = evaluate_encounter_difficulty(min_4, SheetStyle.A5E)
+    assert r_a5e.primary_value == pytest.approx(1.0, abs=0.01)
+
+    # Xanathar's 4× CR 1/2 1-HP minions vs Lv 2 PCs: CR 1/2 is 1:1 (1.0 PC-equiv) -> 4 × 0.25 = 1.0 PC-equiv.
+    r_xge = evaluate_encounter_difficulty(min_4, SheetStyle.DND5E, calculator_override="dnd2014_xanathar")
+    assert r_xge.primary_value == pytest.approx(1.0, abs=0.02)
+
+
+def test_mcdm_flee_mortals_tiered_minions_across_all_5e_calculators():
+    """MCDM *Flee, Mortals!* tiered ratios: 5:1 (CR 0–4), 8:1 (CR 5–8), 10:1 (CR 9+)."""
+    # CR 2 (5:1)
+    pcs5 = _pcs(5, 5, 5, 5)
+    std_cr2 = CombatEncounterState(combatants=pcs5 + _enemies("2"))
+    mcdm_5x2 = CombatEncounterState(combatants=pcs5 + _enemies(*(["2"] * 5), role="minion_mcdm"))
+    # CR 5 (8:1)
+    std_cr5 = CombatEncounterState(combatants=pcs5 + _enemies("5"))
+    mcdm_8x5 = CombatEncounterState(combatants=pcs5 + _enemies(*(["5"] * 8), role="minion_mcdm"))
+    # CR 10 (10:1)
+    pcs10 = _pcs(10, 10, 10, 10)
+    std_cr10 = CombatEncounterState(combatants=pcs10 + _enemies("10"))
+    mcdm_10x10 = CombatEncounterState(combatants=pcs10 + _enemies(*(["10"] * 10), role="minion_mcdm"))
+
+    for std_st, min_st, tag in [
+        (std_cr2, mcdm_5x2, "5xCR2"),
+        (std_cr5, mcdm_8x5, "8xCR5"),
+        (std_cr10, mcdm_10x10, "10xCR10"),
+    ]:
+        for calc in ("dnd2014_dmg", "dnd2024", "a5e", "forge_of_foes"):
+            rs = evaluate_encounter_difficulty(std_st, SheetStyle.DND5E, calculator_override=calc)
+            rm = evaluate_encounter_difficulty(min_st, SheetStyle.DND5E, calculator_override=calc)
+            assert rm.primary_value == pytest.approx(rs.primary_value, abs=0.01), f"{calc} {tag} mismatch"
+
+    # Xanathar's: 8× CR 5 MCDM Minions vs Lv 5 PCs == 1× CR 5 base_eq (5.0 PC-equiv).
+    r_xge = evaluate_encounter_difficulty(mcdm_8x5, SheetStyle.DND5E, calculator_override="dnd2014_xanathar")
+    assert r_xge.primary_value == pytest.approx(5.0, abs=0.02)
+
+
+def test_scaling_helper_sets_minion_roles_drone_detection_and_parser_mcdm():
+    """Verify apply_monster_templates_and_scaling sets exact roles + Drone 4:1 + MCDM HP & parser detects CR X Minion."""
+    from app.services.stat_block_library import apply_monster_templates_and_scaling
+
+    base_kw = dict(
+        base_name="Trooper",
+        base_ac=15,
+        base_hp=24,
+        base_cr="1/2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Trooper\n> **AC** 15\n> **HP** 24 (4d8 + 4)",
+    )
+
+    r_1hp = apply_monster_templates_and_scaling(**base_kw, scaling_mode="minion_1hp")
+    assert r_1hp["hp_max"] == 1
+    assert r_1hp["monster_role"] == "minion_1hp"
+    assert parse_combat_stats(r_1hp["body_md"], SheetStyle.DND5E)["monster_role"] == "minion_1hp"
+
+    r_um5 = apply_monster_templates_and_scaling(**base_kw, scaling_mode="minion_um5")
+    assert r_um5["ac"] == 14 and r_um5["hp_max"] == 6
+    assert r_um5["monster_role"] == "minion_um5"
+    assert "3 minions count as 1" in r_um5["body_md"]
+    assert parse_combat_stats(r_um5["body_md"], SheetStyle.UM5)["monster_role"] == "minion_um5"
+
+    drone_trait = {
+        "name": "Drone",
+        "category": "Adversary Trait",
+        "body_md": "**More Than Expected**. When fielding creatures with the minion property, increase the number of minions to 4 instead of 3.",
+        "resistances": "lightning, poison",
+    }
+    r_drone = apply_monster_templates_and_scaling(**base_kw, scaling_mode="minion_um5", selected_traits=[drone_trait])
+    assert r_drone["monster_role"] == "minion_um5_drone"
+    assert "4 Drone minions count as 1" in r_drone["body_md"]
+    assert parse_combat_stats(r_drone["body_md"], SheetStyle.UM5)["monster_role"] == "minion_um5_drone"
+
+    r_mcdm_low = apply_monster_templates_and_scaling(**base_kw, scaling_mode="minion_mcdm")
+    assert r_mcdm_low["hp_max"] == 7  # CR 1/2 -> 7 HP
+    assert r_mcdm_low["monster_role"] == "minion_mcdm"
+    assert parse_combat_stats(r_mcdm_low["body_md"], SheetStyle.DND5E)["monster_role"] == "minion_mcdm"
+
+    r_mcdm_hi = apply_monster_templates_and_scaling(**{**base_kw, "base_cr": "6", "base_hp": 110}, scaling_mode="minion_mcdm")
+    assert r_mcdm_hi["hp_max"] == 13  # 7 + CR 6 = 13 HP
+    assert r_mcdm_hi["monster_role"] == "minion_mcdm"
+    assert "8 minions count as 1" in r_mcdm_hi["body_md"]
+
+    # Private Creature Catalog paste of a Flee, Mortals!-formatted stat block auto-detects CR & minion_mcdm!
+    fm_block = (
+        "> ## Goblin Lackey\n"
+        "> *Small Humanoid, Any Alignment*\n"
+        "> **Armor Class** 12\n"
+        "> **Hit Points** 6\n"
+        "> **CR** 1/4 Minion (10 XP)\n"
+    )
+    parsed_fm = parse_combat_stats(fm_block, SheetStyle.DND5E)
+    assert parsed_fm["cr"] == "1/4"
+    assert parsed_fm["hp_max"] == 6
+    assert parsed_fm["monster_role"] == "minion_mcdm"

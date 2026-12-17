@@ -118,12 +118,13 @@ def build_seeded_creature_payload(
     final_md = preset.body_md or ""
     final_name = preset.name
     final_cr = preset.challenge_rating or ""
+    meta = preset.extra_meta or {}
+    final_role = str(meta.get("monster_role") or "standard").strip().lower() or "standard"
 
     is_5e_moddable = style in FIVE_E_CATALOG_STYLES
     chosen_tpls = list(selected_templates or [])
     if is_5e_moddable and (scaling_mode != "normal" or chosen_tpls):
         parsed_combat = parse_combat_stats(final_md, style)
-        meta = preset.extra_meta or {}
         base_ac = int(parsed_combat.get("ac") or 10)
         base_hp = int(parsed_combat.get("hp_max") or 10)
         base_cr = str(parsed_combat.get("cr") or preset.challenge_rating or "")
@@ -136,7 +137,7 @@ def build_seeded_creature_payload(
             base_immunities=str(parsed_combat.get("immunities") or ""),
             base_vulnerabilities=str(parsed_combat.get("vulnerabilities") or ""),
             base_condition_immunities=str(parsed_combat.get("condition_immunities") or ""),
-            base_monster_role=str(meta.get("monster_role") or "standard"),
+            base_monster_role=final_role,
             base_body_md=final_md,
             scaling_mode=scaling_mode,
             minion_ac=meta.get("minion_ac"),
@@ -145,6 +146,7 @@ def build_seeded_creature_payload(
         )
         final_name = str(applied.get("name") or preset.name)
         final_cr = str(applied.get("cr") or final_cr)
+        final_role = str(applied.get("monster_role") or final_role)
         final_md = str(applied.get("body_md") or final_md)
         if final_name != preset.name:
             final_md = _HEADING_RE.sub(lambda m: f"{m.group(1)}{final_name}", final_md, count=1)
@@ -167,6 +169,7 @@ def build_seeded_creature_payload(
     creature_type = parsed_meta.get("creature_type", "")
     cr = final_cr or parsed_meta.get("challenge_rating", "")
     name = final_name or parsed_meta.get("name") or preset.name
+    monster_role = final_role if final_role != "standard" else parsed_meta.get("monster_role", "standard")
 
     return {
         "name": name,
@@ -174,6 +177,7 @@ def build_seeded_creature_payload(
         "size": size,
         "creature_type": creature_type,
         "challenge_rating": cr,
+        "monster_role": monster_role,
         "source_label": preset.source_book or short_label_for_style(style),
     }
 
@@ -234,19 +238,21 @@ async def open_creature_library_seed_dialog(
 
     def _scaling_options(style: SheetStyle, m_ac: int | None = None, m_hp: int | None = None) -> dict[str, str]:
         um5_lbl = (
-            f"UM5 Minion (listed: AC {m_ac}, HP {m_hp})"
+            f"UM5 Minion 3:1 (listed: AC {m_ac}, HP {m_hp})"
             if m_ac is not None and m_hp is not None
-            else "UM5 Minion (AC -1, HP ÷ 4)"
+            else "UM5 Minion 3:1 (AC -1, HP ÷ 4; Drone 4:1)"
         )
-        one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
-        a5e_horde_lbl = "A5e Horde (HP 8 + CR + CON, +CR dmg)"
-        a5e_elite_lbl = "A5e Elite (2× HP, Elite Recovery, 2× CR)"
+        one_hp_lbl = "1-HP Minion 4:1 (1 HP, Evasion on Save)"
+        mcdm_lbl = "MCDM Minion 5/8/10:1 (Flee, Mortals! 7+CR HP)"
+        a5e_horde_lbl = "A5e Horde 40%/20% (HP 8 + CR + CON, +CR dmg)"
+        a5e_elite_lbl = "A5e Elite 2× CR (2× HP, Elite Recovery)"
         if style in A5E_MANEUVER_STYLES:
             return {
                 "normal": "Normal",
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "minion_um5": um5_lbl,
             }
         if style == SheetStyle.UM5:
@@ -254,12 +260,14 @@ async def open_creature_library_seed_dialog(
                 "normal": "Normal",
                 "minion_um5": um5_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
             }
         return {
             "normal": "Normal",
             "minion_1hp": one_hp_lbl,
+            "minion_mcdm": mcdm_lbl,
             "minion_um5": um5_lbl,
             "a5e_horde": a5e_horde_lbl,
             "a5e_elite": a5e_elite_lbl,

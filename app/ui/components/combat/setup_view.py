@@ -24,6 +24,7 @@ from app.services.combat_conditions import (
 )
 from app.services.combat_difficulty import (
     is_shadowdark_style,
+    monster_role_badge_label,
     normalize_cr,
     supports_difficulty_calculator,
 )
@@ -428,12 +429,9 @@ def render_setup_view(
                             )
                         elif norm_cr is not None:
                             cr_txt = f"CR {norm_cr}"
-                            if c.monster_role == "elite":
-                                cr_txt += " Elite"
-                            elif c.monster_role == "horde":
-                                cr_txt += " Horde"
-                            elif c.monster_role == "heroic":
-                                cr_txt += f" Heroic +{c.heroic_level}" if c.heroic_level > 0 else " Heroic"
+                            role_lbl = monster_role_badge_label(c.monster_role, c.heroic_level)
+                            if role_lbl:
+                                cr_txt += f" {role_lbl}"
                             cr_col = "amber-9" if c.monster_role != "standard" else "slate-8"
                             ui.badge(cr_txt, color=cr_col).props("outline").classes("text-[10px] font-mono text-slate-200")
                         elif c.disposition == "enemy" or c.calc_inclusion == "enemy":

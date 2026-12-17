@@ -35,10 +35,10 @@ from app.services.combat_conditions import (
 )
 from app.services.combat_difficulty import (
     CR_OPTIONS,
+    MONSTER_ROLE_OPTIONS,
     is_a5e_style,
     is_shadowdark_style,
     normalize_cr,
-    resolve_calculator_id,
 )
 from app.services.combat_engine import generate_combatant_names
 from app.services.combat_parser import extract_character_combat_stats, parse_combat_stats
@@ -67,8 +67,6 @@ async def open_catalog_picker_dialog(
     daggerheart_mode = is_daggerheart_style(style)
     shadowdark_mode = is_shadowdark_style(style)
     cur_state = get_state()
-    active_calc = resolve_calculator_id(style, cur_state.difficulty.calculator)
-    show_a5e_roles = is_a5e_style(style) or active_calc == "a5e"
 
     compat_styles = compatible_catalog_styles(style, "monsters")
     five_e_mods_enabled = not (sra2_mode or draw_steel_mode or daggerheart_mode or shadowdark_mode)
@@ -128,19 +126,21 @@ async def open_catalog_picker_dialog(
 
     def _scaling_options(m_ac: int | None = None, m_hp: int | None = None) -> dict[str, str]:
         um5_lbl = (
-            f"UM5 Minion (listed: AC {m_ac}, HP {m_hp})"
+            f"UM5 Minion 3:1 (listed: AC {m_ac}, HP {m_hp})"
             if m_ac is not None and m_hp is not None
-            else "UM5 Minion (AC -1, HP ÷ 4)"
+            else "UM5 Minion 3:1 (AC -1, HP ÷ 4; Drone 4:1)"
         )
-        one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
-        a5e_horde_lbl = "A5e Horde (HP 8 + CR + CON, +CR dmg)"
-        a5e_elite_lbl = "A5e Elite (2× HP, Elite Recovery, 2× CR)"
+        one_hp_lbl = "1-HP Minion 4:1 (1 HP, Evasion on Save)"
+        mcdm_lbl = "MCDM Minion 5/8/10:1 (Flee, Mortals! 7+CR HP)"
+        a5e_horde_lbl = "A5e Horde 40%/20% (HP 8 + CR + CON, +CR dmg)"
+        a5e_elite_lbl = "A5e Elite 2× CR (2× HP, Elite Recovery)"
         if is_a5e_style(style):
             return {
                 "normal": "Normal",
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "minion_um5": um5_lbl,
             }
         if style == SheetStyle.UM5:
@@ -148,12 +148,14 @@ async def open_catalog_picker_dialog(
                 "normal": "Normal",
                 "minion_um5": um5_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
             }
         return {
             "normal": "Normal",
             "minion_1hp": one_hp_lbl,
+            "minion_mcdm": mcdm_lbl,
             "minion_um5": um5_lbl,
             "a5e_horde": a5e_horde_lbl,
             "a5e_elite": a5e_elite_lbl,
@@ -414,16 +416,11 @@ async def open_catalog_picker_dialog(
                         value="",
                         label="Challenge Rating (CR)",
                     ).props("dense outlined options-dense").classes("flex-1")
-                if show_a5e_roles:
+                if not shadowdark_mode:
                     role_in = ui.select(
-                        options={
-                            "standard": "Standard",
-                            "elite": "Elite (×2 CR)",
-                            "horde": "Horde (40%/20%)",
-                            "heroic": "Heroic (+Lv)",
-                        },
+                        options=dict(MONSTER_ROLE_OPTIONS),
                         value="standard",
-                        label="A5e Monster Type",
+                        label="Monster Role",
                     ).props("dense outlined options-dense").classes("flex-1")
                     heroic_lv_in = ui.number("Heroic Lv", value=0, min=0, max=20, step=1).props(
                         "dense outlined"
@@ -522,7 +519,7 @@ async def open_catalog_picker_dialog(
                 base_cimm_v = parsed.get("condition_immunities", "")
                 extra_m = preset.extra_meta if isinstance(preset.extra_meta, dict) else {}
                 detected_role = str(extra_m.get("monster_role") or parsed.get("monster_role") or "standard").lower()
-                if detected_role not in ("standard", "elite", "horde", "heroic"):
+                if detected_role not in MONSTER_ROLE_OPTIONS:
                     detected_role = "standard"
 
                 parsed_meta["um5_body_md"] = None

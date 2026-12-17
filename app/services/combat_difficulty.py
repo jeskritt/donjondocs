@@ -576,6 +576,64 @@ _A5E_TIER1_CR_STEP_UP: dict[str, float] = {
 # 3. CR / Level Parsing & Formatting Helpers
 # ---------------------------------------------------------------------------
 
+FRAGILE_MONSTER_ROLES: frozenset[str] = frozenset({
+    "horde",
+    "minion_1hp",
+    "minion_um5",
+    "minion_um5_drone",
+    "minion_mcdm",
+})
+
+MONSTER_ROLE_OPTIONS: dict[MonsterRole, str] = {
+    "standard": "Standard",
+    "minion_1hp": "1-HP Minion (4:1)",
+    "minion_um5": "UM5 Minion (3:1)",
+    "minion_um5_drone": "UM5 Drone Minion (4:1)",
+    "minion_mcdm": "MCDM Minion (5/8/10:1)",
+    "horde": "A5e Horde (40%/20%)",
+    "elite": "A5e Elite (×2 CR)",
+    "heroic": "A5e Heroic (+Lv)",
+}
+
+
+def is_fragile_role(role: str | None) -> bool:
+    """Return True if `role` represents a fragile Horde or Minion scaling mode."""
+    return (role or "").strip().lower() in FRAGILE_MONSTER_ROLES
+
+
+def monster_role_badge_label(role: str | None, heroic_level: int = 0) -> str:
+    """Return a concise UI badge label for non-standard `MonsterRole` values."""
+    r = (role or "standard").strip().lower()
+    if r == "elite":
+        return "Elite"
+    if r == "horde":
+        return "Horde"
+    if r == "heroic":
+        return f"Heroic +{heroic_level}" if heroic_level > 0 else "Heroic"
+    if r == "minion_1hp":
+        return "1-HP Minion"
+    if r == "minion_um5":
+        return "UM5 Minion"
+    if r == "minion_um5_drone":
+        return "UM5 Drone"
+    if r == "minion_mcdm":
+        return "MCDM Minion"
+    return ""
+
+
+def _mcdm_minion_divisor(base_cr: float) -> int:
+    """MCDM *Flee, Mortals!* minion-to-standard ratio: 5:1 (CR 0–4), 8:1 (CR 5–8), 10:1 (CR 9+)."""
+    if base_cr <= 4.0:
+        return 5
+    if base_cr <= 8.0:
+        return 8
+    return 10
+
+
+def _round_half_up(val: float) -> int:
+    """Deterministic half-up rounding (e.g. 0.5 -> 1, 1.5 -> 2, 2.5 -> 3)."""
+    return int(math.floor(val + 0.5 + 1e-9))
+
 def normalize_cr(raw: str | int | float | None) -> str | None:
     """Normalize a raw CR value (`'CR 1/2'`, `'0.25'`, `2`, `' 10 '`) to canonical `CR_OPTIONS`."""
     if raw is None or isinstance(raw, bool):
@@ -666,6 +724,192 @@ def heroic_cr_modifier(heroic_level: int) -> int:
     return 0 if lv <= 0 else (lv + 1) // 2
 
 
+@dataclass(frozen=True)
+class MonsterRatingDetail:
+    """Full effective encounter-math breakdown for one 5e/A5e combatant."""
+
+    effective_cr: float | None
+    actual_cap_cr: float | None
+    xp_exact: float
+    xp: int
+    body_weight: float
+    scale_factor: float
+    role_note: str
+
+
+def compute_monster_rating_detail(
+    cr_str: str | None,
+    *,
+    role: MonsterRole = "standard",
+    heroic_level: int = 0,
+    a5e_tier1: bool = False,
+) -> MonsterRatingDetail:
+    """Compute exact encounter CR, cap CR, fractional XP, DMG body weight, and note for one monster.
+
+    Supported non-standard roles:
+    - `elite`: A5e Elite (×2 CR/XP; un-doubled base CR for Max-CR cap; 1.0 DMG body).
+    - `horde`: A5e Horde (MoMe II p.266: 40% CR/XP/body at CR 1–4 [5=2 std]; 20% at CR 5+ [5=1 std];
+      CR < 1 treated as Standard).
+    - `heroic`: A5e Heroic (MoMe II p.282–283: `floor(base_cr + (lv+1)//2)` for CR, cap CR, and XP).
+    - `minion_1hp`: Classic 1-HP Minion (4:1 — 25% CR/XP/body).
+    - `minion_um5`: Ultramodern5 Minion (p.268: 3:1 — 33.3% CR/XP/body).
+    - `minion_um5_drone`: UM5 Minion with Drone *More Than Expected* trait (4:1 — 25% CR/XP/body).
+    - `minion_mcdm`: MCDM *Flee, Mortals!* tiered Minion (5:1 CR 0–4, 8:1 CR 5–8, 10:1 CR 9+).
+    """
+    norm = normalize_cr(cr_str)
+    if norm is None:
+        return MonsterRatingDetail(None, None, 0.0, 0, 0.0, 1.0, "")
+
+    base_cr = CR_TO_FLOAT[norm]
+    base_xp = float(CR_TO_XP[norm])
+    tier1_stepped = a5e_tier1 and norm in _A5E_TIER1_CR_STEP_UP
+    stepped_cr = _A5E_TIER1_CR_STEP_UP[norm] if tier1_stepped else base_cr
+
+    if role == "elite":
+        return MonsterRatingDetail(
+            effective_cr=base_cr * 2.0,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * 2.0,
+            xp=int(round(base_xp * 2.0)),
+            body_weight=1.0,
+            scale_factor=2.0,
+            role_note="Elite (×2 CR/XP; base CR for cap)",
+        )
+
+    if role == "horde":
+        if 1.0 <= base_cr <= 4.0:
+            return MonsterRatingDetail(
+                effective_cr=base_cr * 0.4,
+                actual_cap_cr=base_cr,
+                xp_exact=base_xp * 0.4,
+                xp=int(round(base_xp * 0.4)),
+                body_weight=0.4,
+                scale_factor=0.4,
+                role_note="Horde CR 1–4 (40% / 2:5)",
+            )
+        if 5.0 <= base_cr <= 20.0:
+            return MonsterRatingDetail(
+                effective_cr=base_cr * 0.2,
+                actual_cap_cr=base_cr,
+                xp_exact=base_xp * 0.2,
+                xp=int(round(base_xp * 0.2)),
+                body_weight=0.2,
+                scale_factor=0.2,
+                role_note="Horde CR 5–20 (20% / 1:5)",
+            )
+        if base_cr < 1.0:
+            return MonsterRatingDetail(
+                effective_cr=stepped_cr,
+                actual_cap_cr=base_cr,
+                xp_exact=base_xp,
+                xp=int(round(base_xp)),
+                body_weight=1.0,
+                scale_factor=1.0,
+                role_note="Horde < CR 1 (treated as Standard)",
+            )
+        return MonsterRatingDetail(
+            effective_cr=base_cr * 0.2,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * 0.2,
+            xp=int(round(base_xp * 0.2)),
+            body_weight=0.2,
+            scale_factor=0.2,
+            role_note="Horde CR 20+ (20% / 1:5)",
+        )
+
+    if role == "minion_1hp":
+        factor = 0.25
+        note = "1-HP Minion (25% / 1:4)" + ("; Tier 1 step-up" if tier1_stepped else "")
+        return MonsterRatingDetail(
+            effective_cr=stepped_cr * factor,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * factor,
+            xp=int(round(base_xp * factor)),
+            body_weight=factor,
+            scale_factor=factor,
+            role_note=note,
+        )
+
+    if role == "minion_um5":
+        factor = 1.0 / 3.0
+        note = "UM5 Minion (33% / 1:3)" + ("; Tier 1 step-up" if tier1_stepped else "")
+        return MonsterRatingDetail(
+            effective_cr=stepped_cr * factor,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * factor,
+            xp=int(round(base_xp * factor)),
+            body_weight=factor,
+            scale_factor=factor,
+            role_note=note,
+        )
+
+    if role == "minion_um5_drone":
+        factor = 0.25
+        note = "UM5 Drone Minion (25% / 1:4)" + ("; Tier 1 step-up" if tier1_stepped else "")
+        return MonsterRatingDetail(
+            effective_cr=stepped_cr * factor,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * factor,
+            xp=int(round(base_xp * factor)),
+            body_weight=factor,
+            scale_factor=factor,
+            role_note=note,
+        )
+
+    if role == "minion_mcdm":
+        div = _mcdm_minion_divisor(base_cr)
+        factor = 1.0 / float(div)
+        pct_txt = "12.5%" if div == 8 else f"{100 // div}%"
+        note = f"MCDM Minion ({pct_txt} / 1:{div})" + ("; Tier 1 step-up" if tier1_stepped else "")
+        return MonsterRatingDetail(
+            effective_cr=stepped_cr * factor,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp * factor,
+            xp=int(round(base_xp * factor)),
+            body_weight=factor,
+            scale_factor=factor,
+            role_note=note,
+        )
+
+    if role == "heroic" and heroic_level > 0:
+        mod = heroic_cr_modifier(heroic_level)
+        # MoMe II p.282: "The adjusted Challenge Rating is rounded down (e.g. CR 1/2 + 1 = CR 1)."
+        adj_cr = float(math.floor(base_cr + mod))
+        adj_key = float_to_nearest_cr_str(adj_cr)
+        adj_xp = float(CR_TO_XP.get(adj_key, int(base_xp)))
+        note = f"Heroic Lv {heroic_level} (+{mod} CR → CR {format_cr_value(adj_cr)})"
+        return MonsterRatingDetail(
+            effective_cr=adj_cr,
+            actual_cap_cr=adj_cr,
+            xp_exact=adj_xp,
+            xp=int(round(adj_xp)),
+            body_weight=1.0,
+            scale_factor=1.0,
+            role_note=note,
+        )
+
+    if tier1_stepped:
+        return MonsterRatingDetail(
+            effective_cr=stepped_cr,
+            actual_cap_cr=base_cr,
+            xp_exact=base_xp,
+            xp=int(round(base_xp)),
+            body_weight=1.0,
+            scale_factor=1.0,
+            role_note=f"Tier 1 step-up → CR {format_cr_value(stepped_cr)}",
+        )
+
+    return MonsterRatingDetail(
+        effective_cr=base_cr,
+        actual_cap_cr=base_cr,
+        xp_exact=base_xp,
+        xp=int(round(base_xp)),
+        body_weight=1.0,
+        scale_factor=1.0,
+        role_note="",
+    )
+
+
 def compute_monster_effective_rating(
     cr_str: str | None,
     *,
@@ -676,45 +920,16 @@ def compute_monster_effective_rating(
     """Compute `(effective_cr, actual_cap_cr, xp, role_note)` for one 5e/A5e monster.
 
     - `effective_cr`: CR used for Encounter CR totals (doubled for Elite, 0.4x/0.2x for Horde,
+      1/4 for 1-HP/UM5 Drone Minions, 1/3 for UM5 Minions, 1/5–1/10 for MCDM Minions,
       stepped up in A5e Tier 1, or `floor(base_cr + mod)` for Heroic).
     - `actual_cap_cr`: CR used for single-monster Max CR cap checks (un-doubled for Elite per
       A5e MoMe p.510; leveled CR for Heroic).
-    - `xp`: XP adjusted for Elite (2x), Horde (40%/20%), or Heroic (XP of adjusted CR).
+    - `xp`: Rounded XP adjusted for the monster's role.
     """
-    norm = normalize_cr(cr_str)
-    if norm is None:
-        return None, None, 0, ""
-
-    base_cr = CR_TO_FLOAT[norm]
-    base_xp = CR_TO_XP[norm]
-
-    if role == "elite":
-        return base_cr * 2.0, base_cr, base_xp * 2, "Elite (×2 CR/XP; base CR for cap)"
-
-    if role == "horde":
-        if 1.0 <= base_cr <= 4.0:
-            return base_cr * 0.4, base_cr, int(round(base_xp * 0.4)), "Horde CR 1–4 (40% / 2:5)"
-        if 5.0 <= base_cr <= 20.0:
-            return base_cr * 0.2, base_cr, int(round(base_xp * 0.2)), "Horde CR 5–20 (20% / 1:5)"
-        if base_cr < 1.0:
-            eff = _A5E_TIER1_CR_STEP_UP.get(norm, base_cr) if a5e_tier1 else base_cr
-            return eff, base_cr, base_xp, "Horde < CR 1 (treated as Standard)"
-        return base_cr * 0.2, base_cr, int(round(base_xp * 0.2)), "Horde CR 20+ (20%)"
-
-    if role == "heroic" and heroic_level > 0:
-        mod = heroic_cr_modifier(heroic_level)
-        # MoMe II p.282: "The adjusted Challenge Rating is rounded down (e.g. CR 1/2 + 1 = CR 1)."
-        adj_cr = float(math.floor(base_cr + mod))
-        adj_key = float_to_nearest_cr_str(adj_cr)
-        adj_xp = CR_TO_XP.get(adj_key, base_xp)
-        note = f"Heroic Lv {heroic_level} (+{mod} CR → CR {format_cr_value(adj_cr)})"
-        return adj_cr, adj_cr, adj_xp, note
-
-    if a5e_tier1 and norm in _A5E_TIER1_CR_STEP_UP:
-        stepped = _A5E_TIER1_CR_STEP_UP[norm]
-        return stepped, base_cr, base_xp, f"Tier 1 step-up → CR {format_cr_value(stepped)}"
-
-    return base_cr, base_cr, base_xp, ""
+    d = compute_monster_rating_detail(
+        cr_str, role=role, heroic_level=heroic_level, a5e_tier1=a5e_tier1
+    )
+    return d.effective_cr, d.actual_cap_cr, d.xp, d.role_note
 
 
 # ---------------------------------------------------------------------------
@@ -1129,17 +1344,24 @@ def _eval_dnd2014_dmg(
     avg_level = sum(clamped) / len(clamped)
 
     enemy_rows: list[CombatantContribution] = []
-    raw_xp = 0
+    raw_xp_exact = 0.0
+    effective_bodies = 0.0
     warnings: list[str] = []
     high_cr_names: list[str] = []
+    high_cr_fragile_names: list[str] = []
 
     for c in roster.enemies:
-        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+        detail = compute_monster_rating_detail(
             c.cr, role=c.monster_role, heroic_level=c.heroic_level
         )
-        raw_xp += xp
-        if cap_cr is not None and cap_cr > avg_level:
-            high_cr_names.append(f"{c.name} (CR {format_cr_value(cap_cr)})")
+        raw_xp_exact += detail.xp_exact
+        effective_bodies += detail.body_weight
+        if detail.actual_cap_cr is not None and detail.actual_cap_cr > avg_level:
+            tag = f"{c.name} (CR {format_cr_value(detail.actual_cap_cr)})"
+            if is_fragile_role(c.monster_role):
+                high_cr_fragile_names.append(tag)
+            else:
+                high_cr_names.append(tag)
         enemy_rows.append(
             CombatantContribution(
                 combatant_id=c.id,
@@ -1151,15 +1373,17 @@ def _eval_dnd2014_dmg(
                 raw_rating=f"CR {normalize_cr(c.cr)}",
                 role=c.monster_role,
                 heroic_level=c.heroic_level,
-                effective_value=float(xp),
-                effective_label=f"{xp:,} XP",
-                xp=xp,
-                note=role_note,
+                effective_value=detail.xp_exact,
+                effective_label=f"{detail.xp:,} XP",
+                xp=detail.xp,
+                note=detail.role_note,
             )
         )
 
-    mult = _dmg2014_multiplier(len(roster.enemies), len(clamped))
-    adj_xp = int(round(raw_xp * mult))
+    raw_xp = int(round(raw_xp_exact))
+    eff_foe_count = max(1, _round_half_up(effective_bodies)) if roster.enemies else 0
+    mult = _dmg2014_multiplier(eff_foe_count, len(clamped))
+    adj_xp = int(round(raw_xp_exact * mult))
 
     if not roster.enemies:
         label, sev = "No Enemies", "none"
@@ -1180,6 +1404,12 @@ def _eval_dnd2014_dmg(
             + ("…" if len(high_cr_names) > 3 else "")
             + " — risk of one-shotting a PC."
         )
+    if high_cr_fragile_names:
+        warnings.append(
+            f"Horde/Minion base CR exceeds avg party level ({avg_level:.1f}): {', '.join(high_cr_fragile_names[:3])}"
+            + ("…" if len(high_cr_fragile_names) > 3 else "")
+            + " — fragile HP, but attacks may hit hard."
+        )
 
     thresholds = (
         DifficultyThreshold("Easy", float(easy), "XP", "easy", adj_xp >= easy),
@@ -1190,9 +1420,15 @@ def _eval_dnd2014_dmg(
     daily_pct = (adj_xp / daily * 100.0) if daily > 0 else 0.0
     gauge_pct = min(130.0, (adj_xp / deadly * 100.0)) if deadly > 0 else 0.0
 
+    if roster.enemies and abs(effective_bodies - len(roster.enemies)) > 1e-6:
+        eff_s = f"{effective_bodies:.2f}".rstrip("0").rstrip(".")
+        mult_desc = f"×{mult:g} ({eff_s} eff. foes / {len(roster.enemies)} bodies, {len(clamped)} PCs)"
+    else:
+        mult_desc = f"×{mult:g} ({len(roster.enemies)} foe{'s' if len(roster.enemies) != 1 else ''}, {len(clamped)} PCs)"
+
     secondary = (
         ("Raw XP", f"{raw_xp:,} XP ({raw_xp // len(clamped):,}/PC)"),
-        ("Multiplier", f"×{mult:g} ({len(roster.enemies)} foe{'s' if len(roster.enemies) != 1 else ''}, {len(clamped)} PCs)"),
+        ("Multiplier", mult_desc),
         ("Daily Budget", f"{daily_pct:.0f}% of {daily:,} XP"),
     )
     all_rows = tuple(
@@ -1261,9 +1497,9 @@ def _eval_dnd2014_xanathar(
         )
 
     # Branch 1: Solo Enemy (Xanathar's p.89 Solo Monster Challenge Rating table).
-    # Route lone Elite (counts as 2 monsters of base CR) or Horde foes through Branch 2's
-    # ratio table instead of comparing doubled/fractional CR against the nonlinear Solo table.
-    if len(roster.enemies) == 1 and roster.enemies[0].monster_role not in {"elite", "horde"}:
+    # Route lone Elite (counts as 2 monsters of base CR), Horde, or Minion foes through Branch 2's
+    # ratio table instead of comparing doubled/fractional CR against the nonlinear Solo Boss table.
+    if len(roster.enemies) == 1 and roster.enemies[0].monster_role not in (FRAGILE_MONSTER_ROLES | {"elite"}):
         boss = roster.enemies[0]
         eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
             boss.cr, role=boss.monster_role, heroic_level=boss.heroic_level
@@ -1350,28 +1586,30 @@ def _eval_dnd2014_xanathar(
 
     # Branch 2: Multiple Monsters (Xanathar's p.90-91 Ratio Tables)
     total_pc_equiv = 0.0
-    total_xp = 0
+    total_xp_exact = 0.0
     over_table_names: list[str] = []
 
     for c in roster.enemies:
-        eff_cr, _, xp, role_note = compute_monster_effective_rating(
+        detail = compute_monster_rating_detail(
             c.cr, role=c.monster_role, heroic_level=c.heroic_level
         )
-        total_xp += xp
+        total_xp_exact += detail.xp_exact
         norm_base = normalize_cr(c.cr) or "0"
         if c.monster_role == "elite":
             base_eq, over = _xge_multi_pc_equiv(rounded_lv, CR_TO_FLOAT[norm_base], norm_base)
             eq = base_eq * 2.0
-        elif c.monster_role == "horde" and 1.0 <= CR_TO_FLOAT[norm_base] <= 20.0:
+            warn_cr_lbl = norm_base
+        elif is_fragile_role(c.monster_role) and detail.scale_factor != 1.0:
             base_eq, over = _xge_multi_pc_equiv(rounded_lv, CR_TO_FLOAT[norm_base], norm_base)
-            factor = 0.4 if CR_TO_FLOAT[norm_base] <= 4.0 else 0.2
-            eq = base_eq * factor
+            eq = base_eq * detail.scale_factor
+            warn_cr_lbl = norm_base
         else:
-            adj_key = float_to_nearest_cr_str(eff_cr or 0.0)
-            eq, over = _xge_multi_pc_equiv(rounded_lv, eff_cr or 0.0, adj_key)
+            adj_key = float_to_nearest_cr_str(detail.effective_cr or 0.0)
+            eq, over = _xge_multi_pc_equiv(rounded_lv, detail.effective_cr or 0.0, adj_key)
+            warn_cr_lbl = format_cr_value(detail.effective_cr or 0.0)
 
         if over:
-            over_table_names.append(f"{c.name} (CR {format_cr_value(eff_cr or 0.0)})")
+            over_table_names.append(f"{c.name} (CR {warn_cr_lbl})")
         total_pc_equiv += eq
         enemy_rows.append(
             CombatantContribution(
@@ -1386,10 +1624,12 @@ def _eval_dnd2014_xanathar(
                 heroic_level=c.heroic_level,
                 effective_value=eq,
                 effective_label=f"{eq:.2f} PCs",
-                xp=xp,
-                note=role_note,
+                xp=detail.xp,
+                note=detail.role_note,
             )
         )
+
+    total_xp = int(round(total_xp_exact))
 
     if over_table_names:
         warnings.append(
@@ -1460,19 +1700,30 @@ def _eval_dnd2024(
     high_b = sum(DND_2024_BUDGETS[lv][2] for lv in clamped)
 
     enemy_rows: list[CombatantContribution] = []
-    total_xp = 0
+    total_xp_exact = 0.0
+    effective_bodies = 0.0
+    non_fragile_count = 0
     high_cr_names: list[str] = []
+    high_cr_fragile_names: list[str] = []
     cr0_count = 0
 
     for c in roster.enemies:
-        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+        detail = compute_monster_rating_detail(
             c.cr, role=c.monster_role, heroic_level=c.heroic_level
         )
-        total_xp += xp
-        if normalize_cr(c.cr) == "0":
+        total_xp_exact += detail.xp_exact
+        effective_bodies += detail.body_weight
+        fragile = is_fragile_role(c.monster_role)
+        if not fragile:
+            non_fragile_count += 1
+        if normalize_cr(c.cr) == "0" and not fragile:
             cr0_count += 1
-        if cap_cr is not None and cap_cr > avg_level:
-            high_cr_names.append(f"{c.name} (CR {format_cr_value(cap_cr)})")
+        if detail.actual_cap_cr is not None and detail.actual_cap_cr > avg_level:
+            tag = f"{c.name} (CR {format_cr_value(detail.actual_cap_cr)})"
+            if fragile:
+                high_cr_fragile_names.append(tag)
+            else:
+                high_cr_names.append(tag)
         enemy_rows.append(
             CombatantContribution(
                 combatant_id=c.id,
@@ -1484,12 +1735,14 @@ def _eval_dnd2024(
                 raw_rating=f"CR {normalize_cr(c.cr)}",
                 role=c.monster_role,
                 heroic_level=c.heroic_level,
-                effective_value=float(xp),
-                effective_label=f"{xp:,} XP",
-                xp=xp,
-                note=role_note,
+                effective_value=detail.xp_exact,
+                effective_label=f"{detail.xp:,} XP",
+                xp=detail.xp,
+                note=detail.role_note,
             )
         )
+
+    total_xp = int(round(total_xp_exact))
 
     if not roster.enemies:
         label, sev = "No Enemies", "none"
@@ -1505,16 +1758,27 @@ def _eval_dnd2024(
         label, sev = "Trivial (< Low)", "trivial"
 
     warnings: list[str] = []
-    if len(roster.enemies) > 2 * party_size:
+    if non_fragile_count > 2 * party_size:
         extra = " (especially dangerous at levels 1–2)" if avg_level <= 2 else ""
         warnings.append(
-            f"More than 2 creatures per character ({len(roster.enemies)} vs {party_size} PCs){extra} — prefer fragile foes."
+            f"More than 2 creatures per character ({non_fragile_count} vs {party_size} PCs){extra} — prefer fragile foes."
+        )
+    elif effective_bodies > 2 * party_size + 1e-6:
+        eff_s = f"{effective_bodies:.1f}".rstrip("0").rstrip(".")
+        warnings.append(
+            f"Very large swarm ({len(roster.enemies)} bodies / {eff_s} eff. foes vs {party_size} PCs) — action economy may swing quickly."
         )
     if high_cr_names:
         warnings.append(
             f"Creature CR exceeds party level ({avg_level:.1f}): {', '.join(high_cr_names[:3])}"
             + ("…" if len(high_cr_names) > 3 else "")
             + " — could drop a PC in one action."
+        )
+    if high_cr_fragile_names:
+        warnings.append(
+            f"Horde/Minion base CR exceeds party level ({avg_level:.1f}): {', '.join(high_cr_fragile_names[:3])}"
+            + ("…" if len(high_cr_fragile_names) > 3 else "")
+            + " — fragile HP, but attacks may spike hard."
         )
     if cr0_count >= 4:
         warnings.append(f"{cr0_count} CR 0 creatures — SRD 5.2 recommends using swarms instead.")
@@ -1586,22 +1850,22 @@ def _eval_a5e(
 
     enemy_rows: list[CombatantContribution] = []
     encounter_cr = 0.0
-    total_xp = 0
+    total_xp_exact = 0.0
     max_cap_cr = 0.0
     over_cap_names: list[str] = []
     warnings: list[str] = []
 
     for c in roster.enemies:
-        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+        detail = compute_monster_rating_detail(
             c.cr,
             role=c.monster_role,
             heroic_level=c.heroic_level,
             a5e_tier1=is_tier1,
         )
-        ec = eff_cr or 0.0
-        cc = cap_cr or 0.0
+        ec = detail.effective_cr or 0.0
+        cc = detail.actual_cap_cr or 0.0
         encounter_cr += ec
-        total_xp += xp
+        total_xp_exact += detail.xp_exact
         if cc > max_cap_cr:
             max_cap_cr = cc
         if cc > max_monster_cr + 1e-6:
@@ -1625,10 +1889,12 @@ def _eval_a5e(
                 heroic_level=c.heroic_level,
                 effective_value=ec,
                 effective_label=f"CR {format_cr_value(ec)}",
-                xp=xp,
-                note=role_note,
+                xp=detail.xp,
+                note=detail.role_note,
             )
         )
+
+    total_xp = int(round(total_xp_exact))
 
     easy_t = total_party_level / 6.0
     med_t = total_party_level / 3.0
@@ -1742,18 +2008,22 @@ def _eval_forge_of_foes(
 
     enemy_rows: list[CombatantContribution] = []
     total_cr = 0.0
-    total_xp = 0
+    total_xp_exact = 0.0
     over_cap_names: list[str] = []
+    over_cap_fragile_names: list[str] = []
 
     for c in roster.enemies:
-        eff_cr, cap_cr, xp, role_note = compute_monster_effective_rating(
+        detail = compute_monster_rating_detail(
             c.cr, role=c.monster_role, heroic_level=c.heroic_level
         )
-        ec = eff_cr or 0.0
-        cc = cap_cr or 0.0
+        ec = detail.effective_cr or 0.0
+        cc = detail.actual_cap_cr or 0.0
         total_cr += ec
-        total_xp += xp
-        if cc >= single_cap - 1e-6 and cc > 0:
+        total_xp_exact += detail.xp_exact
+        if is_fragile_role(c.monster_role):
+            if cc > single_cap + 1e-6:
+                over_cap_fragile_names.append(f"{c.name} (CR {format_cr_value(cc)})")
+        elif cc >= single_cap - 1e-6 and cc > 0:
             over_cap_names.append(f"{c.name} (CR {format_cr_value(cc)})")
         enemy_rows.append(
             CombatantContribution(
@@ -1768,11 +2038,12 @@ def _eval_forge_of_foes(
                 heroic_level=c.heroic_level,
                 effective_value=ec,
                 effective_label=f"CR {format_cr_value(ec)}",
-                xp=xp,
-                note=role_note,
+                xp=detail.xp,
+                note=detail.role_note,
             )
         )
 
+    total_xp = int(round(total_xp_exact))
     ratio = (total_cr / benchmark) if benchmark > 0 else 0.0
     warnings: list[str] = []
     if over_cap_names:
@@ -1781,6 +2052,13 @@ def _eval_forge_of_foes(
             + ", ".join(over_cap_names[:3])
             + ("…" if len(over_cap_names) > 3 else "")
             + " — potentially deadly on its own."
+        )
+    if over_cap_fragile_names:
+        warnings.append(
+            f"High Base CR Horde/Minion (CR > {format_cr_value(single_cap)}): "
+            + ", ".join(over_cap_fragile_names[:3])
+            + ("…" if len(over_cap_fragile_names) > 3 else "")
+            + " — fragile HP, but attacks may spike hard."
         )
 
     if not roster.enemies:
