@@ -17,6 +17,7 @@ from app.services.backup_service import _prepare_global_row
 from app.services.combat_parser import parse_combat_stats
 from app.services.global_items_service import (
     list_combat_maneuvers,
+    list_items,
     list_source_books,
     list_spells,
     list_weapons,
@@ -803,6 +804,42 @@ async def test_a5e_step3_official_monsters_and_heroic_companions(db_session, tes
     assert badger.ally_type in {"Companion", "Pet"}
     assert "### Heroic Advancement" in badger.body_md
     assert (badger.extra_meta or {}).get("monster_role") == "heroic"
+
+
+async def test_a5e_step4_weapons_vehicles_gear_and_magic_items(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
+
+    weapons = await list_weapons(db_session, SheetStyle.A5E)
+    w_names = {w.name for w in weapons}
+    assert len(weapons) == 75
+    assert {"Lariat", "Pistol", "Carbine", "Musket", "Rifled Musket", "Arcane Fusil, Fire"} <= w_names
+
+    items = await list_items(db_session, SheetStyle.A5E)
+    by_ref: dict[str, list] = {}
+    for it in items:
+        by_ref.setdefault(it.reference, []).append(it)
+    assert len(by_ref.get("A5e T&T", [])) == 780
+    assert len(by_ref.get("A5e SotT", [])) == 75
+    assert len(by_ref.get("A5e ZEITGEIST", [])) >= 40
+    assert len(by_ref.get("A5e Pets & Sidekicks", [])) >= 55
+    assert len(by_ref.get("A5e DDG", [])) >= 35
+    assert len(by_ref.get("A5e Planestrider", [])) >= 17
+
+    # Verify vehicles expose stat_block_md for Allies & Stat Blocks seeding
+    from app.services.stat_block_library import extract_item_stat_block
+    vehicles = [it for it in items if it.type == "Vehicle"]
+    assert len(vehicles) >= 23  # 14 AG + 8 Planestrider + 1 Pets Sleigh
+    webjammer = next(v for v in vehicles if v.name == "Webjammer")
+    sb = extract_item_stat_block(webjammer)
+    assert sb["ally_type"] == "Vehicle"
+    assert "**Armor Class** 16" in sb["stat_block_md"]
+    assert "**Hit Points** 500" in sb["stat_block_md"]
+
+    # Verify Legendary Tome in Secrets of the Tome
+    eridna_tome = next(it for it in by_ref["A5e SotT"] if it.name == "Eridna’s Unending Tome")
+    assert eridna_tome.type == "Magic Item — Tome"
+    assert eridna_tome.is_attunable is True
+
 
 
 
