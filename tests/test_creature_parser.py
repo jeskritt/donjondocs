@@ -128,3 +128,32 @@ def test_returns_only_found_fields():
     body = "## Mystery\n*Some flavourful description*\n*Challenge* 5"
     out = parse_stat_block(body)
     assert out == {"name": "Mystery", "challenge_rating": "5"}
+
+
+def test_role_detection_and_ambiguous_minion_hint():
+    from app.services.creature_parser import detect_ambiguous_minion_hint
+
+    # Unambiguous Flee, Mortals! `CR 1/4 Minion` -> minion_mcdm, not ambiguous.
+    fm_md = "> ## Goblin Lackey\n> *Small Humanoid*\n> **CR** 1/4 Minion (10 XP)\n"
+    parsed_fm = parse_stat_block(fm_md)
+    assert parsed_fm["challenge_rating"] == "1/4"
+    assert parsed_fm["monster_role"] == "minion_mcdm"
+    assert detect_ambiguous_minion_hint(fm_md) is False
+
+    # Unambiguous DonjonDocs 1-HP / UM5 / UM5 Drone scaling notes.
+    one_hp_md = "> ## Guard (Minion)\n> ***Minion (1-HP Mode).*** AC 16, HP 1"
+    assert parse_stat_block(one_hp_md)["monster_role"] == "minion_1hp"
+    assert detect_ambiguous_minion_hint(one_hp_md) is False
+
+    drone_md = "> ## Drone Trooper (Minion)\n> ***Minion Mode Active (UM5 Drone).*** AC 14, HP 5"
+    assert parse_stat_block(drone_md)["monster_role"] == "minion_um5_drone"
+    assert detect_ambiguous_minion_hint(drone_md) is False
+
+    # Ambiguous generic minion text (e.g. heading/trait mentions Minion without a specific system tag) -> prompts user!
+    generic_md = "> ## Skeleton Minion\n> *Medium Undead*\n> **HP** 1\n> **Challenge** 1/4\n> ***Minion.*** Dies on any hit."
+    assert "monster_role" not in parse_stat_block(generic_md)
+    assert detect_ambiguous_minion_hint(generic_md) is True
+
+    # Plain non-minion block mentioning "minions" only in lore does NOT false-trigger.
+    lore_md = "> ## Necromancer\n> *Medium Humanoid*\n> **Challenge** 5\n> Commands undead minions in battle."
+    assert detect_ambiguous_minion_hint(lore_md) is False

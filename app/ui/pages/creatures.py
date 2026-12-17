@@ -26,13 +26,14 @@ from app.user_roles import UserRole
 from app.schemas.char_sheet_global import CREATURE_SIZES, CREATURE_TYPES
 from app.schemas.creature import CreatureCreate, CreatureUpdate
 from app.services._errors import CreatureServiceError
+from app.services.combat_difficulty import MONSTER_ROLE_OPTIONS, monster_role_badge_label
 from app.services.creature_io import (
     EXPORT_VERSION,
     MAX_IMPORT_BYTES,
     export_filename_for,
     migrate_creature_data,
 )
-from app.services.creature_parser import parse_stat_block
+from app.services.creature_parser import detect_ambiguous_minion_hint, parse_stat_block
 from app.services.creature_service import (
     copy_creature,
     create_creature,
@@ -107,6 +108,7 @@ async def creatures_page():
             "creature_type": row.creature_type,
             "size": row.size,
             "challenge_rating": row.challenge_rating,
+            "monster_role": row.monster_role or "standard",
             "habitat": row.habitat,
             "is_public": row.is_public,
             "columns": row.columns,
@@ -162,18 +164,26 @@ async def creatures_page():
 
             name_in = ui.input("Name*", value=(src.get("name") or "")).props("dense").classes("w-full")
 
-            with ui.row().classes("w-full gap-2"):
+            with ui.row().classes("w-full gap-2 flex-wrap"):
                 size_in = ui.select(
                     options=list(CREATURE_SIZES),
                     value=(src.get("size") if src.get("size") in CREATURE_SIZES else None),
                     label="Size",
                     with_input=True,
-                ).props("dense").classes("flex-1")
+                ).props("dense").classes("flex-1 min-w-[140px]")
                 cr_in = ui.input(
                     "Challenge Rating",
                     value=(src.get("challenge_rating") or ""),
                     placeholder="0, 1/8, 1/4, 1/2, 1, 2, …",
-                ).props("dense").classes("flex-1")
+                ).props("dense").classes("flex-1 min-w-[140px]")
+                init_role = src.get("monster_role") if src.get("monster_role") in MONSTER_ROLE_OPTIONS else "standard"
+                role_in = ui.select(
+                    options=dict(MONSTER_ROLE_OPTIONS),
+                    value=init_role,
+                    label="Monster Role",
+                ).props("dense options-dense").classes("flex-1 min-w-[180px]").tooltip(
+                    "Explicit combat difficulty role (automatically carried into the Combat Tracker)"
+                )
 
             type_in = ui.select(
                 options=list(CREATURE_TYPES),
@@ -227,6 +237,8 @@ async def creatures_page():
                     raw_t = payload.get("creature_type") or ""
                     type_in.set_value([t.strip() for t in raw_t.split(",") if t.strip()])
                     cr_in.set_value(payload.get("challenge_rating") or "")
+                    seeded_role = payload.get("monster_role") or "standard"
+                    role_in.set_value(seeded_role if seeded_role in MONSTER_ROLE_OPTIONS else "standard")
                     notify_success(f"Seeded {payload.get('name')!r} from System Library")
 
                 with ui.row().classes("w-full items-center justify-between gap-2 -mt-1 flex-wrap"):
@@ -253,12 +265,50 @@ async def creatures_page():
                         color=None,
                     ).props("flat dense").classes("text-amber-300")
 
+            def _prompt_minion_role_picker():
+                """Prompt the user to choose which minion/horde rule applies when generic minion text is detected."""
+                with ui.context.client.content:
+                    pick_dlg = ui.dialog()
+                    pick_dlg.on("hide", lambda: pick_dlg.delete() if not pick_dlg.is_deleted else None)
+                with pick_dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
+                    ui.label("Minion Detected in Stat Block").classes("text-base font-bold text-amber-300")
+                    ui.label(
+                        "This stat block mentions minion rules, but could match more than one minion system. "
+                        "Choose the Monster Role to use in Combat Difficulty calculators:"
+                    ).classes("text-xs text-slate-300 mt-1 mb-2")
+
+                    def _pick(role_key: str):
+                        role_in.set_value(role_key)
+                        lbl = MONSTER_ROLE_OPTIONS.get(role_key, role_key)  # type: ignore[arg-type]
+                        notify_success(f"Monster Role set to {lbl}")
+                        pick_dlg.close()
+
+                    with ui.column().classes("w-full gap-1.5"):
+                        for rk, desc in (
+                            ("minion_mcdm", "MCDM Minion (Flee, Mortals! — 5/8/10:1)"),
+                            ("minion_1hp", "1-HP Minion (Classic 4e/5e — 4:1)"),
+                            ("minion_um5", "UM5 Minion (Ultramodern5 — 3:1)"),
+                            ("minion_um5_drone", "UM5 Drone Minion (More Than Expected — 4:1)"),
+                            ("horde", "A5e Horde Monster (MoMe II — 40%/20%)"),
+                            ("standard", "Keep as Standard Monster"),
+                        ):
+                            ui.button(
+                                desc,
+                                on_click=lambda key=rk: _pick(key),
+                                color="indigo-9" if rk != "standard" else None,
+                            ).props(
+                                ("unelevated dense no-caps" if rk != "standard" else "flat dense no-caps")
+                            ).classes("w-full justify-start text-xs" + (" text-slate-400" if rk == "standard" else ""))
+                pick_dlg.open()
+
             async def _apply_parser():
                 """Run the parser against the current textarea content and
                 populate matched metadata fields. Does NOT save — user must
                 still click Save to persist."""
-                parsed = parse_stat_block(body_in.value or "")
-                if not parsed:
+                raw_body = body_in.value or ""
+                parsed = parse_stat_block(raw_body)
+                ambiguous_minion = detect_ambiguous_minion_hint(raw_body)
+                if not parsed and not ambiguous_minion:
                     notify_error("Couldn't extract any stat-block fields.")
                     return
                 applied = []
@@ -271,7 +321,13 @@ async def creatures_page():
                     type_in.set_value(types_list); applied.append("type")
                 if "challenge_rating" in parsed:
                     cr_in.set_value(parsed["challenge_rating"]); applied.append("CR")
-                notify_success(f"Updated from stat block: {', '.join(applied)}")
+                if "monster_role" in parsed and parsed["monster_role"] in MONSTER_ROLE_OPTIONS:
+                    role_in.set_value(parsed["monster_role"])
+                    applied.append(f"role ({monster_role_badge_label(parsed['monster_role']) or parsed['monster_role']})")
+                if applied:
+                    notify_success(f"Updated from stat block: {', '.join(applied)}")
+                if ambiguous_minion:
+                    _prompt_minion_role_picker()
 
             async def _save_click():
                 name = (name_in.value or "").strip()
@@ -280,6 +336,7 @@ async def creatures_page():
                     return
                 # Multi-select returns a list — join into the canonical CSV.
                 types_value = ", ".join(type_in.value or []) if type_in.value else ""
+                selected_role = role_in.value if role_in.value in MONSTER_ROLE_OPTIONS else "standard"
                 async with service_session() as session:
                     try:
                         if is_new:
@@ -289,6 +346,7 @@ async def creatures_page():
                                 creature_type=types_value,
                                 size=size_in.value or "",
                                 challenge_rating=(cr_in.value or "").strip(),
+                                monster_role=selected_role,  # type: ignore[arg-type]
                                 habitat=(habitat_in.value or "Any").strip() or "Any",
                                 is_public=bool(public_in.value),
                                 columns=int(columns_in.value or 1),
@@ -301,6 +359,7 @@ async def creatures_page():
                                 creature_type=types_value,
                                 size=size_in.value or "",
                                 challenge_rating=(cr_in.value or "").strip(),
+                                monster_role=selected_role,  # type: ignore[arg-type]
                                 habitat=(habitat_in.value or "Any").strip() or "Any",
                                 is_public=bool(public_in.value),
                                 columns=int(columns_in.value or 1),
@@ -384,6 +443,7 @@ async def creatures_page():
                 "creature_type": row.creature_type,
                 "size": row.size,
                 "challenge_rating": row.challenge_rating,
+                "monster_role": row.monster_role or "standard",
                 "habitat": row.habitat,
                 "is_public": False,
                 "columns": row.columns,
@@ -559,6 +619,9 @@ async def creatures_page():
                         ui.badge(creature["creature_type"], color="indigo")
                     if creature["challenge_rating"]:
                         ui.badge(f"CR {creature['challenge_rating']}", color="amber").props("text-color=black")
+                    role_lbl = monster_role_badge_label(creature.get("monster_role"))
+                    if role_lbl:
+                        ui.badge(role_lbl, color="amber-9").props("outline")
                     # Owned-by chip — quietly indicates non-self ownership.
                     ui.label(f"Owned by: {owner_label}").classes("text-xs text-gray-500 ml-2")
                     # Public/private indicator (only on owned rows to keep the
@@ -666,6 +729,9 @@ async def creature_detail_page(creature_id: str):
                     ui.badge(c["creature_type"], color="indigo")
                 if c["challenge_rating"]:
                     ui.badge(f"CR {c['challenge_rating']}", color="amber").props("text-color=black")
+                c_role_lbl = monster_role_badge_label(c.get("monster_role"))
+                if c_role_lbl:
+                    ui.badge(c_role_lbl, color="amber-9").props("outline")
                 if c["habitat"]:
                     ui.badge(c["habitat"], color="teal-9").props("outline")
                 ui.label(f"Owned by: {view_state['owner_label']}").classes("text-xs text-gray-500 ml-1")
@@ -714,6 +780,7 @@ async def creature_detail_page(creature_id: str):
             "creature_type": row.creature_type,
             "size": row.size,
             "challenge_rating": row.challenge_rating,
+            "monster_role": row.monster_role or "standard",
             "habitat": row.habitat,
             "is_public": row.is_public,
             "columns": row.columns,

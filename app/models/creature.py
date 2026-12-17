@@ -56,6 +56,11 @@ class Creature(TimestampMixin, Base):
     size: Mapped[str] = mapped_column(String(20), nullable=False, default="")
     # String, not int — admits "1/8", "1/4", "1/2", "0".."30".
     challenge_rating: Mapped[str] = mapped_column(String(10), nullable=False, default="")
+    # Explicit 5e/A5e combat difficulty role ("standard", "minion_1hp", "minion_um5",
+    # "minion_um5_drone", "minion_mcdm", "horde", "elite", "heroic").
+    monster_role: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="standard", server_default="standard"
+    )
     habitat: Mapped[str] = mapped_column(String(200), nullable=False, default="Any")
     # When True, every authenticated user can read; only owner/admin can edit.
     is_public: Mapped[bool] = mapped_column(

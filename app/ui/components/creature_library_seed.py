@@ -118,12 +118,13 @@ def build_seeded_creature_payload(
     final_md = preset.body_md or ""
     final_name = preset.name
     final_cr = preset.challenge_rating or ""
+    meta = preset.extra_meta or {}
+    final_role = str(meta.get("monster_role") or "standard").strip().lower() or "standard"
 
     is_5e_moddable = style in FIVE_E_CATALOG_STYLES
     chosen_tpls = list(selected_templates or [])
     if is_5e_moddable and (scaling_mode != "normal" or chosen_tpls):
         parsed_combat = parse_combat_stats(final_md, style)
-        meta = preset.extra_meta or {}
         base_ac = int(parsed_combat.get("ac") or 10)
         base_hp = int(parsed_combat.get("hp_max") or 10)
         base_cr = str(parsed_combat.get("cr") or preset.challenge_rating or "")
@@ -136,7 +137,7 @@ def build_seeded_creature_payload(
             base_immunities=str(parsed_combat.get("immunities") or ""),
             base_vulnerabilities=str(parsed_combat.get("vulnerabilities") or ""),
             base_condition_immunities=str(parsed_combat.get("condition_immunities") or ""),
-            base_monster_role=str(meta.get("monster_role") or "standard"),
+            base_monster_role=final_role,
             base_body_md=final_md,
             scaling_mode=scaling_mode,
             minion_ac=meta.get("minion_ac"),
@@ -145,6 +146,7 @@ def build_seeded_creature_payload(
         )
         final_name = str(applied.get("name") or preset.name)
         final_cr = str(applied.get("cr") or final_cr)
+        final_role = str(applied.get("monster_role") or final_role)
         final_md = str(applied.get("body_md") or final_md)
         if final_name != preset.name:
             final_md = _HEADING_RE.sub(lambda m: f"{m.group(1)}{final_name}", final_md, count=1)
@@ -167,6 +169,7 @@ def build_seeded_creature_payload(
     creature_type = parsed_meta.get("creature_type", "")
     cr = final_cr or parsed_meta.get("challenge_rating", "")
     name = final_name or parsed_meta.get("name") or preset.name
+    monster_role = final_role if final_role != "standard" else parsed_meta.get("monster_role", "standard")
 
     return {
         "name": name,
@@ -174,6 +177,7 @@ def build_seeded_creature_payload(
         "size": size,
         "creature_type": creature_type,
         "challenge_rating": cr,
+        "monster_role": monster_role,
         "source_label": preset.source_book or short_label_for_style(style),
     }
 

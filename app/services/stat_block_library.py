@@ -344,17 +344,30 @@ async def list_ally_presets(
         if style == SheetStyle.SHADOWDARK and inferred_ally_type == "Vehicle":
             continue
         tag = cr.creature_type or inferred_ally_type
+        c_role = (getattr(cr, "monster_role", None) or "standard").strip().lower()
+        role_meta = {"monster_role": c_role} if c_role and c_role != "standard" else None
+        role_labels = {
+            "elite": "Elite",
+            "horde": "Horde",
+            "heroic": "Heroic",
+            "minion_1hp": "1-HP Minion",
+            "minion_um5": "UM5 Minion",
+            "minion_um5_drone": "UM5 Drone",
+            "minion_mcdm": "MCDM Minion",
+        }
+        role_sfx = f" · {role_labels[c_role]}" if c_role in role_labels else ""
         key = f"catalog:creature:{cr.id}"
         presets.append(
             StatBlockPreset(
                 key=key,
-                label=f"[Creature Catalog · {tag}] {cr.name}",
+                label=f"[Creature Catalog · {tag}{role_sfx}] {cr.name}",
                 name=cr.name,
                 ally_type=inferred_ally_type,
                 body_md=cr.body_md or "",
                 source_group="Creature Catalog",
                 creature_id=cr.id,
                 challenge_rating=(cr.challenge_rating or "").strip(),
+                extra_meta=role_meta,
                 source_system="Creature Catalog",
                 source_book="Creature Catalog",
             )

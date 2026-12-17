@@ -13,6 +13,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.combat import MonsterRole
+
 
 class CreatureBase(BaseModel):
     """Fields common to create + read.
@@ -28,6 +30,7 @@ class CreatureBase(BaseModel):
     creature_type: str = Field(default="", max_length=120)
     size: str = Field(default="", max_length=20)
     challenge_rating: str = Field(default="", max_length=10)
+    monster_role: MonsterRole = "standard"
     habitat: str = Field(default="Any", max_length=200)
     is_public: bool = False
     columns: int = Field(default=1, ge=1, le=2)
@@ -45,6 +48,7 @@ class CreatureUpdate(BaseModel):
     creature_type: str | None = Field(default=None, max_length=120)
     size: str | None = Field(default=None, max_length=20)
     challenge_rating: str | None = Field(default=None, max_length=10)
+    monster_role: MonsterRole | None = None
     habitat: str | None = Field(default=None, max_length=200)
     is_public: bool | None = None
     columns: int | None = Field(default=None, ge=1, le=2)

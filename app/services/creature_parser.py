@@ -39,6 +39,15 @@ _HEADING = re.compile(r"^(#{1,4})\s+(.+?)\s*$")
 _CHALLENGE = re.compile(r"\*{1,3}\s*(?:Challenge|CR)\s*\*{1,3}\s*([^\s(*]+)", re.IGNORECASE)
 _PAREN_CR = re.compile(r"\(\s*(?:BASE\s+)?CR\s+([0-9]+(?:/[0-9]+)?)\s*\)", re.IGNORECASE)
 _SHADOWDARK_LV = re.compile(r"(?:\*{1,3}\s*)?\bLV\b(?:\s*\*{1,3})?\s*[:.]?\s*(\d{1,2})\b", re.IGNORECASE)
+_CR_MINION = re.compile(
+    r"(?:\*{1,3}\s*)?\b(?:CHALLENGE\s+RATING|CHALLENGE|CR)\b(?:\s*\*{1,3})?\s*[:.]?\s*[0-9]+(?:/[0-9]+)?\s+MINION\b",
+    re.IGNORECASE,
+)
+_HEADER_ROLE = re.compile(r"\b(elite|horde|heroic)\b", re.IGNORECASE)
+_MINION_TRAIT_OR_TAG = re.compile(
+    r"(?:\*{1,3}\s*Minion\.?\s*\*{1,3}|\bwith\s+minion\b|\(\s*minion\s*\))",
+    re.IGNORECASE,
+)
 
 # Splits a size/type italic line into its non-comma tokens. We also split on
 # `/` so compound creature types like `aberration/undead` resolve to two
@@ -88,6 +97,9 @@ def parse_stat_block(body_md: str) -> dict[str, str]:
                 # non-blank non-divider line so we don't grab `*Armor Class*`.
                 break
             _extract_size_and_type(m.group(1), out)
+            m_role = _HEADER_ROLE.search(m.group(1))
+            if m_role:
+                out["monster_role"] = m_role.group(1).lower()
             break
 
     # Challenge / Shadowdark LV can appear anywhere; first match wins.
@@ -102,6 +114,18 @@ def parse_stat_block(body_md: str) -> dict[str, str]:
             lv_match = _SHADOWDARK_LV.search(body_md)
             if lv_match:
                 out["challenge_rating"] = f"LV {lv_match.group(1)}"
+
+    # Explicit minion/scaling markers (Flee, Mortals! `CR X Minion`, or DonjonDocs scaling tags).
+    if "monster_role" not in out:
+        low_body = body_md.lower()
+        if "minion (1-hp mode)" in low_body:
+            out["monster_role"] = "minion_1hp"
+        elif "minion mode active (um5 drone)" in low_body:
+            out["monster_role"] = "minion_um5_drone"
+        elif "minion mode active" in low_body:
+            out["monster_role"] = "minion_um5"
+        elif "mcdm minion" in low_body or _CR_MINION.search(body_md):
+            out["monster_role"] = "minion_mcdm"
 
     return out
 
@@ -137,3 +161,24 @@ def _extract_size_and_type(italic_text: str, out: dict[str, str]) -> None:
         out["size"] = found_size
     if found_types:
         out["creature_type"] = ", ".join(found_types)
+
+
+def detect_ambiguous_minion_hint(body_md: str) -> bool:
+    """Return True if `body_md` mentions minion mechanics/tags without matching one specific minion role.
+
+    Used by the Creature Catalog "Update from stat block" button to prompt the GM to choose
+    which minion rule (`1-HP 4:1`, `UM5 3:1`, `UM5 Drone 4:1`, `MCDM 5/8/10:1`, `A5e Horde`,
+    or `Standard`) applies instead of silently guessing.
+    """
+    if not body_md or "minion" not in body_md.lower():
+        return False
+    parsed = parse_stat_block(body_md)
+    if "monster_role" in parsed:
+        return False
+    if "minion" in (parsed.get("name") or "").lower():
+        return True
+    lines = [_strip_quote(line) for line in body_md.splitlines()]
+    for ln in lines[:8]:
+        if _ITALIC_LINE.match(ln.strip()) and "minion" in ln.lower():
+            return True
+    return bool(_MINION_TRAIT_OR_TAG.search(body_md))
