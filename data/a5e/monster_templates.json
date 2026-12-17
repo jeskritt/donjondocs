@@ -327,6 +327,121 @@
           "body_md": "Any zombie can be made into a drowner.\n\n**Speed.** Gains a swim speed equal to its Speed.\n\n**Action — Siren's Dirge.** Emits a terrible wail audible only underwater. One creature within 10 feet that can hear it must succeed on a Constitution saving throw (DC = 8 + PB + CON mod) or lose its breath and immediately begin suffocating if it needs to breathe air."
         }
       }
+    },
+    {
+      "name": "Shadow Creature (A5e)",
+      "reference": "A5e Planestrider (Templates)",
+      "description": "A5e Planestrider Template: Converts any non-undead creature into an Undead shadow echo (+1 CR, darkvision 120 ft., Stealth, radiant vulnerability, necrotic/poison/fatigue immunity, Amorphous, Shadow Sneak, Sunlight Weakness).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any non-undead creature can be mimicked by animated shadows. A shadow creature retains all its statistics except as noted below.\n\n**Type.** Undead. Does not require air, sustenance, or sleep.\n\n**Challenge Rating.** Increases by 1 (recalculate proficiency bonus if necessary).\n\n**Skills.** Gains proficiency in Stealth.\n\n**Vulnerability.** Vulnerable to radiant damage.\n\n**Immunities.** Immune to necrotic and poison damage, and to the fatigued and poisoned conditions.\n\n**Senses.** Gains darkvision 120 feet.\n\n**Amorphous.** Can pass through an opening as narrow as 1 inch wide without squeezing.\n\n**Shadow Sneak.** Can take the Hide action even while obscured only by dim light or darkness.\n\n**Sunlight Weakness.** While in sunlight, has disadvantage on attack rolls, ability checks, and saving throws.",
+        "template_meta": {
+          "category": "A5e Template",
+          "ac_delta": 0,
+          "cr_delta": 1,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "vulnerabilities": "radiant",
+          "resistances": "",
+          "immunities": "necrotic, poison",
+          "condition_immunities": "fatigued, poisoned",
+          "prefix_name": "Shadow",
+          "body_md": "Any non-undead creature can be mimicked by animated shadows. A shadow creature retains all its statistics except as noted below.\n\n**Type.** Undead. Does not require air, sustenance, or sleep.\n\n**Challenge Rating.** Increases by 1 (recalculate proficiency bonus if necessary).\n\n**Skills.** Gains proficiency in Stealth.\n\n**Vulnerability.** Vulnerable to radiant damage.\n\n**Immunities.** Immune to necrotic and poison damage, and to the fatigued and poisoned conditions.\n\n**Senses.** Gains darkvision 120 feet.\n\n**Amorphous.** Can pass through an opening as narrow as 1 inch wide without squeezing.\n\n**Shadow Sneak.** Can take the Hide action even while obscured only by dim light or darkness.\n\n**Sunlight Weakness.** While in sunlight, has disadvantage on attack rolls, ability checks, and saving throws."
+        }
+      }
+    },
+    {
+      "name": "Fiendish (A5e)",
+      "reference": "A5e Planestrider (Templates)",
+      "description": "A5e Planestrider Template: Converts any non-fiend into a Fiend (+1 CR, cold & nonmagical weapon resistance, fire/poison/poisoned immunity, darkvision 60/120 ft., Infernal, Evil aura, Magic Resistance).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any non-fiend creature can have the fiendish template. It retains all its statistics except as noted below.\n\n**Type.** Fiend.\n\n**Challenge Rating.** Increases by 1 (recalculate proficiency bonus if necessary).\n\n**Resistances.** Resistant to cold damage and damage from nonmagical weapons.\n\n**Immunities.** Immune to fire and poison damage, and to the poisoned condition.\n\n**Senses.** Gains darkvision 60 feet (or increases existing darkvision to 120 feet).\n\n**Languages.** If capable of language, understands, speaks, reads, writes, and signs Infernal.\n\n**Evil.** Radiates an Evil aura.\n\n**Magic Resistance.** Advantage on saving throws against spells and magical effects.",
+        "template_meta": {
+          "category": "A5e Template",
+          "ac_delta": 0,
+          "cr_delta": 1,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "vulnerabilities": "",
+          "resistances": "cold; damage from nonmagical weapons",
+          "immunities": "fire, poison",
+          "condition_immunities": "poisoned",
+          "prefix_name": "Fiendish",
+          "body_md": "Any non-fiend creature can have the fiendish template. It retains all its statistics except as noted below.\n\n**Type.** Fiend.\n\n**Challenge Rating.** Increases by 1 (recalculate proficiency bonus if necessary).\n\n**Resistances.** Resistant to cold damage and damage from nonmagical weapons.\n\n**Immunities.** Immune to fire and poison damage, and to the poisoned condition.\n\n**Senses.** Gains darkvision 60 feet (or increases existing darkvision to 120 feet).\n\n**Languages.** If capable of language, understands, speaks, reads, writes, and signs Infernal.\n\n**Evil.** Radiates an Evil aura.\n\n**Magic Resistance.** Advantage on saving throws against spells and magical effects."
+        }
+      }
+    },
+    {
+      "name": "Celestial (A5e)",
+      "reference": "A5e Planestrider (Templates)",
+      "description": "A5e Planestrider Template: Converts any non-celestial into a Celestial (+2 CR, +20 ft. Speed, nonmagical weapon resistance, poison/radiant/poisoned immunity, Angelic Weapons +3d6 radiant, Good aura, Magic Resistance).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any non-celestial creature can have the celestial template. It retains all its statistics except as noted below.\n\n**Type.** Celestial.\n\n**Challenge Rating.** Increases by 2 (recalculate proficiency bonus if necessary).\n\n**Speed.** Speed increases by 20 feet.\n\n**Resistances.** Resistant to damage from nonmagical weapons.\n\n**Immunities.** Immune to poison and radiant damage, and to the poisoned condition.\n\n**Senses.** Gains darkvision 60 feet (or increases existing darkvision to 120 feet).\n\n**Languages.** If capable of language, understands, speaks, reads, writes, and signs Celestial.\n\n**Angelic Weapons.** Weapon attacks are magical and deal an extra 10 (3d6) radiant damage on a hit.\n\n**Good.** Radiates a Good aura.\n\n**Magic Resistance.** Advantage on saving throws against spells and other magical effects.",
+        "template_meta": {
+          "category": "A5e Template",
+          "ac_delta": 0,
+          "cr_delta": 2,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "vulnerabilities": "",
+          "resistances": "damage from nonmagical weapons",
+          "immunities": "poison, radiant",
+          "condition_immunities": "poisoned",
+          "prefix_name": "Celestial",
+          "body_md": "Any non-celestial creature can have the celestial template. It retains all its statistics except as noted below.\n\n**Type.** Celestial.\n\n**Challenge Rating.** Increases by 2 (recalculate proficiency bonus if necessary).\n\n**Speed.** Speed increases by 20 feet.\n\n**Resistances.** Resistant to damage from nonmagical weapons.\n\n**Immunities.** Immune to poison and radiant damage, and to the poisoned condition.\n\n**Senses.** Gains darkvision 60 feet (or increases existing darkvision to 120 feet).\n\n**Languages.** If capable of language, understands, speaks, reads, writes, and signs Celestial.\n\n**Angelic Weapons.** Weapon attacks are magical and deal an extra 10 (3d6) radiant damage on a hit.\n\n**Good.** Radiates a Good aura.\n\n**Magic Resistance.** Advantage on saving throws against spells and other magical effects."
+        }
+      }
+    },
+    {
+      "name": "Fogborn",
+      "reference": "A5e To Save A Kingdom (Templates)",
+      "description": "A5e To Save A Kingdom Template: Grants any undead Fogwalk (ignores difficult/damaging terrain, leaves lightly obscured fog) and Water Walker (swim speed equal to Speed and walks on water).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any undead can become a fogborn. It retains all its statistics and gains the following traits.\n\n**Fogwalk.** Ignores difficult terrain and damaging effects from terrain as long as its movement takes it in a direct horizontal path and ends in an unoccupied space able to support it. When it enters or leaves a square, that area becomes lightly obscured by fog until the start of the fogborn's next turn.\n\n**Water Walker.** Gains a swim speed equal to its Speed, and can move across water as if it were solid ground.",
+        "template_meta": {
+          "category": "A5e Template",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "vulnerabilities": "",
+          "resistances": "",
+          "immunities": "",
+          "condition_immunities": "",
+          "prefix_name": "Fogborn",
+          "body_md": "Any undead can become a fogborn. It retains all its statistics and gains the following traits.\n\n**Fogwalk.** Ignores difficult terrain and damaging effects from terrain as long as its movement takes it in a direct horizontal path and ends in an unoccupied space able to support it. When it enters or leaves a square, that area becomes lightly obscured by fog until the start of the fogborn's next turn.\n\n**Water Walker.** Gains a swim speed equal to its Speed, and can move across water as if it were solid ground."
+        }
+      }
+    },
+    {
+      "name": "Fiendbloom",
+      "reference": "A5e To Save A Kingdom (Templates)",
+      "description": "A5e To Save A Kingdom Template: Symbiotic fiendish flora template (Doubletyped Fiend/Plant, fire resistance, Dreaded Winter cold slow, and Hellspore Seeding 30-ft. death burst).",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Trait",
+        "stat_block_md": "Any creature can form a parasitic relationship with fiendbloom and gain the fiendbloom template. It retains all its statistics except as noted below.\n\n**Doubletyped.** For the purposes of features, spells, and traits, its type becomes both fiend and plant.\n\n**Dreaded Winter.** Loses any resistance or immunity to cold damage. When it takes cold damage equal to or greater than its proficiency bonus, its Speed is reduced by 10 feet until the end of its next turn.\n\n**Fiendbloom Fireward.** Gains resistance to fire damage (and loses fire vulnerability if it had it).\n\n**Hellspore Seeding.** When the fiendbloom creature dies, it explodes with hellspores in a 30-foot radius. Each creature in the area makes a Constitution saving throw against the creature's maneuver DC or becomes infected with hellspore blight.",
+        "template_meta": {
+          "category": "A5e Template",
+          "ac_delta": 0,
+          "cr_delta": 0,
+          "hp_per_hd": 0,
+          "hp_mult": 1,
+          "vulnerabilities": "",
+          "resistances": "fire",
+          "immunities": "",
+          "condition_immunities": "",
+          "prefix_name": "Fiendbloom",
+          "body_md": "Any creature can form a parasitic relationship with fiendbloom and gain the fiendbloom template. It retains all its statistics except as noted below.\n\n**Doubletyped.** For the purposes of features, spells, and traits, its type becomes both fiend and plant.\n\n**Dreaded Winter.** Loses any resistance or immunity to cold damage. When it takes cold damage equal to or greater than its proficiency bonus, its Speed is reduced by 10 feet until the end of its next turn.\n\n**Fiendbloom Fireward.** Gains resistance to fire damage (and loses fire vulnerability if it had it).\n\n**Hellspore Seeding.** When the fiendbloom creature dies, it explodes with hellspores in a 30-foot radius. Each creature in the area makes a Constitution saving throw against the creature's maneuver DC or becomes infected with hellspore blight."
+        }
+      }
     }
   ]
 }

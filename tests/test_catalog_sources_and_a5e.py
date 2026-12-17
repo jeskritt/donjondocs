@@ -433,17 +433,19 @@ async def test_a5e_monster_templates_elite_and_horde_scaling(db_session, test_us
     await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
     owner = UserContext.from_user(test_user)
 
-    # 1. All 14 official A5e MM1 + MM2 templates ingested, with zero leakage into monster presets
+    # 1. All 19 official A5e templates (MM1 + MM2 + Planestrider + To Save A Kingdom) ingested, with zero leakage into monster presets
     a5e_presets = await list_ally_presets(db_session, SheetStyle.A5E, owner)
     assert all(p.ally_type != "Trait" for p in a5e_presets)
 
     a5e_tpls = await list_monster_templates(db_session, [SheetStyle.A5E], owner_id=test_user.id)
-    assert len(a5e_tpls) == 14
+    assert len(a5e_tpls) == 19
     by_name = {t["name"]: t for t in a5e_tpls}
     assert {
         "Dragon Lich", "Half-Dragon (A5e)", "Merfolk", "Sahuagin", "Skeleton", "Zombie", "Squad (5–10 Creatures)",
         "Carcine", "Polychromatic Dragon", "Runic Guardian", "Reborn God Avatar",
         "Infested (The Skar)", "Intelligent Arachnid", "Drowner (Zombie)",
+        "Shadow Creature (A5e)", "Fiendish (A5e)", "Celestial (A5e)",
+        "Fogborn", "Fiendbloom",
     } == set(by_name.keys())
 
     # Pick a standard A5e monster (Owlbear, CR 3)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 from app.builders import get_builder
@@ -16,6 +17,9 @@ from app.services.global_items_service import (
     extract_spell_schools,
     filter_spell_catalog_rows,
     format_spell_picker_label,
+    list_classes,
+    list_combat_maneuvers,
+    list_destinies,
     list_spells,
     normalize_spell_level,
 )
@@ -177,3 +181,51 @@ async def test_ingest_global_spell_rare_flag(db_session, tmp_path):
     by_name = {r.name: r for r in rows}
     assert by_name["Acid Rain"].rare is False
     assert by_name["Eridna's Selective Acid Rain"].rare is True
+
+
+async def test_a5e_step2_official_catalogs_ingest_and_filter(db_session):
+    a5e_dir = Path(__file__).resolve().parents[1] / "data" / "a5e"
+    for fn in (
+        "classes.json",
+        "destinies.json",
+        "combat_maneuvers.json",
+        "maneuvers_pets.json",
+        "spells.json",
+        "spells_rare_ag.json",
+        "spells_ddg.json",
+        "spells_planestrider.json",
+        "spells_sott.json",
+    ):
+        await ingest_json_file(db_session, str(a5e_dir / fn))
+    await db_session.commit()
+
+    classes = {c.name: c for c in await list_classes(db_session, SheetStyle.A5E)}
+    assert len(classes) == 16
+    assert classes["Pactweaver"].reference == "A5e SotT"
+    assert classes["Pactweaver"].hit_dice == "d8"
+    assert classes["Savant"].reference == "A5e ZEITGEIST"
+    assert classes["Savant"].primary_ability == "Intelligence"
+
+    destinies = {d.name: d for d in await list_destinies(db_session, SheetStyle.A5E)}
+    assert len(destinies) == 20
+    assert {
+        "Prophecy", "Slayer", "Darkness", "Death", "Fire", "Ice", "Light",
+        "Return to Glory", "Preservation", "Foundation",
+    } <= set(destinies.keys())
+
+    maneuvers = await list_combat_maneuvers(db_session, SheetStyle.A5E)
+    beast_unity = [m for m in maneuvers if m.tradition == "Beast Unity"]
+    assert len(beast_unity) == 14
+    assert any(m.name == "Shove" for m in maneuvers)
+
+    all_spells = await list_spells(db_session, SheetStyle.A5E)
+    std_spells = filter_spell_catalog_rows(all_spells, rarity="standard")
+    rare_spells = filter_spell_catalog_rows(all_spells, rarity="rare")
+    assert len(std_spells) >= 485
+    assert len(rare_spells) >= 600
+
+    pw_std = filter_spell_catalog_rows(all_spells, spell_class="Pactweaver", rarity="standard")
+    assert len(pw_std) >= 60
+    assert any(s.name == "Ancestral Ward" for s in pw_std)
+    assert any(s.name == "Unseen Servant" for s in pw_std)
+    assert any(s.name == "Magic Map" for s in pw_std)
