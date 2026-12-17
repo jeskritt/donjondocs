@@ -295,3 +295,147 @@ async def add_custom_class(
     await session.commit()
     await session.refresh(c)
     return c
+
+
+# ---------------------------------------------------------------------------
+# Pure spell-catalog filtering & picker formatting helpers
+# ---------------------------------------------------------------------------
+
+
+def normalize_spell_level(raw_level: object) -> str:
+    """Normalize a catalog spell's level value ('0'/'Cantrip' -> '0', '3' -> '3')."""
+    s = str(raw_level if raw_level is not None else "").strip()
+    if not s:
+        return ""
+    if s.lower().startswith("cantrip"):
+        return "0"
+    return s
+
+
+def spell_level_display_label(norm_level: str) -> str:
+    """Return a human-friendly label for a normalized spell level key."""
+    if norm_level == "0":
+        return "Cantrip"
+    if norm_level.isdigit():
+        return f"Level {norm_level}"
+    return norm_level
+
+
+def _parse_class_tokens(raw_classes: object) -> list[str]:
+    text = str(raw_classes or "").strip()
+    if not text:
+        return []
+    tokens: list[str] = []
+    for part in text.replace(";", ",").split(","):
+        tok = part.strip()
+        if tok:
+            tokens.append(tok.title())
+    return tokens
+
+
+def extract_spell_levels(rows: Sequence) -> dict[str, str]:
+    """Build `{key: label}` options for the Spell Picker's Level filter."""
+    found = {normalize_spell_level(getattr(r, "level", None)) for r in rows}
+    found.discard("")
+
+    def _sort_key(k: str) -> tuple[int, int, str]:
+        if k.isdigit():
+            return (0, int(k), k)
+        return (1, 0, k.lower())
+
+    opts: dict[str, str] = {"__all__": "All Levels"}
+    for lv in sorted(found, key=_sort_key):
+        opts[lv] = spell_level_display_label(lv)
+    return opts
+
+
+def extract_spell_classes(rows: Sequence) -> dict[str, str]:
+    """Build `{key: label}` options for the Spell Picker's Class filter."""
+    found: set[str] = set()
+    for r in rows:
+        for tok in _parse_class_tokens(getattr(r, "classes", None)):
+            found.add(tok)
+    opts: dict[str, str] = {"__all__": "All Classes"}
+    for cls in sorted(found):
+        opts[cls] = cls
+    return opts
+
+
+def extract_spell_schools(rows: Sequence) -> dict[str, str]:
+    """Build `{key: label}` options for the Spell Picker's School filter."""
+    found = {
+        (getattr(r, "school", None) or "").strip()
+        for r in rows
+        if (getattr(r, "school", None) or "").strip()
+    }
+    opts: dict[str, str] = {"__all__": "All Schools"}
+    for sch in sorted(found, key=str.lower):
+        opts[sch] = sch
+    return opts
+
+
+def filter_spell_catalog_rows(
+    rows: Sequence,
+    *,
+    book: str = "__all__",
+    level: str = "__all__",
+    spell_class: str = "__all__",
+    school: str = "__all__",
+    rarity: str = "standard",
+) -> list:
+    """Filter `GlobalSpell` catalog rows for the Add Spell picker.
+
+    `rarity`:
+      - `"standard"` (default): exclude rare spells (`rare=True`)
+      - `"all"`: include both standard and rare spells
+      - `"rare"`: include only rare spells (`rare=True`)
+    """
+    out: list = []
+    want_cls = (spell_class or "__all__").strip()
+    want_sch = (school or "__all__").strip().lower()
+    for r in rows:
+        is_rare = bool(getattr(r, "rare", False))
+        if rarity == "standard" and is_rare:
+            continue
+        if rarity == "rare" and not is_rare:
+            continue
+        if book != "__all__" and (getattr(r, "reference", None) or "").strip() != book:
+            continue
+        if level != "__all__" and normalize_spell_level(getattr(r, "level", None)) != level:
+            continue
+        if want_cls != "__all__":
+            row_classes = _parse_class_tokens(getattr(r, "classes", None))
+            if want_cls not in row_classes:
+                continue
+        if want_sch != "__all__" and (getattr(r, "school", None) or "").strip().lower() != want_sch:
+            continue
+        out.append(r)
+    return out
+
+
+def format_spell_picker_label(
+    row,
+    *,
+    show_ref: bool = False,
+    name_is_ambiguous: bool = False,
+    multi_sys: bool = False,
+    style_short_label: str = "",
+) -> str:
+    """Format one spell option label for the Add Spell library select."""
+    norm_lv = normalize_spell_level(getattr(row, "level", None))
+    lvl_tag = "Cantrip" if norm_lv == "0" else (f"Lvl {norm_lv}" if norm_lv.isdigit() else norm_lv)
+    school_tag = (getattr(row, "school", None) or "").strip()
+    ref_tag = (getattr(row, "reference", None) or "").strip()
+    parts: list[str] = []
+    if bool(getattr(row, "rare", False)):
+        parts.append("Rare")
+    if lvl_tag:
+        parts.append(lvl_tag)
+    if school_tag:
+        parts.append(school_tag)
+    if (show_ref or name_is_ambiguous) and ref_tag:
+        parts.append(ref_tag)
+    elif multi_sys and style_short_label:
+        parts.append(style_short_label)
+    meta = " · ".join(parts)
+    return f"{row.name} ({meta})" if meta else row.name

@@ -75,6 +75,15 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Pactweaver",
+      "hit_dice": "d8",
+      "primary_ability": "Wisdom",
+      "saving_throws": "Wisdom, Intelligence",
+      "proficiencies": "Light armor, simple weapons",
+      "description": "Transactional full spellcaster that binds Lesser, Greater, and Arch Spirits to gain expanded spells and spirit features. Saving throws: Wisdom and either Intelligence or Charisma.",
+      "reference": "A5e SotT"
+    },
+    {
       "name": "Ranger",
       "hit_dice": "d10",
       "primary_ability": "Dexterity",
@@ -89,6 +98,15 @@
       "saving_throws": "Dexterity, Intelligence",
       "proficiencies": "Light armor, simple weapons, hand crossbows, longswords, rapiers, shortswords",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Savant",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence",
+      "saving_throws": "Dexterity, Intelligence",
+      "proficiencies": "Simple weapons, improvised weapons",
+      "description": "Clever scholar and tactician who uses Adroit Defense (AC = 10 + DEX + INT unarmored), schemes, tricks, teamwork, and intellect in combat.",
+      "reference": "A5e ZEITGEIST"
     },
     {
       "name": "Sorcerer",

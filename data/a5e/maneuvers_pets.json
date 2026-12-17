@@ -1,0 +1,132 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "combat_maneuvers",
+  "items": [
+    {
+      "name": "Bounding Charge",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "1",
+      "activation": "A",
+      "description": "If you have Extra Attack, you may use this maneuver in place of one attack. You command your animal companion to move up to its base movement speed in a straight line toward a creature. If your animal companion ends this movement within melee range, it makes one attack against that creature. Your animal companion cannot take the Dash action and this maneuver on the same turn.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Fetch!",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "1",
+      "activation": "BA",
+      "description": "Choose a creature of the up to one size category larger than your animal companion within 20 feet. When your animal companion next makes a melee attack against that creature, it can also use its bonus action to make a Grapple maneuver against that creature. On a success, your animal companion may move 10 feet toward you, dragging the creature along with it.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Get Back!",
+      "tier": "1",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "When a creature successfully damages your animal companion, you order it to retreat. As long as it can hear you, your companion moves up to its Speed toward you in the most direct course it is able to, stopping at the end of its movement or when you are between it and the creature that injured it (whichever comes first). It can also choose to move up to twice its Speed, taking a level of fatigue in the process. This movement does not provoke attacks of opportunity from creatures your animal companion can see.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Coordinated Trip",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You command your animal companion to make a Knockdown maneuver against a creature within its reach. If you are also within melee reach of the creature, choose one of the following benefits:\n\n• \u0007The maneuver DC for the attack is increased by 1d4\n\n• \u0007Your animal companion may use Knockdown on a creature one size category larger than it normally would.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Goading Stance",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA (Stance)",
+      "description": "You command your animal companion to tactically lower its guard. While this stance is active, all melee attack rolls against your animal companion are made with an expertise die of 1d6. On a successful hit, the attacking creature takes damage equal to twice your proficiency bonus as your companion bites and claws at it.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Wild Strikes",
+      "tier": "2",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "You command your animal companion to attack wildly on its turn. Your animal companion may take the Attack action to make a number of natural weapon attacks equal to your proficiency bonus. All of these attacks are made at disadvantage.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Howl of Challenge",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "BA",
+      "description": "On your animal companion’s turn, it makes a melee attack against a creature as it roars, howls, or makes some similar threatening noise. All hostile creatures within 30 feet of your animal companion must make a Wisdom saving throw. On a failure, they have disadvantage to attack any creature that is not your animal companion until the start of your animal companion’s next turn.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Quick Switch",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "You command your animal companion to switch places with a creature within 5 feet of it. This movement does not provoke opportunity attacks. If the creature you command your animal companion to switch places with is unwilling, it may make a Dexterity saving throw. On a success, it is not moved.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Warning Cry",
+      "tier": "3",
+      "tradition": "Beast Unity",
+      "exertion": "2",
+      "activation": "R",
+      "description": "When a creature makes a weapon attack against your animal companion, your warning causes your companion to shift position, gaining a bonus to AC equal to your proficiency bonus and possibly turning a hit into a miss.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Attack in Tandem",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "BA (Stance)",
+      "description": "You and your animal companion must both take this stance to gain its benefits. When you make a melee attack against a creature, your animal companion gains advantage on attack rolls against that creature until the start of your next turn. In addition, your animal companion has advantage on saving throws and it takes half as much damage as normal.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Bring the Mighty Low",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "When a creature of up to one size category larger than your animal companion makes a melee attack against it, you command your animal companion to respond by harrying the attacker’s movements. If the creature’s attack hits, it deals an additional damage die and must make a\n\nDexterity saving throw or fall prone. On a miss, it must make the saving throw at disadvantage. If the attacking creature is two size categories larger than your animal companion, you may direct your animal companion to get under the creature’s feet and take that creature’s basic melee damage (in addition to any potential damage from the attack) in order to force it to make the Dexterity saving throw as above.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Heroic Substitution",
+      "tier": "4",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "When damage from a successful attack roll would reduce your animal companion’s hit points to 0, you may move up to your base speed to position yourself between your companion and the attack, moving your companion 5 feet if necessary, and take the damage of the attack instead. This maneuver does not cost your animal companion’s reaction.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Fortifying Reassurance",
+      "tier": "5",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "R",
+      "description": "If you are within 20 feet when your animal companion is hit by an attack, you can use your reaction to call out and help it regain its fighting spirit. As long as it is able to hear you, your animal companion regains hit points equal to your level. If your animal companion benefits from this feature and is charmed, poisoned, or restrained, it can use its action on its next turn to end those conditions.",
+      "reference": "A5e Pets & Sidekicks"
+    },
+    {
+      "name": "Strike from Below",
+      "tier": "5",
+      "tradition": "Beast Unity",
+      "exertion": "3",
+      "activation": "BA",
+      "description": "If you have Extra Attack, you may use this maneuver in place of one attack. You command your animal companion to leap at a flying creature and target its means of flight. Your animal companion may move up to 20 feet to get into position and gains a vertical jump height equal to half its Speed for the purposes of striking the target creature. The creature is forced to make a Dexterity saving throw. On a failure, its flight speed is reduced by half until healed and it immediately plummets to the ground (or 60 feet, whichever comes first) and takes falling damage as usual. On a success, it takes damage equal to your proficiency bonus. Creatures more than 1 size category larger than your animal companion make this save with advantage. Regardless of the result, after performing the maneuver, your animal companion lands in an unoccupied square of your choice that is adjacent to the one directly below the target, taking fall damage as normal. If there are no unoccupied adjacent squares, your animal companion falls either into the square directly below the target creature (which may, in turn, fall on your companion) or onto the creature in the adjacent occupied square of your choice. Both the creature that falls into an occupied square and its occupant take double the normal amount of fall damage before the falling creature is shunted into the closest unoccupied space.",
+      "reference": "A5e Pets & Sidekicks"
+    }
+  ]
+}

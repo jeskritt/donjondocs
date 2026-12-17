@@ -185,6 +185,7 @@ class CharacterSpell(BaseModel):
     :param spell_range: e.g. "120 feet", "Self", "Touch"
     :param ritual: whether the spell can be cast as a ritual
     :param concentration: whether the spell requires concentration
+    :param rare: whether the spell is an A5e Rare Spell variant
     :param resource_name: which MagicResource fuels this spell (by name)
     :param prepared: whether the spell is currently prepared/readied
     """
@@ -198,6 +199,7 @@ class CharacterSpell(BaseModel):
     spell_range: str = ""
     ritual: bool = False
     concentration: bool = False
+    rare: bool = False
     resource_name: str | None = None
     prepared: bool = False
 
