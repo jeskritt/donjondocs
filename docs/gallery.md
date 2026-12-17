@@ -91,11 +91,13 @@ Live ability modifiers, saving throws, derived attack bonuses, skills with speci
 
 ![D&D 2024 Weapon Mastery and Hover Tooltips](images/weapon_mastery.png)
 
-### Spells, Combat Maneuvers & Abilities
+### Spells, Rare Spells, Combat Maneuvers & Abilities
 
-Dedicated tabbed cards for **Magic** (searchable spell library picker, prepared filter, spell attack/DC math), **Combat Maneuvers** (Exertion tracker, maneuver DC/attack bonus, stances, and library picker for A5e & Voidrunner), and **Abilities / Features** (grouped by Heritage, Culture, Class, DM Gift, Feat).
+Dedicated tabbed cards for **Magic** (searchable spell library picker with **Rule Systems**, **Source Book**, **Level**, **Class**, **School**, and **Rarity** filters — defaulting to Standard spells with opt-in **Rare Spells** badges & toggles for Level Up: A5e — plus prepared filter and spell attack/DC math), **Combat Maneuvers** (Exertion tracker, maneuver DC/attack bonus, stances, and library picker for A5e & Voidrunner), and **Abilities / Features** (grouped by Heritage, Culture, Class, DM Gift, Feat).
 
 ![Magic and Spells Tab](images/spells.png)
+
+![Upgraded Add Spell Library Picker filtering Level Up A5e Secrets of the Tome Rare Spells by Level, Class, School, and Rarity](images/a5e_spell_picker_rare.png)
 
 ![Combat Maneuvers Tab](images/maneuvers.png)
 
