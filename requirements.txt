@@ -37,7 +37,7 @@ asyncpg==0.32.0
     # via -r requirements.in
 attrs==26.1.0
     # via aiohttp
-bcrypt==5.0.0
+bcrypt==5.1.0
     # via -r requirements.in
 bidict==0.24.1
     # via python-socketio
@@ -49,13 +49,13 @@ deprecated==3.0.1
     # via limits
 dnspython==2.9.2
     # via email-validator
-docutils==0.23
+docutils==0.23.1
     # via nicegui
 email-validator==2.4.0
     # via
     #   -r requirements.in
     #   pydantic
-fastapi==0.165.0
+fastapi==0.168.2
     # via
     #   -r requirements.in
     #   nicegui
@@ -71,13 +71,13 @@ h11==0.16.0
     #   nicegui
     #   uvicorn
     #   wsproto
-httpcore2==2.16.2
+httpcore2==2.18.1
     # via httpx2
 httptools==0.9.0
     # via uvicorn
-httpx2==2.16.2
+httpx2==2.18.1
     # via nicegui
-idna==3.20
+idna==3.22
     # via
     #   anyio
     #   email-validator
@@ -94,7 +94,7 @@ limits==5.8.0
     # via slowapi
 mako==1.4.3
     # via alembic
-markdown2==2.5.5
+markdown2==2.5.6
     # via nicegui
 markupsafe==3.0.4
     # via
@@ -102,7 +102,7 @@ markupsafe==3.0.4
     #   mako
 meteorjson==3.13.0
     # via nicegui
-multidict==7.2.1
+multidict==7.3.0
     # via
     #   aiohttp
     #   nicegui
@@ -111,9 +111,9 @@ nh3==0.3.8
     # via -r requirements.in
 nicegui==4.2.0
     # via -r requirements.in
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.2
     # via fastapi
-packaging==26.3
+packaging==26.4
     # via limits
 propcache==0.5.4
     # via
@@ -130,7 +130,7 @@ pydantic-core==2.50.5
     # via
     #   nicegui
     #   pydantic
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
     # via -r requirements.in
 pygments==2.21.0
     # via nicegui
@@ -141,21 +141,21 @@ python-dotenv==1.2.4
     #   nicegui
     #   pydantic-settings
     #   uvicorn
-python-engineio==4.15.1
+python-engineio==4.15.3
     # via python-socketio
-python-multipart==0.0.34
+python-multipart==0.0.36
     # via
     #   -r requirements.in
     #   nicegui
-python-socketio==5.18.1
+python-socketio==5.20.0
     # via nicegui
-pyyaml==6.0.3
+pyyaml==6.0.5
     # via uvicorn
 simple-websocket==1.1.0
     # via python-engineio
 slowapi==0.1.10
     # via -r requirements.in
-sqlalchemy==2.1.9
+sqlalchemy==2.1.10
     # via
     #   -r requirements.in
     #   alembic
@@ -186,7 +186,7 @@ typing-inspection==0.4.5
     #   fastapi
     #   pydantic
     #   pydantic-settings
-uvicorn==0.54.0
+uvicorn==0.58.0
     # via
     #   -r requirements.in
     #   nicegui

@@ -89,4 +89,6 @@ CI runs `nox` against clean virtual environments built strictly from those lockf
 
 ## Dependency risks (tracked)
 
-Standing upstream Python 3.14 `DeprecationWarning`s that are intentionally filtered in `pytest.ini` (not actionable via upgrades) should remain tracked until upstream libraries release fixes.
+- **Python 3.14 `DeprecationWarning`s:** Standing upstream Python 3.14 `DeprecationWarning`s that are intentionally filtered in `pytest.ini` (not actionable via upgrades) should remain tracked until upstream libraries release fixes.
+- **`meteorjson` (transitive via `nicegui>=4.2`):** NiceGUI 4.2 replaced `orjson` with Trail of Bits' patched fork `meteorjson` following the December 2026 unpatched `orjson` CVEs. Trail of Bits committed to security maintenance for `meteorjson` through **May 31, 2027** — track NiceGUI's upstream migration off `meteorjson` before that EOL date.
+- **CI advisory scanning:** `.github/workflows/tests.yml` runs `pip-audit` against both PyPI and OSV for `requirements.txt` on every PR and push to `main`.
