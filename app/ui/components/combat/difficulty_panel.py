@@ -25,6 +25,7 @@ from app.services.combat_difficulty import (
     evaluate_encounter_difficulty,
     format_cr_value,
     is_shadowdark_style,
+    monster_role_badge_label,
     supports_difficulty_calculator,
 )
 
@@ -366,12 +367,8 @@ def render_difficulty_panel(
                                 ui.badge(row.raw_rating, color="slate-8").props("outline").classes(
                                     "text-[10px] font-mono text-slate-300"
                                 )
-                                if row.role != "standard":
-                                    role_txt = (
-                                        f"Heroic +{row.heroic_level}"
-                                        if row.role == "heroic" and row.heroic_level > 0
-                                        else row.role.title()
-                                    )
+                                role_txt = monster_role_badge_label(row.role, row.heroic_level)
+                                if role_txt:
                                     ui.badge(role_txt, color="amber-9").classes("text-[10px]")
                                 if row.note:
                                     ui.label(row.note).classes("text-[11px] text-gray-400 italic")

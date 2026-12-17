@@ -234,19 +234,21 @@ async def open_creature_library_seed_dialog(
 
     def _scaling_options(style: SheetStyle, m_ac: int | None = None, m_hp: int | None = None) -> dict[str, str]:
         um5_lbl = (
-            f"UM5 Minion (listed: AC {m_ac}, HP {m_hp})"
+            f"UM5 Minion 3:1 (listed: AC {m_ac}, HP {m_hp})"
             if m_ac is not None and m_hp is not None
-            else "UM5 Minion (AC -1, HP ÷ 4)"
+            else "UM5 Minion 3:1 (AC -1, HP ÷ 4; Drone 4:1)"
         )
-        one_hp_lbl = "1-HP Minion (1 HP, Evasion on Save)"
-        a5e_horde_lbl = "A5e Horde (HP 8 + CR + CON, +CR dmg)"
-        a5e_elite_lbl = "A5e Elite (2× HP, Elite Recovery, 2× CR)"
+        one_hp_lbl = "1-HP Minion 4:1 (1 HP, Evasion on Save)"
+        mcdm_lbl = "MCDM Minion 5/8/10:1 (Flee, Mortals! 7+CR HP)"
+        a5e_horde_lbl = "A5e Horde 40%/20% (HP 8 + CR + CON, +CR dmg)"
+        a5e_elite_lbl = "A5e Elite 2× CR (2× HP, Elite Recovery)"
         if style in A5E_MANEUVER_STYLES:
             return {
                 "normal": "Normal",
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "minion_um5": um5_lbl,
             }
         if style == SheetStyle.UM5:
@@ -254,12 +256,14 @@ async def open_creature_library_seed_dialog(
                 "normal": "Normal",
                 "minion_um5": um5_lbl,
                 "minion_1hp": one_hp_lbl,
+                "minion_mcdm": mcdm_lbl,
                 "a5e_horde": a5e_horde_lbl,
                 "a5e_elite": a5e_elite_lbl,
             }
         return {
             "normal": "Normal",
             "minion_1hp": one_hp_lbl,
+            "minion_mcdm": mcdm_lbl,
             "minion_um5": um5_lbl,
             "a5e_horde": a5e_horde_lbl,
             "a5e_elite": a5e_elite_lbl,

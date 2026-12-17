@@ -21,7 +21,16 @@ Disposition = Literal["friendly", "neutral", "enemy"]
 CombatMode = Literal["setup", "play"]
 ConditionTickTiming = Literal["end", "start"]
 CombatantSourceKind = Literal["custom", "creature", "library", "character"]
-MonsterRole = Literal["standard", "elite", "horde", "heroic"]
+MonsterRole = Literal[
+    "standard",
+    "elite",
+    "horde",
+    "heroic",
+    "minion_1hp",
+    "minion_um5",
+    "minion_um5_drone",
+    "minion_mcdm",
+]
 CalcInclusion = Literal["auto", "party", "enemy", "exclude"]
 DifficultyCalculatorId = Literal[
     "dnd2014_dmg",

@@ -31,10 +31,9 @@ from app.services.combat_conditions import (
 )
 from app.services.combat_difficulty import (
     CR_OPTIONS,
-    is_a5e_style,
+    MONSTER_ROLE_OPTIONS,
     is_shadowdark_style,
     normalize_cr,
-    resolve_calculator_id,
     supports_difficulty_calculator,
 )
 from app.services.combat_engine import (
@@ -816,12 +815,6 @@ def open_combatant_editor_dialog(
     daggerheart_mode = is_daggerheart_style(system_style)
     shadowdark_mode = is_shadowdark_style(system_style)
     show_calc = supports_difficulty_calculator(system_style)
-    active_calc = resolve_calculator_id(system_style, cur_state.difficulty.calculator)
-    show_a5e_roles = (
-        is_a5e_style(system_style)
-        or active_calc == "a5e"
-        or (is_edit and existing is not None and existing.monster_role != "standard")
-    )
 
     group_opts: dict[str, str] = {"": "Individual (No Group)"}
     for g in cur_state.init_groups:
@@ -1092,17 +1085,12 @@ def open_combatant_editor_dialog(
                         label="Difficulty Calc",
                     ).props("dense outlined options-dense").classes("flex-1")
 
-                if show_a5e_roles and not shadowdark_mode:
+                if not shadowdark_mode:
                     with ui.row().classes("w-full gap-2 mt-1 items-center"):
                         role_in = ui.select(
-                            options={
-                                "standard": "Standard",
-                                "elite": "Elite (×2 CR)",
-                                "horde": "Horde (40%/20%)",
-                                "heroic": "Heroic (+Lv)",
-                            },
+                            options=dict(MONSTER_ROLE_OPTIONS),
                             value=existing.monster_role if is_edit else "standard",
-                            label="A5e Monster Type",
+                            label="Monster Role",
                         ).props("dense outlined options-dense").classes("flex-1")
                         heroic_lv_in = ui.number(
                             "Heroic Monster Level (1–20)",

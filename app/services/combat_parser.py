@@ -37,6 +37,10 @@ _SD_AC_INLINE_RE = re.compile(r"\bAC\s+(\d{1,2})\b", re.IGNORECASE)
 _SD_HP_INLINE_RE = re.compile(r"\bHP\s+(\d{1,4})\b", re.IGNORECASE)
 _SD_DEX_INLINE_RE = re.compile(r"(?:^|[,\s])D\s*([+-]\d+)\b")
 _A5E_ROLE_RE = re.compile(r"\b(elite|horde|heroic)\b", re.IGNORECASE)
+_CR_MINION_RE = re.compile(
+    r"\b(?:CHALLENGE\s+RATING|CHALLENGE|CR)\b\s*[:.]?\s*[0-9]+(?:/[0-9]+)?\s+MINION\b",
+    re.IGNORECASE,
+)
 
 
 def _clean_line(line: str) -> str:
@@ -395,6 +399,17 @@ def parse_combat_stats(
         if not ln:
             continue
         plain_ln = _strip_md_emphasis(ln)
+
+        if "monster_role" not in out:
+            low_plain = plain_ln.lower()
+            if "minion (1-hp mode)" in low_plain:
+                out["monster_role"] = "minion_1hp"
+            elif "minion mode active (um5 drone)" in low_plain:
+                out["monster_role"] = "minion_um5_drone"
+            elif "minion mode active" in low_plain:
+                out["monster_role"] = "minion_um5"
+            elif "mcdm minion" in low_plain or _CR_MINION_RE.search(plain_ln):
+                out["monster_role"] = "minion_mcdm"
 
         if "cr" not in out:
             cr_val = _extract_labeled_value(ln, ("base challenge", "challenge rating", "challenge", "cr"))
