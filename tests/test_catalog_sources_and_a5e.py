@@ -767,3 +767,42 @@ async def test_creature_library_seed_payload_with_scaling_and_cross_system_templ
     assert "poison" in (reparsed.get("immunities") or "").lower()
 
 
+async def test_a5e_step3_official_monsters_and_heroic_companions(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
+    owner = UserContext.from_user(test_user)
+
+    expected_books = {
+        "A5e AG": 25,
+        "A5e DDG": 57,
+        "A5e To Save A Kingdom": 73,
+        "A5e GPG": 39,
+        "A5e SotT": 8,
+        "A5e Planestrider": 56,
+        "A5e ZEITGEIST": 24,
+        "A5e Pets & Sidekicks": 152,
+    }
+    for ref_book, min_count in expected_books.items():
+        presets = await list_ally_presets(
+            db_session, SheetStyle.A5E, owner, references=[ref_book]
+        )
+        assert len(presets) >= min_count, f"{ref_book}: got {len(presets)}, expected >= {min_count}"
+
+    # Verify iconic entries parse cleanly for the Combat Tracker
+    sott = await list_ally_presets(db_session, SheetStyle.A5E, owner, references=["A5e SotT"])
+    eridna = next(p for p in sott if p.name == "Eridna White Scales")
+    ep = parse_combat_stats(eridna.body_md, SheetStyle.A5E)
+    assert ep["ac"] == 16 and ep["hp_max"] == 142 and ep["cr"] == "11"
+
+    z_presets = await list_ally_presets(db_session, SheetStyle.A5E, owner, references=["A5e ZEITGEIST"])
+    borenbog = next(p for p in z_presets if p.name == "The Dread Borenbog")
+    bp = parse_combat_stats(borenbog.body_md, SheetStyle.A5E)
+    assert bp["cr"] == "15" and bp["hp_max"] > 0
+
+    pets = await list_ally_presets(db_session, SheetStyle.A5E, owner, references=["A5e Pets & Sidekicks"])
+    badger = next(p for p in pets if p.name == "Badger Companion")
+    assert badger.ally_type in {"Companion", "Pet"}
+    assert "### Heroic Advancement" in badger.body_md
+    assert (badger.extra_meta or {}).get("monster_role") == "heroic"
+
+
+
