@@ -404,6 +404,19 @@
       "notes": "",
       "description": "Synthweave, or synthetic weave, is a polymer-based, tightly-woven fabric. Its subtle stretch and protective capacities make it a comfortable and light-weight option for many spacefarers. It is the standard armament for most members of the Fleet, often being the material of a basic uniform.",
       "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Borian Overalls",
+      "type": "Light",
+      "value": "250 cr",
+      "armor_class": "11",
+      "max_dex": "Unlimited",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "4 lbs.",
+      "notes": "Integrated toolbelt & magboots; price ×10 off Boria",
+      "description": "A Borian's overalls are often their most prized possession. These overalls include an integrated Borian toolbelt, act as leather armor (AC 11 + Dex), and have a pair of magboots built in. Listed price is on Boria (multiply by 10 elsewhere).",
+      "reference": "Alpha Star Magazine #2"
     }
   ]
 }
