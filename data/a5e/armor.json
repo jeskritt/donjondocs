@@ -287,6 +287,32 @@
       "notes": "Heavy shield properties; -10 ft. speed; plant for half cover (+2 AC and DEX saves)",
       "description": "",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Battle Book (Shield)",
+      "type": "Shield",
+      "value": "70 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "6 lbs.",
+      "notes": "Light shield; doubles as a 1d4/1d8 parrying melee weapon and 100-page spellbook",
+      "description": "Heavy metal-bound book usable as a light shield (+1 AC), melee weapon, and 100-page spellbook.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Lantern Shield (Shield)",
+      "type": "Shield",
+      "value": "100 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "12 lbs.",
+      "notes": "Light shield with built-in lantern (10/20 ft.); toggle shield mode or 1d6 parrying blade each turn",
+      "description": "Hand-mounted shield/blade hybrid with integrated shuttered lantern. Choose shield AC bonus or parrying weapon mode at the start of each turn.",
+      "reference": "MoAR Complete"
     }
   ]
 }

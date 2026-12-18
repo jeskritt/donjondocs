@@ -901,6 +901,78 @@
       "notes": "Heavy, reach, two-handed",
       "description": "Affixes to a musket so the wielder can switch between ranged and melee attacks without drawing a new weapon.",
       "reference": "A5e ZEITGEIST"
+    },
+    {
+      "name": "Hook Sword",
+      "type": "Martial Melee",
+      "value": "12 gp",
+      "range": "-",
+      "damage": "1d6",
+      "damage_type": "slashing",
+      "weight": "2 lbs.",
+      "notes": "Defensive (light), dual-wielding, finesse, trip",
+      "description": "Traditional Chinese hooked sword usually wielded in pairs; uses shortsword statistics with the trip property.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Kpinga",
+      "type": "Martial Melee",
+      "value": "20 gp",
+      "range": "20/60",
+      "damage": "1d8",
+      "damage_type": "piercing",
+      "weight": "5 lbs.",
+      "notes": "Thrown (20/60)",
+      "description": "Intricate Azande multi-pronged throwing blade whose vicious prongs enhance torque; considered a symbol of status.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Sai",
+      "type": "Martial Melee",
+      "value": "6 gp",
+      "range": "-",
+      "damage": "1d4",
+      "damage_type": "piercing",
+      "weight": "1 lb.",
+      "notes": "Defensive (light), dual-wielding, finesse, parrying",
+      "description": "Okinawan dagger-like weapon with long crossguard tines; uses the statistics of a dueling dagger.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Tetsubo",
+      "type": "Simple Melee",
+      "value": "4 gp",
+      "range": "-",
+      "damage": "1d8",
+      "damage_type": "bludgeoning",
+      "weight": "10 lbs.",
+      "notes": "Heavy, two-handed",
+      "description": "Imposing iron-studded Japanese war club; uses the statistics of a fine greatclub.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Battle Book",
+      "type": "Rare Melee",
+      "value": "70 gp",
+      "range": "-",
+      "damage": "1d4",
+      "damage_type": "bludgeoning",
+      "weight": "6 lbs.",
+      "notes": "Parrying, versatile (1d8), special (light shield + 100-page spellbook)",
+      "description": "Heavy metal-bound, securely latched tome that functions as a light shield, a weapon (1d4 / versatile 1d8 bludgeoning), and a 100-page spellbook. A favorite of spellguards.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Lantern Shield",
+      "type": "Rare Melee",
+      "value": "100 gp",
+      "range": "-",
+      "damage": "1d6",
+      "damage_type": "piercing",
+      "weight": "12 lbs.",
+      "notes": "Hand-mounted, dual-wielding, finesse, special (requires shield proficiency)",
+      "description": "Renaissance armorer's hybrid combining a light shield, parrying blade, and shuttered lantern (10 ft. bright / +10 ft. dim light; bonus action to toggle). At the start of each turn, choose to use it as a shield (static AC bonus; cannot attack with it this round) or as a parrying weapon (expertise die to AC against one attack).",
+      "reference": "MoAR Complete"
     }
   ]
 }

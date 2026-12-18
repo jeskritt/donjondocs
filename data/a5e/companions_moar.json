@@ -1,0 +1,22 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Elemental Companion (Elementalist)",
+      "description": "Small Elemental (Scales with Elementalist level & PB) — AC 12 + PB, HP 2 + mod + 4×level.",
+      "features": {
+        "stat_block_only": true,
+        "ally_type": "Companion",
+        "cr": "0",
+        "a5e_monster": {
+          "cr": "0",
+          "monster_role": "heroic",
+          "legendary": false
+        },
+        "stat_block_md": "___\n> ## Elemental Companion\n> *Small Elemental (Medium at 7th level, Large at 11th level)*\n> ___\n> - **Armor Class** 12 + PB (natural armor; +2 with Guardian specialty)\n> - **Hit Points** 2 + spellcasting ability modifier + 4 × Elementalist level (d6 Hit Dice; +1 HP/lvl & d8s at 7th, +1 HP/lvl & d10s at 11th)\n> - **Speed** 30 ft.; 50 ft. (Fire), burrow 30 ft. (Earth), fly 60 ft. (Air), swim 60 ft. (Water)\n> ___\n> |STR|DEX|CON|INT|WIS|CHA|\n> |:---:|:---:|:---:|:---:|:---:|:---:|\n> |12 (+1)|12 (+1)|15 (+2)|10 (+0)|10 (+0)|6 (-2)|\n> ___\n> - **Saving Throws** Adds your PB to all saving throws\n> - **Skills** Athletics +1 + PB, Perception +0 + PB\n> - **Damage Immunities** fire (Fire only)\n> - **Condition Immunities** fatigue, grappled, paralyzed, petrified, poisoned, prone, restrained, strife, unconscious\n> - **Senses** darkvision 60 ft., tremorsense 60 ft. (Earth only), passive Perception 10 + PB\n> - **Languages** understands the languages you speak\n> - **Proficiency** PB · **Maneuver DC** 10 + PB\n> ___\n> ***Amorphous (Air, Fire, and Water).*** Can move through a space as narrow as 1 inch wide without squeezing and end its turn in other creatures' spaces.\n> ***Bonded Companion.*** Shares your initiative; acts on bonus-action command (otherwise Dash, Dodge, or Sprint). Can serve as the origin point of your spells/Elemental Blast within 60 ft.\n> ___\n> ### Actions\n> ***Slam.*** *Melee Weapon Attack:* your spell attack modifier to hit, reach 5 ft., one target. *Hit:* 1d6 + PB bludgeoning (or fire for Fire). Scales to 2d6 at 11th level and 3d6 at 17th level.\n> ***Lesser Elemental Blast.*** *Ranged Weapon Attack:* your spell attack modifier to hit, range 30 ft., one target. *Hit:* 1d6 + PB bludgeoning (or fire for Fire). Scales to 2d6 at 11th level and 3d6 at 17th level.\n> ___\n> ### Scaling Features (Puppeteer Archetype)\n> - **7th Level — Companion Specialty:** Grows to Medium; choose *Disaster* (2d6 elemental retaliation on melee hit), *Guardian* (+2 AC, reaction impose disadvantage on nearby attack), or *Storm* (reaction halve attack damage + Evasion on Dex saves).\n> - **11th Level — Elder Companion:** Grows to Large; unlocks elemental action (*Air: Whirlwind*, *Earth: Earth's Embrace*, *Fire: Wildfire*, or *Water: Whelm*).\n> - **15th Level — Share Soul:** 60 ft. telepathy & shared senses; self-targeted spells can also affect your companion."
+      },
+      "reference": "MoAR Complete"
+    }
+  ]
+}

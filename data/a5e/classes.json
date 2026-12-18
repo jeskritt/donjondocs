@@ -51,6 +51,14 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Elementalist",
+      "hit_dice": "d8",
+      "primary_ability": "Charisma, Intelligence, or Wisdom",
+      "saving_throws": "Constitution, Charisma",
+      "proficiencies": "Light armor; simple weapons",
+      "reference": "MoAR Complete"
+    },
+    {
       "name": "Fighter",
       "hit_dice": "d10",
       "primary_ability": "Strength",
@@ -123,6 +131,14 @@
       "saving_throws": "Wisdom, Charisma",
       "proficiencies": "Light armor, simple weapons, hand crossbows, longswords, rapiers, shortswords",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Wielder",
+      "hit_dice": "d8",
+      "primary_ability": "Strength or Dexterity, and Charisma",
+      "saving_throws": "Strength, Constitution",
+      "proficiencies": "Light armor, medium armor, shields; simple weapons, martial weapons",
+      "reference": "MoAR Complete"
     },
     {
       "name": "Wizard",
