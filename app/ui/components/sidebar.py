@@ -1,6 +1,6 @@
 """
 AI Helper Docstring
-Purpose: The universal collapsing left UI bar tracking app locations (Home, Characters, Creatures, Card Library, Combat Tracker, Domains, Admin views). Quasar drawer in mini-mode hides labels and shrinks to icons-only; the user's collapse preference persists in the database via `User.preferences["sidebar_collapsed"]`.
+Purpose: The universal collapsing left UI bar tracking app locations (Home, Characters, Creatures, System Library, Combat Tracker, Domains, Admin views). Quasar drawer in mini-mode hides labels and shrinks to icons-only; the user's collapse preference persists in the database via `User.preferences["sidebar_collapsed"]`.
 Interactions:
 - Connects tightly via routing paths natively via NiceGUI navigation functions.
 - Reads `current_user_preferences()["sidebar_collapsed"]` (loaded in `AuthMiddleware` with zero extra per-page queries) and writes updates via `update_user_preferences()`.
@@ -66,7 +66,7 @@ def build_sidebar():
         _nav_item("Dashboard", "/", "dashboard", collapsed)
         _nav_item("Characters", "/characters", "groups", collapsed)
         _nav_item("Creatures", "/creatures", "pets", collapsed)
-        _nav_item("Card Library", "/cards", "style", collapsed)
+        _nav_item("System Library", "/library", "auto_stories", collapsed)
         _nav_item("Combat Tracker", "/combat", "sports_martial_arts", collapsed)
         _nav_item("Domains", "/domains", "fort", collapsed)
         _nav_item("New Character", "/sheet/new", "post_add", collapsed)

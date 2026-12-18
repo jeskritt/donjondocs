@@ -43,13 +43,20 @@ from app.services.creature_service import (
     list_creatures_visible_to,
     update_creature,
 )
+from app.rule_systems import SheetStyle, short_label_for_style
+from app.services.library_browser_service import get_system_creature_by_id
 from app.services.session import service_session
 from app.ui.auth import current_user_context
 from app.ui.async_helpers import defer_load
-from app.ui.components.creature_library_seed import open_creature_library_seed_dialog
+from app.ui.components.creature_library_seed import (
+    build_seeded_creature_payload,
+    open_creature_library_seed_dialog,
+)
 from app.ui.components.header import build_header
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.components.sidebar import build_sidebar
+from app.ui.components.system_bestiary_tab import build_system_bestiary_tab
+from app.ui.components.templates_malice_tab import build_templates_malice_tab
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 
 logger = logging.getLogger(__name__)
@@ -76,9 +83,14 @@ def _read_template(kind: str = "monster") -> str:
     return (_TEMPLATE_DIR / fname).read_text(encoding="utf-8")
 
 
+TAB_USER_CATALOG = "User Catalog"
+TAB_SYSTEM_BESTIARY = "System Bestiary"
+TAB_TEMPLATES_MALICE = "Templates & Malice"
+
+
 @ui.page("/creatures")
-async def creatures_page():
-    """Render the catalog grid for the current user."""
+async def creatures_page(tab: str = ""):
+    """Render the multi-page Creature Catalog (User Catalog, System Bestiary, Templates & Malice)."""
     user = current_user_context()
 
     ui.dark_mode(True)
@@ -88,9 +100,17 @@ async def creatures_page():
     build_header()
     build_sidebar()
 
+    tab_low = (tab or "").strip().lower()
+    initial_tab = (
+        TAB_SYSTEM_BESTIARY
+        if tab_low in {"bestiary", "system", "library"}
+        else (TAB_TEMPLATES_MALICE if tab_low in {"templates", "malice"} else TAB_USER_CATALOG)
+    )
+
     # In-memory state mirrored from the DB on each `_reload`. Lookup by id
     # keeps the per-card handlers cheap and avoids capturing stale rows.
     state: dict = {
+        "active_tab": initial_tab,
         "rows": [],            # list of dicts produced by _row_to_dict
         "owner_usernames": {}, # owner_id -> username for "Owned by" display
         "filter_q": "",
@@ -513,17 +533,13 @@ async def creatures_page():
         dialog.open()
 
     def _build_header_and_filters():
-        """Render the page header + the filter row.
+        """Render the User Catalog action bar + filter row.
 
         Kept outside `_card_list`'s refreshable so the search input is not
-        torn down on every keystroke — that rebuild is what made the
-        catalog feel like it only accepted one character at a time. The
-        700-line cure was worse than the disease here: a 300 ms Quasar
-        debounce on the input + a smaller refreshable scope below is all
-        we need.
+        torn down on every keystroke.
         """
-        with ui.row().classes("w-full items-center justify-between mb-4 gap-3 flex-wrap"):
-            ui.label("Creature Catalog").classes("text-2xl font-bold text-white")
+        with ui.row().classes("w-full items-center justify-between mb-3 gap-3 flex-wrap"):
+            ui.label("Your own & table-shared creatures, NPCs, and vehicles.").classes("text-sm text-slate-400")
             with ui.row().classes("gap-2 items-center flex-wrap"):
                 ui.button(
                     "Clone from Library",
@@ -664,15 +680,194 @@ async def creatures_page():
                 else:
                     ui.label("(empty)").classes("text-gray-500 italic px-2 py-1")
 
+    ensure_bestiary_ref: dict = {"fn": None}
+    ensure_templates_ref: dict = {"fn": None}
+
+    async def _on_tab_change(e) -> None:
+        val = str(e.value or TAB_USER_CATALOG)
+        state["active_tab"] = val
+        if val == TAB_SYSTEM_BESTIARY and callable(ensure_bestiary_ref["fn"]):
+            await ensure_bestiary_ref["fn"]()
+        elif val == TAB_TEMPLATES_MALICE and callable(ensure_templates_ref["fn"]):
+            await ensure_templates_ref["fn"]()
+
+    def _clone_from_bestiary(payload: dict[str, str]) -> None:
+        _open_editor(None, seeded=payload)
+
     with ui.column().classes("page-content"):
-        _build_header_and_filters()
-        _card_list()
+        with ui.row().classes("w-full items-center justify-between mb-2 gap-3 flex-wrap"):
+            ui.label("Creature Catalog").classes("text-2xl font-bold text-white")
+
+        with ui.tabs(value=state["active_tab"], on_change=_on_tab_change).classes(
+            "w-full border-b border-slate-800 mb-3"
+        ).props("align=left dense no-caps inline-label") as page_tabs:
+            ui.tab(TAB_USER_CATALOG, icon="folder_shared")
+            ui.tab(TAB_SYSTEM_BESTIARY, icon="menu_book")
+            ui.tab(TAB_TEMPLATES_MALICE, icon="auto_awesome")
+        page_tabs.bind_value(state, "active_tab")
+
+        with ui.tab_panels(page_tabs, value=state["active_tab"]).bind_value(state, "active_tab").classes(
+            "w-full bg-transparent p-0"
+        ):
+            with ui.tab_panel(TAB_USER_CATALOG).classes("p-0"):
+                _build_header_and_filters()
+                _card_list()
+
+            with ui.tab_panel(TAB_SYSTEM_BESTIARY).classes("p-0"):
+                ensure_bestiary_ref["fn"] = build_system_bestiary_tab(user, _clone_from_bestiary)
+
+            with ui.tab_panel(TAB_TEMPLATES_MALICE).classes("p-0"):
+                ensure_templates_ref["fn"] = build_templates_malice_tab(user)
 
     # Initial load happens after the UI is mounted so the page paints fast.
     async def _initial_load():
         await _reload()
+        if state["active_tab"] == TAB_SYSTEM_BESTIARY and callable(ensure_bestiary_ref["fn"]):
+            await ensure_bestiary_ref["fn"]()
+        elif state["active_tab"] == TAB_TEMPLATES_MALICE and callable(ensure_templates_ref["fn"]):
+            await ensure_templates_ref["fn"]()
 
     defer_load(_initial_load)
+
+
+@ui.page("/creatures/library/{row_kind}/{row_id}")
+async def system_creature_detail_page(row_kind: str, row_id: str):
+    """Dedicated single-creature stat-block viewer for seeded System Bestiary entries."""
+    user = current_user_context()
+
+    ui.dark_mode(True)
+    apply_global_styles()
+    ui.page_title("System Bestiary Stat Block — DonjonDocs")
+
+    build_header()
+    build_sidebar()
+
+    view_state: dict = {
+        "entry": None,
+        "error": None,
+        "phb_style": True,
+        "columns": 1,
+    }
+
+    async def _clone_to_user_catalog() -> None:
+        entry = view_state["entry"]
+        if entry is None or entry.preset is None:
+            return
+        try:
+            st = SheetStyle(entry.source_system)
+        except ValueError:
+            st = SheetStyle.DND5E
+        payload_dict = build_seeded_creature_payload(entry.preset, st)
+        async with service_session() as session:
+            try:
+                rec = await create_creature(
+                    session,
+                    user,
+                    CreatureCreate(
+                        name=payload_dict["name"],
+                        body_md=payload_dict["body_md"],
+                        creature_type=payload_dict.get("creature_type", ""),
+                        size=payload_dict.get("size", ""),
+                        challenge_rating=payload_dict.get("challenge_rating", ""),
+                        monster_role=payload_dict.get("monster_role", "standard"),  # type: ignore[arg-type]
+                        habitat="Any",
+                        is_public=False,
+                        columns=view_state["columns"],
+                    ),
+                )
+            except CreatureServiceError as exc:
+                notify_error(exc.message)
+                return
+        notify_success(f"Cloned {rec.name!r} to User Creature Catalog")
+        ui.navigate.to(f"/creatures/{rec.id}")
+
+    @ui.refreshable
+    def _viewer():
+        if view_state["error"]:
+            with ui.card().classes("w-full max-w-2xl mx-auto mt-6 p-6"):
+                ui.label(view_state["error"]).classes("text-red-400 text-base font-semibold")
+                ui.button(
+                    "Back to System Bestiary",
+                    icon="arrow_back",
+                    on_click=lambda: ui.navigate.to("/creatures?tab=bestiary"),
+                ).props("flat").classes("text-indigo-400 mt-3")
+            return
+
+        e = view_state["entry"]
+        if e is None:
+            with ui.row().classes("w-full justify-center py-12"):
+                ui.spinner("dots", size="lg", color="indigo")
+            return
+
+        ui.page_title(f"{e.name} — System Bestiary")
+
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-3"):
+            with ui.row().classes("items-center gap-2 flex-wrap"):
+                ui.button(
+                    icon="arrow_back",
+                    on_click=lambda: ui.navigate.to("/creatures?tab=bestiary"),
+                    color=None,
+                ).props("flat round dense").classes("text-slate-400").tooltip("Back to System Bestiary")
+                ui.label(e.name).classes("text-2xl font-bold text-slate-200")
+                if e.cr:
+                    ui.badge(f"CR {e.cr}", color="amber").props("text-color=black")
+                elif e.ds_level is not None:
+                    ui.badge(f"Lvl {e.ds_level}", color="rose-8")
+                elif e.dh_tier is not None:
+                    ui.badge(f"Tier {e.dh_tier}", color="purple-8")
+                if e.size:
+                    ui.badge(e.size, color="grey")
+                if e.creature_type:
+                    ui.badge(e.creature_type, color="indigo")
+                if e.source_system:
+                    ui.badge(short_label_for_style(e.source_system), color="blue-grey-8")
+                if e.source_book:
+                    ui.badge(e.source_book, color="teal-9").props("outline")
+
+            with ui.row().classes("items-center gap-2"):
+                ui.button(
+                    "Clone to User Catalog",
+                    icon="library_add",
+                    on_click=_clone_to_user_catalog,
+                    color=None,
+                ).props("unelevated dense no-caps").classes("bg-amber-700 hover:bg-amber-600 text-white px-3")
+                ui.switch(
+                    "PHB style",
+                    value=view_state["phb_style"],
+                    on_change=lambda ev: (view_state.__setitem__("phb_style", bool(ev.value)), _viewer.refresh()),
+                ).props("dense")
+                if view_state["phb_style"]:
+                    ui.toggle(
+                        options={1: "1 Col", 2: "2 Col"},
+                        value=view_state["columns"],
+                        on_change=lambda ev: (view_state.__setitem__("columns", int(ev.value or 1)), _viewer.refresh()),
+                    ).props("dense unelevated size=sm")
+
+        with ui.card().classes("w-full"):
+            body = (e.body_md or "").strip()
+            if not body:
+                ui.label("(empty stat block)").classes("text-gray-500 italic p-4")
+            elif view_state["phb_style"]:
+                cls = "phb phb-cols-2" if view_state["columns"] == 2 else "phb"
+                render_markdown(body, classes=f"w-full px-2 py-1 {cls}")
+            else:
+                render_markdown(body, classes="w-full px-4 py-3 text-gray-200")
+
+    with ui.column().classes("page-content"):
+        _viewer()
+
+    async def _load_one():
+        async with service_session() as session:
+            entry = await get_system_creature_by_id(session, row_kind, row_id, user)
+        if entry is None:
+            view_state["error"] = "System stat block not found."
+            _viewer.refresh()
+            return
+        view_state["entry"] = entry
+        view_state["phb_style"] = entry.source_system != SheetStyle.SHADOWRUN_ANARCHY_2.value
+        _viewer.refresh()
+
+    defer_load(_load_one)
 
 
 @ui.page("/creatures/{creature_id}")
