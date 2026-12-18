@@ -1470,7 +1470,7 @@
       "name": "Venomous Sting",
       "level": "0",
       "school": "Conjuration",
-      "classes": "Druid, Warlock, Sorcerer, Witch, Wizard",
+      "classes": "Druid, Warlock, Sorcerer, Witch, Wizard, Warcaster",
       "casting_time": "1 action",
       "range": "Touch",
       "components": "V, S",
