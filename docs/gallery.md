@@ -1,6 +1,6 @@
 # DonjonDocs Screenshot Gallery
 
-A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** — covering all **eleven rulesets**, character sheets, modular card systems, system-tailored Combat Trackers & Difficulty Calculators, Creature Catalog, collaborative Domains, and the self-hosted Admin Panel.
+A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** — covering all **eleven rulesets**, character sheets, the unified **System Library** (including modular card systems), system-tailored Combat Trackers & Difficulty Calculators, the 3-tab **Creature Catalog & System Bestiary**, collaborative Domains, and the self-hosted Admin Panel.
 
 ← Back to [README](../README.md)
 
@@ -11,7 +11,7 @@ A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** 
 - [Draw Steel](#draw-steel)
 - [D&D 5e (2024 & 2014), Level Up: A5e & 5e-Family Systems](#dd-5e-2024--2014-level-up-a5e--5e-family-systems)
 - [Shadowrun: Anarchy 2.0](#shadowrun-anarchy-20)
-- [Campaign Tools — Dice Roller, Creature Catalog, Domains & Admin](#campaign-tools--dice-roller-creature-catalog-domains--admin)
+- [Campaign Tools — System Library, System Bestiary, Dice Roller, Domains & Admin](#campaign-tools--system-library-system-bestiary-dice-roller-domains--admin)
 
 ---
 
@@ -153,9 +153,19 @@ Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Ru
 
 ---
 
-## Campaign Tools — Dice Roller, Creature Catalog, Domains & Admin
+## Campaign Tools — System Library, System Bestiary, Dice Roller, Domains & Admin
 
 Cross-system player and GM tools shared across your whole campaign.
+
+### Unified System Library (`/library`)
+
+Browse **~17,900 seeded rulebook entries** across all **11 rulesets** — plus an **All 5e Systems (Combined)** cross-system view — from one sidebar hub. Switching the **Game System** dynamically adapts the granular tabs and system-native labels (`Spells`, `Vigor Spells`, `Psionics & Spells`, `Hacks & Programs`, `Exploits`, `Combat Maneuvers`, `Weapons`, `Armor`, `Magic Items`, `Cybernetics` / `Augmentations`, `Shadow Amps`, `Items & Gear`, `Vehicles & Drones` / `Starships & Vehicles` / `Vehicles & Mounts`, `Classes & Destinies`, and **Cards** with full custom-card CRUD and JSON pack import/export for **Draw Steel** and **Daggerheart**).
+
+![System Library browsing Level Up A5e Rare Spells with Granular Tabs and Filters](images/system_library_a5e.png)
+
+![System Library browsing Voidrunner Starships and Vehicles with Inline Stat Block](images/system_library_voidrunner_vehicles.png)
+
+![System Library Cards Tab for Daggerheart with Official Seeded Cards and Custom Pack Tools](images/system_library_cards_daggerheart.png)
 
 ### Multi-System Floating Dice Roller & Roll Log
 
@@ -188,9 +198,16 @@ Always one click away from the top navigation bar on any page, the floating non-
   </tr>
 </table>
 
-### Creature Catalog (2-Column PHB Layout & First-Class Minion Roles)
+### Creature Catalog, System Bestiary & Templates / Malice (`/creatures`)
 
-Build a private or group-shared bestiary with 1-column or balanced **2-column** Homebrewery stat-block rendering, templates for 5e, A5e, Cyberpunk 5e, Shadowdark, **Daggerheart Adversaries & Environments**, Vehicles, and Shadowrun Threats, automatic stat-block metadata parsing (with a 1-click minion-role prompt when generic minion text is detected), explicit **Monster Role** tagging (`1-HP Minion 4:1`, `UM5 Minion 3:1`, `UM5 Drone 4:1`, `MCDM Minion 5/8/10:1`, `A5e Horde`, `A5e Elite`, `A5e Heroic`) that carries straight into every 5e/A5e difficulty calculator, public/private sharing, dedicated single-creature viewer pages, and one-click copy/export.
+Three dedicated page tabs in one place:
+- **User Catalog:** Build a private or group-shared bestiary with 1-column or balanced **2-column** Homebrewery stat-block rendering, templates for 5e, A5e, Cyberpunk 5e, Shadowdark, **Daggerheart Adversaries & Environments**, Vehicles, and Shadowrun Threats, automatic stat-block metadata parsing (with a 1-click minion-role prompt when generic minion text is detected), explicit **Monster Role** tagging (`1-HP Minion 4:1`, `UM5 Minion 3:1`, `UM5 Drone 4:1`, `MCDM Minion 5/8/10:1`, `A5e Horde`, `A5e Elite`, `A5e Heroic`) that carries straight into every 5e/A5e difficulty calculator, public/private sharing, dedicated single-creature viewer pages, and one-click copy/export.
+- **System Bestiary:** Search and filter **~5,100 seeded stat blocks** across 10 systems (plus **All 5e Systems**) by Source Book, CR / Level / Tier, Creature Type, Size, Role, Organization, or stat-block text — with inline 1- or 2-column PHB expansion, dedicated pop-out tabs (`/creatures/library/{kind}/{id}`), 1-click **Clone**, and 1-click **Clone + Minion/Elite Scaling & Templates**.
+- **Templates & Malice:** Browse all **156 Monster Templates & UM5 Adversary Traits** and all **64 Draw Steel Malice Feature sets** alongside your bestiary.
+
+![Creature Catalog System Bestiary Tab with All 5e Combined Filters and 2-Column PHB Stat Block](images/system_bestiary_browser.png)
+
+![Creature Catalog Templates and Malice Tab showing SRD 5.1 and A5e Templates](images/system_templates_malice.png)
 
 ![Creature Catalog 2-Column PHB Stat Block](images/creature_catalog_2col.png)
 

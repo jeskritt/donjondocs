@@ -94,7 +94,7 @@ app.include_router(domain_routes.router, prefix="/api/domains", tags=["domains"]
 # Import NiceGUI pages (registering @ui.page routes)
 # ---------------------------------------------------------------------------
 
-from app.ui.pages import login, register, dashboard, profile, admin, character_sheet, characters, cards_library, creatures, combat, domains  # noqa: F401, E402
+from app.ui.pages import login, register, dashboard, profile, admin, character_sheet, characters, system_library, creatures, combat, domains  # noqa: F401, E402
 
 
 # ---------------------------------------------------------------------------

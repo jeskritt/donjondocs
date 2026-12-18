@@ -66,13 +66,12 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     page.get_by_role("button", name="Create Card").click()
     expect(page.get_by_text("Lantern of Dying Stars", exact=True)).to_be_visible()
 
-    # 5. Visit /cards Card Library, wait for initial load, switch Game System to Daggerheart, verify DPCGL footer & Dread card
-    page.goto(f"{base}/cards")
+    # 5. Visit /library/draw_steel System Library, switch Game System to Daggerheart, verify DPCGL footer & Dread card
+    page.goto(f"{base}/library/draw_steel")
     expect(page.get_by_text("DRAW STEEL Creator License")).to_be_visible()
     page.get_by_label("Game System").click()
     page.get_by_role("option", name="Daggerheart").click()
     expect(page.get_by_text("Daggerheart System Reference Document 2.0")).to_be_visible()
     expect(page.get_by_text("DRAW STEEL Creator License")).to_have_count(0)
     page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Blighting Strike")
-    page.get_by_role("button", name="Filter").click()
     expect(page.get_by_text("Blighting Strike").first).to_be_visible()

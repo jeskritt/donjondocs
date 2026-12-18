@@ -187,6 +187,7 @@ async def open_creature_library_seed_dialog(
     on_seed: Callable[[dict[str, str]], None],
     *,
     default_style: SheetStyle = SheetStyle.DND5E,
+    initial_preset_key: str | None = None,
 ) -> None:
     """Open the Seed from System Library modal and invoke `on_seed(payload)` on confirm."""
     all_5e_styles = compatible_catalog_styles(SheetStyle.DND5E, "monsters")
@@ -341,9 +342,15 @@ async def open_creature_library_seed_dialog(
             ]
 
         init_labels = _filtered_labels()
+        init_val = init_labels[0] if init_labels else None
+        if initial_preset_key:
+            for lbl, p in state["preset_by_label"].items():
+                if p.key == initial_preset_key and lbl in init_labels:
+                    init_val = lbl
+                    break
         picker_in = ui.select(
             options=init_labels,
-            value=init_labels[0] if init_labels else None,
+            value=init_val,
             label="Choose monster / stat block",
             with_input=True,
         ).props("dense outlined options-dense").classes("w-full mt-1")

@@ -2,11 +2,11 @@
 
 **A home for your tabletop characters, monsters, encounters, and campaign domains.**
 
-DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, **Shadowrun: Anarchy 2.0**, **Draw Steel**, and **Daggerheart (Core + Hope & Fear)** characters — plus your **Card Library**, **Creature Catalog**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
+DonjonDocs is a self-hosted web app that keeps your **D&D 5e (2024 & 2014)**, **Level Up: Advanced 5e**, **Shadowdark RPG**, **Ultramodern5**, **Voidrunner**, **GeneFunk 2090**, **Carbon 2185**, **Shadowrun: Anarchy 2.0**, **Draw Steel**, and **Daggerheart (Core + Hope & Fear)** characters — plus your **System Library**, **Creature Catalog & System Bestiary**, **Combat Tracker**, and collaborative **Domains** (Bastions, Strongholds, and Towns) — in one tidy place. Run it on your laptop for game night or host it for your group, sign your friends in, and put the paper sheets and scattered spreadsheets away.
 
 ![DonjonDocs Character Sheet](docs/images/a5e_char_top.png)
 
-*Explore all 34 views — grouped by game system — in the **[Screenshot Gallery](docs/gallery.md)**: Daggerheart Sheet, Cards/Loadout, Battle Points & Spotlight/Fear Play Mode; Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer; 5e/A5e Sheets, Upgraded Spell & Rare Spell Library Picker, D&D 2024 Weapon Mastery, Cross-System/Source-Book Pickers, Kobold Press Bestiaries with Elite/Minion Scaling & Cross-System Templates, UM5 Adversary Traits & Multi-System Combat Tracker; Shadowrun: Anarchy 2.0; Multi-System Floating Dice Roller; 2-column PHB Creature Catalog with First-Class Minion Roles; Domains Tracker; and the Admin Panel.*
+*Explore all 39 views — grouped by game system — in the **[Screenshot Gallery](docs/gallery.md)**: Daggerheart Sheet, Cards/Loadout, Battle Points & Spotlight/Fear Play Mode; Draw Steel Encounter Builder, Alternating Play Mode & Malice Drawer; 5e/A5e Sheets, Upgraded Spell & Rare Spell Library Picker, D&D 2024 Weapon Mastery, Cross-System/Source-Book Pickers, Kobold Press Bestiaries with Elite/Minion Scaling & Cross-System Templates, UM5 Adversary Traits & Multi-System Combat Tracker; Shadowrun: Anarchy 2.0; Unified System Library (Spells, Maneuvers, Magic Items, Weapons, Armor, Vehicles & Starships, Shadow Amps, Cards); System Bestiary & Templates/Malice Browser; Multi-System Floating Dice Roller; 2-column PHB Creature Catalog with First-Class Minion Roles; Domains Tracker; and the Admin Panel.*
 
 ## What it is
 
@@ -16,8 +16,8 @@ Beyond the sheet, every character has tabs for **Allies & Stat Blocks** (pets, c
 
 Next to your characters sit a global floating **Dice Roller** and four campaign tools:
 - **Multi-System Floating Dice Roller** — pop-up non-blocking tray in the top bar that auto-selects the active page's ruleset and lets you switch in one click between a Foundry-style **d20 / 5e** polyhedral tray (left/right-click die builder, smart `KH`/`KL`, 1-click cycling `Crit 20 → 19+ → 18+`), **Shadowrun: Anarchy 2.0** (Risk Dice `2×` hits, `RR 0–3`, Glitch scale), **Draw Steel** (`2d10` Power Rolls, Edges/Banes, Nat 19–20 Crits, quick `1d10 Init`/`1d3`), and **Daggerheart** (`2d12` Hope/Fear Duality Dice & GM `1d20`), with a DB-persisted 25-roll history and 1-click Re-roll.
-- **Card Library (`/cards`)** — browse official seeded skill/ability/domain/heritage/item/title cards (**Draw Steel**: *Heroes*, *Summoner*, and *Beastheart*; **Daggerheart**: *Core* & *Hope & Fear* / SRD 2.0), author custom DM rewards or 3rd-party cards with one-click group sharing, and import/export JSON card packs.
-- **Creature Catalog (`/creatures`)** — your private bestiary with 1- or 2-column PHB stat-block rendering and one-click group sharing.
+- **System Library (`/library`)** — browse ~17,900 seeded rulebook entries across all 11 systems (plus an **All 5e Systems** cross-system view) with system-adaptive granular tabs for **Spells / Vigor / Psionics / Hacks / Exploits**, **Combat Maneuvers**, **Weapons**, **Armor**, **Magic Items**, **Cybernetics / Augmentations**, **Shadow Amps**, **Items & Gear**, **Vehicles / Starships / Drones / Mounts**, **Classes & Destinies**, and **Cards** (**Draw Steel** & **Daggerheart** official cards + custom DM rewards, group sharing, and JSON card pack import/export).
+- **Creature Catalog & System Bestiary (`/creatures`)** — three tabs in one place: your private/group-shared **User Catalog** (1- or 2-column PHB rendering & explicit Minion/Horde/Elite roles), the searchable **System Bestiary** (~5,100 seeded stat blocks with pop-out tabs and 1-click Clone / Clone + Scaling & Templates), and **Templates & Malice** (156 Monster Templates/Traits + 64 Draw Steel Malice sets).
 - **Combat Tracker & Encounter Builder (`/combat`)** — organize encounters into Adventure Groups, balance fights with a live multi-system **Combat Difficulty Calculator** (5e cross-system calculators, Shadowdark 1:1 LV, **Draw Steel** ES/EV budgets & Victories scaling, and **Daggerheart** SRD p.37 Battle Points), stage hidden waves and Keep PC rosters, and run system-native play modes: turn-based initiative (5e/Shadowdark/SRA2), **Draw Steel** alternating side-activation turns with Director's Malice & Minion Squads, or **Daggerheart** initiative-free **Spotlight & GM Fear Pool (0–12)** scenes with pinned Environments, Dynamic Countdowns, and Threshold Damage.
 - **Domains Tracker (`/domains`)** — manage **D&D 2024 Bastions**, **Level Up A5e Strongholds**, **Organic Towns Settlements**, **MCDM Strongholds & Followers**, **MCDM Kingdoms & Warfare**, and custom holdings with template-seeded stat pills, collapsible/custom card groups, drag-and-drop cards, 4-tier sharing, and live conflict-free collaborative editing.
 
@@ -156,7 +156,7 @@ Then sign in as an admin, open **Admin → Admin Panel**, and click **Reseed Glo
 | :---: | :---: |
 | ![D&D 2024 Weapon Mastery](docs/images/weapon_mastery.png) | ![2-Column PHB Creature Catalog](docs/images/creature_catalog_2col.png) |
 
-*See all 33 screenshots — organized by game system — in the **[Screenshot Gallery](docs/gallery.md)**.*
+*See all 39 screenshots — organized by game system — in the **[Screenshot Gallery](docs/gallery.md)**.*
 
 ### Eleven rulesets across ten system cards
 
