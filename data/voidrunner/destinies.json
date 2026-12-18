@@ -97,6 +97,22 @@
       "inspiration_feat": "Everyone Has a Price. You can see the glint in people's hungry eyes as they watch money change hands and can perfectly name their price. As a bonus action you may spend your inspiration to accurately determine if a creature you see will take a bribe and what price they'll accept.",
       "fullfillment": "Wise Investments. The fabulously wealthy stay wealthy by creating businesses or investing wisely— then the engine of industry works tirelessly to keep the vaults full. You have a rich lifestyle (see page 347 for rules on lifestyle expenses).\n\nIn addition, living lavishly can be reinvigorating. You can lavish yourself and any number of other creatures with luxuries whenever you start a long rest at the cost of 100 gold per creature. Each creature lavished in this way is cured of all diseases and poison, becomes immune to poison and being frightened, and makes all Wisdom saving throws with advantage. A creature's hit point maximum also increases by 2d10, and it gains the same number of hit points. These benefits last for 24 hours.",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Survival",
+      "description": "The universe doesn't care if you live or die. Survival is the frantic, moment-to-moment process of keeping the jaws from snapping — always just one more day, one more breath until the pressure passes.",
+      "src_inspiration": "Scraping By. You find opportunity in desperation and possess a knack for navigating immediate peril. You gain inspiration whenever you succeed on a saving throw.",
+      "inspiration_feat": "Keep Moving. You can spend your inspiration to take the Dash or Disengage action as a bonus action on your turn. Additionally, for the next hour, your Speed increases by 10 feet.",
+      "fullfillment": "Found Freedom. You've walked through the storm and made it to the other side. You ignore the penalties of the 1st level of fatigue and the 1st level of strife. Additionally, you have advantage on all Insight checks.",
+      "reference": "Alpha Star Magazine #1"
+    },
+    {
+      "name": "Ascendance",
+      "description": "The universe isn't just a place to endure; it's a hunting ground — a stage waiting for a star. It offers power, wealth, and influence to those bold, cunning, or ruthless enough to seize it.",
+      "src_inspiration": "Momentum. You feed on the tangible proof of your rising dominance. You gain inspiration whenever you succeed on a Charisma check.",
+      "inspiration_feat": "Press the Advantage. When you cause a creature to make a saving throw, you can spend your inspiration as a reaction to impose disadvantage on that saving throw.",
+      "fullfillment": "Apex Predator. You gain expertise in Intimidation and Persuasion checks. Additionally, when a creature makes an Insight check to discern your intentions, the creature makes the check with disadvantage.",
+      "reference": "Alpha Star Magazine #1"
     }
   ]
 }

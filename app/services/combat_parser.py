@@ -22,6 +22,7 @@ _QUOTE_PREFIX = re.compile(r"^\s*>?\s*")
 _BULLET_PREFIX = re.compile(r"^[-*•]\s+")
 _HEADING = re.compile(r"^#{1,4}\s+(.+?)\s*$")
 _FIRST_INT = re.compile(r"(-?\d+)")
+_FIRST_COMMA_INT = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+)")
 _SIGNED_INT = re.compile(r"([+-]?\d+)")
 _PARENS_MOD = re.compile(r"\(([+-]?\d+)\)")
 _THRESHOLDS_RE = re.compile(r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)")
@@ -462,9 +463,9 @@ def parse_combat_stats(
         if "hp_max" not in out:
             val = _extract_labeled_value(ln, ("hit points", "hp"))
             if val is not None:
-                m_hp = _FIRST_INT.search(val)
+                m_hp = _FIRST_COMMA_INT.search(val)
                 if m_hp:
-                    out["hp_max"] = max(0, int(m_hp.group(1)))
+                    out["hp_max"] = max(0, int(m_hp.group(1).replace(",", "")))
 
         if "dr" not in out:
             val = _extract_labeled_value(ln, ("damage reduction", "dr"))

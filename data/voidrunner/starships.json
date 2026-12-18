@@ -1,0 +1,1111 @@
+{
+  "style": "Voidrunner",
+  "kind": "equipment",
+  "items": [
+    {
+      "name": "Concolkra",
+      "type": "Vehicle",
+      "value": "4,403,200 cr",
+      "weight": "1,250 ft (up to a mile)",
+      "effects": {
+        "summary": "Grade 8 Space Station — AC 12 (armored), HP 5,000, Shields 0, Impulse —, FTL —, Crew 128/5,000 (automated systems).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Concolkra\n> *Grade 8 Space Station (Cost: 4,403,200 cr)*\n> ___\n> - **Armor Class** 12 (armored)\n> - **Hit Points** 5,000\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 28\n> - **Speed** Impulse — · FTL —\n> - **Crew** 128/5,000 (automated systems) · **Size** 1,250 ft (up to a mile) · **Supply** 3480 (0/day) · **Cargo** 3,200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |58 (+24)|4 (-3)|58 (+24)|16 (+3)|\n> ___\n> - **Saving Throws** Constitution\n> - **Damage Resistances** all damage types\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (4), Engineering (1), Hangar (4), Leisure Deck (2), Medical Bay (2), Operations Center (2), Science Bay (4), Passenger Deck (2) Systems Armored, Escape Pods, Reinforced Networks Starfighters/Shuttles 32\n> ___\n> ### Weapon Mounts\n> ***1x heavy projectile point defense.*** Ranged Weapon Attack: 1 turret, short range, automated (starfighters). Hit: 32 (9d6) piercing damage.\n> ***4x medium plasma cannon.*** Ranged Weapon Attack: 1f/1p/1s/1a, medium range, assault. Hit: 21 (6d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This station’s AC increases by +2 (included).\n> ***Escape Pods.*** This station has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Reinforced Networks.*** The station’s computer system and networks are protected against electronic attacks. This station’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The station can supply gear with individual items up to a total value of 2,000 cr from the Clothing, Containers, General Gear, Medicine, Security Gear, Survival Gear equipment categories. The equipment must still be paid for.\n> ***Immense Size.*** Stations of this type are so large, with so many redundant systems and pure volume, that their ability to ignore damage increases dramatically. This vessel has resistance to all damage types.\n> ***Automated Systems.*** With largely automated systems, the crew requirements for this station are reduced by half (included). This does not reduce the number of colonists the vessel can transport.\n> ***Self-Sustaining.*** The space station is completely self-sustaining with regenerative fuel and food sources. The ship requires no Supply, and provides fully for those aboard."
+      },
+      "description": "The Concolkra is a wheel-shaped space station, over a kilometer in diameter. Once a communications relay for Ninemoon, it was abandoned years ago.\n\nGrade 8 Space Station — AC 12 (armored), HP 5,000, Shields 0, Impulse —, FTL —, Crew 128/5,000 (automated systems).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "Imperium Starfighter",
+      "type": "Vehicle",
+      "value": "1,100 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Imperial Starfighter — AC 11 + Dex, HP 120, Speed Fast, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Imperium Starfighter\n> *Imperial Starfighter (Cost: 1,100 cr)*\n> ___\n> - **Armor Class** 11 + Dex\n> - **Hit Points** 120\n> - **Speed** Fast\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Light blaster cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) fire damage.\n> ***Single torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (2), salvo. Hit: 55 (5d20) force damage."
+      },
+      "description": "Standard fast starfighter deployed from Imperium warships such as the IWS Edict.\n\nImperial Starfighter — AC 11 + Dex, HP 120, Speed Fast, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "IWS Edict",
+      "type": "Vehicle",
+      "value": "3,077,600 cr",
+      "weight": "2120 ft",
+      "effects": {
+        "summary": "Grade 7 Warship — AC 12 (armored), HP 3,300, Shields 40, Impulse Slow (4), FTL 8, Crew 128/5,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## IWS Edict\n> *Grade 7 Warship (Cost: 3,077,600 cr)*\n> ___\n> - **Armor Class** 12 (armored)\n> - **Hit Points** 3,300\n> - **Shields** 40 (Recharge: medium (5)) · **Hacking DC** 26\n> - **Speed** Impulse Slow (4) · FTL 8\n> - **Crew** 128/5,000 · **Size** 2120 ft · **Supply** 1960 (64/day) · **Cargo** 2,800 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |54 (+22)|6 (-2)|54 (+22)|18 (+4)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (4), Engineering (1), Hangar (4), Leisure Deck (1), Medical Bay (2), Science Bay (2), Weapon Deck (4) Systems Armored, Escape Pods, Reinforced Networks Starfighters/Shuttles 28\n> ___\n> ### Weapon Mounts\n> ***4x heavy projectile point defense.*** Ranged Weapon Attack: 1f/1p/1s/1a, short range, automated (starfighters). Hit: 32 (9d6) piercing damage.\n> ***1x heavy laser superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (slow), imprecise. Hit: 315 (30d20) radiant damage.\n> ***1x dual ion torpedo salvo.*** Ranged Weapon Attack: 1f, medium range, ammunition (5), salvo. Hit: 126 (12d20) force damage.\n> ***2x heavy ion weapon battery.*** Ranged Weapon Attack: 1p/1s, medium range, simple. Hit: 53 (15d6) force damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by +2 (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 7,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage.\n> ***Isolated Systems.*** This ship is harder to hack, with more hardwired systems or systems which are not networked than usual. The ship and its decks gain a +1 hacking DC bonus.\n> ***Constant Barrage.*** Larger warships are designed to keep their guns constantly firing for even sustained battles. The power point cost of any system actions made for weapon decks from ships of this grade cost 1 less power point to perform (minimum 1 power point).\n> ***High Ordnance.*** The largest warships are spacefaring engines of destruction. Whenever a damage die rolled for a weapon fired from a ship of this grade results in a 1 or 2, reroll that damage die and use the new result."
+      },
+      "description": "The IWS Edict is one of the Imperium’s most powerful warships, a Chimera-class battleship commanded by Captain Ojjec Fain. Along with its massive laser superweapon, it carries a complement of 32 starfighters.\n\nGrade 7 Warship — AC 12 (armored), HP 3,300, Shields 40, Impulse Slow (4), FTL 8, Crew 128/5,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "Orrigan's Claw Starfighter",
+      "type": "Vehicle",
+      "value": "1,000 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Pirate Starfighter — AC 12 + Dex, HP 100, Speed Fast, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Orrigan's Claw Starfighter\n> *Pirate Starfighter (Cost: 1,000 cr)*\n> ___\n> - **Armor Class** 12 + Dex\n> - **Hit Points** 100\n> - **Speed** Fast\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Light blaster cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) fire damage.\n> ***Single sonic torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) thunder/sonic damage."
+      },
+      "description": "Fast pirate starfighter flown by Orrigan's Claw raiders, outfitted with a light blaster cannon and sonic torpedo.\n\nPirate Starfighter — AC 12 + Dex, HP 100, Speed Fast, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "Unity's Joy Starfighter",
+      "type": "Vehicle",
+      "value": "1,000 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Defense Starfighter — AC 12 + Dex, HP 150, Speed Average, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Unity's Joy Starfighter\n> *Defense Starfighter (Cost: 1,000 cr)*\n> ___\n> - **Armor Class** 12 + Dex\n> - **Hit Points** 150\n> - **Speed** Average\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Light assault cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) piercing damage.\n> ***Single torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) force damage."
+      },
+      "description": "Durable defense starfighter launched from the mining ship Unity's Joy.\n\nDefense Starfighter — AC 12 + Dex, HP 150, Speed Average, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "Unity’s Joy",
+      "type": "Vehicle",
+      "value": "28,200 cr",
+      "weight": "450 ft",
+      "effects": {
+        "summary": "Grade 3 Mining Ship — AC 14, HP 600, Shields 40, Impulse Slow (4), FTL 6, Crew 8/8 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Unity’s Joy\n> *Grade 3 Mining Ship (Cost: 28,200 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 600\n> - **Shields** 40 (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Slow (4) · FTL 6\n> - **Crew** 8/8 (advanced AI) · **Size** 450 ft · **Supply** 120 (4/day) · **Cargo** 600 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (2), Engineering (1), Hangar (2), Leisure Deck (1), Medical Bay (1), Mining Haul (2), Science Bay (2), Passenger Deck (1) Systems Advanced AI, Escape Pods, Lander, Tractor Beam Starfighters/Shuttles 6\n> ___\n> ### Weapon Mounts\n> ***2x light ion cannon.*** Ranged Weapon Attack: 1p/1s, short range, assault. Hit: 14 (4d6) force damage.\n> ***1x dual plasma torpedo salvo.*** Ranged Weapon Attack: 1f, medium range, ammunition (2), salvo. Hit: 110 (10d10) fire damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Lander.*** This ship is capable of landing on a planetary surface.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Mining Gear.*** Mining vessels are quite adept at their namesake trade. Any creature crewing a ship of this grade gains an expertise die on the Mine journey activity.\n> ***Earnings.*** This vessel earns money constantly. Each week the ship earns 60 credits.\n> ***Redundant Systems.*** Mining vessels of this grade are tested rigorously, battered constantly, and filled with system redundancies to ensure the ship keeps mining. The first time a ship of this grade would suffer a critical malfunction it doesn't suffer it instead. Once a ship ignores a critical malfunction in this way it can't do so again for the next 24 hours."
+      },
+      "description": "The Unity’s Joy is an independent ‘collector ship’, designed to land on a planetary body and form the basis of a mining colony. A privately-owned Nebula-class ship, It is currently owned and commanded by Overseer Werdna Anglebright, and is gathering resources at the planet Ninemoon.\n\nGrade 3 Mining Ship — AC 14, HP 600, Shields 40, Impulse Slow (4), FTL 6, Crew 8/8 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Escape from Death Planet"
+    },
+    {
+      "name": "All-Master Class Transport",
+      "type": "Vehicle",
+      "value": "22,000 cr",
+      "weight": "705 ft",
+      "effects": {
+        "summary": "Grade 3 Cargo Ship — AC 17 (armored), HP 600, Shields 0, Impulse Slow (4), FTL 4, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## All-Master Class Transport\n> *Grade 3 Cargo Ship (Cost: 22,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 600\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 16\n> - **Speed** Impulse Slow (4) · FTL 4\n> - **Crew** 8/100 · **Size** 705 ft · **Supply** 240 (4/day) · **Cargo** 600 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Weapon Deck (1) Systems Armored, Escape Pods, Tractor Beam Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***1x dual projectile torpedo salvo.*** Ranged Weapon Attack: 1f, medium range, ammunition (2), salvo. Hit: 110 (10d10) piercing damage.\n> ***4x light plasma weapon battery.*** Ranged Weapon Attack: 2p/2s, short range, simple. Hit: 18 (5d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included)..\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 300 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity of this ship is multiplied by its grade and its Supply capacity is doubled (included).\n> ***Empty Space.*** A cargo vessel is largely composed of cargo decks, meaning that damage to the ship is often non-critical. This ship does not suffer a critical malfunction when it takes 25% of its total hit points in one attack."
+      },
+      "description": "A modification of an old Sulacco-class troop transport, and similar in capability, this ugly vessel is a large, short-ranged armed transport, converted to carry up to 200 prisoners at a time in modified cargo holds, often with just a skeleton crew to run the ship. Slow and ponderous, it is still well-armed with a pair of forward mounted concussion missiles and two broadside blasters on each flank. An All-Master transport typically carries three Rombdah-class shuttles.\n\nGrade 3 Cargo Ship — AC 17 (armored), HP 600, Shields 0, Impulse Slow (4), FTL 4, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Balor Class Armed Merchant",
+      "type": "Vehicle",
+      "value": "11,600 cr",
+      "weight": "416 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 17 (armored), HP 400, Shields 15% (60), Impulse Average (6), FTL 6, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Balor Class Armed Merchant\n> *Grade 2 Cargo Ship (Cost: 11,600 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 400\n> - **Shields** 15% (60) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Average (6) · FTL 6\n> - **Crew** 4/40 · **Size** 416 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1) Systems Armored, Escape Pods, Luxurious Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x medium projectile point defense.*** Ranged Weapon Attack: 1p/1s, short range, automated (starfighters). Hit: 21 (6d6) piercing damage.\n> ***1x medium plasma cannon.*** Ranged Weapon Attack: 1f, medium range, assault. Hit: 21 (6d6) fire damage.\n> ***2x light laser weapon battery.*** Ranged Weapon Attack: 1p/1s, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Luxurious.*** The accommodations on this ship are extremely comfortable. Crew and passengers gain an expertise die when undertaking the R&R journey activity.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity of this ship is multiplied by its grade and its Supply capacity is doubled (included)."
+      },
+      "description": "An older model, this mid-ranged trading vessel boasts 400 tons of cargo space. The Balor-class is a well-appointed ship, and sought after by traders who enjoy a little comfort on their voyages. The Balor experimented with integrated defense systems which used a dedicated system to combine point defenses and shields at the same time. The system was mostly successful, especially when the vessel’s light armor was also taken into account, making the Balor a tricky target for pirates. The Balor’s shuttlebay has space for two shuttles.\n\nGrade 2 Cargo Ship — AC 17 (armored), HP 400, Shields 15% (60), Impulse Average (6), FTL 6, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Bors Class Freighter",
+      "type": "Vehicle",
+      "value": "6,450 cr",
+      "weight": "226 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 15, HP 400, Shields 20% (80), Impulse Slow (4), FTL 5, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Bors Class Freighter\n> *Grade 2 Cargo Ship (Cost: 6,450 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 20% (80) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Slow (4) · FTL 5\n> - **Crew** 4/40 · **Size** 226 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1) Systems Hidden Compartments Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light ion cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) force damage.\n> ___\n> ### Special Properties\n> ***Hidden Compartments.*** 10% of the cargo space on this vessel is hidden. Items stored in this hidden space cannot be found without a DC 15 Investigation check.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included)."
+      },
+      "description": "This small, inexpensive short-range hauler is designed to carry large amounts of cargo in comfortable style. Usually, these ships can be seen dutifully hauling minerals and machine parts, used as workhorses by commercial enterprises.\n\nGrade 2 Cargo Ship — AC 15, HP 400, Shields 20% (80), Impulse Slow (4), FTL 5, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Bossman Class Cargo Shuttle",
+      "type": "Vehicle",
+      "value": "750 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Cargo Shuttle — AC 10 + Dex, HP 180, Speed Slow, Crew 3, Save Constitution.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Bossman Class Cargo Shuttle\n> *Cargo Shuttle (Cost: 750 cr)*\n> ___\n> - **Armor Class** 10 + Dex\n> - **Hit Points** 180\n> - **Speed** Slow\n> - **Crew** 3 · **Saving Throw** Constitution"
+      },
+      "description": "Bare-bones sublight cargo shuttle with space for over 15 tons of cargo and twin turbo fusion engines (no FTL, no passenger seating).\n\nCargo Shuttle — AC 10 + Dex, HP 180, Speed Slow, Crew 3, Save Constitution.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Buster Class Freighter",
+      "type": "Vehicle",
+      "value": "2,800 cr",
+      "weight": "121 ft",
+      "effects": {
+        "summary": "Grade 1 Cargo Ship — AC 16, HP 200, Shields 0, Impulse Fast (8), FTL 2, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Buster Class Freighter\n> *Grade 1 Cargo Ship (Cost: 2,800 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 12\n> - **Speed** Impulse Fast (8) · FTL 2\n> - **Crew** 2/4 · **Size** 121 ft · **Supply** 30 (1/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (2), Engineering (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> - None\n> ___\n> ### Special Properties\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 100 credits."
+      },
+      "description": "This small short-range freighter is only suited for inter-system trips, stretching occasionally to neighboring star systems; and even a nearby star system just a parsec away requires a journey of five months at its top speed of FTL-2. A crew of four and a decent cargo capacity, it’s a basic unarmed space-truck, and many of them can be seen moving about within a given system. These ships are ubiquitous, affordable, and small freight companies often use fleets of them for delivery services.\n\nGrade 1 Cargo Ship — AC 16, HP 200, Shields 0, Impulse Fast (8), FTL 2, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Caliko Class Freighter",
+      "type": "Vehicle",
+      "value": "6,450 cr",
+      "weight": "265 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 15, HP 400, Shields 10% (40), Impulse Average (6), FTL 5, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Caliko Class Freighter\n> *Grade 2 Cargo Ship (Cost: 6,450 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 10% (40) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Average (6) · FTL 5\n> - **Crew** 4/40 · **Size** 265 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Medical Bay (1), Systems Escape Pods, Hidden Compartments Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light plasma cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) fire damage.\n> ___\n> ### Special Properties\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours. Hidden Compartments. 10% of the cargo space on this vessel is hidden. Items stored in this hidden space cannot be found without a DC 15 Investigation check.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included)."
+      },
+      "description": "The Calico-class is a larger freighter than the Buster, with a significantly longer range, although its cargo capacity is roughly similar. It’s even equipped with point defenses and a small pulse blaster.\n\nGrade 2 Cargo Ship — AC 15, HP 400, Shields 10% (40), Impulse Average (6), FTL 5, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Catino Class Privateer",
+      "type": "Vehicle",
+      "value": "9,500 cr",
+      "weight": "209 ft",
+      "effects": {
+        "summary": "Grade 2 Warship — AC 15, HP 440, Shields 35% (154), Impulse Fast (8), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Catino Class Privateer\n> *Grade 2 Warship (Cost: 9,500 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 440\n> - **Shields** 35% (154) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Fast (8) · FTL 4\n> - **Crew** 4/40 · **Size** 209 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***2x light plasma weapon battery.*** Ranged Weapon Attack: 1p/1s, short range, simple. Hit: 18 (5d6) fire damage.\n> ___\n> ### Special Properties\n> ***Built For War.*** Attack rolls made with weapons from this ship gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included)."
+      },
+      "description": "A common pirate vessel, the Catino is no match for a naval starship, but can be quite a threat to a small unarmed merchant or cargo vessel. Pirates often use Catino-class ships in small groups, nipping and hounding at larger prey.\n\nGrade 2 Warship — AC 15, HP 440, Shields 35% (154), Impulse Fast (8), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Celeres Class Corvette",
+      "type": "Vehicle",
+      "value": "14,600 cr",
+      "weight": "275 ft",
+      "effects": {
+        "summary": "Grade 2 Warship — AC 15, HP 440, Shields 35% (154), Impulse Fast (8), FTL 5, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Celeres Class Corvette\n> *Grade 2 Warship (Cost: 14,600 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 440\n> - **Shields** 35% (154) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Fast (8) · FTL 5\n> - **Crew** 4/40 · **Size** 275 ft · **Supply** 60 (2/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (1) Systems Reinforced Networks Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x light projectile cannon.*** Ranged Weapon Attack: 2f, short range, assault. Hit: 14 (4d6) piercing damage.\n> ***2x single sonic torpedo launcher.*** Ranged Weapon Attack: 1p/1s, medium range, ammunition (1), salvo. Hit: 55 (5d20) thunder damage.\n> ***2x light laser weapon battery.*** Ranged Weapon Attack: 1f/1a, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included)."
+      },
+      "description": "Many combat vessels are ugly; the Celeres is not. A fast and stylish combat ship, and well-armed for a ship of its size, its primary role is as a rapid patrol ship designed to respond quickly to an emergency or combat situation, and as an inner-system police force vessel. The Celeres-class is a small ship; despite its size, it is well-armed with two projectile cannons, two concussion missile launchers, and two quad laser cannons. For defense the Celeres relies on speed, a single shield generator, and a set of point defense guns for missile/fighter defense. It does not have a particularly strong hull, so must rely on its defenses and speed to stay intact. Two Skylark-class shuttle sit in a hangar in the bow section of the vessel. This serves as a boarding ship for the marines, and also doubles as a general runabout for the crew or, in an emergency, a life boat.\n\nGrade 2 Warship — AC 15, HP 440, Shields 35% (154), Impulse Fast (8), FTL 5, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Conrad Class Tug",
+      "type": "Vehicle",
+      "value": "5,200 cr",
+      "weight": "231 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 15, HP 400, Shields 0, Impulse Slow (4), FTL 2, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Conrad Class Tug\n> *Grade 2 Cargo Ship (Cost: 5,200 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 14\n> - **Speed** Impulse Slow (4) · FTL 2\n> - **Crew** 4/40 · **Size** 231 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Systems Escape Pods, Tractor Beam Starfighters/Shuttles 2\n> ___\n> ### Special Properties\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included)."
+      },
+      "description": "A commercial towing hauler, this 176m starship is able to pull objects many times its own mass behind it—the vessel is rated for six million tons of haulage capacity. These tugs are designed for long-range deep-space haulage contracts, and can operate with a skeleton crew (which tends to spend much of the journey in cryogenic sleep). The Conrad also carries a pair of Bossman-class cargo shuttles.\n\nGrade 2 Cargo Ship — AC 15, HP 400, Shields 0, Impulse Slow (4), FTL 2, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "D'hanga \"Vulture\" Class Bomber",
+      "type": "Vehicle",
+      "value": "1,200 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Starfighter Bomber — AC 12 + Dex, HP 130, Speed Average, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## D'hanga \"Vulture\" Class Bomber\n> *Starfighter Bomber (Cost: 1,200 cr)*\n> ___\n> - **Armor Class** 12 + Dex\n> - **Hit Points** 130\n> - **Speed** Average\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Light assault cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) piercing damage.\n> ***2x single torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) force damage. Capital ships or ground targets only; both torpedoes can launch in one attack action."
+      },
+      "description": "One-man heavy bomber armed with F'zah cluster bombs and feared by naval capital ship crews.\n\nStarfighter Bomber — AC 12 + Dex, HP 130, Speed Average, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Daemon Class Corsair",
+      "type": "Vehicle",
+      "value": "25,350 cr",
+      "weight": "583 ft",
+      "effects": {
+        "summary": "Grade 3 Warship — AC 14, HP 660, Shields 20% (132), Impulse Average (6), FTL 5, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Daemon Class Corsair\n> *Grade 3 Warship (Cost: 25,350 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 660\n> - **Shields** 20% (132) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Average (6) · FTL 5\n> - **Crew** 8/100 · **Size** 583 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1), Weapon Deck (1) Systems Tractor Beam Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light ion cannon.*** Ranged Weapon Attack: 1a, short range, assault. Hit: 14 (4d6) force damage.\n> ***2x single torpedo launcher.*** Ranged Weapon Attack: 1f/1a, medium range, ammunition (1), salvo. Hit: 55 (5d20) damage.\n> ***2x medium weapon battery.*** Ranged Weapon Attack: 2f, medium range, simple. Hit: 35 (10d6) damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "This large, well-armed vessel is the king of raiding ships. With a massive hold, an ion beam capable of disrupting its targets, and usually boasting raiding parties of pirates, most merchant ships know to run if they detect a Daemon approaching.\n\nGrade 3 Warship — AC 14, HP 660, Shields 20% (132), Impulse Average (6), FTL 5, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Drake Class Frigate",
+      "type": "Vehicle",
+      "value": "34,200 cr",
+      "weight": "754 ft",
+      "effects": {
+        "summary": "Grade 3 Warship — AC 14, HP 660, Shields 40% (264), Impulse Average (6), FTL 8, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Drake Class Frigate\n> *Grade 3 Warship (Cost: 34,200 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 660\n> - **Shields** 40% (264) (Recharge: fast (4)) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 8\n> - **Crew** 8/100 · **Size** 754 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Weapon Deck (2) Systems Tractor Beam, Reinforced Networks Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***2x medium laser cannon.*** Ranged Weapon Attack: 2f, medium range, assault. Hit: 21 (6d6) radiant damage.\n> ***2x single plasma torpedo launcher.*** Ranged Weapon Attack: 1p/1s, medium range, ammunition (1), salvo. Hit: 55 (5d20) fire damage.\n> ***1x dual sonic minelayer.*** The next time a ship or spacefaring creature enters a mined combat zone, it makes a saving throw against your starfighter or system maneuver DC, taking 110 (10d10) thunder damage on a failure and removing the mines.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "This mainstay of many a navy, the Drake-class frigate is a powerful vessel; heavily armed, well-shielded, and superbly equipped, these ships often accompany larger cruisers and form the backbone of many task forces. Some Drakes are also assigned to frontier operations, and undertake long-range, deep space missions, but most patrol in settled space. Three Skylark-class shuttles sit in the shuttlebay.\n\nGrade 3 Warship — AC 14, HP 660, Shields 40% (264), Impulse Average (6), FTL 8, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Endeavour Class Cruiser",
+      "type": "Vehicle",
+      "value": "66,600 cr",
+      "weight": "954 ft",
+      "effects": {
+        "summary": "Grade 4 Explorer — AC 13, HP 1,000, Shields 40% (400), Impulse Average (6), FTL 10, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Endeavour Class Cruiser\n> *Grade 4 Explorer (Cost: 66,600 cr)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 1,000\n> - **Shields** 40% (400) (Recharge: medium (5)) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 10\n> - **Crew** 16/250 · **Size** 954 ft · **Supply** 2400 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Science Bay (2) Systems Escape Pods, Tractor Beam, Diplomatic Quarters Starfighters/Shuttles 4\n> ___\n> ### Weapon Mounts\n> ***2x dual plasma torpedo salvo.*** Ranged Weapon Attack: 2f, medium range, ammunition (2), salvo. Hit: 110 (10d10) fire damage.\n> ***6x medium plasma weapon battery.*** Ranged Weapon Attack: 2f/2p/2s, medium range, simple. Hit: 35 (10d6) fire damage.\n> ___\n> ### Special Properties\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Communications & Computing, Containers, General Gear, Medicine, Scientific Gear, Survival Gear equipment categories. The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Sensors.*** Exploration craft are designed to scan the farthest reaches for the faintest signals. Checks made for the Scan journey activity have advantage.\n> ***Research Labs.*** Science checks made aboard the ship gain an expertise die.\n> ***5-Year Mission.*** This craft is designed for long, multi-year missions. It can carry ten times the normal amount of Supply."
+      },
+      "description": "Built for deep space exploration, and backed up by considerable firepower, the Endeavour-class is a prestigious vessel type. These ships are capable of extensive, long term missions ranging from research to exploration and can even be pressed into service in military assignments where force projection is important. An Endeavour is capable of extremely long duration missions, and is often out of contact for extended periods of time. For this reason, the ships are extremely capable when they need to defend themselves, with high specification shields and a powerful array of torpedoes and phasers. The hangar deck of an Endeavour contains three Skylark-class shuttles, and one Bossman-class cargo shuttle.\n\nGrade 4 Explorer — AC 13, HP 1,000, Shields 40% (400), Impulse Average (6), FTL 10, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Excalibur Class Battleship",
+      "type": "Vehicle",
+      "value": "527,000 cr",
+      "weight": "1613 ft",
+      "effects": {
+        "summary": "Grade 6 Warship — AC 11, HP 2,200, Shields 50% (1100), Impulse Average (6), FTL 11, Crew 64/64 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Excalibur Class Battleship\n> *Grade 6 Warship (Cost: 527,000 cr)*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 2,200\n> - **Shields** 50% (1100) (Recharge: fast (4)) · **Hacking DC** 22\n> - **Speed** Impulse Average (6) · FTL 11\n> - **Crew** 64/64 (advanced AI) · **Size** 1613 ft · **Supply** 960 (32/day) · **Cargo** 600 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |50 (+20)|8 (-1)|50 (+20)|14 (+2)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (2), Medical Bay (1), Weapon Deck (2) Systems Advanced AI, Escape Pods, Tractor Beam Starfighters/Shuttles 12\n> ___\n> ### Weapon Mounts\n> ***4x heavy laser cannon.*** Ranged Weapon Attack: 2f/1p/1s, long range, assault. Hit: 28 (8d6) radiant damage.\n> ***2x dual plasma torpedo salvo.*** Ranged Weapon Attack: 2f, medium range, ammunition (5), salvo. Hit: 126 (12d20) fire damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 6,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage.\n> ***Isolated Systems.*** This ship is harder to hack, with more hardwired systems or systems which are not networked than usual. The ship and its decks gain a +1 hacking DC bonus.\n> ***Constant Barrage.*** Larger warships are designed to keep their guns constantly firing for even sustained battles. The power point cost of any system actions made for weapon decks from ships of this grade cost 1 less power point to perform (minimum 1 power point)."
+      },
+      "description": "The Excalibur-class was something of an experiment, and not an entirely successful one. The technological limits at the time of construction meant that compromises had to be made both in terms of firepower and in terms of basic onboard facilities. The result was a powerful battleship, with long range, high-damage capabilities and superb shielding, but a ship which was near to spartan inside despite the engineers cramming in as many crew facilities as they could in what they later termed an extreme spatial design challenge. Crews of Excalibur-class ships tend to grumble at the conditions in which they have to work, but nobody can deny that the ship is a force to be reckoned with. The Excalibur has an expansive flight deck which contains eight Skylark-class shuttles and four Bossman-class cargo shuttles.\n\nGrade 6 Warship — AC 11, HP 2,200, Shields 50% (1100), Impulse Average (6), FTL 11, Crew 64/64 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Falchion Class Speed Ship",
+      "type": "Vehicle",
+      "value": "4,700 cr",
+      "weight": "100-200 ft (a clock tower)",
+      "effects": {
+        "summary": "Grade 1 Yacht — AC 16, HP 200, Shields 0, Impulse Fast (8), FTL 9, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Falchion Class Speed Ship\n> *Grade 1 Yacht (Cost: 4,700 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 12\n> - **Speed** Impulse Fast (8) · FTL 9\n> - **Crew** 2/4 · **Size** 100-200 ft (a clock tower) · **Supply** 30 (1/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Leisure Deck (1) Systems Escape Pods, Lander Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light laser cannon.*** Ranged Weapon Attack: 1 turret, short range, assault. Hit: 14 (4d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Lander.*** This ship is capable of landing on a planetary surface.\n> ***Fast.*** Yachts are fast. This vessel gains a +1 bonus to its FTL Speed. Fipluchu Kalush Research Ship The Fipluchu Kalush-class is a well-appointed ship, with state-of-the art laboratories and sensor systems. The ship is no slouch when it comes to defense, either, with its strong shield generators and its four pulse casters which cover a 360-degree fire arc between them. Three Vosh Kalush-class shuttles sit on the hangar deck."
+      },
+      "description": "This small, fast ship is designed for one thing: speed. Its powerful sublight ion engine is able to propel it to 20% of light speed, able to travel one AU in half an hour. The Falchion has a crew of three, and space for two passengers, and is a common entrant into racing competitions or—more rarely—a getaway craft by those with less honest motives. The Falchion-class is lightly armed with a single blaster cannon, but it is little match for any combat capable spacecraft.\n\nGrade 1 Yacht — AC 16, HP 200, Shields 0, Impulse Fast (8), FTL 9, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Fipluchu Kalush Class Research Ship",
+      "type": "Vehicle",
+      "value": "24,700 cr",
+      "weight": "400–600 ft (an ocean liner)",
+      "effects": {
+        "summary": "Grade 3 Science Vessel — AC 14, HP 600, Shields 40% (240), Impulse Average (6), FTL 8, Crew 8/8 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Fipluchu Kalush Class Research Ship\n> *Grade 3 Science Vessel (Cost: 24,700 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 600\n> - **Shields** 40% (240) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Average (6) · FTL 8\n> - **Crew** 8/8 (advanced AI) · **Size** 400–600 ft (an ocean liner) · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity, Wisdom\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Science Bay (2) Systems Advanced AI, Tractor Beam Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***4x light laser weapon battery.*** Ranged Weapon Attack: 2f/1p/1s, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Advanced Sensors.*** Ability checks made using the science bay gain an expertise die on ships of this grade.\n> ***Advanced Equipment.*** The DC of system actions made using the science bay is increased by 2 on ships of this grade.\n> ***Powered Labs.*** Science vessels have extra power devoted to scientific apparatus. The power point cost of any system actions made for science lab deck from ships of this grade cost 1 less power point to perform (minimum 1 power point)."
+      },
+      "description": "Grade 3 Science Vessel — AC 14, HP 600, Shields 40% (240), Impulse Average (6), FTL 8, Crew 8/8 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Firebug Class Transport",
+      "type": "Vehicle",
+      "value": "3,850 cr",
+      "weight": "219 ft",
+      "effects": {
+        "summary": "Grade 1 Cargo Ship — AC 16, HP 200, Shields 10% (20), Impulse Slow (4), FTL 3, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Firebug Class Transport\n> *Grade 1 Cargo Ship (Cost: 3,850 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 10% (20) (Recharge: medium (5)) · **Hacking DC** 12\n> - **Speed** Impulse Slow (4) · FTL 3\n> - **Crew** 2/4 · **Size** 219 ft · **Supply** 30 (1/day) · **Cargo** 100 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Medical Bay (1) Systems Escape Pods, Lander, Tractor Beam Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light projectile weapon battery.*** Ranged Weapon Attack: 1 turret, short range, simple. Hit: 18 (5d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Lander.*** This ship is capable of landing on a planetary surface.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 100 credits."
+      },
+      "description": "An older design, the Firebug is used as freighter, trader, transport, even as a passenger vessel. The older advertising for the Firebug boasted that it’s cargo hold could accommodate a herd of cattle. The standard configuration has room for passengers, crew, and some basic amenities, along with an inexpensive tractor beam system used to maneuver cargo. The Firebug-class features a single rear ion engine and a separate hyperdrive. Its operational range allows it to reach the closest neighboring stars, but journeys of that length are prohibitively long with the vessel’s relatively weak hyperdrive. More often, the hyperdrive sees use in-system, often illegally. Firebugs have a reputation for being reliable, with numerous ships still in operation. The Firebug is still produced to this day.\n\nGrade 1 Cargo Ship — AC 16, HP 200, Shields 10% (20), Impulse Slow (4), FTL 3, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "F’kvok “Warhorse” Class Freighter",
+      "type": "Vehicle",
+      "value": "12,800 cr",
+      "weight": "406 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 15, HP 400, Shields 40% (160), Impulse Average (6), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## F’kvok “Warhorse” Class Freighter\n> *Grade 2 Cargo Ship (Cost: 12,800 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 40% (160) (Recharge: slow (6)) · **Hacking DC** 14\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 4/40 · **Size** 406 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1) Systems — Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***1x dual sonic torpedo salvo.*** Ranged Weapon Attack: 1f, medium range, ammunition (2), salvo. Hit: 110 (10d10) thunder damage.\n> ***2x light projectile weapon battery.*** Ranged Weapon Attack: 2f, short range, simple. Hit: 18 (5d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included). Gr’hark “Blitz” Class Fast Frigate One of the fastest warships, the Gr’hark-class is designed for rapid deployment. Using its cloaking device, this six-man gunboat can reach a target quickly and quietly, launch a pair of attack fighters, before delivering a lethal barrage with its considerable armament. The shuttlebay contains two Vak-class fighters."
+      },
+      "description": "The F’kvok is a mid-range freighter used to transport goods and armaments. It’s not a sturdy ship by any means, but its four Sk’atha shield generators are able to provide it with adequate protection, and its point defenses help to fend off enemy fighters. The F’kvok is armed with a pair of magnetic railgun and a single aft-facing nuclear warhead which can provide an unpleasant surprise for the unwary. On the marauder deck sits a pair of Shashta-class assault craft.\n\nGrade 2 Cargo Ship — AC 15, HP 400, Shields 40% (160), Impulse Average (6), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Grogolla Class Privateer",
+      "type": "Vehicle",
+      "value": "10,200 cr",
+      "weight": "354 ft",
+      "effects": {
+        "summary": "Grade 2 Warship — AC 17 (armored), HP 440, Shields 5% (22), Impulse Average (6), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Grogolla Class Privateer\n> *Grade 2 Warship (Cost: 10,200 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 440\n> - **Shields** 5% (22) (Recharge: medium) · **Hacking DC** 16\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 4/40 · **Size** 354 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Weapon Deck (1) Systems Armored, Cloaking Device, Reinforced Networks Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***2x light plasma cannon.*** Ranged Weapon Attack: 2f, short range, assault. Hit: 14 (4d6) fire damage.\n> ***2x single ion torpedo launcher.*** Ranged Weapon Attack: 1p/1s, medium range, ammunition (1), salvo. Hit: 55 (5d20) force damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included). Ha’Chadasak “Golem” Class Assault Carrier When one hundred bloodthirsty berserkers need to be delivered to a battle zone, there is no better tool for the job than a Ha’Chadasak assault carrier. These ships are formidable, with a 90-parsec range, bristling with armament, and a fleet of shuttles filled with berserkers ready to launch boarding actions; and with point defense cannons with an 8km range, they are extremely difficult to close with and engage. The hangar deck contains 30 starfighters and 10 Shashta-class assault craft."
+      },
+      "description": "Grade 2 Warship — AC 17 (armored), HP 440, Shields 5% (22), Impulse Average (6), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Gr’Hark Class Fast Frigate",
+      "type": "Vehicle",
+      "value": "17,800 cr",
+      "weight": "354 ft",
+      "effects": {
+        "summary": "Grade 2 Warship — AC 15, HP 440, Shields 30% (132), Impulse Fast (8), FTL 8, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Gr’Hark Class Fast Frigate\n> *Grade 2 Warship (Cost: 17,800 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 440\n> - **Shields** 30% (132) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Fast (8) · FTL 8\n> - **Crew** 4/40 · **Size** 354 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (1) Systems Cloaking Device, Reinforced Networks Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x single shock torpedo launcher.*** Ranged Weapon Attack: 1f/1a, medium range, ammunition (1), salvo. Hit: 55 (5d20) lightning damage.\n> ***4x light projectile weapon battery.*** Ranged Weapon Attack: 2f/1s/1p, short range, simple. Hit: 18 (5d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included). Grogalla Class Privateer Some starships are designed just for piracy. The Grogolla is one such vessel; a cloaking device, heavy armor, and a raiding party make this small ship something to be feared. Grogolla-class vessels lurk in shipping lanes up to ten parsecs outside settled regions."
+      },
+      "description": "Grade 2 Warship — AC 15, HP 440, Shields 30% (132), Impulse Fast (8), FTL 8, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Hachadasak \"Golem\" Class Assault Carrier",
+      "type": "Vehicle",
+      "value": "70,800 cr",
+      "weight": "902 ft",
+      "effects": {
+        "summary": "Grade 4 Carrier — AC 13, HP 1,000, Shields 30% (300), Impulse Average (6), FTL 6, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hachadasak \"Golem\" Class Assault Carrier\n> *Grade 4 Carrier (Cost: 70,800 cr)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 1,000\n> - **Shields** 30% (300) (Recharge: slow (6)) · **Hacking DC** 20\n> - **Speed** Impulse Average (6) · FTL 6\n> - **Crew** 16/250 · **Size** 902 ft · **Supply** 240 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Weapon Deck (1) Systems Tractor Beam, Cloaking Device, Reinforced Networks Starfighters/Shuttles 40\n> ___\n> ### Weapon Mounts\n> ***2x medium projectile point defense.*** Ranged Weapon Attack: 1p/1s, short range, automated (starfighters). Hit: 21 (6d6) piercing damage.\n> ***1x medium ion superweapon.*** Ranged Weapon Attack: 1f, ong range, countdown (medium), imprecise. Hit: 210 (20d20) force damage.\n> ***2x medium projectile weapon battery.*** Ranged Weapon Attack: 2f, medium range, simple. Hit: 35 (10d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Carrier Decks.*** Each hangar deck can each store and dock a number of starfighters equal to the ship grade multiplied by 10 instead of by 2 as normal (included).\n> ***Scramble.*** As a hangar deck action, the ship can launch all starfighters from a single hangar deck for a cost of 3 power points. Only one Scramble action can be taken each round.\n> ***Repair Bays.*** Carriers are well equipped to perform quick repairs on starfighters. The power point cost to perform the quick patch system maneuver is reduced by 1."
+      },
+      "description": "Grade 4 Carrier — AC 13, HP 1,000, Shields 30% (300), Impulse Average (6), FTL 6, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Hatakah “Steel Rain” Class Destroyer",
+      "type": "Vehicle",
+      "value": "27,900 cr",
+      "weight": "541 ft",
+      "effects": {
+        "summary": "Grade 3 Warship — AC 14, HP 660, Shields 40% (264), Impulse Average (6), FTL 5, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hatakah “Steel Rain” Class Destroyer\n> *Grade 3 Warship (Cost: 27,900 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 660\n> - **Shields** 40% (264) (Recharge: medium (5)) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 5\n> - **Crew** 8/100 · **Size** 541 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Weapon Deck (1) Systems Tractor Beam, Cloaking Device, Reinforced Networks Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***4x medium plasma point defense.*** Ranged Weapon Attack: 1f/1p/1s/1a, short range, automated (starfighters). Hit: 21 (6d6) fire damage.\n> ***2x medium projectile cannon.*** Ranged Weapon Attack: 2f, medium range, assault. Hit: 21 (6d6) piercing damage.\n> ***2x medium projectile weapon battery.*** Ranged Weapon Attack: 1p/1s, medium range, simple. Hit: 35 (10d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "A common destroyer class, the Hatakah is designed with a mid-range operational capacity, cloaks and electronic warfare capability, and some devastating magnetic railguns. The ship is designed with pure offense in mind, and its destructive capacity is immense, equal to that of a ship three times its size. The Hatakah is one of the most dangerous vessels ever to scour the spaceways, and it rightly deserves its moniker of “steel rain”. Three Shashta-class assault craft sit on the Hatakah’s marauder deck.\n\nGrade 3 Warship — AC 14, HP 660, Shields 40% (264), Impulse Average (6), FTL 5, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Hermes Class Courier",
+      "type": "Vehicle",
+      "value": "4,800 cr",
+      "weight": "196 ft",
+      "effects": {
+        "summary": "Grade 1 Yacht — AC 16, HP 200, Shields 15% (30), Impulse Fast (8), FTL 11, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Hermes Class Courier\n> *Grade 1 Yacht (Cost: 4,800 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 15% (30) (Recharge: medium (5)) · **Hacking DC** 12\n> - **Speed** Impulse Fast (8) · FTL 11\n> - **Crew** 2/4 · **Size** 196 ft · **Supply** 30 (1/day) · **Cargo** 100 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Medical Bay (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light ion cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) force damage.\n> ___\n> ### Special Properties\n> ***Fast.*** Yachts are fast. This vessel gains a +1 bonus to its FTL Speed (included)."
+      },
+      "description": "The Hermes series of couriers were fast ships. It was always a running joke that they’d been faster, but the control computer couldn’t fully handle the potential engine output. Designed to deliver parcels and messages, these couriers were regarded as top of the line 30 years ago, and they still hold up. Small, with a crew of 4, and light armaments, the Hermes-class is designed for those who need to get in and out of a system quickly. Those that can afford it sometimes have a cloaking device added, which makes this an extremely effective ship for subterfuge missions.\n\nGrade 1 Yacht — AC 16, HP 200, Shields 15% (30), Impulse Fast (8), FTL 11, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Homestead Class Homeship",
+      "type": "Vehicle",
+      "value": "1,906,900 cr",
+      "weight": "2,507 ft",
+      "effects": {
+        "summary": "Grade 7 Warship — AC 17 (armored), HP 3,300, Shields 20% (660), Impulse Slow (4), FTL 3, Crew 128/5,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Homestead Class Homeship\n> *Grade 7 Warship (Cost: 1,906,900 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 3,300\n> - **Shields** 20% (660) (Recharge: slow) · **Hacking DC** 24\n> - **Speed** Impulse Slow (4) · FTL 3\n> - **Crew** 128/5,000 · **Size** 2,507 ft · **Supply** 1960 (64/day) · **Cargo** 1,400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |54 (+22)|6 (-2)|54 (+22)|18 (+4)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (2), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Operations Center (1), Science Bay (1), Weapon Deck (2) Passenger Deck (1) Systems Armored, Tractor Beam Starfighters/Shuttles 7\n> ___\n> ### Weapon Mounts\n> ***4x light laser cannon.*** Ranged Weapon Attack: 1f/1p/1s/1a, short range, assault. Hit: 14 (4d6) radiant damage.\n> ***1x medium ion cannon.*** Ranged Weapon Attack: 1f, medium range, assault. Hit: 21 (6d6) force damage.\n> ***1x heavy projectile superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (slow), imprecise. Hit: 315 (30d20) piercing damage.\n> ***4x light laser weapon battery.*** Ranged Weapon Attack: 2p/2s, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 7,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage.\n> ***Isolated Systems.*** This ship is harder to hack, with more hardwired systems or systems which are not networked than usual. The ship and its decks gain a +1 hacking DC bonus.\n> ***Constant Barrage.*** Larger warships are designed to keep their guns constantly firing for even sustained battles. The power point cost of any system actions made for weapon decks from ships of this grade cost 1 less power point to perform (minimum 1 power point).\n> ***High Ordnance.*** The largest warships are spacefaring engines of destruction. Whenever a damage die rolled for a weapon fired from a ship of this grade results in a 1 or 2, reroll that damage die and use the new result."
+      },
+      "description": "The enormous Homestead-class ship, with its crew of 5,000, can protect an entire system—indeed the craft is too slow for force projection elsewhere—and its ion weapon is able to disable many an enemy craft. The truly fearsome thing about the Homestead, though, is its long-range mass accelerator; this devastating weapon is able to destroy smaller ships with a single blast.\n\nGrade 7 Warship — AC 17 (armored), HP 3,300, Shields 20% (660), Impulse Slow (4), FTL 3, Crew 128/5,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Ka’Jor “Overlord” Class Carrier",
+      "type": "Vehicle",
+      "value": "3,002,000 cr",
+      "weight": "2,640 ft",
+      "effects": {
+        "summary": "Grade 7 Carrier — AC 17 (armored), HP 3,000, Shields 0, Impulse Average (6), FTL 8, Crew 128/5,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Ka’Jor “Overlord” Class Carrier\n> *Grade 7 Carrier (Cost: 3,002,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 3,000\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 26\n> - **Speed** Impulse Average (6) · FTL 8\n> - **Crew** 128/5,000 · **Size** 2,640 ft · **Supply** 1960 (64/day) · **Cargo** 2,800 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |54 (+22)|6 (-2)|54 (+22)|18 (+4)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (4), Engineering (1), Hangar (4), Leisure Deck (1), Medical Bay (1), Operations Center (1), Weapon Deck (2) Systems Armored, Escape Pods, Tractor Beam, Reinforced Networks Starfighters/Shuttles 280\n> ___\n> ### Weapon Mounts\n> ***2x heavy projectile cannon.*** Ranged Weapon Attack: 1p/1s, long range, assault. Hit: 28 (8d6) piercing damage.\n> ***1x heavy plasma superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (slow), imprecise. Hit: 315 (30d20) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 7,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Carrier Decks.*** Each hangar deck can each store and dock a number of starfighters equal to the ship grade multiplied by 10 instead of by 2 as normal (included).\n> ***Scramble.*** As a hangar deck action, the ship can launch all starfighters from a single hangar deck for a cost of 3 power points. Only one Scramble action can be taken each round.\n> ***Repair Bays.*** Carriers are well equipped to perform quick repairs on starfighters. The power point cost to perform the quick patch system maneuver is reduced by 1.\n> ***Recall All Fighters.*** As a hangar deck action, the ship can recall all allied starfighters for a cost of 3 power points. All friendly starfighters in the carrier's combat zones are automatically docked.\n> ***Coordinated Strikes.*** Advanced carriers excel at coordinated strikes. Starfighters launched from this ship gain an expertise die on attack rolls while in the same sector as the carrier.\n> ***Battle Command.*** Carriers of this size coordinate entire navies. All allied ships within the same sector gain an expertise die on attack rolls, skill checks, and saving throws. Ka’sha Vaktok “Skyborne Killer” Class Frigate Ka’sha Vaktok (Skyborne Killer) is a mid-sized multipurpose warship, well armed and well equipped, and able to fulfill a number of roles. Named after an apex predator, the hull design resembles a large armored head, sinuous long neck, lean body, and jagged wings, with guns mounted where the striking claws should be. A single Ka’sha Vaktok may be considered too weak to take on a larger vessel, so often they are formed into ‘packs’. Such formations are common in raider units and fleet engagements. These units are designed to take on bigger, slower vessels. The standard tactic is to close in on the enemy, de-cloak and then open fire, and then withdraw using speed and cloaks to avoid retaliatory fire. They will often repeat this pattern over and over again, until the target is destroyed. Some enemy captains have likened this to having a ship ‘pecked’ to death."
+      },
+      "description": "One of the earliest Spartan carriers, the Ka’Jor-class is able to deploy a complement of 250 Vak-class fighters, along with 30 Shashta-class assault craft filled with berserkers armed and ready to board enemy ships. Although a monster, the Ka’Jor can be vulnerable on its own due to a lack of overlapping fire-arcs (a theme common amongst Spartans, who like to concentrate firepower forwards). Some Ka’Jors carry a squadron of 30 D’hanga-class bombers rather than the assault craft.\n\nGrade 7 Carrier — AC 17 (armored), HP 3,000, Shields 0, Impulse Average (6), FTL 8, Crew 128/5,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Ka’Sha Vaktok \"Skyborne Killer\" Class Frigate",
+      "type": "Vehicle",
+      "value": "36,750 cr",
+      "weight": "606 ft",
+      "effects": {
+        "summary": "Grade 3 Warship — AC 14, HP 660, Shields 15% (99), Impulse Fast (8), FTL 5, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Ka’Sha Vaktok \"Skyborne Killer\" Class Frigate\n> *Grade 3 Warship (Cost: 36,750 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 660\n> - **Shields** 15% (99) (Recharge: medium (5)) · **Hacking DC** 18\n> - **Speed** Impulse Fast (8) · FTL 5\n> - **Crew** 8/100 · **Size** 606 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (2) Systems Tractor Beam, Cloaking Device, Reinforced Networks Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***2x light projectile point defense.*** Ranged Weapon Attack: 1p/1s, short range, automated (starfighters). Hit: 11 (3d6) piercing damage.\n> ***1x light plasma superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (fast), imprecise. Hit: 105 (10d20) fire damage.\n> ***1x single shock torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) lightning damage.\n> ***2x light projectile weapon battery.*** Ranged Weapon Attack: 1p/1s, short range, simple. Hit: 18 (5d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "Grade 3 Warship — AC 14, HP 660, Shields 15% (99), Impulse Fast (8), FTL 5, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Kilaton Class Destroyer",
+      "type": "Vehicle",
+      "value": "30,850 cr",
+      "weight": "544 ft",
+      "effects": {
+        "summary": "Grade 3 Warship — AC 17 (armored), HP 660, Shields 25% (165), Impulse Average (6), FTL 8, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Kilaton Class Destroyer\n> *Grade 3 Warship (Cost: 30,850 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 660\n> - **Shields** 25% (165) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Average (6) · FTL 8\n> - **Crew** 8/100 · **Size** 544 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (2) Systems Armored Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***2x medium projectile point defense.*** Ranged Weapon Attack: 1p/1s, short range, automated (starfighters). Hit: 21 (6d6) piercing damage.\n> ***1x medium plasma cannon.*** Ranged Weapon Attack: 1 turret, medium range, assault. Hit: 21 (6d6) fire damage.\n> ***4x medium plasma weapon battery.*** Ranged Weapon Attack: 2f/1p/1s, medium range, simple. Hit: 35 (10d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage. Kor-Lang “Dominator” Class Destroyer The Kor-Lang series, of which there have been at least four iterations, is designed to intimidate and destroy. The enormous magnetic railgun at the front of the ship can decimate most foes with ease, and the broadsides particle cannons can rain a constant stream of fire down upon the Kor-Lang’s enemies. The design is frugal at best—none of the vessel’s tonnage is wasted on anything other than training halls, an armory, and capacity for 100 aggressive Spartan berserker troops. The Kor-Lang has a single marauder deck containing four Shashta-class assault craft."
+      },
+      "description": "An older destroyer class, the Kilaton still packs a massive punch with its turreted plasma cannon, capable of tearing through the shields of even the most advanced modern warships. In the small shuttlebay waits a single Rombdah-class shuttle.\n\nGrade 3 Warship — AC 17 (armored), HP 660, Shields 25% (165), Impulse Average (6), FTL 8, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Kor-Lang “Dominator” Class Destroyer",
+      "type": "Vehicle",
+      "value": "61,000 cr",
+      "weight": "1,046 ft",
+      "effects": {
+        "summary": "Grade 4 Warship — AC 17 (armored), HP 1,100, Shields 0, Impulse Slow (4), FTL 9, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Kor-Lang “Dominator” Class Destroyer\n> *Grade 4 Warship (Cost: 61,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 1,100\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 18\n> - **Speed** Impulse Slow (4) · FTL 9\n> - **Crew** 16/250 · **Size** 1,046 ft · **Supply** 240 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (2) Passenger Deck (4) Systems Armored, Tractor Beam Starfighters/Shuttles 4\n> ___\n> ### Weapon Mounts\n> ***4x medium projectile cannon.*** Ranged Weapon Attack: 2p/2s, medium range, assault. Hit: 21 (6d6) piercing damage.\n> ***1x light projectile superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (fast), imprecise. Hit: 105 (10d20) piercing damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear, Security Gear equipment categories. The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage. Kra’changa “Destructor” Class Battleship This behemoth is more an array of giant projectile cannons attached to an engine than anything else. The six enormous cannons point forwards, and are able to unleash a salvo capable of immense destruction. The vessel lacks little else in armaments, other than point-defense systems, and is often accompanied by smaller warships. If a Kra’Changa arrives in your system, something’s getting destroyed."
+      },
+      "description": "Grade 4 Warship — AC 17 (armored), HP 1,100, Shields 0, Impulse Slow (4), FTL 9, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Kra’Changa “Destructor” Class Battleship",
+      "type": "Vehicle",
+      "value": "336,050 cr",
+      "weight": "1,122 ft",
+      "effects": {
+        "summary": "Grade 5 Warship — AC 17 (armored), HP 1,650, Shields 25% (412), Impulse Average (6), FTL 9, Crew 32/500.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Kra’Changa “Destructor” Class Battleship\n> *Grade 5 Warship (Cost: 336,050 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 1,650\n> - **Shields** 25% (412) (Recharge: medium (5)) · **Hacking DC** 23\n> - **Speed** Impulse Average (6) · FTL 9\n> - **Crew** 32/500 · **Size** 1,122 ft · **Supply** 480 (16/day) · **Cargo** 500 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |46 (+18)|10 (+0)|46 (+18)|14 (+2)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Operations Center (1), Weapon Deck (6) Systems Armored, Tractor Beam, Reinforced Networks Starfighters/Shuttles 5\n> ___\n> ### Weapon Mounts\n> ***4x heavy projectile point defense.*** Ranged Weapon Attack: 1f/1p/1s/1a, short range, automated (starfighters). Hit: 32 (9d6) piercing damage.\n> ***6x light projectile superweapon.*** Ranged Weapon Attack: 6f, long range, countdown (fast), imprecise. Hit: 105 (10d20) piercing damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 5,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage.\n> ***Isolated Systems.*** This ship is harder to hack, with more hardwired systems or systems which are not networked than usual. The ship and its decks gain a +1 hacking DC bonus (included)."
+      },
+      "description": "Grade 5 Warship — AC 17 (armored), HP 1,650, Shields 25% (412), Impulse Average (6), FTL 9, Crew 32/500.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "K’Chinga “Talon” Class Scout",
+      "type": "Vehicle",
+      "value": "9,600 cr",
+      "weight": "167 ft",
+      "effects": {
+        "summary": "Grade 2 Infiltrator — AC 15, HP 400, Shields 0, Impulse Average (6), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## K’Chinga “Talon” Class Scout\n> *Grade 2 Infiltrator (Cost: 9,600 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 16\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 4/40 · **Size** 167 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Medical Bay (1) Systems Cloaking Device, Reinforced Networks Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***2x medium projectile weapon battery.*** Ranged Weapon Attack: 2f, medium range, simple. Hit: 35 (10d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included). Run Silent, Run Deep. When an infiltrator flies stealthily, its speed is not reduced.\n> ***Stealthy Design.*** Infiltration ships blend easily into the void. Any Stealth checks made by this ship have advantage."
+      },
+      "description": "Designed for ambushes, the K’Chinga is adept at sudden, deadly attacks. The wing-mounted railguns are powerful, short range guns which can shred an enemy in seconds. The ubiquitous ship is old, but still sees plenty of service today—many pirates use older models. The ship’s main weakness, at least as originally designed, is the complete lack of defensive measures.\n\nGrade 2 Infiltrator — AC 15, HP 400, Shields 0, Impulse Average (6), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Lagaya Kalush Class Yacht",
+      "type": "Vehicle",
+      "value": "14,100 cr",
+      "weight": "131 ft",
+      "effects": {
+        "summary": "Grade 2 Passenger Ship — AC 15, HP 400, Shields 100% (400), Impulse Fast (8), FTL 13, Crew 4/4 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Lagaya Kalush Class Yacht\n> *Grade 2 Passenger Ship (Cost: 14,100 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 100% (400) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Fast (8) · FTL 13\n> - **Crew** 4/4 (advanced AI) · **Size** 131 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Constitution\n> - **Damage Immunities** poison\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1), Passenger Deck (1) Systems Advanced AI, Escape Pods, Lander, Luxurious, Diplomatic Quarters Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x medium laser cannon.*** Ranged Weapon Attack: 1f, medium range, assault. Hit: 21 (6d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Lander.*** This ship is capable of landing on a planetary surface.\n> ***Luxurious.*** The accommodations on this ship are extremely comfortable. Crew and passengers gain an expertise die when undertaking the R&R journey activity.\n> ***Earnings.*** This ship earns money by transporting passengers. For every week of travel, the ship earns 1 cr per passenger.\n> ***Passenger Decks.*** The passenger capacity on this vessel is doubled."
+      },
+      "description": "A tiny diplomatic yacht, and eye-wateringly expensive, the Lagaya Kalush is an incredibly fast, well-appointed ship. Its shield generators are powerful enough to withstand determined assault from all but the most powerful of weapons, meaning that the yacht’s passengers are well-protected. Wealthy individuals often travel in a Lagaya Kalush as a status symbol.\n\nGrade 2 Passenger Ship — AC 15, HP 400, Shields 100% (400), Impulse Fast (8), FTL 13, Crew 4/4 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Magma Class Mining Ship",
+      "type": "Vehicle",
+      "value": "13,950 cr",
+      "weight": "492 ft",
+      "effects": {
+        "summary": "Grade 3 Mining Ship — AC 14, HP 600, Shields 15% (90), Impulse Slow (4), FTL 1, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Magma Class Mining Ship\n> *Grade 3 Mining Ship (Cost: 13,950 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 600\n> - **Shields** 15% (90) (Recharge: slow (6)) · **Hacking DC** 16\n> - **Speed** Impulse Slow (4) · FTL 1\n> - **Crew** 8/100 · **Size** 492 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1), Mining Haul (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***2x light mining laser.*** Ranged Weapon Attack: 1p/1s, short range, assault. Hit: 14 (4d6) radiant damage.\n> ***2x light ion weapon battery.*** Ranged Weapon Attack: 2f, short range, simple. Hit: 18 (5d6) force damage.\n> ___\n> ### Special Properties\n> ***Mining Gear.*** Mining vessels are quite adept at their namesake trade. Any creature crewing a ship of this grade gains an expertise die on the Mine journey activity.\n> ***Earnings.*** This vessel earns money constantly. Each week the ship earns 60 credits.\n> ***Redundant Systems.*** Mining vessels of this grade are tested rigorously, battered constantly, and filled with system redundancies to ensure the ship keeps mining. The first time a ship of this grade would suffer a critical malfunction it doesn't suffer it instead. Once a ship ignores a critical malfunction in this way it can't do so again for the next 24 hours."
+      },
+      "description": "A combination mining vessel and ore processing plant, this vessel uses its mining laser to carve off specially selected sections of rock, which are then processed within the ship itself. The Magma is only able to move at FTL-1, and as such few are seen outside their home system.\n\nGrade 3 Mining Ship — AC 14, HP 600, Shields 15% (90), Impulse Slow (4), FTL 1, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Ma’ska “Invincible” Class Light Carrier",
+      "type": "Vehicle",
+      "value": "56,000 cr",
+      "weight": "997 ft",
+      "effects": {
+        "summary": "Grade 4 Carrier — AC 13, HP 1,000, Shields 30% (300), Impulse Average (6), FTL 6, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Ma’ska “Invincible” Class Light Carrier\n> *Grade 4 Carrier (Cost: 56,000 cr)*\n> ___\n> - **Armor Class** 13\n> - **Hit Points** 1,000\n> - **Shields** 30% (300) (Recharge: medium (5)) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 6\n> - **Crew** 16/250 · **Size** 997 ft · **Supply** 240 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1), Operations Center (1), Weapon Deck (1) Systems Tractor Beam Starfighters/Shuttles 40\n> ___\n> ### Weapon Mounts\n> ***4x heavy projectile point defense.*** Ranged Weapon Attack: 1f/1p/1s/1a, short range, automated (starfighters). Hit: 32 (9d6) piercing damage.\n> ***2x medium projectile cannon.*** Ranged Weapon Attack: 1p/1s, medium range, assault. Hit: 21 (6d6) piercing damage.\n> ***1x light plasma superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (fast), imprecise. Hit: 105 (10d20) fire damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Carrier Decks.*** Each hangar deck can each store and dock a number of starfighters equal to the ship grade multiplied by 10 instead of by 2 as normal (included).\n> ***Scramble.*** As a hangar deck action, the ship can launch all starfighters from a single hangar deck for a cost of 3 power points. Only one Scramble action can be taken each round.\n> ***Repair Bays.*** Carriers are well equipped to perform quick repairs on starfighters. The power point cost to perform the quick patch system maneuver is reduced by 1."
+      },
+      "description": "Fielding 36 deadly fighters, along with four support shuttles, the Ma’ska is used for force projection; in addition to its six wings of six fighters, this carrier bears considerable armament, including a very powerful plasma weapon easily capable of penetrating even the most powerful shields.\n\nGrade 4 Carrier — AC 13, HP 1,000, Shields 30% (300), Impulse Average (6), FTL 6, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Mruchu Class Courier",
+      "type": "Vehicle",
+      "value": "5,050 cr",
+      "weight": "219 ft",
+      "effects": {
+        "summary": "Grade 1 Yacht — AC 16, HP 200, Shields 50% (100), Impulse Average (6), FTL 13, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Mruchu Class Courier\n> *Grade 1 Yacht (Cost: 5,050 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 50% (100) (Recharge: medium (5)) · **Hacking DC** 12\n> - **Speed** Impulse Average (6) · FTL 13\n> - **Crew** 2/4 · **Size** 219 ft · **Supply** 30 (1/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Hangar (1), Passenger Deck (1) Systems Luxurious Starfighters/Shuttles 1\n> ___\n> ### Weapon Mounts\n> ***1x light plasma cannon.*** Ranged Weapon Attack: short range, assault. Hit: 14 (4d6) fire damage.\n> ___\n> ### Special Properties\n> ***Luxurious.*** The accommodations on this ship are extremely comfortable. Crew and passengers gain an expertise die when undertaking the R&R journey activity.\n> ***Fast.*** Yachts are fast. This vessel gains a +1 bonus to its FTL Speed (included)."
+      },
+      "description": "A small, fast ship, this comfortable vessel–more of an interstellar taxicab– often used for shorter hops of 3 days or less. It bears powerful shields, but minimal armament. The Mruchu has a single Vosh Kalush-class shuttle.\n\nGrade 1 Yacht — AC 16, HP 200, Shields 50% (100), Impulse Average (6), FTL 13, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Ngarurapau Class Patrol Craft",
+      "type": "Vehicle",
+      "value": "9,400 cr",
+      "weight": "429 ft",
+      "effects": {
+        "summary": "Grade 2 Warship — AC 17 (armored), HP 440, Shields 50% (220), Impulse Average (6), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Ngarurapau Class Patrol Craft\n> *Grade 2 Warship (Cost: 9,400 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 440\n> - **Shields** 50% (220) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 4/40 · **Size** 429 ft · **Supply** 60 (2/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Hangar (1), Medical Bay (1) Systems Armored, Tractor Beam Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x medium sonic cannon.*** Ranged Weapon Attack: 2f, medium range, assault. Hit: 21 (6d6) thunder damage.\n> ***2x light ion weapon battery.*** Ranged Weapon Attack: 1p/1s, short range, simple. Hit: 18 (5d6) force damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included)."
+      },
+      "description": "Even peaceful worlds patrol their system with a fleet of dangerous patrol ships. The Ngarurapau-class is one such guardian—powerful shields, strong nano-tech armor, and a complement of 30 troops, these ships are also capable of longer range missions, delivering elite soldiers into dangerous areas. The Ngarurapau has a single Vosh Kalush-class shuttle.\n\nGrade 2 Warship — AC 17 (armored), HP 440, Shields 50% (220), Impulse Average (6), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Oliphant Class Freighter",
+      "type": "Vehicle",
+      "value": "491,000 cr",
+      "weight": "2,197 ft",
+      "effects": {
+        "summary": "Grade 6 Cargo Ship — AC 17 (armored), HP 2,000, Shields 50% (1000), Impulse Slow (4), FTL 4, Crew 64/1,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Oliphant Class Freighter\n> *Grade 6 Cargo Ship (Cost: 491,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 2,000\n> - **Shields** 50% (1000) (Recharge: medium (5)) · **Hacking DC** 22\n> - **Speed** Impulse Slow (4) · FTL 4\n> - **Crew** 64/1,000 · **Size** 2,197 ft · **Supply** 1920 (32/day) · **Cargo** 12,000 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |50 (+20)|8 (-1)|50 (+20)|14 (+2)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (10), Engineering (2), Hangar (2), Medical Bay (1) Systems Armored Starfighters/Shuttles 12\n> ___\n> ### Weapon Mounts\n> ***2x heavy ion cannon.*** Ranged Weapon Attack: 1p/1s, long range, assault. Hit: 28 (8d6) force damage.\n> ***1x dual ion minelayer.*** The next time a ship or spacefaring creature enters a mined combat zone, it makes a saving throw against your starfighter or system maneuver DC, taking 110 (10d10) force damage on a failure and removing the mines.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 6,000 cr from the Clothing, Containers, General Gear equipment categories. The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 1200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included).\n> ***Empty Space.*** A cargo vessel is largely composed of cargo decks, meaning that damage to the ship is often non-critical. This ship does not suffer a critical malfunction when it takes 25% of its total hit points in one attack.\n> ***Recreation Space.*** With cavernous cargo space, a mostly empty ship can provide the crew with enough space for entire sporting events or any number of leisure activities. At this grade, crew can perform the R&R journey activity even without a leisure deck. For some unknown reason, the captain of the Oliphant-class ‘Big Blue Bastard’ is a truly miserable individual; and so is his crew. Rude, bad mannered and damn right aggressive, this vessel has bad reputation and they just don’t care. Some ports forbid the crew shore leave, as they tend to cause a riot in any bar. How they have customers is a mystery; perhaps that despite the horrid rep of the ship they are just so damn good at their job of hauling freight. Fitted out and converted to be a colony transport, The Paradise Comes was set to colonize a planet out on rim of known space past the Triffid\n> ***Nebula.*** It was purchased by an obscure religious human sect, who then employed contractors to turn it into a colony vessel. They wished to get away from human space, as they claimed to have found a paradise planet way out on the rim. Five years after the ship left, a scout was sent to the coordinates, they found nothing, no sign of the ship, and no sign of any colony. The world in question was no paradise, it was a dry arid wasteland with no life. But something unusual was found there. In one of the vast deserts, a 3-mile-high tower was found, obviously built by an intelligence, and somewhere inside the tower is a transmitter that broadcasts a signal no one has yet translated. There are no markings on it and no way into the tower."
+      },
+      "description": "The Oliphant-class is large and robust. It is able to carry over 12,000 tons of cargo in its expansive holds, with a large crew of 1,000. Onboard facilities are poor by most standards; being a utility vessel, and crew comfort is an afterthought. The Oliphant handles like a Vigan Snow Pig (as one captain put it). However, it has a solid robust hull. Backing this up are a pair of powerful shield generators, making this monster very hard to kill. The Oliphant’s large flight deck carries 12 Bossman-class shuttles.\n\nGrade 6 Cargo Ship — AC 17 (armored), HP 2,000, Shields 50% (1000), Impulse Slow (4), FTL 4, Crew 64/1,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Onathabet Kalush Class Cruiser",
+      "type": "Vehicle",
+      "value": "631,700 cr",
+      "weight": "1476 ft",
+      "effects": {
+        "summary": "Grade 6 Explorer — AC 11, HP 2,000, Shields 45% (900), Impulse Average (6), FTL 9, Crew 64/64 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Onathabet Kalush Class Cruiser\n> *Grade 6 Explorer (Cost: 631,700 cr)*\n> ___\n> - **Armor Class** 11\n> - **Hit Points** 2,000\n> - **Shields** 45% (900) (Recharge: medium (5)) · **Hacking DC** 24\n> - **Speed** Impulse Average (6) · FTL 9\n> - **Crew** 64/64 (advanced AI) · **Size** 1476 ft · **Supply** 9600 (32/day) · **Cargo** 1,200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |50 (+20)|8 (-1)|50 (+20)|14 (+2)|\n> ___\n> - **Saving Throws** Dexterity, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (2), Engineering (1), Hangar (6), Leisure Deck (1), Medical Bay (2), Science Bay (4), Weapon Deck (2)Passenger Deck (1) Systems Advanced AI, Reinforced Networks Starfighters/Shuttles 36\n> ___\n> ### Weapon Mounts\n> ***1x heavy shock cannon.*** Ranged Weapon Attack: 1f, long range, assault. Hit: 28 (8d6) lightning damage.\n> ***4x medium shock weapon battery.*** Ranged Weapon Attack: 2p/2s, medium range, simple. Hit: 35 (10d6) lightning damage.\n> ***2x heavy laser weapon battery.*** Ranged Weapon Attack: 2f, medium range, simple. Hit: 53 (15d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 6,000 cr from the Clothing, Communications & Computing, Containers, General Gear, Medicine, Scientific Gear, Survival Gear equipment categories. The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Sensors.*** Exploration craft are designed to scan the farthest reaches for the faintest signals. Checks made for the Scan journey activity have advantage.\n> ***Research Labs.*** Science checks made aboard the ship gain an expertise die.\n> ***5-Year Mission.*** This craft is designed for long, multiyear missions. It can carry ten times the normal amount of Supply.\n> ***Durable.*** Outfitted with defenses against all the typically encountered stumbling blocks, this vessel gains an expertise die on saving throws made to resist the effects of space hazards.\n> ***New Discoveries.*** Explorers are designed to discover new worlds. Whenever this ship enters a new Region, roll once on the Boons & Discoveries table (see page 66)."
+      },
+      "description": "This large cruiser is a long range, powerful exploration vessel with an advanced AI, and the firepower to operate as a potent combat capital ship when needed. The Onathapabet Kalush’s advanced voidsail gives it a staggering operational range, several times that of similar-sized ships. The Onathapabet Kalush carries four Vosh Kalushclass shuttles and 32 Razorbacks.\n\nGrade 6 Explorer — AC 11, HP 2,000, Shields 45% (900), Impulse Average (6), FTL 9, Crew 64/64 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Orion Class Miner",
+      "type": "Vehicle",
+      "value": "9,900 cr",
+      "weight": "401 ft",
+      "effects": {
+        "summary": "Grade 2 Mining Ship — AC 15, HP 400, Shields 35% (140), Impulse Slow (4), FTL 5, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Orion Class Miner\n> *Grade 2 Mining Ship (Cost: 9,900 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 35% (140) (Recharge: slow (6)) · **Hacking DC** 14\n> - **Speed** Impulse Slow (4) · FTL 5\n> - **Crew** 4/40 · **Size** 401 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Mining Haul (1) Systems Tractor Beam Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***4x mining laser.*** Ranged Weapon Attack: 4r, short range, assault. Hit: 14 (4d6) radiant damage.\n> ***2x light laser weapon battery.*** Ranged Weapon Attack: 2f, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Mining Gear.*** Mining vessels are quite adept at their namesake trade. Any creature crewing a ship of this grade gains an expertise die on the Mine journey activity.\n> ***Earnings.*** This vessel earns money constantly. Each week the ship earns 40 credits.\n> ***Lander.*** This ship is capable of landing on a planetary surface."
+      },
+      "description": "A common commercial mining craft, this 19-crew ship is equipped with a tractor beam, an ore processing plant, and an array of mining lasers. Able to haul over 700-tons of minerals and metals, the Orion-class is the chosen ship of many an entrepreneurial outfit.\n\nGrade 2 Mining Ship — AC 15, HP 400, Shields 35% (140), Impulse Slow (4), FTL 5, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Planet Slammer Class Battleship",
+      "type": "Vehicle",
+      "value": "2,472,000 cr",
+      "weight": "2,535 ft",
+      "effects": {
+        "summary": "Grade 7 Warship — AC 17 (armored), HP 3,300, Shields 0, Impulse Slow (4), FTL 4, Crew 128/5,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Planet Slammer Class Battleship\n> *Grade 7 Warship (Cost: 2,472,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 3,300\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 26\n> - **Speed** Impulse Slow (4) · FTL 4\n> - **Crew** 128/5,000 · **Size** 2,535 ft · **Supply** 1960 (64/day) · **Cargo** 2,800 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |54 (+22)|6 (-2)|54 (+22)|18 (+4)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (4), Engineering (2), Hangar (1), Medical Bay (1), Operations Center (2), Weapon Deck (4) Systems Armored, Tractor Beam, Reinforced Networks Starfighters/Shuttles 7\n> ___\n> ### Weapon Mounts\n> ***2x heavy plasma cannon.*** Ranged Weapon Attack: 2f, long range, assault. Hit: 28 (8d6) fire damage.\n> ***1x heavy projectile superweapon.*** Ranged Weapon Attack: 1f, long range, countdown (slow), imprecise. Hit: 315 (30d20) piercing damage.\n> ***4x heavy plasma weapon battery.*** Ranged Weapon Attack: 2p/2s, medium range, simple. Hit: 53 (15d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 7,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage.\n> ***Isolated Systems.*** This ship is harder to hack, with more hardwired systems or systems which are not networked than usual. The ship and its decks gain a +1 hacking DC bonus.\n> ***Constant Barrage.*** Larger warships are designed to keep their guns constantly firing for even sustained battles. The power point cost of any system actions made for weapon decks from ships of this grade cost 1 less power point to perform (minimum 1 power point).\n> ***High Ordnance.*** The largest warships are spacefaring engines of destruction. Whenever a damage die rolled for a weapon fired from a ship of this grade results in a 1 or 2, reroll that damage die and use the new result."
+      },
+      "description": "This mighty ship is enormous, and able to hit like a sledgehammer; fortunately, only one exists. Massive, armored, and boasting one of the most powerful single weapons in the galaxy, the Planet Slammer’s ME-X Titan mass accelerator can pulverize even medium-tolarge cruisers and level cities with a single shot. Perhaps fortunately for the galaxy at-large, the Planet Slammer moves very slowly— for now, at least—it doesn’t pose much of a strategic threat. The Planet Slammer is never seen alone. It is always accompanied by an escort of four Kilaton-class destroyers whose sole task is to protect the battleship at all costs. The Planet Slammer carries seven Rombda-class transports.\n\nGrade 7 Warship — AC 17 (armored), HP 3,300, Shields 0, Impulse Slow (4), FTL 4, Crew 128/5,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Rapide Class Liner",
+      "type": "Vehicle",
+      "value": "24,450 cr",
+      "weight": "459 ft",
+      "effects": {
+        "summary": "Grade 3 Passenger Ship — AC 14, HP 600, Shields 15% (90), Impulse Slow (4), FTL 5, Crew 8/100.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rapide Class Liner\n> *Grade 3 Passenger Ship (Cost: 24,450 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 600\n> - **Shields** 15% (90) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Slow (4) · FTL 5\n> - **Crew** 8/100 · **Size** 459 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1), Passenger Deck (3) Systems Luxurious, Diplomatic Quarters Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***6x light laser weapon battery.*** Ranged Weapon Attack: 1f/2p/2s/1a, short range, simple. Hit: 18 (5d6) radiant damage.\n> ___\n> ### Special Properties\n> ***Luxurious.*** The accommodations on this ship are extremely comfortable. Crew and passengers gain an expertise die when undertaking the R&R journey activity.\n> ***Earnings.*** This ship earns money by transporting passengers. For every week of travel, the ship earns 1 cr per passenger.\n> ***Passenger Decks.*** The passenger capacity on this vessel is doubled.\n> ***Amenities.*** Passenger ships host a wide variety of amenities for their passengers. For every passenger deck, this ship also has an additional leisure deck at no extra cost. These additional leisure decks do not count towards the ship’s maximum number of decks."
+      },
+      "description": "A common civilian liner, the Rapide-class is the choice of many a transport company. Relatively comfortable, and suited to journeys of a few parsecs, the Rapide carries a passenger manifest of 24, plus 3 luxury cabins. Facilities aboard include lounge and recreation areas, as well as a chapel and observation lounge. Most commercial starports will have a Rapide or two docked at any given time.\n\nGrade 3 Passenger Ship — AC 14, HP 600, Shields 15% (90), Impulse Slow (4), FTL 5, Crew 8/100.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Razorback Class Starfighter",
+      "type": "Vehicle",
+      "value": "1,000 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Starfighter — AC 12 + Dex, HP 100, Speed Average, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Razorback Class Starfighter\n> *Starfighter (Cost: 1,000 cr)*\n> ___\n> - **Armor Class** 12 + Dex\n> - **Hit Points** 100\n> - **Speed** Average\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Dual plasma cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) fire damage.\n> ***Single torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) force damage."
+      },
+      "description": "Swift standard one-man starfighter armed with dual plasma cannons and a proton torpedo launcher.\n\nStarfighter — AC 12 + Dex, HP 100, Speed Average, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Rombdah Class Shuttle",
+      "type": "Vehicle",
+      "value": "650 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Heavy Cargo Shuttle — AC 10 + Dex, HP 200, Speed Slow, Crew 2, Save Constitution.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rombdah Class Shuttle\n> *Heavy Cargo Shuttle (Cost: 650 cr)*\n> ___\n> - **Armor Class** 10 + Dex\n> - **Hit Points** 200\n> - **Speed** Slow\n> - **Crew** 2 · **Saving Throw** Constitution"
+      },
+      "description": "Sturdy, brick-shaped heavy shuttle with cargo space for over 30 tons.\n\nHeavy Cargo Shuttle — AC 10 + Dex, HP 200, Speed Slow, Crew 2, Save Constitution.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Rongakush Kalush Class Freighter",
+      "type": "Vehicle",
+      "value": "11,100 cr",
+      "weight": "583 ft",
+      "effects": {
+        "summary": "Grade 2 Cargo Ship — AC 15, HP 400, Shields 65% (260), Impulse Fast (8), FTL 8, Crew 4/4 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rongakush Kalush Class Freighter\n> *Grade 2 Cargo Ship (Cost: 11,100 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 65% (260) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Fast (8) · FTL 8\n> - **Crew** 4/4 (advanced AI) · **Size** 583 ft · **Supply** 120 (2/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Leisure Deck (1), Medical Bay (1) Systems Advanced AI Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x medium plasma cannon.*** Ranged Weapon Attack: 2f, medium range, assault. Hit: 21 (6d6) fire damage.\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 200 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included)."
+      },
+      "description": "A civilian craft, this freighter would put many warships to shame. Fast, with a long range and over 400 tons of cargo, a pair of deadly pulse casters, and powerful shields make this the sort of transport that pirates steer clear of. There are far easier targets to be had! The Rongakush Kalush carries a pair of Vosh Kalushclass shuttles.\n\nGrade 2 Cargo Ship — AC 15, HP 400, Shields 65% (260), Impulse Fast (8), FTL 8, Crew 4/4 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Rook Class Dropship",
+      "type": "Vehicle",
+      "value": "650 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Troop Dropship — AC 10 + Dex, HP 130, Speed Slow, Crew 2, Save Constitution.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rook Class Dropship\n> *Troop Dropship (Cost: 650 cr)*\n> ___\n> - **Armor Class** 10 + Dex\n> - **Hit Points** 130\n> - **Speed** Slow\n> - **Crew** 2 · **Saving Throw** Constitution"
+      },
+      "description": "Orbital troop/equipment dropship with space for 10 marines; descends from orbit to ground in under 3 minutes.\n\nTroop Dropship — AC 10 + Dex, HP 130, Speed Slow, Crew 2, Save Constitution.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Rover Class Scout",
+      "type": "Vehicle",
+      "value": "3,700 cr",
+      "weight": "214 ft",
+      "effects": {
+        "summary": "Grade 1 Voidskiff — AC 16, HP 200, Shields 45% (90), Impulse Average (6), FTL 6, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Rover Class Scout\n> *Grade 1 Voidskiff (Cost: 3,700 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 45% (90) (Recharge: medium (5)) · **Hacking DC** 12\n> - **Speed** Impulse Average (6) · FTL 6\n> - **Crew** 2/4 · **Size** 214 ft · **Supply** 30 (1/day) · **Cargo** 100 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Dexterity, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Medical Bay (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x light projectile cannon.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Fly Casual.*** Voidrunners are notorious for evading capture and detection. Whenever a ship of this grade makes a Stealth check to Hide or a Deception check to mask signatures, it gains an expertise die.\n> ***Lander.*** This ship is capable of landing on a planetary surface."
+      },
+      "description": "The ship which replaced the venerable Seeker class, the Rover is smaller, faster, and more resilient. While it is not as heavily armed as its predecessor, it does boast powerful shield generators and more comfortable crew accommodations, plus the ability to land on the surface of planets.\n\nGrade 1 Voidskiff — AC 16, HP 200, Shields 45% (90), Impulse Average (6), FTL 6, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Scipio Class Frigate",
+      "type": "Vehicle",
+      "value": "70,000 cr",
+      "weight": "721 ft",
+      "effects": {
+        "summary": "Grade 4 Warship — AC 17 (armored), HP 1,100, Shields 0, Impulse Average (6), FTL 3, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Scipio Class Frigate\n> *Grade 4 Warship (Cost: 70,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 1,100\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 20\n> - **Speed** Impulse Average (6) · FTL 3\n> - **Crew** 16/250 · **Size** 721 ft · **Supply** 240 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (2) Passenger Deck (4) Systems Armored, Escape Pods, Reinforced Networks Starfighters/Shuttles 4\n> ___\n> ### Weapon Mounts\n> ***2x medium laser cannon.*** Ranged Weapon Attack: medium range, assault. Hit: 21 (6d6) radiant damage.\n> ***1x medium shock superweapon.*** Ranged Weapon Attack: long range, countdown (medium), imprecise. Hit: 210 (20d20) lightning damage.\n> ***2x medium projectile weapon battery.*** Ranged Weapon Attack: medium range, simple. Hit: 35 (10d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "This troop transport has been used by marines for decades as a fast-response insertion vessel. The ship can carry a complement of 64 marines, and four Rook-class dropships. It’s heavily-armed, with railguns, pulse lasers, and a nuclear warhead which gives it orbital bombardment capability. At nearly 400 meters in length, it does not have any atmospheric capability. The Scipio is an older design, but is kept in service with various upgrades. It has a long range, but at under FTL-3 the crew and troop complement need to use cryogenic pods for the journey. Many Scipios remain in use today, with replacement engines.\n\nGrade 4 Warship — AC 17 (armored), HP 1,100, Shields 0, Impulse Average (6), FTL 3, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Seeker Class Scout",
+      "type": "Vehicle",
+      "value": "12,000 cr",
+      "weight": "200-400 ft (a football field)",
+      "effects": {
+        "summary": "Grade 2 Voidskiff — AC 15, HP 400, Shields 20% (40), Impulse Average (6), FTL 4, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Seeker Class Scout\n> *Grade 2 Voidskiff (Cost: 12,000 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 20% (40) (Recharge: medium (5)) · **Hacking DC** 14\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 4/40 · **Size** 200-400 ft (a football field) · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Leisure Deck (1), Medical Bay (1), Science Bay (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***1x dual plasma torpedo salvo.*** Ranged Weapon Attack: 1f, medium range, ammunition (2), salvo. Hit: 110 (10d10) fire damage.\n> ***2x light plasma weapon battery.*** Ranged Weapon Attack: 2f, short range, simple. Hit: 18 (5d6) fire damage.\n> ___\n> ### Special Properties\n> ***Fly Casual.*** Voidrunners are notorious for evading capture and detection. Whenever a ship of this grade makes a Stealth check to Hide or a Deception check to mask signatures, it gains an expertise die.\n> ***Fast.*** This ship gains +1 to its FTL Speed."
+      },
+      "description": "These older scout ships are no longer used by the navy; however, many of them have found their way into civilian service over the years. In a way, the Seeker-class is the iconic vessel of the freelancer—a mid-cost, mid-sized ship with good cargo space, an illustrious pedigree, and armaments capable of dealing with most pirates and raiders. These ships are usually heavily customized by their owners. The last Seeker to roll of the shipyards was nearly 20 years ago, so it is not possible to buy a new version of this ship. It isn’t hard to find a 30-year old used Seeker going cheap.\n\nGrade 2 Voidskiff — AC 15, HP 400, Shields 20% (40), Impulse Average (6), FTL 4, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Shashta \"Harbinger\" Class Assault Craft",
+      "type": "Vehicle",
+      "value": "900 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Boarding Shuttle — AC 10 + Dex, HP 150, Speed Slow, Crew 2, Save Constitution.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Shashta \"Harbinger\" Class Assault Craft\n> *Boarding Shuttle (Cost: 900 cr)*\n> ___\n> - **Armor Class** 10 + Dex\n> - **Hit Points** 150\n> - **Speed** Slow\n> - **Crew** 2 · **Saving Throw** Constitution"
+      },
+      "description": "Armored boarding shuttle carrying 10 soldiers with four powerful ion engines for rapid target closure.\n\nBoarding Shuttle — AC 10 + Dex, HP 150, Speed Slow, Crew 2, Save Constitution.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Skylark Class Shuttle",
+      "type": "Vehicle",
+      "value": "750 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Utility Shuttle — AC 12 + Dex, HP 120, Speed Average, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Skylark Class Shuttle\n> *Utility Shuttle (Cost: 750 cr)*\n> ___\n> - **Armor Class** 12 + Dex\n> - **Hit Points** 120\n> - **Speed** Average\n> - **Crew** 1 · **Saving Throw** Dexterity"
+      },
+      "description": "Popular workhorse sublight shuttle with space for 6 passengers, 1 pilot, and nearly 8 tons of cargo.\n\nUtility Shuttle — AC 12 + Dex, HP 120, Speed Average, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Slamothma “Slab” Class Freighter",
+      "type": "Vehicle",
+      "value": "46,400 cr",
+      "weight": "941 ft",
+      "effects": {
+        "summary": "Grade 4 Cargo Ship — AC 17 (armored), HP 1,000, Shields 35% (350), Impulse Slow (4), FTL 3, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Slamothma “Slab” Class Freighter\n> *Grade 4 Cargo Ship (Cost: 46,400 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 1,000\n> - **Shields** 35% (350) (Recharge: slow) · **Hacking DC** 18\n> - **Speed** Impulse Slow (4) · FTL 3\n> - **Crew** 16/250 · **Size** 941 ft · **Supply** 480 (8/day) · **Cargo** 4,800 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (6), Engineering (1), Hangar (1), Medical Bay (1), Passenger Deck (1) Systems Armored, Tractor Beam Starfighters/Shuttles 4\n> ___\n> ### Weapon Mounts\n> ***4x medium plasma weapon battery.*** Ranged Weapon Attack: medium range, simple. Hit: 35 (10d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear equipment categories. The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Earnings.*** Cargo ships are designed to make money. Every time the ship enters a new Region, unless it is flying stealthily or avoiding contact, the ship generates 400 credits.\n> ***Large Holds.*** Cargo holds on this vessel can carry more cargo than normal. The cargo capacity and Supply capacity is doubled (included).\n> ***Empty Space.*** A cargo vessel is largely composed of cargo decks, meaning that damage to the ship is often non-critical. This ship does not suffer a critical malfunction when it takes 25% of its total hit points in one attack."
+      },
+      "description": "Known colloquially as the “Slab”, the Slamothma is able to transport over 4000 tons of cargo; used as a long-distance hauler, this ship isn’t very fast, but it is reliable over long distances Four Rombdah-class shuttles sit on the hangar deck.\n\nGrade 4 Cargo Ship — AC 17 (armored), HP 1,000, Shields 35% (350), Impulse Slow (4), FTL 3, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Smatakkata Class Ram Ship",
+      "type": "Vehicle",
+      "value": "69,400 cr",
+      "weight": "908 ft",
+      "effects": {
+        "summary": "Grade 4 Warship — AC 17 (armored), HP 1,100, Shields 35% (385), Impulse Average (6), FTL 6, Crew 16/250.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Smatakkata Class Ram Ship\n> *Grade 4 Warship (Cost: 69,400 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 1,100\n> - **Shields** 35% (385) (Recharge: slow) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 6\n> - **Crew** 16/250 · **Size** 908 ft · **Supply** 240 (8/day) · **Cargo** 400 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |42 (+16)|12 (+1)|42 (+16)|12 (+1)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Weapon Deck (2) Passenger Deck (5) Systems Armored, Ramming, Tractor Beam Starfighters/Shuttles 4\n> ___\n> ### Weapon Mounts\n> ***4x heavy plasma weapon battery.*** Ranged Weapon Attack: 1f/1p/1s/1a, medium range, simple. Hit: 53 (15d6) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Ramming.*** The ship’s nose is heavily reinforced, allowing it to ram other vessels. This ship only takes half damage when it rams.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 4,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die.\n> ***Battle-hardened.*** This ship gains an additional +10% hit points (included).\n> ***Defensive Bulkheads.*** Unlike most ships, warships are designed with boarding actions in mind so are filled with choke points and easily defensible positions. Whenever creatures attempt to breach a deck of a ship of this grade, opportunity attacks made against them have advantage."
+      },
+      "description": "This bulky vessel is configured for ship-to-ship impact, able to deliver a devastating blow by ramming its targets. The Smatakkata is also heavily armed with enormous long-range turbolasers. If that wasn’t enough, the four Rombdah-class shuttles are able to quickly transport shock units of 80 heavily armed warriors.\n\nGrade 4 Warship — AC 17 (armored), HP 1,100, Shields 35% (385), Impulse Average (6), FTL 6, Crew 16/250.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Solar Class Carrier",
+      "type": "Vehicle",
+      "value": "490,000 cr",
+      "weight": "1,651 ft",
+      "effects": {
+        "summary": "Grade 6 Carrier — AC 17 (armored), HP 2,000, Shields 0, Impulse Average (6), FTL 4, Crew 64/1,000.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Solar Class Carrier\n> *Grade 6 Carrier (Cost: 490,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 2,000\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 24\n> - **Speed** Impulse Average (6) · FTL 4\n> - **Crew** 64/1,000 · **Size** 1,651 ft · **Supply** 960 (32/day) · **Cargo** 1,200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |50 (+20)|8 (-1)|50 (+20)|14 (+2)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (2), Engineering (1), Hangar (2), Leisure Deck (1), Medical Bay (1), Operations Center (2), Weapon Deck (2) Systems Armored, Escape Pods, Reinforced Networks Starfighters/Shuttles 120\n> ___\n> ### Weapon Mounts\n> ***2x medium plasma superweapon.*** Ranged Weapon Attack: 1p/1s, long range, countdown (medium), imprecise. Hit: 210 (20d20) fire damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 6,000 cr from the Clothing, Containers, General Gear, Security\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Carrier Decks.*** Each hangar deck can each store and dock a number of starfighters equal to the ship grade multiplied by 10 instead of by 2 as normal (included).\n> ***Scramble.*** As a hangar deck action, the ship can launch all starfighters from a single hangar deck for a cost of 3 power points. Only one Scramble action can be taken each round.\n> ***Repair Bays.*** Carriers are well equipped to perform quick repairs on starfighters. The power point cost to perform the quick patch system maneuver is reduced by 1.\n> ***Recall All Fighters.*** As a hangar deck action, the ship can recall all allied starfighters for a cost of 3 power points. All friendly starfighters in the carrier's combat zones are automatically docked.\n> ***Coordinated Strikes.*** Advanced carriers excel at coordinated strikes. Starfighters launched from this ship gain an expertise die on attack rolls while in the same sector as the carrier."
+      },
+      "description": "The Solar-class carrier is an older vessel, but still a formidable beast. The ship carries a complement of 120 Razorback-class fighters in two large fighter bays, and mounts a pair of plasma warhead launchers capable of extremely long-range bombardment. The TAC-COM maintains constant communication with the fighter complement, and is able to direct large battles with ease. While cumbersome and large, and making for an easy target, the Solar-class has plenty of superstructure which enables it to withstand sustained attack. Still, the vessel is vulnerable and typically relies on an escort of support ships for protection. In addition to the fighter wings, the Solar boasts a battle command center, making it a powerful nucleus for a battle group.\n\nGrade 6 Carrier — AC 17 (armored), HP 2,000, Shields 0, Impulse Average (6), FTL 4, Crew 64/1,000.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Star Searcher Class Research Ship",
+      "type": "Vehicle",
+      "value": "21,450 cr",
+      "weight": "531 ft",
+      "effects": {
+        "summary": "Grade 3 Science Vessel — AC 14, HP 600, Shields 15% (90), Impulse Average (6), FTL 11, Crew 8/8 (advanced AI).",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Star Searcher Class Research Ship\n> *Grade 3 Science Vessel (Cost: 21,450 cr)*\n> ___\n> - **Armor Class** 14\n> - **Hit Points** 600\n> - **Shields** 15% (90) (Recharge: fast (4)) · **Hacking DC** 18\n> - **Speed** Impulse Average (6) · FTL 11\n> - **Crew** 8/8 (advanced AI) · **Size** 531 ft · **Supply** 120 (4/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity, Wisdom\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Hangar (1), Medical Bay (1), Science Bay (4) Systems Advanced AI, Tractor Beam, Reinforced Networks Starfighters/Shuttles 3\n> ___\n> ### Special Properties\n> ***Advanced AI.*** When not being actively piloted, this ship can autonomously attempt ability checks and Dexterity saving throws that would normally be made by a pilot. The ship’s bonus to these checks is equal to its grade. Additionally, the ship’s recommended crew is equal to its minimum crew.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included).\n> ***Advanced Sensors.*** Ability checks made using the science bay gain an expertise die on ships of this grade.\n> ***Advanced Equipment.*** The DC of system actions made using the science bay is increased by 2 on ships of this grade.\n> ***Powered Labs.*** Science vessels have extra power devoted to scientific apparatus. The power point cost of any system actions made for science lab deck from ships of this grade cost 1 less power point to perform (minimum 1 power point)."
+      },
+      "description": "The Star Searcher-class is designed specifically for scientific research. Comfortable and wellappointed, Star Searchers boast some of the most advanced technology on offer, including transporter pads, and four stateof-the art laboratories. Star Searchers are fast starships, with a top speed of FTL-11. These ships bear low-yield shields, more suited to navigational phenomena than battle, and are completely unarmed. On the hangar deck can be found three Skylark-class shuttles.\n\nGrade 3 Science Vessel — AC 14, HP 600, Shields 15% (90), Impulse Average (6), FTL 11, Crew 8/8 (advanced AI).",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Sulacco Class Troop Transport",
+      "type": "Vehicle",
+      "value": "27,000 cr",
+      "weight": "705 ft",
+      "effects": {
+        "summary": "Grade 3 Passenger Ship — AC 17 (armored), HP 600, Shields 0, Impulse Slow (4), FTL 4, Crew 8/-.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Sulacco Class Troop Transport\n> *Grade 3 Passenger Ship (Cost: 27,000 cr)*\n> ___\n> - **Armor Class** 17 (armored)\n> - **Hit Points** 600\n> - **Shields** 0 (Recharge: none) · **Hacking DC** 16\n> - **Speed** Impulse Slow (4) · FTL 4\n> - **Crew** 8/- · **Size** 705 ft · **Supply** 120 (4/day) · **Cargo** 300 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |38 (+14)|13 (+1.5)|38 (+14)|12 (+1)|\n> ___\n> - **Saving Throws** Constitution\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Passenger Deck (3) Systems Armored, Escape Pods, Tractor Beam, Starfighters/Shuttles 3\n> ___\n> ### Weapon Mounts\n> ***4x medium laser cannon.*** Ranged Weapon Attack: 2p/2s, medium range, assault. Hit: 21 (6d6) radiant damage.\n> ***2x dual shock torpedo salvo.*** Ranged Weapon Attack: 1f/1a, medium range, ammunition (2), salvo. Hit: 110 (10d10) lightning damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Earnings.*** This ship earns money by transporting passengers. For every week of travel, the ship earns 1 cr per passenger.\n> ***Passenger Decks.*** The passenger capacity on this vessel is doubled.\n> ***Amenities.*** Passenger ships host a wide variety of amenities for their passengers. For every passenger deck, this ship also has an additional leisure deck at no extra cost. These additional leisure decks do not count towards the ship’s maximum number of decks.\n> ***Skeleton Crew.*** This ship can be operated normally with its minimum crew number."
+      },
+      "description": "The aging Sulacco is a widely manufactured troop transport. Well-armed, it can transport up to 120 marines with a skeleton crew of just 8 to operate the vessel. The older version with its relatively slow Newdyne Concepts antimatter engines is only suited to local transport, but a faster model is being introduced with the aim of longerrange, rapid troop insertion into volatile situations.\n\nGrade 3 Passenger Ship — AC 17 (armored), HP 600, Shields 0, Impulse Slow (4), FTL 4, Crew 8/-.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "S’vaktu Ru Class Scout",
+      "type": "Vehicle",
+      "value": "11,400 cr",
+      "weight": "201 ft",
+      "effects": {
+        "summary": "Grade 2 Infiltrator — AC 15, HP 400, Shields 30% (120), Impulse Fast (8), FTL 5, Crew 4/40.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## S’vaktu Ru Class Scout\n> *Grade 2 Infiltrator (Cost: 11,400 cr)*\n> ___\n> - **Armor Class** 15\n> - **Hit Points** 400\n> - **Shields** 30% (120) (Recharge: medium (5)) · **Hacking DC** 16\n> - **Speed** Impulse Fast (8) · FTL 5\n> - **Crew** 4/40 · **Size** 201 ft · **Supply** 60 (2/day) · **Cargo** 200 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |34 (+12)|14 (+2)|34 (+12)|12 (+1)|\n> ___\n> - **Saving Throws** Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (1), Engineering (1), Hangar (1), Medical Bay (1), Systems Tractor Beam, Cloaking Device, Reinforced Networks Starfighters/Shuttles 2\n> ___\n> ### Weapon Mounts\n> ***2x medium projectile cannon.*** Ranged Weapon Attack: 2f, medium range, assault. Hit: 21 (6d6) piercing damage.\n> ***1x single ion torpedo launcher.*** Ranged Weapon Attack: 1f, medium range, ammunition (1), salvo. Hit: 55 (5d20) force damage.\n> ___\n> ### Special Properties\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Cloaking Device.*** When this device is activated, the ship becomes invisible. Activating or deactivating a cloaking device is a bridge deck action. Cloaking devices are energy intensive. While active, the vessel uses its daily Supply requirement every hour, the ship’s shields become inactive, and it cannot fire weapons.\n> ***Reinforced Networks.*** The ship’s computer system and networks are protected against electronic attacks. This ship’s hacking DC increases by +2 (included). Run Silent, Run Deep. When an infiltrator flies stealthily, its speed is not reduced.\n> ***Stealthy Design.*** Infiltration ships blend easily into the void. Any Stealth checks made by this ship have advantage."
+      },
+      "description": "This well-armed scout vessel is more than equipped to deal with potential threats. Fast at SUB-L speeds, cloaked, and boasting both projectile cannons and ion torpedoes, this 70,000-ton ship is clearly a warship rather than an exploratory craft. The S’vaktu also carries a pair of Shashta-class assault craft.\n\nGrade 2 Infiltrator — AC 15, HP 400, Shields 30% (120), Impulse Fast (8), FTL 5, Crew 4/40.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Trailblazer Class Heavy Breaker",
+      "type": "Vehicle",
+      "value": "7,622,500 cr",
+      "weight": "4,920 ft",
+      "effects": {
+        "summary": "Grade 8 Mining Ship — AC 18 (armored), HP 5,000, Shields 25% (1250), Impulse Slow (4), FTL 8, Crew 256/-.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Trailblazer Class Heavy Breaker\n> *Grade 8 Mining Ship (Cost: 7,622,500 cr)*\n> ___\n> - **Armor Class** 18 (armored)\n> - **Hit Points** 5,000\n> - **Shields** 25% (1250) (Recharge: medium (5)) · **Hacking DC** 26\n> - **Speed** Impulse Slow (4) · FTL 8\n> - **Crew** 256/- · **Size** 4,920 ft · **Supply** 3480 (128/day) · **Cargo** 8,000 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |58 (+24)|4 (-3)|58 (+24)|16 (+3)|\n> ___\n> - **Saving Throws** Strength, Constitution\n> - **Damage Resistances** all damage types\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Cargo Hold (10), Engineering (2), Hangar (1), Leisure Deck (2), Medical Bay (1), Mining Haul (6), Science Bay (1), Passenger Deck (2) Systems Armored, Escape Pods, Tractor Beam Starfighters/Shuttles 8\n> ___\n> ### Weapon Mounts\n> ***10x medium projectile point defense.*** Ranged Weapon Attack: 5p/5s, short range, automated (starfighters). Hit: 21 (6d6) piercing damage.\n> ***25x medium projectile cannon.*** Ranged Weapon Attack: 5f/10p/10s, medium range, assault. Hit: 21 (6d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Armored.*** This ship’s AC increases by an amount equal to its grade (included).\n> ***Escape Pods.*** This ship has enough escape pods to support a number of creatures equal to twice its minimum crew. Each escape pod can hold up to 8 passengers, with life support for 48 hours.\n> ***Tractor Beam.*** Tractor beams can target ships two or more grades smaller than the attacker. The target makes a Strength saving throw or becomes restrained.\n> ***Well-equipped.*** Once per region, Voidrunners are able to access any equipment of a certain type from the ship’s stores as though they were in a settlement. The ship can supply gear up to a total value of 8,000 cr from the Clothing, Containers, General Gear, Survival\n> ***Gear equipment categories.*** The equipment must still be paid for, unless the Narrator determines that gear is provided by the Fleet.\n> ***Immense Size.*** Ships of this type are so large, with so many redundant systems and pure volume, that their ability to ignore damage increases dramatically. This vessel has resistance to all damage types.\n> ***Mining Gear.*** Mining vessels are quite adept at their namesake trade. Any creature crewing a ship of this grade gains an expertise die on the Mine journey activity.\n> ***Earnings.*** This vessel earns money constantly. Each week the ship earns 320 credits.\n> ***Redundant Systems.*** Mining vessels of this grade are tested rigorously, battered constantly, and filled with system redundancies to ensure the ship keeps mining. The first time a ship of this grade would suffer a critical malfunction it doesn't suffer it instead. Once a ship ignores a critical malfunction in this way it can't do so again for the next 24 hours.\n> ***Raw Material.*** Mining vessels of this size can process extremely large volumes of raw material, cutting swathes through entire asteroid belts. Any creature crewing this ship has advantage on the Mine journey activity.\n> ***Heavy Chassis.*** The largest mining vessels are armored to a point that they can plow through most obstacles unharmed. Ships of this grade are immune to the effects of debris and have resistance to damage taken from collisions.\n> ***Skeleton Crew.*** This ship can operate normally using its minimum crew requirement."
+      },
+      "description": "Trailblazers are colossal mile-long ships which bully their way through space and open up secure and safe routes for trade and travel between worlds. They’re icebreakers, messengers, freighters, and explorers all rolled into one. The TBH (Trailblazer Heavy) vessels are over a hundred years old and were designed to cut routes through the nightmarish hazards that fill space. Initially floating cities with crews of over a thousand, they’ve been retrofitted to the point where a crew of 250 can now handle everything needed to keep the vessel operational and performing it’s two jobs: clearing a path through the vast amount of debris and hazards between systems, and defining shipping lanes by deploying buoys. TBH crews are lifers, men and women either born into the work or who’ve found their way there and never left. No one knows their huge, quiet, labyrinthine vessels better than they do. Crew members regularly go into business for themselves, smuggling contraband, freight and even people aboard their vessels. This is criminal but the crews have a strict code of honor that forbids them from smuggling drugs or human trafficking.\n\nGrade 8 Mining Ship — AC 18 (armored), HP 5,000, Shields 25% (1250), Impulse Slow (4), FTL 8, Crew 256/-.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "T’loth “Little Thorn” Class Corvette",
+      "type": "Vehicle",
+      "value": "6,250 cr",
+      "weight": "213 ft",
+      "effects": {
+        "summary": "Grade 1 Warship — AC 16, HP 200, Shields 25% (50), Impulse Fast (8), FTL 4, Crew 2/4.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## T’loth “Little Thorn” Class Corvette\n> *Grade 1 Warship (Cost: 6,250 cr)*\n> ___\n> - **Armor Class** 16\n> - **Hit Points** 200\n> - **Shields** 25% (50) (Recharge: medium (5)) · **Hacking DC** 12\n> - **Speed** Impulse Fast (8) · FTL 4\n> - **Crew** 2/4 · **Size** 213 ft · **Supply** 30 (1/day) · **Cargo** 0 tons\n> ___\n> |STR|DEX|CON|WIS|\n> |:---:|:---:|:---:|:---:|\n> |30 (+10)|15 (+2.5)|30 (+10)|10 (+0)|\n> ___\n> - **Saving Throws** Strength, Dexterity\n> - **Damage Immunities** poison and psychic damage\n> - **Condition Immunities** blinded, charmed, confused, deafened, fatigued, frightened, incapacitated, paralyzed, petrified, poisoned, prone, slowed, strife, stunned, unconscious\n> - **Decks & Systems** Decks Bridge (1), Engineering (1), Medical Bay (1) Systems — Starfighters/Shuttles —\n> ___\n> ### Weapon Mounts\n> ***3x light projectile weapon battery.*** Ranged Weapon Attack: 3f, short range, simple. Hit: 18 (5d6) piercing damage.\n> ___\n> ### Special Properties\n> ***Built For War.*** Attack rolls made with weapons from a ship of this grade gain an expertise die."
+      },
+      "description": "This fighting vessel is often deployed in groups to protect larger warships. Three forward-pointing railguns and a deflector shield gives it a nasty bite. A crew of four mans the T’loth, sharing a tiny dormitory and a one-man medical closet.\n\nGrade 1 Warship — AC 16, HP 200, Shields 25% (50), Impulse Fast (8), FTL 4, Crew 2/4.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Vak \"Raven\" Class Starfighter",
+      "type": "Vehicle",
+      "value": "1,100 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Interceptor Starfighter — AC 14 + Dex, HP 90, Speed Fast, Crew 1, Save Dexterity.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Vak \"Raven\" Class Starfighter\n> *Interceptor Starfighter (Cost: 1,100 cr)*\n> ___\n> - **Armor Class** 14 + Dex\n> - **Hit Points** 90\n> - **Speed** Fast\n> - **Crew** 1 · **Saving Throw** Dexterity\n> ___\n> ### Weapon Mounts\n> ***Dual railguns.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) piercing damage."
+      },
+      "description": "Ominous, razor-fast interceptor armed with dual railguns.\n\nInterceptor Starfighter — AC 14 + Dex, HP 90, Speed Fast, Crew 1, Save Dexterity.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Vosh Kalush Class Shuttle",
+      "type": "Vehicle",
+      "value": "1,000 cr",
+      "weight": "Starfighter / Shuttle",
+      "effects": {
+        "summary": "Armed Shuttle — AC 10 + Dex, HP 120, Speed Slow, Crew 2, Save Constitution.",
+        "ally_type": "Vehicle",
+        "stat_block_md": "___\n> ## Vosh Kalush Class Shuttle\n> *Armed Shuttle (Cost: 1,000 cr)*\n> ___\n> - **Armor Class** 10 + Dex\n> - **Hit Points** 120\n> - **Speed** Slow\n> - **Crew** 2 · **Saving Throw** Constitution\n> ___\n> ### Weapon Mounts\n> ***Light starlance.*** Ranged Weapon Attack: 1f, short range, assault. Hit: 14 (4d6) radiant damage."
+      },
+      "description": "Graceful micro-ion shuttle carrying 4 passengers and 2 pilots, lightly armed with a forward starlance.\n\nArmed Shuttle — AC 10 + Dex, HP 120, Speed Slow, Crew 2, Save Constitution.",
+      "is_container": false,
+      "is_equipable": false,
+      "is_consumable": false,
+      "is_attunable": false,
+      "reference": "Star Captain's Manual"
+    }
+  ]
+}
