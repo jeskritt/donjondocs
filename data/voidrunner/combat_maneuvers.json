@@ -2116,6 +2116,96 @@
       "activation": "Action",
       "description": "Even the most advanced weaponry is made up of multiple moving parts with their own exploitable vulnerabilities.\n\nThe next time the device makes an attack or an attack is made using one of the device’s weapons, it or its operator makes a Dexterity saving throw. On a failed save the weapon jams and cannot be used to make attacks while you are hacking the device. The device or the device’s operator may then immediately make an attack using a different weapon with the same Attack action, assuming they have another weapon to use. Once your hack ends, the device returns to normal functionality\n\n**Targets:** Construct creatures, starfighters, vehicles, weapon decks.",
       "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Bug Out",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action + Move",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nYou know you cannot win. Turning your ship, you gun the engines and attempt to escape. Use your action and your move action to leave the sector, exiting the combat.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Combine Mecha",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "BA (Formation)",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nOnly starfighters with the mecha property may perform this maneuver or join this formation, combining into a single mecha-type capital ship with a grade equal to the number of ships in the formation divided by 5, combined HP, highest AC, a single Bridge deck crewed by all pilots, and all constituent weapons. If any pilot breaks formation, the formation ends and damage taken is divided evenly among the ships.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Desperate Dodge",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Reaction",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nAs an enemy unleashes its weapons at you, use your reaction to force the attacker to make their attack at disadvantage. You may not attack until the end of your next turn.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Emergency Repairs",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nAttemptable by any creature aboard a starfighter. Make an Engineering check: your starfighter gains temporary hit points equal to your roll (lost when you next land or dock). Alternatively, make a DC 15 Engineering check to repair a critical malfunction.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Evasive Action",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nFocus your efforts on surviving the hail of fire. Until the beginning of your next turn, attacks made against you have disadvantage, and attacks made by or from your starfighter also have disadvantage.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Full Throttle",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nPush your ship's engines to reach unsustainable speeds. Until the end of your turn, your ship's speed improves by 1 category (Slow → Average, or Average → Fast) to a maximum of Fast.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Hide (Starfighter)",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nHide in an asteroid field or debris field (requires a cluttered combat zone). Make a Stealth check; any pilot with a passive Perception lower than your result may not attack you.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Jockey For Position",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "BA",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nChoose a starfighter in the same combat zone and make a Space Vehicles check opposed by theirs. On a success, gain an expertise die when attacking your target until the start of your next turn; on a failure, your target gains an expertise die when attacking you until the end of their next turn.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Launch/Dock",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nLaunch your fighter, or land or dock it at a landing pad, airlock, docking bay, hangar, or solid surface capable of supporting its weight within the same combat zone.",
+      "reference": "Star Captain's Manual"
+    },
+    {
+      "name": "Wingman",
+      "tier": "0",
+      "tradition": "Starfighter Basic",
+      "exertion": "0",
+      "activation": "Action",
+      "description": "**Prerequisite:** Piloting a starfighter (no combat tradition required).\n\nSelect an allied starfighter operating in the same combat zone to protect. Attacks against your wingman are made at disadvantage, while attacks against you are made at advantage.",
+      "reference": "Star Captain's Manual"
     }
   ]
 }
