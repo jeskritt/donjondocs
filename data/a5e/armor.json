@@ -287,6 +287,97 @@
       "notes": "Heavy shield properties; -10 ft. speed; plant for half cover (+2 AC and DEX saves)",
       "description": "",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Battle Book (Shield)",
+      "type": "Shield",
+      "value": "70 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "6 lbs.",
+      "notes": "Light shield; doubles as a 1d4/1d8 parrying melee weapon and 100-page spellbook",
+      "description": "Heavy metal-bound book usable as a light shield (+1 AC), melee weapon, and 100-page spellbook.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Lantern Shield (Shield)",
+      "type": "Shield",
+      "value": "100 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "12 lbs.",
+      "notes": "Light shield with built-in lantern (10/20 ft.); toggle shield mode or 1d6 parrying blade each turn",
+      "description": "Hand-mounted shield/blade hybrid with integrated shuttered lantern. Choose shield AC bonus or parrying weapon mode at the start of each turn.",
+      "reference": "MoAR Complete"
+    },
+    {
+      "name": "Armored Leg Braces",
+      "type": "Armor Add-On",
+      "value": "8 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "3 lbs.",
+      "notes": "Movement protection (+1 AC in light or no armor)",
+      "description": "Heavily reinforced supportive leg braces. Ignore up to 10 ft. of movement speed reduction from spells, effects, or medical issues, and gain +1 AC while wearing light or no armor.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Combat Wheelchair",
+      "type": "Armor Add-On",
+      "value": "45 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "48 lbs.",
+      "notes": "Downhill speed (+15 ft.), +2 to resist tripping",
+      "description": "Low-center-of-gravity combat wheelchair with tilted shield-like drive wheels and safety straps. Grants +1 AC while strapped in, immunity to damage from shallow volatile surfaces (e.g. acid puddles), +15 ft. downhill speed, and +2 to resist tripping. Action + half movement to enter/exit.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Armored Combat Wheelchair",
+      "type": "Armor Add-On",
+      "value": "100 gp",
+      "armor_class": "+2",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "60 lbs.",
+      "notes": "Downhill speed (+15 ft.), +2 to resist tripping (+2 AC in light/medium armor)",
+      "description": "Combat wheelchair fitted with latching lower-body steel plating. Grants +2 AC while secured in light or medium armor, immunity to shallow volatile surfaces, +15 ft. downhill speed, and +2 to resist tripping. Two actions to enter/exit.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Ehler's Armor",
+      "type": "Light",
+      "value": "15 gp",
+      "armor_class": "12",
+      "max_dex": "Unlimited",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": null,
+      "weight": "10 lbs.",
+      "notes": "Light Armor (12 + Dex) or supportive padding layer under medium/heavy armor",
+      "description": "Compression garment, gambeson, and stabilizing joint rings/bars built for hypermobile wearers. Provides AC 12 + Dex on its own or may be worn as a supportive under-layer beneath medium or heavy armor.",
+      "reference": "Martial Artistry"
+    },
+    {
+      "name": "Jack Chains",
+      "type": "Armor Add-On",
+      "value": "8 gp",
+      "armor_class": "+1",
+      "max_dex": "—",
+      "strength_requirement": null,
+      "disadvantage_on_stealth": "Disadvantage",
+      "weight": "3 lbs.",
+      "notes": "Attachable to light or medium armor (+1 AC; Stealth disadvantage)",
+      "description": "Linked shoulder, elbow, and forearm armor plates strapped over light or medium armor to grant +1 AC at the cost of disadvantage on Stealth checks.",
+      "reference": "Martial Artistry"
     }
   ]
 }

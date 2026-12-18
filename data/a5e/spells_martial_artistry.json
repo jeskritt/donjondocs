@@ -1,0 +1,21 @@
+{
+  "style": "Level Up: Advanced 5e",
+  "kind": "spells",
+  "items": [
+    {
+      "name": "Righteous Strike",
+      "level": "0",
+      "school": "Evocation",
+      "classes": "Warcaster",
+      "casting_time": "1 action",
+      "range": "Self",
+      "components": "V, S, M (a melee weapon)",
+      "duration": "Instantaneous",
+      "ritual": false,
+      "concentration": false,
+      "rare": false,
+      "description": "**Classes:** Warcaster  \n**Spell Schools:** Evocation (divine, radiant)  \n**Components:** V, S, M (a melee weapon)\n\nInfuse your melee weapon with divine power and make a weapon attack as part of casting. On a hit, the target is rattled and takes 1 radiant damage (scales to 1d4 at 5th level, 2d4 at 11th, and 3d4 at 17th).",
+      "reference": "Martial Artistry"
+    }
+  ]
+}

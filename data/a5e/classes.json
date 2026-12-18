@@ -35,6 +35,14 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Champion",
+      "hit_dice": "d10",
+      "primary_ability": "Strength or Dexterity",
+      "saving_throws": "Strength, Constitution",
+      "proficiencies": "All armor, shields; simple weapons, martial melee weapons",
+      "reference": "Martial Artistry"
+    },
+    {
       "name": "Cleric",
       "hit_dice": "d8",
       "primary_ability": "Wisdom",
@@ -51,12 +59,28 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Elementalist",
+      "hit_dice": "d8",
+      "primary_ability": "Charisma, Intelligence, or Wisdom",
+      "saving_throws": "Constitution, Charisma",
+      "proficiencies": "Light armor; simple weapons",
+      "reference": "MoAR Complete"
+    },
+    {
       "name": "Fighter",
       "hit_dice": "d10",
       "primary_ability": "Strength",
       "saving_throws": "Strength, Constitution",
       "proficiencies": "All armor, shields, simple weapons, martial weapons",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Gunslinger",
+      "hit_dice": "d8",
+      "primary_ability": "Dexterity, Charisma",
+      "saving_throws": "Dexterity, Charisma",
+      "proficiencies": "Light armor; simple weapons, finesse weapons, firearms; tinker's tools",
+      "reference": "Martial Artistry"
     },
     {
       "name": "Herald",
@@ -109,6 +133,14 @@
       "reference": "A5e ZEITGEIST"
     },
     {
+      "name": "Sentinel",
+      "hit_dice": "d8",
+      "primary_ability": "Strength or Dexterity, Constitution",
+      "saving_throws": "Constitution, Charisma",
+      "proficiencies": "Light armor, medium armor, heavy armor, shields; simple weapons, martial weapons",
+      "reference": "Martial Artistry"
+    },
+    {
       "name": "Sorcerer",
       "hit_dice": "d6",
       "primary_ability": "Charisma",
@@ -117,12 +149,28 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Warcaster",
+      "hit_dice": "d8",
+      "primary_ability": "Intelligence or Charisma",
+      "saving_throws": "Dexterity, Intelligence",
+      "proficiencies": "Light armor; simple weapons; artisan's tools (one set)",
+      "reference": "Martial Artistry"
+    },
+    {
       "name": "Warlock",
       "hit_dice": "d8",
       "primary_ability": "Charisma",
       "saving_throws": "Wisdom, Charisma",
       "proficiencies": "Light armor, simple weapons, hand crossbows, longswords, rapiers, shortswords",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Wielder",
+      "hit_dice": "d8",
+      "primary_ability": "Strength or Dexterity, and Charisma",
+      "saving_throws": "Strength, Constitution",
+      "proficiencies": "Light armor, medium armor, shields; simple weapons, martial weapons",
+      "reference": "MoAR Complete"
     },
     {
       "name": "Wizard",

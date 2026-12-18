@@ -24,8 +24,8 @@ REPO_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 async def test_ingest_a5e_json_catalogs_is_idempotent_and_complete(db_session, test_user):
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
-    assert report1["files"] == 34
-    assert report1["inserted"] > 4600
+    assert report1["files"] == 37
+    assert report1["inserted"] > 4650
 
     # Second run updates in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
@@ -42,13 +42,13 @@ async def test_ingest_a5e_json_catalogs_is_idempotent_and_complete(db_session, t
     spells = await list_spells(db_session, SheetStyle.A5E, owner_id=test_user.id)
 
     assert len(skills) == 20
-    assert len(classes) == 16
-    assert len(destinies) == 20
-    assert len(weapons) == 75
-    assert len(armor) == 22
-    assert len(items) >= 1300
+    assert len(classes) == 22
+    assert len(destinies) == 24
+    assert len(weapons) == 95
+    assert len(armor) == 29
+    assert len(items) >= 1340
     assert len(maneuvers) >= 470
-    assert len(spells) >= 1290
+    assert len(spells) >= 1294
 
     # Armor numeric breakdown is parsed cleanly from JSON `max_dex`.
     plate = next(a for a in armor if a.name == "Full plate (steel)")

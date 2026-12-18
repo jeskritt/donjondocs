@@ -3,6 +3,14 @@
   "kind": "destinies",
   "items": [
     {
+      "name": "Atonement",
+      "description": "You carry a heavy burden of guilt, and your sense of conviction drives you to make things right. (Special: Look in the Mirror lets you switch to or from Atonement at any time.)",
+      "src_inspiration": "Repentance. You draw inspiration from undoing harm, resisting old patterns of destructive behavior, and demonstrating that you have changed.",
+      "inspiration_feat": "Atoner's Blessing. Spend inspiration and an hour in honest, candid conversation with another creature so that you each remove a level of strife.",
+      "fullfillment": "Balm of the Redeemed. Once per long rest you may either remove the Doomed condition from a creature with a touch or cast revivify with no need for material components.",
+      "reference": "MoAR Complete"
+    },
+    {
       "name": "Chaos",
       "description": "Those destined for Chaos don't live by the rules binding ordinary folk. They clash with authority and tradition all their lives, either in minor acts of subversion or outright rebellion. Tricksters are rarely mere rulebreakers—their ideology signals change for both the meek and mighty.",
       "src_inspiration": "Chaos. You sow disorder, play tricks, and subvert tradition. You gain inspiration whenever you successfully subvert law and order, so long as it benefits your allies or moves the story forward.\n\nSuccessfully lie to or humiliate an authority figure, commit a punishable crime, indulge in base pleasures to ill-advised extremes.",
@@ -91,6 +99,14 @@
       "reference": "A5e AG"
     },
     {
+      "name": "Legacy",
+      "description": "The great driving force in your life is a desire to create something that outlasts you, marking the world for centuries after you are gone.",
+      "src_inspiration": "Building Blocks. You draw inspiration from progressing toward a great overarching goal or building a body of work that can outlast you.",
+      "inspiration_feat": "Dogged Persistence. Spend inspiration (no action required) to: minimize damage from a single attack or source this turn; treat a long rest outside a haven as inside a haven; reroll a failed ability check; or restore a spent hit die.",
+      "fullfillment": "Changed the World. Your prestige rating improves by 4. If your prestige rating is ever 7 or lower, it is instead treated as 8.",
+      "reference": "MoAR Complete"
+    },
+    {
       "name": "Light",
       "description": "Light is that which reveals and purifies, merciless and true. Light exposes and tears away at all deception until only the bare and naked reality is left shivering at the universe's attention. Truth is the highest calling, a purifying radiance that burns away lies and leaves only what is real. Those with a destiny of light tend to be straightforward and direct, interested in justice and what is right. They rarely care about any consequences of their prying or the complexities of situations, only that the raw unfiltered truth and reality is revealed for all to see.",
       "src_inspiration": "Revelation. You draw inspiration from uncovering and exposing lies or secrets. You gain inspiration whenever you uncover a lie that someone went to great lengths to hide.\n\nPublicly reveal a lie or scandal, solve a mystery, crack a code, expose corruption, or learn lost information.",
@@ -105,6 +121,14 @@
       "inspiration_feat": "Unearthly Diplomacy. Your unearthly aspirations grant you insights into the minds of even utterly alien beings. As an action, you may spend your inspiration to form a connection with a non-humanoid creature you can see that has a CR equal to or less than your level. You communicate freely, even if you do not share a language or the creature would be normally unable to speak. You have no control over a creature you connect with in this way but you gain an expertise die on checks made to influence it. The knowledge and awareness of a creature is limited by its intellect or perceptions, but most give you information about nearby locations, monsters in the area, and knowledge of whatever it perceived within the past day.\n\nThis connection lasts for up to 1 hour or until you use an action to end it.",
       "fullfillment": "Forever Changed. You have finally reached the apex and have become something greater than your previous self could imagine. When you gain this feature, consult with the Narrator about the exact nature of your metamorphosis and if your adventurer would still choose to remain adventuring after transformation.\n\nIf your character would remain an adventurer, you may choose and become an appropriate creature with a CR equal to or lower than your class level –2 (as per the spell true polymorph, except that this transformation is permanent and cannot be dispelled.)\n\nIf your character would not remain an adventurer, you may use a portion of your new power however you see fit (as the wish spell) before ascending.",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Monster",
+      "description": "An optional/villainous destiny for servants of otherworldly evil for whom the suffering and terror of others is an end unto itself. (Check with your Narrator before choosing.)",
+      "src_inspiration": "Evil. You draw inspiration from making the world a darker, more terrible place.",
+      "inspiration_feat": "Vile Elusiveness. Spend inspiration to gain advantage on all checks made to evade the consequences of your actions for 1 hour (evading authorities, deception, destroying evidence).",
+      "fullfillment": "Bottomless Darkness. Once per hour with a touch (delayable up to 1 week), spoil food/wells, afflict a low-CR creature with a lasting malady, erase a pleasant memory, shatter trust for a week, or learn a creature's worst deed. You also gain the Evil alignment trait and aura.",
+      "reference": "MoAR Complete"
     },
     {
       "name": "Preservation",
@@ -137,6 +161,14 @@
       "inspiration_feat": "Cloak and Dagger. You know how to avert suspicion when danger closes in. Whenever you or an ally you can see fail a Sleight of Hand or Stealth check, you can use your reaction to spend your inspiration and undo any consequences of that failed check.",
       "fullfillment": "Retaliatory Reputation. It has become apparent that wronging you is decidedly unwise and those without a death wish instinctively fear you. While you are not incapacitated, you can use a bonus action to direct a threatening stare at any hostile creature within 20 feet of you. The creature makes a Wisdom saving throw with a DC equal to your passive Intimidation score. On a failure, the creature is frightened until the end of its next turn. A creature that succeeds on its saving throw is immune to your Retaliatory Reputation for the next 24 hours.",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Saint",
+      "description": "An overflowing well of compassion, mercy, and kindness, performing selfless acts without thought of compensation and refusing to tolerate cruelty or injustice.",
+      "src_inspiration": "Goodness. You draw inspiration from helping others who can do nothing for you in return, alleviating suffering, and seeking the best for others regardless of benefit to yourself.",
+      "inspiration_feat": "Shield of Virtue. When you fail a saving throw, you may spend your inspiration to succeed instead.",
+      "fullfillment": "Soul of Virtue. You gain a Lay on Hands pool as a herald of your level (or double your existing pool). You also gain the Good alignment trait and emit a strong good aura.",
+      "reference": "MoAR Complete"
     },
     {
       "name": "Slayer",

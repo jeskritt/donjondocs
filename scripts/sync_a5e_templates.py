@@ -577,6 +577,65 @@ def build_a5e_templates() -> list[dict]:
                 },
             },
         },
+        # --- Martial Artistry: A Compendium of Combat (2 Templates, pp. 122-123) ---
+        {
+            "name": "Minion (Martial Artistry)",
+            "reference": "Martial Artistry (Templates)",
+            "description": "Martial Artistry Template (CR 1-20): 1-hit battlefield minion (20% XP CR 1-4 / 10% XP CR 5-20), Evasive saving throws, single action or bonus action (no Multiattack), damage adds half CR instead of ability mod.",
+            "features": {
+                "stat_block_only": True,
+                "ally_type": "Trait",
+                "stat_block_md": (
+                    "Can be applied to any creature with CR 1–20. Retains base statistics except as noted below.\n\n"
+                    "**Creature Type.** Gains the Minion subtype.\n\n"
+                    "**Easily Defeated.** Immediately defeated if it takes damage from any source (killed, plays dead, or flees). *Minion Swarm option:* Large swarm takes 2 hits, Huge swarm takes 3 hits (or defeated immediately if entirely inside an instantaneous damaging AoE).\n\n"
+                    "**Evasive.** Takes no damage on a failed saving throw against a save-for-half effect; instead, all minions in the battle gain a stacking level of fatigue.\n\n"
+                    "**Actions.** May move normally and take either an action OR a bonus action (not both). No Multiattack, Extra Attack, legendary actions, passive damaging traits, or reactions other than opportunity attacks. Attack-triggered saving throws apply only on a natural 20.\n\n"
+                    "**Damage.** Weapon/natural attack hits add half CR (rounded down) instead of an ability modifier.\n\n"
+                    "**XP & Encounter Building.** Grants 20% normal XP (CR 1–4) or 10% normal XP (CR 5–20). Combat maneuvers targeting a minion may target +1 additional minion per degree."
+                ),
+                "template_meta": {
+                    "category": "A5e Template",
+                    "ac_delta": 0,
+                    "cr_delta": 0,
+                    "hp_per_hd": 0,
+                    "hp_mult": 1,
+                    "vulnerabilities": "",
+                    "resistances": "",
+                    "immunities": "",
+                    "condition_immunities": "",
+                    "prefix_name": "Minion",
+                },
+            },
+        },
+        {
+            "name": "Grunt (Martial Artistry)",
+            "reference": "Martial Artistry (Templates)",
+            "description": "Martial Artistry Template (CR 1-20): Tougher damage-threshold minion with HP = 8 + Con + CR; defeated only if dealt its full HP in one turn (resets to full otherwise), 40% XP (CR 1-4) or 20% XP (CR 5-20).",
+            "features": {
+                "stat_block_only": True,
+                "ally_type": "Trait",
+                "stat_block_md": (
+                    "Can be applied to any creature with CR 1–20. Tougher streamlined minion that cannot be dispatched as easily as a 1-hit minion.\n\n"
+                    "**Creature Type.** Gains the Minion subtype.\n\n"
+                    "**Hit Points & Damage Threshold.** HP equals `8 + Constitution score + CR`. Its HP acts as a single-turn damage threshold: if dealt at least that much damage in one turn, it is defeated; otherwise its HP resets to full at the end of the current turn.\n\n"
+                    "**Actions.** May move normally and take an action (no Multiattack, Extra Attack, legendary actions, passive damaging traits, or reactions other than opportunity attacks). Attack-triggered saving throws apply only on a natural 20.\n\n"
+                    "**XP & Encounter Building.** Grants 40% normal XP (CR 1–4) or 20% normal XP (CR 5–20)."
+                ),
+                "template_meta": {
+                    "category": "A5e Template",
+                    "ac_delta": 0,
+                    "cr_delta": 0,
+                    "hp_per_hd": 0,
+                    "hp_mult": 1,
+                    "vulnerabilities": "",
+                    "resistances": "",
+                    "immunities": "",
+                    "condition_immunities": "",
+                    "prefix_name": "Grunt",
+                },
+            },
+        },
     ]
 
     # Copy stat_block_md into template_meta.body_md for uniform rendering
