@@ -200,14 +200,14 @@ async def test_a5e_step2_official_catalogs_ingest_and_filter(db_session):
     await db_session.commit()
 
     classes = {c.name: c for c in await list_classes(db_session, SheetStyle.A5E)}
-    assert len(classes) == 16
+    assert len(classes) == 22
     assert classes["Pactweaver"].reference == "A5e SotT"
     assert classes["Pactweaver"].hit_dice == "d8"
     assert classes["Savant"].reference == "A5e ZEITGEIST"
     assert classes["Savant"].primary_ability == "Intelligence"
 
     destinies = {d.name: d for d in await list_destinies(db_session, SheetStyle.A5E)}
-    assert len(destinies) == 20
+    assert len(destinies) == 24
     assert {
         "Prophecy", "Slayer", "Darkness", "Death", "Fire", "Ice", "Light",
         "Return to Glory", "Preservation", "Foundation",

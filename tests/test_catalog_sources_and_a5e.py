@@ -434,12 +434,12 @@ async def test_a5e_monster_templates_elite_and_horde_scaling(db_session, test_us
     await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
     owner = UserContext.from_user(test_user)
 
-    # 1. All 19 official A5e templates (MM1 + MM2 + Planestrider + To Save A Kingdom) ingested, with zero leakage into monster presets
+    # 1. All 21 A5e templates (19 official + 2 Martial Artistry) ingested, with zero leakage into monster presets
     a5e_presets = await list_ally_presets(db_session, SheetStyle.A5E, owner)
     assert all(p.ally_type != "Trait" for p in a5e_presets)
 
     a5e_tpls = await list_monster_templates(db_session, [SheetStyle.A5E], owner_id=test_user.id)
-    assert len(a5e_tpls) == 19
+    assert len(a5e_tpls) == 21
     by_name = {t["name"]: t for t in a5e_tpls}
     assert {
         "Dragon Lich", "Half-Dragon (A5e)", "Merfolk", "Sahuagin", "Skeleton", "Zombie", "Squad (5–10 Creatures)",
@@ -447,6 +447,7 @@ async def test_a5e_monster_templates_elite_and_horde_scaling(db_session, test_us
         "Infested (The Skar)", "Intelligent Arachnid", "Drowner (Zombie)",
         "Shadow Creature (A5e)", "Fiendish (A5e)", "Celestial (A5e)",
         "Fogborn", "Fiendbloom",
+        "Minion (Martial Artistry)", "Grunt (Martial Artistry)",
     } == set(by_name.keys())
 
     # Pick a standard A5e monster (Owlbear, CR 3)
@@ -811,7 +812,7 @@ async def test_a5e_step4_weapons_vehicles_gear_and_magic_items(db_session, test_
 
     weapons = await list_weapons(db_session, SheetStyle.A5E)
     w_names = {w.name for w in weapons}
-    assert len(weapons) == 75
+    assert len(weapons) == 95
     assert {"Lariat", "Pistol", "Carbine", "Musket", "Rifled Musket", "Arcane Fusil, Fire"} <= w_names
 
     items = await list_items(db_session, SheetStyle.A5E)
@@ -906,6 +907,109 @@ async def test_voidrunner_expansion_catalogs_and_idempotency(db_session, test_us
     assert sb["ally_type"] == "Vehicle"
     ep = parse_combat_stats(sb["stat_block_md"], SheetStyle.VOIDRUNNER)
     assert ep["ac"] == 13 and ep["hp_max"] == 1000
+
+
+async def test_a5e_moar_and_martial_artistry_expansion(db_session, test_user):
+    from app.services.global_items_service import list_armor, list_classes, list_destinies
+
+    report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
+    assert report1["files"] == 37
+    report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
+    assert report2["inserted"] == 0
+    assert report2["updated"] == report1["inserted"]
+
+    owner = UserContext.from_user(test_user)
+
+    # Classes: +2 MoAR Complete (Elementalist, Wielder) + 4 Martial Artistry (Champion, Gunslinger, Sentinel, Warcaster)
+    classes = await list_classes(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    cls_by_name = {c.name: c for c in classes}
+    assert len(classes) == 22
+    assert {"Elementalist", "Wielder", "Champion", "Gunslinger", "Sentinel", "Warcaster"} <= set(cls_by_name)
+    assert cls_by_name["Elementalist"].reference == "MoAR Complete"
+    assert cls_by_name["Warcaster"].reference == "Martial Artistry"
+
+    # Destinies: +4 MoAR Complete
+    destinies = await list_destinies(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    dest_names = {d.name for d in destinies}
+    assert len(destinies) == 24
+    assert {"Atonement", "Legacy", "Monster", "Saint"} <= dest_names
+
+    # Spells: Wall of Snow + 8 MoAR Rare flags + Elementalist/Wielder/Warcaster class tags + Righteous Strike
+    spells = await list_spells(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    sp_by_name = {s.name: s for s in spells}
+    assert "Wall of Snow" in sp_by_name
+    assert sp_by_name["Wall of Snow"].reference == "MoAR Complete"
+    assert "Righteous Strike" in sp_by_name
+    assert sp_by_name["Righteous Strike"].reference == "Martial Artistry"
+    moar_rare = [s for s in spells if s.reference == "MoAR Complete" and getattr(s, "rare", False)]
+    assert len(moar_rare) == 8
+    elem_spells = [s for s in spells if "Elementalist" in (s.classes or "")]
+    wielder_spells = [s for s in spells if "Wielder" in (s.classes or "")]
+    warcaster_spells = [s for s in spells if "Warcaster" in (s.classes or "")]
+    assert len(elem_spells) >= 130
+    assert len(wielder_spells) >= 74
+    assert len(warcaster_spells) == 18
+
+    # Weapons & Armor: MoAR (6 weapons + 2 shields) & Martial Artistry (14 weapons + 5 armor/mobility)
+    weapons = await list_weapons(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    w_names = {w.name for w in weapons}
+    assert len(weapons) == 95
+    assert {"Hook Sword", "Kpinga", "Sai", "Tetsubo", "Battle Book", "Lantern Shield"} <= w_names
+    assert {
+        "Obsidian Dagger", "Scalpel", "Double Crescent Axe", "Dueling Saber",
+        "Elven Longblade", "Light One-Handed Firearm", "Heavy Two-Handed Firearm",
+    } <= w_names
+
+    armor = await list_armor(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    a_by_name = {a.name: a for a in armor}
+    assert len(armor) == 29
+    assert a_by_name["Battle Book (Shield)"].is_shield is True
+    assert a_by_name["Lantern Shield (Shield)"].is_shield is True
+    assert {"Armored Leg Braces", "Combat Wheelchair", "Armored Combat Wheelchair", "Ehler's Armor", "Jack Chains"} <= set(a_by_name)
+
+    # Elemental Companion (Elementalist) hero companion stat block
+    moar_presets = await list_ally_presets(db_session, SheetStyle.A5E, owner, references=["MoAR Complete"])
+    elem_comp = next(p for p in moar_presets if p.name == "Elemental Companion (Elementalist)")
+    assert elem_comp.ally_type == "Companion"
+    assert (elem_comp.extra_meta or {}).get("monster_role") == "heroic"
+
+    # Martial Artistry 30 magic items (banners, musical instruments, firearm upgrades)
+    items = await list_items(db_session, SheetStyle.A5E, owner_id=test_user.id)
+    ma_items = [i for i in items if i.reference == "Martial Artistry"]
+    assert len(ma_items) == 30
+    assert sum(1 for i in ma_items if (i.type or "").startswith("Magic Item — Banner")) == 19
+    assert sum(1 for i in ma_items if (i.type or "").startswith("Magic Item — Instrument")) == 5
+    assert sum(1 for i in ma_items if i.type in {"Weapon Upgrade", "Ammunition"}) == 6
+
+    # Martial Artistry Minion & Grunt templates apply cleanly
+    a5e_tpls = await list_monster_templates(db_session, [SheetStyle.A5E], owner_id=test_user.id)
+    tpl_by_name = {t["name"]: t for t in a5e_tpls}
+    minion_res = apply_monster_templates_and_scaling(
+        base_name="Guard",
+        base_ac=16,
+        base_hp=11,
+        base_cr="1/2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Guard",
+        selected_traits=[tpl_by_name["Minion (Martial Artistry)"]],
+    )
+    assert minion_res["name"] == "Minion Guard"
+    assert "Easily Defeated." in minion_res["body_md"]
+
+    grunt_res = apply_monster_templates_and_scaling(
+        base_name="Ogre",
+        base_ac=11,
+        base_hp=60,
+        base_cr="2",
+        base_resistances="",
+        base_immunities="",
+        base_body_md="> ## Ogre",
+        selected_traits=[tpl_by_name["Grunt (Martial Artistry)"]],
+    )
+    assert grunt_res["name"] == "Grunt Ogre"
+    assert "Hit Points & Damage Threshold." in grunt_res["body_md"]
+
 
 
 
