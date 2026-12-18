@@ -8,7 +8,7 @@
       "tradition": "Ace Starfighter",
       "exertion": "1",
       "activation": "BA (Stance)",
-      "description": "You form up and coordinate your salvos into a single devastating bombing run.\n\nWhen you fire a weapon with the salvo property while in this formation, any other ships in the formation can use their reaction to fire one weapon with the salvo property. Any effects that can shoot down or block weapons with the salvo property treat all munitions fired in this way as a single salvo.\n\nLock On (1 point)\n\nAction Dogfighting is all about putting your enemy in your sights and staying out of theirs, taking the best shots while staying on target.\n\nChoose a target in your combat zone. The target makes a Dexterity or Strength saving throw (it's choice) or you lock on to it. While locked on a target you have advantage on attacks against it. This lock on ends if you attack a different target or attempt to lock onto a different target.",
+      "description": "You form up and coordinate your salvos into a single devastating bombing run.\n\nWhen you fire a weapon with the salvo property while in this formation, any other ships in the formation can use their reaction to fire one weapon with the salvo property. Any effects that can shoot down or block weapons with the salvo property treat all munitions fired in this way as a single salvo.",
       "reference": "Voidrunner's Codex"
     },
     {
@@ -17,7 +17,7 @@
       "tradition": "Ace Starfighter",
       "exertion": "1",
       "activation": "BA (Stance)",
-      "description": "You position yourselves to put active eyes on as much of the area as possible.\n\nStarfighter pilots in this formation gain an expertise die on Perception checks and when rolling for initiative.\n\nFormations Starfighter pilots are also able to lead formations, which are a type of combat stance. Only the formation leader needs to know the requisite combat ability, and is able to grant benefits to any allied ships in the same combat zone who use a bonus action to join that formation.\n\nWhile acting as a formation leader:  You and any allied ships in your formation gain the benefits of your formation.  You and all the ships in your formation move at your initiative but cannot move during their own turns.  Any ships in your formation may break off from your formation during their turn as a bonus action, losing any formation bonuses but reverting to its normal movement.  You may break your formation or switch to a different one during your turn as a bonus action. When switching in this way allied ships in your formation may choose to remain in the new formation or break off.  Unless broken, a formation lasts indefinitely.",
+      "description": "You position yourselves to put active eyes on as much of the area as possible.\n\nStarfighter pilots in this formation gain an expertise die on Perception checks and when rolling for initiative.\n\nFormations Starfighter pilots are also able to lead formations, which are a type of combat stance. Only the formation leader needs to know the requisite combat ability, and is able to grant benefits to any allied ships in the same combat zone who use a bonus action to join that formation.\n\nWhile acting as a formation leader:\n- You and any allied ships in your formation gain the benefits of your formation.\n- You and all the ships in your formation move at your initiative but cannot move during their own turns.\n- Any ships in your formation may break off from your formation during their turn as a bonus action, losing any formation bonuses but reverting to its normal movement.\n- You may break your formation or switch to a different one during your turn as a bonus action. When switching in this way allied ships in your formation may choose to remain in the new formation or break off.\n- Unless broken, a formation lasts indefinitely.",
       "reference": "Voidrunner's Codex"
     },
     {
@@ -656,7 +656,7 @@
       "tradition": "Mindful Body",
       "exertion": "1",
       "activation": "BA (Stance)",
-      "description": "You put your game face on as you strap into the pilot's seat.\n\nWhile piloting a vehicle:  You gain an expertise die on ability checks made to drive or pilot a vehicle.  You can take the Accelerate vehicle action as a reaction.  Attacks against you, the vehicle, and its cargo and passengers have disadvantage unless the vehicle is Titanic.  If a collision occurs, after determining the collision damage roll the vehicle's collision damage a second time. You can reduce the damage your vehicle sustains by the result of the second roll. If you reduce the damage to 0 the collision is avoided altogether.",
+      "description": "You put your game face on as you strap into the pilot's seat.\n\nWhile piloting a vehicle:\n- You gain an expertise die on ability checks made to drive or pilot a vehicle.\n- You can take the Accelerate vehicle action as a reaction.\n- Attacks against you, the vehicle, and its cargo and passengers have disadvantage unless the vehicle is Titanic.\n- If a collision occurs, after determining the collision damage roll the vehicle's collision damage a second time. You can reduce the damage your vehicle sustains by the result of the second roll. If you reduce the damage to 0 the collision is avoided altogether.",
       "reference": "Voidrunner's Codex"
     },
     {
@@ -1891,6 +1891,231 @@
       "activation": "A",
       "description": "Prerequisites: Extra Attack In a blur of smooth motion, you unleash a sequence of attacks.\n\nWhen you activate this maneuver, you take the Attack action and make two weapon attacks, as well as double the number of additional attacks granted by Extra Attack. You can replace any number of these attacks with combat maneuvers that do not grant more than one attack. At the end of your turn your exertion pool is reduced to 0 and you suffer a level of fatigue.",
       "reference": "A5e AG"
+    },
+    {
+      "name": "Lock On",
+      "tier": "1",
+      "tradition": "Ace Starfighter",
+      "exertion": "1",
+      "activation": "Action",
+      "description": "Dogfighting is all about putting your enemy in your sights and staying out of theirs, taking the best shots while staying on target.\n\nChoose a target in your combat zone. The target makes a Dexterity or Strength saving throw (its choice) or you lock on to it. While locked on a target you have advantage on attacks against it. This lock on ends if you attack a different target or attempt to lock onto a different target.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Deflect Missile",
+      "tier": "4",
+      "tradition": "Blazing Starglaive",
+      "exertion": "1",
+      "activation": "Free Action",
+      "description": "**Prerequisite:** Shielded Stance, attuned starglaive\n\nYou block a missile and direct it back at your attackers.\n\nIf your Shielded Stance causes a missile to miss you, you can spend 1 exertion to make a thrown attack with it. You make this attack with proficiency, regardless of your weapon proficiencies, and it has a normal range of 20 feet and a long range of 60 feet. If you hit, the missile does the same damage it would normally have done to you if it had hit you.\n\nYou do not need to spend any action type to deflect a missile as long as you are able to expend exertion points, but the maximum number of missiles you can deflect each round is equal to your proficiency modifier.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Blackout",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "Crashing a visual feed is one of the oldest tricks in a hacker’s book. The device makes a Wisdom saving throw or is blinded and cannot transmit visual information so long as you are hacking the device.\n\n**Targets:** Camera systems, construct creatures.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Bug the Line",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "Action",
+      "description": "You subtly patch yourself into lines of communication thought to be secure. So long as you are hacking the device you are able to see and hear anything transmitted through it. If you hack a ship’s deck in this way, you are instead able to see and hear everything transmitted through that ship’s comms (including correspondence between it and any starfighters launched from it).\n\n**Targets:** Any ship deck, communications devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Copy Database",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "Passwords, dates, names, bank accounts—all sorts of data is yours for the taking once you’ve cracked a system.\n\nYou completely copy and download the data contained within the device into your hacking tools. If the Narrator determines that the\n\n**Targets:** Communications devices, computing devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Delete Data",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "Action",
+      "description": "With professional subterfuge sometimes you just need to wipe the records clean.\n\nYou remove data within a device, such as wiping recent camera footage or erasing the contents of a ship’s manifest. The result of your hacking check is also used as the DC of Investigation checks made to determine that the information was deleted by a hacker and isn’t simply missing or corrupted.\n\n**Targets:** Any ship deck, camera systems, communications devices, computing devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Digital Filter",
+      "tier": "4",
+      "tradition": "Hacking",
+      "exertion": "4 hacking dice",
+      "activation": "Action",
+      "description": "You can use high speed editing viruses to literally strip content out of mechanical eyes.\n\nThe device makes a Wisdom saving throw or you make any number of creatures and objects unseen to it. The device treats your selected creatures and objects as invisible, and cannot visually perceive them so long as you are hacking the device. Any visual information the device transmits appears as normal, except your chosen creatures and objects are unseen so do not appear within them.\n\n**Targets:** Camera systems, construct creatures.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Digital Pickpocket",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "Most accounts lock up tight when an attempt is made to empty them out so the smartest thieves collect their ill–gotten gains in little innocuous bits.\n\n Transfer up to 5% of the credits in an account linked to the hacked device into an account of your own. Software on a monied account is usually very tight however, and when you begin this hack your hacking countdown becomes a fast countdown (dice are removed from the pool on a result of 4, 5, or 6).\n\n**Targets:** Communications devices, computing devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Disable Deck",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "Most ship systems have internal lockouts to prevent hacking—it’d be a shame to trigger that intentionally to lockout the intended users.\n\nNo actions or ship maneuvers can be made using the device while you are hacking it. Once your hack ends, the device regains full functionality.\n\n**Targets:** Any ship deck.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Drop Shields",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "Shields and forcefields are excellent defenses in the physical world but of little use in the digital realms.\n\nAny temporary hit points the target has gained from a shield or forcefield are immediately lost. Devices hacked in this way cannot gain temporary hit points from their shields or forcefields while you are hacking the device. If the hacked device is forcefield armor, the AC provided by the hacked armor is reduced to 10 + the wearer’s Dexterity modifier while it is being hacked. Once your hack ends, the forcefield regains full functionality.\n\n**Targets:** Construct creatures, forcefields, shielding devices, shield generation decks, starfighters.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Evade Security",
+      "tier": "0",
+      "tradition": "Hacking",
+      "exertion": "0 hacking dice",
+      "activation": "Action",
+      "description": "Sometimes you just need a little more time with system access and that means evading digital security measures.\n\nYou add one additional hacking countdown die to the hacking countdown. If you critically succeed on this check, instead add 1d4 hacking countdown dice to the hacking countdown.\n\n**Targets:** Any device.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Freeze Engines",
+      "tier": "4",
+      "tradition": "Hacking",
+      "exertion": "4 hacking dice",
+      "activation": "Action",
+      "description": "Engines are so complex that all it takes is bypassing the internal safety protocols to make something go wrong.\n\nThe device’s engines cease to function while you are hacking it. Devices hacked in this way cannot move, perform any starfighter maneuvers, or make any system maneuvers that require movement. If the hacked device is currently within a planet’s atmosphere or gravity well it begins falling downward at a rate of 500 feet per round. Once your hack ends, the engine regains full functionality.\n\n**Targets:** Engine decks, starfighters, vehicles.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Implant Data",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "Putting data where it shouldn’t be without leaving a digital fingerprint is a tricky task, but when you cover your tracks most people simply believe what’s on their screens.\n\nYou implant data within a device, such as adding names to a company roster or falsifying records. The result of your hacking tools check is also used as the DC of Investigation checks made to determine that the information you implanted is inaccurate and has been tampered with.\n\n**Targets:** Any ship deck, communications devices, computing devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Jam Comms",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "Information and coordination are key to any battle—turn those off and it’s chaos.\n\nThe device or its operator makes a Wisdom saving throw. On a failed save, while you are hacking it the device is deafened, it cannot transmit audio information, and any signals it’s connected to are jammed and cannot send or receive data transmissions. If you hack a capital ship deck in this way this effect applies to all of those ship’s comms and ship comms held by creatures crewing it. Once your hack ends, the communications system regains full functionality.\n\n**Targets:** Any deck, communications systems, construct creatures.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "New Target",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "BA",
+      "description": "In the chaos of battle it can be easy to miss a few subtle tweaks to the targeting system.\n\nThe next time the device makes an attack, it or its operator makes an Intelligence saving throw or you select a new target for that attack. New targets must be eligible within reach or range of the triggering attack.\n\n**Targets:** Construct creatures, starfighters, vehicles, weapon decks.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Open/Close",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "BA",
+      "description": "Sometimes you just need access or to deny access to others.\n\n You force the door or its doors to either unlock and open or to close and lock shut.\n\n**Targets:** Doors, vehicles.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Overclock",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "Most machine intelligences have untapped processing potential just waiting to be unlocked at the mere cost of system integrity and operating life.\n\nWhile you are hacking the device it gains an expertise die on attack rolls, ability checks, and saving throws. However, for the duration of the hack the device takes 2d4 ongoing lightning damage plus an additional 1d4 lightning damage for each round past the first. Once your hack ends, the device returns to normal functionality.\n\n**Targets:** Construct creatures, hackable armors.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Overheat",
+      "tier": "3",
+      "tradition": "Hacking",
+      "exertion": "3 hacking dice",
+      "activation": "Action",
+      "description": "By disabling enough safeguards you can cause the inner workings of most devices to grind and burn.\n\nThe device takes 2d6 ongoing fire damage while you are hacking it.\n\n**Targets:** Computer systems, construct creatures, hackable armors, starfighters, vehicles.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Remote Control",
+      "tier": "4",
+      "tradition": "Hacking",
+      "exertion": "4 hacking dice",
+      "activation": "Action",
+      "description": "Most controls don’t have mechanical meaning anymore, it’s all just electrical signals sent to moving parts—why not send those signals from somewhere else?\n\nYou bypass an internal safeguard. Once you successfully bypass 3 internal safeguards you take control of the device. When you take control of a starfighter or vehicle in this way you are treated as if you were the operator while you are hacking it. You can direct the actions of a construct creature hacked in this way as a bonus action while you are hacking it. Once your hack ends, the device returns to normal functionality. Construct creatures are aware that they have been hacked in this manner.\n\n**Targets:** Construct creatures, hackable armors, starfighters, vehicles.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Scramble Sensors",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "You fill the device’s sensors with so much noise that it temporarily loses grip on its Subroutines.\n\nThe device makes a Wisdom saving throw or is confused while you are hacking it. Once your hack ends, the device returns to normal functionality.\n\n**Targets:** Construct creatures, hackable armors.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Search Files",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "BA",
+      "description": "All sorts of valuable and personal data is yours for the taking once you’ve cracked a System.\n\nYou look through the device’s data as if you had direct access to it. You retrieve one specific piece of information.\n\n**Targets:** Communications devices, computing devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Self-Destruct",
+      "tier": "5",
+      "tradition": "Hacking",
+      "exertion": "5 hacking dice",
+      "activation": "Action",
+      "description": "Most capital ships either have self–destruct emergency systems by design or react catastrophically when the right combination of failsafes go awry.\n\nYou bypass an internal safeguard. Once you successfully bypass 3 internal safeguards you activate the device’s self–destruct sequence. You may choose the duration of this self– destruct sequence (minimum 30 seconds and maximum 10 minutes) after which the capital ship explodes.\n\n**Targets:** Bridge decks, engine decks.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Spam",
+      "tier": "1",
+      "tradition": "Hacking",
+      "exertion": "1 hacking die",
+      "activation": "BA",
+      "description": "You fill the device with pop–up images and nonsense, drowning out its actual functions with useless and distracting chatter.\n\nWhile you are hacking the device it is rattled, or if the device is operated the creature operating it is rattled until it is no longer operating the device. Once your hack ends, the device returns to normal functionality.\n\n**Targets:** Communications devices, computing devices, construct creatures, hackable armors, starfighters.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Spoof Readings",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "Armies sometimes march on one piece of trusted data and scientific equipment is just so precise. All it takes is a little unseen tweak to make a huge difference.\n\nYou determine the result of the next test or Scan the device makes. Your fictitious result must be a possible result of this next action, but you can determine the displayed result. Examples include detecting dangerous radiation where there is none, concealing implants from an x–ray scan, or fabricating different results from a ship Scan.\n\n**Targets:** Science decks, scientific devices.",
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Weapon Jam",
+      "tier": "2",
+      "tradition": "Hacking",
+      "exertion": "2 hacking dice",
+      "activation": "Action",
+      "description": "Even the most advanced weaponry is made up of multiple moving parts with their own exploitable vulnerabilities.\n\nThe next time the device makes an attack or an attack is made using one of the device’s weapons, it or its operator makes a Dexterity saving throw. On a failed save the weapon jams and cannot be used to make attacks while you are hacking the device. The device or the device’s operator may then immediately make an attack using a different weapon with the same Attack action, assuming they have another weapon to use. Once your hack ends, the device returns to normal functionality\n\n**Targets:** Construct creatures, starfighters, vehicles, weapon decks.",
+      "reference": "Voidrunner's Codex"
     }
   ]
 }
