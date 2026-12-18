@@ -841,5 +841,73 @@ async def test_a5e_step4_weapons_vehicles_gear_and_magic_items(db_session, test_
     assert eridna_tome.is_attunable is True
 
 
+async def test_voidrunner_expansion_catalogs_and_idempotency(db_session, test_user):
+    report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "voidrunner"))
+    assert report1["files"] == 14
+    assert report1["inserted"] >= 1000
+
+    # Double-ingest idempotency: zero new rows inserted on second pass
+    report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "voidrunner"))
+    assert report2["inserted"] == 0
+    assert report2["updated"] == report1["inserted"]
+
+    owner = UserContext.from_user(test_user)
+
+    # Step 1: 94 Psionics (all with disciplines), 23 Hacking + 10 Starfighter Basic maneuvers,
+    # Starglaives + Vehicle Weapons, 32 Armor/Shields, 44 Planetary Vehicles
+    powers = await list_spells(db_session, SheetStyle.VOIDRUNNER)
+    assert len(powers) == 94
+    assert all((p.school or "").strip() not in {"", "Psionic"} for p in powers)
+    assert any(p.name == "Bend Space" and p.level == "0" for p in powers)
+    assert any(p.name == "Fold Space" and p.level == "5" for p in powers)
+
+    maneuvers = await list_combat_maneuvers(db_session, SheetStyle.VOIDRUNNER)
+    assert len(maneuvers) == 245
+    assert sum(1 for m in maneuvers if m.tradition == "Hacking") == 23
+    assert sum(1 for m in maneuvers if m.tradition == "Starfighter Basic") == 10
+    assert any(m.name == "Lock On" and m.tradition == "Ace Starfighter" for m in maneuvers)
+    assert any(m.name == "Deflect Missile" and m.tradition == "Blazing Starglaive" for m in maneuvers)
+
+    weapons = await list_weapons(db_session, SheetStyle.VOIDRUNNER)
+    assert len(weapons) == 59
+    starglaive = next(w for w in weapons if w.name == "Starglaive")
+    assert "Crystal Color" in (starglaive.description or "") and "Radiant" in (starglaive.description or "")
+    assert sum(1 for w in weapons if (w.type or "").startswith("Vehicle Weapon")) == 22
+
+    # Step 2: Alpha Star Magazine #1 & #2 destinies, gear, and Vending Machine
+    from app.services.global_items_service import list_destinies
+    destinies = await list_destinies(db_session, SheetStyle.VOIDRUNNER)
+    assert len(destinies) == 14
+    assert {"Survival", "Ascendance"} <= {d.name for d in destinies}
+
+    asm2_presets = await list_ally_presets(
+        db_session, SheetStyle.VOIDRUNNER, owner, references=["Alpha Star Magazine #2"]
+    )
+    vending = next(p for p in asm2_presets if p.name == "Vending Machine")
+    vp = parse_combat_stats(vending.body_md, SheetStyle.VOIDRUNNER)
+    assert vp["ac"] == 10 and vp["hp_max"] == 37 and vp["cr"] == "1/4"
+
+    # Step 3: Star Captain's Manual (59 ships) + Escape from Death Planet (6 ships) + Planetary Vehicles (44)
+    from app.services.stat_block_library import extract_item_stat_block
+    items = await list_items(db_session, SheetStyle.VOIDRUNNER)
+    assert len(items) == 450
+    by_ref: dict[str, list] = {}
+    for it in items:
+        by_ref.setdefault(it.reference, []).append(it)
+    assert len(by_ref.get("Star Captain's Manual", [])) == 59
+    assert len(by_ref.get("Escape from Death Planet", [])) == 6
+    assert len(by_ref.get("Alpha Star Magazine #1", [])) == 22
+    assert len(by_ref.get("Alpha Star Magazine #2", [])) == 38
+
+    vehicles = [it for it in items if it.type == "Vehicle"]
+    assert len(vehicles) == 109  # 21 existing VRC + 23 military VRC + 59 SCM + 6 EFDP
+    endeavour = next(v for v in vehicles if v.name == "Endeavour Class Cruiser")
+    sb = extract_item_stat_block(endeavour)
+    assert sb["ally_type"] == "Vehicle"
+    ep = parse_combat_stats(sb["stat_block_md"], SheetStyle.VOIDRUNNER)
+    assert ep["ac"] == 13 and ep["hp_max"] == 1000
+
+
+
 
 
