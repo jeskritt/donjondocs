@@ -610,7 +610,7 @@ def _render_daggerheart_weapons_armor_gold(state, char_id, user, _save):
                     with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
                         with ui.row().classes("items-center gap-1.5"):
                             ui.icon("monetization_on", size="18px").classes("text-amber-400")
-                            ui.label("Gold (Abstract Wealth)").classes("text-base font-bold text-white")
+                            ui.label("Gold").classes("text-base font-bold text-white")
                         ui.label(gold["summary"]).classes("text-xs font-bold text-amber-300")
 
                     ui.label("10 Handfuls = 1 Bag • 10 Bags = 1 Chest (max 1 Chest carried on person)").classes(

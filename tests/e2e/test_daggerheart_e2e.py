@@ -30,7 +30,7 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     expect(page.get_by_text("Vespera Ashveil")).to_be_visible()
     expect(page.get_by_text("Tier 1")).to_be_visible()
     expect(page.get_by_text("Active Loadout (Domain Cards)")).to_be_visible()
-    expect(page.get_by_text("Gold (Abstract Wealth)")).to_be_visible()
+    expect(page.get_by_text("Gold", exact=True)).to_be_visible()
     # Scoped DPCGL footer MUST appear on Daggerheart sheet (and NOT Draw Steel's MCDM footer)
     expect(page.get_by_text("Daggerheart System Reference Document 2.0")).to_be_visible()
     expect(page.get_by_text("DRAW STEEL Creator License")).to_have_count(0)
