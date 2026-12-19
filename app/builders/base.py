@@ -414,17 +414,19 @@ class BaseSheetBuilder:
         ac_breakdown = _compute_ac(c)
         self.view_data['ac_breakdown'] = ac_breakdown
 
-        speed_unit = self.view_data.get("style_flags", {}).get("speed_unit", "")
+        style_flags = self.view_data.get("style_flags", {})
+        speed_unit = style_flags.get("speed_unit", "")
+        show_speed_modes = bool(style_flags.get("show_speed_modes", True))
         armor_penalties = _compute_armor_penalties(c, speed_unit=speed_unit)
         self.view_data['armor_penalties'] = armor_penalties
 
         speed_display, speed_modes = format_speed_modes(
             walk=armor_penalties["effective_speed"],
-            swim=c.speed_swim,
-            climb=c.speed_climb,
-            fly=c.speed_fly,
-            custom_label=c.speed_custom_label,
-            custom_speed=c.speed_custom,
+            swim=c.speed_swim if show_speed_modes else 0,
+            climb=c.speed_climb if show_speed_modes else 0,
+            fly=c.speed_fly if show_speed_modes else 0,
+            custom_label=c.speed_custom_label if show_speed_modes else "",
+            custom_speed=c.speed_custom if show_speed_modes else 0,
             speed_unit=speed_unit,
         )
         has_extra_speeds = any(m["key"] != "walk" for m in speed_modes)
@@ -761,6 +763,7 @@ class BaseSheetBuilder:
             'magic_tab_label': 'Magic',
             'spell_noun': 'Spell',
             'speed_unit': '',
+            'show_speed_modes': True,
         }
         return self
 

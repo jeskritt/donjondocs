@@ -35,4 +35,5 @@ class ShadowdarkBuilder(BaseSheetBuilder):
         self.view_data['style_flags']['has_skills'] = False
         self.view_data['style_flags']['show_prof_bonus'] = False
         self.view_data['style_flags']['show_attunement'] = False  # Shadowdark has no attunement
+        self.view_data['style_flags']['show_speed_modes'] = False  # Shadowdark uses simple walk/near movement
         return self

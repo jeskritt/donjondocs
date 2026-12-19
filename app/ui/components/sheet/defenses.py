@@ -17,6 +17,7 @@ def _render_defenses(state, char_id, user, _save):
         show_extra_senses = bool(style_flags.get("show_extra_senses", False))
         sense_options = style_flags.get("extra_sense_options") or []
         speed_unit = style_flags.get("speed_unit", "")
+        show_speed_modes = bool(style_flags.get("show_speed_modes", True))
         dr_bd = state["vd"].get("dr_breakdown", {})
         cs = state["cs"]
         is_editing = [False]
@@ -152,19 +153,28 @@ def _render_defenses(state, char_id, user, _save):
                     ).classes('w-full').props('dense')
                 init_misc = ui.number("Initiative Misc", value=cs.initiative.misc, step=1).classes('w-full').props('dense')
                 speed_step = 1 if speed_unit == "m" else 5
-                speed_header = f"Speeds ({speed_unit})" if speed_unit else "Speeds"
-                ui.label(speed_header).classes('text-xs text-gray-400 mt-1')
-                with ui.element('div').classes('grid grid-cols-2 gap-2 w-full'):
-                    speed_inp = ui.number("Walking", value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
-                    speed_swim_inp = ui.number("Swimming", value=cs.speed_swim, step=speed_step, min=0).classes('w-full').props('dense')
-                    speed_climb_inp = ui.number("Climbing", value=cs.speed_climb, step=speed_step, min=0).classes('w-full').props('dense')
-                    speed_fly_inp = ui.number("Flying", value=cs.speed_fly, step=speed_step, min=0).classes('w-full').props('dense')
-                    speed_custom_lbl_inp = ui.input(
-                        "Custom Mode",
-                        value=cs.speed_custom_label,
-                        placeholder="e.g. Burrow, Hover",
-                    ).classes('w-full').props('dense')
-                    speed_custom_inp = ui.number("Custom Speed", value=cs.speed_custom, step=speed_step, min=0).classes('w-full').props('dense')
+                speed_swim_inp = None
+                speed_climb_inp = None
+                speed_fly_inp = None
+                speed_custom_lbl_inp = None
+                speed_custom_inp = None
+                if show_speed_modes:
+                    speed_header = f"Speeds ({speed_unit})" if speed_unit else "Speeds"
+                    ui.label(speed_header).classes('text-xs text-gray-400 mt-1')
+                    with ui.element('div').classes('grid grid-cols-2 gap-2 w-full'):
+                        speed_inp = ui.number("Walking", value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
+                        speed_swim_inp = ui.number("Swimming", value=cs.speed_swim, step=speed_step, min=0).classes('w-full').props('dense')
+                        speed_climb_inp = ui.number("Climbing", value=cs.speed_climb, step=speed_step, min=0).classes('w-full').props('dense')
+                        speed_fly_inp = ui.number("Flying", value=cs.speed_fly, step=speed_step, min=0).classes('w-full').props('dense')
+                        speed_custom_lbl_inp = ui.input(
+                            "Custom Mode",
+                            value=cs.speed_custom_label,
+                            placeholder="e.g. Burrow, Hover",
+                        ).classes('w-full').props('dense')
+                        speed_custom_inp = ui.number("Custom Speed", value=cs.speed_custom, step=speed_step, min=0).classes('w-full').props('dense')
+                else:
+                    speed_label = f"Base Speed ({speed_unit})" if speed_unit else "Base Speed"
+                    speed_inp = ui.number(speed_label, value=cs.speed, step=speed_step, min=0).classes('w-full').props('dense')
                 if armor_pen.get("speed_penalty"):
                     ui.label(armor_pen["speed_tooltip"]).classes('text-amber-300 text-xs italic')
                 cond_inp  = ui.input("Conditions (comma-separated)", value=', '.join(cs.conditions)).classes('w-full').props('dense')
@@ -198,11 +208,6 @@ def _render_defenses(state, char_id, user, _save):
                         "ac":         {"base": int(ac_base.value or 10), "misc": int(ac_misc.value or 0)},
                         "initiative": {"base": 0, "misc": int(init_misc.value or 0)},
                         "speed":      max(0, int(speed_inp.value or 0)),
-                        "speed_swim": max(0, int(speed_swim_inp.value or 0)),
-                        "speed_climb": max(0, int(speed_climb_inp.value or 0)),
-                        "speed_fly":  max(0, int(speed_fly_inp.value or 0)),
-                        "speed_custom_label": (speed_custom_lbl_inp.value or "").strip()[:40],
-                        "speed_custom": max(0, int(speed_custom_inp.value or 0)),
                         "conditions": [c.strip() for c in cond_inp.value.split(",") if c.strip()],
                         "resistances": (res_inp.value or "").strip(),
                         "immunities": (imm_inp.value or "").strip(),
@@ -210,6 +215,14 @@ def _render_defenses(state, char_id, user, _save):
                         "ignore_armor_str_penalty": bool(ignore_str_cb.value),
                         "ignore_armor_stealth_disadv": bool(ignore_stealth_cb.value),
                     }
+                    if show_speed_modes and speed_swim_inp is not None:
+                        updates.update({
+                            "speed_swim": max(0, int(speed_swim_inp.value or 0)),
+                            "speed_climb": max(0, int(speed_climb_inp.value or 0)),
+                            "speed_fly": max(0, int(speed_fly_inp.value or 0)),
+                            "speed_custom_label": (speed_custom_lbl_inp.value or "").strip()[:40],
+                            "speed_custom": max(0, int(speed_custom_inp.value or 0)),
+                        })
                     if dr_misc_inp is not None:
                         updates["dr_misc"] = int(dr_misc_inp.value or 0)
                     if btox_misc_inp is not None:

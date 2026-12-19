@@ -141,3 +141,14 @@ def test_legacy_character_json_without_speed_mode_keys_defaults_to_zero():
     assert parsed.speed_custom_label == ""
     assert parsed.speed_custom == 0
     assert get_builder(parsed).build()["top_bar"]["speed_display"] == "30"
+
+
+def test_shadowdark_hides_extra_speed_modes():
+    sd = _char(style=SheetStyle.SHADOWDARK, speed=30, speed_swim=30, speed_fly=60)
+    vd = get_builder(sd).build()
+    assert vd["style_flags"]["show_speed_modes"] is False
+    assert vd["top_bar"]["speed"] == 30
+    assert vd["top_bar"]["speed_display"] == "30"
+    assert vd["top_bar"]["has_extra_speeds"] is False
+    assert vd["top_bar"]["speed_bar_tooltip"] == ""
+
