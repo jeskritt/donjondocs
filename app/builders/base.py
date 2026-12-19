@@ -307,6 +307,61 @@ def _compute_armor_penalties(character: Character, speed_unit: str = "") -> dict
     }
 
 
+def format_speed_modes(
+    *,
+    walk: int,
+    swim: int = 0,
+    climb: int = 0,
+    fly: int = 0,
+    custom_label: str = "",
+    custom_speed: int = 0,
+    speed_unit: str = "",
+) -> tuple[str, list[dict[str, Any]]]:
+    """Format 5e movement speeds for the Defenses card display.
+
+    - Only non-zero modes are listed (falling back to ``0`` when all modes are 0).
+    - When only walking speed is active (the common default), keeps the compact
+      unlabeled format (``"30"``, ``"9 m"``, ``"30 ft"``).
+    - When any extra movement mode is non-zero, labels every non-zero mode
+      (e.g. ``"Walk 30, Swim 30, Fly 60, Burrow 15"`` or ``"Fly 60"`` if Walk is 0).
+    """
+    unit = (speed_unit or "").strip()
+
+    def _fmt(val: int) -> str:
+        return f"{val} {unit}" if unit else str(val)
+
+    walk_v = max(0, int(walk or 0))
+    swim_v = max(0, int(swim or 0))
+    climb_v = max(0, int(climb or 0))
+    fly_v = max(0, int(fly or 0))
+    custom_v = max(0, int(custom_speed or 0))
+    custom_lbl = (custom_label or "").strip() or "Other"
+
+    extras: list[dict[str, Any]] = []
+    if swim_v > 0:
+        extras.append({"key": "swim", "label": "Swim", "value": swim_v, "text": f"Swim {_fmt(swim_v)}"})
+    if climb_v > 0:
+        extras.append({"key": "climb", "label": "Climb", "value": climb_v, "text": f"Climb {_fmt(climb_v)}"})
+    if fly_v > 0:
+        extras.append({"key": "fly", "label": "Fly", "value": fly_v, "text": f"Fly {_fmt(fly_v)}"})
+    if custom_v > 0:
+        extras.append({"key": "custom", "label": custom_lbl, "value": custom_v, "text": f"{custom_lbl} {_fmt(custom_v)}"})
+
+    if not extras:
+        modes = (
+            [{"key": "walk", "label": "Walk", "value": walk_v, "text": _fmt(walk_v)}]
+            if walk_v > 0
+            else []
+        )
+        return _fmt(walk_v), modes
+
+    modes: list[dict[str, Any]] = []
+    if walk_v > 0:
+        modes.append({"key": "walk", "label": "Walk", "value": walk_v, "text": f"Walk {_fmt(walk_v)}"})
+    modes.extend(extras)
+    return ", ".join(m["text"] for m in modes), modes
+
+
 class BaseSheetBuilder:
     def __init__(self, character: Character):
         self.character = character
@@ -363,6 +418,23 @@ class BaseSheetBuilder:
         armor_penalties = _compute_armor_penalties(c, speed_unit=speed_unit)
         self.view_data['armor_penalties'] = armor_penalties
 
+        speed_display, speed_modes = format_speed_modes(
+            walk=armor_penalties["effective_speed"],
+            swim=c.speed_swim,
+            climb=c.speed_climb,
+            fly=c.speed_fly,
+            custom_label=c.speed_custom_label,
+            custom_speed=c.speed_custom,
+            speed_unit=speed_unit,
+        )
+        has_extra_speeds = any(m["key"] != "walk" for m in speed_modes)
+        bar_tip_parts: list[str] = []
+        if has_extra_speeds:
+            bar_tip_parts.append(speed_display)
+        if armor_penalties["speed_tooltip"]:
+            bar_tip_parts.append(armor_penalties["speed_tooltip"])
+        speed_bar_tooltip = " • ".join(bar_tip_parts)
+
         self.view_data['top_bar'] = {
             'name': c.name,
             'race': f"{c.race.ancestry} {c.race.culture or ''}".strip(),
@@ -385,6 +457,10 @@ class BaseSheetBuilder:
             'speed_base': armor_penalties["base_speed"],
             'speed_penalty': armor_penalties["speed_penalty"],
             'speed_tooltip': armor_penalties["speed_tooltip"],
+            'speed_display': speed_display,
+            'speed_modes': speed_modes,
+            'has_extra_speeds': has_extra_speeds,
+            'speed_bar_tooltip': speed_bar_tooltip,
             'inspiration': c.inspiration,
             'conditions': c.conditions,
             'rest_options': ['Short Rest', 'Long Rest'],
@@ -689,6 +765,7 @@ class BaseSheetBuilder:
         return self
 
     def build(self):
+        self.build_style_flags()
         self.build_top_bar()
         self.build_attributes()   # saves now embedded per attribute
         self.build_skills_view()
@@ -699,7 +776,6 @@ class BaseSheetBuilder:
         self.build_combat_maneuvers()
         self.build_inventory()
         self.build_details()
-        self.build_style_flags()
         return self.view_data
 
 

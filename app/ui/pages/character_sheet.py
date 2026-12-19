@@ -356,10 +356,17 @@ async def character_sheet_page(char_id: str):
                             ui.label(label).classes('text-xs text-gray-400')
                             if label == 'HP':
                                 ui.label(f"{top.get('hp_current', 0)}/{top.get('hp_max', 0)}").classes('text-2xl font-bold text-white')
-                            elif label == 'SPEED' and top.get('speed_penalty'):
-                                spd_lbl = ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-amber-300 cursor-help')
-                                if top.get('speed_tooltip'):
-                                    spd_lbl.tooltip(top['speed_tooltip'])
+                            elif label == 'SPEED':
+                                bar_tip = top.get('speed_bar_tooltip') or top.get('speed_tooltip') or ''
+                                if top.get('speed_penalty'):
+                                    spd_cls = 'text-2xl font-bold text-amber-300 cursor-help'
+                                elif bar_tip:
+                                    spd_cls = 'text-2xl font-bold text-white cursor-help'
+                                else:
+                                    spd_cls = 'text-2xl font-bold text-white'
+                                spd_lbl = ui.label(str(top.get(key, ''))).classes(spd_cls)
+                                if bar_tip:
+                                    spd_lbl.tooltip(bar_tip)
                             else:
                                 ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-white')
 
