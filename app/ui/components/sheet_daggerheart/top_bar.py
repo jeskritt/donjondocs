@@ -226,13 +226,37 @@ def _render_daggerheart_top_bar(state, char_id, user, _save, _apply_rest):
 
                 # Center: Key Live Stat Chips
                 with ui.row().classes("items-center gap-4 sm:gap-5 flex-wrap"):
-                    with ui.column().classes("items-center gap-0"):
+                    ev_tip = top.get("evasion_tooltip") or ""
+                    ev_col = ui.column().classes("items-center gap-0" + (" cursor-help" if ev_tip else ""))
+                    if ev_tip:
+                        ev_col.tooltip(ev_tip)
+                    with ev_col:
                         ui.label("EVASION").classes("text-[10px] font-semibold text-slate-400")
-                        ui.label(str(top["evasion"])).classes("text-2xl font-bold text-white")
+                        ev_cls = "text-2xl font-bold " + (
+                            "text-emerald-300 underline decoration-dotted decoration-emerald-400/70 underline-offset-4"
+                            if top.get("evasion_equip_bonus", 0) > 0
+                            else (
+                                "text-amber-300 underline decoration-dotted decoration-amber-400/70 underline-offset-4"
+                                if top.get("evasion_equip_bonus", 0) < 0
+                                else (
+                                    "text-white underline decoration-dotted decoration-slate-500 underline-offset-4"
+                                    if ev_tip
+                                    else "text-white"
+                                )
+                            )
+                        )
+                        ui.label(str(top["evasion"])).classes(ev_cls)
 
-                    with ui.column().classes("items-center gap-0"):
+                    arm_tip = top.get("armor_score_tooltip") or ""
+                    arm_col = ui.column().classes("items-center gap-0" + (" cursor-help" if arm_tip else ""))
+                    if arm_tip:
+                        arm_col.tooltip(arm_tip)
+                    with arm_col:
                         ui.label("ARMOR").classes("text-[10px] font-semibold text-slate-400")
-                        ui.label(f"{top['armor_marked']}/{top['armor_score']}").classes("text-2xl font-bold text-sky-300")
+                        arm_cls = "text-2xl font-bold text-sky-300" + (
+                            " underline decoration-dotted decoration-sky-400/70 underline-offset-4" if arm_tip else ""
+                        )
+                        ui.label(f"{top['armor_marked']}/{top['armor_score']}").classes(arm_cls)
 
                     with ui.column().classes("items-center gap-0"):
                         ui.label("HP MARKED").classes("text-[10px] font-semibold text-slate-400")

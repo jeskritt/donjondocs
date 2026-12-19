@@ -26,7 +26,9 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
             "w-full max-w-md p-5 gap-3"
         ).style(DIALOG_CARD_STYLE):
             ui.label("Edit Character Traits").classes("text-lg font-bold text-white")
-            ui.label("Standard starting array: +2, +1, +1, 0, 0, −1").classes("text-xs text-slate-400")
+            ui.label("Base traits (standard array: +2, +1, +1, 0, 0, −1). Equipment modifiers apply automatically.").classes(
+                "text-xs text-slate-400"
+            )
             with ui.element("div").classes("w-full grid grid-cols-2 sm:grid-cols-3 gap-2"):
                 for key, label, _kw in DAGGERHEART_TRAITS:
                     inputs[key] = ui.number(
@@ -63,6 +65,9 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
             "w-full max-w-lg p-5 gap-3"
         ).style(DIALOG_CARD_STYLE):
             ui.label("Edit Defenses, Vitals & Scars").classes("text-lg font-bold text-white")
+            ui.label(
+                "Passive bonuses/penalties from equipped armor & weapons apply automatically; use bonus fields for class, card, or misc adjustments."
+            ).classes("text-[11px] text-slate-400 -mt-1")
             with ui.row().classes("w-full gap-2"):
                 ev_b = ui.number("Base Evasion", value=cs.evasion_base, min=0, max=40, step=1).props("dense outlined dark").classes("flex-1")
                 ev_m = ui.number("Evasion Bonus", value=cs.evasion_bonus, min=-10, max=20, step=1).props("dense outlined dark").classes("flex-1")
@@ -228,10 +233,16 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                 with ui.element("div").classes("w-full grid grid-cols-2 sm:grid-cols-3 gap-2.5"):
                     for tr in vd["traits"]:
                         is_marked = bool(tr["marked"])
-                        with ui.card().classes(
+                        eq_bonus = int(tr.get("equip_bonus") or 0)
+                        tr_tip = tr.get("tooltip") or ""
+                        card = ui.card().classes(
                             "p-2.5 gap-1 items-center text-center bg-[#141420] border "
                             + ("border-purple-500/80" if is_marked else "border-slate-700/70")
-                        ):
+                            + (" cursor-help" if tr_tip else "")
+                        )
+                        if tr_tip:
+                            card.tooltip(tr_tip)
+                        with card:
                             with ui.row().classes("w-full items-center justify-between"):
                                 ui.label(tr["label"].upper()).classes("text-[10px] font-bold tracking-wider text-slate-300")
                                 ui.button(
@@ -241,7 +252,16 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                                 ).props("flat round dense size=xs").classes(
                                     "text-purple-400" if is_marked else "text-slate-600 hover:text-slate-300"
                                 ).tooltip("Mark trait for current Tier advancement")
-                            ui.label(tr["display"]).classes("text-2xl font-extrabold text-white leading-none my-0.5")
+                            val_cls = "text-2xl font-extrabold leading-none my-0.5 " + (
+                                "text-emerald-300 underline decoration-dotted decoration-emerald-400/70 underline-offset-4"
+                                if eq_bonus > 0
+                                else (
+                                    "text-rose-300 underline decoration-dotted decoration-rose-400/70 underline-offset-4"
+                                    if eq_bonus < 0
+                                    else "text-white"
+                                )
+                            )
+                            ui.label(tr["display"]).classes(val_cls)
                             ui.label(tr["keywords"]).classes("text-[9px] text-slate-400 leading-tight")
 
             # Right (7 cols): Damage Thresholds, HP, Stress, Armor Slots, Hope & Scars, Conditions
@@ -263,22 +283,40 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                         ).props("flat dense no-caps size=sm").classes("text-slate-300")
 
                 # Auto-calculated Minor / Major / Severe Threshold Bar
+                maj_tip = v.get("major_threshold_tooltip") or ""
+                sev_tip = v.get("severe_threshold_tooltip") or ""
+                has_eq_thresh = bool(v.get("has_threshold_equip_mod"))
                 with ui.row().classes(
                     "w-full items-center justify-between gap-2 p-2.5 rounded-lg bg-[#12121d] border border-slate-800 flex-wrap"
                 ):
-                    with ui.column().classes("items-center gap-0 flex-1 min-w-[85px]"):
+                    minor_col = ui.column().classes("items-center gap-0 flex-1 min-w-[85px] cursor-help")
+                    if maj_tip:
+                        minor_col.tooltip(f"Below Major ({maj_tip})")
+                    with minor_col:
                         ui.label("MINOR").classes("text-[10px] font-bold text-slate-400")
                         ui.label(f"< {v['major_threshold']}").classes("text-sm font-bold text-slate-200")
                         ui.label("Mark 1 HP").classes("text-[10px] text-slate-500")
                     ui.label("|").classes("text-slate-700")
-                    with ui.column().classes("items-center gap-0 flex-1 min-w-[85px]"):
+                    major_col = ui.column().classes("items-center gap-0 flex-1 min-w-[85px] cursor-help")
+                    if maj_tip:
+                        major_col.tooltip(maj_tip)
+                    with major_col:
                         ui.label("MAJOR").classes("text-[10px] font-bold text-amber-400")
-                        ui.label(f"{v['major_threshold']} – {v['severe_threshold'] - 1}").classes("text-sm font-bold text-amber-200")
+                        maj_val_cls = "text-sm font-bold text-amber-200" + (
+                            " underline decoration-dotted decoration-amber-400/80 underline-offset-4" if has_eq_thresh else ""
+                        )
+                        ui.label(f"{v['major_threshold']} – {v['severe_threshold'] - 1}").classes(maj_val_cls)
                         ui.label("Mark 2 HP").classes("text-[10px] text-amber-400/80")
                     ui.label("|").classes("text-slate-700")
-                    with ui.column().classes("items-center gap-0 flex-1 min-w-[85px]"):
+                    severe_col = ui.column().classes("items-center gap-0 flex-1 min-w-[85px] cursor-help")
+                    if sev_tip:
+                        severe_col.tooltip(sev_tip)
+                    with severe_col:
                         ui.label("SEVERE").classes("text-[10px] font-bold text-rose-400")
-                        ui.label(f"{v['severe_threshold']}+").classes("text-sm font-bold text-rose-200")
+                        sev_val_cls = "text-sm font-bold text-rose-200" + (
+                            " underline decoration-dotted decoration-rose-400/80 underline-offset-4" if has_eq_thresh else ""
+                        )
+                        ui.label(f"{v['severe_threshold']}+").classes(sev_val_cls)
                         ui.label("Mark 3 HP").classes("text-[10px] text-rose-400/80")
                     if v["unarmored"]:
                         ui.badge("Unarmored", color="blue-grey-8").classes("text-[10px]")
@@ -291,11 +329,22 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                     maximum: int,
                     filled_cls: str,
                     sub_label: str,
+                    tooltip_text: str = "",
                 ) -> None:
                     with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
-                        with ui.row().classes("items-center gap-2 min-w-[140px]"):
+                        lbl_row = ui.row().classes(
+                            "items-center gap-2 min-w-[140px]" + (" cursor-help" if tooltip_text else "")
+                        )
+                        if tooltip_text:
+                            lbl_row.tooltip(tooltip_text)
+                        with lbl_row:
                             ui.label(title).classes("text-xs font-bold text-slate-200")
-                            ui.label(f"{marked} / {maximum}").classes("text-xs font-semibold text-slate-300")
+                            cnt_cls = "text-xs font-semibold text-slate-300" + (
+                                " underline decoration-dotted decoration-sky-400/70 underline-offset-2"
+                                if tooltip_text
+                                else ""
+                            )
+                            ui.label(f"{marked} / {maximum}").classes(cnt_cls)
                             ui.label(f"({sub_label})").classes("text-[11px] text-slate-400")
                         with ui.row().classes("items-center gap-1 flex-wrap"):
                             if maximum <= 0:
@@ -333,6 +382,7 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                     v["armor_score"],
                     "bg-sky-600 border-sky-400",
                     f"{v['armor_remaining']} left",
+                    tooltip_text=v.get("armor_score_tooltip") or "",
                 )
 
                 # Hope & Scars 6-Slot Bar

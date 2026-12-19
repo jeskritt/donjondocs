@@ -520,12 +520,29 @@ def _render_daggerheart_weapons_armor_gold(state, char_id, user, _save):
                         else:
                             with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
                                 ui.label(w["name"]).classes("text-sm font-bold text-white")
-                                ui.label(w["damage_scaled"]).classes(
-                                    "text-xs font-extrabold px-2 py-0.5 rounded bg-rose-950/70 text-rose-200 border border-rose-800/60"
-                                )
-                            ui.label(
+                                with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                    if w.get("attack_bonus"):
+                                        atk_pill = ui.label(f"Atk {w['attack_mod_display']}").classes(
+                                            "text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-200 border border-emerald-700/60 cursor-help"
+                                        )
+                                        if w.get("attack_tooltip"):
+                                            atk_pill.tooltip(w["attack_tooltip"])
+                                    dmg_tip = w.get("damage_tooltip") or ""
+                                    dmg_pill = ui.label(w["damage_scaled"]).classes(
+                                        "text-xs font-extrabold px-2 py-0.5 rounded bg-rose-950/70 text-rose-200 border border-rose-800/60"
+                                        + (" cursor-help underline decoration-dotted decoration-rose-300/80 underline-offset-2" if dmg_tip else "")
+                                    )
+                                    if dmg_tip:
+                                        dmg_pill.tooltip(dmg_tip)
+                                    for cond in w.get("conditional_damage_bonuses") or []:
+                                        ui.label(cond["label"]).classes(
+                                            "text-[11px] font-semibold px-1.5 py-0.5 rounded bg-amber-950/70 text-amber-200 border border-amber-700/60 cursor-help"
+                                        ).tooltip(cond["tooltip"])
+                            stat_lbl = ui.label(
                                 f"{w['trait']} ({w['trait_mod']}) • {w['range']} • {w['burden']} • Tier {w['tier']}"
-                            ).classes("text-xs text-slate-300")
+                            ).classes("text-xs text-slate-300" + (" cursor-help" if w.get("attack_tooltip") else ""))
+                            if w.get("attack_tooltip"):
+                                stat_lbl.tooltip(w["attack_tooltip"])
                             if w["feature"]:
                                 ui.label(w["feature"]).classes("text-xs text-slate-400 leading-snug")
 
@@ -604,6 +621,11 @@ def _render_daggerheart_weapons_armor_gold(state, char_id, user, _save):
                         ).classes("text-xs text-sky-200")
                         if arm.get("feature"):
                             ui.label(arm["feature"]).classes("text-xs text-slate-400 leading-snug")
+                        v_arm = vd["vitals"]
+                        if v_arm.get("loadout_notes"):
+                            ui.label(
+                                f"Loadout Limit: {v_arm['loadout_max']} cards ({'; '.join(v_arm['loadout_notes'])})"
+                            ).classes("text-[11px] text-amber-300 bg-amber-950/40 border border-amber-800/50 rounded px-2 py-0.5")
 
                 # Abstract Gold Card (Handfuls / Bags / Chests + Optional Coins)
                 with ui.card().classes("w-full p-4 gap-3 bg-[#1a1a28] border border-amber-800/50"):

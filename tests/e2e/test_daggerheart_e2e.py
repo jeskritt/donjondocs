@@ -41,6 +41,34 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     page.get_by_role("button", name="Apply Damage").click()
     expect(page.get_by_text("2/5").or_(page.get_by_text("2 / 5")).first).to_be_visible()
 
+    # 2b. Equip Leather Armor (6/13, score 3) + Fighting Cloak (Padded: +2 to damage thresholds)
+    # Level 1 => Major 6+1+2 = 9, Severe 13+1+2 = 16
+    page.get_by_role("button", name="Equip Armor").click()
+    expect(page.get_by_text("Equip Daggerheart Armor")).to_be_visible()
+    page.get_by_placeholder("Search armor or feature…").fill("Leather Armor")
+    expect(page.get_by_text("Leather Armor", exact=True).first).to_be_visible()
+    page.get_by_role("button", name="Equip", exact=True).first.click()
+    expect(page.get_by_text("7 – 13")).to_be_visible()
+    expect(page.get_by_text("14+")).to_be_visible()
+
+    # Equip Fighting Cloak in Secondary Weapon slot (the second "Catalog" button)
+    page.get_by_role("button", name="Catalog").nth(1).click()
+    expect(page.get_by_text("Choose Daggerheart Weapon (Secondary)")).to_be_visible()
+    page.get_by_placeholder("Search weapon, trait, or feature…").fill("Fighting Cloak")
+    expect(page.get_by_text("Fighting Cloak", exact=True).first).to_be_visible()
+    page.get_by_role("button", name="Equip", exact=True).first.click()
+    expect(page.get_by_text("9 – 15")).to_be_visible()
+    expect(page.get_by_text("16+")).to_be_visible()
+
+    # Swap Secondary to Tower Shield (Barrier: +2 Armor Score, -1 Evasion) => Armor 0/5
+    page.get_by_role("button", name="Catalog").nth(1).click()
+    expect(page.get_by_text("Choose Daggerheart Weapon (Secondary)")).to_be_visible()
+    page.get_by_placeholder("Search weapon, trait, or feature…").fill("Tower Shield")
+    expect(page.get_by_text("Tower Shield", exact=True).first).to_be_visible()
+    page.get_by_role("button", name="Equip", exact=True).first.click()
+    expect(page.get_by_text("0/5").first).to_be_visible()
+    expect(page.get_by_text("7 – 13")).to_be_visible()
+
     # 3. Switch to Cards & Loadout tab and auto-fill an official Domain Card from Catalog
     page.get_by_role("tab", name="Cards & Loadout").click()
     expect(page.get_by_role("button", name="Add from Catalog")).to_be_visible()
