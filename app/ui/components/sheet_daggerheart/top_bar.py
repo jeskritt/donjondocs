@@ -56,6 +56,9 @@ def _render_daggerheart_top_bar(state, char_id, user, _save, _apply_rest):
                 if not cs.class_resource_name:
                     updates["class_resource_name"] = str(new_cls.get("class_resource_name") or "")
                     updates["class_resource_max"] = int(new_cls.get("class_resource_max") or 0)
+                if not cs.class_resource_die:
+                    updates["class_resource_die_label"] = str(new_cls.get("class_resource_die_label") or "")
+                    updates["class_resource_die"] = str(new_cls.get("class_resource_die") or "")
         if form["hero_class"] != cs.hero_class or form["subclass"] != cs.subclass:
             new_cls = DAGGERHEART_CLASS_DEFAULTS.get(form["hero_class"], {})
             sc_map = dict(new_cls.get("spellcast_by_subclass") or {})

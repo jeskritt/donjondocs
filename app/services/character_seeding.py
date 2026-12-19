@@ -693,6 +693,20 @@ async def build_blank_daggerheart_character_data(
 
     res_name = str(cls_info.get("class_resource_name") or "")
     res_max = int(cls_info.get("class_resource_max") or 0)
+    res_die_label = str(cls_info.get("class_resource_die_label") or "")
+    res_die = str(cls_info.get("class_resource_die") or "")
+    if cls_key == "Bard" and lvl >= 5:
+        res_die = "d8"
+    elif cls_key == "Guardian" and lvl >= 5:
+        res_die = "d6"
+    elif cls_key == "Warrior" and resolved_sub.lower() == "call of the slayer":
+        res_name = "Slayer Dice"
+        res_max = 6
+        res_die = "d6"
+    elif cls_key == "Witch" and resolved_sub.lower() == "moon":
+        res_name = "Lunar Phase"
+        res_max = 6
+        res_die = "d6"
 
     # Enable companion sheet automatically for Beastbound Rangers
     is_beastbound = cls_key.lower() == "ranger" and resolved_sub.lower() == "beastbound"
@@ -740,6 +754,8 @@ async def build_blank_daggerheart_character_data(
         "class_resource_name": res_name,
         "class_resource_current": 0,
         "class_resource_max": res_max,
+        "class_resource_die_label": res_die_label,
+        "class_resource_die": res_die,
         "active_beastform": "",
         "active_stance": "",
         "primary_weapon": None,

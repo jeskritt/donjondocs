@@ -114,6 +114,8 @@ DAGGERHEART_TRANSFORMATIONS: tuple[str, ...] = (
     "Werewolf",
 )
 
+DAGGERHEART_CLASS_DIE_OPTIONS: tuple[str, ...] = ("d4", "d6", "d8", "d10", "d12", "d20")
+
 # Canonical baselines for all 13 Daggerheart classes (9 Core SRD + 4 Hope & Fear).
 DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
     "Bard": {
@@ -129,6 +131,9 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "class_feature_md": "**Rally:** Once per session, describe how you rally the party and give yourself and each of your allies a Rally Die (d6 at Level 1, d8 at Level 5). A PC can spend their Rally Die to roll it and add the result to an action roll, reaction roll, damage roll, or to clear that many Stress.",
         "class_resource_name": "Rally Die",
         "class_resource_max": 1,
+        "class_resource_die_label": "",
+        "class_resource_die": "d6",
+        "class_resource_die_hint": "Rally Die starts at d6 (d8 at Level 5, d10 with Wordsmith Mastery).",
     },
     "Druid": {
         "expansion": "Core",
@@ -157,6 +162,9 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "class_feature_md": "**Unstoppable:** Once per long rest, you can become Unstoppable. Gain an Unstoppable Die (d4 at Level 1, d6 at Level 5) set to 1; increase it by 1 whenever you deal 1+ HP damage. While Unstoppable, reduce physical damage severity by 1 threshold, add the die's value to damage rolls, and you can't be Restrained or Vulnerable.",
         "class_resource_name": "Unstoppable Die",
         "class_resource_max": 6,
+        "class_resource_die_label": "",
+        "class_resource_die": "d4",
+        "class_resource_die_hint": "Unstoppable Die starts at d4 (d6 at Level 5).",
     },
     "Ranger": {
         "expansion": "Core",
@@ -199,6 +207,9 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "class_feature_md": "**Prayer Dice:** At the beginning of each session, roll a number of d4s equal to your subclass's Spellcast trait and place them on your character sheet. You can spend any number of Prayer Dice to aid yourself or an ally within Far range—reduce incoming damage, add to a roll's result after rolling, or gain Hope equal to the result.",
         "class_resource_name": "Prayer Dice",
         "class_resource_max": 6,
+        "class_resource_die_label": "",
+        "class_resource_die": "d4",
+        "class_resource_die_hint": "Roll d4s equal to your Spellcast trait at the start of each session.",
     },
     "Sorcerer": {
         "expansion": "Core",
@@ -269,6 +280,9 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "class_feature_md": "**I Am the Weapon:** While you have no other Active Weapons equipped, you wield **Brawler's Strike** (any trait, Melee, `d8+d6 phy` using your Proficiency for both dice).\n\n**Combo Strikes:** After making a damage roll with a Melee weapon (but before dealing damage), you can mark a Stress to start a combo strike—roll your Combo Die (d4, scaling by tier) and keep adding dice while you roll 4+.",
         "class_resource_name": "Focus",
         "class_resource_max": 6,
+        "class_resource_die_label": "Combo Die",
+        "class_resource_die": "d4",
+        "class_resource_die_hint": "Combo Die starts at d4 and scales with your Tier.",
     },
     "Warlock": {
         "expansion": "Hope & Fear",
@@ -283,6 +297,9 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "class_feature_md": "**Patron's Pact:** You have committed yourself to a supernatural Patron in exchange for **Favor** and **Patron Dice**. Spend Favor to activate your Patron's subclass features, and perform boons aligned with your Patron's Spheres of Influence to replenish Favor.",
         "class_resource_name": "Favor",
         "class_resource_max": 6,
+        "class_resource_die_label": "Patron Die",
+        "class_resource_die": "d4",
+        "class_resource_die_hint": "Patron Dice scale as you advance (e.g. d4 → d6 → d8 → d10).",
     },
     "Witch": {
         "expansion": "Hope & Fear",
@@ -447,6 +464,8 @@ class DaggerheartCharacter(BaseModel):
     class_resource_name: str = ""
     class_resource_current: int = Field(default=0, ge=0, le=99)
     class_resource_max: int = Field(default=0, ge=0, le=99)
+    class_resource_die_label: str = ""
+    class_resource_die: str = ""
     active_beastform: str = ""
     active_stance: str = ""
 

@@ -51,6 +51,8 @@
     "class_resource_name": "Favor",
     "class_resource_current": 3,
     "class_resource_max": 6,
+    "class_resource_die_label": "Patron Die",
+    "class_resource_die": "d4",
     "active_beastform": "",
     "active_stance": "",
     "primary_weapon": {

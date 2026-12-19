@@ -203,6 +203,33 @@ async def test_daggerheart_seeding_loadout_cap_swap_export_and_backup(db_session
     assert char.character_data["domains"] == ["Dread", "Grace"]
     assert char.character_data["spellcast_trait"] == "Presence"
     assert char.character_data["class_resource_name"] == "Favor"
+    assert char.character_data["class_resource_die_label"] == "Patron Die"
+    assert char.character_data["class_resource_die"] == "d4"
+
+    # Level 5 Bard gets d8 Rally Die; Call of the Slayer Warrior gets d6 Slayer Dice
+    bard5 = await create_character(
+        db_session,
+        "Lyra",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Bard",
+        subclass="Wordsmith",
+        level=5,
+    )
+    assert bard5.character_data["class_resource_name"] == "Rally Die"
+    assert bard5.character_data["class_resource_die"] == "d8"
+
+    slayer = await create_character(
+        db_session,
+        "Krag",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Warrior",
+        subclass="Call of the Slayer",
+        level=1,
+    )
+    assert slayer.character_data["class_resource_name"] == "Slayer Dice"
+    assert slayer.character_data["class_resource_die"] == "d6"
 
     # Starter Heritage & Feature cards auto-seeded into `active` zone (0 Loadout slots used!)
     starter = await list_character_cards(db_session, char.id, owner)

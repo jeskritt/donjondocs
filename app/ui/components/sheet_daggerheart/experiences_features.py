@@ -15,6 +15,7 @@ from nicegui import context as nicegui_context, ui
 
 from app.rule_systems import SheetStyle
 from app.schemas.card_systems import DAGGERHEART_DPCGL_FOOTER
+from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS, DAGGERHEART_CLASS_DIE_OPTIONS
 from app.services.global_items_service import list_items
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_plain_markdown
@@ -97,6 +98,23 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                     placeholder="e.g. Favor, Focus, Prayer Dice, Rally Die",
                 ).props("dense outlined dark").classes("flex-[2]")
                 res_mx = ui.number("Max", value=cs.class_resource_max, min=0, max=99, step=1).props("dense outlined dark").classes("w-24")
+            die_opts: dict[str, str] = {"": "None"}
+            for d in DAGGERHEART_CLASS_DIE_OPTIONS:
+                die_opts[d] = d
+            cur_die = (cs.class_resource_die or "").strip()
+            if cur_die and cur_die not in die_opts:
+                die_opts[cur_die] = cur_die
+            with ui.row().classes("w-full gap-2"):
+                die_lbl_in = ui.input(
+                    "Class Die Label (optional)",
+                    value=cs.class_resource_die_label,
+                    placeholder="e.g. Patron Die, Combo Die (blank uses resource name)",
+                ).props("dense outlined dark").classes("flex-[2]")
+                die_sel = ui.select(
+                    options=die_opts,
+                    value=cur_die if cur_die in die_opts else "",
+                    label="Die Type",
+                ).props("dense outlined dark").classes("w-28")
             with ui.row().classes("w-full gap-2"):
                 bf_in = ui.input("Active Beastform (Druid)", value=cs.active_beastform).props("dense outlined dark").classes("flex-1")
                 st_in = ui.input("Active Martial Stance (Brawler)", value=cs.active_stance).props("dense outlined dark").classes("flex-1")
@@ -112,6 +130,8 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                         "class_feature_md": (cf_md.value or "").strip(),
                         "class_resource_name": (res_nm.value or "").strip(),
                         "class_resource_max": max(0, int(res_mx.value or 0)),
+                        "class_resource_die_label": (die_lbl_in.value or "").strip(),
+                        "class_resource_die": str(die_sel.value or "").strip(),
                         "active_beastform": (bf_in.value or "").strip(),
                         "active_stance": (st_in.value or "").strip(),
                         "companion": comp,
@@ -434,38 +454,106 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                                 with ui.element("div").classes("w-full text-xs text-amber-100 leading-relaxed"):
                                     render_plain_markdown(cs.hope_feature_md)
 
-                    # Optional Class Resource Tracker (Favor, Focus, Prayer Dice, Rally Die, etc.)
-                    if cs.class_resource_name:
+                    # Optional Class Resource & Class Die Tracker (Favor + Patron Die, Focus + Combo Die, Rally Die, etc.)
+                    if cs.class_resource_name or cs.class_resource_die:
+                        cls_meta = DAGGERHEART_CLASS_DEFAULTS.get(cs.hero_class, {})
+                        die_hint = str(cls_meta.get("class_resource_die_hint") or "")
+
+                        async def _set_class_die(new_die: str) -> None:
+                            upd: dict = {"class_resource_die": new_die}
+                            if new_die and not (cs.class_resource_die_label or "").strip():
+                                def_lbl = str(cls_meta.get("class_resource_die_label") or "")
+                                if def_lbl:
+                                    upd["class_resource_die_label"] = def_lbl
+                            await _save(upd)
+
                         with ui.row().classes(
-                            "w-full items-center justify-between gap-2 px-3 py-2 rounded bg-purple-950/30 border border-purple-700/50"
+                            "w-full items-center justify-between gap-2 flex-wrap px-3 py-2 rounded bg-purple-950/30 border border-purple-700/50"
                         ):
-                            with ui.row().classes("items-center gap-2"):
-                                ui.label(cs.class_resource_name).classes("text-xs font-bold text-purple-200")
-                                if cs.class_resource_max:
-                                    ui.label(f"{cs.class_resource_current} / {cs.class_resource_max}").classes(
-                                        "text-sm font-extrabold text-white"
+                            with ui.row().classes("items-center gap-2 flex-wrap"):
+                                if cs.class_resource_name:
+                                    ui.label(cs.class_resource_name).classes("text-xs font-bold text-purple-200")
+                                    if cs.class_resource_max:
+                                        ui.label(f"{cs.class_resource_current} / {cs.class_resource_max}").classes(
+                                            "text-sm font-extrabold text-white"
+                                        )
+                                    else:
+                                        ui.label(str(cs.class_resource_current)).classes("text-sm font-extrabold text-white")
+
+                                cur_die_val = (cs.class_resource_die or "").strip()
+                                cur_die_lbl = (cs.class_resource_die_label or "").strip()
+                                if cur_die_val:
+                                    die_btn_text = f"{cur_die_lbl}: {cur_die_val}" if cur_die_lbl else cur_die_val
+                                    die_tip = (
+                                        f"Click to change die size • {die_hint}"
+                                        if die_hint
+                                        else "Click to change class die size"
                                     )
-                                else:
-                                    ui.label(str(cs.class_resource_current)).classes("text-sm font-extrabold text-white")
-                            with ui.row().classes("items-center gap-1"):
-                                ui.button(
-                                    icon="remove",
-                                    on_click=lambda: _save({"class_resource_current": max(0, int(cs.class_resource_current) - 1)}),
-                                    color=None,
-                                ).props("flat round dense size=xs").classes("text-slate-300")
-                                ui.button(
-                                    icon="add",
-                                    on_click=lambda: _save(
-                                        {
-                                            "class_resource_current": (
-                                                min(int(cs.class_resource_max), int(cs.class_resource_current) + 1)
-                                                if cs.class_resource_max
-                                                else int(cs.class_resource_current) + 1
-                                            )
-                                        }
-                                    ),
-                                    color=None,
-                                ).props("flat round dense size=xs").classes("text-purple-200")
+                                    with ui.button(
+                                        die_btn_text,
+                                        icon="casino",
+                                        color=None,
+                                    ).props("outline dense no-caps size=xs icon-right=arrow_drop_down").classes(
+                                        "text-indigo-200 border-indigo-500/70 bg-indigo-950/50 px-2 font-bold"
+                                    ) as die_btn:
+                                        die_btn.tooltip(die_tip)
+                                        with ui.menu().classes("bg-[#1b1b2b] border border-slate-700 text-slate-200"):
+                                            for opt in DAGGERHEART_CLASS_DIE_OPTIONS:
+                                                is_cur = cur_die_val.lower() == opt
+                                                ui.menu_item(
+                                                    opt,
+                                                    on_click=lambda d=opt: _set_class_die(d),
+                                                ).classes(
+                                                    "text-xs font-bold text-purple-300 bg-purple-950/60"
+                                                    if is_cur
+                                                    else "text-xs"
+                                                )
+                                            ui.separator().classes("bg-slate-700")
+                                            ui.menu_item(
+                                                "Clear Die",
+                                                on_click=lambda: _set_class_die(""),
+                                            ).classes("text-xs text-rose-300")
+                                elif cs.class_resource_name:
+                                    add_tip = (
+                                        f"Set class die • {die_hint}"
+                                        if die_hint
+                                        else "Set a class die (e.g. Patron Die, Rally Die, Combo Die)"
+                                    )
+                                    with ui.button(
+                                        "+ Die",
+                                        icon="casino",
+                                        color=None,
+                                    ).props("flat dense no-caps size=xs").classes(
+                                        "text-slate-400 hover:text-indigo-200 px-1.5"
+                                    ) as add_die_btn:
+                                        add_die_btn.tooltip(add_tip)
+                                        with ui.menu().classes("bg-[#1b1b2b] border border-slate-700 text-slate-200"):
+                                            for opt in DAGGERHEART_CLASS_DIE_OPTIONS:
+                                                ui.menu_item(
+                                                    opt,
+                                                    on_click=lambda d=opt: _set_class_die(d),
+                                                ).classes("text-xs")
+
+                            if cs.class_resource_name:
+                                with ui.row().classes("items-center gap-1"):
+                                    ui.button(
+                                        icon="remove",
+                                        on_click=lambda: _save({"class_resource_current": max(0, int(cs.class_resource_current) - 1)}),
+                                        color=None,
+                                    ).props("flat round dense size=xs").classes("text-slate-300")
+                                    ui.button(
+                                        icon="add",
+                                        on_click=lambda: _save(
+                                            {
+                                                "class_resource_current": (
+                                                    min(int(cs.class_resource_max), int(cs.class_resource_current) + 1)
+                                                    if cs.class_resource_max
+                                                    else int(cs.class_resource_current) + 1
+                                                )
+                                            }
+                                        ),
+                                        color=None,
+                                    ).props("flat round dense size=xs").classes("text-purple-200")
 
                     if cs.active_beastform or cs.active_stance:
                         with ui.row().classes("w-full gap-2 flex-wrap"):

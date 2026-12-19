@@ -69,6 +69,12 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     expect(page.get_by_text("0/5").first).to_be_visible()
     expect(page.get_by_text("7 – 13")).to_be_visible()
 
+    # 2c. Exercise inline Class Die switcher on the Class Resource bar (default Bard starts with Rally Die d6 -> switch to d8)
+    expect(page.get_by_role("button", name="d6")).to_be_visible()
+    page.get_by_role("button", name="d6").click()
+    page.locator(".q-menu").get_by_text("d8", exact=True).click()
+    expect(page.get_by_role("button", name="d8")).to_be_visible()
+
     # 3. Switch to Cards & Loadout tab and auto-fill an official Domain Card from Catalog
     page.get_by_role("tab", name="Cards & Loadout").click()
     expect(page.get_by_role("button", name="Add from Catalog")).to_be_visible()
