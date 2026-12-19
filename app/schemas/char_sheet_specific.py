@@ -347,6 +347,12 @@ class Character(BaseModel):
     inspiration: bool | None  # None in shadowdark
     conditions: list[str]
     speed: int
+    # Additional movement modes (stored in JSON blob -> zero DB migration; 0 = not shown)
+    speed_swim: int = Field(default=0, ge=0)
+    speed_climb: int = Field(default=0, ge=0)
+    speed_fly: int = Field(default=0, ge=0)
+    speed_custom_label: str = ""
+    speed_custom: int = Field(default=0, ge=0)
     size: str
     proficiency: CharacterProficiency
     experience_points: int | None = 0  # set to None for milestone Leveling
