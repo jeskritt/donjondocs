@@ -203,6 +203,33 @@ async def test_daggerheart_seeding_loadout_cap_swap_export_and_backup(db_session
     assert char.character_data["domains"] == ["Dread", "Grace"]
     assert char.character_data["spellcast_trait"] == "Presence"
     assert char.character_data["class_resource_name"] == "Favor"
+    assert char.character_data["class_resource_die_label"] == "Patron Die"
+    assert char.character_data["class_resource_die"] == "d4"
+
+    # Level 5 Bard gets d8 Rally Die; Call of the Slayer Warrior gets d6 Slayer Dice
+    bard5 = await create_character(
+        db_session,
+        "Lyra",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Bard",
+        subclass="Wordsmith",
+        level=5,
+    )
+    assert bard5.character_data["class_resource_name"] == "Rally Die"
+    assert bard5.character_data["class_resource_die"] == "d8"
+
+    slayer = await create_character(
+        db_session,
+        "Krag",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Warrior",
+        subclass="Call of the Slayer",
+        level=1,
+    )
+    assert slayer.character_data["class_resource_name"] == "Slayer Dice"
+    assert slayer.character_data["class_resource_die"] == "d6"
 
     # Starter Heritage & Feature cards auto-seeded into `active` zone (0 Loadout slots used!)
     starter = await list_character_cards(db_session, char.id, owner)
@@ -322,4 +349,341 @@ async def test_daggerheart_example_character_import_roundtrip(db_session, test_u
     vd = get_builder(DaggerheartCharacter(**rec.character_data)).build()
     assert vd["top_bar"]["tier"] == 2
     assert vd["vitals"]["major_threshold"] == 6 + 2 + 2  # Improved Mage Robes (6) + Lvl (2) + Enchanted Presence (+2)
+    assert vd["vitals"]["severe_threshold"] == 15 + 2 + 2
+    assert "Enchanted +2" in vd["vitals"]["major_threshold_tooltip"]
     assert vd["combat"]["primary_weapon"]["damage_scaled"] == "2d6+3 mag"
+
+
+def test_daggerheart_passive_equipment_modifiers_shields_weapons_and_armor():
+    """Verify passive feature modifiers from shields, weapons, and armor apply automatically with tooltips."""
+    # 1. Warlock Level 1 + Leather Armor (6/13, score 3) + Shadowblade (Primary) + Fighting Cloak (Secondary: Padded +2)
+    warlock = DaggerheartCharacter(
+        name="Nyx",
+        hero_class="Warlock",
+        subclass="Pact of the Endless",
+        spellcast_trait="Presence",
+        level=1,
+        evasion_base=11,
+        presence=2,
+        finesse=1,
+        active_armor=DaggerheartArmor(
+            name="Leather Armor", tier=1, base_major=6, base_severe=13, base_armor_score=3, feature=""
+        ),
+        primary_weapon=DaggerheartWeapon(
+            name="Shadowblade",
+            category="Primary",
+            tier=1,
+            trait="Finesse",
+            range="Melee",
+            damage="d8 phy",
+            burden="One-Handed",
+            feature="Otherworldly: On a successful attack, you can deal physical or magic damage.",
+        ),
+        secondary_weapon=DaggerheartWeapon(
+            name="Fighting Cloak",
+            category="Secondary",
+            tier=1,
+            trait="Agility",
+            range="Melee",
+            damage="d4 phy",
+            burden="One-Handed",
+            feature="Padded: +2 to damage thresholds",
+        ),
+    )
+    vd_w = get_builder(warlock).build()
+    assert vd_w["vitals"]["major_threshold"] == 6 + 1 + 2  # 9
+    assert vd_w["vitals"]["severe_threshold"] == 13 + 1 + 2  # 16
+    assert vd_w["vitals"]["major_equip_bonus"] == 2
+    assert vd_w["vitals"]["severe_equip_bonus"] == 2
+    assert "Fighting Cloak (Padded +2)" in vd_w["vitals"]["major_threshold_tooltip"]
+    assert "Fighting Cloak (Padded +2)" in vd_w["vitals"]["severe_threshold_tooltip"]
+
+    # 2. Shields: Round Shield (Protective +1 Armor Score) & Tower Shield (Barrier +2 Armor Score; −1 Evasion)
+    with_round = warlock.model_copy(
+        update={
+            "secondary_weapon": DaggerheartWeapon(
+                name="Round Shield",
+                category="Secondary",
+                tier=1,
+                trait="Strength",
+                range="Melee",
+                damage="d4 phy",
+                burden="One-Handed",
+                feature="Protective: +1 to Armor Score",
+            )
+        }
+    )
+    vd_rs = get_builder(with_round).build()
+    assert vd_rs["vitals"]["armor_score"] == 4
+    assert vd_rs["top_bar"]["armor_score"] == 4
+    assert "Round Shield (Protective +1)" in vd_rs["vitals"]["armor_score_tooltip"]
+    assert vd_rs["vitals"]["major_threshold"] == 6 + 1  # Fighting Cloak unequipped
+
+    with_tower = warlock.model_copy(
+        update={
+            "secondary_weapon": DaggerheartWeapon(
+                name="Tower Shield",
+                category="Secondary",
+                tier=1,
+                trait="Strength",
+                range="Melee",
+                damage="d6 phy",
+                burden="One-Handed",
+                feature="Barrier: +2 to Armor Score; −1 to Evasion",
+            )
+        }
+    )
+    vd_ts = get_builder(with_tower).build()
+    assert vd_ts["vitals"]["armor_score"] == 5
+    assert vd_ts["vitals"]["evasion"] == 10
+    assert vd_ts["top_bar"]["evasion"] == 10
+    assert "Tower Shield (Barrier +2)" in vd_ts["vitals"]["armor_score_tooltip"]
+    assert "Tower Shield (Barrier −1)" in vd_ts["vitals"]["evasion_tooltip"]
+
+    # 3. Spiked Shield (Double Duty), Paired Shortsword, Reliable + Trusty, Bravesword, Bonded, Sharpwing
+    fighter = DaggerheartCharacter(
+        name="Bram",
+        hero_class="Warrior",
+        level=5,
+        proficiency=2,
+        evasion_base=11,
+        agility=2,
+        strength=2,
+        active_armor=DaggerheartArmor(
+            name="Full Plate Armor",
+            tier=1,
+            base_major=8,
+            base_severe=17,
+            base_armor_score=4,
+            feature="Very Heavy: −2 to Evasion; −1 to Agility",
+        ),
+        primary_weapon=DaggerheartWeapon(
+            name="Broadsword",
+            category="Primary",
+            tier=1,
+            trait="Agility",
+            range="Melee",
+            damage="d8 phy",
+            burden="One-Handed",
+            feature="Reliable: +1 to attack rolls",
+        ),
+        secondary_weapon=DaggerheartWeapon(
+            name="Spiked Shield",
+            category="Secondary",
+            tier=2,
+            trait="Strength",
+            range="Melee",
+            damage="d6 phy",
+            burden="One-Handed",
+            feature="Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range",
+        ),
+        inventory_weapons=[
+            # Stowed backup weapon must NOT apply passive modifiers!
+            DaggerheartWeapon(
+                name="Legendary Tower Shield",
+                category="Secondary",
+                tier=4,
+                trait="Strength",
+                range="Melee",
+                damage="d6+6 phy",
+                burden="One-Handed",
+                feature="Barrier: +5 to Armor Score; −1 to Evasion.",
+            )
+        ],
+    )
+    vd_f = get_builder(fighter).build()
+    assert vd_f["vitals"]["evasion"] == 9  # 11 - 2 (Full Plate); stowed Tower Shield ignored
+    assert vd_f["vitals"]["armor_score"] == 5  # 4 + 1 (Spiked Shield)
+    assert vd_f["traits_map"]["agility"] == 1  # 2 - 1 (Full Plate)
+    agil_entry = next(t for t in vd_f["traits"] if t["key"] == "agility")
+    assert agil_entry["equip_bonus"] == -1
+    assert "Full Plate Armor (Very Heavy −1)" in agil_entry["tooltip"]
+    # Primary Broadsword uses effective Agility (+1) + Reliable (+1) = +2 attack mod
+    pw = vd_f["combat"]["primary_weapon"]
+    assert pw["trait_mod"] == "+1"
+    assert pw["attack_bonus"] == 1
+    assert pw["attack_mod_display"] == "+2"
+    assert len(pw["conditional_damage_bonuses"]) == 1
+    assert pw["conditional_damage_bonuses"][0]["label"] == "+1 dmg (Melee)"
+
+    # Trusty + Bravesword (Severe-only +3) + ASCII hyphen custom feature
+    trusty_build = fighter.model_copy(
+        update={
+            "active_armor": DaggerheartArmor(
+                name="Gambeson Armor", tier=1, base_major=5, base_severe=11, base_armor_score=3, feature="Flexible: +1 to Evasion"
+            ),
+            "primary_weapon": DaggerheartWeapon(
+                name="Bravesword",
+                category="Primary",
+                tier=3,
+                trait="Strength",
+                range="Melee",
+                damage="d10+4 phy",
+                burden="Two-Handed",
+                feature="Brave: -1 to Evasion; +3 to Severe damage threshold",
+            ),
+            "secondary_weapon": DaggerheartWeapon(
+                name="Tinker's Hammer",
+                category="Secondary",
+                tier=3,
+                trait="Finesse",
+                range="Melee",
+                damage="d6+2 phy",
+                burden="One-Handed",
+                feature="Trusty: +1 to attack rolls made with your primary weapon",
+            ),
+        }
+    )
+    vd_tb = get_builder(trusty_build).build()
+    assert vd_tb["vitals"]["evasion"] == 11  # 11 + 1 (Flexible) - 1 (Brave)
+    assert vd_tb["vitals"]["major_threshold"] == 5 + 5  # unchanged
+    assert vd_tb["vitals"]["severe_threshold"] == 11 + 5 + 3  # +3 Severe only
+    assert vd_tb["combat"]["primary_weapon"]["attack_bonus"] == 1
+
+    # Bonded (+Level damage) & Sharpwing (+Agility damage)
+    bonded_c = DaggerheartCharacter(
+        name="Zara",
+        level=8,
+        proficiency=3,
+        agility=3,
+        primary_weapon=DaggerheartWeapon(
+            name="Fusion Gloves",
+            category="Primary",
+            tier=4,
+            trait="Knowledge",
+            range="Very Far",
+            damage="d6+9 mag",
+            burden="Two-Handed",
+            feature="Bonded: Gain a bonus to your damage rolls equal to your level.",
+        ),
+        secondary_weapon=DaggerheartWeapon(
+            name="Flickerfly Blade",
+            category="Primary",
+            tier=3,
+            trait="Agility",
+            range="Melee",
+            damage="d8+5 phy",
+            burden="One-Handed",
+            feature="Sharpwing: Gain a bonus to your damage rolls equal to your Agility.",
+        ),
+    )
+    vd_b = get_builder(bonded_c).build()
+    assert vd_b["combat"]["primary_weapon"]["damage_scaled"] == "3d6+17 mag"
+    assert vd_b["combat"]["secondary_weapon"]["damage_scaled"] == "3d8+8 phy"
+
+    # 4. Special Armors: Savior Chainmail (Difficult), Granminster's Finery (Magnificent),
+    #    Rune-Forged Exosuit (Attuned), Irontree Breastplate (Reinforced)
+    savior = DaggerheartCharacter(
+        name="Paladin",
+        evasion_base=10,
+        agility=1,
+        strength=2,
+        finesse=0,
+        instinct=1,
+        presence=1,
+        knowledge=0,
+        active_armor=DaggerheartArmor(
+            name="Savior Chainmail",
+            tier=4,
+            base_major=18,
+            base_severe=48,
+            base_armor_score=8,
+            feature="Difficult: −1 to all character traits and Evasion",
+        ),
+    )
+    vd_sav = get_builder(savior).build()
+    assert vd_sav["vitals"]["evasion"] == 9
+    assert vd_sav["traits_map"] == {
+        "agility": 0, "strength": 1, "finesse": -1, "instinct": 0, "presence": 0, "knowledge": -1
+    }
+
+    mag_armor = DaggerheartCharacter(
+        name="Noble",
+        presence=3,
+        active_armor=DaggerheartArmor(
+            name="Granminster's Finery",
+            tier=3,
+            base_major=12,
+            base_severe=28,
+            base_armor_score=5,
+            feature="Magnificent: Gain a bonus to your Armor Score equal to your Presence.",
+        ),
+    )
+    assert get_builder(mag_armor).build()["vitals"]["armor_score"] == 8
+
+    attuned = DaggerheartCharacter(
+        name="Exo",
+        level=8,  # Tier 4
+        active_armor=DaggerheartArmor(
+            name="Rune-Forged Exosuit",
+            tier=4,
+            base_major=15,
+            base_severe=35,
+            base_armor_score=6,
+            feature="Attuned: The maximum number of domain cards in your loadout is reduced by one, but you gain a bonus to your damage thresholds equal to your tier.",
+        ),
+    )
+    vd_att = get_builder(attuned).build()
+    assert vd_att["vitals"]["major_threshold"] == 15 + 8 + 4
+    assert vd_att["vitals"]["severe_threshold"] == 35 + 8 + 4
+    assert vd_att["vitals"]["loadout_max"] == 4
+
+    reinforced_unmarked = DaggerheartCharacter(
+        name="Iron",
+        level=2,
+        armor_slots_marked=3,
+        active_armor=DaggerheartArmor(
+            name="Irontree Breastplate Armor",
+            tier=2,
+            base_major=9,
+            base_severe=20,
+            base_armor_score=4,
+            feature="Reinforced: When you mark your last Armor Slot, increase your damage thresholds by +2 until you clear at least 1 Armor Slot.",
+        ),
+    )
+    assert get_builder(reinforced_unmarked).build()["vitals"]["major_threshold"] == 9 + 2
+    reinforced_full = reinforced_unmarked.model_copy(update={"armor_slots_marked": 4})
+    vd_rf = get_builder(reinforced_full).build()
+    assert vd_rf["vitals"]["major_threshold"] == 9 + 2 + 2
+    assert vd_rf["vitals"]["severe_threshold"] == 20 + 2 + 2
+    assert "all armor slots marked" in vd_rf["vitals"]["major_threshold_tooltip"]
+
+    # 5. Non-passive / active / adversary-targeting features must NOT cause false positives
+    non_passive = DaggerheartCharacter(
+        name="CheckFalsePositives",
+        level=4,
+        evasion_base=11,
+        active_armor=DaggerheartArmor(
+            name="Resonant Harness",
+            tier=4,
+            base_major=14,
+            base_severe=32,
+            base_armor_score=5,
+            feature="Vitreous: When you would take Severe or greater damage, you can mark 2 Armor Slots to negate that damage. If you do, you gain a −5 penalty to your damage thresholds until you choose to repair your armor as a downtime move.",
+        ),
+        primary_weapon=DaggerheartWeapon(
+            name="Twisted Dagger",
+            category="Primary",
+            tier=1,
+            trait="Knowledge",
+            range="Melee",
+            damage="d8 phy",
+            burden="One-Handed",
+            feature="Piercing: Damage dealt with this weapon treats the target’s Major threshold as having a −2 penalty.",
+        ),
+        secondary_weapon=DaggerheartWeapon(
+            name="Buckler",
+            category="Secondary",
+            tier=3,
+            trait="Agility",
+            range="Melee",
+            damage="d4+4 phy",
+            burden="One-Handed",
+            feature="Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Score against the attack.",
+        ),
+    )
+    vd_np = get_builder(non_passive).build()
+    assert vd_np["vitals"]["evasion"] == 11
+    assert vd_np["vitals"]["armor_score"] == 5
+    assert vd_np["vitals"]["major_threshold"] == 14 + 4
+    assert vd_np["vitals"]["severe_threshold"] == 32 + 4
