@@ -75,6 +75,11 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     page.locator(".q-menu").get_by_text("d8", exact=True).click()
     expect(page.get_by_role("button", name="d8")).to_be_visible()
 
+    # 2d. Background, Connections & Biography lives on the Notes tab (not orphaned on Character tab)
+    expect(page.get_by_text("Background, Connections & Biography")).to_have_count(0)
+    page.get_by_role("tab", name="Notes").click()
+    expect(page.get_by_text("Background, Connections & Biography")).to_be_visible()
+
     # 3. Switch to Cards & Loadout tab and auto-fill an official Domain Card from Catalog
     page.get_by_role("tab", name="Cards & Loadout").click()
     expect(page.get_by_role("button", name="Add from Catalog")).to_be_visible()

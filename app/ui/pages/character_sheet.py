@@ -71,6 +71,7 @@ from app.ui.components.sheet_daggerheart.weapons_armor_gold import (
     _render_daggerheart_weapons_armor_gold,
 )
 from app.ui.components.sheet_daggerheart.experiences_features import (
+    _render_daggerheart_background_card,
     _render_daggerheart_experiences_and_features,
 )
 
@@ -516,4 +517,6 @@ async def character_sheet_page(char_id: str):
         # -------------------------------------------------------------------
         with ui.tab_panel(PAGE_NOTES):
             with ui.column().classes("w-full max-w-7xl mx-auto p-4 gap-4"):
+                if is_daggerheart:
+                    _track(_render_daggerheart_background_card(state, char_id, user, _save))
                 _track(_render_notes(state, char_id, user), data=False)

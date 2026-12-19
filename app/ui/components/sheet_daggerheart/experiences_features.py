@@ -23,7 +23,7 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 
 def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
-    """Render Experiences, Class Features / Class Resource / Companion, Inventory & Notes, and DPCGL footer."""
+    """Render Experiences, Class Features / Class Resource / Companion, Inventory, and DPCGL footer."""
 
     async def _spend_hope(cost: int, label: str) -> None:
         cs = state["cs"]
@@ -309,31 +309,6 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                 ui.button("Add", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
         dlg.open()
 
-    def _open_narrative_editor() -> None:
-        cs = state["cs"]
-        with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
-            "w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 gap-3"
-        ).style(DIALOG_CARD_STYLE):
-            ui.label("Edit Background, Connections & Biography").classes("text-lg font-bold text-white")
-            bg_in = ui.textarea("Background Answers (Markdown)", value=cs.background_md).props("dense outlined dark autogrow").classes("w-full")
-            conn_in = ui.textarea("Party Connections (Markdown)", value=cs.connections_md).props("dense outlined dark autogrow").classes("w-full")
-            bio_in = ui.textarea("Appearance & Notes (Markdown)", value=cs.biography_md).props("dense outlined dark autogrow").classes("w-full")
-
-            async def _commit() -> None:
-                await _save(
-                    {
-                        "background_md": (bg_in.value or "").strip(),
-                        "connections_md": (conn_in.value or "").strip(),
-                        "biography_md": (bio_in.value or "").strip(),
-                    }
-                )
-                dlg.close()
-
-            with ui.row().classes("w-full justify-end gap-2 mt-2"):
-                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
-                ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
-        dlg.open()
-
     @ui.refreshable
     def _section():
         cs = state["cs"]
@@ -582,36 +557,70 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                             f"Stress: {comp.stress_marked}/{comp.stress_max}"
                         ).classes("text-xs text-slate-300")
 
-                # Background, Connections & Biography
-                with ui.card().classes("w-full p-4 gap-2.5 bg-[#1a1a28] border border-slate-700/70"):
-                    with ui.row().classes("w-full items-center justify-between"):
-                        ui.label("Background, Connections & Notes").classes("text-base font-bold text-white")
-                        ui.button("Edit", icon="edit", on_click=_open_narrative_editor, color=None).props(
-                            "flat dense no-caps size=sm"
-                        ).classes("text-purple-300")
-
-                    if not (cs.background_md or cs.connections_md or cs.biography_md):
-                        ui.label("Click Edit to record your Background answers, Party Connections, or character appearance.").classes(
-                            "text-xs italic text-slate-500"
-                        )
-                    else:
-                        if cs.background_md:
-                            ui.label("Background").classes("text-[11px] font-bold uppercase text-purple-300")
-                            with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
-                                render_plain_markdown(cs.background_md)
-                        if cs.connections_md:
-                            ui.label("Connections").classes("text-[11px] font-bold uppercase text-purple-300 mt-1")
-                            with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
-                                render_plain_markdown(cs.connections_md)
-                        if cs.biography_md:
-                            ui.label("Notes & Appearance").classes("text-[11px] font-bold uppercase text-purple-300 mt-1")
-                            with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
-                                render_plain_markdown(cs.biography_md)
-
         # Scoped DPCGL Attribution Footer (rendered strictly on Daggerheart sheets)
         ui.label(DAGGERHEART_DPCGL_FOOTER).classes(
             "w-full text-center text-[11px] text-slate-500 pt-3 pb-2"
         )
+
+    _section()
+    return _section
+
+
+def _render_daggerheart_background_card(state, char_id, user, _save):
+    """Render Daggerheart Background, Connections & Biography card (mounted on the Notes tab)."""
+
+    def _open_narrative_editor() -> None:
+        cs = state["cs"]
+        with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
+            "w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 gap-3"
+        ).style(DIALOG_CARD_STYLE):
+            ui.label("Edit Background, Connections & Biography").classes("text-lg font-bold text-white")
+            bg_in = ui.textarea("Background Answers (Markdown)", value=cs.background_md).props("dense outlined dark autogrow").classes("w-full")
+            conn_in = ui.textarea("Party Connections (Markdown)", value=cs.connections_md).props("dense outlined dark autogrow").classes("w-full")
+            bio_in = ui.textarea("Appearance & Biography (Markdown)", value=cs.biography_md).props("dense outlined dark autogrow").classes("w-full")
+
+            async def _commit() -> None:
+                await _save(
+                    {
+                        "background_md": (bg_in.value or "").strip(),
+                        "connections_md": (conn_in.value or "").strip(),
+                        "biography_md": (bio_in.value or "").strip(),
+                    }
+                )
+                dlg.close()
+
+            with ui.row().classes("w-full justify-end gap-2 mt-2"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
+        dlg.open()
+
+    @ui.refreshable
+    def _section():
+        cs = state["cs"]
+        with ui.card().classes("w-full p-4 gap-2.5 bg-[#1a1a28] border border-slate-700/70"):
+            with ui.row().classes("w-full items-center justify-between"):
+                ui.label("Background, Connections & Biography").classes("text-base font-bold text-white")
+                ui.button("Edit", icon="edit", on_click=_open_narrative_editor, color=None).props(
+                    "flat dense no-caps size=sm"
+                ).classes("text-purple-300")
+
+            if not (cs.background_md or cs.connections_md or cs.biography_md):
+                ui.label("Click Edit to record your Background answers, Party Connections, or character appearance.").classes(
+                    "text-xs italic text-slate-500"
+                )
+            else:
+                if cs.background_md:
+                    ui.label("Background").classes("text-[11px] font-bold uppercase text-purple-300")
+                    with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
+                        render_plain_markdown(cs.background_md)
+                if cs.connections_md:
+                    ui.label("Connections").classes("text-[11px] font-bold uppercase text-purple-300 mt-1")
+                    with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
+                        render_plain_markdown(cs.connections_md)
+                if cs.biography_md:
+                    ui.label("Appearance & Biography").classes("text-[11px] font-bold uppercase text-purple-300 mt-1")
+                    with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
+                        render_plain_markdown(cs.biography_md)
 
     _section()
     return _section
