@@ -60,6 +60,16 @@ SRA2_TYPE_TEMPLATES: dict[str, str] = {
     "Vehicle": "vehicle_drone_template.md",
     "NPC / Threat": "npc_threat_template.md",
 }
+DAGGERHEART_TYPE_TEMPLATES: dict[str, str] = {
+    "Companion": "daggerheart_companion_template.md",
+    "Familiar": "daggerheart_companion_template.md",
+    "Retainer": "daggerheart_companion_template.md",
+    "Mount": "daggerheart_companion_template.md",
+    "Patron": "daggerheart_patron_template.md",
+    "Contact": "daggerheart_contact_template.md",
+    "Adversary": "daggerheart_adversary_template.md",
+    "Environment": "daggerheart_environment_template.md",
+}
 
 
 def _read_stat_block_template(ally_type: str, style: SheetStyle | None = None) -> str | None:
@@ -76,6 +86,11 @@ def _read_stat_block_template(ally_type: str, style: SheetStyle | None = None) -
         if ally_type in {"Retainer", "Minion", "Companion", "Mount"}:
             return (_TEMPLATE_DIR / "draw_steel_stat_block_template.md").read_text(encoding="utf-8")
         return None
+    if style == SheetStyle.DAGGERHEART:
+        fname = DAGGERHEART_TYPE_TEMPLATES.get(ally_type)
+        if not fname:
+            return None
+        return (_TEMPLATE_DIR / fname).read_text(encoding="utf-8")
     fname = TYPE_TEMPLATES.get(ally_type)
     if not fname:
         return None
@@ -222,16 +237,23 @@ def _render_allies(state, char_id, user):
 
             name_in = ui.input("Name", value=(existing.name if existing else "")).props("dense").classes("w-full")
             type_options = ally_type_options(style)
+            initial_type = existing.ally_type if existing else type_options[0]
+            initial_seed = (
+                (_read_stat_block_template(initial_type, style=style) or "")
+                if existing is None
+                else ""
+            )
+            last_seeded = {"text": initial_seed}
             type_in = ui.select(
                 options=type_options,
-                value=(existing.ally_type if existing else type_options[0]),
+                value=initial_type,
                 with_input=True,
                 new_value_mode="add-unique",
                 label="Type",
             ).props("dense").classes("w-full")
             body_in = ui.textarea(
                 "Body",
-                value=(existing.body_md if existing else ""),
+                value=(existing.body_md if existing else initial_seed),
             ).props("dense outlined autogrow").classes("w-full")
             ui.label("Body field supports Markdown.").classes("text-xs text-gray-500 -mt-2")
 
@@ -241,27 +263,34 @@ def _render_allies(state, char_id, user):
                     if chosen is None:
                         return
                     name_in.set_value(chosen.name)
+                    last_seeded["text"] = ""
+                    body_in.set_value(chosen.body_md)
                     if chosen.ally_type not in type_in.options:
                         type_in.options = list(type_in.options) + [chosen.ally_type]
                         type_in.update()
                     type_in.set_value(chosen.ally_type)
-                    body_in.set_value(chosen.body_md)
 
                 preset_select.on_value_change(_apply_preset)
 
             def _maybe_seed_template(e):
-                # Only seed on Add (existing is None) and only when the body
-                # is still empty — never clobber what the player has typed.
+                # Only seed on Add (existing is None) and only while the body
+                # is still empty or an untouched auto-seed — never clobber
+                # what the player has typed or picked from the library.
                 if existing is not None:
                     return
-                if (body_in.value or "").strip():
+                cur_body = (body_in.value or "").strip()
+                prev_seed = last_seeded["text"].strip()
+                if cur_body and cur_body != prev_seed:
                     return
-                template = _read_stat_block_template(
-                    (e.value or "").strip(),
-                    style=style,
+                template = (
+                    _read_stat_block_template(
+                        (e.value or "").strip(),
+                        style=style,
+                    )
+                    or ""
                 )
-                if template:
-                    body_in.set_value(template)
+                last_seeded["text"] = template
+                body_in.set_value(template)
 
             type_in.on_value_change(_maybe_seed_template)
 
