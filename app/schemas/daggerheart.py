@@ -118,6 +118,26 @@ DAGGERHEART_CLASS_DIE_OPTIONS: tuple[str, ...] = ("d4", "d6", "d8", "d10", "d12"
 
 DAGGERHEART_COMPANION_DICE: tuple[str, ...] = ("d6", "d8", "d10", "d12")
 
+DAGGERHEART_BACKGROUND_TEMPLATE: str = (
+    "- **Origin & Calling:** *What set you on this path?*\n"
+    "- **Defining Moment:** *What event, oath, or scar still shapes your choices?*\n"
+    "- **Ties & Regrets:** *Who or what did you leave behind?*"
+)
+
+DAGGERHEART_CONNECTIONS_TEMPLATE: str = (
+    "- **[Party Member]:** *How did you meet, or what do you trust them with?*\n"
+    "- **[Party Member]:** *What secret, debt, or shared history binds you together?*"
+)
+
+DAGGERHEART_BIOGRAPHY_TEMPLATE: str = (
+    "**Clothes:** *Signature outfit or travel gear*  \n"
+    "**Eyes & Hair:** *Distinctive color or look*  \n"
+    "**Build & Features:** *Height, posture, scars, horns, or trinkets*  \n"
+    "**Attitude:** *First impression at the table*\n\n"
+    "---\n\n"
+    "*Short character bio, goals, and personality notes.*"
+)
+
 DAGGERHEART_COMPANION_EXAMPLE_EXPERIENCES: tuple[str, ...] = (
     "Bold Distraction",
     "Expert Climber",

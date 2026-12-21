@@ -667,7 +667,12 @@ async def build_blank_daggerheart_character_data(
     open for Domain Cards.
     """
     from app.models.cards import GlobalCard
-    from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS
+    from app.schemas.daggerheart import (
+    DAGGERHEART_BACKGROUND_TEMPLATE,
+    DAGGERHEART_BIOGRAPHY_TEMPLATE,
+    DAGGERHEART_CLASS_DEFAULTS,
+    DAGGERHEART_CONNECTIONS_TEMPLATE,
+)
 
     lvl = max(1, min(10, int(level or 1)))
     cls_key = (hero_class or "Bard").strip()
@@ -819,9 +824,9 @@ async def build_blank_daggerheart_character_data(
             },
         },
         "short_rests_since_long": 0,
-        "background_md": "",
-        "connections_md": "",
-        "biography_md": "",
+        "background_md": DAGGERHEART_BACKGROUND_TEMPLATE,
+        "connections_md": DAGGERHEART_CONNECTIONS_TEMPLATE,
+        "biography_md": DAGGERHEART_BIOGRAPHY_TEMPLATE,
     }
 
     # Auto-seed permanent Identity & Feature cards (Ancestry, Community, Subclass, optional Transformation)

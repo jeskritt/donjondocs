@@ -985,3 +985,93 @@ def test_daggerheart_martial_stances_beastforms_brawler_unarmed_and_patron():
     )
     assert w.patron_name == "Ashen Sovereign"
     assert w.patron_sphere == "Darkness & Secrets"
+
+
+async def test_daggerheart_narrative_templates_card_token_clear_and_draw_steel_card_roundtrip(db_session, test_user):
+    """Verify seeded Background/Connections/Biography templates, clearing card token trackers, and Draw Steel + Daggerheart card export/import roundtrip."""
+    from app.schemas.daggerheart import (
+        DAGGERHEART_BACKGROUND_TEMPLATE,
+        DAGGERHEART_BIOGRAPHY_TEMPLATE,
+        DAGGERHEART_CONNECTIONS_TEMPLATE,
+    )
+    from app.ui.middleware import _is_public
+
+    owner = UserContext.from_user(test_user)
+
+    # 1. Unauthenticated /favicon.ico and /_static/donjon-tower.svg must both be public (fixes /login favicon redirect!)
+    assert _is_public("/favicon.ico") is True
+    assert _is_public("/_static/donjon-tower.svg") is True
+    assert _is_public("/login") is True
+
+    # 2. Newly seeded Daggerheart character gets Markdown starter templates for Background, Connections & Biography
+    dh = await create_character(
+        db_session,
+        "Akvan Test",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Warlock",
+        subclass="Pact of the Endless",
+        level=1,
+    )
+    assert dh.character_data["background_md"] == DAGGERHEART_BACKGROUND_TEMPLATE
+    assert dh.character_data["connections_md"] == DAGGERHEART_CONNECTIONS_TEMPLATE
+    assert dh.character_data["biography_md"] == DAGGERHEART_BIOGRAPHY_TEMPLATE
+
+    # 3. Card token tracker can be added and cleanly removed back to None/None
+    card = await create_character_card(
+        db_session,
+        dh.id,
+        CharacterCardCreate(
+            card_type="domain",
+            subtype="Spell",
+            category="Dread",
+            title="Umbral Veil",
+            level=1,
+            cost="Recall 1",
+            zone="loadout",
+            body_md="Place tokens on this card.",
+            uses_current=None,
+            uses_max=None,
+        ),
+        owner,
+    )
+    with_tok = await update_character_card(db_session, card.id, CharacterCardUpdate(uses_current=2), owner)
+    assert with_tok.uses_current == 2
+    cleared = await update_character_card(
+        db_session, card.id, CharacterCardUpdate(uses_current=None, uses_max=None), owner
+    )
+    assert cleared.uses_current is None
+    assert cleared.uses_max is None
+
+    # 4. Draw Steel export -> import roundtrip preserves all cards too
+    ds = await create_character(db_session, "Kael DrawSteel", SheetStyle.DRAW_STEEL, owner)
+    await create_character_card(
+        db_session,
+        ds.id,
+        CharacterCardCreate(
+            card_type="ability",
+            subtype="Main Action",
+            category="Fury",
+            title="Brutal Slam",
+            level=1,
+            cost="Signature",
+            zone="pinned",
+            body_md="Strike hard and push 2.",
+        ),
+        owner,
+    )
+    ds_env = await export_character(db_session, ds.id, owner)
+    assert any(c["title"] == "Brutal Slam" for c in ds_env["cards"])
+    ds_re = await import_character(
+        db_session,
+        "Kael Imported",
+        SheetStyle.DRAW_STEEL,
+        ds_env["character_data"],
+        owner,
+        version=ds_env["version"],
+        allies=ds_env.get("allies"),
+        notes=ds_env.get("notes"),
+        cards=ds_env.get("cards"),
+    )
+    ds_cards = await list_character_cards(db_session, ds_re.id, owner)
+    assert any(c.title == "Brutal Slam" and c.zone == "pinned" for c in ds_cards)

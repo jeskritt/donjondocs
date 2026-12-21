@@ -140,6 +140,7 @@ async def characters_page():
                             version=version,
                             allies=envelope.get("allies"),
                             notes=envelope.get("notes"),
+                            cards=envelope.get("cards"),
                         )
                     notify_success(f"Imported '{rec.name}' successfully!")
                     dialog.close()

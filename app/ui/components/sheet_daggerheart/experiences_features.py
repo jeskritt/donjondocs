@@ -20,11 +20,14 @@ from app.builders.daggerheart import (
 from app.rule_systems import SheetStyle
 from app.schemas.card_systems import DAGGERHEART_DPCGL_FOOTER
 from app.schemas.daggerheart import (
+    DAGGERHEART_BACKGROUND_TEMPLATE,
+    DAGGERHEART_BIOGRAPHY_TEMPLATE,
     DAGGERHEART_CLASS_DEFAULTS,
     DAGGERHEART_CLASS_DIE_OPTIONS,
     DAGGERHEART_COMPANION_DICE,
     DAGGERHEART_COMPANION_EXAMPLE_EXPERIENCES,
     DAGGERHEART_COMPANION_TRAINING_SPECS,
+    DAGGERHEART_CONNECTIONS_TEMPLATE,
     DAGGERHEART_RANGES,
 )
 from app.services.global_items_service import list_items
@@ -1454,6 +1457,22 @@ def _render_daggerheart_background_card(state, char_id, user, _save):
             conn_in = ui.textarea("Party Connections (Markdown)", value=cs.connections_md).props("dense outlined dark autogrow").classes("w-full")
             bio_in = ui.textarea("Appearance & Biography (Markdown)", value=cs.biography_md).props("dense outlined dark autogrow").classes("w-full")
 
+            def _load_templates() -> None:
+                filled = []
+                if not (bg_in.value or "").strip():
+                    bg_in.set_value(DAGGERHEART_BACKGROUND_TEMPLATE)
+                    filled.append("Background")
+                if not (conn_in.value or "").strip():
+                    conn_in.set_value(DAGGERHEART_CONNECTIONS_TEMPLATE)
+                    filled.append("Connections")
+                if not (bio_in.value or "").strip():
+                    bio_in.set_value(DAGGERHEART_BIOGRAPHY_TEMPLATE)
+                    filled.append("Appearance & Biography")
+                if filled:
+                    notify_success("Loaded starter template for: " + ", ".join(filled))
+                else:
+                    notify_success("All sections already have text (clear a field first to seed its template).")
+
             async def _commit() -> None:
                 await _save(
                     {
@@ -1464,9 +1483,18 @@ def _render_daggerheart_background_card(state, char_id, user, _save):
                 )
                 dlg.close()
 
-            with ui.row().classes("w-full justify-end gap-2 mt-2"):
-                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
-                ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
+            with ui.row().classes("w-full items-center justify-between gap-2 mt-2"):
+                ui.button(
+                    "Load Template",
+                    icon="description",
+                    on_click=_load_templates,
+                    color=None,
+                ).props("flat dense no-caps size=sm").classes("text-purple-300").tooltip(
+                    "Fill any blank fields with Markdown starter prompts (won't overwrite existing text)"
+                )
+                with ui.row().classes("items-center gap-2"):
+                    ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                    ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
         dlg.open()
 
     @ui.refreshable
