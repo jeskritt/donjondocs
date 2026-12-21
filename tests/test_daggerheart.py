@@ -203,8 +203,18 @@ async def test_daggerheart_seeding_loadout_cap_swap_export_and_backup(db_session
     assert char.character_data["domains"] == ["Dread", "Grace"]
     assert char.character_data["spellcast_trait"] == "Presence"
     assert char.character_data["class_resource_name"] == "Favor"
+    assert char.character_data["class_resource_current"] == 3
     assert char.character_data["class_resource_die_label"] == "Patron Die"
-    assert char.character_data["class_resource_die"] == "d4"
+    assert char.character_data["class_resource_die"] == "d6"
+    # Official Warlock starting traits (+1 Agi, -1 Str, 0 Fin, +1 Ins, +2 Pre, 0 Kno)
+    assert (
+        char.character_data["agility"],
+        char.character_data["strength"],
+        char.character_data["finesse"],
+        char.character_data["instinct"],
+        char.character_data["presence"],
+        char.character_data["knowledge"],
+    ) == (1, -1, 0, 1, 2, 0)
 
     # Level 5 Bard gets d8 Rally Die; Call of the Slayer Warrior gets d6 Slayer Dice
     bard5 = await create_character(
@@ -827,3 +837,71 @@ async def test_beastbound_companion_seeding_training_and_rest(db_session, test_u
         style=SheetStyle.DAGGERHEART,
     )
     assert after_long_clear["companion"]["stress_marked"] == 0
+
+
+async def test_daggerheart_official_guide_defaults_and_stance_tiers(db_session, test_user):
+    """All 13 Daggerheart classes match official Character Guide recommended traits, Hope & Fear defaults, and Martial Stance Tier 1-4 data."""
+    from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS
+
+    owner = UserContext.from_user(test_user)
+
+    # Every class must use the official starting array {-1, 0, 0, +1, +1, +2}
+    for cls_name, info in DAGGERHEART_CLASS_DEFAULTS.items():
+        traits = info["recommended_traits"]
+        assert sorted(traits.values()) == [-1, 0, 0, 1, 1, 2], f"{cls_name} traits array mismatch: {traits}"
+
+    # Spot-check all 6 classes corrected against official Core & Hope & Fear Character Guides
+    assert DAGGERHEART_CLASS_DEFAULTS["Warlock"]["recommended_traits"] == {
+        "agility": 1, "strength": -1, "finesse": 0, "instinct": 1, "presence": 2, "knowledge": 0
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Assassin"]["recommended_traits"] == {
+        "agility": 2, "strength": -1, "finesse": 1, "instinct": 0, "presence": 0, "knowledge": 1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Assassin"]["spellcast_by_subclass"]["Executioners Guild"] == "Agility"
+    assert DAGGERHEART_CLASS_DEFAULTS["Brawler"]["recommended_traits"] == {
+        "agility": 1, "strength": 1, "finesse": 0, "instinct": 2, "presence": 0, "knowledge": -1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Witch"]["recommended_traits"] == {
+        "agility": 0, "strength": -1, "finesse": 0, "instinct": 2, "presence": 1, "knowledge": 1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Seraph"]["recommended_traits"] == {
+        "agility": 0, "strength": 2, "finesse": 0, "instinct": 1, "presence": 1, "knowledge": -1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Warrior"]["recommended_traits"] == {
+        "agility": 2, "strength": 1, "finesse": 0, "instinct": 1, "presence": -1, "knowledge": 0
+    }
+
+    # Level 5 Warlock gets d8 Patron Die & 3 starting Favor
+    w5 = await create_character(
+        db_session, "Morgath", SheetStyle.DAGGERHEART, owner, hero_class="Warlock", subclass="Pact of the Wrathful", level=5
+    )
+    assert w5.character_data["class_resource_current"] == 3
+    assert w5.character_data["class_resource_die"] == "d8"
+
+    # Brawler: Martial Artist gets Focus (max 6) + Combo Die d4; Juggernaut gets Combo Die d4 without Focus
+    ma = await create_character(
+        db_session, "Taro", SheetStyle.DAGGERHEART, owner, hero_class="Brawler", subclass="Martial Artist", level=1
+    )
+    assert ma.character_data["class_resource_name"] == "Focus"
+    assert ma.character_data["class_resource_max"] == 6
+    assert ma.character_data["class_resource_die"] == "d4"
+
+    jug = await create_character(
+        db_session, "Brick", SheetStyle.DAGGERHEART, owner, hero_class="Brawler", subclass="Juggernaut", level=1
+    )
+    assert jug.character_data["class_resource_name"] == ""
+    assert jug.character_data["class_resource_die"] == "d4"
+
+    # Martial Stances catalog has 4 stances per Tier (Tier 1..4) and no stray 'TIER N' parse artifacts
+    raw = json.loads((DAGGERHEART_DATA_DIR / "cards_forms_stances.json").read_text(encoding="utf-8"))
+    stances = [it for it in raw["items"] if it.get("card_type") == "martial_stance"]
+    assert len(stances) == 16
+    by_tier: dict[int, list[str]] = {}
+    for st in stances:
+        assert "TIER " not in st["body_md"]
+        assert st["category"] == f"Tier {st['level']}"
+        by_tier.setdefault(int(st["level"]), []).append(st["title"])
+    assert {t: len(names) for t, names in by_tier.items()} == {1: 4, 2: 4, 3: 4, 4: 4}
+    assert "Anchored" in by_tier[2]
+    assert "Grappling" in by_tier[3]
+    assert "Crushing" in by_tier[4]

@@ -692,6 +692,7 @@ async def build_blank_daggerheart_character_data(
         start_prof = 1
 
     res_name = str(cls_info.get("class_resource_name") or "")
+    res_start = int(cls_info.get("class_resource_start") or 0)
     res_max = int(cls_info.get("class_resource_max") or 0)
     res_die_label = str(cls_info.get("class_resource_die_label") or "")
     res_die = str(cls_info.get("class_resource_die") or "")
@@ -699,6 +700,11 @@ async def build_blank_daggerheart_character_data(
         res_die = "d8"
     elif cls_key == "Guardian" and lvl >= 5:
         res_die = "d6"
+    elif cls_key == "Warlock" and lvl >= 5:
+        res_die = "d8"
+    elif cls_key == "Brawler" and resolved_sub.lower() == "martial artist":
+        res_name = "Focus"
+        res_max = 6
     elif cls_key == "Warrior" and resolved_sub.lower() == "call of the slayer":
         res_name = "Slayer Dice"
         res_max = 6
@@ -752,7 +758,7 @@ async def build_blank_daggerheart_character_data(
         "hope_feature_md": str(cls_info.get("hope_feature_md") or ""),
         "class_feature_md": str(cls_info.get("class_feature_md") or ""),
         "class_resource_name": res_name,
-        "class_resource_current": 0,
+        "class_resource_current": res_start,
         "class_resource_max": res_max,
         "class_resource_die_label": res_die_label,
         "class_resource_die": res_die,
