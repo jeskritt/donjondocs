@@ -570,6 +570,9 @@ class DaggerheartCharacter(BaseModel):
     class_resource_die: str = ""
     active_beastform: str = ""
     active_stance: str = ""
+    known_stances: list[str] = Field(default_factory=list)
+    patron_name: str = ""
+    patron_sphere: str = ""
 
     # Active & Inventory Equipment + Abstract Gold
     primary_weapon: DaggerheartWeapon | None = None

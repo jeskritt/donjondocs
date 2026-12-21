@@ -187,3 +187,70 @@ def test_daggerheart_beastbound_companion_sheet_e2e(
     # 6. Companion panel collapses cleanly when header is clicked
     comp_exp.locator(".q-item").first.click()
     expect(page.get_by_text("Training (Level-Up Options)")).not_to_be_visible()
+
+
+def test_daggerheart_martial_stances_and_druid_beastform_e2e(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    """Verify collapsible Martial Artist Stances (Manage Stances, Focus shift, auto-bonuses) and Druid Beastform (1 Stress transform, auto-stats)."""
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    # 1. Create a Martial Artist Brawler (Level 1 -> unarmed Evasion 10 + 1 = 11, Focus 0/6)
+    page.goto(f"{base}/sheet/new")
+    page.get_by_text("Daggerheart", exact=True).first.click()
+    expect(page.get_by_text("New Daggerheart Character")).to_be_visible()
+    page.get_by_label("Character Name *").fill("Taro Ironfist")
+    page.get_by_label("Class (Core + Hope & Fear)").click()
+    page.get_by_role("option", name="Brawler").click()
+    page.get_by_label("Subclass").click()
+    page.get_by_role("option", name="Martial Artist").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
+    expect(page.get_by_text("Brawler Features")).to_be_visible()
+    expect(page.get_by_text("Martial Stances", exact=True)).to_be_visible()
+
+    # Open Manage Stances and select Reliable + Anchored
+    stances_exp = page.locator(".q-expansion-item").filter(has_text="Martial Stances")
+    stances_exp.get_by_role("button", name="Manage Stances").click()
+    expect(page.get_by_text("Manage Known Martial Stances")).to_be_visible()
+    dlg = page.locator(".q-dialog")
+    dlg.locator(".q-checkbox").nth(3).click()  # Reliable (Tier 1 #4)
+    dlg.locator(".q-checkbox").nth(5).click()  # Anchored (Tier 2 #2)
+    dlg.get_by_role("button", name="Save Stances").click()
+    expect(stances_exp.get_by_text("Anchored", exact=True)).to_be_visible()
+
+    # Shift into Anchored using Free shift (bolt) => Active Stance banner appears & Unarmored Major threshold bumps 1 -> 3
+    stances_exp.get_by_role("button", name="Free shift Anchored").click()
+    expect(stances_exp.get_by_text("ACTIVE STANCE", exact=True)).to_be_visible()
+    expect(page.get_by_text("< 3", exact=True)).to_be_visible()
+
+    # Drop Stance => threshold returns to < 1
+    stances_exp.get_by_role("button", name="Drop Stance").click()
+    expect(stances_exp.get_by_text("ACTIVE STANCE", exact=True)).to_have_count(0)
+    expect(page.get_by_text("< 1", exact=True)).to_be_visible()
+
+    # 2. Create a Druid and transform into Pack Predator (+1 Stress, Strength 0 -> +2, Evasion 10 -> 11)
+    page.goto(f"{base}/sheet/new")
+    page.get_by_text("Daggerheart", exact=True).first.click()
+    expect(page.get_by_text("New Daggerheart Character")).to_be_visible()
+    page.get_by_label("Character Name *").fill("Sylva Thorn")
+    page.get_by_label("Class (Core + Hope & Fear)").click()
+    page.get_by_role("option", name="Druid").click()
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
+    expect(page.get_by_text("Druid Features")).to_be_visible()
+    bf_exp = page.locator(".q-expansion-item").filter(has_text="Beastform")
+    expect(bf_exp).to_be_visible()
+
+    bf_exp.get_by_label("Choose Beastform").click()
+    page.get_by_role("option", name=re.compile(r"Pack Predator")).click()
+    bf_exp.get_by_role("button", name="1 Stress").click()
+    expect(bf_exp.get_by_text("BEASTFORM", exact=True)).to_be_visible()
+    expect(page.get_by_text("1/6").or_(page.get_by_text("1 / 6")).first).to_be_visible()
+
+    bf_exp.get_by_role("button", name="Drop Beastform").click()
+    expect(bf_exp.get_by_text("BEASTFORM", exact=True)).to_have_count(0)

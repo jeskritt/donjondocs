@@ -905,3 +905,83 @@ async def test_daggerheart_official_guide_defaults_and_stance_tiers(db_session, 
     assert "Anchored" in by_tier[2]
     assert "Grappling" in by_tier[3]
     assert "Crushing" in by_tier[4]
+
+
+def test_daggerheart_martial_stances_beastforms_brawler_unarmed_and_patron():
+    """Active Martial Stances, Druid Beastforms, Brawler unarmed Evasion, and Warlock Patron fields compute cleanly."""
+    # 1. Brawler unarmed I Am the Weapon (+1 Evasion when no Active Weapons equipped)
+    brawler = DaggerheartCharacter(
+        name="Taro",
+        hero_class="Brawler",
+        subclass="Martial Artist",
+        level=2,
+        proficiency=2,
+        evasion_base=10,
+        active_armor=DaggerheartArmor(
+            name="Leather Armor", tier=1, base_major=6, base_severe=13, base_armor_score=3
+        ),
+        known_stances=["Reliable", "Aggressive", "Anchored"],
+    )
+    vd_unarmed = get_builder(brawler).build()
+    assert vd_unarmed["vitals"]["evasion"] == 11  # 10 + 1 unarmed
+    assert "I Am the Weapon" in vd_unarmed["vitals"]["evasion_tooltip"]
+
+    # Equipping a weapon drops unarmed bonus; Aggressive gives -1 Evasion; Anchored gives +2 Thresholds; Reliable gives +1 atk
+    with_wpn = brawler.model_copy(
+        update={
+            "primary_weapon": DaggerheartWeapon(
+                name="Quarterstaff", category="Primary", tier=1, trait="Instinct", range="Melee", damage="d8 phy"
+            ),
+            "instinct": 2,
+            "active_stance": "Reliable",
+        }
+    )
+    vd_rel = get_builder(with_wpn).build()
+    assert vd_rel["vitals"]["evasion"] == 10
+    assert vd_rel["combat"]["primary_weapon"]["attack_bonus"] == 1
+    assert vd_rel["combat"]["primary_weapon"]["attack_mod_display"] == "+3"
+    assert "Stance: Reliable (+1)" in vd_rel["combat"]["primary_weapon"]["attack_tooltip"]
+
+    vd_agg = get_builder(brawler.model_copy(update={"active_stance": "Aggressive"})).build()
+    assert vd_agg["vitals"]["evasion"] == 10  # 10 + 1 unarmed - 1 Aggressive
+    assert "Stance: Aggressive" in vd_agg["vitals"]["evasion_tooltip"]
+
+    vd_anc = get_builder(brawler.model_copy(update={"active_stance": "Anchored"})).build()
+    assert vd_anc["vitals"]["major_threshold"] == 6 + 2 + 2  # base 6 + lvl 2 + Anchored 2
+    assert vd_anc["vitals"]["severe_threshold"] == 13 + 2 + 2
+    assert "Stance: Anchored (+2)" in vd_anc["vitals"]["major_threshold_tooltip"]
+
+    # 2. Druid Beastform auto-applies Trait + Evasion + Proficiency-scaled attack (and Thick Hide for Powerful Beast)
+    druid = DaggerheartCharacter(
+        name="Sylva",
+        hero_class="Druid",
+        subclass="Warden of the Elements",
+        level=3,
+        proficiency=2,
+        evasion_base=10,
+        strength=0,
+        active_armor=DaggerheartArmor(
+            name="Leather Armor", tier=1, base_major=6, base_severe=13, base_armor_score=3
+        ),
+        active_beastform="Pack Predator",
+    )
+    vd_pp = get_builder(druid).build()
+    assert vd_pp["vitals"]["evasion"] == 11  # 10 + 1
+    assert vd_pp["traits_map"]["strength"] == 2  # 0 + 2
+    assert vd_pp["active_beastform_info"]["damage_scaled"] == "2d8+2 phy"
+    assert "Beastform: Pack Predator (+1)" in vd_pp["vitals"]["evasion_tooltip"]
+
+    vd_pb = get_builder(druid.model_copy(update={"active_beastform": "Powerful Beast"})).build()
+    assert vd_pb["traits_map"]["strength"] == 3
+    assert vd_pb["vitals"]["major_threshold"] == 6 + 3 + 2  # Thick Hide +2
+    assert "Thick Hide +2" in vd_pb["vitals"]["major_threshold_tooltip"]
+
+    # 3. Warlock Patron Name & Sphere of Influence
+    w = DaggerheartCharacter(
+        name="Vespera",
+        hero_class="Warlock",
+        patron_name="Ashen Sovereign",
+        patron_sphere="Darkness & Secrets",
+    )
+    assert w.patron_name == "Ashen Sovereign"
+    assert w.patron_sphere == "Darkness & Secrets"

@@ -55,6 +55,9 @@
     "class_resource_die": "d6",
     "active_beastform": "",
     "active_stance": "",
+    "known_stances": [],
+    "patron_name": "Ashen Sovereign",
+    "patron_sphere": "Darkness & Secrets",
     "primary_weapon": {
       "id": "wpn-vespera-primary",
       "name": "Improved Scepter",

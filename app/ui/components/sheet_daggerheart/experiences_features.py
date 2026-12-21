@@ -13,6 +13,10 @@ import uuid
 
 from nicegui import context as nicegui_context, ui
 
+from app.builders.daggerheart import (
+    get_daggerheart_beastforms,
+    get_daggerheart_martial_stances,
+)
 from app.rule_systems import SheetStyle
 from app.schemas.card_systems import DAGGERHEART_DPCGL_FOOTER
 from app.schemas.daggerheart import (
@@ -123,6 +127,17 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                     label="Die Type",
                 ).props("dense outlined dark").classes("w-28")
             with ui.row().classes("w-full gap-2"):
+                pat_nm_in = ui.input(
+                    "Patron's Name (Warlock)",
+                    value=cs.patron_name,
+                    placeholder="e.g. Ashen Sovereign, The Pale Stag",
+                ).props("dense outlined dark").classes("flex-1")
+                pat_sp_in = ui.input(
+                    "Sphere of Influence (Warlock)",
+                    value=cs.patron_sphere,
+                    placeholder="e.g. Chaos, Shadows, War, Death",
+                ).props("dense outlined dark").classes("flex-1")
+            with ui.row().classes("w-full gap-2"):
                 bf_in = ui.input("Active Beastform (Druid)", value=cs.active_beastform).props("dense outlined dark").classes("flex-1")
                 st_in = ui.input("Active Martial Stance (Brawler)", value=cs.active_stance).props("dense outlined dark").classes("flex-1")
             comp_sw = ui.switch("Enable Beastbound Ranger Companion Panel", value=bool(cs.companion.enabled)).props("dense").classes("text-xs text-slate-300")
@@ -139,6 +154,8 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                         "class_resource_max": max(0, int(res_mx.value or 0)),
                         "class_resource_die_label": (die_lbl_in.value or "").strip(),
                         "class_resource_die": str(die_sel.value or "").strip(),
+                        "patron_name": (pat_nm_in.value or "").strip(),
+                        "patron_sphere": (pat_sp_in.value or "").strip(),
                         "active_beastform": (bf_in.value or "").strip(),
                         "active_stance": (st_in.value or "").strip(),
                         "companion": comp,
@@ -150,6 +167,135 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                 ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
                 ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
         dlg.open()
+
+    def _open_patron_editor() -> None:
+        cs = state["cs"]
+        with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
+            "w-full max-w-md p-5 gap-3"
+        ).style(DIALOG_CARD_STYLE):
+            ui.label("Edit Warlock Patron").classes("text-lg font-bold text-white")
+            p_nm = ui.input(
+                "Patron's Name",
+                value=cs.patron_name,
+                placeholder="e.g. Ashen Sovereign, The Pale Stag",
+            ).props("dense outlined dark autofocus").classes("w-full")
+            p_sp = ui.input(
+                "Sphere of Influence",
+                value=cs.patron_sphere,
+                placeholder="e.g. Nature, Chaos, Wisdom, Mischief, Love, War, Justice, Death",
+            ).props("dense outlined dark").classes("w-full")
+
+            async def _commit() -> None:
+                await _save(
+                    {
+                        "patron_name": (p_nm.value or "").strip(),
+                        "patron_sphere": (p_sp.value or "").strip(),
+                    }
+                )
+                dlg.close()
+
+            with ui.row().classes("w-full justify-end gap-2 mt-2"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button("Save", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-purple-600 text-white px-4")
+        dlg.open()
+
+    def _open_manage_stances_dialog() -> None:
+        cs = state["cs"]
+        tier = int(state["vd"]["top_bar"]["tier"])
+        all_stances = get_daggerheart_martial_stances()
+        selected = {s.strip().lower(): s.strip() for s in (cs.known_stances or []) if s.strip()}
+        checks: dict[str, ui.checkbox] = {}
+
+        with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
+            "w-full max-w-2xl max-h-[85vh] flex flex-col flex-nowrap p-5 gap-3"
+        ).style(DIALOG_CARD_STYLE):
+            with ui.row().classes("w-full items-center justify-between shrink-0"):
+                with ui.column().classes("gap-0"):
+                    ui.label("Manage Known Martial Stances").classes("text-lg font-bold text-white")
+                    ui.label(
+                        f"Choose 2 Tier 1 stances at Level 1, plus 1 stance of your Tier (Tier {tier}) or lower each time you level up."
+                    ).classes("text-[11px] text-slate-400")
+                ui.button(icon="close", on_click=dlg.close, color=None).props("flat round dense").classes("text-slate-400")
+
+            with ui.scroll_area().classes("w-full h-[54vh] pr-2"):
+                with ui.column().classes("w-full gap-3"):
+                    for t_num in (1, 2, 3, 4):
+                        tier_stances = [s for s in all_stances if int(s["tier"]) == t_num]
+                        if not tier_stances:
+                            continue
+                        is_unlocked = t_num <= tier
+                        with ui.row().classes("w-full items-center gap-2"):
+                            ui.label(f"Tier {t_num}").classes(
+                                "text-xs font-bold uppercase tracking-wider "
+                                + ("text-orange-300" if is_unlocked else "text-slate-500")
+                            )
+                            if not is_unlocked:
+                                ui.badge("Higher Tier", color="blue-grey-9").classes("text-[9px]")
+                        with ui.element("div").classes("w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5"):
+                            for st in tier_stances:
+                                title = str(st["title"])
+                                is_on = title.lower() in selected
+                                with ui.row().classes(
+                                    "w-full items-start gap-2 p-2 rounded border "
+                                    + (
+                                        "bg-orange-950/30 border-orange-700/60"
+                                        if is_on
+                                        else "bg-slate-900/70 border-slate-800"
+                                    )
+                                ):
+                                    chk = ui.checkbox("", value=is_on).props("dense dark color=orange")
+                                    checks[title] = chk
+                                    with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                        ui.label(title).classes("text-xs font-bold text-white leading-tight")
+                                        ui.label(str(st["body_md"])).classes("text-[11px] text-slate-400 leading-snug")
+
+            async def _commit() -> None:
+                chosen = [title for title, chk in checks.items() if bool(chk.value)]
+                patch: dict = {"known_stances": chosen}
+                cur_active = (state["cs"].active_stance or "").strip()
+                if cur_active and cur_active.lower() not in {c.lower() for c in chosen}:
+                    patch["active_stance"] = ""
+                await _save(patch)
+                dlg.close()
+
+            with ui.row().classes("w-full justify-end gap-2 pt-1 border-t border-slate-800 shrink-0"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button("Save Stances", on_click=_commit, color=None).props("unelevated no-caps").classes("bg-orange-600 text-white px-4")
+        dlg.open()
+
+    async def _activate_stance(title: str, *, spend_focus: bool) -> None:
+        cs = state["cs"]
+        patch: dict = {"active_stance": title}
+        if spend_focus:
+            if int(cs.class_resource_current) < 1:
+                notify_error("Not enough Focus (need 1 Focus to shift stance).")
+                return
+            patch["class_resource_current"] = int(cs.class_resource_current) - 1
+        await _save(patch)
+        notify_success(f"Shifted into {title} stance" + (" (−1 Focus)" if spend_focus else ""))
+
+    async def _activate_beastform(title: str, *, cost: str) -> None:
+        cs = state["cs"]
+        if not title:
+            notify_error("Choose a Beastform first.")
+            return
+        patch: dict = {"active_beastform": title}
+        if cost == "stress":
+            if int(cs.stress_marked) >= int(cs.stress_max):
+                notify_error("Stress is already full (cannot mark a Stress to transform).")
+                return
+            patch["stress_marked"] = int(cs.stress_marked) + 1
+            msg = f"Transformed into {title} (+1 Stress)"
+        elif cost == "hope":
+            if int(cs.hope_current) < 3:
+                notify_error(f"Not enough Hope for Evolution (need 3, have {cs.hope_current}).")
+                return
+            patch["hope_current"] = int(cs.hope_current) - 3
+            msg = f"Evolution: transformed into {title} (−3 Hope; choose 1 trait +1)"
+        else:
+            msg = f"Transformed into {title}"
+        await _save(patch)
+        notify_success(msg)
 
     def _open_companion_editor() -> None:
         comp = state["cs"].companion
@@ -827,16 +973,261 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                                         color=None,
                                     ).props("flat round dense size=xs").classes("text-purple-200")
 
-                    if cs.active_beastform or cs.active_stance:
-                        with ui.row().classes("w-full gap-2 flex-wrap"):
-                            if cs.active_beastform:
-                                ui.badge(f"Active Beastform: {cs.active_beastform}", color="teal-9").classes("text-xs")
-                            if cs.active_stance:
-                                ui.badge(f"Active Stance: {cs.active_stance}", color="orange-9").classes("text-xs")
+                    # Optional Warlock Patron & Sphere of Influence bar
+                    is_warlock = (
+                        cs.hero_class.strip().lower() == "warlock"
+                        or cs.multiclass_class.strip().lower() == "warlock"
+                        or bool(cs.patron_name or cs.patron_sphere)
+                    )
+                    if is_warlock:
+                        with ui.row().classes(
+                            "w-full items-center justify-between gap-2 flex-wrap px-3 py-1.5 rounded bg-rose-950/25 border border-rose-800/50"
+                        ):
+                            with ui.row().classes("items-center gap-3 flex-wrap text-xs"):
+                                with ui.row().classes("items-center gap-1"):
+                                    ui.label("PATRON:").classes("text-[10px] font-bold text-rose-300 uppercase")
+                                    ui.label(cs.patron_name or "Not set").classes(
+                                        "font-semibold text-white" if cs.patron_name else "italic text-slate-500"
+                                    )
+                                ui.label("•").classes("text-slate-600")
+                                with ui.row().classes("items-center gap-1"):
+                                    ui.label("SPHERE OF INFLUENCE:").classes("text-[10px] font-bold text-rose-300 uppercase")
+                                    ui.label(cs.patron_sphere or "Not set").classes(
+                                        "font-semibold text-white" if cs.patron_sphere else "italic text-slate-500"
+                                    )
+                            ui.button(
+                                icon="edit",
+                                on_click=_open_patron_editor,
+                                color=None,
+                            ).props("flat round dense size=xs").classes("text-rose-300 hover:text-white").tooltip(
+                                "Edit Patron's Name & Sphere of Influence"
+                            )
 
                     if cs.class_feature_md:
                         with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
                             render_plain_markdown(cs.class_feature_md)
+
+                    # Optional Martial Artist (Brawler) Collapsible Martial Stances Panel
+                    is_martial_artist = (
+                        cs.subclass.strip().lower() == "martial artist"
+                        or cs.multiclass_subclass.strip().lower() == "martial artist"
+                        or bool(cs.known_stances)
+                        or bool(cs.active_stance)
+                    )
+                    if is_martial_artist:
+                        state.setdefault("dh_stances_open", True)
+                        stances_catalog = {str(s["title"]).lower(): s for s in get_daggerheart_martial_stances()}
+                        active_st_info = state["vd"].get("active_stance_info")
+                        known_list = list(cs.known_stances or [])
+                        st_caption = (
+                            f"Active: {active_st_info['title']} (Tier {active_st_info['tier']})"
+                            if active_st_info
+                            else "No active stance"
+                        ) + f" • {len(known_list)} known"
+
+                        with ui.expansion(
+                            "Martial Stances",
+                            caption=st_caption,
+                            icon="sports_martial_arts",
+                            value=bool(state["dh_stances_open"]),
+                            on_value_change=lambda e: state.__setitem__("dh_stances_open", bool(e.value)),
+                        ).classes(
+                            "w-full rounded-lg bg-[#141422] border border-orange-800/70 text-orange-200 mt-1"
+                        ).props("dense header-class='text-orange-300 font-bold text-sm'"):
+                            with ui.column().classes("w-full gap-2.5 pt-1 pb-1"):
+                                if active_st_info:
+                                    with ui.column().classes(
+                                        "w-full gap-1 p-2.5 rounded bg-orange-950/35 border border-orange-600/70"
+                                    ):
+                                        with ui.row().classes("w-full items-center justify-between gap-2"):
+                                            with ui.row().classes("items-center gap-1.5"):
+                                                ui.badge("ACTIVE STANCE", color="orange-9").classes("text-[9px] font-bold")
+                                                ui.label(str(active_st_info["title"])).classes("text-xs font-bold text-white")
+                                                ui.label(f"(Tier {active_st_info['tier']})").classes("text-[11px] text-orange-200/80")
+                                            ui.button(
+                                                "Drop Stance",
+                                                icon="close",
+                                                on_click=lambda: _save({"active_stance": ""}),
+                                                color=None,
+                                            ).props("outline dense no-caps size=xs").classes(
+                                                "text-orange-200 border-orange-700 px-2"
+                                            )
+                                        if active_st_info.get("body_md"):
+                                            ui.label(str(active_st_info["body_md"])).classes("text-xs text-orange-100 leading-snug")
+
+                                with ui.row().classes("w-full items-center justify-between gap-2"):
+                                    ui.label("Known Stances (spend 1 Focus to shift)").classes(
+                                        "text-[11px] font-bold text-orange-300/90 uppercase tracking-wide"
+                                    )
+                                    ui.button(
+                                        "Manage Stances",
+                                        icon="checklist",
+                                        on_click=_open_manage_stances_dialog,
+                                        color=None,
+                                    ).props("flat dense no-caps size=xs").classes("text-orange-300")
+
+                                if not known_list:
+                                    ui.label(
+                                        "No Martial Stances selected yet. Click Manage Stances to pick your 2 starting Tier 1 stances (+1 per level)."
+                                    ).classes("text-[11px] italic text-slate-400")
+                                else:
+                                    cur_active_low = (cs.active_stance or "").strip().lower()
+                                    for st_name in known_list:
+                                        smeta = stances_catalog.get(st_name.lower())
+                                        s_tier = int(smeta["tier"]) if smeta else 1
+                                        s_rule = str(smeta["body_md"]) if smeta else ""
+                                        is_cur = st_name.lower() == cur_active_low
+                                        srow = ui.row().classes(
+                                            "w-full items-center justify-between gap-2 px-2.5 py-1.5 rounded border "
+                                            + (
+                                                "bg-orange-950/35 border-orange-600/70"
+                                                if is_cur
+                                                else "bg-[#10101b] border-slate-800"
+                                            )
+                                        )
+                                        if s_rule:
+                                            srow.tooltip(s_rule)
+                                        with srow:
+                                            with ui.column().classes("gap-0 min-w-0 flex-1"):
+                                                with ui.row().classes("items-center gap-1.5"):
+                                                    ui.label(st_name).classes("text-xs font-bold text-white")
+                                                    ui.badge(f"T{s_tier}", color="orange-10").classes("text-[9px]")
+                                                if s_rule:
+                                                    ui.label(s_rule).classes("text-[10px] text-slate-400 leading-snug line-clamp-1")
+                                            with ui.row().classes("items-center gap-1 shrink-0"):
+                                                if is_cur:
+                                                    ui.badge("Active", color="orange-8").classes("text-[10px] font-bold")
+                                                else:
+                                                    ui.button(
+                                                        "1 Focus",
+                                                        on_click=lambda n=st_name: _activate_stance(n, spend_focus=True),
+                                                        color=None,
+                                                    ).props("outline dense no-caps size=xs").classes(
+                                                        "text-orange-200 border-orange-700/80 px-1.5"
+                                                    )
+                                                    ui.button(
+                                                        icon="bolt",
+                                                        on_click=lambda n=st_name: _activate_stance(n, spend_focus=False),
+                                                        color=None,
+                                                    ).props(f'flat round dense size=xs aria-label="Free shift {st_name}"').classes(
+                                                        "text-slate-400 hover:text-orange-200"
+                                                    ).tooltip("Shift without spending Focus (e.g. Flow State / Stress)")
+
+                    # Optional Druid Collapsible Beastform Panel
+                    is_druid = (
+                        cs.hero_class.strip().lower() == "druid"
+                        or cs.multiclass_class.strip().lower() == "druid"
+                        or bool(cs.active_beastform)
+                    )
+                    if is_druid:
+                        state.setdefault("dh_beastform_open", True)
+                        state.setdefault("dh_bf_all_tiers", False)
+                        char_tier = int(state["vd"]["top_bar"]["tier"])
+                        active_bf_info = state["vd"].get("active_beastform_info")
+                        all_bfs = get_daggerheart_beastforms()
+                        bf_caption = (
+                            f"Active: {active_bf_info['title']}"
+                            + (f" ({active_bf_info['stats']})" if active_bf_info.get("stats") else "")
+                            if active_bf_info
+                            else f"Human Form • Tier 1–{char_tier} forms ready"
+                        )
+
+                        with ui.expansion(
+                            "Beastform",
+                            caption=bf_caption,
+                            icon="cruelty_free",
+                            value=bool(state["dh_beastform_open"]),
+                            on_value_change=lambda e: state.__setitem__("dh_beastform_open", bool(e.value)),
+                        ).classes(
+                            "w-full rounded-lg bg-[#141422] border border-teal-800/70 text-teal-200 mt-1"
+                        ).props("dense header-class='text-teal-300 font-bold text-sm'"):
+                            with ui.column().classes("w-full gap-2.5 pt-1 pb-1"):
+                                if active_bf_info:
+                                    with ui.column().classes(
+                                        "w-full gap-1.5 p-2.5 rounded bg-teal-950/35 border border-teal-600/70"
+                                    ):
+                                        with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
+                                            with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                                ui.badge("BEASTFORM", color="teal-9").classes("text-[9px] font-bold")
+                                                ui.label(str(active_bf_info["title"])).classes("text-xs font-bold text-white")
+                                                ui.badge(f"Tier {active_bf_info['tier']}", color="teal-10").classes("text-[9px]")
+                                            ui.button(
+                                                "Drop Beastform",
+                                                icon="close",
+                                                on_click=lambda: _save({"active_beastform": ""}),
+                                                color=None,
+                                            ).props("outline dense no-caps size=xs").classes(
+                                                "text-teal-200 border-teal-700 px-2"
+                                            )
+                                        if active_bf_info.get("stats") or active_bf_info.get("attack"):
+                                            atk_line = str(active_bf_info.get("attack") or "")
+                                            if active_bf_info.get("damage_scaled") and active_bf_info.get("damage_raw"):
+                                                atk_line = atk_line.replace(
+                                                    str(active_bf_info["damage_raw"]),
+                                                    str(active_bf_info["damage_scaled"]),
+                                                )
+                                            ui.label(
+                                                " • ".join(
+                                                    bit for bit in (
+                                                        str(active_bf_info.get("stats") or ""),
+                                                        f"Attack: {atk_line}" if atk_line else "",
+                                                    ) if bit
+                                                )
+                                            ).classes("text-xs font-semibold text-teal-200")
+                                        if active_bf_info.get("body_md"):
+                                            with ui.element("div").classes("w-full text-[11px] text-teal-100/90 leading-snug"):
+                                                render_plain_markdown(str(active_bf_info["body_md"]))
+
+                                avail_bfs = [
+                                    b for b in all_bfs if bool(state["dh_bf_all_tiers"]) or int(b["tier"]) <= char_tier
+                                ]
+                                bf_opts = {
+                                    str(b["title"]): f"T{b['tier']} • {b['title']}" + (f" ({b['stats']})" if b.get("stats") else "")
+                                    for b in avail_bfs
+                                }
+                                default_bf = (
+                                    str(active_bf_info["title"])
+                                    if (active_bf_info and str(active_bf_info["title"]) in bf_opts)
+                                    else (next(iter(bf_opts.keys())) if bf_opts else "")
+                                )
+                                with ui.row().classes("w-full items-center gap-2 flex-wrap"):
+                                    bf_sel = ui.select(
+                                        options=bf_opts,
+                                        value=default_bf,
+                                        label="Choose Beastform",
+                                        with_input=True,
+                                    ).props("dense outlined dark options-dense").classes("flex-1 min-w-[200px]")
+                                    ui.button(
+                                        "1 Stress",
+                                        on_click=lambda s=bf_sel: _activate_beastform(str(s.value or ""), cost="stress"),
+                                        color=None,
+                                    ).props("unelevated dense no-caps size=xs").classes(
+                                        "bg-teal-700 hover:bg-teal-600 text-white px-2.5"
+                                    ).tooltip("Mark 1 Stress to transform into this Beastform")
+                                    ui.button(
+                                        "3 Hope",
+                                        on_click=lambda s=bf_sel: _activate_beastform(str(s.value or ""), cost="hope"),
+                                        color=None,
+                                    ).props("outline dense no-caps size=xs").classes(
+                                        "text-amber-200 border-amber-700/80 px-2"
+                                    ).tooltip("Evolution: Spend 3 Hope to transform without marking Stress (+1 to a trait)")
+                                    ui.button(
+                                        icon="bolt",
+                                        on_click=lambda s=bf_sel: _activate_beastform(str(s.value or ""), cost="free"),
+                                        color=None,
+                                    ).props("flat round dense size=xs").classes(
+                                        "text-slate-400 hover:text-teal-200"
+                                    ).tooltip("Set active Beastform without spending Stress or Hope")
+
+                                def _toggle_bf_tiers(e) -> None:
+                                    state["dh_bf_all_tiers"] = bool(e.value)
+                                    _section.refresh()
+
+                                ui.checkbox(
+                                    f"Show all tiers (character is Tier {char_tier})",
+                                    value=bool(state["dh_bf_all_tiers"]),
+                                    on_change=_toggle_bf_tiers,
+                                ).props("dense dark color=teal").classes("text-[11px] text-slate-400 -mt-1")
 
                     # Optional Beastbound Ranger Companion Sheet (collapsible inside Class Features card)
                     if cs.companion.enabled:
