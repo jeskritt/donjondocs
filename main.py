@@ -73,7 +73,10 @@ app.add_middleware(SecurityHeadersMiddleware, hsts_enabled=settings.HSTS_ENABLED
 # so it falls under AuthMiddleware.PUBLIC_PREFIXES without changes there.
 # ---------------------------------------------------------------------------
 
+from app.ui.components.brand_icon import FAVICON_PATH
+
 app.add_static_files('/_static', 'app/static')
+app.config.favicon = FAVICON_PATH
 
 # ---------------------------------------------------------------------------
 # API Routes

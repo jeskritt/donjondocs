@@ -667,7 +667,12 @@ async def build_blank_daggerheart_character_data(
     open for Domain Cards.
     """
     from app.models.cards import GlobalCard
-    from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS
+    from app.schemas.daggerheart import (
+    DAGGERHEART_BACKGROUND_TEMPLATE,
+    DAGGERHEART_BIOGRAPHY_TEMPLATE,
+    DAGGERHEART_CLASS_DEFAULTS,
+    DAGGERHEART_CONNECTIONS_TEMPLATE,
+)
 
     lvl = max(1, min(10, int(level or 1)))
     cls_key = (hero_class or "Bard").strip()
@@ -692,6 +697,7 @@ async def build_blank_daggerheart_character_data(
         start_prof = 1
 
     res_name = str(cls_info.get("class_resource_name") or "")
+    res_start = int(cls_info.get("class_resource_start") or 0)
     res_max = int(cls_info.get("class_resource_max") or 0)
     res_die_label = str(cls_info.get("class_resource_die_label") or "")
     res_die = str(cls_info.get("class_resource_die") or "")
@@ -699,6 +705,11 @@ async def build_blank_daggerheart_character_data(
         res_die = "d8"
     elif cls_key == "Guardian" and lvl >= 5:
         res_die = "d6"
+    elif cls_key == "Warlock" and lvl >= 5:
+        res_die = "d8"
+    elif cls_key == "Brawler" and resolved_sub.lower() == "martial artist":
+        res_name = "Focus"
+        res_max = 6
     elif cls_key == "Warrior" and resolved_sub.lower() == "call of the slayer":
         res_name = "Slayer Dice"
         res_max = 6
@@ -752,12 +763,15 @@ async def build_blank_daggerheart_character_data(
         "hope_feature_md": str(cls_info.get("hope_feature_md") or ""),
         "class_feature_md": str(cls_info.get("class_feature_md") or ""),
         "class_resource_name": res_name,
-        "class_resource_current": 0,
+        "class_resource_current": res_start,
         "class_resource_max": res_max,
         "class_resource_die_label": res_die_label,
         "class_resource_die": res_die,
         "active_beastform": "",
         "active_stance": "",
+        "known_stances": [],
+        "patron_name": "",
+        "patron_sphere": "",
         "primary_weapon": None,
         "secondary_weapon": None,
         "inventory_weapons": [],
@@ -788,12 +802,31 @@ async def build_blank_daggerheart_character_data(
             "attack_name": "",
             "attack_range": "Melee",
             "damage_die": "d6",
-            "experiences": [],
+            "experiences": (
+                [
+                    {"id": "comp-exp-1", "name": "Experience 1", "modifier": 2},
+                    {"id": "comp-exp-2", "name": "Experience 2", "modifier": 2},
+                ]
+                if is_beastbound
+                else []
+            ),
+            "training": {
+                "intelligent": 0,
+                "light_in_the_dark": False,
+                "creature_comfort": False,
+                "armored": False,
+                "vicious": 0,
+                "resilient": 0,
+                "bonded": False,
+                "aware": 0,
+                "intelligent_choices": [],
+                "vicious_choices": [],
+            },
         },
         "short_rests_since_long": 0,
-        "background_md": "",
-        "connections_md": "",
-        "biography_md": "",
+        "background_md": DAGGERHEART_BACKGROUND_TEMPLATE,
+        "connections_md": DAGGERHEART_CONNECTIONS_TEMPLATE,
+        "biography_md": DAGGERHEART_BIOGRAPHY_TEMPLATE,
     }
 
     # Auto-seed permanent Identity & Feature cards (Ancestry, Community, Subclass, optional Transformation)

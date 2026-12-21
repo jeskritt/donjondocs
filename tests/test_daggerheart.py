@@ -203,8 +203,18 @@ async def test_daggerheart_seeding_loadout_cap_swap_export_and_backup(db_session
     assert char.character_data["domains"] == ["Dread", "Grace"]
     assert char.character_data["spellcast_trait"] == "Presence"
     assert char.character_data["class_resource_name"] == "Favor"
+    assert char.character_data["class_resource_current"] == 3
     assert char.character_data["class_resource_die_label"] == "Patron Die"
-    assert char.character_data["class_resource_die"] == "d4"
+    assert char.character_data["class_resource_die"] == "d6"
+    # Official Warlock starting traits (+1 Agi, -1 Str, 0 Fin, +1 Ins, +2 Pre, 0 Kno)
+    assert (
+        char.character_data["agility"],
+        char.character_data["strength"],
+        char.character_data["finesse"],
+        char.character_data["instinct"],
+        char.character_data["presence"],
+        char.character_data["knowledge"],
+    ) == (1, -1, 0, 1, 2, 0)
 
     # Level 5 Bard gets d8 Rally Die; Call of the Slayer Warrior gets d6 Slayer Dice
     bard5 = await create_character(
@@ -687,3 +697,381 @@ def test_daggerheart_passive_equipment_modifiers_shields_weapons_and_armor():
     assert vd_np["vitals"]["armor_score"] == 5
     assert vd_np["vitals"]["major_threshold"] == 14 + 4
     assert vd_np["vitals"]["severe_threshold"] == 32 + 4
+
+
+async def test_beastbound_companion_seeding_training_and_rest(db_session, test_user):
+    """Beastbound Companion seeds 2 Experiences, derives Training bonuses (Aware, Resilient, Light in the Dark), and clears Stress on rest."""
+    from app.schemas.daggerheart import (
+        DaggerheartCompanion,
+        DaggerheartCompanionTraining,
+        DaggerheartExperience,
+    )
+    from app.services.character_mechanics import apply_rest
+
+    owner = UserContext(
+        id=test_user.id,
+        username=test_user.username,
+        email=test_user.email,
+        role=UserRole.STANDARD,
+        is_active=True,
+    )
+
+    # 1. Seeding a new Beastbound Ranger auto-enables companion & seeds 2 starter +2 Experiences
+    rec = await create_character(
+        db_session,
+        "Kaelen",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Ranger",
+        subclass="Beastbound",
+        level=2,
+    )
+    seeded = DaggerheartCharacter.model_validate(rec.character_data)
+    assert seeded.companion.enabled is True
+    assert len(seeded.companion.experiences) == 2
+    assert all(e.modifier == 2 for e in seeded.companion.experiences)
+    assert seeded.companion.training.aware == 0
+
+    # 2. Legacy companion JSON without `training` parses backward-compatibly
+    legacy_char = DaggerheartCharacter.model_validate(
+        {
+            "name": "LegacyRanger",
+            "hero_class": "Ranger",
+            "subclass": "Beastbound",
+            "companion": {
+                "enabled": True,
+                "name": "Fang",
+                "species": "Wolf",
+                "evasion": 10,
+                "stress_marked": 1,
+                "stress_max": 3,
+                "attack_name": "Bite",
+                "attack_range": "Melee",
+                "damage_die": "d6",
+                "experiences": [],
+            },
+        }
+    )
+    assert legacy_char.companion.training.resilient == 0
+    assert legacy_char.companion.training.light_in_the_dark is False
+
+    # 3. Derived builder math: Aware (+2 Evasion each), Resilient (+1 Max Stress each),
+    #    Light in the Dark (+1 Hope slot => 7 max), and Proficiency-scaled damage die
+    trained = DaggerheartCharacter(
+        name="Kaelen",
+        hero_class="Ranger",
+        subclass="Beastbound",
+        level=5,
+        proficiency=2,
+        hope_current=7,
+        scars=0,
+        companion=DaggerheartCompanion(
+            enabled=True,
+            name="Bramble",
+            species="Timber Wolf",
+            evasion=10,
+            stress_marked=2,
+            stress_max=3,
+            attack_name="Savage Bite",
+            attack_range="Very Close",
+            damage_die="d8",
+            experiences=[DaggerheartExperience(id="ce1", name="Loyal Until the End", modifier=3)],
+            training=DaggerheartCompanionTraining(
+                aware=2,
+                resilient=2,
+                light_in_the_dark=True,
+                vicious=1,
+                intelligent=1,
+                armored=True,
+                intelligent_choices=["ce1"],
+                vicious_choices=["die"],
+            ),
+        ),
+    )
+    vd = get_builder(trained).build()
+    assert vd["vitals"]["hope_max"] == 7
+    assert vd["vitals"]["hope_total_slots"] == 7
+    assert vd["vitals"]["hope_light_in_the_dark"] is True
+    assert vd["top_bar"]["hope_max"] == 7
+    assert vd["top_bar"]["hope_current"] == 7
+
+    cv = vd["companion"]
+    assert cv["evasion"] == 14  # 10 + 2*2 (Aware)
+    assert "Aware (×2) +4" in cv["evasion_tooltip"]
+    assert cv["stress_max"] == 5  # 3 + 2 (Resilient)
+    assert cv["stress_remaining"] == 3
+    assert "Resilient +2" in cv["stress_tooltip"]
+    assert cv["damage_scaled"] == "2d8 phy"
+    assert cv["training_total"] == 8
+
+    # 4. Short Rest clear_stress clears an equal amount on companion; Prepare caps at 7 with Light in the Dark
+    d = trained.model_dump()
+    d["stress_marked"] = 4
+    d["hope_current"] = 6
+    d["companion"]["stress_marked"] = 4
+    after_short = apply_rest(
+        d,
+        "short",
+        {"moves": ["clear_stress", "prepare"], "clear_stress_roll": 2},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_short["stress_marked"] == 2
+    assert after_short["companion"]["stress_marked"] == 2
+    assert after_short["hope_current"] == 7
+
+    # 5. Long Rest: clear_all_stress clears companion stress; without it, a fled companion returns with 1 Stress cleared
+    fled = trained.model_dump()
+    fled["companion"]["stress_marked"] = 5  # full (3 + 2 Resilient)
+    after_long_no_stress = apply_rest(
+        fled,
+        "long",
+        {"moves": ["tend_all_wounds", "repair_all_armor"]},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_long_no_stress["companion"]["stress_marked"] == 4
+
+    after_long_clear = apply_rest(
+        fled,
+        "long",
+        {"moves": ["tend_all_wounds", "clear_all_stress"]},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_long_clear["companion"]["stress_marked"] == 0
+
+
+async def test_daggerheart_official_guide_defaults_and_stance_tiers(db_session, test_user):
+    """All 13 Daggerheart classes match official Character Guide recommended traits, Hope & Fear defaults, and Martial Stance Tier 1-4 data."""
+    from app.schemas.daggerheart import DAGGERHEART_CLASS_DEFAULTS
+
+    owner = UserContext.from_user(test_user)
+
+    # Every class must use the official starting array {-1, 0, 0, +1, +1, +2}
+    for cls_name, info in DAGGERHEART_CLASS_DEFAULTS.items():
+        traits = info["recommended_traits"]
+        assert sorted(traits.values()) == [-1, 0, 0, 1, 1, 2], f"{cls_name} traits array mismatch: {traits}"
+
+    # Spot-check all 6 classes corrected against official Core & Hope & Fear Character Guides
+    assert DAGGERHEART_CLASS_DEFAULTS["Warlock"]["recommended_traits"] == {
+        "agility": 1, "strength": -1, "finesse": 0, "instinct": 1, "presence": 2, "knowledge": 0
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Assassin"]["recommended_traits"] == {
+        "agility": 2, "strength": -1, "finesse": 1, "instinct": 0, "presence": 0, "knowledge": 1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Assassin"]["spellcast_by_subclass"]["Executioners Guild"] == "Agility"
+    assert DAGGERHEART_CLASS_DEFAULTS["Brawler"]["recommended_traits"] == {
+        "agility": 1, "strength": 1, "finesse": 0, "instinct": 2, "presence": 0, "knowledge": -1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Witch"]["recommended_traits"] == {
+        "agility": 0, "strength": -1, "finesse": 0, "instinct": 2, "presence": 1, "knowledge": 1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Seraph"]["recommended_traits"] == {
+        "agility": 0, "strength": 2, "finesse": 0, "instinct": 1, "presence": 1, "knowledge": -1
+    }
+    assert DAGGERHEART_CLASS_DEFAULTS["Warrior"]["recommended_traits"] == {
+        "agility": 2, "strength": 1, "finesse": 0, "instinct": 1, "presence": -1, "knowledge": 0
+    }
+
+    # Level 5 Warlock gets d8 Patron Die & 3 starting Favor
+    w5 = await create_character(
+        db_session, "Morgath", SheetStyle.DAGGERHEART, owner, hero_class="Warlock", subclass="Pact of the Wrathful", level=5
+    )
+    assert w5.character_data["class_resource_current"] == 3
+    assert w5.character_data["class_resource_die"] == "d8"
+
+    # Brawler: Martial Artist gets Focus (max 6) + Combo Die d4; Juggernaut gets Combo Die d4 without Focus
+    ma = await create_character(
+        db_session, "Taro", SheetStyle.DAGGERHEART, owner, hero_class="Brawler", subclass="Martial Artist", level=1
+    )
+    assert ma.character_data["class_resource_name"] == "Focus"
+    assert ma.character_data["class_resource_max"] == 6
+    assert ma.character_data["class_resource_die"] == "d4"
+
+    jug = await create_character(
+        db_session, "Brick", SheetStyle.DAGGERHEART, owner, hero_class="Brawler", subclass="Juggernaut", level=1
+    )
+    assert jug.character_data["class_resource_name"] == ""
+    assert jug.character_data["class_resource_die"] == "d4"
+
+    # Martial Stances catalog has 4 stances per Tier (Tier 1..4) and no stray 'TIER N' parse artifacts
+    raw = json.loads((DAGGERHEART_DATA_DIR / "cards_forms_stances.json").read_text(encoding="utf-8"))
+    stances = [it for it in raw["items"] if it.get("card_type") == "martial_stance"]
+    assert len(stances) == 16
+    by_tier: dict[int, list[str]] = {}
+    for st in stances:
+        assert "TIER " not in st["body_md"]
+        assert st["category"] == f"Tier {st['level']}"
+        by_tier.setdefault(int(st["level"]), []).append(st["title"])
+    assert {t: len(names) for t, names in by_tier.items()} == {1: 4, 2: 4, 3: 4, 4: 4}
+    assert "Anchored" in by_tier[2]
+    assert "Grappling" in by_tier[3]
+    assert "Crushing" in by_tier[4]
+
+
+def test_daggerheart_martial_stances_beastforms_brawler_unarmed_and_patron():
+    """Active Martial Stances, Druid Beastforms, Brawler unarmed Evasion, and Warlock Patron fields compute cleanly."""
+    # 1. Brawler unarmed I Am the Weapon (+1 Evasion when no Active Weapons equipped)
+    brawler = DaggerheartCharacter(
+        name="Taro",
+        hero_class="Brawler",
+        subclass="Martial Artist",
+        level=2,
+        proficiency=2,
+        evasion_base=10,
+        active_armor=DaggerheartArmor(
+            name="Leather Armor", tier=1, base_major=6, base_severe=13, base_armor_score=3
+        ),
+        known_stances=["Reliable", "Aggressive", "Anchored"],
+    )
+    vd_unarmed = get_builder(brawler).build()
+    assert vd_unarmed["vitals"]["evasion"] == 11  # 10 + 1 unarmed
+    assert "I Am the Weapon" in vd_unarmed["vitals"]["evasion_tooltip"]
+
+    # Equipping a weapon drops unarmed bonus; Aggressive gives -1 Evasion; Anchored gives +2 Thresholds; Reliable gives +1 atk
+    with_wpn = brawler.model_copy(
+        update={
+            "primary_weapon": DaggerheartWeapon(
+                name="Quarterstaff", category="Primary", tier=1, trait="Instinct", range="Melee", damage="d8 phy"
+            ),
+            "instinct": 2,
+            "active_stance": "Reliable",
+        }
+    )
+    vd_rel = get_builder(with_wpn).build()
+    assert vd_rel["vitals"]["evasion"] == 10
+    assert vd_rel["combat"]["primary_weapon"]["attack_bonus"] == 1
+    assert vd_rel["combat"]["primary_weapon"]["attack_mod_display"] == "+3"
+    assert "Stance: Reliable (+1)" in vd_rel["combat"]["primary_weapon"]["attack_tooltip"]
+
+    vd_agg = get_builder(brawler.model_copy(update={"active_stance": "Aggressive"})).build()
+    assert vd_agg["vitals"]["evasion"] == 10  # 10 + 1 unarmed - 1 Aggressive
+    assert "Stance: Aggressive" in vd_agg["vitals"]["evasion_tooltip"]
+
+    vd_anc = get_builder(brawler.model_copy(update={"active_stance": "Anchored"})).build()
+    assert vd_anc["vitals"]["major_threshold"] == 6 + 2 + 2  # base 6 + lvl 2 + Anchored 2
+    assert vd_anc["vitals"]["severe_threshold"] == 13 + 2 + 2
+    assert "Stance: Anchored (+2)" in vd_anc["vitals"]["major_threshold_tooltip"]
+
+    # 2. Druid Beastform auto-applies Trait + Evasion + Proficiency-scaled attack (and Thick Hide for Powerful Beast)
+    druid = DaggerheartCharacter(
+        name="Sylva",
+        hero_class="Druid",
+        subclass="Warden of the Elements",
+        level=3,
+        proficiency=2,
+        evasion_base=10,
+        strength=0,
+        active_armor=DaggerheartArmor(
+            name="Leather Armor", tier=1, base_major=6, base_severe=13, base_armor_score=3
+        ),
+        active_beastform="Pack Predator",
+    )
+    vd_pp = get_builder(druid).build()
+    assert vd_pp["vitals"]["evasion"] == 11  # 10 + 1
+    assert vd_pp["traits_map"]["strength"] == 2  # 0 + 2
+    assert vd_pp["active_beastform_info"]["damage_scaled"] == "2d8+2 phy"
+    assert "Beastform: Pack Predator (+1)" in vd_pp["vitals"]["evasion_tooltip"]
+
+    vd_pb = get_builder(druid.model_copy(update={"active_beastform": "Powerful Beast"})).build()
+    assert vd_pb["traits_map"]["strength"] == 3
+    assert vd_pb["vitals"]["major_threshold"] == 6 + 3 + 2  # Thick Hide +2
+    assert "Thick Hide +2" in vd_pb["vitals"]["major_threshold_tooltip"]
+
+    # 3. Warlock Patron Name & Sphere of Influence
+    w = DaggerheartCharacter(
+        name="Vespera",
+        hero_class="Warlock",
+        patron_name="Ashen Sovereign",
+        patron_sphere="Darkness & Secrets",
+    )
+    assert w.patron_name == "Ashen Sovereign"
+    assert w.patron_sphere == "Darkness & Secrets"
+
+
+async def test_daggerheart_narrative_templates_card_token_clear_and_draw_steel_card_roundtrip(db_session, test_user):
+    """Verify seeded Background/Connections/Biography templates, clearing card token trackers, and Draw Steel + Daggerheart card export/import roundtrip."""
+    from app.schemas.daggerheart import (
+        DAGGERHEART_BACKGROUND_TEMPLATE,
+        DAGGERHEART_BIOGRAPHY_TEMPLATE,
+        DAGGERHEART_CONNECTIONS_TEMPLATE,
+    )
+    from app.ui.middleware import _is_public
+
+    owner = UserContext.from_user(test_user)
+
+    # 1. Unauthenticated /favicon.ico and /_static/donjon-tower.svg must both be public (fixes /login favicon redirect!)
+    assert _is_public("/favicon.ico") is True
+    assert _is_public("/_static/donjon-tower.svg") is True
+    assert _is_public("/login") is True
+
+    # 2. Newly seeded Daggerheart character gets Markdown starter templates for Background, Connections & Biography
+    dh = await create_character(
+        db_session,
+        "Akvan Test",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Warlock",
+        subclass="Pact of the Endless",
+        level=1,
+    )
+    assert dh.character_data["background_md"] == DAGGERHEART_BACKGROUND_TEMPLATE
+    assert dh.character_data["connections_md"] == DAGGERHEART_CONNECTIONS_TEMPLATE
+    assert dh.character_data["biography_md"] == DAGGERHEART_BIOGRAPHY_TEMPLATE
+
+    # 3. Card token tracker can be added and cleanly removed back to None/None
+    card = await create_character_card(
+        db_session,
+        dh.id,
+        CharacterCardCreate(
+            card_type="domain",
+            subtype="Spell",
+            category="Dread",
+            title="Umbral Veil",
+            level=1,
+            cost="Recall 1",
+            zone="loadout",
+            body_md="Place tokens on this card.",
+            uses_current=None,
+            uses_max=None,
+        ),
+        owner,
+    )
+    with_tok = await update_character_card(db_session, card.id, CharacterCardUpdate(uses_current=2), owner)
+    assert with_tok.uses_current == 2
+    cleared = await update_character_card(
+        db_session, card.id, CharacterCardUpdate(uses_current=None, uses_max=None), owner
+    )
+    assert cleared.uses_current is None
+    assert cleared.uses_max is None
+
+    # 4. Draw Steel export -> import roundtrip preserves all cards too
+    ds = await create_character(db_session, "Kael DrawSteel", SheetStyle.DRAW_STEEL, owner)
+    await create_character_card(
+        db_session,
+        ds.id,
+        CharacterCardCreate(
+            card_type="ability",
+            subtype="Main Action",
+            category="Fury",
+            title="Brutal Slam",
+            level=1,
+            cost="Signature",
+            zone="pinned",
+            body_md="Strike hard and push 2.",
+        ),
+        owner,
+    )
+    ds_env = await export_character(db_session, ds.id, owner)
+    assert any(c["title"] == "Brutal Slam" for c in ds_env["cards"])
+    ds_re = await import_character(
+        db_session,
+        "Kael Imported",
+        SheetStyle.DRAW_STEEL,
+        ds_env["character_data"],
+        owner,
+        version=ds_env["version"],
+        allies=ds_env.get("allies"),
+        notes=ds_env.get("notes"),
+        cards=ds_env.get("cards"),
+    )
+    ds_cards = await list_character_cards(db_session, ds_re.id, owner)
+    assert any(c.title == "Brutal Slam" and c.zone == "pinned" for c in ds_cards)

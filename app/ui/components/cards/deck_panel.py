@@ -176,6 +176,21 @@ def _render_cards_tab(
             return
         await _reload_cards()
 
+    async def _clear_tokens(card) -> None:
+        """Remove the token/uses tracker footer from a card (clears uses_current & uses_max)."""
+        try:
+            async with service_session() as session:
+                await update_character_card(
+                    session,
+                    card.id,
+                    CharacterCardUpdate(uses_current=None, uses_max=None),
+                    user,
+                )
+        except CardServiceError as exc:
+            notify_error(exc.message)
+            return
+        await _reload_cards()
+
     async def _adjust_uses(card, delta: int) -> None:
         cur = int(card.uses_current or 0)
         mx = card.uses_max
@@ -394,7 +409,9 @@ def _render_cards_tab(
                                 icon="toll",
                                 on_click=lambda c=card: _quick_add_token(c),
                                 color=None,
-                            ).props("flat round dense size=xs").classes("text-slate-500 hover:text-amber-300").tooltip(
+                            ).props(
+                                f'flat round dense size=xs aria-label="Place token on {card.title}"'
+                            ).classes("text-slate-500 hover:text-amber-300").tooltip(
                                 "Place a Token on this card"
                             )
 
@@ -444,6 +461,15 @@ def _render_cards_tab(
                             on_click=lambda c=card: _adjust_uses(c, 1),
                             color=None,
                         ).props("flat round dense size=xs").classes("text-slate-300")
+                        ui.button(
+                            icon="close",
+                            on_click=lambda c=card: _clear_tokens(c),
+                            color=None,
+                        ).props(
+                            f'flat round dense size=xs aria-label="Remove token tracker from {card.title}"'
+                        ).classes("text-slate-500 hover:text-rose-400").tooltip(
+                            "Remove token tracker from this card"
+                        )
 
     @ui.refreshable
     def _deck_section():

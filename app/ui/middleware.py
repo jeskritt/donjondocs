@@ -28,7 +28,7 @@ from app.services.auth_service import AuthError, get_user_from_token
 from app.services.session import service_session
 from app.user_context import UserContext
 
-PUBLIC_PATHS = {"/login", "/register"}
+PUBLIC_PATHS = {"/login", "/register", "/favicon.ico"}
 PUBLIC_PREFIXES = ("/_nicegui", "/api/", "/_static")
 
 

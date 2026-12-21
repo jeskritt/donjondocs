@@ -551,23 +551,23 @@
       "meta": {
         "tier": 1
       },
-      "body_md": "Gain a +1 bonus to your attack rolls. TIER 2",
+      "body_md": "Gain a +1 bonus to your attack rolls.",
       "reference": "Daggerheart: Hope & Fear"
     },
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 2",
       "title": "Aggressive",
-      "level": 1,
+      "level": 2,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 2"
       ],
       "meta": {
-        "tier": 1
+        "tier": 2
       },
       "body_md": "Gain a −1 penalty to your Evasion. On a successful attack, roll an additional damage die and discard the lowest result.",
       "reference": "Daggerheart: Hope & Fear"
@@ -575,17 +575,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 2",
       "title": "Anchored",
-      "level": 1,
+      "level": 2,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 2"
       ],
       "meta": {
-        "tier": 1
+        "tier": 2
       },
       "body_md": "Gain a +2 bonus to your damage thresholds. While in this stance, you can’t be moved against your will.",
       "reference": "Daggerheart: Hope & Fear"
@@ -593,17 +593,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 2",
       "title": "Defensive",
-      "level": 1,
+      "level": 2,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 2"
       ],
       "meta": {
-        "tier": 1
+        "tier": 2
       },
       "body_md": "Attack rolls targeting you from within Melee range have disadvantage unless the attacker marks a Stress to negate the disadvantage.",
       "reference": "Daggerheart: Hope & Fear"
@@ -611,35 +611,35 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 2",
       "title": "Otherworldly",
-      "level": 1,
+      "level": 2,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 2"
       ],
       "meta": {
-        "tier": 1
+        "tier": 2
       },
-      "body_md": "On a successful attack, you can deal physical or magic damage. TIER 3",
+      "body_md": "On a successful attack, you can deal physical or magic damage.",
       "reference": "Daggerheart: Hope & Fear"
     },
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 3",
       "title": "Grappling",
-      "level": 1,
+      "level": 3,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 3"
       ],
       "meta": {
-        "tier": 1
+        "tier": 3
       },
       "body_md": "On a successful attack within Melee range, you can spend a Focus or mark a Stress to temporarily Restrain the target or throw the target up to Close range.",
       "reference": "Daggerheart: Hope & Fear"
@@ -647,17 +647,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 3",
       "title": "Scary",
-      "level": 1,
+      "level": 3,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 3"
       ],
       "meta": {
-        "tier": 1
+        "tier": 3
       },
       "body_md": "On a successful attack, the target must mark a Stress.",
       "reference": "Daggerheart: Hope & Fear"
@@ -665,17 +665,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 3",
       "title": "Stable",
-      "level": 1,
+      "level": 3,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 3"
       ],
       "meta": {
-        "tier": 1
+        "tier": 3
       },
       "body_md": "You can spend a Focus instead of an Armor Slot to reduce damage.",
       "reference": "Daggerheart: Hope & Fear"
@@ -683,35 +683,35 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 3",
       "title": "Vigilant",
-      "level": 1,
+      "level": 3,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 3"
       ],
       "meta": {
-        "tier": 1
+        "tier": 3
       },
-      "body_md": "When you are targeted by an attack, you can mark a Stress to gain a d6 bonus to your Evasion against the attack. TIER 4",
+      "body_md": "When you are targeted by an attack, you can mark a Stress to gain a d6 bonus to your Evasion against the attack.",
       "reference": "Daggerheart: Hope & Fear"
     },
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 4",
       "title": "Crushing",
-      "level": 1,
+      "level": 4,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 4"
       ],
       "meta": {
-        "tier": 1
+        "tier": 4
       },
       "body_md": "When you deal Severe damage, you can spend a Hope to force the target to mark an additional Hit Point.",
       "reference": "Daggerheart: Hope & Fear"
@@ -719,17 +719,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 4",
       "title": "Exacting",
-      "level": 1,
+      "level": 4,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 4"
       ],
       "meta": {
-        "tier": 1
+        "tier": 4
       },
       "body_md": "When you roll a 1 on a damage die, you can treat it as the highest value on the die instead.",
       "reference": "Daggerheart: Hope & Fear"
@@ -737,17 +737,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 4",
       "title": "Honed",
-      "level": 1,
+      "level": 4,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 4"
       ],
       "meta": {
-        "tier": 1
+        "tier": 4
       },
       "body_md": "Spend a Focus before you make an attack roll to gain a +1 bonus to your Proficiency for that attack.",
       "reference": "Daggerheart: Hope & Fear"
@@ -755,17 +755,17 @@
     {
       "card_type": "martial_stance",
       "subtype": "Martial Stance",
-      "category": "Tier 1",
+      "category": "Tier 4",
       "title": "Isolating",
-      "level": 1,
+      "level": 4,
       "cost": "1 Focus",
       "tags": [
         "Brawler",
         "Martial Stance",
-        "Tier 1"
+        "Tier 4"
       ],
       "meta": {
-        "tier": 1
+        "tier": 4
       },
       "body_md": "Gain advantage on attack rolls when there are no other creatures within Very Close range of you or your target.",
       "reference": "Daggerheart: Hope & Fear"

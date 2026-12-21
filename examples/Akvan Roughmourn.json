@@ -1,0 +1,283 @@
+{
+  "version": 8,
+  "exported_at": "2026-12-21T12:58:25.142464+00:00",
+  "name": "Akvan Roughmourn",
+  "style": "Daggerheart",
+  "character_data": {
+    "name": "Akvan Roughmourn",
+    "style": "Daggerheart",
+    "owner_id": "51a6f8c3-855f-41ad-8ec5-7b71cf8d4698",
+    "pronouns": "He/Him",
+    "ancestry": "Infernis",
+    "mixed_ancestry": "",
+    "community": "Frostborne",
+    "transformation": "",
+    "hero_class": "Warlock",
+    "subclass": "Pact of the Endless",
+    "domains": [
+      "Dread",
+      "Grace"
+    ],
+    "spellcast_trait": "Presence",
+    "level": 1,
+    "multiclass_class": "",
+    "multiclass_subclass": "",
+    "multiclass_domain": "",
+    "agility": 1,
+    "strength": -1,
+    "finesse": 0,
+    "instinct": 1,
+    "presence": 2,
+    "knowledge": 0,
+    "marked_traits": [],
+    "evasion_base": 11,
+    "evasion_bonus": 0,
+    "hp_marked": 0,
+    "hp_max": 5,
+    "stress_marked": 0,
+    "stress_max": 6,
+    "armor_slots_marked": 0,
+    "armor_score_bonus": 0,
+    "major_threshold_bonus": 0,
+    "severe_threshold_bonus": 0,
+    "hope_current": 2,
+    "scars": 0,
+    "proficiency": 1,
+    "hope_feature_name": "Patron's Boon",
+    "hope_feature_md": "When you fail a roll, you can spend 3 Hope to reroll with advantage.",
+    "class_feature_md": "**Patron's Pact:** You have committed yourself to a supernatural Patron in exchange for **Favor** and **Patron Dice**. Spend Favor to activate your Patron's subclass features, and perform boons aligned with your Patron's Spheres of Influence to replenish Favor.",
+    "class_resource_name": "Favor",
+    "class_resource_current": 3,
+    "class_resource_max": 6,
+    "class_resource_die_label": "Patron Die",
+    "class_resource_die": "d6",
+    "active_beastform": "",
+    "active_stance": "",
+    "primary_weapon": {
+      "id": "16a111d6-b4bb-48bf-b79b-f45d0a8c987c",
+      "name": "Shadowblade",
+      "category": "Primary",
+      "tier": 1,
+      "trait": "Presence",
+      "range": "Melee",
+      "damage": "d8 phy/mag",
+      "burden": "One-Handed",
+      "feature": "Otherworldly: On a successful attack, you can deal physical or magic damage.",
+      "is_custom": false
+    },
+    "secondary_weapon": {
+      "id": "68516d6a-6af9-45c9-b3e7-a1c9bbc7351c",
+      "name": "Fighting Cloak",
+      "category": "Secondary",
+      "tier": 1,
+      "trait": "Presence",
+      "range": "Melee",
+      "damage": "d4 phy",
+      "burden": "One-Handed",
+      "feature": "Padded: +2 to damage thresholds",
+      "is_custom": false
+    },
+    "inventory_weapons": [
+      {
+        "id": "227eb081-beed-49d0-9604-24dba163750d",
+        "name": "Scepter",
+        "category": "Primary",
+        "tier": 1,
+        "trait": "Presence",
+        "range": "Far",
+        "damage": "d6 mag",
+        "burden": "Two-Handed",
+        "feature": "Versatile: This weapon can also be used with these statistics\u2014Presence, Melee, d8.",
+        "is_custom": false
+      }
+    ],
+    "active_armor": {
+      "name": "Leather Armor",
+      "tier": 1,
+      "base_major": 6,
+      "base_severe": 13,
+      "base_armor_score": 3,
+      "feature": "",
+      "is_custom": false
+    },
+    "gold": {
+      "coins": 0,
+      "handfuls": 1,
+      "bags": 0,
+      "chests": 0,
+      "use_coins": true
+    },
+    "inventory": [
+      {
+        "id": "starter-supplies",
+        "name": "Torch, 50 ft Rope & Basic Supplies",
+        "kind": "Item",
+        "quantity": 1,
+        "description": "Standard starting adventuring gear.",
+        "is_custom": false
+      },
+      {
+        "id": "d5419cea-c5f2-4b0d-8fee-9d136574bd7a",
+        "name": "Ring that won't come off",
+        "kind": "Item",
+        "quantity": 1,
+        "description": "",
+        "is_custom": true
+      },
+      {
+        "id": "8c664fae-cdf7-4109-839f-25c8441923a9",
+        "name": "Minor Health Potion",
+        "kind": "Consumable",
+        "quantity": 1,
+        "description": "Clear 1d4 HP.",
+        "is_custom": false
+      }
+    ],
+    "experiences": [
+      {
+        "id": "exp-1",
+        "name": "Magical Studies",
+        "modifier": 2
+      },
+      {
+        "id": "exp-2",
+        "name": "Creature Lore",
+        "modifier": 2
+      }
+    ],
+    "conditions": [],
+    "companion": {
+      "enabled": false,
+      "name": "",
+      "species": "",
+      "evasion": 10,
+      "stress_marked": 0,
+      "stress_max": 3,
+      "attack_name": "",
+      "attack_range": "Melee",
+      "damage_die": "d6",
+      "experiences": []
+    },
+    "short_rests_since_long": 0,
+    "background_md": "",
+    "connections_md": "",
+    "biography_md": "**Patron:** Secrets\n\n---\n\n**Hair:** Dark with a purple sheen  \n**Eyes:** Black sclera, red iris  \n**Skin:** The color of ashes  \n**Horns:** Long draconic horns, with an upward tilt and an slight bend in the middle. Silver band adonrments  \n\nWhile tall, his thin build keeps him from being physcally imposing. However, his eerie stare, can shake you to your bones."
+  },
+  "allies": [],
+  "notes": [],
+  "cards": [
+    {
+      "card_type": "subclass",
+      "subtype": "Foundation",
+      "category": "Warlock",
+      "title": "Pact of the Endless",
+      "level": 1,
+      "cost": "Spellcast: Presence",
+      "tags": [
+        "Warlock",
+        "Subclass",
+        "Presence"
+      ],
+      "meta": {
+        "hero_class": "Warlock",
+        "spellcast_trait": "Presence"
+      },
+      "body_md": "*Play the Pact of the Endless if you want to stand strong against enemies and avoid death.*\n\n### Foundation Features\n\n**Patron\u2019s Mantle:** Spend a Favor to cloak yourself in a terrifying aspect of your Patron that lasts until you take Severe damage or the scene ends. While this effect is active, you gain a bonus to your damage thresholds equal to your tier and have advantage on action rolls to intimidate a target.\n\n**Deathless Embrace:** Once per rest, spend any number of Favor to roll an equal number of Patron Dice. For each result of 4 or higher, clear a Hit Point.\n\n### Specialization Features\n\n**Harrowing Invocation:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to give them disadvantage on the roll. If the adversary fails the roll, they must also mark a Stress.\n\n**Damage Sink:** Once per rest, you can spend a Favor to halve incoming damage.\n\n### Mastery Features\n\n**Dark Aegis:** Once per long rest when you would take damage, you can spend a Favor instead of marking Hit Points.\n\n**Draining Bane:** When an adversary targets you or an ally within Very Close range with an attack, you can spend a Favor to Drain them. When you do, they must mark a Stress, and you can clear a Stress. While Drained, the target uses a d12 instead of a d20 for attack rolls (including for advantage or disadvantage) until they fail a roll.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 0
+    },
+    {
+      "card_type": "ancestry",
+      "subtype": "Ancestry",
+      "category": "Core",
+      "title": "Infernis",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Ancestry",
+        "Core"
+      ],
+      "meta": {
+        "expansion": "Core"
+      },
+      "body_md": "*Infernis are humanoids who possess sharp canine teeth, pointed ears, and horns. They are the descendants of demons from the Circles Below. On average, infernis range in height from 5 feet to 7 feet and are known to have long fingers and pointed nails. Some have long, thin, and smooth tails that end in points, forks, or arrowheads. It\u2019s common for infernis to have two or four horns\u2014though some have crowns of many horns, or only one. These horns can also grow asymmetrically, forming unique, often curving, shapes that infernis enhance with carving and ornamentation. Their skin, hair, and horns come in an assortment of colors that can include soft pastels, stark tones, or vibrant hues, such as rosy scarlet, deep purple, and pitch black. Infernis possess a \u201cdread visage\u201d that manifests both involuntarily, such as when they experience fear or other strong emotions, or purposefully, such as when they wish to intimidate an adversary. This visage can briefly modify their appearance in a variety of ways, including lengthening their teeth and nails, changing the colors of their eyes, twisting their horns, or enhancing their height. On average, infernis live up to 350 years, with some attributing this lifespan to their demonic lineage.*\n\n### Ancestry Features\n\n**Fearless:** When you roll with Fear, you can mark 2 Stress to change it into a roll with Hope instead.\n\n**Dread Visage:** You have advantage on rolls to intimidate hostile creatures.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 1
+    },
+    {
+      "card_type": "community",
+      "subtype": "Community",
+      "category": "Hope & Fear",
+      "title": "Frostborne",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Community",
+        "Hope & Fear"
+      ],
+      "meta": {
+        "expansion": "Hope & Fear"
+      },
+      "body_md": "*Being part of a frostborne community means you come from a place of snow and ice. Forged in bitter and unrelenting cold, frostborne communities are accustomed to surviving in the harshest conditions. The glaciers and tundras they call home usually lack wood, so these collectives use more readily available materials such as ice, stone, bone, and animal pelts to make shelter and conserve heat. They are adept at ensuring their supplies go a long way and that all their people have access to the essentials needed to survive. As part of their systems of survival, many frostborne closely track weather patterns, the rising and setting of the sun, and the needs of local flora and fauna. Because of the howling wind and biting snow, some frostborne communities develop nonverbal means of communication so they can cover their faces for safety during dangerous weather. Frostborne are often cunning, gregarious, intrepid, purposeful, quiet, and warm.*\n\n### Community Feature\n\n**Hardy:** When you take a rest, you clear a Hit Point.",
+      "zone": "active",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 2
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Spell",
+      "category": "Dread",
+      "title": "Umbral Veil",
+      "level": 1,
+      "cost": "Recall 1",
+      "tags": [
+        "Dread",
+        "Spell",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Dread",
+        "recall_cost": 1,
+        "card_kind": "Spell"
+      },
+      "body_md": "Once per rest, you can mark a Stress to encase yourself in shadowy energy. When you do, place a number of tokens on this card equal to the number of Fear in the GM\u2019s pool. After an attack roll is made against you, you can spend any number of tokens to give the result a \u22121 penalty per token spent. At the end of the scene, clear all unspent tokens.",
+      "zone": "loadout",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 3
+    },
+    {
+      "card_type": "domain",
+      "subtype": "Ability",
+      "category": "Grace",
+      "title": "Inspirational Words",
+      "level": 1,
+      "cost": "Recall 1",
+      "tags": [
+        "Grace",
+        "Ability",
+        "Level 1"
+      ],
+      "meta": {
+        "domain": "Grace",
+        "recall_cost": 1,
+        "card_kind": "Ability"
+      },
+      "body_md": "Your speech is imbued with power. After a long rest, place a number of tokens on this card equal to your Presence. When you speak with an ally, you can spend a token from this card to give them one benefit from the following options:\n\n- Your ally clears a Stress.\n\n- Your ally clears a Hit Point.\n\n- Your ally gains a Hope. When you take a long rest, clear all unspent tokens.",
+      "zone": "loadout",
+      "uses_current": 2,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 4
+    }
+  ]
+}

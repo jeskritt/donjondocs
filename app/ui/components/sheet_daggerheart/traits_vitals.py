@@ -385,23 +385,30 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                     tooltip_text=v.get("armor_score_tooltip") or "",
                 )
 
-                # Hope & Scars 6-Slot Bar
+                # Hope & Scars 6-Slot Bar (+ optional 7th slot from Companion's Light in the Dark)
+                hope_total_slots = int(v.get("hope_total_slots") or 6)
+                light_in_dark = bool(v.get("hope_light_in_the_dark"))
                 with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap pt-1 border-t border-slate-800"):
                     with ui.row().classes("items-center gap-2 min-w-[140px]"):
                         ui.label("Hope").classes("text-xs font-bold text-amber-300")
                         ui.label(f"{v['hope_current']} / {v['hope_max']}").classes("text-xs font-semibold text-amber-200")
+                        if light_in_dark:
+                            ui.badge("+1 Companion", color="emerald-9").classes("text-[10px]").tooltip(
+                                "Light in the Dark (Ranger Companion Training): +1 Hope slot"
+                            )
                         if v["scars"] > 0:
                             ui.badge(f"{v['scars']} Scar" + ("s" if v["scars"] != 1 else ""), color="red-10").classes("text-[10px]")
                     with ui.row().classes("items-center gap-1.5"):
-                        for i in range(6):
+                        for i in range(hope_total_slots):
                             is_scarred = i >= v["hope_max"]
                             is_filled = not is_scarred and i < v["hope_current"]
+                            is_bonus_slot = light_in_dark and i == hope_total_slots - 1
                             if is_scarred:
                                 ui.button(icon="close", color=None).props("flat dense disable").classes(
                                     "w-7 h-7 min-w-0 p-0 rounded bg-red-950/60 border border-red-800 text-red-400"
                                 ).tooltip("Scarred Hope slot (permanently crossed out)")
                             else:
-                                ui.button(
+                                h_btn = ui.button(
                                     icon="auto_awesome" if is_filled else "",
                                     on_click=lambda idx=i, cur=v["hope_current"], mx=v["hope_max"]: _set_slot_track(
                                         "hope_current", idx, cur, mx
@@ -410,11 +417,21 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                                 ).props("unelevated dense size=xs").classes(
                                     "w-7 h-7 min-w-0 p-0 rounded border transition-colors "
                                     + (
-                                        "bg-amber-500 border-amber-300 text-slate-950"
-                                        if is_filled
-                                        else "bg-slate-900 border-amber-700/60 text-slate-600 hover:border-amber-400"
+                                        "bg-amber-500 border-emerald-300 text-slate-950"
+                                        if (is_filled and is_bonus_slot)
+                                        else (
+                                            "bg-amber-500 border-amber-300 text-slate-950"
+                                            if is_filled
+                                            else (
+                                                "bg-slate-900 border-emerald-600/80 text-slate-600 hover:border-emerald-400"
+                                                if is_bonus_slot
+                                                else "bg-slate-900 border-amber-700/60 text-slate-600 hover:border-amber-400"
+                                            )
+                                        )
                                     )
                                 )
+                                if is_bonus_slot:
+                                    h_btn.tooltip("Light in the Dark (+1 Hope slot from Ranger Companion)")
 
                 # Conditions Row
                 active_conds = list(cs.conditions or [])

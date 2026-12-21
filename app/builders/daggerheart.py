@@ -9,6 +9,9 @@ Interactions:
 
 from __future__ import annotations
 
+from functools import lru_cache
+import json
+from pathlib import Path
 import re
 
 from app.schemas.daggerheart import (
@@ -17,6 +20,66 @@ from app.schemas.daggerheart import (
     DaggerheartCharacter,
     DaggerheartWeapon,
 )
+
+
+_DATA_FORMS_STANCES_PATH = Path(__file__).resolve().parents[2] / "data" / "daggerheart" / "cards_forms_stances.json"
+_BF_TRAIT_STAT_RE = re.compile(r"\b(Agility|Strength|Finesse|Instinct|Presence|Knowledge)\s*([+-]\d+)", re.I)
+_BF_EVASION_STAT_RE = re.compile(r"\bEvasion\s*([+-]\d+)", re.I)
+_BF_DAMAGE_EXPR_RE = re.compile(r"(d\d+(?:\s*[+-]\s*\d+)?(?:\s+(?:phy|mag|phy/mag))?)", re.I)
+
+
+@lru_cache(maxsize=1)
+def _load_forms_and_stances_catalog() -> tuple[tuple[dict[str, object], ...], tuple[dict[str, object], ...]]:
+    """Load and parse official Daggerheart Martial Stances (16) and Beastforms (24) from JSON."""
+    if not _DATA_FORMS_STANCES_PATH.is_file():
+        return (), ()
+    raw = json.loads(_DATA_FORMS_STANCES_PATH.read_text(encoding="utf-8"))
+    stances: list[dict[str, object]] = []
+    beastforms: list[dict[str, object]] = []
+    for item in raw.get("items") or []:
+        ctype = item.get("card_type")
+        tier = int(item.get("level") or (item.get("meta") or {}).get("tier") or 1)
+        if ctype == "martial_stance":
+            stances.append(
+                {
+                    "title": str(item.get("title") or "").strip(),
+                    "tier": tier,
+                    "cost": str(item.get("cost") or "1 Focus"),
+                    "body_md": str(item.get("body_md") or "").strip(),
+                }
+            )
+        elif ctype == "beastform":
+            meta = item.get("meta") or {}
+            stats_str = str(meta.get("stats") or "").strip()
+            atk_str = str(meta.get("attack") or "").strip()
+            tm = _BF_TRAIT_STAT_RE.search(stats_str)
+            em = _BF_EVASION_STAT_RE.search(stats_str)
+            dm = _BF_DAMAGE_EXPR_RE.search(atk_str)
+            beastforms.append(
+                {
+                    "title": str(item.get("title") or "").strip(),
+                    "tier": tier,
+                    "stats": stats_str,
+                    "attack": atk_str,
+                    "damage_raw": dm.group(1).strip() if dm else "",
+                    "trait_key": tm.group(1).lower() if tm else "",
+                    "trait_label": tm.group(1).title() if tm else "",
+                    "trait_bonus": int(tm.group(2)) if tm else 0,
+                    "evasion_bonus": int(em.group(1)) if em else 0,
+                    "body_md": str(item.get("body_md") or "").strip(),
+                }
+            )
+    return tuple(stances), tuple(beastforms)
+
+
+def get_daggerheart_martial_stances() -> tuple[dict[str, object], ...]:
+    """Return all 16 official Daggerheart Martial Stances ordered by Tier 1-4."""
+    return _load_forms_and_stances_catalog()[0]
+
+
+def get_daggerheart_beastforms() -> tuple[dict[str, object], ...]:
+    """Return all 24 official Daggerheart Beastforms ordered by Tier 1-4."""
+    return _load_forms_and_stances_catalog()[1]
 
 
 _DIE_TERM_RE = re.compile(r"(?<!\d)d(\d+)", re.I)
@@ -486,11 +549,87 @@ class DaggerheartBuilder:
             tier=tier,
         )
 
-        # Traits list (Base + Equipment passive modifiers)
+        # Traits list (Base + Equipment passive modifiers + active Beastform modifier)
         marked_set = {m.strip().lower() for m in (c.marked_traits or [])}
-        trait_deltas: dict[str, int] = eq["trait_deltas"]  # type: ignore[assignment]
-        trait_notes: dict[str, list[str]] = eq["trait_notes"]  # type: ignore[assignment]
-        traits_map: dict[str, int] = eq["effective_traits"]  # type: ignore[assignment]
+        trait_deltas: dict[str, int] = dict(eq["trait_deltas"])  # type: ignore[arg-type]
+        trait_notes: dict[str, list[str]] = {k: list(v) for k, v in eq["trait_notes"].items()}  # type: ignore[union-attr]
+        traits_map: dict[str, int] = dict(eq["effective_traits"])  # type: ignore[arg-type]
+
+        # Active Martial Stance & Druid Beastform catalog resolution
+        stances_by_key = {str(s["title"]).lower(): s for s in get_daggerheart_martial_stances()}
+        bfs_by_key = {str(b["title"]).lower(): b for b in get_daggerheart_beastforms()}
+
+        active_stance_name = (c.active_stance or "").strip()
+        active_stance_info: dict[str, object] | None = None
+        if active_stance_name:
+            st_match = stances_by_key.get(active_stance_name.lower())
+            if st_match:
+                active_stance_info = dict(st_match)
+            else:
+                active_stance_info = {"title": active_stance_name, "tier": tier, "cost": "1 Focus", "body_md": ""}
+
+        active_bf_name = (c.active_beastform or "").strip()
+        active_beastform_info: dict[str, object] | None = None
+        bf_evasion_delta = 0
+        bf_evasion_notes: list[str] = []
+        bf_thresh_delta = 0
+        bf_thresh_notes: list[str] = []
+        if active_bf_name:
+            bf_match = bfs_by_key.get(active_bf_name.lower())
+            if bf_match:
+                bf_info = dict(bf_match)
+                if bf_info.get("damage_raw"):
+                    bf_info["damage_scaled"] = scale_weapon_damage(str(bf_info["damage_raw"]), c.proficiency)
+                else:
+                    bf_info["damage_scaled"] = ""
+                active_beastform_info = bf_info
+                bf_tk = str(bf_info.get("trait_key") or "")
+                bf_tb = int(bf_info.get("trait_bonus") or 0)
+                if bf_tk and bf_tb and bf_tk in trait_deltas:
+                    trait_deltas[bf_tk] += bf_tb
+                    traits_map[bf_tk] += bf_tb
+                    trait_notes[bf_tk].append(f"Beastform: {bf_info['title']} ({_fmt_signed(bf_tb)})")
+                bf_eb = int(bf_info.get("evasion_bonus") or 0)
+                if bf_eb:
+                    bf_evasion_delta += bf_eb
+                    bf_evasion_notes.append(f"Beastform: {bf_info['title']} ({_fmt_signed(bf_eb)})")
+                if str(bf_info["title"]).lower() == "powerful beast":
+                    bf_thresh_delta += 2
+                    bf_thresh_notes.append("Beastform: Powerful Beast (Thick Hide +2)")
+            else:
+                active_beastform_info = {
+                    "title": active_bf_name,
+                    "tier": tier,
+                    "stats": "",
+                    "attack": "",
+                    "damage_scaled": "",
+                    "body_md": "",
+                }
+
+        # Active Martial Stance passive modifiers (Reliable +1 atk, Aggressive -1 Evasion, Anchored +2 Thresholds)
+        stance_evasion_delta = 0
+        stance_evasion_notes: list[str] = []
+        stance_thresh_delta = 0
+        stance_thresh_notes: list[str] = []
+        stance_atk_delta = 0
+        stance_atk_notes: list[str] = []
+        if active_stance_info:
+            st_low = str(active_stance_info["title"]).lower()
+            if st_low == "aggressive":
+                stance_evasion_delta = -1
+                stance_evasion_notes.append("Stance: Aggressive (−1)")
+            elif st_low == "anchored":
+                stance_thresh_delta = 2
+                stance_thresh_notes.append("Stance: Anchored (+2)")
+            elif st_low == "reliable":
+                stance_atk_delta = 1
+                stance_atk_notes.append("Stance: Reliable (+1)")
+
+        # Brawler "I Am the Weapon": +1 Evasion while no other Active Weapons are equipped
+        is_brawler = c.hero_class.strip().lower() == "brawler" or c.multiclass_class.strip().lower() == "brawler"
+        brawler_unarmed_evasion = 1 if (is_brawler and c.primary_weapon is None and c.secondary_weapon is None) else 0
+        brawler_evasion_notes = ["I Am the Weapon (unarmed +1)"] if brawler_unarmed_evasion else []
+
         traits_list = []
         for key, label, keywords in DAGGERHEART_TRAITS:
             base_val = base_traits[key]
@@ -513,9 +652,11 @@ class DaggerheartBuilder:
                 }
             )
 
-        # Effective Evasion (Base + Equipment + Manual Bonus)
-        evasion_equip = int(eq["evasion_delta"])  # type: ignore[arg-type]
-        evasion_notes: list[str] = list(eq["evasion_notes"])  # type: ignore[arg-type]
+        # Effective Evasion (Base + Equipment + Beastform + Stance + Brawler Unarmed + Manual Bonus)
+        evasion_equip = int(eq["evasion_delta"]) + bf_evasion_delta + stance_evasion_delta + brawler_unarmed_evasion  # type: ignore[operator]
+        evasion_notes: list[str] = (
+            list(eq["evasion_notes"]) + bf_evasion_notes + stance_evasion_notes + brawler_evasion_notes  # type: ignore[arg-type]
+        )
         evasion = max(0, int(c.evasion_base) + evasion_equip + int(c.evasion_bonus))
         ev_parts = [f"Base {int(c.evasion_base)}"] + evasion_notes
         if int(c.evasion_bonus) != 0:
@@ -541,11 +682,11 @@ class DaggerheartBuilder:
             cap_note = " (capped at 12)" if armor_score_raw > 12 else ""
             armor_score_tooltip = " • ".join(arm_parts) + f" = {armor_score}{cap_note}"
 
-        # Damage Thresholds (SRD p.29: Armored = base + level + equip + manual; Unarmored = level / 2*level + equip + manual)
-        major_equip = int(eq["major_delta"])  # type: ignore[arg-type]
-        severe_equip = int(eq["severe_delta"])  # type: ignore[arg-type]
-        major_notes: list[str] = list(eq["major_notes"])  # type: ignore[arg-type]
-        severe_notes: list[str] = list(eq["severe_notes"])  # type: ignore[arg-type]
+        # Damage Thresholds (SRD p.29: Armored = base + level + equip + stance/form + manual; Unarmored = level / 2*level + ...)
+        major_equip = int(eq["major_delta"]) + stance_thresh_delta + bf_thresh_delta  # type: ignore[operator]
+        severe_equip = int(eq["severe_delta"]) + stance_thresh_delta + bf_thresh_delta  # type: ignore[operator]
+        major_notes: list[str] = list(eq["major_notes"]) + stance_thresh_notes + bf_thresh_notes  # type: ignore[arg-type]
+        severe_notes: list[str] = list(eq["severe_notes"]) + stance_thresh_notes + bf_thresh_notes  # type: ignore[arg-type]
 
         # Reinforced armor (e.g. Irontree Breastplate): +2 thresholds while last Armor Slot is marked
         for src_name, feat_name, r_delta in eq["reinforced_specs"]:  # type: ignore[attr-defined]
@@ -595,8 +736,67 @@ class DaggerheartBuilder:
         stress_full = stress_marked >= c.stress_max
         hp_full = hp_marked >= c.hp_max
 
-        hope_max = max(0, 6 - max(0, min(6, int(c.scars))))
+        comp = c.companion
+        tr = comp.training
+        light_in_dark = bool(comp.enabled and tr.light_in_the_dark)
+        hope_total_slots = 7 if light_in_dark else 6
+        hope_max = max(0, hope_total_slots - max(0, min(6, int(c.scars))))
         hope_current = max(0, min(hope_max, int(c.hope_current)))
+
+        # Derived Beastbound Companion view (base stats + Training bonuses)
+        comp_evasion_bonus = int(tr.aware) * 2
+        comp_evasion = max(0, int(comp.evasion) + comp_evasion_bonus)
+        comp_evasion_tooltip = (
+            f"Base {int(comp.evasion)} • Aware (×{int(tr.aware)}) +{comp_evasion_bonus} = {comp_evasion}"
+            if comp_evasion_bonus
+            else "Starts at 10 (+2 per Aware training)"
+        )
+        comp_stress_bonus = int(tr.resilient)
+        comp_stress_max = max(1, int(comp.stress_max) + comp_stress_bonus)
+        comp_stress_marked = max(0, min(comp_stress_max, int(comp.stress_marked)))
+        comp_stress_remaining = max(0, comp_stress_max - comp_stress_marked)
+        comp_stress_full = comp_stress_marked >= comp_stress_max
+        comp_stress_tooltip = (
+            f"Base {int(comp.stress_max)} • Resilient +{comp_stress_bonus} = {comp_stress_max}"
+            if comp_stress_bonus
+            else "Starts at 3 (+1 per Resilient training). Marking the last Stress sends your companion out of the scene until your next Long Rest."
+        )
+        comp_die = (comp.damage_die or "d6").strip()
+        comp_dmg_scaled = scale_weapon_damage(f"{comp_die} phy", c.proficiency)
+        comp_dmg_tooltip = f"Uses Ranger Proficiency ({c.proficiency}) × {comp_die} = {comp_dmg_scaled}"
+        comp_training_total = (
+            int(tr.intelligent)
+            + int(bool(tr.light_in_the_dark))
+            + int(bool(tr.creature_comfort))
+            + int(bool(tr.armored))
+            + int(tr.vicious)
+            + int(tr.resilient)
+            + int(bool(tr.bonded))
+            + int(tr.aware)
+        )
+        companion_view = {
+            "enabled": bool(comp.enabled),
+            "name": comp.name,
+            "species": comp.species,
+            "evasion_base": int(comp.evasion),
+            "evasion_bonus": comp_evasion_bonus,
+            "evasion": comp_evasion,
+            "evasion_tooltip": comp_evasion_tooltip,
+            "stress_base_max": int(comp.stress_max),
+            "stress_bonus": comp_stress_bonus,
+            "stress_max": comp_stress_max,
+            "stress_marked": comp_stress_marked,
+            "stress_remaining": comp_stress_remaining,
+            "stress_full": comp_stress_full,
+            "stress_tooltip": comp_stress_tooltip,
+            "attack_name": comp.attack_name or "Strike",
+            "attack_range": comp.attack_range or "Melee",
+            "damage_die": comp_die,
+            "damage_scaled": comp_dmg_scaled,
+            "damage_tooltip": comp_dmg_tooltip,
+            "training_total": comp_training_total,
+            "light_in_the_dark": light_in_dark,
+        }
 
         # Active Domains (including optional Multiclass domain)
         active_domains: list[dict[str, str]] = []
@@ -621,8 +821,8 @@ class DaggerheartBuilder:
                 return None
             trait_key = (w.trait or "").strip().lower()
             t_mod = traits_map.get(trait_key, 0)
-            atk_bonus = w_atk_deltas.get(slot, 0) if slot in ("primary", "secondary") else 0
-            atk_notes = w_atk_notes.get(slot, []) if slot in ("primary", "secondary") else []
+            atk_bonus = (w_atk_deltas.get(slot, 0) if slot in ("primary", "secondary") else 0) + stance_atk_delta
+            atk_notes = (list(w_atk_notes.get(slot, [])) if slot in ("primary", "secondary") else []) + list(stance_atk_notes)
             atk_total = t_mod + atk_bonus
             atk_tooltip = ""
             if atk_notes or (trait_key in trait_notes and trait_notes[trait_key]):
@@ -724,6 +924,8 @@ class DaggerheartBuilder:
                 "stress_full": stress_full,
                 "hope_current": hope_current,
                 "hope_max": hope_max,
+                "hope_total_slots": hope_total_slots,
+                "hope_light_in_the_dark": light_in_dark,
                 "scars": c.scars,
                 "proficiency": c.proficiency,
                 "domains": active_domains,
@@ -755,6 +957,8 @@ class DaggerheartBuilder:
                 "stress_full": stress_full,
                 "hope_current": hope_current,
                 "hope_max": hope_max,
+                "hope_total_slots": hope_total_slots,
+                "hope_light_in_the_dark": light_in_dark,
                 "scars": c.scars,
                 "major_threshold": major_threshold,
                 "severe_threshold": severe_threshold,
@@ -786,6 +990,9 @@ class DaggerheartBuilder:
                 "total_handfuls_equiv": round(total_handfuls_equiv, 1),
                 "over_chest_limit": g.chests > 1,
             },
+            "companion": companion_view,
+            "active_stance_info": active_stance_info,
+            "active_beastform_info": active_beastform_info,
             "domains": active_domains,
             "rules_reference": DAGGERHEART_RULES_REFERENCE,
         }

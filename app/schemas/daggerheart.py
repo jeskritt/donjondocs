@@ -116,6 +116,111 @@ DAGGERHEART_TRANSFORMATIONS: tuple[str, ...] = (
 
 DAGGERHEART_CLASS_DIE_OPTIONS: tuple[str, ...] = ("d4", "d6", "d8", "d10", "d12", "d20")
 
+DAGGERHEART_COMPANION_DICE: tuple[str, ...] = ("d6", "d8", "d10", "d12")
+
+DAGGERHEART_BACKGROUND_TEMPLATE: str = (
+    "- **Origin & Calling:** *What set you on this path?*\n"
+    "- **Defining Moment:** *What event, oath, or scar still shapes your choices?*\n"
+    "- **Ties & Regrets:** *Who or what did you leave behind?*"
+)
+
+DAGGERHEART_CONNECTIONS_TEMPLATE: str = (
+    "- **[Party Member]:** *How did you meet, or what do you trust them with?*\n"
+    "- **[Party Member]:** *What secret, debt, or shared history binds you together?*"
+)
+
+DAGGERHEART_BIOGRAPHY_TEMPLATE: str = (
+    "**Clothes:** *Signature outfit or travel gear*  \n"
+    "**Eyes & Hair:** *Distinctive color or look*  \n"
+    "**Build & Features:** *Height, posture, scars, horns, or trinkets*  \n"
+    "**Attitude:** *First impression at the table*\n\n"
+    "---\n\n"
+    "*Short character bio, goals, and personality notes.*"
+)
+
+DAGGERHEART_COMPANION_EXAMPLE_EXPERIENCES: tuple[str, ...] = (
+    "Bold Distraction",
+    "Expert Climber",
+    "Fetch",
+    "Friendly",
+    "Guardian of the Forest",
+    "Horrifying",
+    "Intimidating",
+    "Loyal Until the End",
+    "Navigation",
+    "Nimble",
+    "Nobody Left Behind",
+    "On High Alert",
+    "Protective",
+    "Royal Companion",
+    "Scout",
+    "Service Animal",
+    "Trusted Mount",
+    "Vigilant",
+    "We Always Find Them",
+    "You Can't Hit What You Can't Find",
+)
+
+# Official Beastbound Ranger Companion Sheet training options & box counts.
+DAGGERHEART_COMPANION_TRAINING_SPECS: tuple[dict[str, object], ...] = (
+    {
+        "key": "intelligent",
+        "label": "Intelligent",
+        "max_boxes": 3,
+        "summary": "+1 to a Companion Experience",
+        "rule": "Your companion gains a permanent +1 bonus to a Companion Experience of your choice.",
+    },
+    {
+        "key": "light_in_the_dark",
+        "label": "Light in the Dark",
+        "max_boxes": 1,
+        "summary": "+1 Hope slot for you",
+        "rule": "Use this as an additional Hope slot your character can mark.",
+    },
+    {
+        "key": "creature_comfort",
+        "label": "Creature Comfort",
+        "max_boxes": 1,
+        "summary": "1/rest: +1 Hope or both clear 1 Stress",
+        "rule": "Once per rest, when you take time during a quiet moment to give your companion love and attention, you can gain a Hope or you can both clear a Stress.",
+    },
+    {
+        "key": "armored",
+        "label": "Armored",
+        "max_boxes": 1,
+        "summary": "Mark your Armor Slot instead of companion Stress",
+        "rule": "When your companion takes damage, you can mark one of your Armor Slots instead of marking one of their Stress.",
+    },
+    {
+        "key": "vicious",
+        "label": "Vicious",
+        "max_boxes": 3,
+        "summary": "Step up Damage Die or Range",
+        "rule": "Increase your companion's damage dice or range by one step (d6 to d8, Melee to Very Close, Close to Far, etc.).",
+    },
+    {
+        "key": "resilient",
+        "label": "Resilient",
+        "max_boxes": 3,
+        "summary": "+1 Companion Stress slot",
+        "rule": "Your companion gains an additional Stress slot.",
+    },
+    {
+        "key": "bonded",
+        "label": "Bonded",
+        "max_boxes": 1,
+        "summary": "At last HP, roll unmarked Stress d6s (6 clears 1 HP)",
+        "rule": "When you mark your last Hit Point, your companion rushes to your side to comfort you. Roll a number of d6s equal to the unmarked Stress slots they have and mark them. If any roll a 6, your companion helps you up. Clear your last Hit Point and return to the scene.",
+    },
+    {
+        "key": "aware",
+        "label": "Aware",
+        "max_boxes": 3,
+        "summary": "+2 Companion Evasion",
+        "rule": "Your companion gains a permanent +2 bonus to their Evasion.",
+    },
+)
+
 # Canonical baselines for all 13 Daggerheart classes (9 Core SRD + 4 Hope & Fear).
 DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
     "Bard": {
@@ -201,7 +306,7 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_hp": 7,
         "subclasses": ("Divine Wielder", "Winged Sentinel"),
         "spellcast_by_subclass": {"Divine Wielder": "Strength", "Winged Sentinel": "Strength"},
-        "recommended_traits": {"agility": 0, "strength": 2, "finesse": -1, "instinct": 1, "presence": 1, "knowledge": 0},
+        "recommended_traits": {"agility": 0, "strength": 2, "finesse": 0, "instinct": 1, "presence": 1, "knowledge": -1},
         "hope_feature_name": "Life Support",
         "hope_feature_md": "Spend 3 Hope to clear a Hit Point on an ally within Close range.",
         "class_feature_md": "**Prayer Dice:** At the beginning of each session, roll a number of d4s equal to your subclass's Spellcast trait and place them on your character sheet. You can spend any number of Prayer Dice to aid yourself or an ally within Far range—reduce incoming damage, add to a roll's result after rolling, or gain Hope equal to the result.",
@@ -232,7 +337,7 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_hp": 6,
         "subclasses": ("Call of the Brave", "Call of the Slayer"),
         "spellcast_by_subclass": {"Call of the Brave": "", "Call of the Slayer": ""},
-        "recommended_traits": {"agility": 2, "strength": 1, "finesse": 0, "instinct": 1, "presence": 0, "knowledge": -1},
+        "recommended_traits": {"agility": 2, "strength": 1, "finesse": 0, "instinct": 1, "presence": -1, "knowledge": 0},
         "hope_feature_name": "No Mercy",
         "hope_feature_md": "Spend 3 Hope to gain a +1 bonus to your attack rolls until your next rest.",
         "class_feature_md": "**Attack of Opportunity:** If an adversary within Melee range attempts to leave that range, make a reaction roll using a trait of your choice against their Difficulty. Choose 1 effect on a success (or 2 on a critical): stop them from moving, deal primary weapon damage, or move with them.\n\n**Combat Training:** You ignore burden when equipping weapons. When you deal physical damage, gain a bonus to your damage roll equal to your level.",
@@ -259,11 +364,11 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_evasion": 12,
         "starting_hp": 5,
         "subclasses": ("Executioners Guild", "Poisoners Guild"),
-        "spellcast_by_subclass": {"Executioners Guild": "", "Poisoners Guild": "Knowledge"},
-        "recommended_traits": {"agility": 1, "strength": -1, "finesse": 2, "instinct": 1, "presence": 0, "knowledge": 0},
+        "spellcast_by_subclass": {"Executioners Guild": "Agility", "Poisoners Guild": "Knowledge"},
+        "recommended_traits": {"agility": 2, "strength": -1, "finesse": 1, "instinct": 0, "presence": 0, "knowledge": 1},
         "hope_feature_name": "Deadly Determination",
         "hope_feature_md": "Spend 3 Hope to clear 2 Stress.",
-        "class_feature_md": "**Marked for Death:** On a successful weapon attack, you can mark a Stress to make the target Marked for Death. When you deal damage to a target you've Marked for Death, add a number of d4s equal to your tier to your damage roll.\n\n**Get In & Get Out:** Spend a Hope to ask the GM for a quick or quiet way into or out of a secured area you can see.",
+        "class_feature_md": "**Marked for Death:** On a successful weapon attack, you can mark a Stress to make the target Marked for Death. When you deal damage to a target you've Marked for Death, add a number of d4s equal to your tier to the damage roll. Only one adversary can be Marked for Death at a time.\n\n**Get In & Get Out:** Spend a Hope to ask the GM for a quick or inconspicuous way into or out of a place you can see. The next roll you make that acts on this information has advantage.",
         "class_resource_name": "",
         "class_resource_max": 0,
     },
@@ -274,15 +379,15 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_hp": 6,
         "subclasses": ("Juggernaut", "Martial Artist"),
         "spellcast_by_subclass": {"Juggernaut": "", "Martial Artist": ""},
-        "recommended_traits": {"agility": 1, "strength": 2, "finesse": 0, "instinct": 1, "presence": 0, "knowledge": -1},
+        "recommended_traits": {"agility": 1, "strength": 1, "finesse": 0, "instinct": 2, "presence": 0, "knowledge": -1},
         "hope_feature_name": "Square Up",
         "hope_feature_md": "Spend 3 Hope to intimidate a target within Close range, making them temporarily Vulnerable.",
-        "class_feature_md": "**I Am the Weapon:** While you have no other Active Weapons equipped, you wield **Brawler's Strike** (any trait, Melee, `d8+d6 phy` using your Proficiency for both dice).\n\n**Combo Strikes:** After making a damage roll with a Melee weapon (but before dealing damage), you can mark a Stress to start a combo strike—roll your Combo Die (d4, scaling by tier) and keep adding dice while you roll 4+.",
-        "class_resource_name": "Focus",
-        "class_resource_max": 6,
+        "class_feature_md": "**I Am the Weapon:** While you have no other Active Weapons equipped, you wield **Brawler's Strike** (any trait, Melee, `d8+d6 phy` using your Proficiency for both dice) and gain a **+1 bonus to your Evasion**.\n\n**Combo Strike:** After rolling damage on a successful Melee weapon attack, mark a Stress to start a combo strike—roll your Combo Die and keep rolling until a result is lower than the roll before it, adding the total as extra damage.",
+        "class_resource_name": "",
+        "class_resource_max": 0,
         "class_resource_die_label": "Combo Die",
         "class_resource_die": "d4",
-        "class_resource_die_hint": "Combo Die starts at d4 and scales with your Tier.",
+        "class_resource_die_hint": "Combo Die starts at d4; once per tier you can increase it by one step (d4 → d6 → d8 → d10).",
     },
     "Warlock": {
         "expansion": "Hope & Fear",
@@ -291,15 +396,16 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_hp": 5,
         "subclasses": ("Pact of the Endless", "Pact of the Wrathful"),
         "spellcast_by_subclass": {"Pact of the Endless": "Presence", "Pact of the Wrathful": "Presence"},
-        "recommended_traits": {"agility": 0, "strength": -1, "finesse": 1, "instinct": 0, "presence": 2, "knowledge": 1},
+        "recommended_traits": {"agility": 1, "strength": -1, "finesse": 0, "instinct": 1, "presence": 2, "knowledge": 0},
         "hope_feature_name": "Patron's Boon",
         "hope_feature_md": "When you fail a roll, you can spend 3 Hope to reroll with advantage.",
-        "class_feature_md": "**Patron's Pact:** You have committed yourself to a supernatural Patron in exchange for **Favor** and **Patron Dice**. Spend Favor to activate your Patron's subclass features, and perform boons aligned with your Patron's Spheres of Influence to replenish Favor.",
+        "class_feature_md": "**Patron's Pact:** You have committed yourself to a supernatural entity in exchange for power. Before making an action roll related to your patron's sphere of influence, spend a **Favor** to roll your **Patron Die** (d6, d8 at Level 5) and add it to the total.\n\n**Favor:** Start with 3 Favor (max 6). Use a downtime move to show tribute to gain Favor equal to your Spellcast trait, or gain a Favor instead of a Hope on a successful action roll with Hope.",
         "class_resource_name": "Favor",
+        "class_resource_start": 3,
         "class_resource_max": 6,
         "class_resource_die_label": "Patron Die",
-        "class_resource_die": "d4",
-        "class_resource_die_hint": "Patron Dice scale as you advance (e.g. d4 → d6 → d8 → d10).",
+        "class_resource_die": "d6",
+        "class_resource_die_hint": "Patron Die starts at d6 and increases to d8 at Level 5.",
     },
     "Witch": {
         "expansion": "Hope & Fear",
@@ -308,10 +414,10 @@ DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
         "starting_hp": 6,
         "subclasses": ("Hedge", "Moon"),
         "spellcast_by_subclass": {"Hedge": "Knowledge", "Moon": "Instinct"},
-        "recommended_traits": {"agility": 0, "strength": -1, "finesse": 0, "instinct": 1, "presence": 1, "knowledge": 2},
+        "recommended_traits": {"agility": 0, "strength": -1, "finesse": 0, "instinct": 2, "presence": 1, "knowledge": 1},
         "hope_feature_name": "Witch's Charm",
         "hope_feature_md": "When you or an ally within Far range fails an action roll, you can spend 3 Hope to change it into a success with Fear instead.",
-        "class_feature_md": "**Hex:** Mark a Stress to temporarily Hex a target within Far range, imposing a penalty to their rolls or triggering your subclass's Hex interactions.\n\n**Commune:** Spend a moment of calm to commune with spirits, natural omens, or the phases of the moon for cryptic guidance.",
+        "class_feature_md": "**Hex:** Mark a Stress to temporarily Hex a target within Far range. While Hexed, they take a penalty to damage rolls and Difficulty equal to your tier (max targets equal to your Spellcast trait).\n\n**Commune:** Once per long rest during a moment of calm, ask a spirit or otherworldly being a question and roll a number of d6s equal to your Spellcast trait (1–3 sensation, 4–5 vision/sound, 6 psychic scene).",
         "class_resource_name": "",
         "class_resource_max": 0,
     },
@@ -391,6 +497,21 @@ class DaggerheartInventoryEntry(BaseModel):
     is_custom: bool = False
 
 
+class DaggerheartCompanionTraining(BaseModel):
+    """Official Beastbound Ranger Companion Training checkboxes and reversible choice history."""
+
+    intelligent: int = Field(default=0, ge=0, le=3)
+    light_in_the_dark: bool = False
+    creature_comfort: bool = False
+    armored: bool = False
+    vicious: int = Field(default=0, ge=0, le=3)
+    resilient: int = Field(default=0, ge=0, le=3)
+    bonded: bool = False
+    aware: int = Field(default=0, ge=0, le=3)
+    intelligent_choices: list[str] = Field(default_factory=list)
+    vicious_choices: list[Literal["die", "range"]] = Field(default_factory=list)
+
+
 class DaggerheartCompanion(BaseModel):
     """Optional Beastbound Ranger Companion tracker."""
 
@@ -404,6 +525,7 @@ class DaggerheartCompanion(BaseModel):
     attack_range: str = "Melee"
     damage_die: str = "d6"
     experiences: list[DaggerheartExperience] = Field(default_factory=list)
+    training: DaggerheartCompanionTraining = Field(default_factory=DaggerheartCompanionTraining)
 
 
 class DaggerheartCharacter(BaseModel):
@@ -452,8 +574,8 @@ class DaggerheartCharacter(BaseModel):
     major_threshold_bonus: int = Field(default=0, ge=-20, le=50)
     severe_threshold_bonus: int = Field(default=0, ge=-20, le=50)
 
-    # Hope & Scars (max Hope = 6 - scars; starts at 2 Hope)
-    hope_current: int = Field(default=2, ge=0, le=6)
+    # Hope & Scars (max Hope = 6 [+ 1 with Light in the Dark] - scars; starts at 2 Hope)
+    hope_current: int = Field(default=2, ge=0, le=7)
     scars: int = Field(default=0, ge=0, le=6)
     proficiency: int = Field(default=1, ge=1, le=6)
 
@@ -468,6 +590,9 @@ class DaggerheartCharacter(BaseModel):
     class_resource_die: str = ""
     active_beastform: str = ""
     active_stance: str = ""
+    known_stances: list[str] = Field(default_factory=list)
+    patron_name: str = ""
+    patron_sphere: str = ""
 
     # Active & Inventory Equipment + Abstract Gold
     primary_weapon: DaggerheartWeapon | None = None

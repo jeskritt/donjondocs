@@ -73,3 +73,61 @@ def test_vehicle_hidden_only_for_shadowdark():
     sd = ally_type_options(SheetStyle.SHADOWDARK)
     assert "Vehicle" not in sd
     assert "Pet" in sd and "Companion" in sd   # the rest are unaffected
+
+
+def test_all_rule_systems_resolve_appropriate_ally_templates():
+    """Every SheetStyle must seed system-appropriate Ally templates and never leak 5e stat blocks to non-5e systems."""
+    from app.ui.components.sheet.allies import DAGGERHEART_TYPE_TEMPLATES, SRA2_TYPE_TEMPLATES
+    from app.ui.pages.creatures import _TEMPLATES, _read_template
+
+    dnd_5e_tpl = _MONSTER_TPL.read_text(encoding="utf-8")
+
+    # Standard 5e / 2024 / UM5
+    for style in (SheetStyle.DND5E, SheetStyle.DND5E_2024, SheetStyle.UM5):
+        assert _read_stat_block_template("Companion", style=style) == dnd_5e_tpl
+        assert _read_stat_block_template("Vehicle", style=style) == _VEHICLE_TPL.read_text(encoding="utf-8")
+
+    # A5e / Voidrunner
+    a5e_tpl = (_SHEET_DIR / "a5e_stat_block_template.md").read_text(encoding="utf-8")
+    for style in (SheetStyle.A5E, SheetStyle.VOIDRUNNER):
+        assert _read_stat_block_template("Companion", style=style) == a5e_tpl
+
+    # GeneFunk / Carbon 2185
+    cp_tpl = (_SHEET_DIR / "cyberpunk_stat_block_template.md").read_text(encoding="utf-8")
+    for style in (SheetStyle.GENEFUNK, SheetStyle.CARBON):
+        assert _read_stat_block_template("Companion", style=style) == cp_tpl
+
+    # Shadowdark
+    sd_tpl = (_SHEET_DIR / "shadowdark_stat_block_template.md").read_text(encoding="utf-8")
+    assert _read_stat_block_template("Companion", style=SheetStyle.SHADOWDARK) == sd_tpl
+    assert _read_stat_block_template("Companion", style=SheetStyle.SHADOWDARK) != dnd_5e_tpl
+
+    # Shadowrun: Anarchy 2.0
+    for ally_type in SRA2_TYPE_TEMPLATES:
+        tpl = _read_stat_block_template(ally_type, style=SheetStyle.SHADOWRUN_ANARCHY_2)
+        assert tpl and tpl != dnd_5e_tpl
+    assert _read_stat_block_template("User Defined", style=SheetStyle.SHADOWRUN_ANARCHY_2) is None
+
+    # Draw Steel
+    ds_tpl = (_SHEET_DIR / "draw_steel_stat_block_template.md").read_text(encoding="utf-8")
+    for ally_type in ("Retainer", "Minion", "Companion", "Mount"):
+        assert _read_stat_block_template(ally_type, style=SheetStyle.DRAW_STEEL) == ds_tpl
+        assert _read_stat_block_template(ally_type, style=SheetStyle.DRAW_STEEL) != dnd_5e_tpl
+    assert _read_stat_block_template("Contact", style=SheetStyle.DRAW_STEEL) is None
+
+    # Daggerheart
+    for ally_type in DAGGERHEART_TYPE_TEMPLATES:
+        tpl = _read_stat_block_template(ally_type, style=SheetStyle.DAGGERHEART)
+        assert tpl and tpl != dnd_5e_tpl
+    dh_comp = _read_stat_block_template("Companion", style=SheetStyle.DAGGERHEART)
+    dh_patron = _read_stat_block_template("Patron", style=SheetStyle.DAGGERHEART)
+    dh_contact = _read_stat_block_template("Contact", style=SheetStyle.DAGGERHEART)
+    assert "Evasion" in dh_comp and "Stress" in dh_comp and "Experiences" in dh_comp
+    assert "Spheres of Influence" in dh_patron and "Favor" in dh_patron
+    assert "Relationship / Fact" in dh_contact
+    assert _read_stat_block_template("User Defined", style=SheetStyle.DAGGERHEART) is None
+
+    # Creature Catalog templates include every registered kind (including Draw Steel)
+    assert "draw steel creature" in _TEMPLATES
+    for kind in _TEMPLATES:
+        assert _read_template(kind).strip()
