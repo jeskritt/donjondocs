@@ -687,3 +687,143 @@ def test_daggerheart_passive_equipment_modifiers_shields_weapons_and_armor():
     assert vd_np["vitals"]["armor_score"] == 5
     assert vd_np["vitals"]["major_threshold"] == 14 + 4
     assert vd_np["vitals"]["severe_threshold"] == 32 + 4
+
+
+async def test_beastbound_companion_seeding_training_and_rest(db_session, test_user):
+    """Beastbound Companion seeds 2 Experiences, derives Training bonuses (Aware, Resilient, Light in the Dark), and clears Stress on rest."""
+    from app.schemas.daggerheart import (
+        DaggerheartCompanion,
+        DaggerheartCompanionTraining,
+        DaggerheartExperience,
+    )
+    from app.services.character_mechanics import apply_rest
+
+    owner = UserContext(
+        id=test_user.id,
+        username=test_user.username,
+        email=test_user.email,
+        role=UserRole.STANDARD,
+        is_active=True,
+    )
+
+    # 1. Seeding a new Beastbound Ranger auto-enables companion & seeds 2 starter +2 Experiences
+    rec = await create_character(
+        db_session,
+        "Kaelen",
+        SheetStyle.DAGGERHEART,
+        owner,
+        hero_class="Ranger",
+        subclass="Beastbound",
+        level=2,
+    )
+    seeded = DaggerheartCharacter.model_validate(rec.character_data)
+    assert seeded.companion.enabled is True
+    assert len(seeded.companion.experiences) == 2
+    assert all(e.modifier == 2 for e in seeded.companion.experiences)
+    assert seeded.companion.training.aware == 0
+
+    # 2. Legacy companion JSON without `training` parses backward-compatibly
+    legacy_char = DaggerheartCharacter.model_validate(
+        {
+            "name": "LegacyRanger",
+            "hero_class": "Ranger",
+            "subclass": "Beastbound",
+            "companion": {
+                "enabled": True,
+                "name": "Fang",
+                "species": "Wolf",
+                "evasion": 10,
+                "stress_marked": 1,
+                "stress_max": 3,
+                "attack_name": "Bite",
+                "attack_range": "Melee",
+                "damage_die": "d6",
+                "experiences": [],
+            },
+        }
+    )
+    assert legacy_char.companion.training.resilient == 0
+    assert legacy_char.companion.training.light_in_the_dark is False
+
+    # 3. Derived builder math: Aware (+2 Evasion each), Resilient (+1 Max Stress each),
+    #    Light in the Dark (+1 Hope slot => 7 max), and Proficiency-scaled damage die
+    trained = DaggerheartCharacter(
+        name="Kaelen",
+        hero_class="Ranger",
+        subclass="Beastbound",
+        level=5,
+        proficiency=2,
+        hope_current=7,
+        scars=0,
+        companion=DaggerheartCompanion(
+            enabled=True,
+            name="Bramble",
+            species="Timber Wolf",
+            evasion=10,
+            stress_marked=2,
+            stress_max=3,
+            attack_name="Savage Bite",
+            attack_range="Very Close",
+            damage_die="d8",
+            experiences=[DaggerheartExperience(id="ce1", name="Loyal Until the End", modifier=3)],
+            training=DaggerheartCompanionTraining(
+                aware=2,
+                resilient=2,
+                light_in_the_dark=True,
+                vicious=1,
+                intelligent=1,
+                armored=True,
+                intelligent_choices=["ce1"],
+                vicious_choices=["die"],
+            ),
+        ),
+    )
+    vd = get_builder(trained).build()
+    assert vd["vitals"]["hope_max"] == 7
+    assert vd["vitals"]["hope_total_slots"] == 7
+    assert vd["vitals"]["hope_light_in_the_dark"] is True
+    assert vd["top_bar"]["hope_max"] == 7
+    assert vd["top_bar"]["hope_current"] == 7
+
+    cv = vd["companion"]
+    assert cv["evasion"] == 14  # 10 + 2*2 (Aware)
+    assert "Aware (×2) +4" in cv["evasion_tooltip"]
+    assert cv["stress_max"] == 5  # 3 + 2 (Resilient)
+    assert cv["stress_remaining"] == 3
+    assert "Resilient +2" in cv["stress_tooltip"]
+    assert cv["damage_scaled"] == "2d8 phy"
+    assert cv["training_total"] == 8
+
+    # 4. Short Rest clear_stress clears an equal amount on companion; Prepare caps at 7 with Light in the Dark
+    d = trained.model_dump()
+    d["stress_marked"] = 4
+    d["hope_current"] = 6
+    d["companion"]["stress_marked"] = 4
+    after_short = apply_rest(
+        d,
+        "short",
+        {"moves": ["clear_stress", "prepare"], "clear_stress_roll": 2},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_short["stress_marked"] == 2
+    assert after_short["companion"]["stress_marked"] == 2
+    assert after_short["hope_current"] == 7
+
+    # 5. Long Rest: clear_all_stress clears companion stress; without it, a fled companion returns with 1 Stress cleared
+    fled = trained.model_dump()
+    fled["companion"]["stress_marked"] = 5  # full (3 + 2 Resilient)
+    after_long_no_stress = apply_rest(
+        fled,
+        "long",
+        {"moves": ["tend_all_wounds", "repair_all_armor"]},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_long_no_stress["companion"]["stress_marked"] == 4
+
+    after_long_clear = apply_rest(
+        fled,
+        "long",
+        {"moves": ["tend_all_wounds", "clear_all_stress"]},
+        style=SheetStyle.DAGGERHEART,
+    )
+    assert after_long_clear["companion"]["stress_marked"] == 0

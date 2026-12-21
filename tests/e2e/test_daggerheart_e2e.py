@@ -114,3 +114,76 @@ def test_daggerheart_character_sheet_gold_cards_and_library(
     expect(page.get_by_text("DRAW STEEL Creator License")).to_have_count(0)
     page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Blighting Strike")
     expect(page.get_by_text("Blighting Strike").first).to_be_visible()
+
+
+def test_daggerheart_beastbound_companion_sheet_e2e(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    """Create a Beastbound Ranger and verify collapsible Companion Sheet, Experiences, Stress pips, and Training auto-bonuses/reversals."""
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    page.goto(f"{base}/sheet/new")
+    page.get_by_text("Daggerheart", exact=True).first.click()
+    expect(page.get_by_text("New Daggerheart Character")).to_be_visible()
+
+    page.get_by_label("Character Name *").fill("Thornwild")
+    page.get_by_label("Class (Core + Hope & Fear)").click()
+    page.get_by_role("option", name="Ranger").click()
+    # Beastbound is the default first subclass for Ranger
+    page.get_by_role("button", name="Create").click()
+
+    expect(page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
+    expect(page.get_by_text("Ranger Features")).to_be_visible()
+    expect(page.get_by_text("Companion: Unnamed")).to_be_visible()
+    expect(page.get_by_text("Companion Experiences")).to_be_visible()
+    expect(page.get_by_text("Training (Level-Up Options)")).to_be_visible()
+
+    # 1. Edit companion basics (Name, Species, Attack)
+    comp_exp = page.locator(".q-expansion-item").filter(has_text="Companion:")
+    comp_exp.get_by_role("button", name="Edit").first.click()
+    expect(page.get_by_text("Edit Ranger Companion")).to_be_visible()
+    dlg = page.locator(".q-dialog")
+    dlg.get_by_label("Name").fill("Bramble")
+    dlg.get_by_label("Species").fill("Wolf")
+    dlg.get_by_label("Standard Attack").fill("Bite")
+    dlg.get_by_role("button", name="Save").click()
+    expect(page.get_by_text("Companion: Bramble (Wolf)")).to_be_visible()
+
+    # 2. Mark a Companion Stress pip (0 / 3 -> 1 / 3)
+    page.get_by_role("button", name="Companion Stress 1").click()
+    expect(comp_exp.get_by_text("1 / 3")).to_be_visible()
+
+    # 3. Deterministic Training: Aware (+2 Evasion -> 12), Resilient (+1 Max Stress -> 1 / 4), Light in the Dark (+1 Hope slot -> / 7)
+    page.get_by_role("button", name="Aware 1").click()
+    expect(comp_exp.get_by_text("Ev 12 •")).to_be_visible()
+
+    page.get_by_role("button", name="Resilient 1").click()
+    expect(comp_exp.get_by_text("1 / 4")).to_be_visible()
+
+    page.get_by_role("button", name="Light in the Dark 1").click()
+    expect(page.get_by_text("+1 Companion")).to_be_visible()
+    expect(page.get_by_text("2 / 7")).to_be_visible()
+
+    # 4. Choice-based Training: Vicious (d6 -> d8, then uncheck reverts d8 -> d6)
+    page.get_by_role("button", name="Vicious 1").click()
+    expect(page.get_by_text("Vicious — Upgrade Attack")).to_be_visible()
+    page.get_by_role("button", name="Step up Damage Die (d6 → d8)").click()
+    expect(comp_exp.get_by_text("1d8 phy", exact=True)).to_be_visible()
+
+    page.get_by_role("button", name="Vicious 1").click()
+    expect(comp_exp.get_by_text("1d6 phy", exact=True)).to_be_visible()
+
+    # 5. Choice-based Training: Intelligent (boosts Experience 1 +2 -> +3, then uncheck reverts +3 -> +2)
+    page.get_by_role("button", name="Intelligent 1").click()
+    expect(page.get_by_text("Intelligent — Boost Experience (+1)")).to_be_visible()
+    page.get_by_role("button", name="Experience 1 (+2 → +3)").click()
+    expect(comp_exp.get_by_text("+3", exact=True)).to_be_visible()
+
+    page.get_by_role("button", name="Intelligent 1").click()
+    expect(comp_exp.get_by_text("+3", exact=True)).to_have_count(0)
+
+    # 6. Companion panel collapses cleanly when header is clicked
+    comp_exp.locator(".q-item").first.click()
+    expect(page.get_by_text("Training (Level-Up Options)")).not_to_be_visible()

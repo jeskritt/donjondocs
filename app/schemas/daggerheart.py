@@ -116,6 +116,91 @@ DAGGERHEART_TRANSFORMATIONS: tuple[str, ...] = (
 
 DAGGERHEART_CLASS_DIE_OPTIONS: tuple[str, ...] = ("d4", "d6", "d8", "d10", "d12", "d20")
 
+DAGGERHEART_COMPANION_DICE: tuple[str, ...] = ("d6", "d8", "d10", "d12")
+
+DAGGERHEART_COMPANION_EXAMPLE_EXPERIENCES: tuple[str, ...] = (
+    "Bold Distraction",
+    "Expert Climber",
+    "Fetch",
+    "Friendly",
+    "Guardian of the Forest",
+    "Horrifying",
+    "Intimidating",
+    "Loyal Until the End",
+    "Navigation",
+    "Nimble",
+    "Nobody Left Behind",
+    "On High Alert",
+    "Protective",
+    "Royal Companion",
+    "Scout",
+    "Service Animal",
+    "Trusted Mount",
+    "Vigilant",
+    "We Always Find Them",
+    "You Can't Hit What You Can't Find",
+)
+
+# Official Beastbound Ranger Companion Sheet training options & box counts.
+DAGGERHEART_COMPANION_TRAINING_SPECS: tuple[dict[str, object], ...] = (
+    {
+        "key": "intelligent",
+        "label": "Intelligent",
+        "max_boxes": 3,
+        "summary": "+1 to a Companion Experience",
+        "rule": "Your companion gains a permanent +1 bonus to a Companion Experience of your choice.",
+    },
+    {
+        "key": "light_in_the_dark",
+        "label": "Light in the Dark",
+        "max_boxes": 1,
+        "summary": "+1 Hope slot for you",
+        "rule": "Use this as an additional Hope slot your character can mark.",
+    },
+    {
+        "key": "creature_comfort",
+        "label": "Creature Comfort",
+        "max_boxes": 1,
+        "summary": "1/rest: +1 Hope or both clear 1 Stress",
+        "rule": "Once per rest, when you take time during a quiet moment to give your companion love and attention, you can gain a Hope or you can both clear a Stress.",
+    },
+    {
+        "key": "armored",
+        "label": "Armored",
+        "max_boxes": 1,
+        "summary": "Mark your Armor Slot instead of companion Stress",
+        "rule": "When your companion takes damage, you can mark one of your Armor Slots instead of marking one of their Stress.",
+    },
+    {
+        "key": "vicious",
+        "label": "Vicious",
+        "max_boxes": 3,
+        "summary": "Step up Damage Die or Range",
+        "rule": "Increase your companion's damage dice or range by one step (d6 to d8, Melee to Very Close, Close to Far, etc.).",
+    },
+    {
+        "key": "resilient",
+        "label": "Resilient",
+        "max_boxes": 3,
+        "summary": "+1 Companion Stress slot",
+        "rule": "Your companion gains an additional Stress slot.",
+    },
+    {
+        "key": "bonded",
+        "label": "Bonded",
+        "max_boxes": 1,
+        "summary": "At last HP, roll unmarked Stress d6s (6 clears 1 HP)",
+        "rule": "When you mark your last Hit Point, your companion rushes to your side to comfort you. Roll a number of d6s equal to the unmarked Stress slots they have and mark them. If any roll a 6, your companion helps you up. Clear your last Hit Point and return to the scene.",
+    },
+    {
+        "key": "aware",
+        "label": "Aware",
+        "max_boxes": 3,
+        "summary": "+2 Companion Evasion",
+        "rule": "Your companion gains a permanent +2 bonus to their Evasion.",
+    },
+)
+
 # Canonical baselines for all 13 Daggerheart classes (9 Core SRD + 4 Hope & Fear).
 DAGGERHEART_CLASS_DEFAULTS: dict[str, dict[str, object]] = {
     "Bard": {
@@ -391,6 +476,21 @@ class DaggerheartInventoryEntry(BaseModel):
     is_custom: bool = False
 
 
+class DaggerheartCompanionTraining(BaseModel):
+    """Official Beastbound Ranger Companion Training checkboxes and reversible choice history."""
+
+    intelligent: int = Field(default=0, ge=0, le=3)
+    light_in_the_dark: bool = False
+    creature_comfort: bool = False
+    armored: bool = False
+    vicious: int = Field(default=0, ge=0, le=3)
+    resilient: int = Field(default=0, ge=0, le=3)
+    bonded: bool = False
+    aware: int = Field(default=0, ge=0, le=3)
+    intelligent_choices: list[str] = Field(default_factory=list)
+    vicious_choices: list[Literal["die", "range"]] = Field(default_factory=list)
+
+
 class DaggerheartCompanion(BaseModel):
     """Optional Beastbound Ranger Companion tracker."""
 
@@ -404,6 +504,7 @@ class DaggerheartCompanion(BaseModel):
     attack_range: str = "Melee"
     damage_die: str = "d6"
     experiences: list[DaggerheartExperience] = Field(default_factory=list)
+    training: DaggerheartCompanionTraining = Field(default_factory=DaggerheartCompanionTraining)
 
 
 class DaggerheartCharacter(BaseModel):
@@ -452,8 +553,8 @@ class DaggerheartCharacter(BaseModel):
     major_threshold_bonus: int = Field(default=0, ge=-20, le=50)
     severe_threshold_bonus: int = Field(default=0, ge=-20, le=50)
 
-    # Hope & Scars (max Hope = 6 - scars; starts at 2 Hope)
-    hope_current: int = Field(default=2, ge=0, le=6)
+    # Hope & Scars (max Hope = 6 [+ 1 with Light in the Dark] - scars; starts at 2 Hope)
+    hope_current: int = Field(default=2, ge=0, le=7)
     scars: int = Field(default=0, ge=0, le=6)
     proficiency: int = Field(default=1, ge=1, le=6)
 

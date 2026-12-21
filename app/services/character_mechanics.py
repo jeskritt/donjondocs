@@ -269,7 +269,12 @@ def _apply_daggerheart_reset(data: dict, kind: str, options: dict) -> dict:
     default_short_clear = 2 + tier  # average of 1d4 (2.5 -> 2) + Tier
     moves = list(options.get("moves") or [])
 
-    hope_max = max(0, 6 - max(0, min(6, int(data.get("scars", 0) or 0))))
+    comp = data.get("companion") if isinstance(data.get("companion"), dict) else None
+    comp_enabled = bool(comp and comp.get("enabled"))
+    comp_tr = (comp.get("training") if isinstance(comp.get("training"), dict) else {}) if comp else {}
+    light_in_dark = bool(comp_enabled and comp_tr.get("light_in_the_dark"))
+    hope_base_max = 7 if light_in_dark else 6
+    hope_max = max(0, hope_base_max - max(0, min(6, int(data.get("scars", 0) or 0))))
 
     if kind == "short":
         data["short_rests_since_long"] = min(10, int(data.get("short_rests_since_long", 0) or 0) + 1)
@@ -292,6 +297,11 @@ def _apply_daggerheart_reset(data: dict, kind: str, options: dict) -> dict:
 
         data["hp_marked"] = max(0, int(data.get("hp_marked", 0) or 0) - hp_clear)
         data["stress_marked"] = max(0, int(data.get("stress_marked", 0) or 0) - stress_clear)
+        if comp_enabled and comp is not None and stress_clear > 0:
+            # Official Ranger Companion rule: clearing Stress on yourself clears an equal amount on your companion.
+            comp_copy = dict(comp)
+            comp_copy["stress_marked"] = max(0, int(comp_copy.get("stress_marked", 0) or 0) - stress_clear)
+            data["companion"] = comp_copy
         data["armor_slots_marked"] = max(0, int(data.get("armor_slots_marked", 0) or 0) - armor_clear)
         data["hope_current"] = min(hope_max, max(0, int(data.get("hope_current", 0) or 0) + hope_gain))
         return data
@@ -301,17 +311,29 @@ def _apply_daggerheart_reset(data: dict, kind: str, options: dict) -> dict:
         # Default to clearing HP + Stress if caller passed no explicit moves (e.g. simple API call)
         effective_moves = moves if moves else ["tend_all_wounds", "clear_all_stress"]
         hope_gain = int(options.get("hope_gain") or 0)
+        cleared_all_stress = False
         for mv in effective_moves:
             if mv == "tend_all_wounds":
                 data["hp_marked"] = 0
             elif mv == "clear_all_stress":
                 data["stress_marked"] = 0
+                cleared_all_stress = True
             elif mv == "repair_all_armor":
                 data["armor_slots_marked"] = 0
             elif mv == "prepare":
                 hope_gain += 1
             elif mv == "prepare_party":
                 hope_gain += 2
+        if comp_enabled and comp is not None:
+            comp_copy = dict(comp)
+            comp_stress_max = max(1, int(comp_copy.get("stress_max", 3) or 3) + int(comp_tr.get("resilient", 0) or 0))
+            comp_stress_cur = int(comp_copy.get("stress_marked", 0) or 0)
+            if cleared_all_stress:
+                comp_copy["stress_marked"] = 0
+            elif comp_stress_cur >= comp_stress_max:
+                # Official rule: a fled companion returns at the start of your next long rest with 1 Stress cleared.
+                comp_copy["stress_marked"] = max(0, comp_stress_cur - 1)
+            data["companion"] = comp_copy
         if hope_gain:
             data["hope_current"] = min(hope_max, max(0, int(data.get("hope_current", 0) or 0) + hope_gain))
         # Clear temporary conditions on a long rest

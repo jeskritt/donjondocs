@@ -595,8 +595,67 @@ class DaggerheartBuilder:
         stress_full = stress_marked >= c.stress_max
         hp_full = hp_marked >= c.hp_max
 
-        hope_max = max(0, 6 - max(0, min(6, int(c.scars))))
+        comp = c.companion
+        tr = comp.training
+        light_in_dark = bool(comp.enabled and tr.light_in_the_dark)
+        hope_total_slots = 7 if light_in_dark else 6
+        hope_max = max(0, hope_total_slots - max(0, min(6, int(c.scars))))
         hope_current = max(0, min(hope_max, int(c.hope_current)))
+
+        # Derived Beastbound Companion view (base stats + Training bonuses)
+        comp_evasion_bonus = int(tr.aware) * 2
+        comp_evasion = max(0, int(comp.evasion) + comp_evasion_bonus)
+        comp_evasion_tooltip = (
+            f"Base {int(comp.evasion)} • Aware (×{int(tr.aware)}) +{comp_evasion_bonus} = {comp_evasion}"
+            if comp_evasion_bonus
+            else "Starts at 10 (+2 per Aware training)"
+        )
+        comp_stress_bonus = int(tr.resilient)
+        comp_stress_max = max(1, int(comp.stress_max) + comp_stress_bonus)
+        comp_stress_marked = max(0, min(comp_stress_max, int(comp.stress_marked)))
+        comp_stress_remaining = max(0, comp_stress_max - comp_stress_marked)
+        comp_stress_full = comp_stress_marked >= comp_stress_max
+        comp_stress_tooltip = (
+            f"Base {int(comp.stress_max)} • Resilient +{comp_stress_bonus} = {comp_stress_max}"
+            if comp_stress_bonus
+            else "Starts at 3 (+1 per Resilient training). Marking the last Stress sends your companion out of the scene until your next Long Rest."
+        )
+        comp_die = (comp.damage_die or "d6").strip()
+        comp_dmg_scaled = scale_weapon_damage(f"{comp_die} phy", c.proficiency)
+        comp_dmg_tooltip = f"Uses Ranger Proficiency ({c.proficiency}) × {comp_die} = {comp_dmg_scaled}"
+        comp_training_total = (
+            int(tr.intelligent)
+            + int(bool(tr.light_in_the_dark))
+            + int(bool(tr.creature_comfort))
+            + int(bool(tr.armored))
+            + int(tr.vicious)
+            + int(tr.resilient)
+            + int(bool(tr.bonded))
+            + int(tr.aware)
+        )
+        companion_view = {
+            "enabled": bool(comp.enabled),
+            "name": comp.name,
+            "species": comp.species,
+            "evasion_base": int(comp.evasion),
+            "evasion_bonus": comp_evasion_bonus,
+            "evasion": comp_evasion,
+            "evasion_tooltip": comp_evasion_tooltip,
+            "stress_base_max": int(comp.stress_max),
+            "stress_bonus": comp_stress_bonus,
+            "stress_max": comp_stress_max,
+            "stress_marked": comp_stress_marked,
+            "stress_remaining": comp_stress_remaining,
+            "stress_full": comp_stress_full,
+            "stress_tooltip": comp_stress_tooltip,
+            "attack_name": comp.attack_name or "Strike",
+            "attack_range": comp.attack_range or "Melee",
+            "damage_die": comp_die,
+            "damage_scaled": comp_dmg_scaled,
+            "damage_tooltip": comp_dmg_tooltip,
+            "training_total": comp_training_total,
+            "light_in_the_dark": light_in_dark,
+        }
 
         # Active Domains (including optional Multiclass domain)
         active_domains: list[dict[str, str]] = []
@@ -724,6 +783,8 @@ class DaggerheartBuilder:
                 "stress_full": stress_full,
                 "hope_current": hope_current,
                 "hope_max": hope_max,
+                "hope_total_slots": hope_total_slots,
+                "hope_light_in_the_dark": light_in_dark,
                 "scars": c.scars,
                 "proficiency": c.proficiency,
                 "domains": active_domains,
@@ -755,6 +816,8 @@ class DaggerheartBuilder:
                 "stress_full": stress_full,
                 "hope_current": hope_current,
                 "hope_max": hope_max,
+                "hope_total_slots": hope_total_slots,
+                "hope_light_in_the_dark": light_in_dark,
                 "scars": c.scars,
                 "major_threshold": major_threshold,
                 "severe_threshold": severe_threshold,
@@ -786,6 +849,7 @@ class DaggerheartBuilder:
                 "total_handfuls_equiv": round(total_handfuls_equiv, 1),
                 "over_chest_limit": g.chests > 1,
             },
+            "companion": companion_view,
             "domains": active_domains,
             "rules_reference": DAGGERHEART_RULES_REFERENCE,
         }

@@ -788,7 +788,26 @@ async def build_blank_daggerheart_character_data(
             "attack_name": "",
             "attack_range": "Melee",
             "damage_die": "d6",
-            "experiences": [],
+            "experiences": (
+                [
+                    {"id": "comp-exp-1", "name": "Experience 1", "modifier": 2},
+                    {"id": "comp-exp-2", "name": "Experience 2", "modifier": 2},
+                ]
+                if is_beastbound
+                else []
+            ),
+            "training": {
+                "intelligent": 0,
+                "light_in_the_dark": False,
+                "creature_comfort": False,
+                "armored": False,
+                "vicious": 0,
+                "resilient": 0,
+                "bonded": False,
+                "aware": 0,
+                "intelligent_choices": [],
+                "vicious_choices": [],
+            },
         },
         "short_rests_since_long": 0,
         "background_md": "",

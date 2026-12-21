@@ -64,11 +64,25 @@ def _render_daggerheart_top_bar(state, char_id, user, _save, _apply_rest):
             sc_map = dict(new_cls.get("spellcast_by_subclass") or {})
             if form["subclass"] in sc_map:
                 updates["spellcast_trait"] = str(sc_map[form["subclass"]])
+        # Auto-enable Beastbound Ranger Companion panel when selecting Beastbound (main or multiclass)
+        is_now_beastbound = (
+            str(form.get("subclass") or "").strip().lower() == "beastbound"
+            or str(form.get("multiclass_subclass") or "").strip().lower() == "beastbound"
+        )
+        if is_now_beastbound and not cs.companion.enabled:
+            comp_upd = cs.companion.model_dump()
+            comp_upd["enabled"] = True
+            if not comp_upd.get("experiences"):
+                comp_upd["experiences"] = [
+                    {"id": "comp-exp-1", "name": "Experience 1", "modifier": 2},
+                    {"id": "comp-exp-2", "name": "Experience 2", "modifier": 2},
+                ]
+            updates["companion"] = comp_upd
         await _save(updates)
 
     async def _adj_hope(delta: int) -> None:
         cs = state["cs"]
-        hope_max = max(0, 6 - int(cs.scars))
+        hope_max = int(state["vd"]["top_bar"]["hope_max"])
         nxt = max(0, min(hope_max, int(cs.hope_current) + delta))
         await _save({"hope_current": nxt})
 
