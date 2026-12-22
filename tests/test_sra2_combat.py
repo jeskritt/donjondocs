@@ -332,3 +332,25 @@ def test_sra2_narrative_order_sorting_threat_pool_and_morale():
     assert parsed["archetype"] == "prime_npc"
     assert parsed["fighting_spirit"] == "extreme"
     assert parsed["init_tier"] == 2
+
+
+def test_example_tacoma_docks_sra2_adventure_pack_validates():
+    from app.services.combat_io import parse_combat_import
+
+    pack_path = Path(__file__).resolve().parents[1] / "examples" / "Tacoma_Docks_Extraction.sra2.adventure.json"
+    raw = json.loads(pack_path.read_text(encoding="utf-8"))
+    kind, group_name, encounters = parse_combat_import(raw)
+    assert kind == "adventure_pack"
+    assert "Tacoma Docks" in (group_name or "")
+    assert len(encounters) == 1
+    _enc_name, enc_style, st = encounters[0]
+    assert enc_style == SheetStyle.SHADOWRUN_ANARCHY_2.value
+    assert st.sra2.planning_pool == 6
+    slots = build_sra2_narration_slots(st, include_hidden=False)
+    assert len(slots) == 5  # 4 solo + 1 group; Roto-Drone hidden in Waves
+    assert any(not c.visible for c in st.combatants)
+    lightning = next(c for c in st.combatants if c.name == "Lightning")
+    assert sra2_actions_remaining(lightning.sra2) == 0
+    assert sra2_wound_status(lightning.sra2)["label"] == "DISADV (Light)"
+    dock_guard = next(c for c in st.combatants if c.name == "Dock Guard")
+    assert "Low Fighting Spirit" in (sra2_morale_warning(dock_guard, st) or "")

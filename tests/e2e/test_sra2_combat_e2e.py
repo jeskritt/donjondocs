@@ -6,6 +6,8 @@ Planning Pool & Shared Storytelling Threat Pool, and Rules Quick-Ref drawer."""
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import re
 
 from playwright.sync_api import Page, expect
@@ -128,3 +130,37 @@ def test_sra2_narrative_combat_tracker_e2e(
     expect(page.get_by_text("Spotlight: Street Ganger")).to_be_visible()
     expect(page.get_by_text("Threat", exact=True)).to_be_visible()
     assert js_errors == [], f"Unexpected browser JS errors: {js_errors}"
+
+
+def test_sra2_example_adventure_pack_import_and_gallery(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    """Import examples/Tacoma_Docks_Extraction.sra2.adventure.json via UI and optionally capture gallery PNGs."""
+    page = authed_page
+    base = e2e_server["base_url"]
+    pack_path = Path(__file__).resolve().parents[2] / "examples" / "Tacoma_Docks_Extraction.sra2.adventure.json"
+
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(f"{base}/combat")
+    page.get_by_role("button", name="Import", exact=True).click()
+    dlg = page.locator(".q-dialog")
+    expect(dlg.get_by_text("Import Encounter / Adventure Pack")).to_be_visible()
+    dlg.locator("input[type='file']").set_input_files(str(pack_path))
+    expect(page.get_by_text("Pier 47 Warehouse — Matrix & Wetwork Extraction").first).to_be_visible(timeout=10000)
+
+    page.get_by_link("Pier 47 Warehouse — Matrix & Wetwork Extraction").first.click() if hasattr(page, "get_by_link") else page.get_by_role("link", name="Pier 47 Warehouse — Matrix & Wetwork Extraction").first.click()
+    expect(page.get_by_text("Turn 1")).to_be_visible()
+    expect(page.get_by_text("Spotlight: Wild Jane")).to_be_visible()
+    expect(page.get_by_text("2 Wound Disadv")).to_be_visible()
+    expect(page.get_by_text("Defend Only", exact=True)).to_be_visible()
+    expect(page.get_by_text("Morale!", exact=True)).to_be_visible()
+
+    if os.environ.get("CAPTURE_GALLERY_SCREENSHOTS") == "1":
+        page.wait_for_timeout(450)
+        page.screenshot(path="docs/images/sra2_combat_play.png", full_page=False)
+        page.get_by_role("button", name="Rules").click()
+        expect(page.get_by_text("Shadowrun: Anarchy 2.0 — Combat & Rules Reference")).to_be_visible()
+        page.wait_for_timeout(350)
+        page.screenshot(path="docs/images/sra2_combat_rules_drawer.png", full_page=False)
+        page.locator(".q-dialog").get_by_role("button", name="Close").click()
