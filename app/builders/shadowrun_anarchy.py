@@ -86,6 +86,74 @@ class ShadowrunAnarchyBuilder:
             "is_critical": current <= 1,
         }
 
+    def _infer_amp_init_tier(self, amp) -> tuple[int, str]:
+        """Infer Initiative Enhancement (tier 0..3, realm) from structured effects or known Amp prose."""
+        best_tier = 0
+        best_realm = "all"
+
+        def _norm_realm(raw: str) -> str:
+            low = (raw or "").strip().lower()
+            if "vr" in low or "virtual" in low or "matrix" in low or "jumped" in low:
+                return "vr"
+            if "astral" in low:
+                return "astral"
+            if "phys" in low:
+                return "physical"
+            return "all"
+
+        for eff in amp.effects:
+            if eff.kind == "initiative_enhancement":
+                t = max(0, min(3, int(eff.value or 0)))
+                if t > best_tier:
+                    best_tier = t
+                    best_realm = _norm_realm(eff.target)
+
+        if best_tier > 0:
+            return best_tier, best_realm
+
+        # Backward-compatible text fallback for pre-existing characters/JSONs (e.g. Kestrel).
+        text = f"{amp.name} {amp.body_md}".lower()
+        has_extra_action = (
+            "+1 action per narration" in text
+            or "+1 action by narration" in text
+            or "+1 action/narration" in text
+        )
+        has_unlimited = (
+            "unlimited additional actions" in text
+            or "unlimited extra actions" in text
+            or "no limit on extra actions" in text
+            or "no limits on extra actions" in text
+        )
+        has_two_edge = "+2 edge per action scene" in text or "+2 edge/scene" in text
+        has_one_edge = (
+            "+1 edge per action scene" in text
+            or "+1 edge/scene" in text
+            or "+1 edge per cracking scene" in text
+        )
+
+        inferred = 0
+        if has_two_edge and has_extra_action:
+            inferred = 3
+        elif has_extra_action:
+            inferred = 2
+        elif has_one_edge and has_unlimited:
+            inferred = 1
+        elif any(k in text for k in ("wired reflexes", "synaptic booster", "improved reflexes")):
+            inferred = 2
+        elif "reflexes boost" in text:
+            inferred = 1
+
+        if inferred > 0:
+            realm = "all"
+            if "while in vr" in text or "while jumped-in" in text or "cyberjack" in text or "milrig" in text:
+                realm = "vr"
+            elif "astral" in text and "physical" not in text:
+                realm = "astral"
+            elif "physical only" in text or "physical world" in text:
+                realm = "physical"
+            return inferred, realm
+        return 0, "all"
+
     def _collect_amp_modifiers(self) -> dict[str, Any]:
         rr_attr: dict[str, int] = {}
         rr_skill: dict[str, int] = {}
@@ -95,8 +163,19 @@ class ShadowrunAnarchyBuilder:
         extra_serious = 0
         unarmed_dv_bonus = 0
         mental_protection = 0
+        best_init_tier = 0
+        best_init_realm = "all"
+        best_init_source = ""
 
         for amp in self.c.shadow_amps:
+            amp_tier, amp_realm = self._infer_amp_init_tier(amp)
+            # SRA2 p. 61: Initiative enhancements from different sources do not stack; only the best applies.
+            if amp_tier > best_init_tier or (
+                amp_tier == best_init_tier and amp_tier > 0 and best_init_realm != "all" and amp_realm == "all"
+            ):
+                best_init_tier = amp_tier
+                best_init_realm = amp_realm
+                best_init_source = amp.name
             for eff in amp.effects:
                 val = int(eff.value or 0)
                 target_norm = (eff.target or "").strip().lower()
@@ -127,6 +206,9 @@ class ShadowrunAnarchyBuilder:
             "extra_serious": min(1, max(0, extra_serious)),
             "unarmed_dv_bonus": min(2, max(0, unarmed_dv_bonus)),
             "mental_protection": max(0, mental_protection),
+            "init_tier": best_init_tier,
+            "init_realm": best_init_realm,
+            "init_source": best_init_source,
         }
 
     def _compute_wounds(self, mods: dict[str, Any]) -> dict[str, Any]:
@@ -414,6 +496,14 @@ class ShadowrunAnarchyBuilder:
                 "current": self.c.edge_current,
                 "base": self.c.edge_base,
                 "metatype_default": meta["edge_base"],
+            },
+            "initiative_enhancement": {
+                "tier": mods["init_tier"],
+                "realm": mods["init_realm"],
+                "source": mods["init_source"],
+                "actions_per_narration": 2 if mods["init_tier"] >= 2 else 1,
+                "scene_edge_bonus": 2 if mods["init_tier"] >= 3 else (1 if mods["init_tier"] >= 1 else 0),
+                "unlimited_edge_actions": mods["init_tier"] >= 1,
             },
             "wounds": wounds,
             "skills": skills,

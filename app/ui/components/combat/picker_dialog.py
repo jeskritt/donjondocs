@@ -320,6 +320,7 @@ async def open_catalog_picker_dialog(
         hp_in = ac_in = dr_in = mod_in = None
         cr_in = lv_in = role_in = heroic_lv_in = None
         armor_in = phys_in = ment_in = None
+        sra2_arch_in = sra2_tier_in = sra2_fs_in = None
         ds_org_in = ds_role_in = ds_ev_in = ds_lvl_in = ds_stam_in = None
         ds_min_cnt_in = ds_spd_in = ds_stb_in = ds_fs_in = ds_weak_in = None
         dh_type_in = dh_tier_in = dh_diff_in = dh_maj_in = dh_sev_in = None
@@ -393,11 +394,31 @@ async def open_catalog_picker_dialog(
                 ds_fs_in = ui.number("Free Str", value=2, min=0, max=50, step=1).props("dense outlined").classes("w-20")
             ds_weak_in = ui.input("Weaknesses", value="").props("dense outlined").classes("w-full mt-1")
         elif sra2_mode:
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                sra2_arch_in = ui.select(
+                    options={"regular_npc": "Regular NPC (no Edge)", "prime_npc": "Prime NPC (has Edge)", "pc": "Runner (PC)"},
+                    value="regular_npc",
+                    label="Archetype",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[150px]")
+                sra2_tier_in = ui.select(
+                    options={
+                        0: "Standard (1 Act)",
+                        1: "Init T1 (+1E/1-fight)",
+                        2: "Init T2 (2 Act/narr)",
+                        3: "Init T3 (2 Act, +2E)",
+                    },
+                    value=0,
+                    label="Init Amp Tier",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[150px]")
+                sra2_fs_in = ui.select(
+                    options={"none": "None", "null": "Null", "low": "Low", "high": "High", "extreme": "Extreme"},
+                    value="low",
+                    label="Fighting Spirit",
+                ).props("dense outlined options-dense").classes("w-32")
             with ui.row().classes("w-full gap-2 mt-1"):
                 armor_in = ui.number("Armor", value=0, min=0, step=1).props("dense outlined").classes("w-20")
-                mod_in = ui.number("AGI / Init", value=2, step=1).props("dense outlined").classes("w-24")
-                phys_in = ui.input("Phys (L/S/I)", value="3 / 6 / 9").props("dense outlined").classes("flex-1")
-                ment_in = ui.input("Mental (L/S/I)", value="3 / 6 / 9").props("dense outlined").classes("flex-1")
+                phys_in = ui.input("Phys (DV > L/S/I)", value="3 / 6 / 9").props("dense outlined").classes("flex-1")
+                ment_in = ui.input("Mental (DV > L/S/I)", value="3 / 6 / 9").props("dense outlined").classes("flex-1")
         else:
             with ui.row().classes("w-full gap-2 mt-1"):
                 hp_in = ui.number("HP", value=10, min=0, step=1).props("dense outlined").classes("flex-1")
@@ -508,6 +529,13 @@ async def open_catalog_picker_dialog(
                 ment_in.set_value(" / ".join(str(x) for x in ment))
                 parsed_meta["light_count"] = int(parsed.get("light_count", 2))
                 parsed_meta["serious_count"] = int(parsed.get("serious_count", 1))
+                parsed_meta["sra2_init_realm"] = str(parsed.get("init_realm") or "all")
+                if sra2_arch_in is not None:
+                    sra2_arch_in.set_value(str(parsed.get("archetype") or "regular_npc"))
+                if sra2_tier_in is not None:
+                    sra2_tier_in.set_value(int(parsed.get("init_tier", 0)))
+                if sra2_fs_in is not None:
+                    sra2_fs_in.set_value(str(parsed.get("fighting_spirit") or "low"))
             else:
                 base_hp_v = int(parsed.get("hp_max", 10))
                 base_ac_v = int(parsed.get("ac", 10))
@@ -825,6 +853,11 @@ async def open_catalog_picker_dialog(
                 elif sra2_mode:
                     l_cnt = max(1, min(6, parsed_meta["light_count"]))
                     s_cnt = max(1, min(4, parsed_meta["serious_count"]))
+                    arch_v = str(sra2_arch_in.value or "regular_npc") if sra2_arch_in is not None else "regular_npc"
+                    init_t = max(0, min(3, int(sra2_tier_in.value or 0))) if sra2_tier_in is not None else 0
+                    init_r = str(parsed_meta.get("sra2_init_realm") or "all")
+                    fs_v = str(sra2_fs_in.value or "none") if sra2_fs_in is not None else "none"
+                    default_edge = 3 if arch_v in ("pc", "prime_npc") else 0
                     c_obj = Combatant(
                         id=str(uuid.uuid4()),
                         name=nm[:100],
@@ -846,6 +879,12 @@ async def open_catalog_picker_dialog(
                             mental_thresholds=_parse_tri(ment_in.value or ""),
                             light=[False] * l_cnt,
                             serious=[False] * s_cnt,
+                            archetype=arch_v,  # type: ignore[arg-type]
+                            init_tier=init_t,
+                            init_realm=init_r if init_r in ("all", "physical", "astral", "vr") else "all",  # type: ignore[arg-type]
+                            edge_current=default_edge,
+                            edge_base=default_edge,
+                            fighting_spirit=fs_v,  # type: ignore[arg-type]
                         ),
                     )
                 else:
@@ -997,6 +1036,7 @@ async def open_my_characters_picker_dialog(
                             ),
                         )
                     elif is_sra2_style(ch.style):
+                        init_r = str(stats.get("init_realm") or "all")
                         c_obj = Combatant(
                             id=str(uuid.uuid4()),
                             name=stats["name"][:100],
@@ -1014,6 +1054,12 @@ async def open_my_characters_picker_dialog(
                                 serious=stats.get("serious", [False]),
                                 incapacitated=bool(stats.get("incapacitated", False)),
                                 stim_patch_active=bool(stats.get("stim_patch_active", False)),
+                                archetype="pc",
+                                edge_current=int(stats.get("edge_current", 3)),
+                                edge_base=int(stats.get("edge_base", 3)),
+                                init_tier=max(0, min(3, int(stats.get("init_tier", 0)))),
+                                init_realm=init_r if init_r in ("all", "physical", "astral", "vr") else "all",  # type: ignore[arg-type]
+                                light_wound_disadv=bool(stats.get("light_wound_disadv", False)),
                             ),
                         )
                     else:

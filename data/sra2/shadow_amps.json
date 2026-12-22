@@ -35,7 +35,7 @@
     {
       "name": "Cyberjack MCT Decker-Pro",
       "description": "DNI; cold-sim & hot-sim VR; +1 Edge/scene, +1 action/narration, and unlimited extra actions while in VR.",
-      "features": {"amp_type": "Cyberware", "rating": 7, "essence_cost": 1.0, "effects": []},
+      "features": {"amp_type": "Cyberware", "rating": 7, "essence_cost": 1.0, "effects": [{"kind": "initiative_enhancement", "target": "vr", "value": 2, "note": "Init T2 (VR): +1 Edge/scene, +1 Action/narration, unlimited Edge actions"}]},
       "reference": "SRA2 Core"
     },
     {
@@ -46,8 +46,8 @@
     },
     {
       "name": "Dassault MilRig+ Vehicle Control Rig",
-      "description": "DNI, cold-sim & hot-sim VR, Vehicle Control Rig, and integrated RCC capacity.",
-      "features": {"amp_type": "Cyberware", "rating": 9, "essence_cost": 1.0, "effects": []},
+      "description": "DNI, cold-sim & hot-sim VR, Vehicle Control Rig, and integrated RCC capacity (+1 Edge/scene, +1 action/narration, unlimited extra actions while jumped-in).",
+      "features": {"amp_type": "Cyberware", "rating": 9, "essence_cost": 1.0, "effects": [{"kind": "initiative_enhancement", "target": "vr", "value": 2, "note": "Init T2 (VR/Jumped-In): +1 Edge/scene, +1 Action/narration"}]},
       "reference": "SRA2 Core"
     },
     {
@@ -83,7 +83,7 @@
     {
       "name": "Wired Reflexes",
       "description": "+1 Edge per action scene, +1 action per narration, no limit on extra actions per turn.",
-      "features": {"amp_type": "Cyberware", "rating": 6, "essence_cost": 1.0, "effects": []},
+      "features": {"amp_type": "Cyberware", "rating": 6, "essence_cost": 1.0, "effects": [{"kind": "initiative_enhancement", "target": "all", "value": 2, "note": "Init T2: +1 Edge/scene, +1 Action/narration, unlimited Edge actions"}]},
       "reference": "SRA2 Core"
     },
     {
@@ -125,7 +125,7 @@
     {
       "name": "Synaptic Booster",
       "description": "+1 Edge per action scene, +1 action per narration, no limit on extra actions per turn.",
-      "features": {"amp_type": "Bioware", "rating": 7, "essence_cost": 0.5, "effects": []},
+      "features": {"amp_type": "Bioware", "rating": 7, "essence_cost": 0.5, "effects": [{"kind": "initiative_enhancement", "target": "all", "value": 2, "note": "Init T2: +1 Edge/scene, +1 Action/narration, unlimited Edge actions"}]},
       "reference": "SRA2 Core"
     },
     {
@@ -161,7 +161,7 @@
     {
       "name": "Improved Reflexes (Adept)",
       "description": "+1 Edge per action scene, +1 action per narration, no limit on extra actions per turn.",
-      "features": {"amp_type": "Adept Power", "rating": 6, "essence_cost": 0.0, "effects": []},
+      "features": {"amp_type": "Adept Power", "rating": 6, "essence_cost": 0.0, "effects": [{"kind": "initiative_enhancement", "target": "all", "value": 2, "note": "Init T2: +1 Edge/scene, +1 Action/narration, unlimited Edge actions"}]},
       "reference": "SRA2 Core"
     },
     {

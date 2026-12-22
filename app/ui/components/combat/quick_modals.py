@@ -199,8 +199,10 @@ def open_quick_sra2_dv_dialog(
     get_state: Callable[[], CombatEncounterState],
     combatant_id: str,
     save_state: SaveStateFn,
+    *,
+    is_active_narration: bool = False,
 ) -> None:
-    """Quick incoming-DV damage calculator for Shadowrun: Anarchy 2.0 combatants."""
+    """Quick incoming-DV damage calculator for Shadowrun: Anarchy 2.0 combatants (strict DV > threshold, p. 68)."""
     cur = _find_combatant(get_state(), combatant_id)
     if cur is None:
         return
@@ -212,18 +214,21 @@ def open_quick_sra2_dv_dialog(
         with ui.row().classes("w-full flex-wrap gap-2 mt-1"):
             ui.badge(f"Armor {w.armor}", color="cyan-9").classes("text-xs font-mono")
             ui.badge(
-                f"Phys {' / '.join(str(x) for x in w.phys_thresholds)}",
+                f"Phys DV > {' / '.join(str(x) for x in w.phys_thresholds)}",
                 color="red-9",
             ).props("outline").classes("text-xs font-mono")
             ui.badge(
-                f"Mental {' / '.join(str(x) for x in w.mental_thresholds)}",
+                f"Mental DV > {' / '.join(str(x) for x in w.mental_thresholds)}",
                 color="purple-9",
             ).props("outline").classes("text-xs font-mono")
+        ui.label(
+            "SRA2 p. 68: DV ≤ Light = no wound · DV > Light = Light wound (Disadvantage until end of next narration) · DV > Serious = Serious · DV > Incap = Incapacitated."
+        ).classes("text-[11px] text-gray-400 mt-1")
         if cur.immunities:
             ui.badge(f"Imm: {cur.immunities}", color="purple-9").classes("text-[11px] mt-1")
 
         track_toggle = ui.toggle(
-            options={"physical": "Physical", "mental": "Mental / Stun"},
+            options={"physical": "Physical", "mental": "Mental / Biofeedback"},
             value="physical",
         ).props("dense unelevated size=sm").classes("w-full mt-2")
 
@@ -232,7 +237,7 @@ def open_quick_sra2_dv_dialog(
             value=None,
             min=0,
             step=1,
-            placeholder="Enter attack DV…",
+            placeholder="Weapon DV + Net Hits…",
         ).props("dense outlined autofocus").classes("w-full mt-2")
 
         async def _apply_dv():
@@ -246,6 +251,7 @@ def open_quick_sra2_dv_dialog(
                 live_c.sra2,
                 dv,
                 track=track_toggle.value or "physical",  # type: ignore[arg-type]
+                is_active_narration=is_active_narration,
             )
             updated_c = live_c.model_copy(update={"sra2": new_w})
             await save_state(_replace_combatant(live_state, updated_c))
@@ -266,6 +272,8 @@ def open_quick_sra2_dv_dialog(
                         "light": [False] * len(live_c.sra2.light),
                         "serious": [False] * len(live_c.sra2.serious),
                         "incapacitated": False,
+                        "light_wound_disadv": False,
+                        "light_wound_taken_this_narration": False,
                     }
                 )
                 await save_state(_replace_combatant(live_state, live_c.model_copy(update={"sra2": cleared})))
@@ -837,7 +845,7 @@ def open_combatant_editor_dialog(
             grp_in = ui.select(
                 options=group_opts,
                 value=(existing.group_id or "") if (is_edit and existing.group_id in group_opts) else "",
-                label="Initiative Group",
+                label="Narration Group" if sra2_mode else "Initiative Group",
             ).props("dense outlined").classes("flex-1")
 
         with ui.row().classes("w-full gap-4 items-center mt-1"):
@@ -859,7 +867,7 @@ def open_combatant_editor_dialog(
             )
 
         init_in = mod_in = None
-        if not draw_steel_mode and not daggerheart_mode:
+        if not draw_steel_mode and not daggerheart_mode and not sra2_mode:
             with ui.row().classes("w-full gap-2 mt-1"):
                 init_in = ui.number(
                     "Initiative (blank = unrolled)",
@@ -867,7 +875,7 @@ def open_combatant_editor_dialog(
                     step=1,
                 ).props("dense outlined").classes("flex-1")
                 mod_in = ui.number(
-                    "AGI / Init Mod" if sra2_mode else "Init Mod",
+                    "Init Mod",
                     value=existing.init_mod if is_edit else 0,
                     step=1,
                 ).props("dense outlined").classes("flex-1")
@@ -876,6 +884,8 @@ def open_combatant_editor_dialog(
         hp_max_in = hp_cur_in = hp_temp_in = ac_in = dr_in = None
         cr_in = level_in = role_in = heroic_lv_in = calc_inc_in = None
         armor_in = phys_in = ment_in = light_cnt_in = ser_cnt_in = None
+        sra2_arch_in = sra2_tier_in = sra2_realm_in = sra2_edge_cur_in = sra2_edge_base_in = None
+        sra2_fs_in = sra2_range_in = None
         ds_org_in = ds_role_in = ds_ev_in = ds_min_cnt_in = ds_min_ea_in = None
         ds_spd_in = ds_stb_in = ds_sz_in = ds_fs_in = ds_weak_in = ds_cap_in = ds_fam_in = ds_tpr_in = None
         dh_type_in = dh_tier_in = dh_diff_in = dh_maj_in = dh_sev_in = dh_hp_marked_in = None
@@ -1007,15 +1017,70 @@ def open_combatant_editor_dialog(
                 ds_cap_in = ui.input("With Captain (Minions)", value=ds_cur.with_captain).props("dense outlined").classes("flex-1")
             ds_weak_in = ui.input("Damage Weaknesses", value=ds_cur.weaknesses).props("dense outlined").classes("w-full mt-1")
         elif sra2_mode:
-            w = existing.sra2 if is_edit else Sra2CombatWounds()
+            w = existing.sra2 if is_edit else Sra2CombatWounds(
+                archetype="pc" if (disp_in.value == "friendly") else "regular_npc",
+                edge_current=3 if (disp_in.value == "friendly") else 0,
+                edge_base=3 if (disp_in.value == "friendly") else 0,
+            )
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                sra2_arch_in = ui.select(
+                    options={
+                        "pc": "Runner (PC — has Edge)",
+                        "prime_npc": "Prime NPC (has Edge)",
+                        "regular_npc": "Regular NPC (no Edge)",
+                    },
+                    value=w.archetype,
+                    label="Archetype",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[160px]")
+                sra2_fs_in = ui.select(
+                    options={
+                        "none": "None (PC)",
+                        "null": "Null (surrenders)",
+                        "low": "Low (1st Light)",
+                        "high": "High (1st Serious)",
+                        "extreme": "Extreme (Incap)",
+                    },
+                    value=w.fighting_spirit,
+                    label="Fighting Spirit",
+                ).props("dense outlined options-dense").classes("w-36")
+                sra2_range_in = ui.select(
+                    options={"close": "Close", "short": "Short", "medium": "Medium", "long": "Long"},
+                    value=w.range_band,
+                    label="Range",
+                ).props("dense outlined options-dense").classes("w-28")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap"):
+                sra2_tier_in = ui.select(
+                    options={
+                        0: "Standard (1 Act, max 1E extra)",
+                        1: "Tier 1 (+1E/scene, ∞ Edge Act)",
+                        2: "Tier 2 (+1 Act/narr, +1E/scene)",
+                        3: "Tier 3 (+1 Act/narr, +2E/scene)",
+                    },
+                    value=w.init_tier,
+                    label="Initiative Amp Enhancement",
+                ).props("dense outlined options-dense").classes("flex-1 min-w-[200px]")
+                sra2_realm_in = ui.select(
+                    options={
+                        "all": "All Realms",
+                        "physical": "Physical Only",
+                        "astral": "Astral Only",
+                        "vr": "VR / Jumped-In",
+                    },
+                    value=w.init_realm,
+                    label="Amp Realm",
+                ).props("dense outlined options-dense").classes("w-36")
+            with ui.row().classes("w-full gap-2 mt-1 flex-wrap") as edge_row:
+                sra2_edge_cur_in = ui.number("Current Edge", value=w.edge_current, min=0, max=99, step=1).props("dense outlined").classes("flex-1")
+                sra2_edge_base_in = ui.number("Base Edge", value=w.edge_base, min=0, max=99, step=1).props("dense outlined").classes("flex-1")
+                edge_row.bind_visibility_from(sra2_arch_in, "value", backward=lambda v: v in ("pc", "prime_npc"))
             with ui.row().classes("w-full gap-2 mt-1"):
                 armor_in = ui.number("Armor", value=w.armor, min=0, step=1).props("dense outlined").classes("w-24")
                 phys_in = ui.input(
-                    "Physical Thresholds (L/S/I)",
+                    "Physical Thresholds (DV > L/S/I)",
                     value=" / ".join(str(x) for x in w.phys_thresholds),
                 ).props("dense outlined").classes("flex-1")
                 ment_in = ui.input(
-                    "Mental Thresholds (L/S/I)",
+                    "Mental Thresholds (DV > L/S/I)",
                     value=" / ".join(str(x) for x in w.mental_thresholds),
                 ).props("dense outlined").classes("flex-1")
             with ui.row().classes("w-full gap-2 mt-1"):
@@ -1226,6 +1291,7 @@ def open_combatant_editor_dialog(
                 s_cnt = max(1, min(4, int(ser_cnt_in.value or 1)))
                 new_light = (prev_w.light + [False] * l_cnt)[:l_cnt]
                 new_ser = (prev_w.serious + [False] * s_cnt)[:s_cnt]
+                arch_v = str(sra2_arch_in.value or "regular_npc")
                 sra2_val = prev_w.model_copy(
                     update={
                         "armor": max(0, int(armor_in.value or 0)),
@@ -1233,6 +1299,13 @@ def open_combatant_editor_dialog(
                         "mental_thresholds": _parse_tri(ment_in.value or "", prev_w.mental_thresholds),
                         "light": new_light,
                         "serious": new_ser,
+                        "archetype": arch_v,
+                        "init_tier": max(0, min(3, int(sra2_tier_in.value or 0))),
+                        "init_realm": str(sra2_realm_in.value or "all"),
+                        "edge_current": max(0, min(99, int(sra2_edge_cur_in.value or 0))) if arch_v in ("pc", "prime_npc") else 0,
+                        "edge_base": max(0, min(99, int(sra2_edge_base_in.value or 0))) if arch_v in ("pc", "prime_npc") else 0,
+                        "fighting_spirit": str(sra2_fs_in.value or "none"),
+                        "range_band": str(sra2_range_in.value or "short"),
                     }
                 )
                 extra = {"sra2": sra2_val}

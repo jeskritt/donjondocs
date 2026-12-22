@@ -70,6 +70,10 @@ DaggerheartAdversaryType = Literal[
     "environment",
 ]
 DaggerheartCountdownKind = Literal["standard", "loop", "progress", "consequence"]
+Sra2Archetype = Literal["pc", "prime_npc", "regular_npc"]
+Sra2InitRealm = Literal["all", "physical", "astral", "vr"]
+Sra2FightingSpirit = Literal["none", "null", "low", "high", "extreme"]
+Sra2RangeBand = Literal["close", "short", "medium", "long"]
 
 
 def _uuid() -> str:
@@ -87,7 +91,7 @@ class ActiveCondition(BaseModel):
 
 
 class Sra2CombatWounds(BaseModel):
-    """Shadowrun: Anarchy 2.0 Condition Monitor & Wound Thresholds for a combatant."""
+    """Shadowrun: Anarchy 2.0 combatant state: Condition Monitor, Wound Disadvantage, Actions, Initiative Amps, Edge & Morale."""
 
     armor: int = Field(default=0, ge=0, le=30)
     phys_thresholds: list[int] = Field(default_factory=lambda: [3, 6, 9], min_length=3, max_length=3)
@@ -96,6 +100,36 @@ class Sra2CombatWounds(BaseModel):
     serious: list[bool] = Field(default_factory=lambda: [False], max_length=4)
     incapacitated: bool = False
     stim_patch_active: bool = False
+    # Narrative play, actions, initiative enhancements & Edge (SRA2 pp. 61, 65-70, 77-82)
+    archetype: Sra2Archetype = "regular_npc"
+    init_tier: int = Field(default=0, ge=0, le=3)
+    init_realm: Sra2InitRealm = "all"
+    init_realm_active: bool = True
+    actions_spent: int = Field(default=0, ge=0, le=12)
+    edge_extra_actions_this_turn: int = Field(default=0, ge=0, le=12)
+    npc_bonus_action_used: bool = False
+    moved_this_turn: bool = False
+    narration_done: bool = False
+    edge_current: int = Field(default=0, ge=0, le=99)
+    edge_base: int = Field(default=0, ge=0, le=99)
+    scene_edge_granted: bool = False
+    # Light wound Disadvantage lasts until end of next narration (SRA2 p. 67)
+    light_wound_disadv: bool = False
+    light_wound_taken_this_narration: bool = False
+    fighting_spirit: Sra2FightingSpirit = "none"
+    range_band: Sra2RangeBand = "short"
+    narration_order: int = Field(default=0, ge=0, le=9999)
+
+
+class Sra2EncounterState(BaseModel):
+    """Shadowrun: Anarchy 2.0 encounter-level play state: Shared Planning Pool, optional Threat Pool & Wound variant."""
+
+    planning_pool: int = Field(default=0, ge=0, le=99)
+    planning_pool_start: int = Field(default=0, ge=0, le=99)
+    use_threat_pool: bool = False
+    threat_pool: int = Field(default=0, ge=0, le=99)
+    worsening_wounds: bool = False
+    scene_started: bool = False
 
 
 class DrawSteelCombatantState(BaseModel):
@@ -121,6 +155,8 @@ class DrawSteelCombatantState(BaseModel):
     monster_family: str = Field(default="", max_length=80)
     turns_per_round: int = Field(default=1, ge=1, le=4)
     turns_taken_this_round: int = Field(default=0, ge=0, le=4)
+    narration_order: int = Field(default=0, ge=0, le=9999)
+    narration_done: bool = False
     villain_actions_used: list[bool] = Field(
         default_factory=lambda: [False, False, False], min_length=3, max_length=3
     )
@@ -227,6 +263,8 @@ class InitiativeGroup(BaseModel):
     tie_breaker: int = Field(default=0, ge=-999, le=999)
     turns_per_round: int = Field(default=1, ge=1, le=4)
     turns_taken_this_round: int = Field(default=0, ge=0, le=4)
+    narration_order: int = Field(default=0, ge=0, le=9999)
+    narration_done: bool = False
 
 
 class Combatant(BaseModel):
@@ -319,6 +357,7 @@ class CombatEncounterState(BaseModel):
     difficulty: EncounterDifficultyConfig = Field(default_factory=EncounterDifficultyConfig)
     draw_steel: DrawSteelEncounterState = Field(default_factory=DrawSteelEncounterState)
     daggerheart: DaggerheartEncounterState = Field(default_factory=DaggerheartEncounterState)
+    sra2: Sra2EncounterState = Field(default_factory=Sra2EncounterState)
 
 
 class EncounterGroupCreate(BaseModel):

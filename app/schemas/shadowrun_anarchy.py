@@ -98,6 +98,7 @@ class AmpEffect(BaseModel):
         "serious_wound_box",
         "unarmed_dv_bonus",
         "mental_protection",
+        "initiative_enhancement",
         "narrative",
     ] = "narrative"
     target: str = ""
