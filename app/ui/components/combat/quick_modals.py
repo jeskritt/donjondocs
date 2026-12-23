@@ -215,12 +215,12 @@ def open_quick_sra2_dv_dialog(
             ui.badge(f"Armor {w.armor}", color="cyan-9").classes("text-xs font-mono")
             ui.badge(
                 f"Phys DV > {' / '.join(str(x) for x in w.phys_thresholds)}",
-                color="red-9",
-            ).props("outline").classes("text-xs font-mono")
+                color="red-4",
+            ).props("outline").classes("text-xs font-mono bg-red-950/40")
             ui.badge(
                 f"Mental DV > {' / '.join(str(x) for x in w.mental_thresholds)}",
-                color="purple-9",
-            ).props("outline").classes("text-xs font-mono")
+                color="purple-3",
+            ).props("outline").classes("text-xs font-mono bg-purple-950/40")
         ui.label(
             "SRA2 p. 68: DV ≤ Light = no wound · DV > Light = Light wound (Disadvantage until end of next narration) · DV > Serious = Serious · DV > Incap = Incapacitated."
         ).classes("text-[11px] text-gray-400 mt-1")

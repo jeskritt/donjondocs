@@ -103,7 +103,7 @@ def test_sra2_narrative_combat_tracker_e2e(
     dlg.get_by_label("Incoming DV").fill("6")
     dlg.get_by_role("button", name="Apply DV").click()
     expect(page.get_by_text("DISADV (Light)").first).to_be_visible()
-    expect(page.get_by_text("1 Wound Disadv")).to_be_visible()
+    expect(page.get_by_text("Wound Disadv: Cipher")).to_be_visible()
 
     # 11. Advance to Cipher's narration (still DISADV (Light)), then finish -> auto-clears!
     page.get_by_role("button", name="Next Narration").click()
@@ -152,7 +152,7 @@ def test_sra2_example_adventure_pack_import_and_gallery(
     page.get_by_link("Pier 47 Warehouse — Matrix & Wetwork Extraction").first.click() if hasattr(page, "get_by_link") else page.get_by_role("link", name="Pier 47 Warehouse — Matrix & Wetwork Extraction").first.click()
     expect(page.get_by_text("Turn 1")).to_be_visible()
     expect(page.get_by_text("Spotlight: Wild Jane")).to_be_visible()
-    expect(page.get_by_text("2 Wound Disadv")).to_be_visible()
+    expect(page.get_by_text("Wound Disadv: Lightning, Dock Guard")).to_be_visible()
     expect(page.get_by_text("Defend Only", exact=True)).to_be_visible()
     expect(page.get_by_text("Morale!", exact=True)).to_be_visible()
 

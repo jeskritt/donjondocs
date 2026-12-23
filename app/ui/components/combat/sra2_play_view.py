@@ -67,9 +67,9 @@ _RANGE_LABELS = {
 }
 
 _ARCHETYPE_LABELS = {
-    "pc": ("PC", "emerald-9"),
-    "prime_npc": ("Prime", "purple-9"),
-    "regular_npc": ("NPC", "slate-8"),
+    "pc": ("PC", "emerald-4"),
+    "prime_npc": ("Prime", "purple-3"),
+    "regular_npc": ("NPC", "blue-grey-4"),
 }
 
 _INIT_TIER_TIPS = {
@@ -447,9 +447,9 @@ def render_sra2_play_view(
         dlg.open()
 
     # --- Sticky Narrative Control Bar ---
-    with ui.card().classes("w-full p-3 mb-3 border border-cyan-900/70 bg-slate-900/85"):
+    with ui.card().classes("w-full p-3 mb-3 border border-cyan-900/70 bg-slate-900/85 gap-2"):
+        # Row 1: Turn & Spotlight (left) | Encounter-wide Wound Disadv & Shared Pools (right)
         with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
-            # Left: Turn badge, active spotlight, wound-disadvantage alert chip
             with ui.row().classes("items-center gap-2 flex-wrap"):
                 ui.badge(f"Turn {state.round}", color="cyan-9").classes("text-sm font-bold px-2.5 py-1 font-mono")
                 if active_slot is not None:
@@ -458,17 +458,22 @@ def render_sra2_play_view(
                     ui.label("Narrative Order — click Next Narration or spotlight any slot").classes(
                         "text-xs text-gray-400 italic"
                     )
+
+            with ui.row().classes("items-center gap-2 flex-wrap"):
                 if disadv_combatants:
-                    disadv_tip = "Wound Disadvantage (hits on 6s only): " + ", ".join(
+                    disadv_tip = "Combatants currently suffering Wound Disadvantage (hits on 6s only): " + ", ".join(
                         f"{nm} ({lbl})" for nm, lbl in disadv_combatants
                     )
+                    shown_names = ", ".join(nm for nm, _ in disadv_combatants[:2])
+                    if len(disadv_combatants) > 2:
+                        disadv_badge_txt = f"Wound Disadv ({len(disadv_combatants)}): {shown_names} +{len(disadv_combatants) - 2}"
+                    else:
+                        disadv_badge_txt = f"Wound Disadv: {shown_names}"
                     ui.badge(
-                        f"{len(disadv_combatants)} Wound Disadv",
+                        disadv_badge_txt,
                         color="amber-9",
-                    ).classes("text-[11px] font-semibold").tooltip(disadv_tip)
+                    ).props("outline").classes("text-[11px] font-semibold text-amber-300").tooltip(disadv_tip)
 
-            # Middle: Shared Planning Pool (+ Optional Threat Pool)
-            with ui.row().classes("items-center gap-2 flex-wrap"):
                 with ui.row().classes(
                     "items-center gap-1 px-2 py-0.5 rounded bg-slate-950/70 border border-amber-800/60"
                 ).tooltip(
@@ -514,7 +519,8 @@ def render_sra2_play_view(
                                 "unelevated dense no-caps size=xs"
                             ).classes("text-[10px] px-1.5")
 
-            # Right: Primary flow buttons
+        # Row 2: Scene flow controls (left) | Rules & Reference button (bottom-right under Planning Pool)
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
             with ui.row().classes("items-center gap-1.5 flex-wrap"):
                 ui.button("Next Narration", icon="skip_next", on_click=_next_narration).props(
                     "unelevated dense color=primary"
@@ -552,10 +558,6 @@ def render_sra2_play_view(
                         "Grant start-of-scene bonus Edge from Initiative Enhancement Amps (+1E T1-2, +2E T3)"
                     )
 
-                ui.button("Rules", icon="menu_book", on_click=_open_rules_dialog, color=None).props(
-                    "flat dense no-caps"
-                ).classes("text-cyan-300 text-xs").tooltip("SRA2 Combat Rules, Risk Table & Optional Rules")
-
                 if hidden_combatants:
                     ui.button(
                         f"Waves ({len(hidden_combatants)})",
@@ -573,6 +575,12 @@ def render_sra2_play_view(
                     value=state.auto_expand_active,
                     on_change=lambda e: _toggle_auto_expand(bool(e.value)),
                 ).props("dense").classes("text-xs text-gray-300 ml-1")
+
+            ui.button("Rules", icon="menu_book", on_click=_open_rules_dialog, color=None).props(
+                "outline dense no-caps"
+            ).classes("text-cyan-300 text-xs bg-cyan-950/30").tooltip(
+                "SRA2 Combat Rules, Risk Table & Optional Threat Pool / Worsening Wounds"
+            )
 
     if not slots:
         with ui.card().classes("w-full p-8 text-center"):
@@ -947,16 +955,16 @@ def render_sra2_play_view(
                     with ui.row().classes("w-full items-center gap-3 flex-wrap"):
                         ui.badge(
                             f"Physical DV > {' / '.join(str(x) for x in w.phys_thresholds)}",
-                            color="red-9",
-                        ).props("outline").classes("text-xs font-mono")
+                            color="red-4",
+                        ).props("outline").classes("text-xs font-mono bg-red-950/40")
                         ui.badge(
                             f"Mental DV > {' / '.join(str(x) for x in w.mental_thresholds)}",
-                            color="purple-9",
-                        ).props("outline").classes("text-xs font-mono")
+                            color="purple-3",
+                        ).props("outline").classes("text-xs font-mono bg-purple-950/40")
                         if w.fighting_spirit != "none":
                             ui.badge(
                                 f"Fighting Spirit: {w.fighting_spirit.title()}",
-                                color="rose-9" if morale_msg else "slate-8",
+                                color="rose-3" if morale_msg else "blue-grey-3",
                             ).props("outline").classes("text-xs")
                         ui.checkbox(
                             "Stim Patch",
@@ -978,10 +986,10 @@ def render_sra2_play_view(
                         ui.label(f"⚠ {morale_msg}").classes("text-xs text-rose-300 font-medium")
 
                     mod_rows = [
-                        ("Vulnerabilities", c.vulnerabilities, "red-9"),
-                        ("Resistances", c.resistances, "blue-9"),
-                        ("Immunities", c.immunities, "purple-9"),
-                        ("Condition Immunities", c.condition_immunities, "grey-8"),
+                        ("Vulnerabilities", c.vulnerabilities, "red-3"),
+                        ("Resistances", c.resistances, "blue-3"),
+                        ("Immunities", c.immunities, "purple-3"),
+                        ("Condition Immunities", c.condition_immunities, "blue-grey-3"),
                     ]
                     present_mods = [(lbl, val, col) for lbl, val, col in mod_rows if val]
                     if present_mods:

@@ -517,7 +517,7 @@ def render_setup_view(
                             "text-[11px] font-mono text-gray-400"
                         )
                 elif sra2_mode:
-                    arch_map = {"pc": ("PC", "emerald-9"), "prime_npc": ("Prime", "purple-9"), "regular_npc": ("NPC", "slate-8")}
+                    arch_map = {"pc": ("PC", "emerald-4"), "prime_npc": ("Prime", "purple-3"), "regular_npc": ("NPC", "blue-grey-4")}
                     a_lbl, a_col = arch_map.get(c.sra2.archetype, ("NPC", "slate-8"))
                     ui.badge(a_lbl, color=a_col).props("outline").classes("text-[10px] font-mono")
                     if c.sra2.init_tier > 0:
