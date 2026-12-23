@@ -90,7 +90,7 @@ alembic upgrade head
 ### 4. Create your admin account
 
 ```bash
-python cli.py create-user --username gm --email gm@example.com --password "YourPassword123!" --role admin
+python cli.py create-user --username gamemaster --email gm@example.com --password "YourPassword123!" --role admin
 ```
 
 ### 5. Start the server and play

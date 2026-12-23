@@ -49,6 +49,7 @@ _EFFECT_KINDS = {
     "serious_wound_box": "+1 Serious Wound Box",
     "unarmed_dv_bonus": "Unarmed DV Bonus",
     "mental_protection": "Mental Protection Bonus",
+    "initiative_enhancement": "Initiative Enhancement (Tier 1–3)",
     "narrative": "Narrative Effect",
 }
 
@@ -197,7 +198,12 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                         with ui.row().classes("w-full items-center justify-between px-2 py-1 rounded bg-gray-800/80 text-xs"):
                             lbl = _EFFECT_KINDS.get(ef["kind"], ef["kind"])
                             tgt = f" → {ef['target']}" if ef.get("target") else ""
-                            ui.label(f"{lbl}{tgt} (+{ef.get('value', 1)})").classes("text-gray-200")
+                            if ef["kind"] == "initiative_enhancement":
+                                tier_v = int(ef.get("value", 1))
+                                realm_txt = f" ({ef['target'].upper()})" if ef.get("target") and ef["target"].lower() != "all" else ""
+                                ui.label(f"Initiative Enhancement Tier {tier_v}{realm_txt}").classes("text-cyan-200")
+                            else:
+                                ui.label(f"{lbl}{tgt} (+{ef.get('value', 1)})").classes("text-gray-200")
                             ui.button(
                                 icon="close",
                                 on_click=lambda i=idx: (effects_state.pop(i), _effects_list.refresh()),
@@ -207,8 +213,8 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
 
             with ui.row().classes("w-full items-end gap-2 mt-1"):
                 ef_kind = ui.select(options=_EFFECT_KINDS, value="rr_skill", label="Effect").props("dense outlined dark").classes("flex-[2]")
-                ef_target = ui.input("Target (Skill/Spec/Attr)", placeholder="e.g. Ranged Weapons or pistols").props("dense outlined dark").classes("flex-[2]")
-                ef_val = ui.number("Value", value=1, min=1, max=3, step=1).props("dense outlined dark").classes("w-20")
+                ef_target = ui.input("Target (Skill/Spec/Attr or Realm)", placeholder="e.g. Ranged Weapons, pistols, or all/physical/astral/vr").props("dense outlined dark").classes("flex-[2]")
+                ef_val = ui.number("Value / Tier", value=1, min=1, max=3, step=1).props("dense outlined dark").classes("w-24")
 
                 def _add_effect():
                     effects_state.append({

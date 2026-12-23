@@ -147,9 +147,23 @@ Switch live among **D&D 2014 DMG**, **Xanathar's Guide**, **D&D 2024 XP Budget**
 
 ## Shadowrun: Anarchy 2.0
 
-Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Run** reset, automatic Essence penalty tracking, Nuyen character-value audit, discrete Light/Serious/Incapacitated wound monitors, Skills with specializations & Risk Reduction, and Shadow Amps.
+### Runner Character Sheet
+
+Dedicated non-5e layout with metatype-capped attributes, Edge tracker & **New Run** reset, automatic Essence penalty tracking, Nuyen character-value audit, discrete Light/Serious/Incapacitated wound monitors, Skills with specializations & Risk Reduction, and Shadow Amps (including structured **Initiative Enhancement** Tiers 1–3).
 
 ![Shadowrun: Anarchy 2.0 Character Sheet](images/shadowrun_anarchy2_char.png)
+
+### Narrative Combat Tracker (Narration Order, Actions, Initiative Amps & Wound Disadvantage)
+
+Zero dice-rolled initiative — **Shadowrun: Anarchy 2.0** encounters run on a GM-ordered **Narration Queue** with drag-and-drop ordering, 1-click **Order** quick-sorts (*Initiative-Enhanced First*, *Runners Act First*, *Threats Act First*), and NPC Groups sharing 1 GM narration. Every combatant tracks clickable **Action pips** (spendable early out-of-turn for Close Combat ripostes/defense, surfacing **`Defend Only`** alerts and 1-click **`Skip`**), **Initiative Enhancement Tiers (1–3)** with live **VR / Astral / Physical** realm toggles and start-of-scene **`Scene +Edge`** grants, **1-Edge Extra Action** interrupts, Personal Edge & Shared **Planning Pool** steppers, **Fighting Spirit** morale warnings, **Range Band** pills, and explicit **Wound Disadvantage** tracking (**`DISADV (Light)`** auto-clearing at the end of the next narration, **`DISADV (Serious)`**, and **Stim Patch** suppression).
+
+![Shadowrun: Anarchy 2.0 Narrative Combat Tracker Play Mode](images/sra2_combat_play.png)
+
+### Combat Rules, Risk Table & Optional Threat Pool Drawer
+
+Built-in quick reference covering Turns & Close Combat simultaneous ripostes, Initiative Enhancements, Edge spends, Range Bands, strict `DV > Threshold` wound rules, Fighting Spirit morale, the official **Risk Dice & Glitches** table, plus encounter toggles for **Shared Storytelling Threat Pool** (with Disaster cap alerts) and **Darker & More Lethal: Worsening Wounds**.
+
+![Shadowrun: Anarchy 2.0 Combat Rules and Risk Reference Drawer](images/sra2_combat_rules_drawer.png)
 
 ---
 

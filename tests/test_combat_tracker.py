@@ -228,31 +228,32 @@ def test_sra2_damage_thresholds_escalation_and_stim_patch():
     w = Sra2CombatWounds(armor=3, phys_thresholds=[6, 9, 12], mental_thresholds=[3, 6, 9])
     assert sra2_wound_penalty(w) == (0, "")
 
-    # DV 5 < 6 -> no wound
-    w, msg = apply_sra2_damage(w, 5, track="physical")
+    # SRA2 p. 68 & p. 72: strict > threshold; DV 6 <= 6 -> no wound
+    w, msg = apply_sra2_damage(w, 6, track="physical")
     assert "No wound" in msg
     assert w.light == [False, False]
 
-    # DV 6 -> Light 1 (-1)
-    w, msg = apply_sra2_damage(w, 6, track="physical")
+    # DV 7 > 6 -> Light 1 (Disadv Light until end of next narration)
+    w, msg = apply_sra2_damage(w, 7, track="physical")
     assert "Light" in msg
-    assert sra2_wound_penalty(w) == (-1, "-1")
+    assert w.light_wound_disadv is True
+    assert sra2_wound_penalty(w) == (-1, "Disadv (Light)")
 
-    # DV 7 -> Light 2
-    w, _ = apply_sra2_damage(w, 7, track="physical")
+    # DV 9 > 6 (still <= 9) -> Light 2
+    w, _ = apply_sra2_damage(w, 9, track="physical")
     assert w.light == [True, True]
 
-    # DV 6 again -> Light full -> escalates to Serious (-2)
-    w, msg = apply_sra2_damage(w, 6, track="physical")
+    # DV 7 again -> Light full -> escalates to Serious (Disadv Serious)
+    w, msg = apply_sra2_damage(w, 7, track="physical")
     assert "Serious" in msg
-    assert sra2_wound_penalty(w) == (-2, "-2")
+    assert sra2_wound_penalty(w) == (-2, "Disadv (Serious)")
 
-    # Stim patch suppresses wound penalty while active
-    w_stim = w.model_copy(update={"stim_patch_active": True})
+    # Stim patch suppresses Serious wound Disadvantage (clearing Light disadv -> "Stim")
+    w_stim = w.model_copy(update={"stim_patch_active": True, "light_wound_disadv": False})
     assert sra2_wound_penalty(w_stim) == (0, "Stim")
 
-    # DV 6 again -> Serious full -> Incapacitated
-    w, msg = apply_sra2_damage(w, 6, track="physical")
+    # DV 7 again -> Serious full -> Incapacitated
+    w, msg = apply_sra2_damage(w, 7, track="physical")
     assert w.incapacitated is True
     assert sra2_wound_penalty(w) == (-99, "Incap")
 

@@ -106,25 +106,37 @@ def render_setup_view(
     die_sides = 6 if sra2_mode else 20
 
     def _open_group_dialog(editing: InitiativeGroup | None = None) -> None:
+        narrative_group = sra2_mode or draw_steel_mode or daggerheart_mode
+        grp_title = (
+            ("Edit Narration Group" if editing else "New Narration Group")
+            if sra2_mode
+            else ("Edit Initiative Group" if editing else "New Initiative Group")
+        )
         with ui.dialog() as dlg, ui.card().classes("w-80").style(DIALOG_CARD_STYLE):
-            ui.label("Edit Initiative Group" if editing else "New Initiative Group").classes(
-                "text-lg font-bold text-white mb-2"
-            )
+            ui.label(grp_title).classes("text-lg font-bold text-white mb-2")
             gname_in = ui.input(
                 "Group Name",
                 value=editing.name if editing else "",
-                placeholder="e.g. Pack Alpha, Archers…",
+                placeholder="e.g. Security Squad, Gangers…" if sra2_mode else "e.g. Pack Alpha, Archers…",
             ).props("dense outlined autofocus").classes("w-full")
-            gmod_in = ui.number(
-                "Group Init Mod",
-                value=editing.init_mod if editing else 0,
-                step=1,
-            ).props("dense outlined").classes("w-full mt-1")
-            ginit_in = ui.number(
-                "Shared Initiative (optional)",
-                value=editing.initiative if editing else None,
-                step=1,
-            ).props("dense outlined").classes("w-full mt-1")
+            gmod_in = (
+                None
+                if narrative_group
+                else ui.number(
+                    "Group Init Mod",
+                    value=editing.init_mod if editing else 0,
+                    step=1,
+                ).props("dense outlined").classes("w-full mt-1")
+            )
+            ginit_in = (
+                None
+                if narrative_group
+                else ui.number(
+                    "Shared Initiative (optional)",
+                    value=editing.initiative if editing else None,
+                    step=1,
+                ).props("dense outlined").classes("w-full mt-1")
+            )
 
             async def _confirm():
                 nm = (gname_in.value or "").strip()
@@ -132,12 +144,13 @@ def render_setup_view(
                     notify_error("Group name is required.")
                     return
                 live = get_state().model_copy(deep=True)
-                init_val = int(ginit_in.value) if ginit_in.value not in (None, "") else None
+                init_val = int(ginit_in.value) if (ginit_in is not None and ginit_in.value not in (None, "")) else None
+                mod_val = int(gmod_in.value or 0) if gmod_in is not None else 0
                 if editing is not None:
                     for g in live.init_groups:
                         if g.id == editing.id:
                             g.name = nm[:80]
-                            g.init_mod = int(gmod_in.value or 0)
+                            g.init_mod = mod_val
                             g.initiative = init_val
                     if init_val is not None:
                         for c in live.combatants:
@@ -148,7 +161,7 @@ def render_setup_view(
                         InitiativeGroup(
                             id=str(uuid.uuid4()),
                             name=nm[:80],
-                            init_mod=int(gmod_in.value or 0),
+                            init_mod=mod_val,
                             initiative=init_val,
                         )
                     )
@@ -295,6 +308,9 @@ def render_setup_view(
                         on_click=_roll_ds_first,
                         color=None,
                     ).props("flat dense no-caps").classes("text-amber-300 text-xs")
+                elif sra2_mode:
+                    ui.badge("Narrative Order • No Init Rolls", color="cyan-9").classes("text-[11px]")
+                    ui.badge(f"Planning {state.sra2.planning_pool}E", color="amber-9").props("outline").classes("text-[11px] font-mono")
                 else:
                     ui.button(
                         f"Roll Missing (d{die_sides})",
@@ -501,6 +517,14 @@ def render_setup_view(
                             "text-[11px] font-mono text-gray-400"
                         )
                 elif sra2_mode:
+                    arch_map = {"pc": ("PC", "emerald-4"), "prime_npc": ("Prime", "purple-3"), "regular_npc": ("NPC", "blue-grey-4")}
+                    a_lbl, a_col = arch_map.get(c.sra2.archetype, ("NPC", "slate-8"))
+                    ui.badge(a_lbl, color=a_col).props("outline").classes("text-[10px] font-mono")
+                    if c.sra2.init_tier > 0:
+                        r_sfx = "" if c.sra2.init_realm == "all" else f" {c.sra2.init_realm.upper()}"
+                        ui.badge(f"⚡ T{c.sra2.init_tier}{r_sfx}", color="cyan-9").classes("text-[10px] font-mono")
+                    if c.sra2.archetype in ("pc", "prime_npc"):
+                        ui.badge(f"E:{c.sra2.edge_current}", color="amber-9").props("outline").classes("text-[10px] font-mono")
                     ui.badge(f"Arm {c.sra2.armor}", color="cyan-9").classes("text-[11px] font-mono")
                     ui.label(f"P {'/'.join(str(x) for x in c.sra2.phys_thresholds)}").classes(
                         "text-[11px] font-mono text-gray-400"
@@ -512,7 +536,7 @@ def render_setup_view(
                     if show_dr and c.dr > 0:
                         ui.badge(f"DR {c.dr}", color="lime-9").classes("text-[11px] font-mono")
 
-                if not draw_steel_mode and not daggerheart_mode:
+                if not draw_steel_mode and not daggerheart_mode and not sra2_mode:
                     if not in_group:
                         init_num = ui.number(
                             value=c.initiative,
@@ -579,9 +603,12 @@ def render_setup_view(
     valid_gids = {g.id for g in state.init_groups}
 
     if state.init_groups:
-        ui.label("Initiative Groups (drag combatants into a group to share one initiative turn)").classes(
-            "text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1"
+        grp_hdr_txt = (
+            "Narration Groups (drag NPCs into a group to share one GM narration)"
+            if sra2_mode
+            else "Initiative Groups (drag combatants into a group to share one initiative turn)"
         )
+        ui.label(grp_hdr_txt).classes("text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1")
         for g in state.init_groups:
             g_members = [c for c in state.combatants if c.group_id == g.id]
             with ui.card().classes("w-full p-2.5 mb-2 border border-cyan-900/60 bg-slate-900/40"):
@@ -595,10 +622,12 @@ def render_setup_view(
                         if draw_steel_mode:
                             grp_ev = sum(int(m.ds.ev or 0) for m in g_members)
                             ui.badge(f"Group EV {grp_ev}", color="pink-10").props("outline").classes("text-[10px] font-mono")
-                        else:
+                        elif sra2_mode:
+                            ui.badge("1 GM Narration", color="cyan-9").props("outline").classes("text-[10px]")
+                        elif not daggerheart_mode:
                             ui.label(f"(mod {g.init_mod:+d})").classes("text-xs text-gray-400 font-mono")
                     with ui.row().classes("items-center gap-1"):
-                        if not draw_steel_mode and not daggerheart_mode:
+                        if not draw_steel_mode and not daggerheart_mode and not sra2_mode:
                             g_init_in = ui.number(
                                 value=g.initiative,
                                 placeholder="Group Init",

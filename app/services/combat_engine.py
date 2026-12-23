@@ -57,18 +57,118 @@ def hp_status(combatant: Combatant) -> HpStatus:
     return "healthy"
 
 
-def sra2_wound_penalty(wounds: Sra2CombatWounds) -> tuple[int, str]:
-    """Compute SRA2 wound dice-pool penalty `(penalty_int, short_label)` respecting Stim Patch."""
+def sra2_wound_status(
+    wounds: Sra2CombatWounds,
+    *,
+    worsening_wounds: bool = False,
+) -> dict[str, object]:
+    """Compute official SRA2 wound Disadvantage status (book pp. 67-69).
+
+    Standard rules:
+    - Light wound: Disadvantage on all Tests until end of next narration (`light_wound_disadv`).
+    - Serious wound: Disadvantage on all Tests until healed (suppressed by Stim Patch).
+    - Incapacitated: Cannot act or move.
+
+    Optional Darker & More Lethal ('Worsening Wounds', p. 69):
+    - Light wounds cause Disadvantage while unhealed (suppressed by Stim Patch).
+    - Serious wounds always cause Disadvantage while unhealed (Stim Patch cannot suppress them).
+    """
     if wounds.incapacitated:
-        return (-99, "Incap")
-    if wounds.stim_patch_active:
-        return (0, "Stim")
+        return {
+            "has_disadv": True,
+            "incapacitated": True,
+            "label": "INCAP",
+            "severity": "critical",
+            "tooltip": "Incapacitated — cannot act, move, or attempt any Test (SRA2 p. 68).",
+        }
+
     serious_checked = sum(1 for b in wounds.serious if b)
-    if serious_checked > 0:
-        return (-2, "-2")
     light_checked = sum(1 for b in wounds.light if b)
-    if light_checked > 0:
-        return (-1, "-1")
+    stim = bool(wounds.stim_patch_active)
+
+    if worsening_wounds:
+        if serious_checked > 0:
+            return {
+                "has_disadv": True,
+                "incapacitated": False,
+                "label": "DISADV (Serious)",
+                "severity": "danger",
+                "tooltip": "Serious wound — Disadvantage on all Tests (hits on 6s only). Under Worsening Wounds, Stim Patches cannot suppress Serious wounds.",
+            }
+        if light_checked > 0:
+            if stim:
+                return {
+                    "has_disadv": False,
+                    "incapacitated": False,
+                    "label": "Stim",
+                    "severity": "teal",
+                    "tooltip": "Stim Patch active — suppressing Light wound Disadvantage (+1 Light wound at end of scene).",
+                }
+            return {
+                "has_disadv": True,
+                "incapacitated": False,
+                "label": "DISADV (Light)",
+                "severity": "warning",
+                "tooltip": "Worsening Wounds active — Light wound imposes Disadvantage (hits on 6s only) until healed.",
+            }
+        return {
+            "has_disadv": False,
+            "incapacitated": False,
+            "label": "Stim" if stim else "",
+            "severity": "teal" if stim else "ok",
+            "tooltip": "Stim Patch active (+1 Light wound at end of scene)." if stim else "",
+        }
+
+    # Standard SRA2 rules (pp. 67-68)
+    if serious_checked > 0 and not stim:
+        return {
+            "has_disadv": True,
+            "incapacitated": False,
+            "label": "DISADV (Serious)",
+            "severity": "danger",
+            "tooltip": "Serious wound — Disadvantage on all Tests (hits on 6s only) until healed or suppressed by a Stim Patch.",
+        }
+    if wounds.light_wound_disadv:
+        return {
+            "has_disadv": True,
+            "incapacitated": False,
+            "label": "DISADV (Light)",
+            "severity": "warning",
+            "tooltip": "Light wound — Disadvantage on all Tests (hits on 6s only) until end of next narration. Clears automatically when narration ends.",
+        }
+    if stim and serious_checked > 0:
+        return {
+            "has_disadv": False,
+            "incapacitated": False,
+            "label": "Stim",
+            "severity": "teal",
+            "tooltip": "Stim Patch active — Serious wound Disadvantage suppressed (+1 Light wound after 15 min).",
+        }
+    return {
+        "has_disadv": False,
+        "incapacitated": False,
+        "label": "Stim" if stim else "",
+        "severity": "teal" if stim else "ok",
+        "tooltip": "Stim Patch active (+1 Light wound after 15 min)." if stim else "",
+    }
+
+
+def sra2_wound_penalty(
+    wounds: Sra2CombatWounds,
+    *,
+    worsening_wounds: bool = False,
+) -> tuple[int, str]:
+    """Return `(severity_code, short_label)` for SRA2 wound status (`0` ok/Stim, `-1` Light Disadv, `-2` Serious Disadv, `-99` Incap)."""
+    st = sra2_wound_status(wounds, worsening_wounds=worsening_wounds)
+    lbl = str(st["label"])
+    if st["incapacitated"]:
+        return (-99, "Incap")
+    if lbl == "DISADV (Serious)":
+        return (-2, "Disadv (Serious)")
+    if lbl == "DISADV (Light)":
+        return (-1, "Disadv (Light)")
+    if lbl == "Stim":
+        return (0, "Stim")
     return (0, "")
 
 
@@ -465,14 +565,15 @@ def apply_sra2_damage(
     dv: int,
     *,
     track: Literal["physical", "mental"] = "physical",
+    is_active_narration: bool = False,
 ) -> tuple[Sra2CombatWounds, str]:
-    """Apply incoming DV against Shadowrun: Anarchy 2.0 wound thresholds.
+    """Apply incoming DV against Shadowrun: Anarchy 2.0 wound thresholds (book pp. 68, 72).
 
-    Thresholds are `[light_thr, serious_thr, incap_thr]`:
-    - `dv < light_thr`: No wound (absorbed by armor/soak).
-    - `light_thr <= dv < serious_thr`: 1 Light wound (escalates to Serious -> Incap if full).
-    - `serious_thr <= dv < incap_thr`: 1 Serious wound (escalates to Incap if full).
-    - `dv >= incap_thr`: Incapacitated.
+    Thresholds are `[light_thr, serious_thr, incap_thr]` using strict `>`:
+    - `dv <= light_thr`: No wound (absorbed by armor/soak).
+    - `light_thr < dv <= serious_thr`: 1 Light wound (sets `light_wound_disadv`; escalates to Serious -> Incap if full).
+    - `serious_thr < dv <= incap_thr`: 1 Serious wound (escalates to Incap if full).
+    - `dv > incap_thr`: Incapacitated.
     """
     w = wounds.model_copy(deep=True)
     thresholds = w.phys_thresholds if track == "physical" else w.mental_thresholds
@@ -482,32 +583,35 @@ def apply_sra2_damage(
         thresholds[2] if len(thresholds) > 2 else 9,
     )
     amt = max(0, int(dv))
-    if amt < light_thr:
-        return w, "No wound (below Light threshold)"
+    if amt <= light_thr:
+        return w, f"No wound (DV {amt} ≤ Light threshold {light_thr})"
 
-    if amt >= incap_thr:
+    if amt > incap_thr:
         w.incapacitated = True
-        return w, "Incapacitated"
+        return w, f"Incapacitated (DV {amt} > {incap_thr})"
 
-    if amt >= serious_thr:
+    if amt > serious_thr:
         for i, filled in enumerate(w.serious):
             if not filled:
                 w.serious[i] = True
-                return w, "Serious wound"
+                return w, f"Serious wound — Disadvantage until healed (DV {amt} > {serious_thr})"
         w.incapacitated = True
-        return w, "Incapacitated (Serious track full)"
+        return w, f"Incapacitated (Serious track full; DV {amt} > {serious_thr})"
 
     # Light wound — escalate if all Light boxes are already marked.
     for i, filled in enumerate(w.light):
         if not filled:
             w.light[i] = True
-            return w, "Light wound"
+            w.light_wound_disadv = True
+            if is_active_narration:
+                w.light_wound_taken_this_narration = True
+            return w, f"Light wound — Disadvantage until end of next narration (DV {amt} > {light_thr})"
     for i, filled in enumerate(w.serious):
         if not filled:
             w.serious[i] = True
-            return w, "Serious wound (Light track full)"
+            return w, f"Serious wound (Light track full; DV {amt} > {light_thr})"
     w.incapacitated = True
-    return w, "Incapacitated (all wound tracks full)"
+    return w, f"Incapacitated (all wound tracks full; DV {amt} > {light_thr})"
 
 
 def move_combatant_to_group(
@@ -1451,3 +1555,618 @@ def spend_daggerheart_fear_feature(
         return out, f"Need {c_val} Fear for {feature_name} (only {out.daggerheart.fear}/12 available)!"
     out.daggerheart.fear -= c_val
     return out, f"Spent {c_val} Fear → {source_name}: {feature_name} ({out.daggerheart.fear}/12 Fear left)"
+
+
+# ---------------------------------------------------------------------------
+# Shadowrun: Anarchy 2.0 Narrative Combat Engine (pp. 61, 65-70, 77-82, 127)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Sra2NarrationSlot:
+    """One narrative turn slot in SRA2 (either a solo PC/NPC or an NPC Group sharing one GM narration)."""
+
+    slot_id: str
+    is_group: bool
+    name: str
+    narration_order: int
+    narration_done: bool
+    members: tuple[Combatant, ...]
+    group: InitiativeGroup | None
+    max_init_tier: int
+    disposition: str
+
+
+def sra2_effective_init_tier(s: Sra2CombatWounds) -> int:
+    """Return active Initiative Enhancement tier (0..3), respecting realm toggle (Physical/Astral/VR)."""
+    if s.init_tier <= 0:
+        return 0
+    if s.init_realm != "all" and not s.init_realm_active:
+        return 0
+    return max(0, min(3, int(s.init_tier)))
+
+
+def sra2_base_actions(s: Sra2CombatWounds) -> int:
+    """Base significant actions per narration: 2 with Tier 2+ Initiative Enhancement, else 1."""
+    return 2 if sra2_effective_init_tier(s) >= 2 else 1
+
+
+def sra2_total_actions_this_turn(s: Sra2CombatWounds) -> int:
+    """Total actions available this turn (base + Edge / Regular NPC extra actions)."""
+    return sra2_base_actions(s) + max(0, int(s.edge_extra_actions_this_turn))
+
+
+def sra2_actions_remaining(s: Sra2CombatWounds) -> int:
+    """Remaining significant actions this turn (0 if incapacitated or all spent)."""
+    if s.incapacitated:
+        return 0
+    return max(0, sra2_total_actions_this_turn(s) - max(0, int(s.actions_spent)))
+
+
+def sra2_unlimited_edge_actions(s: Sra2CombatWounds) -> bool:
+    """Return True when Tier 1+ Initiative Enhancement lifts the 1-extra-action-per-turn Edge cap."""
+    return sra2_effective_init_tier(s) >= 1
+
+
+def sra2_scene_edge_bonus(s: Sra2CombatWounds) -> int:
+    """Scene bonus Edge granted by Initiative Enhancement Amps (PCs & Prime NPCs only; p. 61 & p. 81)."""
+    if s.archetype == "regular_npc":
+        return 0
+    tier = sra2_effective_init_tier(s)
+    if tier >= 3:
+        return 2
+    if tier >= 1:
+        return 1
+    return 0
+
+
+def sra2_can_buy_extra_action(
+    s: Sra2CombatWounds,
+    *,
+    planning_pool: int = 0,
+) -> tuple[bool, str]:
+    """Check whether combatant can gain an extra action right now via Edge or Regular NPC Amp."""
+    if s.incapacitated:
+        return False, "Incapacitated — cannot take actions"
+    if s.archetype == "regular_npc":
+        if sra2_effective_init_tier(s) < 1:
+            return False, "Regular NPCs have no Edge (needs Init Amp T1+ for 1 bonus action/combat)"
+        if s.npc_bonus_action_used:
+            return False, "Regular NPC once-per-combat bonus action already used"
+        return True, "Use Regular NPC 1/combat bonus action (Init Amp, p. 81)"
+
+    if not sra2_unlimited_edge_actions(s) and s.edge_extra_actions_this_turn >= 1:
+        return False, "Max 1 Edge extra action per turn without Init Amp T1+ (p. 77)"
+    if s.edge_current <= 0 and planning_pool <= 0:
+        return False, "No Edge remaining"
+    return True, "Spend 1 Edge for +1 Extra Action (interrupt anytime, p. 77)"
+
+
+def sra2_morale_warning(combatant: Combatant, state: CombatEncounterState) -> str | None:
+    """Check Fighting Spirit morale break conditions (SRA2 p. 82)."""
+    fs = combatant.sra2.fighting_spirit
+    if fs == "none" or combatant.sra2.incapacitated:
+        return None
+    if fs == "null":
+        return "Null Fighting Spirit — avoids combat and surrenders if threatened"
+
+    same_side = [c for c in state.combatants if c.visible and c.disposition == combatant.disposition]
+    total_side = len(same_side)
+    down_side = sum(1 for c in same_side if c.sra2.incapacitated)
+    has_light = any(combatant.sra2.light)
+    has_serious = any(combatant.sra2.serious)
+
+    if fs == "low":
+        if has_light or has_serious:
+            return "Low Fighting Spirit — ceases combat (suffered a wound)"
+        if total_side >= 2 and down_side * 4 >= total_side:
+            return f"Low Fighting Spirit — ≥1/4 allies out ({down_side}/{total_side})"
+    elif fs == "high":
+        if has_serious:
+            return "High Fighting Spirit — ceases combat (suffered a Serious wound)"
+        if total_side >= 2 and down_side * 2 >= total_side:
+            return f"High Fighting Spirit — ≥1/2 allies out ({down_side}/{total_side})"
+    elif fs == "extreme":
+        if total_side >= 2 and down_side * 4 >= total_side * 3:
+            return f"Extreme Fighting Spirit — ≥3/4 allies out ({down_side}/{total_side})"
+    return None
+
+
+def _sra2_slot_members_ids(state: CombatEncounterState, slot_id: str | None) -> set[str]:
+    if not slot_id:
+        return set()
+    grp_ids = {g.id for g in state.init_groups}
+    if slot_id in grp_ids:
+        return {c.id for c in state.combatants if c.group_id == slot_id}
+    return {c.id for c in state.combatants if c.id == slot_id}
+
+
+def build_sra2_narration_slots(
+    state: CombatEncounterState,
+    *,
+    include_hidden: bool = False,
+) -> list[Sra2NarrationSlot]:
+    """Build the GM-ordered SRA2 Narration Queue (no dice-rolled initiative; SRA2 p. 66)."""
+    eligible = [c for c in state.combatants if include_hidden or c.visible]
+    groups_by_id = {g.id: g for g in state.init_groups}
+    grouped_members: dict[str, list[Combatant]] = {}
+    raw_slots: list[tuple[int, int, Sra2NarrationSlot]] = []
+
+    seq = 0
+    for c in eligible:
+        if c.group_id and c.group_id in groups_by_id:
+            grouped_members.setdefault(c.group_id, []).append(c)
+        else:
+            slot = Sra2NarrationSlot(
+                slot_id=c.id,
+                is_group=False,
+                name=c.name,
+                narration_order=c.sra2.narration_order,
+                narration_done=bool(c.sra2.narration_done),
+                members=(c,),
+                group=None,
+                max_init_tier=sra2_effective_init_tier(c.sra2),
+                disposition=c.disposition,
+            )
+            raw_slots.append((c.sra2.narration_order, seq, slot))
+            seq += 1
+
+    for g in state.init_groups:
+        members = grouped_members.get(g.id)
+        if not members:
+            continue
+        max_tier = max((sra2_effective_init_tier(m.sra2) for m in members), default=0)
+        disp = members[0].disposition
+        slot = Sra2NarrationSlot(
+            slot_id=g.id,
+            is_group=True,
+            name=g.name,
+            narration_order=g.narration_order,
+            narration_done=bool(g.narration_done),
+            members=tuple(members),
+            group=g,
+            max_init_tier=max_tier,
+            disposition=disp,
+        )
+        raw_slots.append((g.narration_order, seq, slot))
+        seq += 1
+
+    # Slots with explicit positive narration_order come in order; 0-order (unset) preserve creation sequence after or in order
+    has_explicit = any(order > 0 for order, _, _ in raw_slots)
+    if has_explicit:
+        raw_slots.sort(key=lambda item: (0 if item[0] > 0 else 1, item[0], item[1]))
+    else:
+        raw_slots.sort(key=lambda item: item[1])
+    return [item[2] for item in raw_slots]
+
+
+def reorder_sra2_narration_slots(
+    state: CombatEncounterState,
+    new_slot_order_ids: Sequence[str],
+) -> CombatEncounterState:
+    """Persist a new narrative slot order after drag-and-drop (assigns 1..N `narration_order`)."""
+    out = state.model_copy(deep=True)
+    slots = build_sra2_narration_slots(out, include_hidden=False)
+    valid_ids = {s.slot_id for s in slots}
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for sid in new_slot_order_ids:
+        if sid in valid_ids and sid not in seen:
+            seen.add(sid)
+            ordered.append(sid)
+    for s in slots:
+        if s.slot_id not in seen:
+            seen.add(s.slot_id)
+            ordered.append(s.slot_id)
+
+    order_map = {sid: idx + 1 for idx, sid in enumerate(ordered)}
+    for g in out.init_groups:
+        if g.id in order_map:
+            g.narration_order = order_map[g.id]
+    for c in out.combatants:
+        if not c.group_id and c.id in order_map:
+            c.sra2.narration_order = order_map[c.id]
+    return out
+
+
+def sort_sra2_narration_slots(
+    state: CombatEncounterState,
+    mode: Literal["enhanced_first", "runners_first", "threats_first"] = "enhanced_first",
+) -> tuple[CombatEncounterState, str]:
+    """Quick-sort SRA2 narration order per book p. 66 (who initiated or initiative enhancements first)."""
+    slots = build_sra2_narration_slots(state, include_hidden=False)
+    disp_rank_runners = {"friendly": 0, "neutral": 1, "enemy": 2}
+    disp_rank_threats = {"enemy": 0, "neutral": 1, "friendly": 2}
+
+    if mode == "enhanced_first":
+        ranked = sorted(
+            enumerate(slots),
+            key=lambda iv: (-iv[1].max_init_tier, disp_rank_runners.get(iv[1].disposition, 1), iv[0]),
+        )
+        msg = "Narration order sorted: Initiative-Enhanced first (SRA2 p. 66)"
+    elif mode == "runners_first":
+        ranked = sorted(
+            enumerate(slots),
+            key=lambda iv: (disp_rank_runners.get(iv[1].disposition, 1), -iv[1].max_init_tier, iv[0]),
+        )
+        msg = "Narration order sorted: Runners act first"
+    else:
+        ranked = sorted(
+            enumerate(slots),
+            key=lambda iv: (disp_rank_threats.get(iv[1].disposition, 1), -iv[1].max_init_tier, iv[0]),
+        )
+        msg = "Narration order sorted: Threats act first"
+
+    ordered_ids = [sl.slot_id for _, sl in ranked]
+    return reorder_sra2_narration_slots(state, ordered_ids), msg
+
+
+def _finish_sra2_slot_narration(
+    out: CombatEncounterState,
+    slot_id: str | None,
+) -> list[str]:
+    """Close out `slot_id`'s narration: mark done, tick end conditions, and clear Light Wound Disadvantage."""
+    if not slot_id:
+        return []
+    notices: list[str] = []
+    member_ids = _sra2_slot_members_ids(out, slot_id)
+    if not member_ids:
+        return []
+
+    for g in out.init_groups:
+        if g.id == slot_id:
+            g.narration_done = True
+
+    notices.extend(_tick_conditions_for_members(out.combatants, member_ids, "end"))
+
+    for c in out.combatants:
+        if c.id not in member_ids:
+            continue
+        c.sra2.narration_done = True
+        if c.sra2.light_wound_taken_this_narration:
+            # Light wound taken *during* their own narration keeps Disadvantage through their *next* narration (p. 67).
+            c.sra2.light_wound_taken_this_narration = False
+        elif c.sra2.light_wound_disadv and not out.sra2.worsening_wounds:
+            c.sra2.light_wound_disadv = False
+            notices.append(f"{c.name}: Light wound Disadvantage cleared")
+    return notices
+
+
+def _maybe_increment_sra2_threat(out: CombatEncounterState, amount: int, reason: str) -> list[str]:
+    """Increment Shared Storytelling Threat Pool if enabled and warn if Disaster triggered (p. 127)."""
+    if not out.sra2.use_threat_pool or amount <= 0:
+        return []
+    out.sra2.threat_pool = min(99, out.sra2.threat_pool + amount)
+    notices: list[str] = []
+    cap = out.sra2.planning_pool_start
+    if cap > 0 and out.sra2.threat_pool > cap:
+        notices.append(
+            f"DISASTER! Threat Pool ({out.sra2.threat_pool}) exceeded starting Legwork Pool ({cap}) — trigger Disaster Glitch & reset Threat to 0 (p. 127)!"
+        )
+    elif reason:
+        notices.append(f"Threat Pool +{amount} ({reason}) → {out.sra2.threat_pool}")
+    return notices
+
+
+def spotlight_sra2_slot(
+    state: CombatEncounterState,
+    slot_id: str,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Give the narrative spotlight to `slot_id`, cleanly closing any previous active narration."""
+    out = state.model_copy(deep=True)
+    slots = build_sra2_narration_slots(out, include_hidden=False)
+    target = next((s for s in slots if s.slot_id == slot_id), None)
+    if target is None:
+        return out, []
+
+    notices: list[str] = []
+    if out.active_slot_id and out.active_slot_id != slot_id:
+        notices.extend(_finish_sra2_slot_narration(out, out.active_slot_id))
+
+    out.active_slot_id = slot_id
+    for g in out.init_groups:
+        if g.id == slot_id:
+            g.narration_done = False
+    target_member_ids = {m.id for m in target.members}
+    for c in out.combatants:
+        if c.id in target_member_ids:
+            c.sra2.narration_done = False
+
+    notices.extend(_tick_conditions_for_members(out.combatants, target_member_ids, "start"))
+
+    # Alert GM if every conscious member of this slot already spent all actions early (e.g. Close Combat riposte/defense)
+    live_members = [c for c in out.combatants if c.id in target_member_ids and not c.sra2.incapacitated]
+    if live_members and all(sra2_actions_remaining(m.sra2) == 0 for m in live_members):
+        notices.append(
+            f"{target.name}: 0 Actions left (spent early) — Move, spend 1 Edge for Extra Action, or Skip narration"
+        )
+    return out, notices
+
+
+def skip_sra2_narration(
+    state: CombatEncounterState,
+    slot_id: str,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Mark `slot_id`'s narration done/skipped (e.g., all actions spent early in Close Combat) and clear Light Disadv."""
+    out = state.model_copy(deep=True)
+    notices = _finish_sra2_slot_narration(out, slot_id)
+    if out.active_slot_id == slot_id:
+        out.active_slot_id = None
+    return out, notices
+
+
+def start_sra2_new_turn(
+    state: CombatEncounterState,
+    *,
+    spotlight_first: bool = False,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Advance to the next SRA2 Turn, resetting all Actions, Movement, and Acted flags (order stays fixed; p. 66)."""
+    out = state.model_copy(deep=True)
+    notices: list[str] = []
+    if out.active_slot_id:
+        notices.extend(_finish_sra2_slot_narration(out, out.active_slot_id))
+        out.active_slot_id = None
+
+    out.round += 1
+    for g in out.init_groups:
+        g.narration_done = False
+    for c in out.combatants:
+        c.sra2.actions_spent = 0
+        c.sra2.edge_extra_actions_this_turn = 0
+        c.sra2.moved_this_turn = False
+        c.sra2.narration_done = False
+
+    notices.extend(_maybe_increment_sra2_threat(out, 1, "New Turn / GM Narration"))
+
+    if spotlight_first:
+        slots = build_sra2_narration_slots(out, include_hidden=False)
+        first_ready = next(
+            (s for s in slots if any(not m.sra2.incapacitated for m in s.members)),
+            None,
+        )
+        if first_ready is not None:
+            out, spot_notices = spotlight_sra2_slot(out, first_ready.slot_id)
+            notices.extend(spot_notices)
+    return out, notices
+
+
+def advance_sra2_narration(
+    state: CombatEncounterState,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Step to the next un-acted slot in Narration Order, wrapping to a New Turn when everyone has gone."""
+    out = state.model_copy(deep=True)
+    slots = build_sra2_narration_slots(out, include_hidden=False)
+    if not slots:
+        out.active_slot_id = None
+        return out, []
+
+    notices: list[str] = []
+    slot_ids = [s.slot_id for s in slots]
+    cur_idx = slot_ids.index(out.active_slot_id) if out.active_slot_id in slot_ids else -1
+
+    if out.active_slot_id in slot_ids:
+        notices.extend(_finish_sra2_slot_narration(out, out.active_slot_id))
+        out.active_slot_id = None
+
+    # Refresh slot views after marking active slot done
+    slots = build_sra2_narration_slots(out, include_hidden=False)
+
+    def _is_eligible(sl: Sra2NarrationSlot) -> bool:
+        return (not sl.narration_done) and any(not m.sra2.incapacitated for m in sl.members)
+
+    # Search forward from cur_idx + 1, then wrap within the current turn for any skipped-over ready slot
+    search_order = slots[cur_idx + 1 :] + slots[: max(0, cur_idx + 1)]
+    next_slot = next((s for s in search_order if _is_eligible(s)), None)
+    if next_slot is not None:
+        out, spot_notices = spotlight_sra2_slot(out, next_slot.slot_id)
+        notices.extend(spot_notices)
+        return out, notices
+
+    # All conscious slots have narrated -> start New Turn and spotlight first slot!
+    out, turn_notices = start_sra2_new_turn(out, spotlight_first=True)
+    notices.extend(turn_notices)
+    return out, notices
+
+
+def spend_sra2_action(
+    state: CombatEncounterState,
+    combatant_id: str,
+    *,
+    delta: int = 1,
+) -> tuple[CombatEncounterState, str]:
+    """Spend (+1) or restore (-1) a significant action on a combatant (supports early Close Combat reactions!)."""
+    out = state.model_copy(deep=True)
+    c = next((x for x in out.combatants if x.id == combatant_id), None)
+    if c is None:
+        return out, ""
+    if delta > 0 and c.sra2.incapacitated:
+        return out, f"{c.name} is Incapacitated and cannot spend actions"
+
+    total = sra2_total_actions_this_turn(c.sra2)
+    new_spent = max(0, min(total, c.sra2.actions_spent + int(delta)))
+    if new_spent == c.sra2.actions_spent:
+        if delta > 0:
+            return out, f"{c.name} has 0 actions left (Defend Only — or spend 1 Edge for an Extra Action)"
+        return out, ""
+
+    c.sra2.actions_spent = new_spent
+    rem = sra2_actions_remaining(c.sra2)
+    active_ids = _sra2_slot_members_ids(out, out.active_slot_id)
+    early_tag = " early (Close Combat / React)" if (delta > 0 and c.id not in active_ids) else ""
+
+    if delta > 0:
+        if rem == 0:
+            return out, f"{c.name}: spent last action{early_tag} — 0 left (Defend Only until next turn or 1 Edge)"
+        return out, f"{c.name}: spent 1 action{early_tag} ({rem}/{total} left)"
+    return out, f"{c.name}: restored 1 action ({rem}/{total} left)"
+
+
+def buy_sra2_extra_action(
+    state: CombatEncounterState,
+    combatant_id: str,
+    *,
+    use_planning_pool: bool = False,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Grant +1 Extra Action via Personal Edge, Planning Pool Edge, or Regular NPC 1/combat Amp bonus."""
+    out = state.model_copy(deep=True)
+    c = next((x for x in out.combatants if x.id == combatant_id), None)
+    if c is None:
+        return out, []
+
+    pool_avail = out.sra2.planning_pool if use_planning_pool else 0
+    ok, reason = sra2_can_buy_extra_action(c.sra2, planning_pool=pool_avail)
+    if not ok:
+        return out, [f"{c.name}: {reason}"]
+
+    notices: list[str] = []
+    if c.sra2.archetype == "regular_npc":
+        c.sra2.npc_bonus_action_used = True
+        c.sra2.edge_extra_actions_this_turn += 1
+        rem = sra2_actions_remaining(c.sra2)
+        notices.append(f"{c.name}: used 1/combat Initiative Amp bonus action ({rem} left)")
+        return out, notices
+
+    if use_planning_pool:
+        if out.sra2.planning_pool <= 0:
+            return out, ["Shared Planning Pool is empty"]
+        out.sra2.planning_pool -= 1
+        src_lbl = f"Planning Pool ({out.sra2.planning_pool} left)"
+    else:
+        if c.sra2.edge_current <= 0:
+            return out, [f"{c.name} has 0 Personal Edge remaining"]
+        c.sra2.edge_current -= 1
+        src_lbl = f"Personal Edge ({c.sra2.edge_current} left)"
+
+    c.sra2.edge_extra_actions_this_turn += 1
+    rem = sra2_actions_remaining(c.sra2)
+    notices.append(f"{c.name}: +1 Extra Action via {src_lbl} ({rem} left)")
+    if c.sra2.archetype == "pc":
+        notices.extend(_maybe_increment_sra2_threat(out, 1, f"{c.name} spent Edge"))
+    return out, notices
+
+
+def start_sra2_scene_edge(state: CombatEncounterState) -> tuple[CombatEncounterState, list[str]]:
+    """Grant +1/+2 Scene Bonus Edge to PCs & Prime NPCs with active Initiative Enhancement Amps (p. 61)."""
+    out = state.model_copy(deep=True)
+    granted: list[str] = []
+    for c in out.combatants:
+        if not c.visible or c.sra2.scene_edge_granted:
+            continue
+        bonus = sra2_scene_edge_bonus(c.sra2)
+        if bonus > 0:
+            c.sra2.edge_current = min(99, c.sra2.edge_current + bonus)
+            c.sra2.scene_edge_granted = True
+            granted.append(f"{c.name} (+{bonus} Edge)")
+    out.sra2.scene_started = True
+    if not granted:
+        return out, ["No ungranted Initiative Enhancement Scene Edge bonuses found"]
+    return out, [f"Scene Edge granted: {', '.join(granted)}"]
+
+
+def toggle_sra2_wound_box(
+    state: CombatEncounterState,
+    combatant_id: str,
+    kind: Literal["light", "serious", "incap", "stim", "light_disadv"],
+    idx: int | None = None,
+) -> CombatEncounterState:
+    """Toggle a wound monitor box, Stim Patch, or Light Wound Disadvantage flag with automatic tracking."""
+    out = state.model_copy(deep=True)
+    active_ids = _sra2_slot_members_ids(out, out.active_slot_id)
+    for c in out.combatants:
+        if c.id != combatant_id:
+            continue
+        if kind == "light" and idx is not None and 0 <= idx < len(c.sra2.light):
+            new_val = not c.sra2.light[idx]
+            c.sra2.light[idx] = new_val
+            if new_val:
+                c.sra2.light_wound_disadv = True
+                if c.id in active_ids:
+                    c.sra2.light_wound_taken_this_narration = True
+            elif not any(c.sra2.light):
+                c.sra2.light_wound_disadv = False
+                c.sra2.light_wound_taken_this_narration = False
+        elif kind == "serious" and idx is not None and 0 <= idx < len(c.sra2.serious):
+            c.sra2.serious[idx] = not c.sra2.serious[idx]
+        elif kind == "incap":
+            c.sra2.incapacitated = not c.sra2.incapacitated
+        elif kind == "stim":
+            c.sra2.stim_patch_active = not c.sra2.stim_patch_active
+        elif kind == "light_disadv":
+            c.sra2.light_wound_disadv = not c.sra2.light_wound_disadv
+            if not c.sra2.light_wound_disadv:
+                c.sra2.light_wound_taken_this_narration = False
+    return out
+
+
+def adjust_sra2_edge(
+    state: CombatEncounterState,
+    combatant_id: str,
+    delta: int,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Adjust a PC or Prime NPC's Personal Edge (spending Edge increments Threat Pool if enabled)."""
+    out = state.model_copy(deep=True)
+    c = next((x for x in out.combatants if x.id == combatant_id), None)
+    if c is None:
+        return out, []
+    old_e = c.sra2.edge_current
+    new_e = max(0, min(99, old_e + int(delta)))
+    c.sra2.edge_current = new_e
+    notices: list[str] = []
+    if new_e < old_e and c.sra2.archetype == "pc":
+        notices.extend(_maybe_increment_sra2_threat(out, old_e - new_e, f"{c.name} spent Edge"))
+    return out, notices
+
+
+def adjust_sra2_planning_pool(
+    state: CombatEncounterState,
+    delta: int,
+    *,
+    set_start_if_higher: bool = True,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Adjust Shared Team Planning Pool (Legwork Edge, pp. 78-80)."""
+    out = state.model_copy(deep=True)
+    old_v = out.sra2.planning_pool
+    new_v = max(0, min(99, old_v + int(delta)))
+    out.sra2.planning_pool = new_v
+    if set_start_if_higher and new_v > out.sra2.planning_pool_start:
+        out.sra2.planning_pool_start = new_v
+    notices: list[str] = []
+    if new_v < old_v:
+        notices.extend(_maybe_increment_sra2_threat(out, old_v - new_v, "Planning Pool spent"))
+    return out, notices
+
+
+def adjust_sra2_threat_pool(
+    state: CombatEncounterState,
+    delta: int,
+) -> tuple[CombatEncounterState, list[str]]:
+    """Manually adjust Shared Storytelling Threat Pool (p. 127)."""
+    out = state.model_copy(deep=True)
+    new_v = max(0, min(99, out.sra2.threat_pool + int(delta)))
+    out.sra2.threat_pool = new_v
+    notices: list[str] = []
+    cap = out.sra2.planning_pool_start
+    if delta > 0 and cap > 0 and new_v > cap:
+        notices.append(
+            f"DISASTER! Threat Pool ({new_v}) exceeded starting Legwork Pool ({cap}) — trigger Disaster Glitch & reset Threat to 0!"
+        )
+    return out, notices
+
+
+def reset_sra2_encounter(state: CombatEncounterState) -> CombatEncounterState:
+    """Reset SRA2 encounter to Turn 1 (clears spent actions, move, narration_done, scene Edge flags, Threat)."""
+    out = state.model_copy(deep=True)
+    out.round = 1
+    out.active_slot_id = None
+    out.sra2.scene_started = False
+    out.sra2.threat_pool = 0
+    for g in out.init_groups:
+        g.narration_done = False
+    for c in out.combatants:
+        c.sra2.actions_spent = 0
+        c.sra2.edge_extra_actions_this_turn = 0
+        c.sra2.npc_bonus_action_used = False
+        c.sra2.moved_this_turn = False
+        c.sra2.narration_done = False
+        c.sra2.scene_edge_granted = False
+    return out

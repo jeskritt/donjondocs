@@ -146,9 +146,42 @@ def parse_combat_stats(
             if m_agi:
                 out["init_mod"] = int(m_agi.group(1))
 
+        out["archetype"] = "regular_npc"
         for ln in lines:
             plain = _strip_md_emphasis(ln)
             low = plain.lower()
+
+            if "prime npc" in low:
+                out["archetype"] = "prime_npc"
+
+            if "fighting spirit" in low:
+                fs_val = _extract_labeled_value(ln, ("fighting spirit",))
+                if fs_val:
+                    fs_tok = fs_val.strip().lower().split()[0].strip(".,;:")
+                    if fs_tok in ("null", "low", "high", "extreme"):
+                        out["fighting_spirit"] = fs_tok
+                    elif fs_tok == "medium":
+                        out["fighting_spirit"] = "high"
+
+            # Detect Initiative Enhancement amps (skip lines that are only "Optional Amp" suggestions)
+            if "optional amp" not in low:
+                if "+2 edge per action scene" in low and ("+1 action" in low or "wired reflexes" in low):
+                    out["init_tier"] = max(int(out.get("init_tier", 0)), 3)
+                elif (
+                    "+1 action per narration" in low
+                    or "+1 action by narration" in low
+                    or "wired reflexes" in low
+                    or "synaptic booster" in low
+                    or "improved reflexes" in low
+                ):
+                    out["init_tier"] = max(int(out.get("init_tier", 0)), 2)
+                elif "+1 edge per action scene" in low or "reflexes boost" in low:
+                    out["init_tier"] = max(int(out.get("init_tier", 0)), 1)
+                if out.get("init_tier", 0) > 0 and "init_realm" not in out:
+                    if "while in vr" in low or "while jumped-in" in low or "cyberjack" in low:
+                        out["init_realm"] = "vr"
+                    elif "astral" in low and "physical" not in low:
+                        out["init_realm"] = "astral"
 
             if "wound threshold" in low:
                 # Example: "Wound Thresholds: Physical 6 / 9 / 12 (Kevlar Vest Armor 3) · Mental 3 / 6 / 9"
@@ -566,6 +599,11 @@ def extract_character_combat_stats(record: Any) -> dict[str, Any]:
             wounds.get("amp_armor_bonus") or 0
         )
         agi = int(getattr(parsed, "agility", 2) or 2)
+        edge_vd = vd.get("edge") or {}
+        init_vd = vd.get("initiative_enhancement") or {}
+        init_realm = str(init_vd.get("realm") or "all")
+        if init_realm not in ("all", "physical", "astral", "vr"):
+            init_realm = "all"
         return {
             "name": record.name,
             "init_mod": agi,
@@ -576,6 +614,13 @@ def extract_character_combat_stats(record: Any) -> dict[str, Any]:
             "serious": serious_boxes,
             "incapacitated": bool(wounds.get("incapacitated", False)),
             "stim_patch_active": bool(wounds.get("stim_patch_active", False)),
+            "archetype": "pc",
+            "edge_current": max(0, int(edge_vd.get("current", getattr(parsed, "edge_current", 3)))),
+            "edge_base": max(0, int(edge_vd.get("base", getattr(parsed, "edge_base", 3)))),
+            "init_tier": max(0, min(3, int(init_vd.get("tier", 0)))),
+            "init_realm": init_realm,
+            "init_source": str(init_vd.get("source") or ""),
+            "light_wound_disadv": any(light_boxes),
         }
 
     if is_draw_steel_style(style):

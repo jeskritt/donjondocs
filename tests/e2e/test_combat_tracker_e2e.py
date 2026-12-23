@@ -310,7 +310,7 @@ def test_combat_tracker_full_workflow_e2e(
     fill_field(dvdlg, "Incoming DV", "7")
     dvdlg.get_by_role("button", name="Apply DV").click()
     expect(dvdlg).to_be_hidden()
-    expect(authed_page.get_by_text("-2", exact=True).first).to_be_visible()
+    expect(authed_page.get_by_text("DISADV (Serious)", exact=True).first).to_be_visible()
 
     # --- 6. Import an Adventure Pack (.json) on /combat Landing Page ---
     authed_page.get_by_role("button", name="Encounters").click()
