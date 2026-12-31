@@ -55,7 +55,7 @@ def test_monster_forge_full_workflow_e2e(
     # 4. Powers & Templates: add a Forge of Foes power + author a custom power + browse Bestiary Abilities
     page.get_by_role("tab", name="Powers & Templates").click()
     expect(page.get_by_text(re.compile(r"Rec.*1–2"))).to_be_visible()
-    expect(page.get_by_role("button", name=re.compile(r"Recommended: Bruiser"))).to_be_visible()
+    expect(page.get_by_text(re.compile(r"Recommended for Bruiser"))).to_be_visible()
     page.get_by_role("button", name="+ Add").first.click()
 
     page.get_by_text("Author Custom Power or AoE / Save Action").click()
@@ -146,14 +146,31 @@ def test_monster_forge_full_workflow_e2e(
     page.get_by_role("button", name="Reset Dials").click()
     expect(page.get_by_text("On Target")).to_be_visible(timeout=5000)
 
-    # Verify changing Role & Creature Type immediately updates Powers tab Recommended toggle
+    # Verify changing Role & Creature Type immediately updates Powers tab Recommended summary & Role/Type sub-filters
     page.get_by_role("button", name="Controller", exact=True).click()
     ctype = page.get_by_label("Creature Type")
     ctype.click()
     ctype.fill("Undead")
     page.locator(".q-menu").get_by_text("Undead", exact=True).click()
     page.get_by_role("tab", name="Powers & Templates").click()
-    expect(page.get_by_role("button", name=re.compile(r"Recommended: Controller · Undead"))).to_be_visible(timeout=5000)
+    expect(page.get_by_text(re.compile(r"Recommended for Controller · Undead"))).to_be_visible(timeout=5000)
+
+    # Verify Role Powers & Creature Type Powers show contextual sub-filters defaulting to active Role & Type
+    page.get_by_label("Filter").click()
+    page.locator(".q-menu").get_by_text("Role Powers", exact=True).click()
+    expect(page.get_by_text(re.compile(r"Controller Role Powers \(\d+\)"))).to_be_visible(timeout=5000)
+    expect(page.get_by_label("Element")).to_have_count(0)
+    page.get_by_label("Filter").click()
+    page.locator(".q-menu").get_by_text("Creature Type Powers", exact=True).click()
+    expect(page.get_by_text(re.compile(r"Undead Type Powers \(\d+\)"))).to_be_visible(timeout=5000)
+    # Verify per-power inline Element selector appears only on elemental powers and updates preview live
+    page.get_by_label("Filter").click()
+    page.locator(".q-menu").get_by_text("Common Powers", exact=True).click()
+    el_sel = page.get_by_label("Element").first
+    expect(el_sel).to_be_visible(timeout=5000)
+    el_sel.click()
+    page.locator(".q-menu").get_by_text("cold", exact=True).click()
+    expect(page.get_by_text(re.compile(r"cold damage")).first).to_be_visible(timeout=5000)
 
     # Verify Legendary & Lair toggles add features when enabled and remove them cleanly when disabled
     leg_sw = page.get_by_role("switch", name="Legendary")
