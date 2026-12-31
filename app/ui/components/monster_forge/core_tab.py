@@ -65,8 +65,15 @@ def build_core_tab(
         bm = get_cr_benchmark(bp.cr)
 
         # --- Identity Card ---
+        type_guidance = CREATURE_TYPE_TEMPLATES.get(bp.creature_type, {}).get("guidance", "")
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
-            ui.label("Identity & Classification").classes("text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2")
+            with ui.row().classes("w-full items-center justify-between gap-2 mb-2"):
+                with ui.row().classes("items-center gap-1.5"):
+                    ui.label("Identity & Classification").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
+                    if type_guidance:
+                        ui.icon("help_outline", size="14px").classes("text-slate-500 cursor-help").tooltip(
+                            f"Forge of Foes {bp.creature_type} tendencies: {type_guidance}"
+                        )
             with ui.row().classes("w-full gap-2 flex-wrap"):
                 ui.input(
                     "Name",
@@ -102,7 +109,8 @@ def build_core_tab(
                         on_click=_apply_type_tpl,
                         color=None,
                     ).props("outline dense no-caps size=sm").classes("text-amber-300 border-amber-400/50 self-center").tooltip(
-                        f"Merge Forge of Foes {bp.creature_type} senses, languages, resistances/immunities, and recommended saves"
+                        f"Merge Forge of Foes {bp.creature_type} senses, languages, resistances/immunities & saves"
+                        + (f" — {type_guidance}" if type_guidance else "")
                     )
 
             with ui.row().classes("w-full gap-2 flex-wrap mt-2"):
@@ -176,7 +184,11 @@ def build_core_tab(
         # --- Forge of Foes Difficulty Dials & Auto-Scale ---
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
             with ui.row().classes("w-full items-center justify-between mb-2 flex-wrap gap-2"):
-                ui.label("Difficulty Dials & CR Auto-Scaling").classes("text-xs font-bold uppercase tracking-wider text-emerald-300")
+                with ui.row().classes("items-center gap-1.5"):
+                    ui.label("Difficulty Dials & CR Auto-Scaling").classes("text-xs font-bold uppercase tracking-wider text-emerald-300")
+                    ui.icon("help_outline", size="14px").classes("text-slate-500 cursor-help").tooltip(
+                        "Rule of thumb: halve or double HP (50%–200%) for weaker or tougher variants, or slide mid-fight to tune combat pacing."
+                    )
                 ui.label(f"CR {bm.cr} Baseline: AC/DC {bm.ac_dc} · HP {bm.hp} ({bm.hp_low}–{bm.hp_high}) · Atk +{bm.proficient_bonus} · DPR {bm.dpr} ({bm.attacks} atk)").classes(
                     "text-[11px] text-slate-400"
                 )

@@ -11,6 +11,7 @@ from app.services.creature_io import EXPORT_VERSION, migrate_creature_data
 from app.services.creature_parser import parse_stat_block
 from app.services.monster_forge_data import (
     CR_ORDER,
+    CREATURE_TYPE_TEMPLATES,
     FORGE_OF_FOES_CR_TABLE,
     FORGE_POWER_CATALOG,
     GENERAL_USE_STARTERS,
@@ -28,6 +29,7 @@ from app.services.monster_forge_engine import (
     compute_spell_slots,
     equip_catalog_armor,
     evaluate_monster_budget,
+    evaluate_power_budget,
     get_cr_benchmark,
     is_five_e_forgeable_markdown,
     recalculate_blueprint,
@@ -464,3 +466,44 @@ def test_creature_io_v3_migration_and_schema_roundtrip():
     restored = MonsterBlueprint.model_validate(create_payload.forge_data)
     assert restored.cr == "4"
     assert restored.tactical_role == "skirmisher"
+
+
+def test_power_budget_and_creature_type_guidance():
+    # Every Creature Type template has concise Forge of Foes design guidance
+    assert len(CREATURE_TYPE_TEMPLATES) == 14
+    for c_type, spec in CREATURE_TYPE_TEMPLATES.items():
+        assert isinstance(spec.get("guidance"), str) and len(spec["guidance"]) >= 20, c_type
+
+    # Standard monster: recommends 1–2 powers; flips busy/heavy when stacked
+    bp = build_default_blueprint("soldier")
+    bp.features = []
+    pb0 = evaluate_power_budget(bp)
+    assert pb0["tier"] == "Standard"
+    assert pb0["status"] == "light"
+    assert "1–2" in pb0["badge"]
+
+    bp.features = [MonsterFeature(name=f"P{i}", section="trait", text_template="x") for i in range(2)]
+    assert evaluate_power_budget(bp)["status"] == "good"
+
+    bp.features.append(MonsterFeature(name="P3", section="action", text_template="x"))
+    assert evaluate_power_budget(bp)["status"] == "busy"
+
+    bp.features.append(MonsterFeature(name="P4", section="reaction", text_template="x"))
+    assert evaluate_power_budget(bp)["status"] == "heavy"
+
+    # Minion tier recommends 0–1 power
+    bp.monster_role = "minion_1hp"
+    bp.features = []
+    assert evaluate_power_budget(bp)["status"] == "good"
+    assert "0–1" in evaluate_power_budget(bp)["badge"]
+
+    # Boss / Legendary ignores legendary & lair actions in core power count
+    bp.monster_role = "standard"
+    bp.is_legendary = True
+    bp.features = [MonsterFeature(name=f"Core{i}", section="trait", text_template="x") for i in range(3)]
+    add_default_legendary_kit(bp)
+    add_default_lair_kit(bp)
+    pb_boss = evaluate_power_budget(bp)
+    assert pb_boss["tier"] == "Boss / Elite"
+    assert pb_boss["count"] == 3
+    assert pb_boss["status"] == "good"

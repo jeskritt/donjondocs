@@ -159,7 +159,9 @@ def build_spells_tab(
                 )
 
             # FoF Spell Damage Target Guidance Banner
-            with ui.row().classes("w-full items-center gap-2 px-2.5 py-1.5 rounded bg-purple-950/30 border border-purple-500/30 mb-2 flex-wrap"):
+            with ui.row().classes("w-full items-center gap-2 px-2.5 py-1.5 rounded bg-purple-950/30 border border-purple-500/30 mb-2 flex-wrap cursor-help").tooltip(
+                "Most combat foes last 2–5 rounds: pick 2–4 signature spells you'll actually cast rather than a bloated spell list, and match spell damage to CR DPR so spells don't spike CR unexpectedly."
+            ):
                 ui.icon("tips_and_updates", size="xs").classes("text-purple-300")
                 ui.label(
                     f"Forge of Foes CR {bm.cr} Spell Damage Targets — Single Target: ~{dpr} dmg · "

@@ -326,6 +326,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "int",
         "saves": ["int", "wis"],
         "recommended_powers": ["grasping_tentacles", "dominating_gaze", "erase_memory", "displace_enemies"],
+        "guidance": "High INT/WIS/CHA, darkvision 60–120 ft., Deep Speech or telepathy; weird control, mind-affecting saves, or grasping tentacles.",
     },
     "Beast": {
         "senses": {"darkvision": 60},
@@ -337,6 +338,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "dex"],
         "recommended_powers": ["hit_and_run", "empowered_by_carnage", "pack_tactics", "retaliation"],
+        "guidance": "Physical STR/DEX/CON focus, low INT/CHA, no languages; keen senses, pack tactics, pounce/charge, or natural climb/swim/fly speeds.",
     },
     "Celestial": {
         "senses": {"darkvision": 120},
@@ -348,6 +350,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "cha",
         "saves": ["wis", "cha"],
         "recommended_powers": ["winged", "mirrored_judgment", "magic_resistance"],
+        "guidance": "Radiant resistance, charmed/frightened/exhaustion immunity, darkvision/truesight 120 ft., telepathy, and flight or protective reactions.",
     },
     "Construct": {
         "senses": {"blindsight": 60, "darkvision": 60},
@@ -359,6 +362,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "con"],
         "recommended_powers": ["armor_plating", "sentinel", "improved_critical_range", "erratic_gears"],
+        "guidance": "High STR/CON, poison & psychic immunity, broad condition immunities, blindsight/darkvision 60 ft.; understands creator but rarely speaks.",
     },
     "Dragon": {
         "senses": {"blindsight": 60, "darkvision": 120},
@@ -370,6 +374,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["dex", "con", "wis", "cha"],
         "recommended_powers": ["dragons_breath", "dragons_gaze", "draconic_retaliation", "flaming_weapon"],
+        "guidance": "Broad save proficiencies, blindsight + darkvision, elemental immunity, flight, recharge breath weapon, and bloodied retaliation.",
     },
     "Elemental": {
         "senses": {"darkvision": 60},
@@ -381,6 +386,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["con"],
         "recommended_powers": ["elemental_attacks", "elemental_aura", "elemental_shroud", "elemental_seepage"],
+        "guidance": "Strong physical scores, matching elemental resistance/immunity, poison & condition immunities, darkvision 60 ft., and elemental attacks or aura.",
     },
     "Fey": {
         "senses": {"darkvision": 60},
@@ -392,6 +398,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "cha",
         "saves": ["dex", "cha"],
         "recommended_powers": ["teleporting_step", "beguiling_aura", "words_of_treachery", "charming_words"],
+        "guidance": "Agile DEX/CHA focus, Sylvan/Elvish, darkvision 60 ft.; teleportation, illusions, charm/beguiling riders, and slippery movement.",
     },
     "Fiend": {
         "senses": {"darkvision": 120},
@@ -403,6 +410,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "con", "cha"],
         "recommended_powers": ["empowered_by_death", "relish_your_failure", "magic_resistance", "delights_in_suffering"],
+        "guidance": "Cold/fire/lightning resistance, poison immunity, darkvision 120 ft., telepathy; thrives on magic resistance and punishing failed saves or fallen foes.",
     },
     "Giant": {
         "senses": {},
@@ -414,6 +422,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "con"],
         "recommended_powers": ["forceful_blow", "shove_allies", "earthshaking_demise"],
+        "guidance": "Massive STR/CON with lower DEX; sweeping knockbacks, thrown boulders, and heavy melee pressure.",
     },
     "Humanoid": {
         "senses": {},
@@ -425,6 +434,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "con"],
         "recommended_powers": ["parry_and_riposte", "pack_tactics", "not_dead_yet", "reposition"],
+        "guidance": "Flexible stats driven by role, gear, and ancestry; pull real weapons/armor and pick 1–2 tactical powers that define their fighting style.",
     },
     "Monstrosity": {
         "senses": {"darkvision": 60},
@@ -436,6 +446,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["str", "con"],
         "recommended_powers": ["devour_ally", "lingering_wound", "retaliation", "frenzy"],
+        "guidance": "High CON + STR or DEX, low INT/CHA, rarely speaks; distinct mobility (climb/burrow/swim) and one memorable predatory gimmick.",
     },
     "Ooze": {
         "senses": {"blindsight": 60},
@@ -447,6 +458,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "con",
         "saves": ["con"],
         "recommended_powers": ["malleable_form", "oozing_passage", "elongating_limbs", "adhesive_skin"],
+        "guidance": "High CON, blindsight 60 ft., immune to blinded/charmed/prone/frightened; amorphous movement, acid/corrosive touch, or splitting.",
     },
     "Plant": {
         "senses": {"blindsight": 30},
@@ -458,6 +470,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "str",
         "saves": ["con"],
         "recommended_powers": ["poison_thorns", "grasping_roots", "poisonous_demise"],
+        "guidance": "Low mental scores & slow speed (5–20 ft.), blindsight/darkvision, physical or elemental resistances; ambush roots, spores, or poison riders.",
     },
     "Undead": {
         "senses": {"darkvision": 60},
@@ -469,6 +482,7 @@ CREATURE_TYPE_TEMPLATES: dict[str, dict[str, Any]] = {
         "primary_ability": "con",
         "saves": ["con", "wis"],
         "recommended_powers": ["undead_resilience", "stench_of_death", "aura_of_demise", "withering_blow"],
+        "guidance": "Poison & exhaustion immunity, darkvision 60 ft., no need to eat/breathe; necrotic riders, life drain, or refusing to stay down.",
     },
 }
 

@@ -39,6 +39,7 @@ from app.services.monster_forge_engine import (
     add_default_legendary_kit,
     add_forge_power,
     apply_system_template,
+    evaluate_power_budget,
     recalculate_blueprint,
     remove_system_template,
     resolve_power_text,
@@ -177,7 +178,12 @@ def build_powers_tab(
         # Boss / Legendary / Lair & Encounter Role (Minion / Horde / Elite) controls
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
-                ui.label("Minion, Horde, Elite & Boss Scaling").classes("text-xs font-bold uppercase tracking-wider text-purple-300")
+                with ui.row().classes("items-center gap-1.5"):
+                    ui.label("Minion, Horde, Elite & Boss Scaling").classes("text-xs font-bold uppercase tracking-wider text-purple-300")
+                    ui.icon("help_outline", size="14px").classes("text-slate-500 cursor-help").tooltip(
+                        "Legendary tools shine at CR 5+ (vs Level 5+ parties): pair 1–3 Legendary Resistances with 3 Legendary Actions, "
+                        "and keep Lair Actions tied to the environment rather than the creature's body."
+                    )
                 with ui.row().classes("items-center gap-3 flex-wrap"):
                     def _toggle_leg(e):
                         bp.is_legendary = bool(e.value)
@@ -258,8 +264,19 @@ def build_powers_tab(
                         )
 
         # Active Features List
+        p_budget = evaluate_power_budget(bp)
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
-            ui.label(f"Active Traits & Powers ({len(bp.features)})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2")
+            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
+                with ui.row().classes("items-center gap-2 flex-wrap"):
+                    ui.label(f"Active Traits & Powers ({len(bp.features)})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
+                    ui.badge(p_budget["badge"], color=p_budget["color"]).props("outline").classes("text-[10px] cursor-help").tooltip(
+                        p_budget["tooltip"]
+                    )
+                type_hint = CREATURE_TYPE_TEMPLATES.get(bp.creature_type, {}).get("guidance", "")
+                if type_hint:
+                    ui.icon("help_outline", size="14px").classes("text-slate-500 cursor-help").tooltip(
+                        f"{bp.creature_type} tip: {type_hint}"
+                    )
             if not bp.features:
                 ui.label("No powers added yet. Author a custom power below, or pull from Forge of Foes, Bestiary Abilities, or System Templates.").classes(
                     "text-xs text-slate-400 italic"

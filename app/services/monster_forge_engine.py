@@ -1191,6 +1191,80 @@ def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
     )
 
 
+def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
+    """Evaluate active trait/power count against Forge of Foes 'How Many Powers?' guidelines.
+
+    Counts core combat features (`trait`, `action`, `bonus_action`, `reaction`) separately
+    from Legendary and Lair actions so enabling boss kits does not falsely flag overload.
+    """
+    core_powers = [f for f in bp.features if f.section in ("trait", "action", "bonus_action", "reaction")]
+    action_options = len(bp.attacks) + sum(
+        1 for f in core_powers if f.section in ("action", "bonus_action", "reaction")
+    )
+    if bp.spellcasting.enabled:
+        action_options += 1
+    count = len(core_powers)
+
+    if bp.monster_role.startswith("minion") or bp.monster_role == "horde":
+        tier = "Minion / Horde"
+        min_rec, max_rec, max_actions = 0, 1, 2
+        rec_range = "0–1"
+        base_tip = "Minions drop quickly — keep them to 0–1 simple passive or triggered trait so groups stay fast to run."
+    elif bp.is_legendary or bp.monster_role == "elite":
+        tier = "Boss / Elite"
+        min_rec, max_rec, max_actions = 2, 3, 5
+        rec_range = "2–3"
+        base_tip = (
+            "Bosses and focal foes shine with 2–3 signature powers (plus Legendary/Lair actions) "
+            "so their theme stands out across a 3–5 round fight."
+        )
+    else:
+        tier = "Standard"
+        min_rec, max_rec, max_actions = 1, 2, 4
+        rec_range = "1–2"
+        base_tip = (
+            "Most foes last 2–5 rounds. Forge of Foes recommends 1 signature power (up to 2, and ≤ 3–4 total "
+            "combat action options) so tactics stay sharp and memorable."
+        )
+
+    if count == 0 and min_rec > 0:
+        status = "light"
+        color = "cyan-3"
+        badge = f"Rec: {rec_range} powers"
+    elif count <= max_rec:
+        status = "good"
+        color = "green-4"
+        badge = f"{count} · Rec {rec_range}"
+    elif count == max_rec + 1:
+        status = "busy"
+        color = "amber-4"
+        badge = f"Busy ({count} · rec {rec_range})"
+    else:
+        status = "heavy"
+        color = "red-4"
+        badge = f"Heavy ({count} · rec {rec_range})"
+
+    action_note = (
+        f" Combat action options: {action_options} (rec ≤ {max_actions})."
+        if action_options > max_actions
+        else ""
+    )
+    return {
+        "tier": tier,
+        "count": count,
+        "total_features": len(bp.features),
+        "action_options": action_options,
+        "min_rec": min_rec,
+        "max_rec": max_rec,
+        "max_actions": max_actions,
+        "rec_range": rec_range,
+        "status": status,
+        "color": color,
+        "badge": badge,
+        "tooltip": f"{tier} ({rec_range} powers): {base_tip}{action_note}",
+    }
+
+
 # ---------------------------------------------------------------------------
 # Canonical Homebrewery / PHB Markdown Renderer
 # ---------------------------------------------------------------------------

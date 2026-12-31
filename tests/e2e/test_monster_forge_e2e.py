@@ -54,6 +54,7 @@ def test_monster_forge_full_workflow_e2e(
 
     # 4. Powers & Templates: add a Forge of Foes power + author a custom power + browse Bestiary Abilities
     page.get_by_role("tab", name="Powers & Templates").click()
+    expect(page.get_by_text(re.compile(r"Rec.*1–2"))).to_be_visible()
     page.get_by_role("button", name="+ Add").first.click()
 
     page.get_by_text("Author Custom Power or AoE / Save Action").click()
@@ -120,6 +121,12 @@ def test_monster_forge_full_workflow_e2e(
     ac_off.fill("5")
     ac_off.press("Tab")
     expect(page.locator(".q-badge.bg-red-6", has_text="⚠")).to_be_visible(timeout=5000)
+
+    # Verify Quick Monster Design Guide modal opens cleanly
+    page.get_by_role("button", name="Guide", exact=True).click()
+    expect(page.get_by_text("Forge of Foes — Quick Monster Design Guide")).to_be_visible(timeout=5000)
+    expect(page.get_by_text("1. How Many Powers? (2–5 Round Rule)")).to_be_visible()
+    page.locator(".q-dialog").get_by_label("Close").click()
 
     if os.environ.get("CAPTURE_GALLERY") == "1":
         img_dir = Path(__file__).resolve().parents[2] / "docs" / "images"
