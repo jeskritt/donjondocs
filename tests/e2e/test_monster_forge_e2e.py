@@ -30,6 +30,7 @@ def test_monster_forge_full_workflow_e2e(
     expect(page).to_have_url(re.compile(r"/creatures/forge$"))
     expect(page.get_by_text("5e Monster Forge")).to_be_visible()
     expect(page.get_by_text("Forge of Foes CR Budget")).to_be_visible()
+    expect(page.get_by_text("On Target")).to_be_visible()
 
     # 2. Name monster, step CR from 2 -> 5, and pick Bruiser role
     name_in = page.get_by_label("Name", exact=True)
@@ -40,7 +41,7 @@ def test_monster_forge_full_workflow_e2e(
     expect(page.locator(".phb").get_by_role("heading", name="Ironjaw Warlord")).to_be_visible()
 
     page.get_by_role("button", name="Bruiser", exact=True).click()
-    expect(page.get_by_text("AC −2, DPR +25%")).to_be_visible()
+    expect(page.get_by_text("AC −2, DPR +25%").first).to_be_visible()
 
     # 3. Attacks & Gear: pull Longsword from 5e Equipment Catalog
     page.get_by_role("tab", name="Attacks & Gear").click()
@@ -53,6 +54,8 @@ def test_monster_forge_full_workflow_e2e(
 
     # 4. Powers & Templates: add a Forge of Foes power + author a custom power + browse Bestiary Abilities
     page.get_by_role("tab", name="Powers & Templates").click()
+    expect(page.get_by_text(re.compile(r"Rec.*1–2"))).to_be_visible()
+    expect(page.get_by_role("button", name=re.compile(r"Recommended: Bruiser"))).to_be_visible()
     page.get_by_role("button", name="+ Add").first.click()
 
     page.get_by_text("Author Custom Power or AoE / Save Action").click()
@@ -113,5 +116,40 @@ def test_monster_forge_full_workflow_e2e(
 
     page.get_by_role("button", name="Update Catalog").click()
     expect(page.get_by_text("Updated 'Ironjaw Warlord' in Creature Catalog")).to_be_visible(timeout=10000)
+
+    # Verify tuning out of CR budget displays the red warning badge
+    ac_off = page.get_by_label("AC Offset")
+    ac_off.fill("5")
+    ac_off.press("Tab")
+    expect(page.locator(".q-badge.bg-red-6", has_text="⚠")).to_be_visible(timeout=5000)
+
+    # Verify Quick Monster Design Guide modal opens cleanly
+    page.get_by_role("button", name="Guide", exact=True).click()
+    expect(page.get_by_text("Forge of Foes — Quick Monster Design Guide")).to_be_visible(timeout=5000)
+    expect(page.get_by_text("1. How Many Powers? (2–5 Round Rule)")).to_be_visible()
+    page.locator(".q-dialog").get_by_label("Close").click()
+
+    if os.environ.get("CAPTURE_GALLERY") == "1":
+        img_dir = Path(__file__).resolve().parents[2] / "docs" / "images"
+        ac_off.fill("6")
+        ac_off.press("Tab")
+        atk_off = page.get_by_label("Atk Offset")
+        atk_off.fill("4")
+        atk_off.press("Tab")
+        page.set_viewport_size({"width": 1440, "height": 960})
+        page.add_style_tag(content=".q-notifications { display: none !important; }")
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(img_dir / "monster_forge_budget_warning.png"), full_page=False)
+
+    # Verify 1-click Reset Dials snaps back to On Target
+    expect(page.get_by_role("button", name="Reset Dials")).to_be_visible(timeout=5000)
+    page.get_by_role("button", name="Reset Dials").click()
+    expect(page.get_by_text("On Target")).to_be_visible(timeout=5000)
+
+    # Verify Reskin from System Bestiary dialog loads seeded 5e creatures
+    page.get_by_role("button", name="Reskin", exact=True).click()
+    expect(page.get_by_text("Starters & Reskin from System Bestiary")).to_be_visible(timeout=5000)
+    expect(page.get_by_text(re.compile(r"seeded 5e creatures"))).to_be_visible(timeout=15000)
+    page.locator(".q-dialog").get_by_label("Close").click()
 
     assert not js_errors, f"Unexpected JS errors: {js_errors}"

@@ -651,7 +651,7 @@ async def creatures_page(tab: str = ""):
                     if role_lbl:
                         ui.badge(role_lbl, color="amber-3").props("outline")
                     if creature.get("forge_data"):
-                        ui.badge("Forge", color="emerald-4").props("outline").tooltip(
+                        ui.badge("Forge", color="green-4").props("outline").tooltip(
                             "Built with 5e Monster Forge — reopen losslessly to rescale CR or tweak gear"
                         )
                     # Owned-by chip — quietly indicates non-self ownership.

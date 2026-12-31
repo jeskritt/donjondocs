@@ -1015,14 +1015,24 @@ def _classify_delta(delta: int, tol: int, extreme: int) -> Any:
     return "on_target"
 
 
-def _closest_cr_for_metric(value: float, attr: str) -> float:
-    best_row = min(FORGE_OF_FOES_CR_ROWS, key=lambda r: abs(getattr(r, attr) - value))
-    return best_row.cr_float
+def _interpolated_cr_index(value: float, attr: str) -> float:
+    """Linearly interpolate a metric value (e.g. HP or DPR) onto CR_ORDER index space."""
+    rows = FORGE_OF_FOES_CR_ROWS
+    if value <= getattr(rows[0], attr):
+        return 0.0
+    if value >= getattr(rows[-1], attr):
+        return float(len(rows) - 1)
+    for idx in range(len(rows) - 1):
+        v0 = getattr(rows[idx], attr)
+        v1 = getattr(rows[idx + 1], attr)
+        if v0 <= value <= v1:
+            return idx + (0.0 if v1 == v0 else (value - v0) / (v1 - v0))
+    return 0.0
 
 
-def _float_to_nearest_cr(val: float) -> str:
-    best_row = min(FORGE_OF_FOES_CR_ROWS, key=lambda r: abs(r.cr_float - val))
-    return best_row.cr
+def _index_to_cr_str(idx: float) -> str:
+    clamped = max(0, min(len(CR_ORDER) - 1, int(idx + 0.5)))
+    return CR_ORDER[clamped]
 
 
 def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
@@ -1105,32 +1115,59 @@ def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
         tooltip=f"Est. {actual_dpr} dmg/round ({num_attacks} atk) vs FoF CR {bm.cr} target {bm.dpr} DPR",
     )
 
-    # Effective FoF CR estimate (weighted 50% defense [HP+AC], 50% offense [DPR+Atk])
-    hp_cr = _closest_cr_for_metric(bp.hp, "hp")
-    dpr_cr = _closest_cr_for_metric(actual_dpr, "dpr")
-    def_cr = max(0.0, hp_cr + ac_delta * 0.5)
-    off_cr = max(0.0, dpr_cr + atk_delta * 0.5)
-    eff_cr_str = _float_to_nearest_cr((def_cr + off_cr) / 2.0)
+    # Effective FoF CR estimate in CR_ORDER step space (50% defense [HP+AC], 50% offense [DPR+Atk])
+    hp_idx = _interpolated_cr_index(bp.hp, "hp")
+    dpr_idx = _interpolated_cr_index(actual_dpr, "dpr")
+    def_idx = max(0.0, hp_idx + ac_delta * 0.5)
+    off_idx = max(0.0, dpr_idx + atk_delta * 0.5)
+    combined_idx = (def_idx + off_idx) / 2.0
+    eff_cr_str = _index_to_cr_str(combined_idx)
+
+    target_idx = CR_ORDER.index(bm.cr) if bm.cr in CR_ORDER else 4
+    cr_drift = combined_idx - target_idx
+
+    all_metrics = (ac_m, hp_m, atk_m, dc_m, dpr_m)
+    extreme_metrics = [m for m in all_metrics if m.status in ("extreme_high", "extreme_low")]
+    off_metrics = [m for m in all_metrics if m.status != "on_target"]
 
     notes: list[str] = []
     if bp.monster_role != "standard":
         summary_tag = f"Role: {bp.monster_role.replace('_', ' ').title()}"
         summary_color = "amber"
-    elif hp_m.status in ("low", "extreme_low") and dpr_m.status in ("high", "extreme_high"):
+    elif not off_metrics:
+        summary_tag = "On Target"
+        summary_color = "green"
+    elif extreme_metrics:
+        if abs(cr_drift) >= 0.75 and eff_cr_str != bm.cr:
+            direction = "above" if cr_drift > 0 else "below"
+            summary_tag = f"Tunes like CR {eff_cr_str}"
+            notes.append(f"Combined defense & offense tune {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
+        else:
+            names = ", ".join(m.label for m in extreme_metrics)
+            summary_tag = "Off Target"
+            notes.append(f"{names} {'are' if len(extreme_metrics) > 1 else 'is'} far outside CR {bm.cr} guidelines.")
+        summary_color = "red"
+    elif hp_m.status in ("low", "extreme_low") and dpr_m.status in ("high", "extreme_high") and abs(cr_drift) < 2.5:
         summary_tag = "Glass Cannon"
         summary_color = "amber"
         notes.append("Low HP paired with high damage — hits hard and drops fast.")
-    elif hp_m.status in ("high", "extreme_high") and ac_m.status in ("high", "extreme_high"):
+    elif hp_m.status in ("high", "extreme_high") and ac_m.status in ("high", "extreme_high") and abs(cr_drift) < 2.5:
         summary_tag = "Juggernaut"
         summary_color = "amber"
         notes.append("High AC & HP — watch for sloggy combats if DPR is also low.")
-    elif eff_cr_str != bm.cr and abs(get_cr_benchmark(eff_cr_str).cr_float - bm.cr_float) >= 2:
+    elif abs(cr_drift) >= 1.5 and eff_cr_str != bm.cr:
+        direction = "above" if cr_drift > 0 else "below"
         summary_tag = f"Tunes like CR {eff_cr_str}"
-        summary_color = "rose" if get_cr_benchmark(eff_cr_str).cr_float > bm.cr_float else "cyan"
-        notes.append(f"Combined defense & offense align closer to CR {eff_cr_str} than target CR {bm.cr}.")
+        summary_color = "red"
+        notes.append(f"Combined defense & offense tune {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
+    elif abs(cr_drift) >= 1.0 and len(off_metrics) >= 2 and eff_cr_str != bm.cr:
+        direction = "above" if cr_drift > 0 else "below"
+        summary_tag = f"Tunes like CR {eff_cr_str}"
+        summary_color = "red"
+        notes.append(f"Stats drift {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
     else:
         summary_tag = "On Target"
-        summary_color = "emerald"
+        summary_color = "green"
 
     if bp.is_legendary:
         notes.append(f"Legendary ({bp.legendary_resistances} Resistance, {bp.legendary_actions_count} Legendary Actions).")
@@ -1152,6 +1189,160 @@ def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
         notes=notes,
         extra_meta={"example_monsters": bm.example_monsters},
     )
+
+
+def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
+    """Evaluate active trait/power count against Forge of Foes 'How Many Powers?' guidelines.
+
+    Counts core combat features (`trait`, `action`, `bonus_action`, `reaction`) separately
+    from Legendary and Lair actions so enabling boss kits does not falsely flag overload.
+    """
+    core_powers = [f for f in bp.features if f.section in ("trait", "action", "bonus_action", "reaction")]
+    action_options = len(bp.attacks) + sum(
+        1 for f in core_powers if f.section in ("action", "bonus_action", "reaction")
+    )
+    if bp.spellcasting.enabled:
+        action_options += 1
+    count = len(core_powers)
+
+    if bp.monster_role.startswith("minion") or bp.monster_role == "horde":
+        tier = "Minion / Horde"
+        min_rec, max_rec, max_actions = 0, 1, 2
+        rec_range = "0–1"
+        base_tip = "Minions drop quickly — keep them to 0–1 simple passive or triggered trait so groups stay fast to run."
+    elif bp.is_legendary or bp.monster_role == "elite":
+        tier = "Boss / Elite"
+        min_rec, max_rec, max_actions = 2, 3, 5
+        rec_range = "2–3"
+        base_tip = (
+            "Bosses and focal foes shine with 2–3 signature powers (plus Legendary/Lair actions) "
+            "so their theme stands out across a 3–5 round fight."
+        )
+    else:
+        tier = "Standard"
+        min_rec, max_rec, max_actions = 1, 2, 4
+        rec_range = "1–2"
+        base_tip = (
+            "Most foes last 2–5 rounds. Forge of Foes recommends 1 signature power (up to 2, and ≤ 3–4 total "
+            "combat action options) so tactics stay sharp and memorable."
+        )
+
+    if count == 0 and min_rec > 0:
+        status = "light"
+        color = "cyan-3"
+        badge = f"Rec: {rec_range} powers"
+    elif count <= max_rec:
+        status = "good"
+        color = "green-4"
+        badge = f"{count} · Rec {rec_range}"
+    elif count == max_rec + 1:
+        status = "busy"
+        color = "amber-4"
+        badge = f"Busy ({count} · rec {rec_range})"
+    else:
+        status = "heavy"
+        color = "red-4"
+        badge = f"Heavy ({count} · rec {rec_range})"
+
+    action_note = (
+        f" Combat action options: {action_options} (rec ≤ {max_actions})."
+        if action_options > max_actions
+        else ""
+    )
+    return {
+        "tier": tier,
+        "count": count,
+        "total_features": len(bp.features),
+        "action_options": action_options,
+        "min_rec": min_rec,
+        "max_rec": max_rec,
+        "max_actions": max_actions,
+        "rec_range": rec_range,
+        "status": status,
+        "color": color,
+        "badge": badge,
+        "tooltip": f"{tier} ({rec_range} powers): {base_tip}{action_note}",
+    }
+
+
+def has_custom_dials(bp: MonsterBlueprint) -> bool:
+    """Return True if any Difficulty Dial or stat offset deviates from neutral baseline."""
+    return (
+        bp.hp_dial_pct != 100
+        or bp.dmg_dial_pct != 100
+        or bp.ac_offset != 0
+        or bp.atk_offset != 0
+        or bp.dc_offset != 0
+        or bp.num_attacks_override is not None
+    )
+
+
+def reset_difficulty_dials(bp: MonsterBlueprint) -> MonsterBlueprint:
+    """Reset all Difficulty Dials & manual stat offsets back to neutral baseline for current CR & Role."""
+    bp.hp_dial_pct = 100
+    bp.dmg_dial_pct = 100
+    bp.ac_offset = 0
+    bp.atk_offset = 0
+    bp.dc_offset = 0
+    bp.num_attacks_override = None
+    bp.auto_scale_ac = True
+    bp.auto_scale_hp = True
+    bp.auto_scale_attacks = True
+    bp.auto_scale_saves = True
+    return recalculate_blueprint(bp)
+
+
+def accept_effective_cr(bp: MonsterBlueprint, target_cr: str) -> MonsterBlueprint:
+    """Adopt `target_cr` as the monster's CR and neutralize dial/offset overrides so it tunes On Target."""
+    if target_cr not in FORGE_OF_FOES_CR_TABLE:
+        return bp
+    bp.cr = target_cr
+    bp.hp_dial_pct = 100
+    bp.dmg_dial_pct = 100
+    bp.ac_offset = 0
+    bp.atk_offset = 0
+    bp.dc_offset = 0
+    bp.num_attacks_override = None
+    bp.auto_scale_ac = True
+    bp.auto_scale_hp = True
+    bp.auto_scale_attacks = True
+    bp.auto_scale_saves = True
+    return recalculate_blueprint(bp, rescale_abilities=bp.auto_scale_abilities)
+
+
+def _lazy_benchmark_party_level(total_cr: float) -> str:
+    """Return approximate 4-PC party level where `total_cr` hits the Forge of Foes Lazy Encounter Benchmark."""
+    # Lazy Benchmark hard-fight total CR budget for 4 PCs:
+    # Lvl 1-4: 4*L/4 = L (1..4); Lvl 5-10: 4*L/2 = 2*L (10..20); Lvl 11-20: 4*L*3/4 = 3*L (33..60)
+    if total_cr <= 1.25:
+        return "Lvl 1"
+    if total_cr <= 4.5:
+        lvl = max(1, min(4, int(round(total_cr))))
+        return f"Lvl {lvl}"
+    if total_cr <= 21.0:
+        lvl = max(5, min(10, int(round(total_cr / 2.0))))
+        return f"Lvl {lvl}"
+    if total_cr <= 62.0:
+        lvl = max(11, min(20, int(round(total_cr / 3.0))))
+        return f"Lvl {lvl}"
+    return "Lvl 20+"
+
+
+def format_encounter_context(cr: str) -> str:
+    """Summarize Forge of Foes Lazy Encounter Benchmark roles for a 4-PC party at `cr`."""
+    bm = get_cr_benchmark(cr)
+    cr_f = bm.cr_float
+    if cr_f <= 0.25:
+        pair_lvl = _lazy_benchmark_party_level(max(0.5, cr_f * 2))
+        squad_lvl = _lazy_benchmark_party_level(max(1.0, cr_f * 4))
+        swarm_lvl = _lazy_benchmark_party_level(max(1.0, cr_f * 8))
+        return f"4-PC party guide: Pair vs {pair_lvl} · Squad of 4 vs {squad_lvl} · Swarm of 8 vs {swarm_lvl}"
+    solo_lvl = _lazy_benchmark_party_level(cr_f)
+    pair_lvl = _lazy_benchmark_party_level(cr_f * 2)
+    squad_lvl = _lazy_benchmark_party_level(cr_f * 4)
+    if cr_f >= 17:
+        return f"4-PC party guide: Solo boss vs {solo_lvl} · Pair vs {pair_lvl}"
+    return f"4-PC party guide: Solo boss vs {solo_lvl} · Pair vs {pair_lvl} · Squad of 4 vs {squad_lvl}"
 
 
 # ---------------------------------------------------------------------------

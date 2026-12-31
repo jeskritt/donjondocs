@@ -100,6 +100,9 @@ def build_attacks_tab(
                 with ui.row().classes("items-center gap-2 flex-wrap"):
                     title = "Single Attack (No Multiattack)" if num_atks == 1 else f"Multiattack ({num_atks} attacks/round)"
                     ui.label(title).classes("text-xs font-bold uppercase tracking-wider text-amber-300")
+                    ui.icon("help_outline", size="14px").classes("text-slate-500 cursor-help").tooltip(
+                        f"Focus on total DPR (~{target_dpr} at CR {bm.cr}): 1 heavy strike or {max(2, num_atks)} smaller hits stay equally balanced when combined damage matches target DPR."
+                    )
                     ui.badge(f"~{per_hit} dmg/hit · {target_dpr} DPR target", color="amber-3").props("outline").tooltip(
                         "Synced with Core & Dials — changing Attacks / Round automatically splits or combines target DPR across hits"
                     )
@@ -167,7 +170,7 @@ def build_attacks_tab(
                 with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                     with ui.row().classes("items-center gap-2 flex-wrap"):
                         ui.label(atk.name).classes("text-sm font-bold text-white")
-                        ui.badge(f"{fmt_signed(res.to_hit)} to hit", color="emerald-4").props("outline")
+                        ui.badge(f"{fmt_signed(res.to_hit)} to hit", color="green-4").props("outline")
                         ui.badge(f"Avg {res.avg_damage} ({res.base_expr}" + (f" + {res.bonus_expr} {res.bonus_type}" if res.bonus_expr else "") + ")", color="amber-3").props("outline")
                         if atk.catalog_weapon_name:
                             ui.badge(f"Catalog: {atk.catalog_weapon_name}", color="cyan-3").props("outline").tooltip(

@@ -11,11 +11,13 @@ from app.services.creature_io import EXPORT_VERSION, migrate_creature_data
 from app.services.creature_parser import parse_stat_block
 from app.services.monster_forge_data import (
     CR_ORDER,
+    CREATURE_TYPE_TEMPLATES,
     FORGE_OF_FOES_CR_TABLE,
     FORGE_POWER_CATALOG,
     GENERAL_USE_STARTERS,
 )
 from app.services.monster_forge_engine import (
+    accept_effective_cr,
     add_default_lair_kit,
     add_default_legendary_kit,
     add_forge_power,
@@ -28,11 +30,15 @@ from app.services.monster_forge_engine import (
     compute_spell_slots,
     equip_catalog_armor,
     evaluate_monster_budget,
+    evaluate_power_budget,
+    format_encounter_context,
     get_cr_benchmark,
+    has_custom_dials,
     is_five_e_forgeable_markdown,
     recalculate_blueprint,
     remove_system_template,
     render_blueprint_to_markdown,
+    reset_difficulty_dials,
     resolve_attack_stats,
     resolve_power_text,
     resolve_save_action_text,
@@ -113,6 +119,32 @@ def test_cr_scaling_and_tactical_roles():
     assert bp.ac == 13
     assert bp.primary_ability == "dex"
     assert bp.dex_score > bp.str_score
+
+    # Built-in Forge of Foes starters never false-alarm red out of the box
+    for starter_key in ("minion", "soldier", "brute", "specialist", "myrmidon", "sentinel", "champion"):
+        st_rep = evaluate_monster_budget(build_default_blueprint(starter_key))
+        assert st_rep.summary_color in ("green", "amber"), f"{starter_key} unexpectedly flagged {st_rep.summary_tag}"
+
+    # Budget warning badge flips to red when tuned clearly off target
+    bp_warn = build_default_blueprint("soldier")
+    bp_warn.cr = "5"
+    recalculate_blueprint(bp_warn)
+    assert evaluate_monster_budget(bp_warn).summary_color == "green"
+    bp_warn.hp_dial_pct = 200
+    bp_warn.dmg_dial_pct = 180
+    recalculate_blueprint(bp_warn)
+    warn_report = evaluate_monster_budget(bp_warn)
+    assert warn_report.summary_color == "red"
+    assert "Tunes like CR" in warn_report.summary_tag
+
+    # Extreme single-stat override (e.g. +5 AC) also flags red Off Target
+    bp_ac = build_default_blueprint("soldier")
+    bp_ac.cr = "5"
+    bp_ac.ac_offset = 5
+    recalculate_blueprint(bp_ac)
+    ac_report = evaluate_monster_budget(bp_ac)
+    assert ac_report.ac.status == "extreme_high"
+    assert ac_report.summary_color == "red"
 
     # Hit dice formula scales by creature size
     _, tiny_hd = compute_hit_dice_formula(20, "Tiny", 0)
@@ -438,3 +470,84 @@ def test_creature_io_v3_migration_and_schema_roundtrip():
     restored = MonsterBlueprint.model_validate(create_payload.forge_data)
     assert restored.cr == "4"
     assert restored.tactical_role == "skirmisher"
+
+
+def test_power_budget_and_creature_type_guidance():
+    # Every Creature Type template has concise Forge of Foes design guidance
+    assert len(CREATURE_TYPE_TEMPLATES) == 14
+    for c_type, spec in CREATURE_TYPE_TEMPLATES.items():
+        assert isinstance(spec.get("guidance"), str) and len(spec["guidance"]) >= 20, c_type
+
+    # Standard monster: recommends 1–2 powers; flips busy/heavy when stacked
+    bp = build_default_blueprint("soldier")
+    bp.features = []
+    pb0 = evaluate_power_budget(bp)
+    assert pb0["tier"] == "Standard"
+    assert pb0["status"] == "light"
+    assert "1–2" in pb0["badge"]
+
+    bp.features = [MonsterFeature(name=f"P{i}", section="trait", text_template="x") for i in range(2)]
+    assert evaluate_power_budget(bp)["status"] == "good"
+
+    bp.features.append(MonsterFeature(name="P3", section="action", text_template="x"))
+    assert evaluate_power_budget(bp)["status"] == "busy"
+
+    bp.features.append(MonsterFeature(name="P4", section="reaction", text_template="x"))
+    assert evaluate_power_budget(bp)["status"] == "heavy"
+
+    # Minion tier recommends 0–1 power
+    bp.monster_role = "minion_1hp"
+    bp.features = []
+    assert evaluate_power_budget(bp)["status"] == "good"
+    assert "0–1" in evaluate_power_budget(bp)["badge"]
+
+    # Boss / Legendary ignores legendary & lair actions in core power count
+    bp.monster_role = "standard"
+    bp.is_legendary = True
+    bp.features = [MonsterFeature(name=f"Core{i}", section="trait", text_template="x") for i in range(3)]
+    add_default_legendary_kit(bp)
+    add_default_lair_kit(bp)
+    pb_boss = evaluate_power_budget(bp)
+    assert pb_boss["tier"] == "Boss / Elite"
+    assert pb_boss["count"] == 3
+    assert pb_boss["status"] == "good"
+
+
+def test_accept_effective_cr_reset_dials_and_encounter_context():
+    bp = build_default_blueprint("soldier")
+    bp.cr = "5"
+    recalculate_blueprint(bp)
+    assert has_custom_dials(bp) is False
+
+    bp.hp_dial_pct = 180
+    bp.ac_offset = 4
+    recalculate_blueprint(bp)
+    assert has_custom_dials(bp) is True
+    rep = evaluate_monster_budget(bp)
+    assert rep.summary_color == "red"
+    assert rep.effective_cr != "5"
+
+    # Reset dials snaps back to CR 5 On Target
+    reset_difficulty_dials(bp)
+    assert has_custom_dials(bp) is False
+    assert bp.cr == "5"
+    assert evaluate_monster_budget(bp).summary_color == "green"
+
+    # Accept Effective CR adopts the higher CR cleanly and snaps back On Target
+    bp.hp_dial_pct = 180
+    bp.dmg_dial_pct = 170
+    recalculate_blueprint(bp)
+    eff = evaluate_monster_budget(bp).effective_cr
+    assert eff != "5"
+    accept_effective_cr(bp, eff)
+    assert bp.cr == eff
+    assert has_custom_dials(bp) is False
+    assert evaluate_monster_budget(bp).summary_color == "green"
+
+    # Encounter context covers fractional, mid, and epic CRs
+    ctx_low = format_encounter_context("1/4")
+    assert "Swarm of 8" in ctx_low
+    ctx_mid = format_encounter_context("5")
+    assert "Solo boss" in ctx_mid and "Squad of 4" in ctx_mid
+    ctx_epic = format_encounter_context("20")
+    assert "Solo boss" in ctx_epic and "Squad of 4" not in ctx_epic

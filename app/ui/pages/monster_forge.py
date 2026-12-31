@@ -20,10 +20,15 @@ from app.schemas.creature import CreatureCreate, CreatureUpdate
 from app.schemas.monster_forge import MonsterBlueprint
 from app.services._errors import CreatureServiceError
 from app.services.creature_service import create_creature, get_creature, update_creature
-from app.services.library_browser_service import get_system_creature_by_id
+from app.services.library_browser_service import (
+    ALL_5E_KEY,
+    get_system_creature_by_id,
+    list_system_creatures,
+)
 from app.services.monster_forge_data import CR_ORDER, GENERAL_USE_STARTERS
 from app.services.monster_forge_engine import (
     build_default_blueprint,
+    format_encounter_context,
     get_cr_benchmark,
     recalculate_blueprint,
     render_blueprint_to_markdown,
@@ -70,6 +75,7 @@ def _mount_monster_forge(
         "imported_notice": "",
         "active_tab": "core",
         "last_rendered_md": "",
+        "bestiary_reskin_rows": None,
         "refresh_all": lambda: None,
     }
 
@@ -103,31 +109,148 @@ def _mount_monster_forge(
         recalculate_blueprint(bp, rescale_abilities=True)
         _refresh_all()
 
-    def _open_starter_dialog() -> None:
+    def _open_starter_dialog(initial_tab: str = "starters") -> None:
+        r_state: dict[str, Any] = {
+            "search": "",
+            "cr": "__all__",
+            "source": "__all__",
+            "loading": False,
+        }
         with ui.context.client.content:
             dlg = ui.dialog()
             dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
-        with dlg, ui.card().classes("w-full max-w-2xl").style(DIALOG_CARD_STYLE):
+        with dlg, ui.card().classes("w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col").style(DIALOG_CARD_STYLE):
             with ui.row().classes("w-full items-center justify-between mb-2"):
-                ui.label("Load Forge of Foes Starter Archetype").classes("text-base font-bold text-white")
+                ui.label("Starters & Reskin from System Bestiary").classes("text-base font-bold text-white")
                 ui.button(icon="close", on_click=dlg.close, color=None).props("flat round dense aria-label=Close").classes("text-slate-400")
-            ui.label("Pick a general-use combat stat block to jump-start your build (resets current unsaved stats):").classes(
-                "text-xs text-slate-400 mb-2"
-            )
-            with ui.column().classes("w-full gap-1.5"):
-                for skey, spec in GENERAL_USE_STARTERS.items():
-                    def _pick(k: str = skey):
-                        forge_state["bp"] = build_default_blueprint(k)
-                        forge_state["imported_notice"] = ""
-                        notify_success(f"Loaded {GENERAL_USE_STARTERS[k]['label']} starter")
-                        _refresh_all()
-                        dlg.close()
 
-                    with ui.row().classes("w-full items-center justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
-                        with ui.column().classes("gap-0 flex-1"):
-                            ui.label(spec["label"]).classes("text-xs font-bold text-white")
-                            ui.label(spec["summary"]).classes("text-[11px] text-slate-400")
-                        ui.button("Load", on_click=_pick, color=None).props("unelevated dense no-caps size=xs").classes("bg-indigo-600 text-white px-3")
+            async def _ensure_bestiary_cache() -> None:
+                if forge_state["bestiary_reskin_rows"] is not None or r_state["loading"]:
+                    return
+                r_state["loading"] = True
+                _bestiary_reskin_list.refresh()
+                async with service_session() as session:
+                    forge_state["bestiary_reskin_rows"] = await list_system_creatures(session, ALL_5E_KEY, user)
+                r_state["loading"] = False
+                _bestiary_reskin_list.refresh()
+
+            async def _on_dlg_tab(e) -> None:
+                if str(e.value or "") == "bestiary":
+                    await _ensure_bestiary_cache()
+
+            with ui.tabs(value=initial_tab, on_change=_on_dlg_tab).classes("w-full border-b border-slate-800 mb-2").props(
+                "dense no-caps align=left inline-label"
+            ) as dlg_tabs:
+                ui.tab("starters", label="Forge of Foes Starters", icon="auto_awesome")
+                ui.tab("bestiary", label="Reskin from System Bestiary", icon="swap_horiz")
+
+            with ui.tab_panels(dlg_tabs, value=initial_tab).classes("w-full flex-1 overflow-hidden bg-transparent p-0"):
+                with ui.tab_panel("starters").classes("p-0"):
+                    ui.label("Pick a general-use combat stat block to jump-start your build (replaces current unsaved stats):").classes(
+                        "text-xs text-slate-400 mb-2"
+                    )
+                    with ui.column().classes("w-full gap-1.5"):
+                        for skey, spec in GENERAL_USE_STARTERS.items():
+                            def _pick(k: str = skey):
+                                forge_state["bp"] = build_default_blueprint(k)
+                                forge_state["imported_notice"] = ""
+                                notify_success(f"Loaded {GENERAL_USE_STARTERS[k]['label']} starter")
+                                _refresh_all()
+                                dlg.close()
+
+                            with ui.row().classes("w-full items-center justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
+                                with ui.column().classes("gap-0 flex-1"):
+                                    ui.label(spec["label"]).classes("text-xs font-bold text-white")
+                                    ui.label(spec["summary"]).classes("text-[11px] text-slate-400")
+                                ui.button("Load", on_click=_pick, color=None).props("unelevated dense no-caps size=xs").classes(
+                                    "bg-indigo-600 text-white px-3"
+                                )
+
+                with ui.tab_panel("bestiary").classes("p-0 flex flex-col gap-2"):
+                    ui.label(
+                        "Pull any seeded 5e stat block (SRD, Kobold Press, A5e, UM5, etc.) into Monster Forge to reskin, adjust CR, or swap powers:"
+                    ).classes("text-xs text-slate-400")
+                    with ui.row().classes("w-full gap-2 flex-wrap items-center"):
+                        ui.input(
+                            placeholder="Search Goblin, Young Red Dragon, Vampire…",
+                            on_change=lambda e: (r_state.__setitem__("search", str(e.value or "")), _bestiary_reskin_list.refresh()),
+                        ).props("dense outlined dark clearable debounce=200").classes("flex-1 min-w-[200px]")
+
+                        ui.select(
+                            options={"__all__": "All CRs", **{c: f"CR {c}" for c in CR_ORDER}},
+                            value="__all__",
+                            label="CR",
+                            on_change=lambda e: (r_state.__setitem__("cr", str(e.value or "__all__")), _bestiary_reskin_list.refresh()),
+                        ).props("dense outlined dark options-dense").classes("w-28")
+
+                    @ui.refreshable
+                    def _bestiary_reskin_list() -> None:
+                        if r_state["loading"] or forge_state["bestiary_reskin_rows"] is None:
+                            with ui.row().classes("w-full justify-center py-6 items-center gap-2"):
+                                ui.spinner("dots", size="md", color="amber")
+                                ui.label("Loading 5e System Bestiary…").classes("text-xs text-slate-400")
+                            return
+
+                        rows = forge_state["bestiary_reskin_rows"]
+                        q = (r_state["search"] or "").strip().lower()
+                        cr_f = r_state["cr"]
+                        matched = []
+                        for entry in rows:
+                            if cr_f != "__all__" and str(entry.cr or "").strip() != cr_f:
+                                continue
+                            if q:
+                                hay = f"{entry.name} {entry.creature_type} {entry.source_book} {entry.source_system}".lower()
+                                if q not in hay:
+                                    continue
+                            matched.append(entry)
+
+                        ui.label(f"Showing {min(len(matched), 40)} of {len(matched):,} seeded 5e creatures").classes(
+                            "text-[11px] text-slate-400"
+                        )
+                        with ui.column().classes("w-full gap-1.5 max-h-[50vh] overflow-y-auto pr-1"):
+                            for entry in matched[:40]:
+                                def _seed_entry(ent=entry) -> None:
+                                    bp_seeded = seed_blueprint_from_markdown(
+                                        ent.body_md,
+                                        fallback_name=ent.name,
+                                        fallback_cr=ent.cr or "3",
+                                        fallback_size=ent.size or "Medium",
+                                        fallback_type=ent.creature_type or "Humanoid",
+                                        fallback_role=ent.monster_role or "standard",
+                                        source_reference=ent.source_book or ent.source_system,
+                                    )
+                                    forge_state["bp"] = bp_seeded
+                                    forge_state["creature_id"] = None
+                                    forge_state["can_overwrite"] = False
+                                    forge_state["imported_notice"] = (
+                                        f"Seeded from System Bestiary ({ent.name} · {ent.source_book or ent.source_system}). "
+                                        "Enable Auto AC/HP/Attacks in Core & Dials to rescale to a new CR, then Save to Catalog."
+                                    )
+                                    notify_success(f"Loaded {ent.name} for reskinning")
+                                    _refresh_all()
+                                    dlg.close()
+
+                                with ui.row().classes("w-full items-center justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
+                                    with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                        with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                            ui.label(entry.name).classes("text-xs font-bold text-white")
+                                            if entry.cr:
+                                                ui.badge(f"CR {entry.cr}", color="amber").props("text-color=black").classes("text-[10px]")
+                                            if entry.creature_type:
+                                                ui.badge(entry.creature_type, color="indigo-3").props("outline").classes("text-[10px]")
+                                        meta_bits = [b for b in (entry.size, entry.source_book or entry.source_system) if b]
+                                        if meta_bits:
+                                            ui.label(" · ".join(meta_bits)).classes("text-[11px] text-slate-400 truncate")
+                                    ui.button(
+                                        "Reskin",
+                                        icon="swap_horiz",
+                                        on_click=_seed_entry,
+                                        color=None,
+                                    ).props("unelevated dense no-caps size=xs").classes("bg-emerald-700 text-white px-2.5 shrink-0")
+
+                    _bestiary_reskin_list()
+                    if initial_tab == "bestiary":
+                        ui.timer(0.05, _ensure_bestiary_cache, once=True)
         dlg.open()
 
     async def _save_creature(*, as_copy: bool = False) -> None:
@@ -211,7 +334,7 @@ def _mount_monster_forge(
                         ui.icon("hardware", size="sm").classes("text-amber-300")
                         ui.label("5e Monster Forge").classes("text-lg font-bold text-white")
                         if forge_state["creature_id"]:
-                            ui.badge("Editing Catalog Entry", color="emerald-4").props("outline")
+                            ui.badge("Editing Catalog Entry", color="green-4").props("outline")
                         else:
                             ui.badge("New Monster", color="indigo-3").props("outline")
 
@@ -233,8 +356,8 @@ def _mount_monster_forge(
                             on_click=lambda: _set_cr(step_cr(bp.cr, 1)),
                             color=None,
                         ).props("flat round dense size=xs aria-label='Increase CR'").classes("text-amber-200").tooltip("Step CR up & auto-scale stats")
-                        ui.label(f"≈ Lvl {bm.equiv_char_level} PC · {bm.xp:,} XP").classes("text-[11px] text-slate-400 ml-1").tooltip(
-                            f"Examples: {bm.example_monsters}"
+                        ui.label(f"≈ Lvl {bm.equiv_char_level} PC · {bm.xp:,} XP").classes("text-[11px] text-slate-400 ml-1 cursor-help").tooltip(
+                            f"{format_encounter_context(bp.cr)} · Examples: {bm.example_monsters}"
                         )
 
                     # Right Action Buttons
@@ -242,10 +365,18 @@ def _mount_monster_forge(
                         ui.button(
                             "Starters",
                             icon="auto_awesome",
-                            on_click=_open_starter_dialog,
+                            on_click=lambda: _open_starter_dialog("starters"),
                             color=None,
                         ).props("outline dense no-caps size=sm").classes("text-amber-300 border-amber-400/50 px-2.5").tooltip(
                             "Load a Forge of Foes General-Use Combat Stat Block starter (Minion → Champion)"
+                        )
+                        ui.button(
+                            "Reskin",
+                            icon="swap_horiz",
+                            on_click=lambda: _open_starter_dialog("bestiary"),
+                            color=None,
+                        ).props("outline dense no-caps size=sm").classes("text-emerald-300 border-emerald-400/50 px-2.5").tooltip(
+                            "Pull any seeded 5e System Bestiary monster (SRD, Kobold Press, A5e, UM5) to reskin or rescale"
                         )
                         if forge_state["creature_id"]:
                             ui.button(
