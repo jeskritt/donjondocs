@@ -450,7 +450,7 @@ def build_powers_tab(
             # --- Subtab A: Forge of Foes Powers (CC-BY) ---
             with ui.tab_panel("fof").classes("p-0"):
                 with ui.row().classes("w-full items-center gap-2 flex-wrap mb-2"):
-                    ui.select(
+                    fof_filter_sel = ui.select(
                         options={
                             "recommended": "Recommended for Role & Type",
                             "all": "All FoF Powers",
@@ -482,9 +482,55 @@ def build_powers_tab(
                     bp: MonsterBlueprint = forge_state["bp"]
                     q = (lib_state["fof_search"] or "").strip().lower()
                     flt = lib_state["fof_filter"]
-                    rec_ids = set(TACTICAL_ROLE_SPECS[bp.tactical_role].recommended_power_ids) | set(
-                        (CREATURE_TYPE_TEMPLATES.get(bp.creature_type) or {}).get("recommended_powers") or ()
-                    )
+                    role_spec = TACTICAL_ROLE_SPECS[bp.tactical_role]
+                    role_rec_ids = set(role_spec.recommended_power_ids)
+                    type_rec_ids = set((CREATURE_TYPE_TEMPLATES.get(bp.creature_type) or {}).get("recommended_powers") or ())
+                    rec_ids = role_rec_ids | type_rec_ids
+                    existing_pids = {f.power_id for f in bp.features if f.power_id}
+                    rec_powers = [p for p in FORGE_POWER_CATALOG if p.id in rec_ids]
+
+                    # Quick 1-click Recommended filter toggle & +1 Suggested action
+                    with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap mb-2"):
+                        is_rec = flt == "recommended"
+
+                        def _toggle_rec() -> None:
+                            new_val = "all" if is_rec else "recommended"
+                            lib_state["fof_filter"] = new_val
+                            fof_filter_sel.set_value(new_val)
+                            _fof_results.refresh()
+
+                        ui.button(
+                            f"Recommended: {role_spec.label} · {bp.creature_type} ({len(rec_powers)})",
+                            icon="auto_awesome",
+                            on_click=_toggle_rec,
+                            color=None,
+                        ).props(("unelevated" if is_rec else "outline") + " dense no-caps size=xs").classes(
+                            "bg-amber-700 text-white px-2.5 font-medium"
+                            if is_rec
+                            else "text-amber-300 border-amber-400/50 px-2.5"
+                        ).tooltip("Toggle Forge of Foes powers recommended for your active Tactical Role & Creature Type")
+
+                        next_suggested = next((p for p in rec_powers if p.id not in existing_pids), None)
+                        if next_suggested is not None:
+                            def _add_suggested(pid: str = next_suggested.id, pname: str = next_suggested.name, sec: FeatureSection = next_suggested.section) -> None:
+                                if sec == "legendary_action":
+                                    bp.is_legendary = True
+                                if sec == "lair_action":
+                                    bp.has_lair_actions = True
+                                add_forge_power(bp, pid, element=lib_state["fof_element"])
+                                notify_success(f"Added suggested power: {pname}")
+                                on_change()
+                                _active_section.refresh()
+                                _fof_results.refresh()
+
+                            ui.button(
+                                f"+ Add Suggested ({next_suggested.name})",
+                                icon="bolt",
+                                on_click=_add_suggested,
+                                color=None,
+                            ).props("outline dense no-caps size=xs").classes("text-indigo-300 border-indigo-400/50 px-2").tooltip(
+                                f"Add the next recommended {role_spec.label} / {bp.creature_type} power in one click"
+                            )
 
                     items = []
                     for p in FORGE_POWER_CATALOG:
@@ -501,25 +547,39 @@ def build_powers_tab(
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
                         for p in items:
                             preview = resolve_power_text(p.text_template, bp, element=lib_state["fof_element"])
+                            already_added = p.id in existing_pids
 
-                            def _add_p(pid: str = p.id, sec: FeatureSection = p.section):
+                            def _add_p(pid: str = p.id, sec: FeatureSection = p.section, pname: str = p.name):
                                 if sec == "legendary_action":
                                     bp.is_legendary = True
                                 if sec == "lair_action":
                                     bp.has_lair_actions = True
                                 add_forge_power(bp, pid, element=lib_state["fof_element"])
-                                notify_success(f"Added {p.name}")
+                                notify_success(f"Added {pname}")
                                 on_change()
                                 _active_section.refresh()
+                                _fof_results.refresh()
 
                             with ui.row().classes("w-full items-start justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
                                 with ui.column().classes("gap-0.5 flex-1 min-w-0"):
                                     with ui.row().classes("items-center gap-1.5 flex-wrap"):
                                         ui.badge(_SECTION_LABELS[p.section], color=_SECTION_BADGE_COLORS[p.section]).props("outline")
                                         ui.label(p.name + (f" ({p.recharge})" if p.recharge else "")).classes("text-xs font-semibold text-white")
+                                        if p.id in role_rec_ids:
+                                            ui.badge(role_spec.label, color="amber-4").props("outline").classes("text-[10px]")
+                                        if p.id in type_rec_ids:
+                                            ui.badge(bp.creature_type, color="green-4").props("outline").classes("text-[10px]")
                                         ui.label(p.theme).classes("text-[10px] text-slate-500")
                                     ui.label(preview).classes("text-[11px] text-slate-300 leading-snug")
-                                ui.button("+ Add", on_click=_add_p, color=None).props("unelevated dense no-caps size=xs").classes("bg-indigo-600 text-white px-2.5 shrink-0")
+                                ui.button(
+                                    "✓ Added" if already_added else "+ Add",
+                                    on_click=_add_p,
+                                    color=None,
+                                ).props(("outline" if already_added else "unelevated") + " dense no-caps size=xs").classes(
+                                    "text-emerald-300 border-emerald-500/50 px-2.5 shrink-0"
+                                    if already_added
+                                    else "bg-indigo-600 text-white px-2.5 shrink-0"
+                                )
 
                 _fof_results()
 

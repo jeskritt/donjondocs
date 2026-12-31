@@ -17,6 +17,7 @@ from app.services.monster_forge_data import (
     GENERAL_USE_STARTERS,
 )
 from app.services.monster_forge_engine import (
+    accept_effective_cr,
     add_default_lair_kit,
     add_default_legendary_kit,
     add_forge_power,
@@ -30,11 +31,14 @@ from app.services.monster_forge_engine import (
     equip_catalog_armor,
     evaluate_monster_budget,
     evaluate_power_budget,
+    format_encounter_context,
     get_cr_benchmark,
+    has_custom_dials,
     is_five_e_forgeable_markdown,
     recalculate_blueprint,
     remove_system_template,
     render_blueprint_to_markdown,
+    reset_difficulty_dials,
     resolve_attack_stats,
     resolve_power_text,
     resolve_save_action_text,
@@ -507,3 +511,43 @@ def test_power_budget_and_creature_type_guidance():
     assert pb_boss["tier"] == "Boss / Elite"
     assert pb_boss["count"] == 3
     assert pb_boss["status"] == "good"
+
+
+def test_accept_effective_cr_reset_dials_and_encounter_context():
+    bp = build_default_blueprint("soldier")
+    bp.cr = "5"
+    recalculate_blueprint(bp)
+    assert has_custom_dials(bp) is False
+
+    bp.hp_dial_pct = 180
+    bp.ac_offset = 4
+    recalculate_blueprint(bp)
+    assert has_custom_dials(bp) is True
+    rep = evaluate_monster_budget(bp)
+    assert rep.summary_color == "red"
+    assert rep.effective_cr != "5"
+
+    # Reset dials snaps back to CR 5 On Target
+    reset_difficulty_dials(bp)
+    assert has_custom_dials(bp) is False
+    assert bp.cr == "5"
+    assert evaluate_monster_budget(bp).summary_color == "green"
+
+    # Accept Effective CR adopts the higher CR cleanly and snaps back On Target
+    bp.hp_dial_pct = 180
+    bp.dmg_dial_pct = 170
+    recalculate_blueprint(bp)
+    eff = evaluate_monster_budget(bp).effective_cr
+    assert eff != "5"
+    accept_effective_cr(bp, eff)
+    assert bp.cr == eff
+    assert has_custom_dials(bp) is False
+    assert evaluate_monster_budget(bp).summary_color == "green"
+
+    # Encounter context covers fractional, mid, and epic CRs
+    ctx_low = format_encounter_context("1/4")
+    assert "Swarm of 8" in ctx_low
+    ctx_mid = format_encounter_context("5")
+    assert "Solo boss" in ctx_mid and "Squad of 4" in ctx_mid
+    ctx_epic = format_encounter_context("20")
+    assert "Solo boss" in ctx_epic and "Squad of 4" not in ctx_epic

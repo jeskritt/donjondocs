@@ -1265,6 +1265,86 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
     }
 
 
+def has_custom_dials(bp: MonsterBlueprint) -> bool:
+    """Return True if any Difficulty Dial or stat offset deviates from neutral baseline."""
+    return (
+        bp.hp_dial_pct != 100
+        or bp.dmg_dial_pct != 100
+        or bp.ac_offset != 0
+        or bp.atk_offset != 0
+        or bp.dc_offset != 0
+        or bp.num_attacks_override is not None
+    )
+
+
+def reset_difficulty_dials(bp: MonsterBlueprint) -> MonsterBlueprint:
+    """Reset all Difficulty Dials & manual stat offsets back to neutral baseline for current CR & Role."""
+    bp.hp_dial_pct = 100
+    bp.dmg_dial_pct = 100
+    bp.ac_offset = 0
+    bp.atk_offset = 0
+    bp.dc_offset = 0
+    bp.num_attacks_override = None
+    bp.auto_scale_ac = True
+    bp.auto_scale_hp = True
+    bp.auto_scale_attacks = True
+    bp.auto_scale_saves = True
+    return recalculate_blueprint(bp)
+
+
+def accept_effective_cr(bp: MonsterBlueprint, target_cr: str) -> MonsterBlueprint:
+    """Adopt `target_cr` as the monster's CR and neutralize dial/offset overrides so it tunes On Target."""
+    if target_cr not in FORGE_OF_FOES_CR_TABLE:
+        return bp
+    bp.cr = target_cr
+    bp.hp_dial_pct = 100
+    bp.dmg_dial_pct = 100
+    bp.ac_offset = 0
+    bp.atk_offset = 0
+    bp.dc_offset = 0
+    bp.num_attacks_override = None
+    bp.auto_scale_ac = True
+    bp.auto_scale_hp = True
+    bp.auto_scale_attacks = True
+    bp.auto_scale_saves = True
+    return recalculate_blueprint(bp, rescale_abilities=bp.auto_scale_abilities)
+
+
+def _lazy_benchmark_party_level(total_cr: float) -> str:
+    """Return approximate 4-PC party level where `total_cr` hits the Forge of Foes Lazy Encounter Benchmark."""
+    # Lazy Benchmark hard-fight total CR budget for 4 PCs:
+    # Lvl 1-4: 4*L/4 = L (1..4); Lvl 5-10: 4*L/2 = 2*L (10..20); Lvl 11-20: 4*L*3/4 = 3*L (33..60)
+    if total_cr <= 1.25:
+        return "Lvl 1"
+    if total_cr <= 4.5:
+        lvl = max(1, min(4, int(round(total_cr))))
+        return f"Lvl {lvl}"
+    if total_cr <= 21.0:
+        lvl = max(5, min(10, int(round(total_cr / 2.0))))
+        return f"Lvl {lvl}"
+    if total_cr <= 62.0:
+        lvl = max(11, min(20, int(round(total_cr / 3.0))))
+        return f"Lvl {lvl}"
+    return "Lvl 20+"
+
+
+def format_encounter_context(cr: str) -> str:
+    """Summarize Forge of Foes Lazy Encounter Benchmark roles for a 4-PC party at `cr`."""
+    bm = get_cr_benchmark(cr)
+    cr_f = bm.cr_float
+    if cr_f <= 0.25:
+        pair_lvl = _lazy_benchmark_party_level(max(0.5, cr_f * 2))
+        squad_lvl = _lazy_benchmark_party_level(max(1.0, cr_f * 4))
+        swarm_lvl = _lazy_benchmark_party_level(max(1.0, cr_f * 8))
+        return f"4-PC party guide: Pair vs {pair_lvl} · Squad of 4 vs {squad_lvl} · Swarm of 8 vs {swarm_lvl}"
+    solo_lvl = _lazy_benchmark_party_level(cr_f)
+    pair_lvl = _lazy_benchmark_party_level(cr_f * 2)
+    squad_lvl = _lazy_benchmark_party_level(cr_f * 4)
+    if cr_f >= 17:
+        return f"4-PC party guide: Solo boss vs {solo_lvl} · Pair vs {pair_lvl}"
+    return f"4-PC party guide: Solo boss vs {solo_lvl} · Pair vs {pair_lvl} · Squad of 4 vs {squad_lvl}"
+
+
 # ---------------------------------------------------------------------------
 # Canonical Homebrewery / PHB Markdown Renderer
 # ---------------------------------------------------------------------------

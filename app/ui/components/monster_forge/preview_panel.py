@@ -20,11 +20,15 @@ from app.services.monster_forge_data import (
     FORGE_OF_FOES_CR_ROWS,
 )
 from app.services.monster_forge_engine import (
+    accept_effective_cr,
     effective_target_dpr,
     evaluate_monster_budget,
     evaluate_power_budget,
     fmt_signed,
+    format_encounter_context,
+    has_custom_dials,
     render_blueprint_to_markdown,
+    reset_difficulty_dials,
 )
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_success
@@ -185,7 +189,9 @@ def build_preview_panel(
                 with ui.row().classes("items-center gap-2 flex-wrap"):
                     ui.label("Forge of Foes CR Budget").classes("text-xs font-bold uppercase tracking-wider text-amber-300")
                     ui.badge(f"CR {budget.target_cr} ({budget.xp:,} XP)", color="amber").props("text-color=black").tooltip(
-                        f"Equivalent single PC level: {budget.equiv_char_level} · Examples: {budget.extra_meta.get('example_monsters', '')}"
+                        f"Equivalent single PC level: {budget.equiv_char_level} · "
+                        f"{format_encounter_context(budget.target_cr)} · "
+                        f"Examples: {budget.extra_meta.get('example_monsters', '')}"
                     )
                     if budget.summary_color in ("red", "rose"):
                         ui.badge(f"⚠ {budget.summary_tag}", color="red-6").props("text-color=white").classes("font-semibold").tooltip(
@@ -244,6 +250,40 @@ def build_preview_panel(
             if budget.notes:
                 for note in budget.notes:
                     ui.label(f"• {note}").classes("text-[11px] text-slate-400 mt-1")
+
+            # Actionable recovery chips when tuned out of target CR budget
+            show_set_cr = budget.summary_color in ("red", "rose") and budget.effective_cr != budget.target_cr
+            show_reset = budget.summary_color in ("red", "rose") and has_custom_dials(bp)
+            if show_set_cr or show_reset:
+                with ui.row().classes("w-full items-center gap-2 flex-wrap mt-1.5"):
+                    if show_set_cr:
+                        def _accept_cr(eff_cr: str = budget.effective_cr) -> None:
+                            accept_effective_cr(bp, eff_cr)
+                            notify_success(f"Rescaled monster to CR {eff_cr} and synced baseline dials")
+                            forge_state["refresh_all"]()
+
+                        ui.button(
+                            f"Set CR → {budget.effective_cr}",
+                            icon="trending_up",
+                            on_click=_accept_cr,
+                            color=None,
+                        ).props("outline dense no-caps size=xs").classes("text-red-300 border-red-400/60 px-2").tooltip(
+                            f"Accept CR {budget.effective_cr} and reset dials/offsets so stats tune cleanly On Target"
+                        )
+                    if show_reset:
+                        def _reset_dials() -> None:
+                            reset_difficulty_dials(bp)
+                            notify_success(f"Reset Difficulty Dials & offsets to CR {bp.cr} baseline")
+                            forge_state["refresh_all"]()
+
+                        ui.button(
+                            "Reset Dials",
+                            icon="restart_alt",
+                            on_click=_reset_dials,
+                            color=None,
+                        ).props("flat dense no-caps size=xs").classes("text-slate-300 px-2").tooltip(
+                            "Snap HP/DPR dials to 100% and clear AC/Atk/DC offsets"
+                        )
 
         # --- Preview Mode Bar & Stat Block ---
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800 mt-2"):

@@ -55,6 +55,7 @@ def test_monster_forge_full_workflow_e2e(
     # 4. Powers & Templates: add a Forge of Foes power + author a custom power + browse Bestiary Abilities
     page.get_by_role("tab", name="Powers & Templates").click()
     expect(page.get_by_text(re.compile(r"Rec.*1–2"))).to_be_visible()
+    expect(page.get_by_role("button", name=re.compile(r"Recommended: Bruiser"))).to_be_visible()
     page.get_by_role("button", name="+ Add").first.click()
 
     page.get_by_text("Author Custom Power or AoE / Save Action").click()
@@ -139,5 +140,16 @@ def test_monster_forge_full_workflow_e2e(
         page.add_style_tag(content=".q-notifications { display: none !important; }")
         page.wait_for_timeout(400)
         page.screenshot(path=str(img_dir / "monster_forge_budget_warning.png"), full_page=False)
+
+    # Verify 1-click Reset Dials snaps back to On Target
+    expect(page.get_by_role("button", name="Reset Dials")).to_be_visible(timeout=5000)
+    page.get_by_role("button", name="Reset Dials").click()
+    expect(page.get_by_text("On Target")).to_be_visible(timeout=5000)
+
+    # Verify Reskin from System Bestiary dialog loads seeded 5e creatures
+    page.get_by_role("button", name="Reskin", exact=True).click()
+    expect(page.get_by_text("Starters & Reskin from System Bestiary")).to_be_visible(timeout=5000)
+    expect(page.get_by_text(re.compile(r"seeded 5e creatures"))).to_be_visible(timeout=15000)
+    page.locator(".q-dialog").get_by_label("Close").click()
 
     assert not js_errors, f"Unexpected JS errors: {js_errors}"
