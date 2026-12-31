@@ -1,0 +1,626 @@
+"""
+AI Helper Docstring
+Purpose: Left-pane `Powers & Templates` tab for the 5e Monster Forge. Combines:
+1. Custom Power Composer (freeform Traits, Actions, Bonus Actions, Reactions, Legendary & Lair Actions with 1-click dynamic CR formula chips).
+2. Custom Save / AoE Special Action Builder (Breath Weapons, Gazes, Explosions with auto FoF AoE / 4×CR / Full DPR scaling).
+3. Boss / Legendary Resistance / Legendary Actions / Lair Actions controls.
+4. Active Features list (edit, reorder, remove) & removable Applied System Template chips.
+5. 3-tab Ingredient Browser: Forge of Foes Powers (CC-BY), Bestiary Abilities mined from SRD 5.1/5.2 + Kobold Press + Level Up A5e (with auto name-reskin & Sync DC to CR toggle), and all 156 System Monster Templates.
+Interactions:
+- `app.services.monster_forge_data`: `FORGE_POWER_CATALOG`, `CUSTOM_FORMULA_CHIPS`, `CREATURE_TYPE_TEMPLATES`, `TACTICAL_ROLE_SPECS`.
+- `app.services.monster_forge_engine`: `add_forge_power`, `add_default_legendary_kit`, `add_default_lair_kit`, `apply_system_template`, `remove_system_template`, `resolve_power_text`, `resolve_save_action_text`.
+- `app.services.monster_forge_library`: `list_bestiary_abilities`, `adapt_bestiary_ability_for_monster`, `list_forge_templates`.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Callable
+
+from nicegui import ui
+
+from app.schemas.monster_forge import (
+    FeatureSection,
+    MonsterBlueprint,
+    MonsterFeature,
+    SaveActionSpec,
+)
+from app.services.monster_forge_data import (
+    ABILITY_KEYS,
+    CONDITIONS,
+    CREATURE_TYPE_TEMPLATES,
+    CUSTOM_FORMULA_CHIPS,
+    ELEMENTAL_DAMAGE_TYPES,
+    FORGE_POWER_CATALOG,
+    TACTICAL_ROLE_SPECS,
+)
+from app.services.monster_forge_engine import (
+    add_default_lair_kit,
+    add_default_legendary_kit,
+    add_forge_power,
+    apply_system_template,
+    remove_system_template,
+    resolve_power_text,
+    resolve_save_action_text,
+)
+from app.services.monster_forge_library import (
+    adapt_bestiary_ability_for_monster,
+    list_bestiary_abilities,
+    list_forge_templates,
+)
+from app.services.session import service_session
+from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
+from app.user_context import UserContext
+
+_SECTION_LABELS: dict[FeatureSection, str] = {
+    "trait": "Trait",
+    "action": "Action",
+    "bonus_action": "Bonus Action",
+    "reaction": "Reaction",
+    "legendary_action": "Legendary Action",
+    "lair_action": "Lair Action",
+}
+
+_SECTION_BADGE_COLORS: dict[FeatureSection, str] = {
+    "trait": "indigo-3",
+    "action": "amber-3",
+    "bonus_action": "emerald-4",
+    "reaction": "cyan-3",
+    "legendary_action": "purple-3",
+    "lair_action": "rose-4",
+}
+
+_RECHARGE_PRESETS = ["", "Recharge 5–6", "Recharge 4–6", "Recharge 6", "1/Day", "2/Day", "3/Day", "1/Encounter", "Costs 2 Actions", "Costs 3 Actions"]
+
+
+def build_powers_tab(
+    forge_state: dict[str, Any],
+    user: UserContext,
+    on_change: Callable[[], None],
+) -> tuple[Callable[[], None], Callable[[], Any]]:
+    """Mount the Powers, Bestiary Abilities & Templates tab; returns `(refresh_fn, ensure_loaded_fn)`."""
+    lib_state: dict[str, Any] = {
+        "browser_tab": "fof",
+        "fof_filter": "recommended",
+        "fof_search": "",
+        "fof_element": "fire",
+        "bestiary_loaded": False,
+        "bestiary_loading": False,
+        "bestiary_rows": [],
+        "bestiary_search": "",
+        "bestiary_source": "__all__",
+        "bestiary_section": "__all__",
+        "bestiary_sync_dc": True,
+        "templates_loaded": False,
+        "templates_loading": False,
+        "templates_rows": [],
+        "templates_search": "",
+    }
+
+    async def _ensure_bestiary_loaded() -> None:
+        if lib_state["bestiary_loaded"] or lib_state["bestiary_loading"]:
+            return
+        lib_state["bestiary_loading"] = True
+        _bestiary_results.refresh()
+        async with service_session() as session:
+            lib_state["bestiary_rows"] = await list_bestiary_abilities(session, user)
+        lib_state["bestiary_loaded"] = True
+        lib_state["bestiary_loading"] = False
+        _bestiary_results.refresh()
+
+    async def _ensure_templates_loaded() -> None:
+        if lib_state["templates_loaded"] or lib_state["templates_loading"]:
+            return
+        lib_state["templates_loading"] = True
+        _templates_results.refresh()
+        async with service_session() as session:
+            lib_state["templates_rows"] = await list_forge_templates(session, user)
+        lib_state["templates_loaded"] = True
+        lib_state["templates_loading"] = False
+        _templates_results.refresh()
+
+    async def _ensure_all_loaded() -> None:
+        await _ensure_templates_loaded()
+
+    def _open_edit_feature_dialog(feat: MonsterFeature) -> None:
+        with ui.context.client.content:
+            dlg = ui.dialog()
+            dlg.on("hide", lambda: dlg.delete() if not dlg.is_deleted else None)
+        with dlg, ui.card().classes("w-full max-w-xl").style(DIALOG_CARD_STYLE):
+            ui.label(f"Edit {feat.name}").classes("text-base font-bold text-white mb-2")
+            name_in = ui.input("Feature Name", value=feat.name).props("dense outlined dark").classes("w-full")
+            with ui.row().classes("w-full gap-2 mt-1"):
+                sec_in = ui.select(options=_SECTION_LABELS, value=feat.section, label="Section").props("dense outlined dark options-dense").classes("flex-1")
+                rec_in = ui.select(
+                    options=_RECHARGE_PRESETS, value=feat.recharge, label="Usage / Recharge",
+                    new_value_mode="add-unique", with_input=True,
+                ).props("dense outlined dark options-dense").classes("flex-1")
+                el_in = ui.select(options=list(ELEMENTAL_DAMAGE_TYPES), value=feat.element or "fire", label="Element").props("dense outlined dark options-dense").classes("w-32")
+
+            txt_in = ui.textarea("Description (supports CR tokens like {ac_dc}, {2cr}, {aoe_dmg})", value=feat.text_template).props(
+                "dense outlined dark autogrow"
+            ).classes("w-full mt-2")
+
+            with ui.row().classes("w-full gap-1 flex-wrap mt-1"):
+                for tok, lbl, tip in CUSTOM_FORMULA_CHIPS:
+                    ui.button(
+                        f"+ {lbl}",
+                        on_click=lambda t=tok: txt_in.set_value((txt_in.value or "") + (" " if (txt_in.value or "") and not (txt_in.value or "").endswith(" ") else "") + t),
+                        color=None,
+                    ).props("outline dense no-caps size=xs").classes("text-indigo-300 border-indigo-400/40").tooltip(f"Insert {tok}: {tip}")
+
+            def _save():
+                feat.name = (name_in.value or "").strip() or "Feature"
+                feat.section = sec_in.value or "trait"
+                feat.recharge = (rec_in.value or "").strip()
+                feat.element = str(el_in.value or "fire")
+                feat.text_template = (txt_in.value or "").strip()
+                feat.save_action = None  # manual text override supersedes structured save spec
+                on_change()
+                _active_section.refresh()
+                dlg.close()
+
+            with ui.row().classes("w-full justify-end gap-2 mt-3"):
+                ui.button("Cancel", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button("Update", on_click=_save).props("unelevated no-caps color=primary")
+        dlg.open()
+
+    # -----------------------------------------------------------------------
+    # 1. Boss / Legendary / Lair & Active Features + Applied Templates
+    # -----------------------------------------------------------------------
+    @ui.refreshable
+    def _active_section() -> None:
+        bp: MonsterBlueprint = forge_state["bp"]
+
+        # Boss / Legendary / Lair controls
+        with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
+            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
+                ui.label("Boss, Legendary & Lair Options").classes("text-xs font-bold uppercase tracking-wider text-purple-300")
+                with ui.row().classes("items-center gap-3 flex-wrap"):
+                    def _toggle_leg(e):
+                        bp.is_legendary = bool(e.value)
+                        if bp.is_legendary:
+                            if bp.legendary_resistances == 0:
+                                bp.legendary_resistances = 3
+                            add_default_legendary_kit(bp)
+                        on_change()
+                        _active_section.refresh()
+
+                    ui.switch("Legendary", value=bp.is_legendary, on_change=_toggle_leg).props("dense color=purple")
+
+                    if bp.is_legendary:
+                        ui.number(
+                            "Resistances/Day", value=bp.legendary_resistances, min=0, max=5, step=1,
+                            on_change=lambda e: (setattr(bp, "legendary_resistances", max(0, int(e.value or 0))), on_change()),
+                        ).props("dense outlined dark").classes("w-32")
+                        ui.number(
+                            "Leg. Actions/Rnd", value=bp.legendary_actions_count, min=1, max=5, step=1,
+                            on_change=lambda e: (setattr(bp, "legendary_actions_count", max(1, int(e.value or 3))), on_change()),
+                        ).props("dense outlined dark").classes("w-32")
+
+                    def _toggle_lair(e):
+                        bp.has_lair_actions = bool(e.value)
+                        if bp.has_lair_actions:
+                            add_default_lair_kit(bp)
+                        on_change()
+                        _active_section.refresh()
+
+                    ui.switch("Lair Actions", value=bp.has_lair_actions, on_change=_toggle_lair).props("dense color=rose")
+
+        # Applied System Templates chips
+        if bp.applied_templates:
+            with ui.card().classes("w-full p-2.5 bg-[#181826] border border-amber-500/40"):
+                with ui.row().classes("w-full items-center gap-2 flex-wrap"):
+                    ui.label("Applied Templates:").classes("text-xs font-bold text-amber-300")
+                    for tpl in bp.applied_templates:
+                        def _rm_tpl(tid: str = tpl.template_id):
+                            remove_system_template(bp, tid)
+                            on_change()
+                            forge_state["refresh_all"]()
+
+                        ui.button(
+                            f"{tpl.name} ×",
+                            on_click=_rm_tpl,
+                            color=None,
+                        ).props("unelevated dense no-caps size=xs").classes("bg-amber-800/80 text-amber-100 px-2").tooltip(
+                            f"Click to remove {tpl.name} template ({tpl.source_system})"
+                        )
+
+        # Active Features List
+        with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
+            ui.label(f"Active Traits & Powers ({len(bp.features)})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2")
+            if not bp.features:
+                ui.label("No powers added yet. Author a custom power below, or pull from Forge of Foes, Bestiary Abilities, or System Templates.").classes(
+                    "text-xs text-slate-400 italic"
+                )
+            else:
+                with ui.column().classes("w-full gap-1.5"):
+                    for idx, feat in enumerate(bp.features):
+                        resolved = (
+                            resolve_save_action_text(feat.save_action, bp)
+                            if feat.save_action
+                            else resolve_power_text(feat.text_template, bp, element=feat.element)
+                        )
+                        with ui.row().classes("w-full items-start justify-between p-2 rounded bg-[#141422] border border-slate-800 gap-2"):
+                            with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                    ui.badge(_SECTION_LABELS.get(feat.section, feat.section), color=_SECTION_BADGE_COLORS.get(feat.section, "indigo-3")).props("outline")
+                                    ui.label(feat.name + (f" ({feat.recharge})" if feat.recharge else "")).classes("text-xs font-bold text-white")
+                                    if feat.source_label:
+                                        ui.label(feat.source_label).classes("text-[10px] text-slate-500")
+                                ui.label(resolved).classes("text-xs text-slate-300 leading-snug")
+                            with ui.row().classes("gap-0.5 no-wrap"):
+                                if idx > 0:
+                                    def _up(i: int = idx):
+                                        bp.features[i - 1], bp.features[i] = bp.features[i], bp.features[i - 1]
+                                        on_change()
+                                        _active_section.refresh()
+                                    ui.button(icon="arrow_upward", on_click=_up, color=None).props("flat round dense size=xs").classes("text-slate-400")
+                                if idx < len(bp.features) - 1:
+                                    def _dn(i: int = idx):
+                                        bp.features[i + 1], bp.features[i] = bp.features[i], bp.features[i + 1]
+                                        on_change()
+                                        _active_section.refresh()
+                                    ui.button(icon="arrow_downward", on_click=_dn, color=None).props("flat round dense size=xs").classes("text-slate-400")
+                                ui.button(icon="edit", on_click=lambda f=feat: _open_edit_feature_dialog(f), color=None).props("flat round dense size=xs").classes("text-indigo-300").tooltip("Edit power")
+
+                                def _del(i: int = idx):
+                                    bp.features.pop(i)
+                                    on_change()
+                                    _active_section.refresh()
+                                ui.button(icon="delete", on_click=_del, color=None).props("flat round dense size=xs").classes("text-rose-400").tooltip("Remove")
+
+    _active_section()
+
+    # -----------------------------------------------------------------------
+    # 2. Custom Power Composer & Custom Save/AoE Builder (always accessible)
+    # -----------------------------------------------------------------------
+    with ui.expansion("Author Custom Power or AoE / Save Action", icon="edit_note", value=False).classes(
+        "w-full bg-[#161624] border border-indigo-500/40 rounded-lg mt-2"
+    ).props("dense header-class='text-indigo-300 text-xs font-bold uppercase tracking-wider'"):
+        with ui.column().classes("w-full gap-2 p-2"):
+            with ui.row().classes("w-full gap-2 flex-wrap"):
+                c_name = ui.input("Custom Power Name*", placeholder="e.g. Shadow Step, Venomous Spit, Soul Rend").props("dense outlined dark").classes("flex-1 min-w-[180px]")
+                c_sec = ui.select(options=_SECTION_LABELS, value="trait", label="Section").props("dense outlined dark options-dense").classes("w-36")
+                c_rec = ui.select(
+                    options=_RECHARGE_PRESETS, value="", label="Usage / Recharge",
+                    new_value_mode="add-unique", with_input=True,
+                ).props("dense outlined dark options-dense").classes("w-36")
+
+            c_txt = ui.textarea(
+                "Description (Markdown — static text OR click chips below for live CR-scaling tokens)",
+                placeholder="Write any custom trait, action, reaction, or boss power…",
+            ).props("dense outlined dark autogrow").classes("w-full")
+
+            with ui.row().classes("w-full items-center gap-1 flex-wrap"):
+                ui.label("CR Tokens:").classes("text-[11px] text-slate-400 mr-1")
+                for tok, lbl, tip in CUSTOM_FORMULA_CHIPS:
+                    ui.button(
+                        f"+ {lbl}",
+                        on_click=lambda t=tok: c_txt.set_value((c_txt.value or "") + (" " if (c_txt.value or "") and not (c_txt.value or "").endswith(" ") else "") + t),
+                        color=None,
+                    ).props("outline dense no-caps size=xs").classes("text-indigo-300 border-indigo-400/40").tooltip(f"Insert {tok}: {tip}")
+
+            def _add_custom_power():
+                nm = (c_name.value or "").strip()
+                desc = (c_txt.value or "").strip()
+                if not nm or not desc:
+                    notify_error("Enter both a power name and description.")
+                    return
+                bp: MonsterBlueprint = forge_state["bp"]
+                sec: FeatureSection = c_sec.value or "trait"
+                if sec == "legendary_action":
+                    bp.is_legendary = True
+                if sec == "lair_action":
+                    bp.has_lair_actions = True
+                bp.features.append(
+                    MonsterFeature(
+                        section=sec,
+                        name=nm,
+                        recharge=(c_rec.value or "").strip(),
+                        text_template=desc,
+                        source_label="Custom",
+                        is_custom=True,
+                    )
+                )
+                c_name.set_value("")
+                c_txt.set_value("")
+                c_rec.set_value("")
+                notify_success(f"Added custom {_SECTION_LABELS[sec]}: {nm}")
+                on_change()
+                _active_section.refresh()
+
+            ui.button("Add Custom Power", icon="add_circle", on_click=_add_custom_power).props("unelevated dense no-caps color=primary").classes("self-end")
+
+            ui.separator().classes("my-1 bg-slate-800")
+            ui.label("Quick AoE / Save Special Action Builder (Breath Weapon, Gaze, Explosion)").classes("text-xs font-bold text-amber-300")
+            with ui.row().classes("w-full gap-2 flex-wrap"):
+                s_name = ui.input("Action Name", value="Elemental Breath").props("dense outlined dark").classes("flex-1 min-w-[150px]")
+                s_rec = ui.select(options=_RECHARGE_PRESETS, value="Recharge 5–6", label="Recharge", new_value_mode="add-unique", with_input=True).props("dense outlined dark options-dense").classes("w-36")
+                s_shape = ui.select(options={"cone": "Cone", "line": "Line", "sphere": "Sphere", "cube": "Cube", "emanation": "Emanation", "single": "Single Target"}, value="cone", label="Area").props("dense outlined dark options-dense").classes("w-32")
+                s_size = ui.number("Size (ft)", value=30, min=5, max=120, step=5).props("dense outlined dark").classes("w-24")
+            with ui.row().classes("w-full gap-2 flex-wrap items-center"):
+                s_save = ui.select(options={k: k.upper() for k in ABILITY_KEYS}, value="dex", label="Save").props("dense outlined dark options-dense").classes("w-24")
+                s_el = ui.select(options=list(ELEMENTAL_DAMAGE_TYPES), value="fire", label="Damage Type").props("dense outlined dark options-dense").classes("w-32")
+                s_scale = ui.select(
+                    options={"aoe_half_dpr": "FoF AoE (½ DPR)", "4x_cr": "Dragon Breath (4×CR)", "single_full_dpr": "Single (Full DPR)"},
+                    value="aoe_half_dpr",
+                    label="CR Damage Scale",
+                ).props("dense outlined dark options-dense").classes("w-44")
+                s_cond = ui.select(options=[""] + list(CONDITIONS), value="", label="Rider Condition").props("dense outlined dark options-dense").classes("w-36")
+                s_half = ui.checkbox("Half on save", value=True).props("dense dark").classes("text-xs")
+
+            def _add_save_action():
+                bp: MonsterBlueprint = forge_state["bp"]
+                nm = (s_name.value or "").strip() or "Special Blast"
+                spec = SaveActionSpec(
+                    save_ability=s_save.value or "dex",
+                    area_shape=s_shape.value or "cone",
+                    area_size_ft=max(5, int(s_size.value or 30)),
+                    damage_type=str(s_el.value or "fire"),
+                    damage_scaling=s_scale.value or "aoe_half_dpr",
+                    half_on_success=bool(s_half.value),
+                    rider_condition=str(s_cond.value or ""),
+                )
+                bp.features.append(
+                    MonsterFeature(
+                        section="action",
+                        name=nm,
+                        recharge=(s_rec.value or "").strip(),
+                        text_template=resolve_save_action_text(spec, bp),
+                        source_label="Custom AoE",
+                        is_custom=True,
+                        save_action=spec,
+                    )
+                )
+                notify_success(f"Added CR-scaling AoE action: {nm}")
+                on_change()
+                _active_section.refresh()
+
+            ui.button("Add CR-Scaling Save Action", icon="local_fire_department", on_click=_add_save_action, color=None).props(
+                "unelevated dense no-caps"
+            ).classes("bg-amber-700 text-white self-end px-3")
+
+    # -----------------------------------------------------------------------
+    # 3. 3-Tab Ingredient Browser: FoF Powers | Bestiary Abilities | Templates
+    # -----------------------------------------------------------------------
+    with ui.card().classes("w-full p-3 bg-[#141422] border border-slate-800 mt-3"):
+        async def _on_btab_change(e):
+            val = str(e.value or "fof")
+            lib_state["browser_tab"] = val
+            if val == "bestiary":
+                await _ensure_bestiary_loaded()
+            elif val == "templates":
+                await _ensure_templates_loaded()
+
+        with ui.tabs(value="fof", on_change=_on_btab_change).classes("w-full border-b border-slate-800 mb-2").props("dense no-caps align=left inline-label") as btabs:
+            ui.tab("fof", label="Forge of Foes Powers", icon="bolt")
+            ui.tab("bestiary", label="Bestiary Abilities (SRD · KP · A5e)", icon="menu_book")
+            ui.tab("templates", label="System Templates (156)", icon="layers")
+
+        with ui.tab_panels(btabs, value="fof").classes("w-full bg-transparent p-0"):
+            # --- Subtab A: Forge of Foes Powers (CC-BY) ---
+            with ui.tab_panel("fof").classes("p-0"):
+                with ui.row().classes("w-full items-center gap-2 flex-wrap mb-2"):
+                    ui.select(
+                        options={
+                            "recommended": "Recommended for Role & Type",
+                            "all": "All FoF Powers",
+                            "Common": "Common Powers",
+                            "Role": "Role Powers",
+                            "Type": "Creature Type Powers",
+                            "Legendary": "Legendary Actions",
+                            "Lair": "Lair Actions",
+                        },
+                        value=lib_state["fof_filter"],
+                        label="Filter",
+                        on_change=lambda e: (lib_state.__setitem__("fof_filter", str(e.value or "all")), _fof_results.refresh()),
+                    ).props("dense outlined dark options-dense").classes("w-52")
+
+                    ui.input(
+                        placeholder="Search powers…",
+                        on_change=lambda e: (lib_state.__setitem__("fof_search", str(e.value or "")), _fof_results.refresh()),
+                    ).props("dense outlined dark clearable debounce=200").classes("flex-1 min-w-[150px]")
+
+                    ui.select(
+                        options=list(ELEMENTAL_DAMAGE_TYPES),
+                        value=lib_state["fof_element"],
+                        label="Element",
+                        on_change=lambda e: (lib_state.__setitem__("fof_element", str(e.value or "fire")), _fof_results.refresh()),
+                    ).props("dense outlined dark options-dense").classes("w-28").tooltip("Element substituted into elemental powers")
+
+                @ui.refreshable
+                def _fof_results() -> None:
+                    bp: MonsterBlueprint = forge_state["bp"]
+                    q = (lib_state["fof_search"] or "").strip().lower()
+                    flt = lib_state["fof_filter"]
+                    rec_ids = set(TACTICAL_ROLE_SPECS[bp.tactical_role].recommended_power_ids) | set(
+                        (CREATURE_TYPE_TEMPLATES.get(bp.creature_type) or {}).get("recommended_powers") or ()
+                    )
+
+                    items = []
+                    for p in FORGE_POWER_CATALOG:
+                        if flt == "recommended" and rec_ids and p.id not in rec_ids:
+                            continue
+                        elif flt not in ("recommended", "all") and p.category != flt:
+                            continue
+                        if q and q not in p.name.lower() and q not in p.theme.lower() and q not in p.text_template.lower():
+                            continue
+                        items.append(p)
+                    if not items and flt == "recommended":
+                        items = list(FORGE_POWER_CATALOG)[:20]
+
+                    with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
+                        for p in items:
+                            preview = resolve_power_text(p.text_template, bp, element=lib_state["fof_element"])
+
+                            def _add_p(pid: str = p.id, sec: FeatureSection = p.section):
+                                if sec == "legendary_action":
+                                    bp.is_legendary = True
+                                if sec == "lair_action":
+                                    bp.has_lair_actions = True
+                                add_forge_power(bp, pid, element=lib_state["fof_element"])
+                                notify_success(f"Added {p.name}")
+                                on_change()
+                                _active_section.refresh()
+
+                            with ui.row().classes("w-full items-start justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
+                                with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                    with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                        ui.badge(_SECTION_LABELS[p.section], color=_SECTION_BADGE_COLORS[p.section]).props("outline")
+                                        ui.label(p.name + (f" ({p.recharge})" if p.recharge else "")).classes("text-xs font-semibold text-white")
+                                        ui.label(p.theme).classes("text-[10px] text-slate-500")
+                                    ui.label(preview).classes("text-[11px] text-slate-300 leading-snug")
+                                ui.button("+ Add", on_click=_add_p, color=None).props("unelevated dense no-caps size=xs").classes("bg-indigo-600 text-white px-2.5 shrink-0")
+
+                _fof_results()
+
+            # --- Subtab B: Bestiary Abilities Extractor (SRD · Kobold Press · A5e) ---
+            with ui.tab_panel("bestiary").classes("p-0"):
+                with ui.row().classes("w-full items-center gap-2 flex-wrap mb-2"):
+                    ui.input(
+                        placeholder="Search Pack Tactics, Magic Resistance, Breath, Aura, Gaze…",
+                        on_change=lambda e: (lib_state.__setitem__("bestiary_search", str(e.value or "")), _bestiary_results.refresh()),
+                    ).props("dense outlined dark clearable debounce=250").classes("flex-1 min-w-[200px]")
+
+                    ui.select(
+                        options={
+                            "__all__": "All Sources",
+                            "SRD 5e": "SRD 5.1 / 5.2",
+                            "Kobold Press": "Kobold Press (ToB / CC)",
+                            "Level Up: A5e": "Level Up: A5e",
+                            "Sci-Fi / Modern 5e": "UM5 / Voidrunner",
+                        },
+                        value=lib_state["bestiary_source"],
+                        label="Source",
+                        on_change=lambda e: (lib_state.__setitem__("bestiary_source", str(e.value or "__all__")), _bestiary_results.refresh()),
+                    ).props("dense outlined dark options-dense").classes("w-44")
+
+                    ui.select(
+                        options={"__all__": "All Sections", **_SECTION_LABELS},
+                        value=lib_state["bestiary_section"],
+                        label="Section",
+                        on_change=lambda e: (lib_state.__setitem__("bestiary_section", str(e.value or "__all__")), _bestiary_results.refresh()),
+                    ).props("dense outlined dark options-dense").classes("w-36")
+
+                    ui.checkbox(
+                        "Sync DC to CR",
+                        value=lib_state["bestiary_sync_dc"],
+                        on_change=lambda e: lib_state.__setitem__("bestiary_sync_dc", bool(e.value)),
+                    ).props("dense dark").classes("text-xs").tooltip(
+                        "Convert hardcoded DC numbers in pulled abilities into live {ac_dc} so they scale with your CR"
+                    )
+
+                @ui.refreshable
+                def _bestiary_results() -> None:
+                    if lib_state["bestiary_loading"]:
+                        with ui.row().classes("items-center gap-2 py-4"):
+                            ui.spinner("dots", size="sm", color="indigo")
+                            ui.label("Indexing license-clean abilities from SRD, Kobold Press & A5e bestiaries…").classes("text-xs text-slate-400")
+                        return
+                    rows = lib_state["bestiary_rows"]
+                    if not rows:
+                        ui.label("Click to load Bestiary Abilities.").classes("text-xs text-slate-400 italic")
+                        return
+
+                    q = (lib_state["bestiary_search"] or "").strip().lower()
+                    src = lib_state["bestiary_source"]
+                    sec = lib_state["bestiary_section"]
+                    filtered = [
+                        r for r in rows
+                        if (src == "__all__" or r.source_group == src)
+                        and (sec == "__all__" or r.section == sec)
+                        and (not q or q in r.name.lower() or q in r.description.lower() or q in r.source_monster.lower() or q in r.creature_type.lower())
+                    ]
+                    ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes("text-[11px] text-slate-400 mb-1")
+                    with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
+                        for ab in filtered[:40]:
+                            def _pull_ab(ability=ab):
+                                bp: MonsterBlueprint = forge_state["bp"]
+                                feat = adapt_bestiary_ability_for_monster(
+                                    ability,
+                                    bp.name,
+                                    sync_dc_to_cr=bool(lib_state["bestiary_sync_dc"]),
+                                )
+                                if feat.section == "legendary_action":
+                                    bp.is_legendary = True
+                                if feat.section == "lair_action":
+                                    bp.has_lair_actions = True
+                                bp.features.append(feat)
+                                notify_success(f"Pulled {feat.name} from {ability.source_monster}")
+                                on_change()
+                                _active_section.refresh()
+
+                            with ui.row().classes("w-full items-start justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
+                                with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                    with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                        ui.badge(_SECTION_LABELS.get(ab.section, ab.section), color=_SECTION_BADGE_COLORS.get(ab.section, "indigo-3")).props("outline")
+                                        ui.label(ab.name + (f" ({ab.recharge})" if ab.recharge else "")).classes("text-xs font-semibold text-white")
+                                        ui.badge(ab.source_group, color="teal-3").props("outline")
+                                        cnt_txt = f" · {ab.monster_count} monsters" if ab.monster_count > 1 else ""
+                                        ui.label(f"{ab.source_monster} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
+                                    ui.label(ab.description[:260] + ("…" if len(ab.description) > 260 else "")).classes("text-[11px] text-slate-300 leading-snug")
+                                ui.button("+ Pull", on_click=_pull_ab, color=None).props("unelevated dense no-caps size=xs").classes("bg-emerald-700 text-white px-2.5 shrink-0")
+
+                _bestiary_results()
+
+            # --- Subtab C: System Monster Templates (156) ---
+            with ui.tab_panel("templates").classes("p-0"):
+                ui.input(
+                    placeholder="Search Vampire, Lich, Half-Dragon, Skeleton, Clockwork, Cybernetic…",
+                    on_change=lambda e: (lib_state.__setitem__("templates_search", str(e.value or "")), _templates_results.refresh()),
+                ).props("dense outlined dark clearable debounce=200").classes("w-full mb-2")
+
+                @ui.refreshable
+                def _templates_results() -> None:
+                    if lib_state["templates_loading"]:
+                        ui.spinner("dots", size="sm", color="amber")
+                        return
+                    rows = lib_state["templates_rows"]
+                    q = (lib_state["templates_search"] or "").strip().lower()
+                    filtered = [
+                        t for t in rows
+                        if not q or q in str(t.get("name", "")).lower() or q in str(t.get("summary", "")).lower() or q in str(t.get("source_system", "")).lower()
+                    ]
+                    bp: MonsterBlueprint = forge_state["bp"]
+                    applied_ids = {t.template_id for t in bp.applied_templates}
+                    ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered)} system templates").classes("text-[11px] text-slate-400 mb-1")
+                    with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
+                        for tpl in filtered[:40]:
+                            tid = str(tpl.get("id") or "")
+                            is_applied = tid in applied_ids
+
+                            def _toggle_tpl(t_dict=tpl, already=is_applied):
+                                if already:
+                                    remove_system_template(forge_state["bp"], str(t_dict.get("id") or ""))
+                                    notify_success(f"Removed {t_dict.get('name')} template")
+                                else:
+                                    apply_system_template(forge_state["bp"], t_dict)
+                                    notify_success(f"Applied {t_dict.get('name')} template")
+                                on_change()
+                                forge_state["refresh_all"]()
+                                _templates_results.refresh()
+
+                            with ui.row().classes("w-full items-start justify-between p-2 rounded bg-[#1d1d2e] hover:bg-[#25253a] gap-2"):
+                                with ui.column().classes("gap-0.5 flex-1 min-w-0"):
+                                    with ui.row().classes("items-center gap-1.5 flex-wrap"):
+                                        ui.label(str(tpl.get("name") or "")).classes("text-xs font-semibold text-white")
+                                        ui.badge(str(tpl.get("source_system") or "5e"), color="amber-3").props("outline")
+                                    if tpl.get("summary"):
+                                        ui.label(str(tpl.get("summary"))[:220]).classes("text-[11px] text-slate-300 leading-snug")
+                                ui.button(
+                                    "Remove" if is_applied else "+ Apply",
+                                    on_click=_toggle_tpl,
+                                    color=None,
+                                ).props(("outline" if is_applied else "unelevated") + " dense no-caps size=xs").classes(
+                                    "text-rose-300 border-rose-400/50 px-2 shrink-0" if is_applied else "bg-amber-700 text-white px-2.5 shrink-0"
+                                )
+
+                _templates_results()
+
+    def _refresh_all_powers() -> None:
+        _active_section.refresh()
+        _fof_results.refresh()
+        if lib_state["templates_loaded"]:
+            _templates_results.refresh()
+
+    return _refresh_all_powers, _ensure_all_loaded

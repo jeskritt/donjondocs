@@ -10,6 +10,7 @@ Interactions:
 """Pydantic schemas for creature catalog rows."""
 
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -34,6 +35,7 @@ class CreatureBase(BaseModel):
     habitat: str = Field(default="Any", max_length=200)
     is_public: bool = False
     columns: int = Field(default=1, ge=1, le=2)
+    forge_data: dict[str, Any] | None = None
 
 
 class CreatureCreate(CreatureBase):
@@ -52,6 +54,7 @@ class CreatureUpdate(BaseModel):
     habitat: str | None = Field(default=None, max_length=200)
     is_public: bool | None = None
     columns: int | None = Field(default=None, ge=1, le=2)
+    forge_data: dict[str, Any] | None = None
 
 
 class Creature(CreatureBase):

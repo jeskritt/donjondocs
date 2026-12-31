@@ -1,0 +1,99 @@
+"""Playwright E2E test for the 5e Monster Forge (`/creatures/forge`):
+launching from Creature Catalog, live CR stepping & Tactical Role dials,
+pulling a weapon from the 5e Equipment Catalog, authoring a custom CR-scaling power,
+mining a Bestiary Ability (SRD/Kobold Press/A5e), configuring Spellcasting,
+saving to Creature Catalog, and lossless reopening & rescaling via `/creatures/forge/{id}`."""
+
+from __future__ import annotations
+
+import re
+
+from playwright.sync_api import Page, expect
+
+
+def test_monster_forge_full_workflow_e2e(
+    authed_page: Page,
+    e2e_server: dict[str, str],
+) -> None:
+    page = authed_page
+    base = e2e_server["base_url"]
+
+    js_errors: list[str] = []
+    page.on("pageerror", lambda err: js_errors.append(str(err)))
+
+    # 1. Open Creature Catalog and launch Monster Forge
+    page.goto(f"{base}/creatures")
+    expect(page.get_by_role("button", name="Monster Forge")).to_be_visible()
+    page.get_by_role("button", name="Monster Forge").click()
+    expect(page).to_have_url(re.compile(r"/creatures/forge$"))
+    expect(page.get_by_text("5e Monster Forge")).to_be_visible()
+    expect(page.get_by_text("Forge of Foes CR Budget")).to_be_visible()
+
+    # 2. Name monster, step CR from 2 -> 5, and pick Bruiser role
+    name_in = page.get_by_label("Name", exact=True)
+    name_in.fill("Ironjaw Warlord")
+    for expected_cr in ("CR 3 (700 XP)", "CR 4 (1,100 XP)", "CR 5 (1,800 XP)"):
+        page.get_by_role("button", name="Increase CR").click()
+        expect(page.get_by_text(expected_cr).first).to_be_visible()
+    expect(page.locator(".phb").get_by_role("heading", name="Ironjaw Warlord")).to_be_visible()
+
+    page.get_by_role("button", name="Bruiser", exact=True).click()
+    expect(page.get_by_text("AC −2, DPR +25%")).to_be_visible()
+
+    # 3. Attacks & Gear: pull Longsword from 5e Equipment Catalog
+    page.get_by_role("tab", name="Attacks & Gear").click()
+    search_w = page.get_by_placeholder("Search Longsword, Heavy Crossbow, Plasma Rifle…")
+    expect(search_w).to_be_visible()
+    search_w.fill("Longsword")
+    expect(page.get_by_text("Longsword").first).to_be_visible(timeout=10000)
+    page.get_by_role("button", name="+ Pull").first.click()
+    expect(page.locator(".phb").get_by_text("Longsword").first).to_be_visible()
+
+    # 4. Powers & Templates: add a Forge of Foes power + author a custom power + browse Bestiary Abilities
+    page.get_by_role("tab", name="Powers & Templates").click()
+    page.get_by_role("button", name="+ Add").first.click()
+
+    page.get_by_text("Author Custom Power or AoE / Save Action").click()
+    page.get_by_label("Custom Power Name*").fill("Iron Roar")
+    page.get_by_label("Description (Markdown — static text OR click chips below for live CR-scaling tokens)").fill(
+        "Enemies within 15 ft make a DC {ac_dc} WIS save or take {2cr} psychic damage."
+    )
+    page.get_by_role("button", name="Add Custom Power").click()
+    expect(page.locator(".phb").get_by_text("Iron Roar").first).to_be_visible()
+    expect(page.locator(".phb").get_by_text("10 psychic damage").first).to_be_visible()
+
+    # Switch to Bestiary Abilities subtab and verify license-clean abilities load
+    page.get_by_role("tab", name=re.compile(r"Bestiary Abilities")).click()
+    expect(page.get_by_text(re.compile(r"deduplicated abilities"))).to_be_visible(timeout=15000)
+
+    # 5. Spellcasting Builder: load Evoker Blaster starter pack
+    page.get_by_role("tab", name="Spellcasting").click()
+    page.get_by_role("button", name="Evoker Blaster").click()
+    expect(page.locator(".phb").get_by_text("Spellcasting.").first).to_be_visible()
+    expect(page.locator(".phb").get_by_text("fireball").first).to_be_visible()
+
+    # 6. Save to Creature Catalog, verify on /creatures, then reopen losslessly & bump CR -> 6
+    page.get_by_role("button", name="Save to Catalog").click()
+    expect(page.get_by_text("Editing Catalog Entry")).to_be_visible(timeout=10000)
+    expect(page.get_by_role("button", name="Update Catalog")).to_be_visible()
+
+    page.goto(f"{base}/creatures")
+    expect(page.get_by_text("Ironjaw Warlord")).to_be_visible()
+    expect(page.get_by_text("CR 5").first).to_be_visible()
+    expect(page.get_by_text("Forge", exact=True).first).to_be_visible()
+
+    # Reopen via Edit in Monster Forge button on card
+    page.get_by_role("button", name="Edit in Monster Forge").first.click()
+    expect(page).to_have_url(re.compile(r"/creatures/forge/[0-9a-f-]+"))
+    expect(page.get_by_text("Editing Catalog Entry")).to_be_visible(timeout=10000)
+    expect(page.locator(".phb").get_by_text("Iron Roar").first).to_be_visible()
+
+    # Bump CR 5 -> 6 and verify custom power {2cr} dynamically updates 10 -> 12
+    page.get_by_role("button", name="Increase CR").click()
+    expect(page.get_by_text("CR 6 (2,300 XP)").first).to_be_visible()
+    expect(page.locator(".phb").get_by_text("12 psychic damage").first).to_be_visible()
+
+    page.get_by_role("button", name="Update Catalog").click()
+    expect(page.get_by_text("Updated 'Ironjaw Warlord' in Creature Catalog")).to_be_visible(timeout=10000)
+
+    assert not js_errors, f"Unexpected JS errors: {js_errors}"

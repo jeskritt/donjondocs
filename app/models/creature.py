@@ -20,7 +20,9 @@ catalog vs user-owned globals: `(is_public == True) OR (owner_id == me)`.
 
 import uuid
 
-from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
+from typing import Any
+
+from sqlalchemy import Boolean, ForeignKey, Integer, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base, TimestampMixin
@@ -68,6 +70,9 @@ class Creature(TimestampMixin, Base):
     )
     # 1 or 2; drives the `.phb-cols-2` class on the rendered markdown.
     columns: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    # Optional structured Monster Forge blueprint (JSON) for lossless re-editing
+    # and live CR rescaling in `/creatures/forge/{id}`.
+    forge_data: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True, default=None)
 
     def __repr__(self) -> str:
         return f"<Creature {self.name!r} owner={self.owner_id} public={self.is_public}>"

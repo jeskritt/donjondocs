@@ -11,6 +11,7 @@ Interactions:
 
 """Creature catalog CRUD with visibility filter and owner/admin RBAC."""
 
+import copy
 from typing import Iterable, Sequence
 
 from sqlalchemy import or_, select
@@ -90,6 +91,7 @@ async def create_creature(
         habitat=payload.habitat,
         is_public=payload.is_public,
         columns=payload.columns,
+        forge_data=copy.deepcopy(payload.forge_data) if payload.forge_data is not None else None,
     )
     session.add(creature)
     await session.commit()
@@ -151,6 +153,7 @@ async def copy_creature(
         habitat=source.habitat,
         is_public=False,  # always reset on copy
         columns=source.columns,
+        forge_data=copy.deepcopy(source.forge_data) if source.forge_data is not None else None,
     )
     session.add(copy)
     await session.commit()

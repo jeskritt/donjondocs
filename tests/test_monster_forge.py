@@ -1,0 +1,360 @@
+"""Unit tests for the 5e Monster Forge (Forge of Foes math, weapon scaling, powers, spellcasting, templates, Bestiary Ability Extractor, Markdown round-trip, and Creature IO v3)."""
+
+from __future__ import annotations
+
+import pytest
+
+from app.schemas.creature import CreatureCreate
+from app.schemas.monster_forge import MonsterBlueprint, MonsterFeature, SaveActionSpec
+from app.services.combat_parser import parse_combat_stats
+from app.services.creature_io import EXPORT_VERSION, migrate_creature_data
+from app.services.creature_parser import parse_stat_block
+from app.services.monster_forge_data import (
+    CR_ORDER,
+    FORGE_OF_FOES_CR_TABLE,
+    FORGE_POWER_CATALOG,
+    GENERAL_USE_STARTERS,
+)
+from app.services.monster_forge_engine import (
+    add_default_lair_kit,
+    add_default_legendary_kit,
+    add_forge_power,
+    apply_caster_starter_pack,
+    apply_creature_type_template,
+    apply_system_template,
+    apply_tactical_role,
+    build_default_blueprint,
+    compute_hit_dice_formula,
+    compute_spell_slots,
+    equip_catalog_armor,
+    evaluate_monster_budget,
+    get_cr_benchmark,
+    is_five_e_forgeable_markdown,
+    recalculate_blueprint,
+    remove_system_template,
+    render_blueprint_to_markdown,
+    resolve_attack_stats,
+    resolve_power_text,
+    resolve_save_action_text,
+    seed_blueprint_from_markdown,
+    step_cr,
+    sync_abilities_to_cr_and_role,
+    weapon_row_to_attack,
+)
+from app.services.monster_forge_library import (
+    adapt_bestiary_ability_for_monster,
+    extract_abilities_from_stat_block,
+)
+
+
+def test_forge_of_foes_cr_table_completeness_and_anchor_rows():
+    assert len(CR_ORDER) == 34
+    assert CR_ORDER[0] == "0"
+    assert CR_ORDER[-1] == "30"
+    # Verify exact Forge of Foes p. 6 benchmarks
+    assert FORGE_OF_FOES_CR_TABLE["0"].hp == 3
+    assert FORGE_OF_FOES_CR_TABLE["1/2"].hp == 22
+    assert FORGE_OF_FOES_CR_TABLE["3"].ac_dc == 13
+    assert FORGE_OF_FOES_CR_TABLE["3"].hp == 65
+    assert FORGE_OF_FOES_CR_TABLE["3"].dpr == 23
+    assert FORGE_OF_FOES_CR_TABLE["5"].hp == 95
+    assert FORGE_OF_FOES_CR_TABLE["15"].hp == 210
+    assert FORGE_OF_FOES_CR_TABLE["20"].hp == 300
+    assert FORGE_OF_FOES_CR_TABLE["30"].hp == 666
+    assert FORGE_OF_FOES_CR_TABLE["30"].dpr == 312
+    assert step_cr("1/2", 1) == "1"
+    assert step_cr("1", -1) == "1/2"
+    assert step_cr("0", -1) == "0"
+    assert step_cr("30", 1) == "30"
+
+
+def test_cr_scaling_and_tactical_roles():
+    bp = build_default_blueprint("soldier")
+    assert bp.cr == "1/2"
+    assert bp.hp == 22
+
+    # Bump CR to 5 -> auto-scales AC, HP, Hit Dice, attacks
+    bp.cr = "5"
+    recalculate_blueprint(bp)
+    assert bp.ac == 15
+    assert bp.hp == 95
+    assert "d8" in bp.hp_formula
+
+    # Apply Bruiser role -> AC -2, DPR +25%
+    apply_tactical_role(bp, "bruiser")
+    assert bp.ac == 13
+    budget = evaluate_monster_budget(bp)
+    assert budget.dpr.actual > get_cr_benchmark("5").dpr
+
+    # Switch to Defender -> AC +3, HP +30%, Atk -2
+    apply_tactical_role(bp, "defender")
+    assert bp.ac == 18
+    assert bp.hp > 115
+
+    # Switch to Skirmisher -> speed +20 ft, AC -2
+    base_walk = bp.speeds.walk
+    apply_tactical_role(bp, "skirmisher")
+    assert bp.speeds.walk == base_walk + 20
+    assert bp.ac == 13
+
+    # Hit dice formula scales by creature size
+    _, tiny_hd = compute_hit_dice_formula(20, "Tiny", 0)
+    _, huge_hd = compute_hit_dice_formula(150, "Huge", 4)
+    assert "d4" in tiny_hd
+    assert "d12" in huge_hd
+
+
+def test_equipment_weapon_and_armor_pull_in_with_cr_tweaking():
+    bp = build_default_blueprint("brute")
+    bp.cr = "6"
+    sync_abilities_to_cr_and_role(bp)
+
+    # Pull Half Plate + Shield from armor catalog
+    equip_catalog_armor(bp, {"name": "Half plate", "type": "Medium", "base_ac": 15, "dex_cap": 2, "is_shield": False})
+    equip_catalog_armor(bp, {"name": "Shield", "type": "Shield", "base_ac": 2, "is_shield": True})
+    assert bp.equipped_armor_name == "Half plate"
+    assert bp.has_shield is True
+    assert bp.ac >= 17
+    assert "half plate, shield" in bp.ac_source
+
+    longsword_row = {
+        "name": "Longsword",
+        "type": "Martial Melee",
+        "damage": "1d8",
+        "damage_type": "slashing",
+        "range": "-",
+        "notes": "Versatile (1d10)",
+        "source": "Dungeons & Dragons 5e",
+    }
+    # 1. FoF Dice scaling preserves d8 die size and scales count to match CR 6 per-hit target
+    atk_dice = weapon_row_to_attack(longsword_row, bp, scaling_mode="fof_dice")
+    res_dice = resolve_attack_stats(atk_dice, bp)
+    assert "d8" in res_dice.base_expr
+    assert res_dice.avg_damage >= 12
+    assert "*Melee Weapon Attack:*" in res_dice.markdown_line
+
+    # 2. FoF + Elemental keeps authentic 1d8 weapon die and adds elemental bonus dice
+    atk_el = weapon_row_to_attack(longsword_row, bp, scaling_mode="fof_bonus_elemental")
+    atk_el.bonus_damage_type = "necrotic"
+    res_el = resolve_attack_stats(atk_el, bp)
+    assert res_el.base_expr.startswith("1d8")
+    assert res_el.bonus_avg > 0
+    assert "necrotic damage" in res_el.markdown_line
+
+    # 3. Raw weapon uses unmodified 1d8 + STR mod
+    atk_raw = weapon_row_to_attack(longsword_row, bp, scaling_mode="raw_weapon")
+    res_raw = resolve_attack_stats(atk_raw, bp)
+    assert res_raw.base_expr.startswith("1d8")
+    assert res_raw.bonus_avg == 0
+
+    # 4. Sci-fi UM5 ranged rifle pull-in infers ranged_weapon + range
+    rifle_row = {
+        "name": "Pulse Rifle",
+        "type": "Ranged Energy",
+        "damage": "2d8",
+        "damage_type": "radiant",
+        "range": "100/300",
+        "notes": "Burst fire",
+        "source": "Ultramodern5",
+    }
+    atk_rifle = weapon_row_to_attack(rifle_row, bp, scaling_mode="fof_dice")
+    assert atk_rifle.kind == "ranged_weapon"
+    assert atk_rifle.range_normal == 100
+    assert atk_rifle.range_long == 300
+
+
+def test_powers_custom_cr_formulas_save_actions_and_templates():
+    bp = build_default_blueprint("champion")
+    bp.cr = "8"
+    recalculate_blueprint(bp)
+
+    # Power CR token substitution (CR 8: dc_12 = 16, 4cr = 32, aura_dmg = 5)
+    add_forge_power(bp, "dragons_breath", element="lightning")
+    breath = bp.features[-1]
+    resolved_8 = resolve_power_text(breath.text_template, bp, element=breath.element)
+    assert "DC 16" in resolved_8
+    assert "32 lightning damage" in resolved_8
+
+    # Custom power with CR tokens scales dynamically when CR moves to 1/4 (clamps to min 1)
+    custom = MonsterFeature(
+        section="reaction",
+        name="Spiteful Burst",
+        recharge="Recharge 6",
+        text_template="Creatures within 10 ft must make a DC {ac_dc} DEX save or take {2cr} necrotic damage.",
+    )
+    bp.features.append(custom)
+    assert "32" in resolved_8
+    bp.cr = "1/4"
+    recalculate_blueprint(bp)
+    resolved_low = resolve_power_text(custom.text_template, bp)
+    assert "DC 11" in resolved_low
+    assert "1 necrotic damage" in resolved_low
+
+    # Structured Save/AoE Special Action Builder
+    bp.cr = "5"
+    recalculate_blueprint(bp)
+    spec = SaveActionSpec(
+        save_ability="con",
+        area_shape="cone",
+        area_size_ft=30,
+        damage_type="cold",
+        damage_scaling="aoe_half_dpr",
+        half_on_success=True,
+        rider_condition="restrained",
+    )
+    aoe_txt = resolve_save_action_text(spec, bp)
+    assert "30-foot cone" in aoe_txt
+    assert "Constitution saving throw" in aoe_txt
+    assert "cold damage" in aoe_txt
+    assert "restrained" in aoe_txt
+
+    # System Monster Template apply & clean removal
+    tpl_dict = {
+        "id": "tpl:vampire",
+        "name": "Vampire Spawn",
+        "source_system": "D&D 5e",
+        "summary": "Gains necrotic resistance and Spider Climb.",
+        "meta": {"ac_delta": 1, "hp_mult": 1.2, "resistances": ["necrotic"], "cr_delta": 1},
+    }
+    ac_before = bp.ac
+    ref = apply_system_template(bp, tpl_dict)
+    assert ref is not None
+    assert "necrotic" in bp.resistances
+    assert bp.cr == "6"
+    assert bp.ac >= ac_before + 1
+    assert remove_system_template(bp, "tpl:vampire") is True
+    assert "necrotic" not in bp.resistances
+    assert bp.cr == "5"
+
+
+def test_spellcasting_innate_and_slots_and_markdown_roundtrip():
+    bp = build_default_blueprint("myrmidon")
+    bp.name = "Ashbound Archon"
+    bp.cr = "7"
+    apply_creature_type_template(bp, "Fiend")
+    apply_caster_starter_pack(bp, "evoker")
+    bp.is_legendary = True
+    add_default_legendary_kit(bp)
+    bp.has_lair_actions = True
+    add_default_lair_kit(bp)
+    recalculate_blueprint(bp)
+
+    md_innate = render_blueprint_to_markdown(bp)
+    assert "> ## Ashbound Archon" in md_innate
+    assert "**At will:**" in md_innate
+    assert "### Legendary Actions" in md_innate
+    assert "### Lair Actions" in md_innate
+
+    # Verify Creature Catalog parser & Combat Tracker parser round-trip cleanly!
+    cat_meta = parse_stat_block(md_innate)
+    assert cat_meta["name"] == "Ashbound Archon"
+    assert cat_meta["challenge_rating"] == "7"
+    assert "Fiend" in cat_meta["creature_type"]
+
+    combat_meta = parse_combat_stats(md_innate)
+    assert combat_meta["ac"] == bp.ac
+    assert combat_meta["hp_max"] == bp.hp
+    assert combat_meta["cr"] == "7"
+    assert "poison" in (combat_meta.get("immunities") or "").lower()
+
+    # Switch to Traditional Spell Slots mode
+    bp.spellcasting.mode = "slots"
+    bp.spellcasting.caster_level = 9
+    bp.spellcasting.slot_counts = compute_spell_slots(9, "full")
+    bp.spellcasting.cantrips = ["fire bolt", "mage hand"]
+    bp.spellcasting.slot_spells = {"1": ["shield", "magic missile"], "3": ["fireball"], "5": ["cone of cold"]}
+    md_slots = render_blueprint_to_markdown(bp)
+    assert "9th-level spellcaster" in md_slots
+    assert "**1st level (4 slots):**" in md_slots
+    assert "**5th level (1 slot):**" in md_slots
+
+    # Reskin/Import back from rendered Markdown
+    reseeded = seed_blueprint_from_markdown(md_innate)
+    assert reseeded.name == "Ashbound Archon"
+    assert reseeded.cr == "7"
+    assert reseeded.ac == bp.ac
+    assert reseeded.hp == bp.hp
+    assert reseeded.is_legendary is True
+
+
+def test_bestiary_ability_extractor_and_non_5e_detection():
+    sample_md = """___
+> ## Adult Cave Dragon
+> *Huge dragon, neutral evil*
+> ___
+> - **Armor Class** 18 (natural armor)
+> - **Hit Points** 270 (20d12 + 140)
+> - **Speed** 40 ft., burrow 40 ft.
+> ___
+> |STR|DEX|CON|INT|WIS|CHA|
+> |:---:|:---:|:---:|:---:|:---:|:---:|
+> |27 (+8)|12 (+1)|25 (+7)|12 (+1)|14 (+2)|16 (+3)|
+> ___
+> - **Challenge** 19 (22,000 XP)
+> ___
+> ***Darkness Aura.*** The cave dragon emits magical darkness in a 30-foot radius around it. A successful dispel magic (DC 14) suppresses this aura.
+>
+> ***Overrun.*** Boilerplate A5e maneuver that should be skipped.
+>
+> ### Actions
+> ***Multiattack.*** The dragon makes three attacks.
+>
+> ***Bite.*** Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 19 (2d10 + 8) piercing damage.
+>
+> ***Poison Breath (Recharge 5-6).*** The dragon exhales poisonous gas in a 60-foot cone. Each target must make a DC 21 Constitution saving throw or take 56 (16d6) poison damage.
+>
+> ### Reactions
+> ***Ruff Spikes.*** When a creature moves within 5 feet of the cave dragon, it must succeed on a DC 21 Dexterity saving throw or take 9 (2d8) piercing damage.
+"""
+    extracted = extract_abilities_from_stat_block(
+        sample_md,
+        monster_name="Adult Cave Dragon",
+        source_cr="19",
+        source_book="Kobold Press: Tome of Beasts",
+        source_system="Dungeons & Dragons 5e",
+    )
+    names = {a.name for a in extracted}
+    assert "Darkness Aura" in names
+    assert "Poison Breath" in names
+    assert "Ruff Spikes" in names
+    assert "Multiattack" not in names
+    assert "Overrun" not in names
+    assert "Bite" not in names  # basic attack without save/condition skipped
+
+    ruff = next(a for a in extracted if a.name == "Ruff Spikes")
+    assert ruff.section == "reaction"
+    assert ruff.source_group == "Kobold Press"
+
+    adapted = adapt_bestiary_ability_for_monster(ruff, "Iron Beetle", sync_dc_to_cr=True)
+    assert "the iron beetle" in adapted.text_template.lower()
+    assert "DC {ac_dc}" in adapted.text_template
+    assert "DC 21" not in adapted.text_template
+
+    # Non-5e stat block detection
+    assert is_five_e_forgeable_markdown(sample_md) is True
+    assert is_five_e_forgeable_markdown("> |STR|AGI|WIL|LOG|CHA|\n> Wound Thresholds: Physical 6 / 9 / 12") is False
+    assert is_five_e_forgeable_markdown("Tier 2 Bruiser · Difficulty: 14 | Thresholds: 12 / 24 | HP: 7 | Stress: 4") is False
+    assert is_five_e_forgeable_markdown("> |M|A|R|I|P|\n> Stamina 30") is False
+
+
+def test_creature_io_v3_migration_and_schema_roundtrip():
+    assert EXPORT_VERSION == 3
+    v1_payload = {"name": "Goblin", "body_md": "> ## Goblin", "creature_type": "Humanoid", "size": "Small", "challenge_rating": "1/4"}
+    migrated = migrate_creature_data(v1_payload, 1)
+    assert migrated["monster_role"] == "standard"
+    assert migrated["forge_data"] is None
+
+    bp = build_default_blueprint("specialist")
+    create_payload = CreatureCreate(
+        name=bp.name,
+        body_md=render_blueprint_to_markdown(bp),
+        creature_type=bp.creature_type,
+        size=bp.size,
+        challenge_rating=bp.cr,
+        monster_role=bp.monster_role,
+        forge_data=bp.model_dump(mode="json"),
+    )
+    assert isinstance(create_payload.forge_data, dict)
+    restored = MonsterBlueprint.model_validate(create_payload.forge_data)
+    assert restored.cr == "4"
+    assert restored.tactical_role == "skirmisher"

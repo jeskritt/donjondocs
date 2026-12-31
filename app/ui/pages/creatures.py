@@ -44,7 +44,8 @@ from app.services.creature_service import (
     update_creature,
 )
 from app.rule_systems import SheetStyle, short_label_for_style
-from app.services.library_browser_service import get_system_creature_by_id
+from app.services.library_browser_service import get_system_creature_by_id, is_five_e_key
+from app.services.monster_forge_engine import is_five_e_forgeable_markdown
 from app.services.session import service_session
 from app.ui.auth import current_user_context
 from app.ui.async_helpers import defer_load
@@ -133,6 +134,7 @@ async def creatures_page(tab: str = ""):
             "habitat": row.habitat,
             "is_public": row.is_public,
             "columns": row.columns,
+            "forge_data": row.forge_data,
         }
 
     async def _reload():
@@ -469,6 +471,7 @@ async def creatures_page(tab: str = ""):
                 "habitat": row.habitat,
                 "is_public": False,
                 "columns": row.columns,
+                "forge_data": row.forge_data,
             },
         }
         content = json.dumps(envelope, indent=2, default=str).encode()
@@ -543,6 +546,13 @@ async def creatures_page(tab: str = ""):
         with ui.row().classes("w-full items-center justify-between mb-3 gap-3 flex-wrap"):
             ui.label("Your own & table-shared creatures, NPCs, and vehicles.").classes("text-sm text-slate-400")
             with ui.row().classes("gap-2 items-center flex-wrap"):
+                ui.button(
+                    "Monster Forge",
+                    icon="hardware",
+                    on_click=lambda: ui.navigate.to("/creatures/forge"),
+                ).props("unelevated").style("background: #047857 !important; border-radius: 8px;").tooltip(
+                    "Open the 5e Monster Forge studio (Forge of Foes CR scaling, equipment weapons & powers)"
+                )
                 ui.button(
                     "Clone from Library",
                     icon="menu_book",
@@ -639,7 +649,11 @@ async def creatures_page(tab: str = ""):
                         ui.badge(f"CR {creature['challenge_rating']}", color="amber").props("text-color=black")
                     role_lbl = monster_role_badge_label(creature.get("monster_role"))
                     if role_lbl:
-                        ui.badge(role_lbl, color="amber-9").props("outline")
+                        ui.badge(role_lbl, color="amber-3").props("outline")
+                    if creature.get("forge_data"):
+                        ui.badge("Forge", color="emerald-4").props("outline").tooltip(
+                            "Built with 5e Monster Forge — reopen losslessly to rescale CR or tweak gear"
+                        )
                     # Owned-by chip — quietly indicates non-self ownership.
                     ui.label(f"Owned by: {owner_label}").classes("text-xs text-gray-500 ml-2")
                     # Public/private indicator (only on owned rows to keep the
@@ -656,10 +670,20 @@ async def creatures_page(tab: str = ""):
                             "Open in new tab"
                         )
                     if can_edit:
+                        has_forge = bool(creature.get("forge_data"))
+                        if has_forge or is_five_e_forgeable_markdown(creature.get("body_md") or ""):
+                            forge_lbl = "Edit in Monster Forge" if has_forge else "Open in Monster Forge"
+                            ui.button(
+                                icon="hardware",
+                                on_click=lambda c=creature: ui.navigate.to(f"/creatures/forge/{c['id']}"),
+                                color=None,
+                            ).props(f"flat round dense aria-label='{forge_lbl}'").classes("text-emerald-300").tooltip(
+                                "Edit in Monster Forge (lossless)" if has_forge else "Open in Monster Forge (import 5e Markdown)"
+                            )
                         ui.button(
                             icon="edit",
                             on_click=lambda c=creature: _open_editor(c),
-                        ).props("flat round dense").classes("text-gray-300").tooltip("Edit")
+                        ).props("flat round dense").classes("text-gray-300").tooltip("Edit Markdown")
                     ui.button(
                         icon="content_copy",
                         on_click=lambda c=creature: _do_copy(c),
@@ -827,6 +851,13 @@ async def system_creature_detail_page(row_kind: str, row_id: str):
                     ui.badge(e.source_book, color="teal-9").props("outline")
 
             with ui.row().classes("items-center gap-2"):
+                if is_five_e_key(e.source_system):
+                    ui.button(
+                        "Open in Monster Forge",
+                        icon="hardware",
+                        on_click=lambda: ui.navigate.to(f"/creatures/forge?from_bestiary={e.row_kind}:{e.row_id}"),
+                        color=None,
+                    ).props("unelevated dense no-caps").classes("bg-emerald-700 hover:bg-emerald-600 text-white px-3")
                 ui.button(
                     "Clone to User Catalog",
                     icon="library_add",
@@ -934,6 +965,16 @@ async def creature_detail_page(creature_id: str):
                 ui.label(f"Owned by: {view_state['owner_label']}").classes("text-xs text-gray-500 ml-1")
 
             with ui.row().classes("items-center gap-2"):
+                can_forge_detail = (c["owner_id"] == user.id or user.role == UserRole.ADMIN) and (
+                    bool(c.get("forge_data")) or is_five_e_forgeable_markdown(c.get("body_md") or "")
+                )
+                if can_forge_detail:
+                    ui.button(
+                        "Edit in Monster Forge" if c.get("forge_data") else "Open in Monster Forge",
+                        icon="hardware",
+                        on_click=lambda: ui.navigate.to(f"/creatures/forge/{c['id']}"),
+                        color=None,
+                    ).props("unelevated dense no-caps").classes("bg-emerald-700 hover:bg-emerald-600 text-white px-3")
                 ui.switch(
                     "PHB style",
                     value=view_state["phb_style"],
@@ -981,6 +1022,7 @@ async def creature_detail_page(creature_id: str):
             "habitat": row.habitat,
             "is_public": row.is_public,
             "columns": row.columns,
+            "forge_data": row.forge_data,
         }
         view_state["owner_label"] = "me" if row.owner_id == user.id else (owners.get(row.owner_id) or "another player")
         view_state["columns"] = row.columns or 1
