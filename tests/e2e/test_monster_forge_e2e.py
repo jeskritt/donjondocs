@@ -6,6 +6,8 @@ saving to Creature Catalog, and lossless reopening & rescaling via `/creatures/f
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import re
 
 from playwright.sync_api import Page, expect
@@ -76,6 +78,22 @@ def test_monster_forge_full_workflow_e2e(
     page.get_by_role("button", name="Save to Catalog").click()
     expect(page.get_by_text("Editing Catalog Entry")).to_be_visible(timeout=10000)
     expect(page.get_by_role("button", name="Update Catalog")).to_be_visible()
+
+    if os.environ.get("CAPTURE_GALLERY") == "1":
+        img_dir = Path(__file__).resolve().parents[2] / "docs" / "images"
+        img_dir.mkdir(parents=True, exist_ok=True)
+        page.set_viewport_size({"width": 1440, "height": 960})
+        # Hide stacked Quasar toasts for crisp documentation screenshots
+        page.add_style_tag(content=".q-notifications { display: none !important; }")
+        page.get_by_role("tab", name="Core & Dials").click()
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(img_dir / "monster_forge_studio.png"), full_page=False)
+        page.get_by_role("tab", name="Powers & Templates").click()
+        page.get_by_text("Author Custom Power or AoE / Save Action").click()
+        page.get_by_role("tab", name=re.compile(r"Bestiary Abilities")).click()
+        expect(page.get_by_text(re.compile(r"deduplicated abilities"))).to_be_visible(timeout=15000)
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(img_dir / "monster_forge_powers.png"), full_page=False)
 
     page.goto(f"{base}/creatures")
     expect(page.get_by_text("Ironjaw Warlord")).to_be_visible()

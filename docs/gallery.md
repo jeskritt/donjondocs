@@ -1,6 +1,6 @@
 # DonjonDocs Screenshot Gallery
 
-A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** — covering all **eleven rulesets**, character sheets, the unified **System Library** (including modular card systems), system-tailored Combat Trackers & Difficulty Calculators, the 3-tab **Creature Catalog & System Bestiary**, collaborative Domains, and the self-hosted Admin Panel.
+A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** — covering all **eleven rulesets**, character sheets, the unified **System Library** (including modular card systems), system-tailored Combat Trackers & Difficulty Calculators, the 3-tab **Creature Catalog & System Bestiary**, the **5e Monster Forge** (*Forge of Foes* CR scaling, equipment pull-in, Bestiary Ability Extractor & Spellcasting Builder), collaborative Domains, and the self-hosted Admin Panel.
 
 ← Back to [README](../README.md)
 
@@ -11,7 +11,7 @@ A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** 
 - [Draw Steel](#draw-steel)
 - [D&D 5e (2024 & 2014), Level Up: A5e & 5e-Family Systems](#dd-5e-2024--2014-level-up-a5e--5e-family-systems)
 - [Shadowrun: Anarchy 2.0](#shadowrun-anarchy-20)
-- [Campaign Tools — System Library, System Bestiary, Dice Roller, Domains & Admin](#campaign-tools--system-library-system-bestiary-dice-roller-domains--admin)
+- [Campaign Tools — System Library, System Bestiary, 5e Monster Forge, Dice Roller, Domains & Admin](#campaign-tools--system-library-system-bestiary-5e-monster-forge-dice-roller-domains--admin)
 
 ---
 
@@ -167,7 +167,7 @@ Built-in quick reference covering Turns & Close Combat simultaneous ripostes, In
 
 ---
 
-## Campaign Tools — System Library, System Bestiary, Dice Roller, Domains & Admin
+## Campaign Tools — System Library, System Bestiary, 5e Monster Forge, Dice Roller, Domains & Admin
 
 Cross-system player and GM tools shared across your whole campaign.
 
@@ -228,6 +228,14 @@ Three dedicated page tabs in one place:
 *Minions are first-class citizens here!* Tag any catalog creature with its exact **Monster Role** (`1-HP`, `UM5`, `UM5 Drone`, `MCDM Flee, Mortals! 5/8/10:1`, `A5e Horde`, `Elite`, or `Heroic`) so every 5e/A5e encounter difficulty calculator knows its true weight out of the box.
 
 ![Minions are first-class citizens here! — Creature Catalog Monster Role selector](images/creature_catalog_minions.png)
+
+### 5e Monster Forge (`/creatures/forge`)
+
+A dedicated LegendKeeper-inspired split-pane monster creation and reskinning studio grounded in the CC-BY 4.0 *Lazy GM's 5e Monster Builder Resource Document* (**Forge of Foes**). Step **CR 0–30** or switch **Tactical Roles** (*Standard, Ambusher, Artillery, Bruiser, Controller, Defender, Leader, Skirmisher*) to auto-scale AC, HP/Hit Dice, Ability Scores (`STR–CHA`), Proficient Saves, Attack Bonus, Save DC, Multiattack count, and DPR in real time — while watching the sticky **Forge of Foes CR Budget Meter** and live **PHB / Dark / Markdown** stat block update side-by-side. Pull real weapons, armor, and spells from any 5e-family catalog (**D&D '14/'24, A5e, UM5, Voidrunner, GeneFunk, Carbon**) with CR damage tweaking (`FoF Scale Dice`, `FoF + Elemental`, `Raw`), author custom CR-scaling powers or AoE save actions, mine **~6,900+ deduplicated Bestiary Abilities** from seeded SRD, Kobold Press, and A5e monsters (with live monster-name reskinning & `DC → CR` scaling), apply all **156 System Templates** or 1-click **Minion / Horde / Elite** scaling, and build Innate or Traditional Spell-Slot casters. Finished monsters save straight to the Creature Catalog with lossless `forge_data` blueprints for future CR rescaling.
+
+![5e Monster Forge Studio showing Forge of Foes CR 0-30 Scaling, Tactical Roles, Difficulty Dials, Live CR Budget Meter and PHB Stat Block Preview](images/monster_forge_studio.png)
+
+![5e Monster Forge Powers Tab with Custom CR-Scaling Powers, Bestiary Abilities Extractor (SRD, Kobold Press, A5e) and Live Reskinned Stat Block](images/monster_forge_powers.png)
 
 ### Domains Tracker (Bastions, Strongholds, Towns & MCDM)
 

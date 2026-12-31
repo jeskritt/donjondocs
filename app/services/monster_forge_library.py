@@ -62,7 +62,7 @@ def resolve_forge_styles(system_key: str) -> list[SheetStyle]:
 _SECTION_HDR_RE = re.compile(r"^#{2,4}\s+(.+?)\s*$")
 _FEAT_LINE_RE = re.compile(r"^\*{2,3}\s*([^*.]+?)(?:\s*\(([^)]+)\))?\.?\s*\*{2,3}\s*(.+)$")
 _BASIC_ATK_RE = re.compile(
-    r"^\*?(?:Melee or Ranged|Melee|Ranged)\s+(?:Weapon|Spell)\s+Attack\s*:",
+    r"^\*?(?:Melee or Ranged|Melee|Ranged)\s+(?:Weapon\s+|Spell\s+)?Attack(?:\s+Roll)?\s*:",
     re.IGNORECASE,
 )
 _DC_RE = re.compile(r"\bDC\s+(\d{1,2})\b")
