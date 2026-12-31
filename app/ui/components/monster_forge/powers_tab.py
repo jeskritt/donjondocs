@@ -39,6 +39,8 @@ from app.services.monster_forge_engine import (
     add_default_legendary_kit,
     add_forge_power,
     apply_system_template,
+    clear_lair_actions,
+    clear_legendary_actions,
     evaluate_power_budget,
     recalculate_blueprint,
     remove_system_template,
@@ -153,12 +155,19 @@ def build_powers_tab(
                     ).props("outline dense no-caps size=xs").classes("text-indigo-300 border-indigo-400/40").tooltip(f"Insert {tok}: {tip}")
 
             def _save():
+                bp_cur: MonsterBlueprint = forge_state["bp"]
                 feat.name = (name_in.value or "").strip() or "Feature"
                 feat.section = sec_in.value or "trait"
                 feat.recharge = (rec_in.value or "").strip()
                 feat.element = str(el_in.value or "fire")
                 feat.text_template = (txt_in.value or "").strip()
                 feat.save_action = None  # manual text override supersedes structured save spec
+                if feat.section == "legendary_action":
+                    bp_cur.is_legendary = True
+                    if bp_cur.legendary_resistances == 0:
+                        bp_cur.legendary_resistances = 3
+                elif feat.section == "lair_action":
+                    bp_cur.has_lair_actions = True
                 on_change()
                 _active_section.refresh()
                 dlg.close()
@@ -191,8 +200,11 @@ def build_powers_tab(
                             if bp.legendary_resistances == 0:
                                 bp.legendary_resistances = 3
                             add_default_legendary_kit(bp)
+                        else:
+                            clear_legendary_actions(bp)
                         on_change()
                         _active_section.refresh()
+                        _fof_results.refresh()
 
                     ui.switch("Legendary", value=bp.is_legendary, on_change=_toggle_leg).props("dense color=purple")
 
@@ -210,8 +222,11 @@ def build_powers_tab(
                         bp.has_lair_actions = bool(e.value)
                         if bp.has_lair_actions:
                             add_default_lair_kit(bp)
+                        else:
+                            clear_lair_actions(bp)
                         on_change()
                         _active_section.refresh()
+                        _fof_results.refresh()
 
                     ui.switch("Lair Actions", value=bp.has_lair_actions, on_change=_toggle_lair).props("dense color=red-4")
 

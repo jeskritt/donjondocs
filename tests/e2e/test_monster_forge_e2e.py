@@ -155,6 +155,22 @@ def test_monster_forge_full_workflow_e2e(
     page.get_by_role("tab", name="Powers & Templates").click()
     expect(page.get_by_role("button", name=re.compile(r"Recommended: Controller · Undead"))).to_be_visible(timeout=5000)
 
+    # Verify Legendary & Lair toggles add features when enabled and remove them cleanly when disabled
+    leg_sw = page.get_by_role("switch", name="Legendary")
+    lair_sw = page.get_by_role("switch", name="Lair Actions")
+    leg_sw.click()
+    expect(page.locator(".phb").get_by_text("Legendary Actions").first).to_be_visible(timeout=5000)
+    expect(page.get_by_text("Quick Movement").first).to_be_visible(timeout=5000)
+    lair_sw.click()
+    expect(page.locator(".phb").get_by_text("Lair Actions").first).to_be_visible(timeout=5000)
+    expect(page.get_by_text("Collapsing Hazard").first).to_be_visible(timeout=5000)
+    leg_sw.click()
+    expect(page.locator(".phb").get_by_text("Legendary Actions")).to_have_count(0)
+    expect(page.get_by_text("Quick Movement")).to_have_count(0)
+    lair_sw.click()
+    expect(page.locator(".phb").get_by_text("Lair Actions")).to_have_count(0)
+    expect(page.get_by_text("Collapsing Hazard")).to_have_count(0)
+
     # Verify Spellcasting Innate <-> Spell Slots toggle refreshes catalog picker buttons immediately
     page.get_by_role("tab", name="Spellcasting").click()
     expect(page.get_by_role("button", name="+At Will").first).to_be_visible(timeout=10000)
