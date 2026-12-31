@@ -181,6 +181,8 @@ def test_monster_forge_full_workflow_e2e(
     lair_sw.click()
     expect(page.locator(".phb").get_by_text("Lair Actions").first).to_be_visible(timeout=5000)
     expect(page.get_by_text("Collapsing Hazard").first).to_be_visible(timeout=5000)
+    expect(page.get_by_text(re.compile(r"Active Traits & Powers \(\d+ core · 3 leg · 3 lair\)"))).to_be_visible(timeout=5000)
+    expect(page.get_by_text("Rec: 2–3 core powers")).to_be_visible(timeout=5000)
     leg_sw.click()
     expect(page.locator(".phb").get_by_text("Legendary Actions")).to_have_count(0)
     expect(page.get_by_text("Quick Movement")).to_have_count(0)

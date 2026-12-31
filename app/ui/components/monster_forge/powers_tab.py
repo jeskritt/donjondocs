@@ -289,7 +289,7 @@ def build_powers_tab(
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                 with ui.row().classes("items-center gap-2 flex-wrap"):
-                    ui.label(f"Active Traits & Powers ({len(bp.features)})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
+                    ui.label(f"Active Traits & Powers ({p_budget['header_summary']})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
                     ui.badge(p_budget["badge"], color=p_budget["color"]).props("outline").classes("text-[10px] cursor-help").tooltip(
                         p_budget["tooltip"]
                     )

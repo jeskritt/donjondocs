@@ -512,6 +512,10 @@ def test_power_budget_and_creature_type_guidance():
     pb_boss = evaluate_power_budget(bp)
     assert pb_boss["tier"] == "Boss / Elite"
     assert pb_boss["count"] == 3
+    assert pb_boss["legendary_count"] == 3
+    assert pb_boss["lair_count"] == 3
+    assert pb_boss["header_summary"] == "3 core · 3 leg · 3 lair"
+    assert pb_boss["badge"] == "Rec: 2–3 core powers"
     assert pb_boss["status"] == "good"
 
     # Disabling Legendary & Lair cleans out their features while keeping core powers intact
