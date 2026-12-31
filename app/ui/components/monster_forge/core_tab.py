@@ -226,7 +226,7 @@ def build_core_tab(
                         ui.label(f"Target {int(round(bm.dpr * bp.dmg_dial_pct / 100))} DPR").classes("text-xs text-amber-300 font-mono")
                     ui.slider(
                         min=50, max=200, step=5, value=bp.dmg_dial_pct,
-                        on_change=lambda e: (setattr(bp, "dmg_dial_pct", int(e.value or 100)), recalculate_blueprint(bp), on_change(), _core_body.refresh()),
+                        on_change=lambda e: (setattr(bp, "dmg_dial_pct", int(e.value or 100)), recalculate_blueprint(bp), on_change(), forge_state["refresh_all"]()),
                     ).props("dense color=amber")
 
             with ui.row().classes("w-full gap-2 flex-wrap mt-2 items-center"):
@@ -236,23 +236,25 @@ def build_core_tab(
                 ).props("dense outlined dark").classes("w-24")
                 ui.number(
                     "Atk Offset", value=bp.atk_offset, min=-6, max=8, step=1,
-                    on_change=lambda e: (setattr(bp, "atk_offset", int(e.value or 0)), recalculate_blueprint(bp), on_change(), _core_body.refresh()),
+                    on_change=lambda e: (setattr(bp, "atk_offset", int(e.value or 0)), recalculate_blueprint(bp), on_change(), forge_state["refresh_all"]()),
                 ).props("dense outlined dark").classes("w-24")
                 ui.number(
                     "DC Offset", value=bp.dc_offset, min=-6, max=8, step=1,
-                    on_change=lambda e: (setattr(bp, "dc_offset", int(e.value or 0)), recalculate_blueprint(bp), on_change(), _core_body.refresh()),
+                    on_change=lambda e: (setattr(bp, "dc_offset", int(e.value or 0)), recalculate_blueprint(bp), on_change(), forge_state["refresh_all"]()),
                 ).props("dense outlined dark").classes("w-24")
                 ui.select(
-                    options={0: f"Auto ({bm.attacks})", 1: "1 atk", 2: "2 atk", 3: "3 atk", 4: "4 atk", 5: "5 atk", 6: "6 atk"},
+                    options={0: f"Auto ({bm.attacks})", 1: "1 atk (Single)", 2: "2 atk", 3: "3 atk", 4: "4 atk", 5: "5 atk", 6: "6 atk"},
                     value=bp.num_attacks_override or 0,
                     label="Attacks / Round",
                     on_change=lambda e: (
                         setattr(bp, "num_attacks_override", None if not int(e.value or 0) else int(e.value)),
                         recalculate_blueprint(bp),
                         on_change(),
-                        _core_body.refresh(),
+                        forge_state["refresh_all"](),
                     ),
-                ).props("dense outlined dark options-dense").classes("w-36")
+                ).props("dense outlined dark options-dense").classes("w-36").tooltip(
+                    "Synced with Attacks & Gear → Multiattack. Pick 1 atk to remove Multiattack and consolidate DPR into one big attack."
+                )
 
                 if not bp.auto_scale_ac:
                     ui.number(

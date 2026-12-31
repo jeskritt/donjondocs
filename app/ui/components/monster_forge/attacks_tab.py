@@ -16,7 +16,10 @@ from app.schemas.monster_forge import MonsterAttack, MonsterBlueprint
 from app.services.monster_forge_data import DAMAGE_TYPES, ELEMENTAL_DAMAGE_TYPES
 from app.services.monster_forge_engine import (
     effective_num_attacks,
+    effective_target_dpr,
     fmt_signed,
+    get_cr_benchmark,
+    recalculate_blueprint,
     resolve_attack_stats,
     weapon_row_to_attack,
 )
@@ -86,26 +89,58 @@ def build_attacks_tab(
     @ui.refreshable
     def _attacks_list() -> None:
         bp: MonsterBlueprint = forge_state["bp"]
+        bm = get_cr_benchmark(bp.cr)
         num_atks = effective_num_attacks(bp)
+        target_dpr = effective_target_dpr(bp)
+        per_hit = max(1, int(round(target_dpr / max(1, num_atks))))
 
-        # --- Multiattack Card ---
+        # --- Multiattack Card (synced 2-way with Core & Dials Attacks / Round) ---
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
-            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-1"):
-                ui.label(f"Multiattack ({num_atks} attack{'s' if num_atks != 1 else ''}/round)").classes(
-                    "text-xs font-bold uppercase tracking-wider text-amber-300"
+            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
+                with ui.row().classes("items-center gap-2 flex-wrap"):
+                    title = "Single Attack (No Multiattack)" if num_atks == 1 else f"Multiattack ({num_atks} attacks/round)"
+                    ui.label(title).classes("text-xs font-bold uppercase tracking-wider text-amber-300")
+                    ui.badge(f"~{per_hit} dmg/hit · {target_dpr} DPR target", color="amber-3").props("outline").tooltip(
+                        "Synced with Core & Dials — changing Attacks / Round automatically splits or combines target DPR across hits"
+                    )
+                if num_atks > 1:
+                    ui.checkbox(
+                        "Auto-generate Multiattack prose",
+                        value=bp.multiattack_auto,
+                        on_change=lambda e: (setattr(bp, "multiattack_auto", bool(e.value)), on_change(), _attacks_list.refresh()),
+                    ).props("dense dark").classes("text-xs")
+
+            with ui.row().classes("w-full items-center gap-2 flex-wrap"):
+                def _set_num_attacks(val: int) -> None:
+                    bp.num_attacks_override = None if val == 0 else val
+                    recalculate_blueprint(bp)
+                    on_change()
+                    forge_state["refresh_all"]()
+
+                ui.select(
+                    options={
+                        0: f"Auto ({bm.attacks})",
+                        1: "1 atk (Single big hit)",
+                        2: "2 atk",
+                        3: "3 atk",
+                        4: "4 atk",
+                        5: "5 atk",
+                        6: "6 atk",
+                    },
+                    value=bp.num_attacks_override or 0,
+                    label="Attacks / Round",
+                    on_change=lambda e: _set_num_attacks(int(e.value or 0)),
+                ).props("dense outlined dark options-dense").classes("w-48").tooltip(
+                    "Synced with Core & Dials → Attacks / Round. Pick 1 atk to remove Multiattack and consolidate DPR into one big blow."
                 )
-                ui.checkbox(
-                    "Auto-generate Multiattack prose",
-                    value=bp.multiattack_auto,
-                    on_change=lambda e: (setattr(bp, "multiattack_auto", bool(e.value)), on_change(), _attacks_list.refresh()),
-                ).props("dense dark").classes("text-xs")
-            if not bp.multiattack_auto:
-                ui.input(
-                    "Custom Multiattack Text",
-                    value=bp.multiattack_text,
-                    placeholder="The monster makes two Longsword attacks and one Shield Bash.",
-                    on_change=lambda e: (setattr(bp, "multiattack_text", str(e.value or "")), on_change()),
-                ).props("dense outlined dark debounce=150").classes("w-full mt-1")
+
+                if num_atks > 1 and not bp.multiattack_auto:
+                    ui.input(
+                        "Custom Multiattack Text",
+                        value=bp.multiattack_text,
+                        placeholder="The monster makes two Longsword attacks and one Shield Bash.",
+                        on_change=lambda e: (setattr(bp, "multiattack_text", str(e.value or "")), on_change()),
+                    ).props("dense outlined dark debounce=150").classes("flex-1 min-w-[220px]")
 
         # --- Active Attacks ---
         with ui.row().classes("w-full items-center justify-between mt-1"):
