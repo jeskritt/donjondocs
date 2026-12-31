@@ -54,6 +54,7 @@ def build_stats_tab(
                     ).props("dense outlined dark options-dense").classes("w-28")
 
                     def _sync_scores():
+                        bp.auto_scale_abilities = True
                         sync_abilities_to_cr_and_role(bp)
                         notify_success(f"Synced ability scores to CR {bp.cr} ({bp.primary_ability.upper()}-focused)")
                         on_change()
@@ -81,6 +82,7 @@ def build_stats_tab(
                             ui.button(
                                 icon="remove",
                                 on_click=lambda k=key: (
+                                    setattr(bp, "auto_scale_abilities", False),
                                     bp.set_ability_score(k, bp.ability_score(k) - 1),
                                     recalculate_blueprint(bp),
                                     on_change(),
@@ -92,6 +94,7 @@ def build_stats_tab(
                             ui.button(
                                 icon="add",
                                 on_click=lambda k=key: (
+                                    setattr(bp, "auto_scale_abilities", False),
                                     bp.set_ability_score(k, bp.ability_score(k) + 1),
                                     recalculate_blueprint(bp),
                                     on_change(),

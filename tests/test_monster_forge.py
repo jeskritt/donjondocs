@@ -80,22 +80,38 @@ def test_cr_scaling_and_tactical_roles():
     assert bp.hp == 95
     assert "d8" in bp.hp_formula
 
-    # Apply Bruiser role -> AC -2, DPR +25%
+    # Apply Bruiser role -> AC -2, DPR +25%, STR/CON-focused ability profile
     apply_tactical_role(bp, "bruiser")
     assert bp.ac == 13
+    assert bp.primary_ability == "str"
+    assert bp.str_score > bp.cha_score
     budget = evaluate_monster_budget(bp)
     assert budget.dpr.actual > get_cr_benchmark("5").dpr
 
-    # Switch to Defender -> AC +3, HP +30%, Atk -2
+    # Switch to Controller -> INT/WIS-focused ability profile & saves
+    apply_tactical_role(bp, "controller")
+    assert bp.primary_ability == "int"
+    assert bp.int_score > bp.str_score
+    assert "int" in bp.proficient_saves and "wis" in bp.proficient_saves
+
+    # Switch to Leader -> CHA/WIS-focused ability profile
+    apply_tactical_role(bp, "leader")
+    assert bp.primary_ability == "cha"
+    assert bp.cha_score > bp.int_score
+
+    # Switch to Defender -> AC +3, HP +30%, Atk -2, CON/STR-focused
     apply_tactical_role(bp, "defender")
     assert bp.ac == 18
     assert bp.hp > 115
+    assert bp.con_score >= bp.str_score
 
-    # Switch to Skirmisher -> speed +20 ft, AC -2
+    # Switch to Skirmisher -> speed +20 ft, AC -2, DEX-focused
     base_walk = bp.speeds.walk
     apply_tactical_role(bp, "skirmisher")
     assert bp.speeds.walk == base_walk + 20
     assert bp.ac == 13
+    assert bp.primary_ability == "dex"
+    assert bp.dex_score > bp.str_score
 
     # Hit dice formula scales by creature size
     _, tiny_hd = compute_hit_dice_formula(20, "Tiny", 0)

@@ -188,6 +188,7 @@ class MonsterBlueprint(BaseModel):
     auto_scale_hp: bool = True
     auto_scale_attacks: bool = True
     auto_scale_saves: bool = True
+    auto_scale_abilities: bool = True
     hp_dial_pct: int = Field(default=100, ge=25, le=300)
     dmg_dial_pct: int = Field(default=100, ge=25, le=300)
     ac_offset: int = Field(default=0, ge=-6, le=8)

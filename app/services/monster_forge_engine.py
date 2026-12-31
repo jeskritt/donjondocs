@@ -301,33 +301,37 @@ def effective_skill_bonus(bp: MonsterBlueprint, skill: str) -> int:
     return base
 
 
-def sync_abilities_to_cr_and_role(bp: MonsterBlueprint) -> MonsterBlueprint:
-    """Adjust the 6 ability scores so primary ability mod + PB matches FoF Proficient Ability Bonus."""
+def sync_abilities_to_cr_and_role(bp: MonsterBlueprint, *, recalculate: bool = True) -> MonsterBlueprint:
+    """Shape all 6 ability scores to match `bp.tactical_role`'s priority curve and CR benchmark."""
     bm = get_cr_benchmark(bp.cr)
     role = TACTICAL_ROLE_SPECS.get(bp.tactical_role, TACTICAL_ROLE_SPECS["standard"])
-    primary: AbilityKey = bp.primary_ability or role.recommended_primary
+    order: list[AbilityKey] = list(role.ability_priority)
+    # Keep user's explicit primary ability in slot 0 when it differs from the role default
+    if bp.primary_ability in order and bp.primary_ability != order[0]:
+        # Defender deliberately puts CON >= STR while keeping STR as primary attack stat
+        if not (bp.tactical_role == "defender" and bp.primary_ability == "str"):
+            order.remove(bp.primary_ability)
+            order.insert(0, bp.primary_ability)
+
     target_mod = max(1, min(10, bm.proficient_bonus - bm.prof_bonus))
     primary_score = min(30, 10 + target_mod * 2)
-    con_score = min(28, max(10, 10 + max(0, target_mod - 1) * 2))
-    secondary_score = min(24, max(10, 10 + max(0, target_mod - 2) * 2))
+    second_score = min(28, max(10, primary_score - 2))
+    third_score = min(24, max(10, primary_score - 4))
+    fourth_score = 12 if bm.cr_float >= 9 else 10
+    fifth_score = 10
+    dump_score = 10 if (bp.tactical_role in ("standard", "leader", "controller") and bm.cr_float >= 5) else 8
 
-    bp.set_ability_score(primary, primary_score)
-    if primary != "con":
-        bp.set_ability_score("con", con_score)
-    if primary == "str":
-        bp.set_ability_score("dex", max(10, secondary_score))
-        bp.set_ability_score("wis", max(10, secondary_score))
-    elif primary == "dex":
-        bp.set_ability_score("wis", max(10, secondary_score))
-        bp.set_ability_score("str", 10 if bm.cr_float < 5 else 12)
-    else:
-        bp.set_ability_score("dex", max(12, secondary_score))
-    return recalculate_blueprint(bp)
+    curve = (primary_score, second_score, third_score, fourth_score, fifth_score, dump_score)
+    for key, val in zip(order, curve):
+        bp.set_ability_score(key, val)
+    return recalculate_blueprint(bp) if recalculate else bp
 
 
-def recalculate_blueprint(bp: MonsterBlueprint) -> MonsterBlueprint:
+def recalculate_blueprint(bp: MonsterBlueprint, *, rescale_abilities: bool = False) -> MonsterBlueprint:
     """Recompute all auto-scaled stats (AC, HP, Hit Dice, Minion/Elite overrides) in-place and return `bp`."""
     bp.cr = normalize_cr(bp.cr) or "3"
+    if rescale_abilities and bp.auto_scale_abilities:
+        sync_abilities_to_cr_and_role(bp, recalculate=False)
     bm = get_cr_benchmark(bp.cr)
     adj = effective_role_adjustments(bp)
 
@@ -429,15 +433,20 @@ def build_default_blueprint(starter_key: str = "brute") -> MonsterBlueprint:
 
 
 def apply_tactical_role(bp: MonsterBlueprint, role_key: TacticalRole) -> MonsterBlueprint:
-    """Switch `bp.tactical_role`, apply role speed/stealth perks, and recalculate."""
+    """Switch `bp.tactical_role`, reshape role ability scores/saves/speed/stealth, and recalculate."""
     old_role = TACTICAL_ROLE_SPECS.get(bp.tactical_role, TACTICAL_ROLE_SPECS["standard"])
     new_role = TACTICAL_ROLE_SPECS.get(role_key, TACTICAL_ROLE_SPECS["standard"])
     # Undo previous role speed boost and apply new role speed boost cleanly
     bp.speeds.walk = max(5, bp.speeds.walk - old_role.speed_delta + new_role.speed_delta)
     bp.tactical_role = role_key
+    bp.primary_ability = new_role.recommended_primary
     if new_role.grant_stealth_expertise:
         bp.skills["Stealth"] = "expertise"
-    return recalculate_blueprint(bp)
+    elif old_role.grant_stealth_expertise and bp.skills.get("Stealth") == "expertise":
+        bp.skills.pop("Stealth", None)
+    if bp.auto_scale_saves:
+        bp.proficient_saves = list(new_role.recommended_saves)
+    return recalculate_blueprint(bp, rescale_abilities=True)
 
 
 def apply_creature_type_template(bp: MonsterBlueprint, creature_type: str) -> MonsterBlueprint:
@@ -1664,6 +1673,7 @@ def seed_blueprint_from_markdown(
         auto_scale_hp=False,
         auto_scale_attacks=False,
         auto_scale_saves=False,
+        auto_scale_abilities=False,
         ac=ac_val,
         ac_source=ac_source,
         hp=hp_val,

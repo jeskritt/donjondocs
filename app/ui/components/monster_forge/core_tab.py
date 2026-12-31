@@ -197,7 +197,16 @@ def build_core_tab(
                 ui.checkbox(
                     "Auto Saves", value=bp.auto_scale_saves,
                     on_change=lambda e: (setattr(bp, "auto_scale_saves", bool(e.value)), recalculate_blueprint(bp), on_change(), _core_body.refresh()),
-                ).props("dense dark").tooltip("Use Forge of Foes Proficient Ability Bonus for proficient saving throws")
+                ).props("dense dark").tooltip("Use Forge of Foes Proficient Ability Bonus & role saves")
+                ui.checkbox(
+                    "Auto Abilities", value=bp.auto_scale_abilities,
+                    on_change=lambda e: (
+                        setattr(bp, "auto_scale_abilities", bool(e.value)),
+                        recalculate_blueprint(bp, rescale_abilities=bool(e.value)),
+                        on_change(),
+                        forge_state["refresh_all"](),
+                    ),
+                ).props("dense dark").tooltip("Reshape STR–CHA automatically when changing Tactical Role or CR (turns off automatically if you hand-edit a score)")
 
             with ui.grid(columns=2).classes("w-full gap-3"):
                 # HP Dial

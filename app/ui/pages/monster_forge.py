@@ -100,7 +100,7 @@ def _mount_monster_forge(
     def _set_cr(new_cr: str) -> None:
         bp: MonsterBlueprint = forge_state["bp"]
         bp.cr = new_cr
-        recalculate_blueprint(bp)
+        recalculate_blueprint(bp, rescale_abilities=True)
         _refresh_all()
 
     def _open_starter_dialog() -> None:
