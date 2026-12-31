@@ -18,7 +18,7 @@ from typing import Callable
 from app.services._errors import CreatureServiceError
 
 
-EXPORT_VERSION = 2
+EXPORT_VERSION = 3
 
 # Hard cap on uploaded import payloads (shared by REST API and NiceGUI upload
 # dialogs — security audit finding #3).
@@ -47,8 +47,16 @@ def _migrate_v1_to_v2(data: dict) -> dict:
     return out
 
 
+def _migrate_v2_to_v3(data: dict) -> dict:
+    """v3 added optional structured `forge_data` Monster Forge blueprint."""
+    out = dict(data)
+    out.setdefault("forge_data", None)
+    return out
+
+
 _MIGRATIONS: dict[int, Callable[[dict], dict]] = {
     1: _migrate_v1_to_v2,
+    2: _migrate_v2_to_v3,
 }
 
 

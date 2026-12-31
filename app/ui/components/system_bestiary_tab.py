@@ -522,6 +522,13 @@ def build_system_bestiary_tab(
                         )
                         if is_5e_entry:
                             ui.button(
+                                icon="hardware",
+                                on_click=lambda e=entry: ui.navigate.to(f"/creatures/forge?from_bestiary={e.row_kind}:{e.row_id}"),
+                                color=None,
+                            ).props("flat round dense").classes("text-emerald-300").tooltip(
+                                "Open in 5e Monster Forge (rescale CR / reskin)"
+                            )
+                            ui.button(
                                 icon="tune",
                                 on_click=lambda e=entry: _clone_with_templates(e),
                                 color=None,

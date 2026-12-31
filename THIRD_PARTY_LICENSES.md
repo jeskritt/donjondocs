@@ -20,3 +20,9 @@ so no separate font binaries are vendored from this project.
 - **Provenance:** Normalized from the community-maintained [SteelCompendium/data-unified](https://github.com/SteelCompendium/data-unified) dataset (covering *Draw Steel: Heroes*, *Summoner*, and *Beastheart*) via `scripts/sync_draw_steel_data.py`.
 
 DonjonDocs is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
+
+## Teos Abadía, Scott Fitzgerald Gray & Michael E. Shea — Lazy GM's 5e Monster Builder Resource Document
+
+- **Paths:** `app/services/monster_forge_data.py`
+- **License:** Creative Commons Attribution 4.0 International License (CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/)
+- **Provenance:** This work includes material taken from the *Lazy GM's 5e Monster Builder Resource Document* written by Teos Abadía of Alphastream.org, Scott Fitzgerald Gray of Insaneangel.com, and Michael E. Shea of SlyFlourish.com, available under a Creative Commons Attribution 4.0 International License.
