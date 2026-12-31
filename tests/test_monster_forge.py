@@ -44,6 +44,7 @@ from app.services.monster_forge_engine import (
 from app.services.monster_forge_library import (
     adapt_bestiary_ability_for_monster,
     extract_abilities_from_stat_block,
+    reskin_monster_text,
 )
 
 
@@ -342,9 +343,72 @@ def test_bestiary_ability_extractor_and_non_5e_detection():
     assert ruff.source_group == "Kobold Press"
 
     adapted = adapt_bestiary_ability_for_monster(ruff, "Iron Beetle", sync_dc_to_cr=True)
-    assert "the iron beetle" in adapted.text_template.lower()
+    assert "{the_name}" in adapted.text_template
     assert "DC {ac_dc}" in adapted.text_template
     assert "DC 21" not in adapted.text_template
+    # Verify live `{the_name}` updates automatically even when monster is renamed later
+    bp_rename = build_default_blueprint("brute")
+    bp_rename.name = "Iron Beetle"
+    assert "the iron beetle" in resolve_power_text(adapted.text_template, bp_rename).lower()
+    bp_rename.name = "Obsidian Scarab"
+    assert "the obsidian scarab" in resolve_power_text(adapted.text_template, bp_rename).lower()
+
+    # Self-subject fallback catches Sneak Attack ("the assassin") and Abominable Snowman ("The yeti's vision")
+    sneak_clean = reskin_monster_text(
+        "Once per turn, the assassin deals an extra 14 (4d6) damage when it hits a target with a weapon attack.",
+        source_monster="Wolf",
+        target_monster_name="Shadow Stalker",
+    )
+    assert "assassin" not in sneak_clean.lower()
+    assert "the shadow stalker deals" in sneak_clean.lower()
+    yeti_clean = reskin_monster_text(
+        "The yeti’s vision is not obscured by weather conditions.",
+        source_monster="Abominable Snowman",
+        target_monster_name="Frost Golem",
+    )
+    assert "yeti" not in yeti_clean.lower()
+    assert "The frost golem's vision" in yeti_clean
+
+    # Per-creature hardcoded UM5 Minion sidebar is excluded from generic bestiary abilities
+    um5_md = """> ## Ammo Waster
+> *Medium humanoid (CR 5)*
+> - **Challenge** 5 (1,800 XP)
+> ___
+> ***Minion.*** Ammo wasters can be used as minions. An ammo waster used this way decreases its AC to 17, and its hit points to 16.
+"""
+    assert extract_abilities_from_stat_block(um5_md, monster_name="Ammo Waster", source_system="Ultramodern 5e") == []
+
+    # Reskinning handles plurals, indefinite articles ("An ..."), possessives, bare names & PDF hyphenation
+    cleaned = reskin_monster_text(
+        "Ammo wasters love chaos. An ammo waster's gear is re- strained when the ammo waster falls.",
+        source_monster="Ammo Waster",
+        target_monster_name="Cyber Goblin",
+    )
+    assert "ammo waster" not in cleaned.lower()
+    assert "Cyber goblins love chaos." in cleaned
+    assert "The cyber goblin's gear is restrained" in cleaned
+    assert "the cyber goblin falls." in cleaned
+
+    # Applying UM5 Drone template automatically sets minion_um5_drone & rescales AC/HP, and restores on removal
+    bp_um5 = build_default_blueprint("soldier")
+    bp_um5.cr = "5"
+    recalculate_blueprint(bp_um5)
+    orig_ac, orig_hp = bp_um5.ac, bp_um5.hp
+    drone_tpl = {
+        "id": "tpl:um5_drone",
+        "name": "Drone",
+        "source_system": "Ultramodern 5e",
+        "summary": "When fielding creatures with the minion property, increase the number of minions to 4 instead of 3.",
+        "meta": {"resistances": ["lightning", "poison"]},
+    }
+    apply_system_template(bp_um5, drone_tpl)
+    assert bp_um5.monster_role == "minion_um5_drone"
+    assert bp_um5.ac == orig_ac - 1
+    assert bp_um5.hp < orig_hp
+    remove_system_template(bp_um5, "tpl:um5_drone")
+    assert bp_um5.monster_role == "standard"
+    assert bp_um5.ac == orig_ac
+    assert bp_um5.hp == orig_hp
 
     # Non-5e stat block detection
     assert is_five_e_forgeable_markdown(sample_md) is True

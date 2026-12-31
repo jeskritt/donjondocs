@@ -76,6 +76,9 @@ _SKIP_NAMES: frozenset[str] = frozenset({
     "psionics",
     "legendary actions",
     "legendary resistance",
+    "minion",
+    "minion (optional)",
+    "minion(optional)",
     "overrun",
     "shove",
     "disarm",
@@ -125,6 +128,9 @@ def _classify_source_group(source_system: str, source_book: str) -> str:
     return "Sci-Fi / Modern 5e"
 
 
+_MULTI_CHALLENGE_RE = re.compile(r"(?im)^\s*>?\s*[-*]?\s*\*\*(?:Challenge|CR)\*\*")
+
+
 def extract_abilities_from_stat_block(
     body_md: str,
     *,
@@ -136,6 +142,9 @@ def extract_abilities_from_stat_block(
 ) -> list[ExtractedBestiaryAbility]:
     """Pure parser that extracts clean non-boilerplate monster abilities from a single 5e Markdown stat block."""
     if not body_md or not body_md.strip():
+        return []
+    # Skip legacy concatenated multi-monster dumps (e.g. Wolf in allies_library.json)
+    if len(_MULTI_CHALLENGE_RE.findall(body_md)) > 1:
         return []
 
     if not creature_type:
@@ -201,7 +210,9 @@ def extract_abilities_from_stat_block(
 
         if len(f_name) < 2 or len(f_name) > 56 or len(f_desc) < 24:
             continue
-        if f_low in _SKIP_NAMES or "saving throw" in f_low:
+        if f_low in _SKIP_NAMES or "saving throw" in f_low or f_low.startswith("minion"):
+            continue
+        if "can be used as minions" in f_desc.lower() or re.search(r"decreases its ac to \d+", f_desc, re.IGNORECASE):
             continue
         if f_desc.startswith("Attack:"):
             continue
@@ -230,29 +241,203 @@ def extract_abilities_from_stat_block(
     return out
 
 
+_RESKIN_STOPWORDS: frozenset[str] = frozenset({
+    "adult", "ancient", "young", "greater", "lesser", "elder", "giant", "dire",
+    "elite", "horde", "heroic", "tiny", "small", "medium", "large", "huge",
+    "gargantuan", "undead", "swarm", "master", "lord", "king", "queen",
+})
+_PDF_HYPHEN_RE = re.compile(r"\b([a-z]{2,})-\s+([a-z]{2,})\b")
+_FOUNDRY_ITEM_RE = re.compile(r"\s*/item\s+", re.IGNORECASE)
+
+
+def _pluralize_phrase(phrase: str) -> str:
+    p = phrase.strip()
+    if not p:
+        return "these creatures"
+    low = p.lower()
+    if low.endswith(("s", "x", "z", "ch", "sh")):
+        return f"{p}es"
+    if low.endswith("y") and len(p) >= 2 and low[-2] not in "aeiou":
+        return f"{p[:-1]}ies"
+    return f"{p}s"
+
+
+_GENERIC_SUBJECT_NOUNS: frozenset[str] = frozenset({
+    "target", "creature", "attacker", "enemy", "ally", "character", "player",
+    "caster", "spellcaster", "victim", "opponent", "foe", "humanoid", "beast",
+    "object", "item", "weapon", "armor", "shield", "spell", "attack", "effect",
+    "damage", "area", "ground", "air", "water", "surface", "light", "darkness",
+    "cloud", "fog", "wall", "space", "line", "cone", "sphere", "cube", "save",
+    "saving throw", "check", "roll", "first", "next", "last", "second", "third",
+    "other", "triggering", "original", "affected", "chosen", "charmed", "frightened",
+    "grappled", "restrained", "poisoned", "paralyzed", "stunned", "prone", "blinded",
+    "deafened", "unconscious", "swallowed", "dead", "slain", "fallen", "wounded",
+    "moving", "attacking", "defending", "nearest", "closest", "same", "new", "old",
+    "remaining", "following", "rest", "end", "start", "beginning", "result", "total",
+    "number", "amount", "maximum", "minimum", "half", "duration", "range", "radius",
+    "distance", "direction", "route", "path", "way", "time", "round", "turn",
+    "minute", "hour", "day", "encounter", "battle", "combat", "game", "world",
+    "plane", "sun", "moon", "night", "dawn", "dusk", "lair", "terrain", "cover",
+    "disease", "curse", "poison", "venom", "acid", "fire", "cold", "lightning",
+    "thunder", "necrotic", "radiant", "psychic", "force", "bludgeoning", "piercing",
+    "slashing", "magic", "energy", "power", "ability", "trait", "feature", "action",
+    "reaction", "bonus action", "condition", "swarm", "group", "party", "creature's",
+    "target's", "attacker's", "ally's", "enemy's", "character's",
+})
+
+_SELF_SUBJECT_VERB_RE = re.compile(
+    r"\bthe\s+([a-z][a-z\-]{2,}(?:\s+[a-z][a-z\-]{2,})?)\s+"
+    r"(?:has|is|can|can't|can’t|gains|deals|makes|takes|moves|uses|casts|exhales|"
+    r"emits|speaks|targets|chooses|rolls|adds|regains|doesn't|doesn’t|does\s+not|"
+    r"ignores|suffers|drops|stands|becomes|transforms|teleports|pushes|pulls|"
+    r"grapples|hits|attacks|strikes|breathes|sees|hears|knows|must|may|gets|"
+    r"heals|loses|spends|expends|ends|starts|finishes|dies|leaves|enters|scores|"
+    r"automatically|magically|immediately|also)\b",
+    re.IGNORECASE,
+)
+_SELF_SUBJECT_POSS_RE = re.compile(
+    r"\bthe\s+([a-z][a-z\-]{2,}(?:\s+[a-z][a-z\-]{2,})?)(?:'s|’s)\s+"
+    r"(?:vision|speed|ac|armor|attack|attacks|melee|ranged|weapon|weapons|hit\s+points|"
+    r"spellcasting|turn|turns|space|reach|size|body|skin|scales|claws|bite|gaze|"
+    r"breath|aura|presence|frightful|voice|allies|ally|choice|hands|eyes|save|"
+    r"saving|damage|strength|dexterity|constitution|intelligence|wisdom|charisma)\b",
+    re.IGNORECASE,
+)
+
+
+def _detect_self_subject_nouns(text: str) -> list[str]:
+    """Detect monster-specific self-referential nouns like `'assassin'` or `'yeti'` inside 5e ability prose."""
+    found: list[str] = []
+    seen: set[str] = set()
+    for pat in (_SELF_SUBJECT_VERB_RE, _SELF_SUBJECT_POSS_RE):
+        for m in pat.finditer(text):
+            phrase = m.group(1).strip()
+            low = phrase.lower()
+            if low in seen or low in _GENERIC_SUBJECT_NOUNS:
+                continue
+            words = low.split()
+            if any(w in _GENERIC_SUBJECT_NOUNS for w in words):
+                continue
+            if any(w in ("a", "an", "the", "of", "in", "on", "to", "for", "with", "from", "by", "or", "and", "that", "this", "its", "their", "his", "her") for w in words):
+                continue
+            seen.add(low)
+            found.append(phrase)
+    return found
+
+
+def reskin_monster_text(
+    text: str,
+    source_monster: str,
+    target_monster_name: str,
+    *,
+    use_live_tokens: bool = False,
+) -> str:
+    """Replace source-monster references (singular, plural, possessive, with/without articles, and self-subjects) cleanly."""
+    cleaned = _PDF_HYPHEN_RE.sub(r"\1\2", text or "")
+    cleaned = _FOUNDRY_ITEM_RE.sub(" ", cleaned)
+
+    src_name = (source_monster or "").strip()
+    target_base = (target_monster_name or "").strip().lower()
+    if use_live_tokens:
+        target_the_low = "{the_name}"
+        target_the_cap = "{The_name}"
+        target_pl_low = "{names}"
+        target_pl_cap = "{Names}"
+    else:
+        target_the_low = f"the {target_base}" if target_base else "this creature"
+        target_the_cap = target_the_low[0].upper() + target_the_low[1:]
+        target_pl_low = _pluralize_phrase(target_base) if target_base else "these creatures"
+        target_pl_cap = target_pl_low[0].upper() + target_pl_low[1:]
+
+    # Build candidate phrases from longest to shortest (source_monster + detected self-subjects)
+    candidates: list[str] = []
+    seen_c: set[str] = set()
+
+    def _add_cand(c: str) -> None:
+        cl = c.strip().lower()
+        if cl and cl not in seen_c:
+            seen_c.add(cl)
+            candidates.append(c.strip())
+
+    if src_name:
+        _add_cand(src_name)
+        tokens = src_name.split()
+        for start in range(1, len(tokens)):
+            suffix = " ".join(tokens[start:])
+            if len(suffix) >= 4 and suffix.lower() not in _RESKIN_STOPWORDS:
+                _add_cand(suffix)
+        if len(tokens) == 2 and len(tokens[0]) >= 5 and tokens[0].lower() not in _RESKIN_STOPWORDS:
+            _add_cand(tokens[0])
+
+    # Also detect self-referential monster nouns that differ from the title (e.g. "The yeti's vision" on Abominable Snowman, or "The assassin deals")
+    for subj in _detect_self_subject_nouns(cleaned):
+        _add_cand(subj)
+
+    candidates.sort(key=len, reverse=True)
+
+    def _pick_case(m: re.Match, low_val: str, cap_val: str) -> str:
+        s = m.group(0)
+        return cap_val if (s and s[0].isupper()) else low_val
+
+    for cand in candidates:
+        esc = re.escape(cand)
+        # 1. Article + possessive ("the assassin's", "an ammo waster’s")
+        cleaned = re.sub(
+            rf"\b(?:the|an?)\s+{esc}(?:'s|’s)\b",
+            lambda m: _pick_case(m, f"{target_the_low}'s", f"{target_the_cap}'s"),
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+        # 2. Article + singular ("the assassin", "an ammo waster", "a dragon")
+        cleaned = re.sub(
+            rf"\b(?:the|an?)\s+{esc}\b",
+            lambda m: _pick_case(m, target_the_low, target_the_cap),
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+        # 3. Plural with or without "the" ("Ammo wasters", "the assassins")
+        cleaned = re.sub(
+            rf"\b(?:the\s+)?{esc}(?:es|s)\b",
+            lambda m: (
+                _pick_case(m, f"the {target_pl_low}", f"The {target_pl_low}")
+                if m.group(0).lower().startswith("the ")
+                else _pick_case(m, target_pl_low, target_pl_cap)
+            ),
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+        # 4. Bare possessive ("Charix's", "Assassin's")
+        cleaned = re.sub(
+            rf"\b{esc}(?:'s|’s)\b",
+            lambda m: _pick_case(m, f"{target_the_low}'s", f"{target_the_cap}'s"),
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+        # 5. Bare exact source monster name ("Charix can be...", "Ammo Waster gains...")
+        if src_name and cand.lower() == src_name.lower():
+            cleaned = re.sub(
+                rf"\b{esc}\b",
+                lambda m: _pick_case(m, target_the_low, target_the_cap),
+                cleaned,
+                flags=re.IGNORECASE,
+            )
+
+    return cleaned
+
+
 def adapt_bestiary_ability_for_monster(
     ability: ExtractedBestiaryAbility,
     target_monster_name: str,
     *,
     sync_dc_to_cr: bool = True,
 ) -> MonsterFeature:
-    """Convert an extracted bestiary ability into a `MonsterFeature` reskinned for `target_monster_name`."""
-    text = ability.description
-    src_name = (ability.source_monster or "").strip()
-    target_ref = f"the {target_monster_name.strip().lower()}" if target_monster_name.strip() else "this creature"
-
-    if src_name:
-        # Replace full source name plus multi-word and single-word suffixes ("the adult cave dragon", "the cave dragon", "the dragon")
-        patterns = [rf"\bthe\s+{re.escape(src_name)}\b"]
-        tokens = src_name.split()
-        for start in range(1, len(tokens)):
-            suffix = " ".join(tokens[start:])
-            if len(suffix) >= 4:
-                patterns.append(rf"\bthe\s+{re.escape(suffix)}\b")
-        for pat in patterns:
-            def _repl(m: re.Match, ref: str = target_ref) -> str:
-                return ref.capitalize() if m.group(0)[0].isupper() else ref
-            text = re.sub(pat, _repl, text, flags=re.IGNORECASE)
+    """Convert an extracted bestiary ability into a `MonsterFeature` with live `{the_name}` reskinning."""
+    text = reskin_monster_text(
+        ability.description,
+        ability.source_monster,
+        target_monster_name,
+        use_live_tokens=True,
+    )
 
     if sync_dc_to_cr:
         text = _DC_RE.sub("DC {ac_dc}", text)

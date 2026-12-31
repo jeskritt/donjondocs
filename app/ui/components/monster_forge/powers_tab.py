@@ -24,6 +24,7 @@ from app.schemas.monster_forge import (
     MonsterFeature,
     SaveActionSpec,
 )
+from app.services.combat_difficulty import MONSTER_ROLE_OPTIONS
 from app.services.monster_forge_data import (
     ABILITY_KEYS,
     CONDITIONS,
@@ -38,6 +39,7 @@ from app.services.monster_forge_engine import (
     add_default_legendary_kit,
     add_forge_power,
     apply_system_template,
+    recalculate_blueprint,
     remove_system_template,
     resolve_power_text,
     resolve_save_action_text,
@@ -46,6 +48,7 @@ from app.services.monster_forge_library import (
     adapt_bestiary_ability_for_monster,
     list_bestiary_abilities,
     list_forge_templates,
+    reskin_monster_text,
 )
 from app.services.session import service_session
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
@@ -171,10 +174,10 @@ def build_powers_tab(
     def _active_section() -> None:
         bp: MonsterBlueprint = forge_state["bp"]
 
-        # Boss / Legendary / Lair controls
+        # Boss / Legendary / Lair & Encounter Role (Minion / Horde / Elite) controls
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
-            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
-                ui.label("Boss, Legendary & Lair Options").classes("text-xs font-bold uppercase tracking-wider text-purple-300")
+            with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
+                ui.label("Minion, Horde, Elite & Boss Scaling").classes("text-xs font-bold uppercase tracking-wider text-purple-300")
                 with ui.row().classes("items-center gap-3 flex-wrap"):
                     def _toggle_leg(e):
                         bp.is_legendary = bool(e.value)
@@ -205,6 +208,35 @@ def build_powers_tab(
                         _active_section.refresh()
 
                     ui.switch("Lair Actions", value=bp.has_lair_actions, on_change=_toggle_lair).props("dense color=rose")
+
+            # 1-click Minion / Horde / Elite role pills that rescale AC & HP immediately
+            with ui.row().classes("w-full items-center gap-1.5 flex-wrap"):
+                ui.label("Role:").classes("text-[11px] font-semibold text-slate-400 mr-1")
+                for r_key, r_short, r_tip in (
+                    ("standard", "Standard", "Normal CR monster AC & HP"),
+                    ("minion_1hp", "1-HP Minion (4:1)", "1 HP + Evasion on successful saves (4:1 ratio)"),
+                    ("minion_um5", "UM5 Minion (3:1)", "AC −1, ¼ HP (Ultramodern5 3:1 ratio)"),
+                    ("minion_um5_drone", "UM5 Drone (4:1)", "AC −1, ¼ HP (Ultramodern5 Drone 4:1 ratio)"),
+                    ("minion_mcdm", "MCDM Minion", "7 + CR HP (Flee, Mortals! 5/8/10:1 ratio)"),
+                    ("horde", "A5e Horde", "8 + CR + CON HP (Monstrous Menagerie II Horde)"),
+                    ("elite", "A5e Elite", "2× HP Elite boss"),
+                ):
+                    active_r = bp.monster_role == r_key
+
+                    def _set_mrole(rk: str = r_key):
+                        bp.monster_role = rk  # type: ignore[assignment]
+                        recalculate_blueprint(bp)
+                        notify_success(f"Encounter Role set to {MONSTER_ROLE_OPTIONS.get(rk, rk)}")  # type: ignore[arg-type]
+                        on_change()
+                        forge_state["refresh_all"]()
+
+                    ui.button(r_short, on_click=_set_mrole, color=None).props(
+                        ("unelevated" if active_r else "outline") + " dense no-caps size=xs"
+                    ).classes(
+                        "bg-amber-600 text-white font-semibold px-2"
+                        if active_r
+                        else "text-slate-300 border-slate-700 hover:border-amber-400/60 px-2"
+                    ).tooltip(r_tip)
 
         # Applied System Templates chips
         if bp.applied_templates:
@@ -558,7 +590,9 @@ def build_powers_tab(
                                         ui.badge(ab.source_group, color="teal-3").props("outline")
                                         cnt_txt = f" · {ab.monster_count} monsters" if ab.monster_count > 1 else ""
                                         ui.label(f"{ab.source_monster} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
-                                    ui.label(ab.description[:260] + ("…" if len(ab.description) > 260 else "")).classes("text-[11px] text-slate-300 leading-snug")
+                                    bp_preview: MonsterBlueprint = forge_state["bp"]
+                                    prev_desc = reskin_monster_text(ab.description, ab.source_monster, bp_preview.name)
+                                    ui.label(prev_desc[:260] + ("…" if len(prev_desc) > 260 else "")).classes("text-[11px] text-slate-300 leading-snug")
                                 ui.button("+ Pull", on_click=_pull_ab, color=None).props("unelevated dense no-caps size=xs").classes("bg-emerald-700 text-white px-2.5 shrink-0")
 
                 _bestiary_results()

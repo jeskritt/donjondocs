@@ -561,6 +561,19 @@ def apply_system_template(bp: MonsterBlueprint, tpl: dict[str, Any]) -> AppliedT
         bp.features.append(feat)
         added_fids.append(feat.id)
 
+    prev_role = bp.monster_role
+    tpl_name_low = str(tpl.get("name") or "").lower()
+    tpl_body_low = (summary + " " + stat_md).lower()
+    new_role = None
+    if "drone" in tpl_name_low and ("minion" in tpl_body_low or "4 instead of 3" in tpl_body_low):
+        new_role = "minion_um5_drone"
+    elif "minion" in tpl_name_low:
+        new_role = "minion_um5" if "ultramodern" in str(tpl.get("source_system") or "").lower() else "minion_1hp"
+    elif tpl_name_low.startswith("elite"):
+        new_role = "elite"
+    elif tpl_name_low.startswith("horde"):
+        new_role = "horde"
+
     ref = AppliedTemplateRef(
         template_id=tid,
         name=str(tpl.get("name") or "Template"),
@@ -573,8 +586,11 @@ def apply_system_template(bp: MonsterBlueprint, tpl: dict[str, Any]) -> AppliedT
         added_vulnerabilities=added_vul,
         added_condition_immunities=added_ci,
         added_feature_ids=added_fids,
+        previous_monster_role=prev_role if new_role else None,
     )
     bp.applied_templates.append(ref)
+    if new_role:
+        bp.monster_role = new_role  # type: ignore[assignment]
     if cr_delta >= 1.0:
         bp.cr = step_cr(bp.cr, int(round(cr_delta)))
     recalculate_blueprint(bp)
@@ -602,6 +618,8 @@ def remove_system_template(bp: MonsterBlueprint, template_id: str) -> bool:
     fids = set(ref.added_feature_ids)
     if fids:
         bp.features = [f for f in bp.features if f.id not in fids]
+    if ref.previous_monster_role is not None:
+        bp.monster_role = ref.previous_monster_role
     if ref.cr_delta >= 1.0:
         bp.cr = step_cr(bp.cr, -int(round(ref.cr_delta)))
     recalculate_blueprint(bp)
@@ -908,7 +926,26 @@ def resolve_power_text(template: str, bp: MonsterBlueprint, *, element: str = "f
     dc_adj = effective_role_adjustments(bp)["dc_delta"] + bp.dc_offset
     target_dpr = effective_target_dpr(bp)
 
+    cname_low = (bp.name or "").strip().lower()
+    the_name = f"the {cname_low}" if cname_low else "this creature"
+    The_name = the_name[0].upper() + the_name[1:]
+    if cname_low:
+        if cname_low.endswith(("s", "x", "z", "ch", "sh")):
+            names_low = f"{cname_low}es"
+        elif cname_low.endswith("y") and len(cname_low) >= 2 and cname_low[-2] not in "aeiou":
+            names_low = f"{cname_low[:-1]}ies"
+        else:
+            names_low = f"{cname_low}s"
+    else:
+        names_low = "these creatures"
+    Names_cap = names_low[0].upper() + names_low[1:]
+
     tokens = {
+        "name": cname_low or "creature",
+        "the_name": the_name,
+        "The_name": The_name,
+        "names": names_low,
+        "Names": Names_cap,
         "cr": str(cr_int),
         "half_cr": str(half_cr),
         "2cr": str(max(1, int(round(2 * cr_f)))),

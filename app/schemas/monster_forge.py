@@ -131,6 +131,7 @@ class AppliedTemplateRef(BaseModel):
     added_vulnerabilities: list[str] = Field(default_factory=list)
     added_condition_immunities: list[str] = Field(default_factory=list)
     added_feature_ids: list[str] = Field(default_factory=list)
+    previous_monster_role: MonsterRole | None = None
 
 
 class MonsterSpellcasting(BaseModel):
