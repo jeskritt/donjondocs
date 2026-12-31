@@ -146,6 +146,21 @@ def test_monster_forge_full_workflow_e2e(
     page.get_by_role("button", name="Reset Dials").click()
     expect(page.get_by_text("On Target")).to_be_visible(timeout=5000)
 
+    # Verify changing Role & Creature Type immediately updates Powers tab Recommended toggle
+    page.get_by_role("button", name="Controller", exact=True).click()
+    ctype = page.get_by_label("Creature Type")
+    ctype.click()
+    ctype.fill("Undead")
+    page.locator(".q-menu").get_by_text("Undead", exact=True).click()
+    page.get_by_role("tab", name="Powers & Templates").click()
+    expect(page.get_by_role("button", name=re.compile(r"Recommended: Controller · Undead"))).to_be_visible(timeout=5000)
+
+    # Verify Spellcasting Innate <-> Spell Slots toggle refreshes catalog picker buttons immediately
+    page.get_by_role("tab", name="Spellcasting").click()
+    expect(page.get_by_role("button", name="+At Will").first).to_be_visible(timeout=10000)
+    page.get_by_role("button", name="Spell Slots (Lvl 1–20)").click()
+    expect(page.get_by_role("button", name=re.compile(r"\+ Add \(L")).first).to_be_visible(timeout=5000)
+
     # Verify Reskin from System Bestiary dialog loads seeded 5e creatures
     page.get_by_role("button", name="Reskin", exact=True).click()
     expect(page.get_by_text("Starters & Reskin from System Bestiary")).to_be_visible(timeout=5000)

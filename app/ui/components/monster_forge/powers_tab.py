@@ -316,6 +316,7 @@ def build_powers_tab(
                                     bp.features.pop(i)
                                     on_change()
                                     _active_section.refresh()
+                                    _fof_results.refresh()
                                 ui.button(icon="delete", on_click=_del, color=None).props("flat round dense size=xs").classes("text-rose-400").tooltip("Remove")
 
     _active_section()
@@ -436,10 +437,18 @@ def build_powers_tab(
         async def _on_btab_change(e):
             val = str(e.value or "fof")
             lib_state["browser_tab"] = val
-            if val == "bestiary":
-                await _ensure_bestiary_loaded()
+            if val == "fof":
+                _fof_results.refresh()
+            elif val == "bestiary":
+                if lib_state["bestiary_loaded"]:
+                    _bestiary_results.refresh()
+                else:
+                    await _ensure_bestiary_loaded()
             elif val == "templates":
-                await _ensure_templates_loaded()
+                if lib_state["templates_loaded"]:
+                    _templates_results.refresh()
+                else:
+                    await _ensure_templates_loaded()
 
         with ui.tabs(value="fof", on_change=_on_btab_change).classes("w-full border-b border-slate-800 mb-2").props("dense no-caps align=left inline-label") as btabs:
             ui.tab("fof", label="Forge of Foes Powers", icon="bolt")
@@ -731,6 +740,8 @@ def build_powers_tab(
     def _refresh_all_powers() -> None:
         _active_section.refresh()
         _fof_results.refresh()
+        if lib_state["bestiary_loaded"]:
+            _bestiary_results.refresh()
         if lib_state["templates_loaded"]:
             _templates_results.refresh()
 
