@@ -26,6 +26,8 @@ from app.services.monster_forge_engine import (
     apply_system_template,
     apply_tactical_role,
     build_default_blueprint,
+    clear_lair_actions,
+    clear_legendary_actions,
     compute_hit_dice_formula,
     compute_spell_slots,
     equip_catalog_armor,
@@ -511,6 +513,12 @@ def test_power_budget_and_creature_type_guidance():
     assert pb_boss["tier"] == "Boss / Elite"
     assert pb_boss["count"] == 3
     assert pb_boss["status"] == "good"
+
+    # Disabling Legendary & Lair cleans out their features while keeping core powers intact
+    assert clear_legendary_actions(bp) == 3
+    assert clear_lair_actions(bp) == 3
+    assert all(f.section not in ("legendary_action", "lair_action") for f in bp.features)
+    assert len(bp.features) == 3
 
 
 def test_accept_effective_cr_reset_dials_and_encounter_context():

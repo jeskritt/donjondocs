@@ -506,12 +506,26 @@ def add_default_legendary_kit(bp: MonsterBlueprint) -> None:
             add_forge_power(bp, pid)
 
 
+def clear_legendary_actions(bp: MonsterBlueprint) -> int:
+    """Remove all Legendary Action features when Legendary mode is disabled so UI matches output."""
+    before = len(bp.features)
+    bp.features = [f for f in bp.features if f.section != "legendary_action"]
+    return before - len(bp.features)
+
+
 def add_default_lair_kit(bp: MonsterBlueprint) -> None:
     """Ensure starter Forge of Foes Lair Actions are present when Lair Actions are enabled."""
     existing_ids = {f.power_id for f in bp.features if f.section == "lair_action"}
     for pid in ("lair_elemental_damage", "lair_falling_structure", "lair_telekinetic_grasp"):
         if pid not in existing_ids:
             add_forge_power(bp, pid)
+
+
+def clear_lair_actions(bp: MonsterBlueprint) -> int:
+    """Remove all Lair Action features when Lair Actions are disabled so UI matches output."""
+    before = len(bp.features)
+    bp.features = [f for f in bp.features if f.section != "lair_action"]
+    return before - len(bp.features)
 
 
 def apply_system_template(bp: MonsterBlueprint, tpl: dict[str, Any]) -> AppliedTemplateRef | None:
