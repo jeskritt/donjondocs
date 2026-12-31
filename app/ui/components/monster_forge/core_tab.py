@@ -217,7 +217,7 @@ def build_core_tab(
                     ui.slider(
                         min=50, max=200, step=5, value=bp.hp_dial_pct,
                         on_change=lambda e: (setattr(bp, "hp_dial_pct", int(e.value or 100)), recalculate_blueprint(bp), on_change(), _core_body.refresh()),
-                    ).props("dense color=emerald")
+                    ).props("dense color=green-4")
 
                 # Damage Dial
                 with ui.column().classes("gap-1"):

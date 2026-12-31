@@ -25,11 +25,12 @@ from app.ui.theme import DIALOG_CARD_STYLE, notify_success
 
 
 def _metric_badge_color(status: str) -> str:
+    """Return a valid Quasar palette color token for a CR budget metric status."""
     if status == "on_target":
-        return "emerald-4"
+        return "green-4"
     if status in ("high", "low"):
-        return "amber-3"
-    return "rose-4"
+        return "amber-4"
+    return "red-4"
 
 
 def open_fof_reference_dialog(on_pick_cr: Callable[[str], None] | None = None) -> None:
@@ -101,10 +102,18 @@ def build_preview_panel(
                     ui.badge(f"CR {budget.target_cr} ({budget.xp:,} XP)", color="amber").props("text-color=black").tooltip(
                         f"Equivalent single PC level: {budget.equiv_char_level} · Examples: {budget.extra_meta.get('example_monsters', '')}"
                     )
-                    tag_color_map = {"emerald": "emerald-4", "amber": "amber-3", "rose": "rose-4", "cyan": "cyan-3"}
-                    ui.badge(budget.summary_tag, color=tag_color_map.get(budget.summary_color, "emerald-4")).props("outline").tooltip(
-                        f"Estimated Effective FoF CR: {budget.effective_cr}"
-                    )
+                    if budget.summary_color in ("red", "rose"):
+                        ui.badge(f"⚠ {budget.summary_tag}", color="red-6").props("text-color=white").classes("font-semibold").tooltip(
+                            f"Out of target budget — Estimated Effective FoF CR: {budget.effective_cr}"
+                        )
+                    elif budget.summary_color == "amber":
+                        ui.badge(budget.summary_tag, color="amber-4").props("outline").classes("bg-amber-950/40 font-semibold").tooltip(
+                            f"Role / archetype trade-off — Estimated Effective FoF CR: {budget.effective_cr}"
+                        )
+                    else:
+                        ui.badge(budget.summary_tag, color="green-4").props("outline").classes("bg-emerald-950/40 font-semibold").tooltip(
+                            f"Estimated Effective FoF CR: {budget.effective_cr}"
+                        )
 
                 ui.button(
                     "CR Table",
@@ -127,7 +136,13 @@ def build_preview_panel(
                 for m, disp in metrics:
                     col = _metric_badge_color(m.status)
                     tgt_disp = fmt_signed(m.target) if m.label == "Attack" else str(m.target)
-                    with ui.column().classes("items-center p-1.5 rounded bg-[#131320] border border-slate-800 gap-0.5").tooltip(m.tooltip):
+                    is_extreme = m.status in ("extreme_high", "extreme_low")
+                    tile_cls = (
+                        "border-red-500/60 bg-red-950/25"
+                        if is_extreme
+                        else ("border-amber-500/40 bg-amber-950/15" if m.status in ("high", "low") else "border-slate-800 bg-[#131320]")
+                    )
+                    with ui.column().classes(f"items-center p-1.5 rounded border {tile_cls} gap-0.5").tooltip(m.tooltip):
                         ui.label(m.label).classes("text-[10px] uppercase text-slate-400 font-semibold")
                         ui.label(disp).classes("text-sm font-bold text-white leading-tight")
                         ui.badge(f"tgt {tgt_disp}", color=col).props("outline").classes("text-[10px]")

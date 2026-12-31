@@ -1015,14 +1015,24 @@ def _classify_delta(delta: int, tol: int, extreme: int) -> Any:
     return "on_target"
 
 
-def _closest_cr_for_metric(value: float, attr: str) -> float:
-    best_row = min(FORGE_OF_FOES_CR_ROWS, key=lambda r: abs(getattr(r, attr) - value))
-    return best_row.cr_float
+def _interpolated_cr_index(value: float, attr: str) -> float:
+    """Linearly interpolate a metric value (e.g. HP or DPR) onto CR_ORDER index space."""
+    rows = FORGE_OF_FOES_CR_ROWS
+    if value <= getattr(rows[0], attr):
+        return 0.0
+    if value >= getattr(rows[-1], attr):
+        return float(len(rows) - 1)
+    for idx in range(len(rows) - 1):
+        v0 = getattr(rows[idx], attr)
+        v1 = getattr(rows[idx + 1], attr)
+        if v0 <= value <= v1:
+            return idx + (0.0 if v1 == v0 else (value - v0) / (v1 - v0))
+    return 0.0
 
 
-def _float_to_nearest_cr(val: float) -> str:
-    best_row = min(FORGE_OF_FOES_CR_ROWS, key=lambda r: abs(r.cr_float - val))
-    return best_row.cr
+def _index_to_cr_str(idx: float) -> str:
+    clamped = max(0, min(len(CR_ORDER) - 1, int(idx + 0.5)))
+    return CR_ORDER[clamped]
 
 
 def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
@@ -1105,32 +1115,59 @@ def evaluate_monster_budget(bp: MonsterBlueprint) -> ForgeBudgetReport:
         tooltip=f"Est. {actual_dpr} dmg/round ({num_attacks} atk) vs FoF CR {bm.cr} target {bm.dpr} DPR",
     )
 
-    # Effective FoF CR estimate (weighted 50% defense [HP+AC], 50% offense [DPR+Atk])
-    hp_cr = _closest_cr_for_metric(bp.hp, "hp")
-    dpr_cr = _closest_cr_for_metric(actual_dpr, "dpr")
-    def_cr = max(0.0, hp_cr + ac_delta * 0.5)
-    off_cr = max(0.0, dpr_cr + atk_delta * 0.5)
-    eff_cr_str = _float_to_nearest_cr((def_cr + off_cr) / 2.0)
+    # Effective FoF CR estimate in CR_ORDER step space (50% defense [HP+AC], 50% offense [DPR+Atk])
+    hp_idx = _interpolated_cr_index(bp.hp, "hp")
+    dpr_idx = _interpolated_cr_index(actual_dpr, "dpr")
+    def_idx = max(0.0, hp_idx + ac_delta * 0.5)
+    off_idx = max(0.0, dpr_idx + atk_delta * 0.5)
+    combined_idx = (def_idx + off_idx) / 2.0
+    eff_cr_str = _index_to_cr_str(combined_idx)
+
+    target_idx = CR_ORDER.index(bm.cr) if bm.cr in CR_ORDER else 4
+    cr_drift = combined_idx - target_idx
+
+    all_metrics = (ac_m, hp_m, atk_m, dc_m, dpr_m)
+    extreme_metrics = [m for m in all_metrics if m.status in ("extreme_high", "extreme_low")]
+    off_metrics = [m for m in all_metrics if m.status != "on_target"]
 
     notes: list[str] = []
     if bp.monster_role != "standard":
         summary_tag = f"Role: {bp.monster_role.replace('_', ' ').title()}"
         summary_color = "amber"
-    elif hp_m.status in ("low", "extreme_low") and dpr_m.status in ("high", "extreme_high"):
+    elif not off_metrics:
+        summary_tag = "On Target"
+        summary_color = "green"
+    elif extreme_metrics:
+        if abs(cr_drift) >= 0.75 and eff_cr_str != bm.cr:
+            direction = "above" if cr_drift > 0 else "below"
+            summary_tag = f"Tunes like CR {eff_cr_str}"
+            notes.append(f"Combined defense & offense tune {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
+        else:
+            names = ", ".join(m.label for m in extreme_metrics)
+            summary_tag = "Off Target"
+            notes.append(f"{names} {'are' if len(extreme_metrics) > 1 else 'is'} far outside CR {bm.cr} guidelines.")
+        summary_color = "red"
+    elif hp_m.status in ("low", "extreme_low") and dpr_m.status in ("high", "extreme_high") and abs(cr_drift) < 2.5:
         summary_tag = "Glass Cannon"
         summary_color = "amber"
         notes.append("Low HP paired with high damage — hits hard and drops fast.")
-    elif hp_m.status in ("high", "extreme_high") and ac_m.status in ("high", "extreme_high"):
+    elif hp_m.status in ("high", "extreme_high") and ac_m.status in ("high", "extreme_high") and abs(cr_drift) < 2.5:
         summary_tag = "Juggernaut"
         summary_color = "amber"
         notes.append("High AC & HP — watch for sloggy combats if DPR is also low.")
-    elif eff_cr_str != bm.cr and abs(get_cr_benchmark(eff_cr_str).cr_float - bm.cr_float) >= 2:
+    elif abs(cr_drift) >= 1.5 and eff_cr_str != bm.cr:
+        direction = "above" if cr_drift > 0 else "below"
         summary_tag = f"Tunes like CR {eff_cr_str}"
-        summary_color = "rose" if get_cr_benchmark(eff_cr_str).cr_float > bm.cr_float else "cyan"
-        notes.append(f"Combined defense & offense align closer to CR {eff_cr_str} than target CR {bm.cr}.")
+        summary_color = "red"
+        notes.append(f"Combined defense & offense tune {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
+    elif abs(cr_drift) >= 1.0 and len(off_metrics) >= 2 and eff_cr_str != bm.cr:
+        direction = "above" if cr_drift > 0 else "below"
+        summary_tag = f"Tunes like CR {eff_cr_str}"
+        summary_color = "red"
+        notes.append(f"Stats drift {direction} target CR {bm.cr} (closer to CR {eff_cr_str}).")
     else:
         summary_tag = "On Target"
-        summary_color = "emerald"
+        summary_color = "green"
 
     if bp.is_legendary:
         notes.append(f"Legendary ({bp.legendary_resistances} Resistance, {bp.legendary_actions_count} Legendary Actions).")

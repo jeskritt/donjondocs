@@ -211,7 +211,7 @@ def _mount_monster_forge(
                         ui.icon("hardware", size="sm").classes("text-amber-300")
                         ui.label("5e Monster Forge").classes("text-lg font-bold text-white")
                         if forge_state["creature_id"]:
-                            ui.badge("Editing Catalog Entry", color="emerald-4").props("outline")
+                            ui.badge("Editing Catalog Entry", color="green-4").props("outline")
                         else:
                             ui.badge("New Monster", color="indigo-3").props("outline")
 

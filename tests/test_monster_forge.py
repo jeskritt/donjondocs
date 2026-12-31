@@ -114,6 +114,32 @@ def test_cr_scaling_and_tactical_roles():
     assert bp.primary_ability == "dex"
     assert bp.dex_score > bp.str_score
 
+    # Built-in Forge of Foes starters never false-alarm red out of the box
+    for starter_key in ("minion", "soldier", "brute", "specialist", "myrmidon", "sentinel", "champion"):
+        st_rep = evaluate_monster_budget(build_default_blueprint(starter_key))
+        assert st_rep.summary_color in ("green", "amber"), f"{starter_key} unexpectedly flagged {st_rep.summary_tag}"
+
+    # Budget warning badge flips to red when tuned clearly off target
+    bp_warn = build_default_blueprint("soldier")
+    bp_warn.cr = "5"
+    recalculate_blueprint(bp_warn)
+    assert evaluate_monster_budget(bp_warn).summary_color == "green"
+    bp_warn.hp_dial_pct = 200
+    bp_warn.dmg_dial_pct = 180
+    recalculate_blueprint(bp_warn)
+    warn_report = evaluate_monster_budget(bp_warn)
+    assert warn_report.summary_color == "red"
+    assert "Tunes like CR" in warn_report.summary_tag
+
+    # Extreme single-stat override (e.g. +5 AC) also flags red Off Target
+    bp_ac = build_default_blueprint("soldier")
+    bp_ac.cr = "5"
+    bp_ac.ac_offset = 5
+    recalculate_blueprint(bp_ac)
+    ac_report = evaluate_monster_budget(bp_ac)
+    assert ac_report.ac.status == "extreme_high"
+    assert ac_report.summary_color == "red"
+
     # Hit dice formula scales by creature size
     _, tiny_hd = compute_hit_dice_formula(20, "Tiny", 0)
     _, huge_hd = compute_hit_dice_formula(150, "Huge", 4)

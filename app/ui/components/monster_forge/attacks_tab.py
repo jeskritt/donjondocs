@@ -167,7 +167,7 @@ def build_attacks_tab(
                 with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                     with ui.row().classes("items-center gap-2 flex-wrap"):
                         ui.label(atk.name).classes("text-sm font-bold text-white")
-                        ui.badge(f"{fmt_signed(res.to_hit)} to hit", color="emerald-4").props("outline")
+                        ui.badge(f"{fmt_signed(res.to_hit)} to hit", color="green-4").props("outline")
                         ui.badge(f"Avg {res.avg_damage} ({res.base_expr}" + (f" + {res.bonus_expr} {res.bonus_type}" if res.bonus_expr else "") + ")", color="amber-3").props("outline")
                         if atk.catalog_weapon_name:
                             ui.badge(f"Catalog: {atk.catalog_weapon_name}", color="cyan-3").props("outline").tooltip(

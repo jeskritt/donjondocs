@@ -66,10 +66,10 @@ _SECTION_LABELS: dict[FeatureSection, str] = {
 _SECTION_BADGE_COLORS: dict[FeatureSection, str] = {
     "trait": "indigo-3",
     "action": "amber-3",
-    "bonus_action": "emerald-4",
+    "bonus_action": "green-4",
     "reaction": "cyan-3",
     "legendary_action": "purple-3",
-    "lair_action": "rose-4",
+    "lair_action": "red-4",
 }
 
 _RECHARGE_PRESETS = ["", "Recharge 5–6", "Recharge 4–6", "Recharge 6", "1/Day", "2/Day", "3/Day", "1/Encounter", "Costs 2 Actions", "Costs 3 Actions"]
@@ -207,7 +207,7 @@ def build_powers_tab(
                         on_change()
                         _active_section.refresh()
 
-                    ui.switch("Lair Actions", value=bp.has_lair_actions, on_change=_toggle_lair).props("dense color=rose")
+                    ui.switch("Lair Actions", value=bp.has_lair_actions, on_change=_toggle_lair).props("dense color=red-4")
 
             # 1-click Minion / Horde / Elite role pills that rescale AC & HP immediately
             with ui.row().classes("w-full items-center gap-1.5 flex-wrap"):

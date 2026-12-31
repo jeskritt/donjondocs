@@ -233,7 +233,9 @@ Three dedicated page tabs in one place:
 
 A dedicated LegendKeeper-inspired split-pane monster creation and reskinning studio grounded in the CC-BY 4.0 *Lazy GM's 5e Monster Builder Resource Document* (**Forge of Foes**). Step **CR 0–30** or switch **Tactical Roles** (*Standard, Ambusher, Artillery, Bruiser, Controller, Defender, Leader, Skirmisher*) to auto-scale AC, HP/Hit Dice, Ability Scores (`STR–CHA`), Proficient Saves, Attack Bonus, Save DC, Multiattack count, and DPR in real time — while watching the sticky **Forge of Foes CR Budget Meter** and live **PHB / Dark / Markdown** stat block update side-by-side. Pull real weapons, armor, and spells from any 5e-family catalog (**D&D '14/'24, A5e, UM5, Voidrunner, GeneFunk, Carbon**) with CR damage tweaking (`FoF Scale Dice`, `FoF + Elemental`, `Raw`), author custom CR-scaling powers or AoE save actions, mine **~6,900+ deduplicated Bestiary Abilities** from seeded SRD, Kobold Press, and A5e monsters (with live monster-name reskinning & `DC → CR` scaling), apply all **156 System Templates** or 1-click **Minion / Horde / Elite** scaling, and build Innate or Traditional Spell-Slot casters. Finished monsters save straight to the Creature Catalog with lossless `forge_data` blueprints for future CR rescaling.
 
-![5e Monster Forge Studio showing Forge of Foes CR 0-30 Scaling, Tactical Roles, Difficulty Dials, Live CR Budget Meter and PHB Stat Block Preview](images/monster_forge_studio.png)
+![5e Monster Forge Studio showing an On-Target CR 5 Monster with Green CR Budget Badge, Tactical Roles, Difficulty Dials and Live PHB Stat Block](images/monster_forge_studio.png)
+
+![5e Monster Forge Studio showing a Red Over-Tuned CR Budget Warning Badge and Highlighted Out-of-Budget Metric Tiles](images/monster_forge_budget_warning.png)
 
 ![5e Monster Forge Powers Tab with Custom CR-Scaling Powers, Bestiary Abilities Extractor (SRD, Kobold Press, A5e) and Live Reskinned Stat Block](images/monster_forge_powers.png)
 
