@@ -93,7 +93,7 @@ def build_core_tab(
                     value=bp.creature_type if bp.creature_type in CREATURE_TYPES else "Humanoid",
                     label="Creature Type",
                     with_input=True,
-                    on_change=lambda e: (setattr(bp, "creature_type", str(e.value or "Humanoid")), on_change(), _core_body.refresh()),
+                    on_change=lambda e: (setattr(bp, "creature_type", str(e.value or "Humanoid")), on_change(), forge_state["refresh_all"]()),
                 ).props("dense outlined dark options-dense").classes("w-44")
 
                 if bp.creature_type in CREATURE_TYPE_TEMPLATES:
@@ -138,7 +138,7 @@ def build_core_tab(
                         setattr(bp, "monster_role", str(e.value or "standard")),
                         recalculate_blueprint(bp),
                         on_change(),
-                        _core_body.refresh(),
+                        forge_state["refresh_all"](),
                     ),
                 ).props("dense outlined dark options-dense").classes("flex-1 min-w-[190px]").tooltip(
                     "Carried into Creature Catalog & Combat Difficulty Calculators (1-HP, UM5, MCDM Minion, A5e Horde/Elite)"

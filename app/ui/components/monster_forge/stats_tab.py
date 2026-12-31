@@ -50,7 +50,7 @@ def build_stats_tab(
                         options={k: k.upper() for k in ABILITY_KEYS},
                         value=bp.primary_ability,
                         label="Primary",
-                        on_change=lambda e: (setattr(bp, "primary_ability", str(e.value or "str")), on_change()),
+                        on_change=lambda e: (setattr(bp, "primary_ability", str(e.value or "str")), on_change(), _stats_body.refresh()),
                     ).props("dense outlined dark options-dense").classes("w-28")
 
                     def _sync_scores():

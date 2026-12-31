@@ -412,6 +412,8 @@ def _mount_monster_forge(
                 async def _on_tab_change(e) -> None:
                     val = str(e.value or "core")
                     forge_state["active_tab"] = val
+                    if callable(refresh_hooks.get(val)):
+                        refresh_hooks[val]()
                     if val == "attacks" and callable(refresh_hooks["load_weapons"]):
                         await refresh_hooks["load_weapons"]()
                     elif val == "powers" and callable(refresh_hooks["load_powers"]):

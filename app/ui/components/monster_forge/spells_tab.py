@@ -178,7 +178,7 @@ def build_spells_tab(
                             apply_caster_starter_pack(bp, k),
                             notify_success(f"Loaded {CASTER_STARTER_PACKS[k]['label']} spells for CR {bp.cr}"),
                             on_change(),
-                            _spell_config.refresh(),
+                            _refresh_spells(),
                         ),
                         color=None,
                     ).props("outline dense no-caps size=xs").classes("text-purple-300 border-purple-400/40")
@@ -194,7 +194,7 @@ def build_spells_tab(
                     if sc.mode == "slots" and not sc.slot_counts:
                         sc.slot_counts = compute_spell_slots(sc.caster_level, sc.slot_progression)
                     on_change()
-                    _spell_config.refresh()
+                    _refresh_spells()
 
                 ui.toggle(
                     options={"innate": "Innate (Uses/Day · FoF)", "slots": "Spell Slots (Lvl 1–20)"},
@@ -411,4 +411,9 @@ def build_spells_tab(
 
         _spell_catalog_list()
 
-    return _spell_config.refresh, _load_spells
+    def _refresh_spells() -> None:
+        _spell_config.refresh()
+        if sp_state["rows"]:
+            _spell_catalog_list.refresh()
+
+    return _refresh_spells, _load_spells
