@@ -115,6 +115,145 @@ class ExtractedBestiaryAbility:
     source_group: str  # "SRD 5e" | "Kobold Press" | "Level Up: A5e" | "Sci-Fi / Modern 5e"
     creature_type: str
     monster_count: int = 1
+    creature_types: tuple[str, ...] = ()
+    is_general: bool = False
+    source_cr_float: float = -1.0
+
+
+_CANONICAL_TYPE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Aberration", re.compile(r"\baberrations?\b", re.IGNORECASE)),
+    ("Beast", re.compile(r"\bbeasts?\b", re.IGNORECASE)),
+    ("Celestial", re.compile(r"\bcelestials?\b", re.IGNORECASE)),
+    ("Construct", re.compile(r"\bconstructs?\b", re.IGNORECASE)),
+    ("Dragon", re.compile(r"\bdragons?\b", re.IGNORECASE)),
+    ("Elemental", re.compile(r"\belementals?\b", re.IGNORECASE)),
+    ("Fey", re.compile(r"\bfey\b", re.IGNORECASE)),
+    ("Fiend", re.compile(r"\bfiends?\b", re.IGNORECASE)),
+    ("Giant", re.compile(r"\bgiants?\b", re.IGNORECASE)),
+    ("Humanoid", re.compile(r"\bhumanoids?\b", re.IGNORECASE)),
+    ("Monstrosity", re.compile(r"\bmonstrosit(?:y|ies)\b", re.IGNORECASE)),
+    ("Ooze", re.compile(r"\boozes?\b", re.IGNORECASE)),
+    ("Plant", re.compile(r"\bplants?\b", re.IGNORECASE)),
+    ("Undead", re.compile(r"\bundead\b", re.IGNORECASE)),
+)
+_STAT_TYPE_LINE_RE = re.compile(
+    r"\*(?:Tiny|Small|Medium|Large|Huge|Gargantuan)[^*\n]{1,100}\*",
+    re.IGNORECASE,
+)
+
+
+def extract_canonical_creature_type(raw_type: str = "", stat_md: str = "") -> str:
+    """Resolve a monster's canonical 5e Creature Type from metadata or its stat-block type line."""
+    for candidate in (raw_type or "",):
+        if candidate.strip():
+            for canonical, pat in _CANONICAL_TYPE_PATTERNS:
+                if pat.search(candidate):
+                    return canonical
+    if stat_md:
+        head = stat_md[:600]
+        m = _STAT_TYPE_LINE_RE.search(head)
+        line = m.group(0) if m else head[:240]
+        for canonical, pat in _CANONICAL_TYPE_PATTERNS:
+            if pat.search(line):
+                return canonical
+    return ""
+
+
+def parse_bestiary_cr_float(cr: str) -> float:
+    """Convert a CR string like `'1/4'`, `'5'`, `'12 (8,400 XP)'` to a sortable float (`-1.0` if unknown)."""
+    s = (cr or "").strip()
+    if not s:
+        return -1.0
+    m = re.match(r"^(\d+\s*/\s*\d+|\d+(?:\.\d+)?)", s)
+    if not m:
+        return -1.0
+    tok = m.group(1).replace(" ", "")
+    if "/" in tok:
+        num, den = tok.split("/", 1)
+        try:
+            d = float(den)
+            return float(num) / d if d else -1.0
+        except ValueError:
+            return -1.0
+    try:
+        return float(tok)
+    except ValueError:
+        return -1.0
+
+
+BESTIARY_SORT_OPTIONS: dict[str, str] = {
+    "popular": "Most Iconic",
+    "active_first": "Active Type First",
+    "name_asc": "Name (A → Z)",
+    "name_desc": "Name (Z → A)",
+    "cr_asc": "Source CR (Low → High)",
+    "cr_desc": "Source CR (High → Low)",
+}
+
+
+def filter_and_sort_bestiary_abilities(
+    rows: Sequence[ExtractedBestiaryAbility],
+    *,
+    query: str = "",
+    source: str = "__all__",
+    section: str = "__all__",
+    creature_type_filter: str = "__all__",
+    active_creature_type: str = "",
+    sort_by: str = "popular",
+    query_matcher: Any = None,
+) -> list[ExtractedBestiaryAbility]:
+    """Filter and sort deduplicated Bestiary Abilities by source, section, creature type (or General), query, and sort mode."""
+    q = (query or "").strip().lower()
+    active_ct = (active_creature_type or "").strip()
+    out: list[ExtractedBestiaryAbility] = []
+    for r in rows:
+        if source != "__all__" and r.source_group != source:
+            continue
+        if section != "__all__" and r.section != section:
+            continue
+        if creature_type_filter == "__general__":
+            if not r.is_general:
+                continue
+        elif creature_type_filter == "__active_and_general__":
+            if not (r.is_general or (active_ct and active_ct in r.creature_types)):
+                continue
+        elif creature_type_filter != "__all__":
+            if r.is_general or creature_type_filter not in r.creature_types:
+                continue
+        if q:
+            if query_matcher is not None:
+                if not query_matcher(r, q):
+                    continue
+            else:
+                hay = f"{r.name} {r.description} {r.source_monster} {r.creature_type} {' '.join(r.creature_types)} {r.source_book}".lower()
+                if not all(tok in hay for tok in q.split()):
+                    continue
+        out.append(r)
+
+    if sort_by == "name_asc":
+        out.sort(key=lambda x: (x.name.lower(), -x.monster_count))
+    elif sort_by == "name_desc":
+        out.sort(key=lambda x: x.name.lower(), reverse=True)
+    elif sort_by == "cr_asc":
+        out.sort(key=lambda x: (1 if x.source_cr_float < 0 else 0, x.source_cr_float, x.name.lower()))
+    elif sort_by == "cr_desc":
+        out.sort(key=lambda x: (1 if x.source_cr_float < 0 else 0, -x.source_cr_float, x.name.lower()))
+    elif sort_by == "active_first":
+        def _active_rank(x: ExtractedBestiaryAbility) -> tuple[int, int, str]:
+            if active_ct and active_ct in x.creature_types and not x.is_general:
+                tier = 0
+            elif x.is_general:
+                tier = 1
+            elif active_ct and active_ct in x.creature_types:
+                tier = 1
+            else:
+                tier = 2
+            return (tier, -x.monster_count, x.name.lower())
+
+        out.sort(key=_active_rank)
+    else:
+        out.sort(key=lambda x: (-x.monster_count, x.name.lower()))
+    return out
 
 
 def _classify_source_group(source_system: str, source_book: str) -> str:
@@ -476,6 +615,7 @@ async def list_bestiary_abilities(
     # Deduplicate by (normalized_name, section), keeping the clearest/richest description & counting occurrences
     by_key: dict[tuple[str, FeatureSection], ExtractedBestiaryAbility] = {}
     counts: dict[tuple[str, FeatureSection], int] = {}
+    type_sets: dict[tuple[str, FeatureSection], set[str]] = {}
 
     for row in rows:
         info = extract_ability_stat_block(row)
@@ -485,7 +625,8 @@ async def list_bestiary_abilities(
             continue
         cr_str = str(info.get("cr") or "")
         a5e_m = info.get("a5e_monster") or {}
-        ctype = str(a5e_m.get("creature_type") or "")
+        raw_ct = str(a5e_m.get("creature_type") or info.get("creature_type") or "")
+        ctype = extract_canonical_creature_type(raw_ct, stat_md)
         extracted = extract_abilities_from_stat_block(
             stat_md,
             monster_name=row.name,
@@ -497,6 +638,8 @@ async def list_bestiary_abilities(
         for ab in extracted:
             key = (ab.name.lower(), ab.section)
             counts[key] = counts.get(key, 0) + 1
+            if ctype:
+                type_sets.setdefault(key, set()).add(ctype)
             prev = by_key.get(key)
             if prev is None:
                 by_key[key] = ab
@@ -507,6 +650,9 @@ async def list_bestiary_abilities(
     final: list[ExtractedBestiaryAbility] = []
     for key, ab in by_key.items():
         c = counts.get(key, 1)
+        ctypes = tuple(sorted(type_sets.get(key) or ()))
+        is_gen = len(ctypes) > 2 or len(ctypes) == 0
+        display_ct = "General" if is_gen else ", ".join(ctypes)
         final.append(
             ExtractedBestiaryAbility(
                 id=ab.id,
@@ -518,8 +664,11 @@ async def list_bestiary_abilities(
                 source_cr=ab.source_cr,
                 source_book=ab.source_book,
                 source_group=ab.source_group,
-                creature_type=ab.creature_type,
+                creature_type=display_ct,
                 monster_count=c,
+                creature_types=ctypes,
+                is_general=is_gen,
+                source_cr_float=parse_bestiary_cr_float(ab.source_cr),
             )
         )
     # Sort most widely used iconic traits first, then alphabetically

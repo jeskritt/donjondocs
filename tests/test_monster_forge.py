@@ -53,8 +53,12 @@ from app.services.monster_forge_engine import (
     weapon_row_to_attack,
 )
 from app.services.monster_forge_library import (
+    ExtractedBestiaryAbility,
     adapt_bestiary_ability_for_monster,
     extract_abilities_from_stat_block,
+    extract_canonical_creature_type,
+    filter_and_sort_bestiary_abilities,
+    parse_bestiary_cr_float,
     reskin_monster_text,
 )
 
@@ -599,3 +603,66 @@ def test_power_search_matches_body_text_and_assignable_elements():
     assert matches_bestiary_ability_query(ab, "fire cone") is True
     assert matches_bestiary_ability_query(ab, "storm cinders") is True
     assert matches_bestiary_ability_query(ab, "cold damage") is False
+
+
+def test_bestiary_ability_creature_type_tagging_filtering_and_sorting():
+    assert extract_canonical_creature_type("Medium humanoid (goblinoid)") == "Humanoid"
+    assert extract_canonical_creature_type("", "> ## Wolf\n> *Medium beast, unaligned*") == "Beast"
+    assert extract_canonical_creature_type("", "> ## Swarm of Bats\n> *Medium swarm of Tiny beasts, unaligned*") == "Beast"
+    assert extract_canonical_creature_type("", "> ## Adult Red Dragon\n> *Huge dragon, chaotic evil*") == "Dragon"
+    assert parse_bestiary_cr_float("1/4") == 0.25
+    assert parse_bestiary_cr_float("12 (8,400 XP)") == 12.0
+    assert parse_bestiary_cr_float("") == -1.0
+
+    rows = [
+        ExtractedBestiaryAbility(
+            id="1", name="Magic Resistance", section="trait", recharge="",
+            description="Advantage on saves vs spells.", source_monster="Archmage",
+            source_cr="12", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="General", monster_count=200,
+            creature_types=("Celestial", "Construct", "Fiend", "Humanoid"),
+            is_general=True, source_cr_float=12.0,
+        ),
+        ExtractedBestiaryAbility(
+            id="2", name="Undead Fortitude", section="trait", recharge="",
+            description="Drop to 1 HP on Con save.", source_monster="Zombie",
+            source_cr="1/4", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="Undead", monster_count=35,
+            creature_types=("Undead",),
+            is_general=False, source_cr_float=0.25,
+        ),
+        ExtractedBestiaryAbility(
+            id="3", name="Frightful Presence", section="action", recharge="",
+            description="Frighten foes in 120 ft.", source_monster="Adult Red Dragon",
+            source_cr="17", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="Dragon, Fiend", monster_count=40,
+            creature_types=("Dragon", "Fiend"),
+            is_general=False, source_cr_float=17.0,
+        ),
+    ]
+
+    # General filter returns only 3+ type general abilities
+    gen = filter_and_sort_bestiary_abilities(rows, creature_type_filter="__general__")
+    assert [r.name for r in gen] == ["Magic Resistance"]
+
+    # Specific Creature Type excludes general abilities so signature powers stand out
+    undead_only = filter_and_sort_bestiary_abilities(rows, creature_type_filter="Undead")
+    assert [r.name for r in undead_only] == ["Undead Fortitude"]
+
+    # Active + General combines active creature type with general abilities
+    undead_plus_gen = filter_and_sort_bestiary_abilities(
+        rows, creature_type_filter="__active_and_general__", active_creature_type="Undead"
+    )
+    assert [r.name for r in undead_plus_gen] == ["Magic Resistance", "Undead Fortitude"]
+
+    # Active Type First sort puts Undead signature abilities ahead of General and unrelated types
+    active_sorted = filter_and_sort_bestiary_abilities(
+        rows, active_creature_type="Undead", sort_by="active_first"
+    )
+    assert [r.name for r in active_sorted] == ["Undead Fortitude", "Magic Resistance", "Frightful Presence"]
+
+    # CR ascending & descending sorts
+    cr_asc = filter_and_sort_bestiary_abilities(rows, sort_by="cr_asc")
+    assert [r.name for r in cr_asc] == ["Undead Fortitude", "Magic Resistance", "Frightful Presence"]
+    cr_desc = filter_and_sort_bestiary_abilities(rows, sort_by="cr_desc")
+    assert [r.name for r in cr_desc] == ["Frightful Presence", "Magic Resistance", "Undead Fortitude"]

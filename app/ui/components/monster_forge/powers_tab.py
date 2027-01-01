@@ -51,7 +51,9 @@ from app.services.monster_forge_engine import (
     resolve_save_action_text,
 )
 from app.services.monster_forge_library import (
+    BESTIARY_SORT_OPTIONS,
     adapt_bestiary_ability_for_monster,
+    filter_and_sort_bestiary_abilities,
     list_bestiary_abilities,
     list_forge_templates,
     reskin_monster_text,
@@ -104,6 +106,8 @@ def build_powers_tab(
         "bestiary_search": "",
         "bestiary_source": "__all__",
         "bestiary_section": "__all__",
+        "bestiary_type": "__all__",
+        "bestiary_sort": "popular",
         "bestiary_sync_dc": True,
         "templates_loaded": False,
         "templates_loading": False,
@@ -710,6 +714,13 @@ def build_powers_tab(
                         on_change=lambda e: (lib_state.__setitem__("bestiary_section", str(e.value or "__all__")), _bestiary_results.refresh()),
                     ).props("dense outlined dark options-dense").classes("w-36")
 
+                    ui.select(
+                        options=BESTIARY_SORT_OPTIONS,
+                        value=lib_state["bestiary_sort"],
+                        label="Sort",
+                        on_change=lambda e: (lib_state.__setitem__("bestiary_sort", str(e.value or "popular")), _bestiary_results.refresh()),
+                    ).props("dense outlined dark options-dense").classes("w-44")
+
                     ui.checkbox(
                         "Sync DC to CR",
                         value=lib_state["bestiary_sync_dc"],
@@ -730,16 +741,39 @@ def build_powers_tab(
                         ui.label("Click to load Bestiary Abilities.").classes("text-xs text-slate-400 italic")
                         return
 
-                    q = (lib_state["bestiary_search"] or "").strip().lower()
-                    src = lib_state["bestiary_source"]
-                    sec = lib_state["bestiary_section"]
-                    filtered = [
-                        r for r in rows
-                        if (src == "__all__" or r.source_group == src)
-                        and (sec == "__all__" or r.section == sec)
-                        and (not q or matches_bestiary_ability_query(r, q))
-                    ]
-                    ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes("text-[11px] text-slate-400 mb-1")
+                    bp_cur: MonsterBlueprint = forge_state["bp"]
+                    active_ct = bp_cur.creature_type or ""
+                    type_opts: dict[str, str] = {
+                        "__all__": "All Creature Types",
+                        "__active_and_general__": f"{active_ct} + General" if active_ct else "Active Type + General",
+                        "__general__": "General / Common (3+ types)",
+                    }
+                    for ct in CREATURE_TYPE_TEMPLATES:
+                        type_opts[ct] = f"{ct} (Active)" if ct == active_ct else ct
+
+                    filtered = filter_and_sort_bestiary_abilities(
+                        rows,
+                        query=lib_state["bestiary_search"],
+                        source=lib_state["bestiary_source"],
+                        section=lib_state["bestiary_section"],
+                        creature_type_filter=lib_state["bestiary_type"],
+                        active_creature_type=active_ct,
+                        sort_by=lib_state["bestiary_sort"],
+                        query_matcher=matches_bestiary_ability_query,
+                    )
+
+                    with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap mb-1.5"):
+                        ui.select(
+                            options=type_opts,
+                            value=lib_state["bestiary_type"] if lib_state["bestiary_type"] in type_opts else "__all__",
+                            label="Creature Type",
+                            on_change=lambda e: (lib_state.__setitem__("bestiary_type", str(e.value or "__all__")), _bestiary_results.refresh()),
+                        ).props("dense outlined dark options-dense").classes("w-52").tooltip(
+                            "Abilities appearing on 3+ creature types are tagged General / Common; pick a specific type for signature abilities"
+                        )
+                        ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes(
+                            "text-[11px] text-slate-400"
+                        )
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
                         for ab in filtered[:40]:
                             def _pull_ab(ability=ab):
@@ -763,9 +797,21 @@ def build_powers_tab(
                                     with ui.row().classes("items-center gap-1.5 flex-wrap"):
                                         ui.badge(_SECTION_LABELS.get(ab.section, ab.section), color=_SECTION_BADGE_COLORS.get(ab.section, "indigo-3")).props("outline")
                                         ui.label(ab.name + (f" ({ab.recharge})" if ab.recharge else "")).classes("text-xs font-semibold text-white")
+                                        if ab.is_general:
+                                            gen_tip = (
+                                                f"General ability — appears across {len(ab.creature_types)} creature types: {', '.join(ab.creature_types)}"
+                                                if ab.creature_types
+                                                else "General ability"
+                                            )
+                                            ui.badge("General", color="cyan-3").props("outline").classes("text-[10px] cursor-help").tooltip(gen_tip)
+                                        else:
+                                            for ct_tag in ab.creature_types:
+                                                t_col = "green-4" if ct_tag == active_ct else "indigo-3"
+                                                ui.badge(ct_tag, color=t_col).props("outline").classes("text-[10px]")
                                         ui.badge(ab.source_group, color="teal-3").props("outline")
+                                        cr_bit = f" · CR {ab.source_cr}" if ab.source_cr else ""
                                         cnt_txt = f" · {ab.monster_count} monsters" if ab.monster_count > 1 else ""
-                                        ui.label(f"{ab.source_monster} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
+                                        ui.label(f"{ab.source_monster}{cr_bit} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
                                     bp_preview: MonsterBlueprint = forge_state["bp"]
                                     prev_desc = reskin_monster_text(ab.description, ab.source_monster, bp_preview.name)
                                     ui.label(prev_desc[:260] + ("…" if len(prev_desc) > 260 else "")).classes("text-[11px] text-slate-300 leading-snug")
