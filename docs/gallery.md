@@ -6,7 +6,7 @@ A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** 
 
 ## Contents
 
-- [Getting Started — System Picker](#getting-started--system-picker)
+- [Getting Started — Dashboard & System Picker](#getting-started--dashboard--system-picker)
 - [Daggerheart (Core + Hope & Fear)](#daggerheart-core--hope--fear)
 - [Draw Steel](#draw-steel)
 - [D&D 5e (2024 & 2014), Level Up: A5e & 5e-Family Systems](#dd-5e-2024--2014-level-up-a5e--5e-family-systems)
@@ -15,7 +15,11 @@ A visual tour of DonjonDocs organized by **Game System** and **Campaign Tools** 
 
 ---
 
-## Getting Started — System Picker
+## Getting Started — Dashboard & System Picker
+
+Your landing **Dashboard (`/`)** gives you an instant workspace overview with live counts across your Characters, Creatures, Encounters, and Domains, a **Jump Back In** strip for recent characters (color-coded by ruleset), and quick-launch cards for every tool.
+
+![DonjonDocs Dashboard Workspace Hub](images/dashboard.png)
 
 Ten game system cards covering **eleven rulesets** on `/sheet/new` — clicking **Dungeons & Dragons 5e** opens a unified ruleset picker for **2024 Rules (SRD 5.2)** and **2014 Rules (SRD 5.1)** alongside Level Up: Advanced 5e, Shadowdark RPG, Ultramodern5, Voidrunner, GeneFunk 2090, Carbon 2185, Shadowrun: Anarchy 2.0, **Draw Steel**, and **Daggerheart (Core + Hope & Fear)**.
 
