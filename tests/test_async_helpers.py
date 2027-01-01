@@ -7,12 +7,14 @@ when the client never connects, has gone away, or the callback itself hits the
 NiceGUI 3.12 ``parent slot ... has been deleted`` RuntimeError.
 """
 
+import asyncio
+import inspect
 import types
 
 import pytest
 
 import app.ui.async_helpers as async_helpers
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 
 
 class _FakeClient:
@@ -107,3 +109,51 @@ async def test_delay_branch_still_runs(harness):
     defer_load(lambda: ran.append("delayed"), delay=0.01)
     await captured[0]
     assert ran == ["delayed"]
+
+
+async def test_single_flight_drops_overlapping_calls_and_releases_lock():
+    started = asyncio.Event()
+    release = asyncio.Event()
+    calls: list[str] = []
+
+    @single_flight
+    async def _create(name: str) -> str:
+        calls.append(name)
+        started.set()
+        await release.wait()
+        return f"created:{name}"
+
+    # Signature preserved for NiceGUI event introspection
+    assert list(inspect.signature(_create).parameters.keys()) == ["name"]
+
+    t1 = asyncio.create_task(_create("goblin"))
+    await started.wait()
+    # Overlapping double-click while first call is awaited must be ignored
+    r2 = await _create("goblin-dup")
+    assert r2 is None
+    assert calls == ["goblin"]
+
+    release.set()
+    assert await t1 == "created:goblin"
+
+    # Subsequent call after completion runs normally
+    r3 = await _create("orc")
+    assert r3 == "created:orc"
+    assert calls == ["goblin", "orc"]
+
+
+async def test_single_flight_releases_lock_on_exception():
+    attempts = 0
+
+    @single_flight
+    async def _flaky() -> str:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise ValueError("db hiccup")
+        return "ok"
+
+    with pytest.raises(ValueError, match="db hiccup"):
+        await _flaky()
+    assert await _flaky() == "ok"
+    assert attempts == 2

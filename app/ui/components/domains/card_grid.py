@@ -39,6 +39,7 @@ from app.services.domain_service import (
     update_domain_group,
 )
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.components.domains.card_dialog import open_card_dialog
 from app.ui.components.sheet.helpers import render_plain_markdown
 from app.ui.components.sheet.reorder_ui import (
@@ -125,6 +126,7 @@ def open_group_dialog(
                         "outline dense no-caps size=sm"
                     ).classes("text-slate-300 border-slate-700 text-xs px-2")
 
+        @single_flight
         async def _submit() -> None:
             name = (name_in.value or "").strip()
             if not name:
@@ -779,6 +781,7 @@ def _render_single_card(
                         "flat round dense size=sm"
                     ).classes("text-slate-400"):
                         with ui.menu().classes("bg-slate-900 border border-slate-700 text-white"):
+                            @single_flight
                             async def _dup(c: DomainCardOut = card) -> None:
                                 try:
                                     async with service_session() as session:

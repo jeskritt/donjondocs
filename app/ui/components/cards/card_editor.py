@@ -16,6 +16,7 @@ from nicegui import context as nicegui_context, ui
 from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.schemas.daggerheart import DAGGERHEART_DOMAINS, DAGGERHEART_TRAITS
+from app.ui.async_helpers import single_flight
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error
 
 
@@ -282,6 +283,7 @@ def open_card_editor_dialog(
                 ).props("dense outlined dark").classes("w-48")
                 ref_in.bind_visibility_from(save_lib_chk, "value")
 
+        @single_flight
         async def _handle_save() -> None:
             title = (title_in.value or "").strip()
             if not title:

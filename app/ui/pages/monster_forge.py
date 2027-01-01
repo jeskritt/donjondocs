@@ -76,6 +76,7 @@ def _mount_monster_forge(
         "active_tab": "core",
         "last_rendered_md": "",
         "bestiary_reskin_rows": None,
+        "saving": False,
         "refresh_all": lambda: None,
     }
 
@@ -253,64 +254,80 @@ def _mount_monster_forge(
                         ui.timer(0.05, _ensure_bestiary_cache, once=True)
         dlg.open()
 
+    save_btn_refs: list[ui.button] = []
+
     async def _save_creature(*, as_copy: bool = False) -> None:
+        if forge_state["saving"]:
+            return
         bp: MonsterBlueprint = forge_state["bp"]
         name = (bp.name or "").strip()
         if not name:
             notify_error("Monster Name is required.")
             return
-        recalculate_blueprint(bp)
-        md = render_blueprint_to_markdown(bp)
-        bp_json = bp.model_dump(mode="json")
 
-        updating_existing = bool(forge_state["creature_id"]) and bool(forge_state["can_overwrite"]) and not as_copy
-        async with service_session() as session:
-            try:
-                if updating_existing:
-                    patch = CreatureUpdate(
-                        name=name,
-                        body_md=md,
-                        creature_type=bp.creature_type,
-                        size=bp.size,
-                        challenge_rating=bp.cr,
-                        monster_role=bp.monster_role,
-                        habitat=(bp.habitat or "Any").strip() or "Any",
-                        is_public=bool(bp.is_public),
-                        columns=int(bp.columns or 1),
-                        forge_data=bp_json,
-                    )
-                    rec = await update_creature(session, str(forge_state["creature_id"]), patch, user)
-                    notify_success(f"Updated {rec.name!r} in Creature Catalog")
-                else:
-                    save_name = f"{name} (Copy)" if (as_copy and forge_state["creature_id"]) else name
-                    if as_copy and forge_state["creature_id"]:
-                        bp.name = save_name
-                        md = render_blueprint_to_markdown(bp)
-                        bp_json = bp.model_dump(mode="json")
-                    payload = CreatureCreate(
-                        name=save_name,
-                        body_md=md,
-                        creature_type=bp.creature_type,
-                        size=bp.size,
-                        challenge_rating=bp.cr,
-                        monster_role=bp.monster_role,
-                        habitat=(bp.habitat or "Any").strip() or "Any",
-                        is_public=bool(bp.is_public),
-                        columns=int(bp.columns or 1),
-                        forge_data=bp_json,
-                    )
-                    rec = await create_creature(session, user, payload)
-                    forge_state["creature_id"] = rec.id
-                    forge_state["can_overwrite"] = True
-                    forge_state["imported_notice"] = ""
-                    notify_success(f"Saved {rec.name!r} to Creature Catalog")
-            except CreatureServiceError as exc:
-                notify_error(exc.message)
-                return
-            except Exception as exc:
-                logger.exception("monster forge save failed")
-                notify_error(f"Save failed: {exc}")
-                return
+        forge_state["saving"] = True
+        for btn in save_btn_refs:
+            if not btn.is_deleted:
+                btn.disable()
+        try:
+            recalculate_blueprint(bp)
+            md = render_blueprint_to_markdown(bp)
+            bp_json = bp.model_dump(mode="json")
+
+            updating_existing = bool(forge_state["creature_id"]) and bool(forge_state["can_overwrite"]) and not as_copy
+            async with service_session() as session:
+                try:
+                    if updating_existing:
+                        patch = CreatureUpdate(
+                            name=name,
+                            body_md=md,
+                            creature_type=bp.creature_type,
+                            size=bp.size,
+                            challenge_rating=bp.cr,
+                            monster_role=bp.monster_role,
+                            habitat=(bp.habitat or "Any").strip() or "Any",
+                            is_public=bool(bp.is_public),
+                            columns=int(bp.columns or 1),
+                            forge_data=bp_json,
+                        )
+                        rec = await update_creature(session, str(forge_state["creature_id"]), patch, user)
+                        notify_success(f"Updated {rec.name!r} in Creature Catalog")
+                    else:
+                        save_name = f"{name} (Copy)" if (as_copy and forge_state["creature_id"]) else name
+                        if as_copy and forge_state["creature_id"]:
+                            bp.name = save_name
+                            md = render_blueprint_to_markdown(bp)
+                            bp_json = bp.model_dump(mode="json")
+                        payload = CreatureCreate(
+                            name=save_name,
+                            body_md=md,
+                            creature_type=bp.creature_type,
+                            size=bp.size,
+                            challenge_rating=bp.cr,
+                            monster_role=bp.monster_role,
+                            habitat=(bp.habitat or "Any").strip() or "Any",
+                            is_public=bool(bp.is_public),
+                            columns=int(bp.columns or 1),
+                            forge_data=bp_json,
+                        )
+                        rec = await create_creature(session, user, payload)
+                        forge_state["creature_id"] = rec.id
+                        forge_state["can_overwrite"] = True
+                        forge_state["imported_notice"] = ""
+                        ui.run_javascript(f"window.history.replaceState(null, '', '/creatures/forge/{rec.id}')")
+                        notify_success(f"Saved {rec.name!r} to Creature Catalog")
+                except CreatureServiceError as exc:
+                    notify_error(exc.message)
+                    return
+                except Exception as exc:
+                    logger.exception("monster forge save failed")
+                    notify_error(f"Save failed: {exc}")
+                    return
+        finally:
+            forge_state["saving"] = False
+            for btn in save_btn_refs:
+                if not btn.is_deleted:
+                    btn.enable()
         _refresh_all()
 
     # -----------------------------------------------------------------------
@@ -378,24 +395,27 @@ def _mount_monster_forge(
                         ).props("outline dense no-caps size=sm").classes("text-emerald-300 border-emerald-400/50 px-2.5").tooltip(
                             "Pull any seeded 5e System Bestiary monster (SRD, Kobold Press, A5e, UM5) to reskin or rescale"
                         )
+                        save_btn_refs.clear()
                         if forge_state["creature_id"]:
-                            ui.button(
+                            copy_btn = ui.button(
                                 "Save as Copy",
                                 icon="content_copy",
                                 on_click=lambda: _save_creature(as_copy=True),
                                 color=None,
                             ).props("outline dense no-caps size=sm").classes("text-cyan-300 border-cyan-400/50 px-2.5")
+                            save_btn_refs.append(copy_btn)
                             ui.button(
                                 "View in Catalog",
                                 icon="open_in_new",
                                 on_click=lambda: ui.navigate.to(f"/creatures/{forge_state['creature_id']}"),
                                 color=None,
                             ).props("flat dense no-caps size=sm").classes("text-slate-300")
-                        ui.button(
+                        primary_save_btn = ui.button(
                             "Update Catalog" if (forge_state["creature_id"] and forge_state["can_overwrite"]) else "Save to Catalog",
                             icon="save",
                             on_click=lambda: _save_creature(as_copy=False),
                         ).props("unelevated dense no-caps color=primary").classes("px-3 font-semibold")
+                        save_btn_refs.append(primary_save_btn)
 
                 if forge_state["imported_notice"]:
                     with ui.row().classes("w-full items-center gap-2 mt-2 px-2.5 py-1.5 rounded bg-amber-950/40 border border-amber-400/40"):

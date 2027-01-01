@@ -26,7 +26,7 @@ from app.services.ally_service import (
 )
 from app.services.session import service_session
 from app.services.stat_block_library import list_ally_presets
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
@@ -294,6 +294,7 @@ def _render_allies(state, char_id, user):
 
             type_in.on_value_change(_maybe_seed_template)
 
+            @single_flight
             async def _save_click():
                 name = (name_in.value or "").strip()
                 type_value = (type_in.value or "").strip()

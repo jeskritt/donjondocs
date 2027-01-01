@@ -39,6 +39,7 @@ from app.services.monster_forge_data import (
     CASTER_STARTER_PACKS,
     CR_ORDER,
     CREATURE_TYPE_TEMPLATES,
+    ELEMENTAL_DAMAGE_TYPES,
     FORGE_OF_FOES_CR_ROWS,
     FORGE_OF_FOES_CR_TABLE,
     FORGE_POWER_BY_ID,
@@ -1212,6 +1213,8 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
     from Legendary and Lair actions so enabling boss kits does not falsely flag overload.
     """
     core_powers = [f for f in bp.features if f.section in ("trait", "action", "bonus_action", "reaction")]
+    legendary_count = sum(1 for f in bp.features if f.section == "legendary_action")
+    lair_count = sum(1 for f in bp.features if f.section == "lair_action")
     action_options = len(bp.attacks) + sum(
         1 for f in core_powers if f.section in ("action", "bonus_action", "reaction")
     )
@@ -1229,7 +1232,7 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
         min_rec, max_rec, max_actions = 2, 3, 5
         rec_range = "2–3"
         base_tip = (
-            "Bosses and focal foes shine with 2–3 signature powers (plus Legendary/Lair actions) "
+            "Bosses and focal foes shine with 2–3 signature core powers (plus Legendary/Lair actions, counted separately) "
             "so their theme stands out across a 3–5 round fight."
         )
     else:
@@ -1237,26 +1240,36 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
         min_rec, max_rec, max_actions = 1, 2, 4
         rec_range = "1–2"
         base_tip = (
-            "Most foes last 2–5 rounds. Forge of Foes recommends 1 signature power (up to 2, and ≤ 3–4 total "
+            "Most foes last 2–5 rounds. Forge of Foes recommends 1 signature core power (up to 2, and ≤ 3–4 total "
             "combat action options) so tactics stay sharp and memorable."
         )
 
     if count == 0 and min_rec > 0:
         status = "light"
         color = "cyan-3"
-        badge = f"Rec: {rec_range} powers"
+        badge = f"Rec: {rec_range} core powers"
     elif count <= max_rec:
         status = "good"
         color = "green-4"
-        badge = f"{count} · Rec {rec_range}"
+        badge = f"Rec: {rec_range} core powers"
     elif count == max_rec + 1:
         status = "busy"
         color = "amber-4"
-        badge = f"Busy ({count} · rec {rec_range})"
+        badge = f"Busy: {count} core (rec {rec_range})"
     else:
         status = "heavy"
         color = "red-4"
-        badge = f"Heavy ({count} · rec {rec_range})"
+        badge = f"Heavy: {count} core (rec {rec_range})"
+
+    if legendary_count or lair_count:
+        parts = [f"{count} core"]
+        if legendary_count:
+            parts.append(f"{legendary_count} leg")
+        if lair_count:
+            parts.append(f"{lair_count} lair")
+        header_summary = " · ".join(parts)
+    else:
+        header_summary = str(count)
 
     action_note = (
         f" Combat action options: {action_options} (rec ≤ {max_actions})."
@@ -1266,6 +1279,9 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
     return {
         "tier": tier,
         "count": count,
+        "legendary_count": legendary_count,
+        "lair_count": lair_count,
+        "header_summary": header_summary,
         "total_features": len(bp.features),
         "action_options": action_options,
         "min_rec": min_rec,
@@ -1275,8 +1291,49 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
         "status": status,
         "color": color,
         "badge": badge,
-        "tooltip": f"{tier} ({rec_range} powers): {base_tip}{action_note}",
+        "tooltip": f"{tier} ({rec_range} core powers): {base_tip}{action_note}",
     }
+
+
+_ELEMENTAL_DAMAGE_SET: frozenset[str] = frozenset(e.lower() for e in ELEMENTAL_DAMAGE_TYPES)
+
+
+def detect_searched_element(query: str) -> str | None:
+    """Return the first elemental damage type mentioned in a power search query (e.g. 'fire damage' -> 'fire')."""
+    for tok in re.findall(r"[a-z]+", (query or "").lower()):
+        if tok in _ELEMENTAL_DAMAGE_SET:
+            return tok
+    return None
+
+
+def matches_fof_power_query(power: Any, query: str, current_element: str = "fire") -> bool:
+    """Tokenized full-text match against a Forge of Foes power, resolving `{element}` dynamically.
+
+    If the user searches for any elemental damage type (e.g. 'fire', 'fire damage', 'cold breath'),
+    parameterized `{element}` powers match because they can be assigned that element.
+    """
+    tokens = [t for t in (query or "").strip().lower().split() if t]
+    if not tokens:
+        return True
+    searched_el = detect_searched_element(query)
+    eff_el = searched_el or (current_element or "fire").lower()
+    tmpl = (power.text_template or "").lower()
+    if "{element}" in tmpl:
+        tmpl = tmpl.replace("{element}", eff_el)
+    hay = f"{power.name} {power.theme} {power.category} {tmpl}".lower()
+    return all(tok in hay for tok in tokens)
+
+
+def matches_bestiary_ability_query(ability: Any, query: str) -> bool:
+    """Tokenized full-text match against a Bestiary Ability (name, description, source monster, type, book)."""
+    tokens = [t for t in (query or "").strip().lower().split() if t]
+    if not tokens:
+        return True
+    hay = (
+        f"{ability.name} {ability.description} {ability.source_monster} "
+        f"{ability.creature_type} {ability.source_book}"
+    ).lower()
+    return all(tok in hay for tok in tokens)
 
 
 def has_custom_dials(bp: MonsterBlueprint) -> bool:

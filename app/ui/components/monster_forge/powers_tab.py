@@ -41,14 +41,19 @@ from app.services.monster_forge_engine import (
     apply_system_template,
     clear_lair_actions,
     clear_legendary_actions,
+    detect_searched_element,
     evaluate_power_budget,
+    matches_bestiary_ability_query,
+    matches_fof_power_query,
     recalculate_blueprint,
     remove_system_template,
     resolve_power_text,
     resolve_save_action_text,
 )
 from app.services.monster_forge_library import (
+    BESTIARY_SORT_OPTIONS,
     adapt_bestiary_ability_for_monster,
+    filter_and_sort_bestiary_abilities,
     list_bestiary_abilities,
     list_forge_templates,
     reskin_monster_text,
@@ -79,6 +84,7 @@ _RECHARGE_PRESETS = ["", "Recharge 5–6", "Recharge 4–6", "Recharge 6", "1/Da
 
 _FOF_ROLE_THEMES: tuple[str, ...] = tuple(sorted({p.theme for p in FORGE_POWER_CATALOG if p.category == "Role"}))
 _FOF_TYPE_THEMES: tuple[str, ...] = tuple(sorted({p.theme for p in FORGE_POWER_CATALOG if p.category == "Type"}))
+_PAGE_SIZE = 40
 
 
 def build_powers_tab(
@@ -101,11 +107,15 @@ def build_powers_tab(
         "bestiary_search": "",
         "bestiary_source": "__all__",
         "bestiary_section": "__all__",
+        "bestiary_type": "__all__",
+        "bestiary_sort": "popular",
+        "bestiary_page": 1,
         "bestiary_sync_dc": True,
         "templates_loaded": False,
         "templates_loading": False,
         "templates_rows": [],
         "templates_search": "",
+        "templates_page": 1,
     }
 
     async def _ensure_bestiary_loaded() -> None:
@@ -289,7 +299,7 @@ def build_powers_tab(
         with ui.card().classes("w-full p-3 bg-[#181826] border border-slate-800"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                 with ui.row().classes("items-center gap-2 flex-wrap"):
-                    ui.label(f"Active Traits & Powers ({len(bp.features)})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
+                    ui.label(f"Active Traits & Powers ({p_budget['header_summary']})").classes("text-xs font-bold uppercase tracking-wider text-indigo-300")
                     ui.badge(p_budget["badge"], color=p_budget["color"]).props("outline").classes("text-[10px] cursor-help").tooltip(
                         p_budget["tooltip"]
                     )
@@ -535,9 +545,12 @@ def build_powers_tab(
                         else lib_state["fof_type_theme"]
                     )
 
+                    searched_el = detect_searched_element(q)
+                    widened_search = bool(q) and flt == "recommended"
+
                     items = []
                     for p in FORGE_POWER_CATALOG:
-                        if flt == "recommended" and rec_ids and p.id not in rec_ids:
+                        if flt == "recommended" and not widened_search and rec_ids and p.id not in rec_ids:
                             continue
                         elif flt not in ("recommended", "all") and p.category != flt:
                             continue
@@ -545,10 +558,14 @@ def build_powers_tab(
                             continue
                         if flt == "Type" and sel_type_theme != "__all__" and p.theme != sel_type_theme:
                             continue
-                        if q and q not in p.name.lower() and q not in p.theme.lower() and q not in p.text_template.lower():
+                        p_cur_el = str(
+                            lib_state["fof_power_elements"].get(p.id)
+                            or ("poison" if p.id == "poisonous_demise" else lib_state["fof_element"])
+                        )
+                        if q and not matches_fof_power_query(p, q, p_cur_el):
                             continue
                         items.append(p)
-                    if not items and flt == "recommended":
+                    if not items and flt == "recommended" and not q:
                         items = list(FORGE_POWER_CATALOG)[:20]
 
                     # Contextual Role/Type sub-filter + summary + 1-click + Add Suggested
@@ -581,7 +598,9 @@ def build_powers_tab(
                                     ),
                                 ).props("dense outlined dark options-dense").classes("w-48")
 
-                            if flt == "recommended":
+                            if widened_search:
+                                summary_lbl = f"Search across all Forge of Foes powers ({len(items)})"
+                            elif flt == "recommended":
                                 summary_lbl = f"Recommended for {role_spec.label} · {bp.creature_type} ({len(items)})"
                             elif flt == "Role":
                                 lbl_r = "All Roles" if sel_role_theme == "__all__" else f"{sel_role_theme} Role"
@@ -618,7 +637,7 @@ def build_powers_tab(
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
                         for p in items:
                             uses_el = "{element}" in p.text_template
-                            default_el = "poison" if p.id == "poisonous_demise" else lib_state["fof_element"]
+                            default_el = searched_el or ("poison" if p.id == "poisonous_demise" else lib_state["fof_element"])
                             p_el = str(lib_state["fof_power_elements"].get(p.id) or default_el)
                             preview = resolve_power_text(p.text_template, bp, element=p_el)
                             already_added = p.id in existing_pids
@@ -672,10 +691,15 @@ def build_powers_tab(
 
             # --- Subtab B: Bestiary Abilities Extractor (SRD · Kobold Press · A5e) ---
             with ui.tab_panel("bestiary").classes("p-0"):
+                def _set_bestiary_filter(key: str, val: Any) -> None:
+                    lib_state[key] = val
+                    lib_state["bestiary_page"] = 1
+                    _bestiary_results.refresh()
+
                 with ui.row().classes("w-full items-center gap-2 flex-wrap mb-2"):
                     ui.input(
                         placeholder="Search Pack Tactics, Magic Resistance, Breath, Aura, Gaze…",
-                        on_change=lambda e: (lib_state.__setitem__("bestiary_search", str(e.value or "")), _bestiary_results.refresh()),
+                        on_change=lambda e: _set_bestiary_filter("bestiary_search", str(e.value or "")),
                     ).props("dense outlined dark clearable debounce=250").classes("flex-1 min-w-[200px]")
 
                     ui.select(
@@ -688,15 +712,22 @@ def build_powers_tab(
                         },
                         value=lib_state["bestiary_source"],
                         label="Source",
-                        on_change=lambda e: (lib_state.__setitem__("bestiary_source", str(e.value or "__all__")), _bestiary_results.refresh()),
+                        on_change=lambda e: _set_bestiary_filter("bestiary_source", str(e.value or "__all__")),
                     ).props("dense outlined dark options-dense").classes("w-44")
 
                     ui.select(
                         options={"__all__": "All Sections", **_SECTION_LABELS},
                         value=lib_state["bestiary_section"],
                         label="Section",
-                        on_change=lambda e: (lib_state.__setitem__("bestiary_section", str(e.value or "__all__")), _bestiary_results.refresh()),
+                        on_change=lambda e: _set_bestiary_filter("bestiary_section", str(e.value or "__all__")),
                     ).props("dense outlined dark options-dense").classes("w-36")
+
+                    ui.select(
+                        options=BESTIARY_SORT_OPTIONS,
+                        value=lib_state["bestiary_sort"],
+                        label="Sort",
+                        on_change=lambda e: _set_bestiary_filter("bestiary_sort", str(e.value or "popular")),
+                    ).props("dense outlined dark options-dense").classes("w-44")
 
                     ui.checkbox(
                         "Sync DC to CR",
@@ -718,18 +749,74 @@ def build_powers_tab(
                         ui.label("Click to load Bestiary Abilities.").classes("text-xs text-slate-400 italic")
                         return
 
-                    q = (lib_state["bestiary_search"] or "").strip().lower()
-                    src = lib_state["bestiary_source"]
-                    sec = lib_state["bestiary_section"]
-                    filtered = [
-                        r for r in rows
-                        if (src == "__all__" or r.source_group == src)
-                        and (sec == "__all__" or r.section == sec)
-                        and (not q or q in r.name.lower() or q in r.description.lower() or q in r.source_monster.lower() or q in r.creature_type.lower())
-                    ]
-                    ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes("text-[11px] text-slate-400 mb-1")
+                    bp_cur: MonsterBlueprint = forge_state["bp"]
+                    active_ct = bp_cur.creature_type or ""
+                    type_opts: dict[str, str] = {
+                        "__all__": "All Creature Types",
+                        "__active_and_general__": f"{active_ct} + General" if active_ct else "Active Type + General",
+                        "__general__": "General",
+                    }
+                    for ct in CREATURE_TYPE_TEMPLATES:
+                        type_opts[ct] = f"{ct} (Active)" if ct == active_ct else ct
+
+                    filtered = filter_and_sort_bestiary_abilities(
+                        rows,
+                        query=lib_state["bestiary_search"],
+                        source=lib_state["bestiary_source"],
+                        section=lib_state["bestiary_section"],
+                        creature_type_filter=lib_state["bestiary_type"],
+                        active_creature_type=active_ct,
+                        sort_by=lib_state["bestiary_sort"],
+                        query_matcher=matches_bestiary_ability_query,
+                    )
+
+                    total = len(filtered)
+                    total_pages = max(1, (total + _PAGE_SIZE - 1) // _PAGE_SIZE)
+                    cur_page = max(1, min(int(lib_state["bestiary_page"] or 1), total_pages))
+                    lib_state["bestiary_page"] = cur_page
+                    start = (cur_page - 1) * _PAGE_SIZE
+                    end = min(total, start + _PAGE_SIZE)
+                    page_items = filtered[start:end]
+
+                    def _go_bpage(p_num: int) -> None:
+                        lib_state["bestiary_page"] = max(1, min(p_num, total_pages))
+                        _bestiary_results.refresh()
+
+                    def _render_bestiary_pager() -> None:
+                        if total_pages <= 1:
+                            return
+                        with ui.row().classes("items-center gap-1"):
+                            prev_b = ui.button(
+                                icon="chevron_left",
+                                on_click=lambda: _go_bpage(cur_page - 1),
+                                color=None,
+                            ).props("flat round dense size=xs aria-label='Previous abilities page'").classes("text-slate-300")
+                            if cur_page <= 1:
+                                prev_b.disable()
+                            ui.label(f"Page {cur_page} / {total_pages}").classes("text-[11px] text-slate-300 font-mono px-1")
+                            next_b = ui.button(
+                                icon="chevron_right",
+                                on_click=lambda: _go_bpage(cur_page + 1),
+                                color=None,
+                            ).props("flat round dense size=xs aria-label='Next abilities page'").classes("text-slate-300")
+                            if cur_page >= total_pages:
+                                next_b.disable()
+
+                    range_txt = f"Showing {start + 1}–{end} of {total:,} deduplicated abilities" if total else "0 matching abilities"
+                    with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap mb-1.5"):
+                        ui.select(
+                            options=type_opts,
+                            value=lib_state["bestiary_type"] if lib_state["bestiary_type"] in type_opts else "__all__",
+                            label="Creature Type",
+                            on_change=lambda e: _set_bestiary_filter("bestiary_type", str(e.value or "__all__")),
+                        ).props("dense outlined dark options-dense").classes("w-52").tooltip(
+                            "Abilities appearing on 3+ creature types are tagged General; pick a specific type for signature abilities"
+                        )
+                        with ui.row().classes("items-center gap-2"):
+                            ui.label(range_txt).classes("text-[11px] text-slate-400")
+                            _render_bestiary_pager()
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
-                        for ab in filtered[:40]:
+                        for ab in page_items:
                             def _pull_ab(ability=ab):
                                 bp: MonsterBlueprint = forge_state["bp"]
                                 feat = adapt_bestiary_ability_for_monster(
@@ -751,13 +838,30 @@ def build_powers_tab(
                                     with ui.row().classes("items-center gap-1.5 flex-wrap"):
                                         ui.badge(_SECTION_LABELS.get(ab.section, ab.section), color=_SECTION_BADGE_COLORS.get(ab.section, "indigo-3")).props("outline")
                                         ui.label(ab.name + (f" ({ab.recharge})" if ab.recharge else "")).classes("text-xs font-semibold text-white")
+                                        if ab.is_general:
+                                            gen_tip = (
+                                                f"General ability — appears across {len(ab.creature_types)} creature types: {', '.join(ab.creature_types)}"
+                                                if ab.creature_types
+                                                else "General ability"
+                                            )
+                                            ui.badge("General", color="cyan-3").props("outline").classes("text-[10px] cursor-help").tooltip(gen_tip)
+                                        else:
+                                            for ct_tag in ab.creature_types:
+                                                t_col = "green-4" if ct_tag == active_ct else "indigo-3"
+                                                ui.badge(ct_tag, color=t_col).props("outline").classes("text-[10px]")
                                         ui.badge(ab.source_group, color="teal-3").props("outline")
+                                        cr_bit = f" · CR {ab.source_cr}" if ab.source_cr else ""
                                         cnt_txt = f" · {ab.monster_count} monsters" if ab.monster_count > 1 else ""
-                                        ui.label(f"{ab.source_monster} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
+                                        ui.label(f"{ab.source_monster}{cr_bit} ({ab.source_book}){cnt_txt}").classes("text-[10px] text-slate-400")
                                     bp_preview: MonsterBlueprint = forge_state["bp"]
                                     prev_desc = reskin_monster_text(ab.description, ab.source_monster, bp_preview.name)
                                     ui.label(prev_desc[:260] + ("…" if len(prev_desc) > 260 else "")).classes("text-[11px] text-slate-300 leading-snug")
                                 ui.button("+ Pull", on_click=_pull_ab, color=None).props("unelevated dense no-caps size=xs").classes("bg-emerald-700 text-white px-2.5 shrink-0")
+
+                    if total_pages > 1:
+                        with ui.row().classes("w-full items-center justify-between mt-1.5 pt-1 border-t border-slate-800/80"):
+                            ui.label(range_txt).classes("text-[11px] text-slate-500")
+                            _render_bestiary_pager()
 
                 _bestiary_results()
 
@@ -765,7 +869,11 @@ def build_powers_tab(
             with ui.tab_panel("templates").classes("p-0"):
                 ui.input(
                     placeholder="Search Vampire, Lich, Half-Dragon, Skeleton, Clockwork, Cybernetic…",
-                    on_change=lambda e: (lib_state.__setitem__("templates_search", str(e.value or "")), _templates_results.refresh()),
+                    on_change=lambda e: (
+                        lib_state.__setitem__("templates_search", str(e.value or "")),
+                        lib_state.__setitem__("templates_page", 1),
+                        _templates_results.refresh(),
+                    ),
                 ).props("dense outlined dark clearable debounce=200").classes("w-full mb-2")
 
                 @ui.refreshable
@@ -781,9 +889,35 @@ def build_powers_tab(
                     ]
                     bp: MonsterBlueprint = forge_state["bp"]
                     applied_ids = {t.template_id for t in bp.applied_templates}
-                    ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered)} system templates").classes("text-[11px] text-slate-400 mb-1")
+                    t_total = len(filtered)
+                    t_pages = max(1, (t_total + _PAGE_SIZE - 1) // _PAGE_SIZE)
+                    t_cur = max(1, min(int(lib_state["templates_page"] or 1), t_pages))
+                    lib_state["templates_page"] = t_cur
+                    t_start = (t_cur - 1) * _PAGE_SIZE
+                    t_end = min(t_total, t_start + _PAGE_SIZE)
+
+                    def _go_tpage(p_num: int) -> None:
+                        lib_state["templates_page"] = max(1, min(p_num, t_pages))
+                        _templates_results.refresh()
+
+                    t_range_txt = f"Showing {t_start + 1}–{t_end} of {t_total} system templates" if t_total else "0 matching templates"
+                    with ui.row().classes("w-full items-center justify-between mb-1"):
+                        ui.label(t_range_txt).classes("text-[11px] text-slate-400")
+                        if t_pages > 1:
+                            with ui.row().classes("items-center gap-1"):
+                                tp_prev = ui.button(icon="chevron_left", on_click=lambda: _go_tpage(t_cur - 1), color=None).props(
+                                    "flat round dense size=xs aria-label='Previous templates page'"
+                                ).classes("text-slate-300")
+                                if t_cur <= 1:
+                                    tp_prev.disable()
+                                ui.label(f"Page {t_cur} / {t_pages}").classes("text-[11px] text-slate-300 font-mono px-1")
+                                tp_next = ui.button(icon="chevron_right", on_click=lambda: _go_tpage(t_cur + 1), color=None).props(
+                                    "flat round dense size=xs aria-label='Next templates page'"
+                                ).classes("text-slate-300")
+                                if t_cur >= t_pages:
+                                    tp_next.disable()
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
-                        for tpl in filtered[:40]:
+                        for tpl in filtered[t_start:t_end]:
                             tid = str(tpl.get("id") or "")
                             is_applied = tid in applied_ids
 

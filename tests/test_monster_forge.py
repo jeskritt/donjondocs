@@ -30,6 +30,7 @@ from app.services.monster_forge_engine import (
     clear_legendary_actions,
     compute_hit_dice_formula,
     compute_spell_slots,
+    detect_searched_element,
     equip_catalog_armor,
     evaluate_monster_budget,
     evaluate_power_budget,
@@ -37,6 +38,8 @@ from app.services.monster_forge_engine import (
     get_cr_benchmark,
     has_custom_dials,
     is_five_e_forgeable_markdown,
+    matches_bestiary_ability_query,
+    matches_fof_power_query,
     recalculate_blueprint,
     remove_system_template,
     render_blueprint_to_markdown,
@@ -50,8 +53,12 @@ from app.services.monster_forge_engine import (
     weapon_row_to_attack,
 )
 from app.services.monster_forge_library import (
+    ExtractedBestiaryAbility,
     adapt_bestiary_ability_for_monster,
     extract_abilities_from_stat_block,
+    extract_canonical_creature_type,
+    filter_and_sort_bestiary_abilities,
+    parse_bestiary_cr_float,
     reskin_monster_text,
 )
 
@@ -512,6 +519,10 @@ def test_power_budget_and_creature_type_guidance():
     pb_boss = evaluate_power_budget(bp)
     assert pb_boss["tier"] == "Boss / Elite"
     assert pb_boss["count"] == 3
+    assert pb_boss["legendary_count"] == 3
+    assert pb_boss["lair_count"] == 3
+    assert pb_boss["header_summary"] == "3 core · 3 leg · 3 lair"
+    assert pb_boss["badge"] == "Rec: 2–3 core powers"
     assert pb_boss["status"] == "good"
 
     # Disabling Legendary & Lair cleans out their features while keeping core powers intact
@@ -559,3 +570,99 @@ def test_accept_effective_cr_reset_dials_and_encounter_context():
     assert "Solo boss" in ctx_mid and "Squad of 4" in ctx_mid
     ctx_epic = format_encounter_context("20")
     assert "Solo boss" in ctx_epic and "Squad of 4" not in ctx_epic
+
+
+def test_power_search_matches_body_text_and_assignable_elements():
+    assert detect_searched_element("fire damage") == "fire"
+    assert detect_searched_element("cold breath") == "cold"
+    assert detect_searched_element("pack tactics") is None
+
+    # Searching "fire damage" matches all 9 parameterized {element} Forge of Foes powers
+    fire_hits = [p.id for p in FORGE_POWER_CATALOG if matches_fof_power_query(p, "fire damage")]
+    assert "damaging_aura" in fire_hits
+    assert "dragons_breath" in fire_hits
+    assert "elemental_aura" in fire_hits
+    assert "leg_blast" in fire_hits
+    assert "lair_elemental_damage" in fire_hits
+
+    # Multi-word elemental search ("cold breath") matches Dragon's Breath via {element}
+    cold_breath_hits = [p.id for p in FORGE_POWER_CATALOG if matches_fof_power_query(p, "cold breath")]
+    assert "dragons_breath" in cold_breath_hits
+
+    # Bestiary Abilities search matches full description text & multi-word queries
+    from types import SimpleNamespace
+
+    ab = SimpleNamespace(
+        name="Storm of Cinders",
+        description="Each creature in a 15-foot cone must make a DC 13 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save.",
+        source_monster="Ash Goblin",
+        creature_type="Humanoid",
+        source_book="Kobold Press",
+    )
+    assert matches_bestiary_ability_query(ab, "fire damage") is True
+    assert matches_bestiary_ability_query(ab, "fire cone") is True
+    assert matches_bestiary_ability_query(ab, "storm cinders") is True
+    assert matches_bestiary_ability_query(ab, "cold damage") is False
+
+
+def test_bestiary_ability_creature_type_tagging_filtering_and_sorting():
+    assert extract_canonical_creature_type("Medium humanoid (goblinoid)") == "Humanoid"
+    assert extract_canonical_creature_type("", "> ## Wolf\n> *Medium beast, unaligned*") == "Beast"
+    assert extract_canonical_creature_type("", "> ## Swarm of Bats\n> *Medium swarm of Tiny beasts, unaligned*") == "Beast"
+    assert extract_canonical_creature_type("", "> ## Adult Red Dragon\n> *Huge dragon, chaotic evil*") == "Dragon"
+    assert parse_bestiary_cr_float("1/4") == 0.25
+    assert parse_bestiary_cr_float("12 (8,400 XP)") == 12.0
+    assert parse_bestiary_cr_float("") == -1.0
+
+    rows = [
+        ExtractedBestiaryAbility(
+            id="1", name="Magic Resistance", section="trait", recharge="",
+            description="Advantage on saves vs spells.", source_monster="Archmage",
+            source_cr="12", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="General", monster_count=200,
+            creature_types=("Celestial", "Construct", "Fiend", "Humanoid"),
+            is_general=True, source_cr_float=12.0,
+        ),
+        ExtractedBestiaryAbility(
+            id="2", name="Undead Fortitude", section="trait", recharge="",
+            description="Drop to 1 HP on Con save.", source_monster="Zombie",
+            source_cr="1/4", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="Undead", monster_count=35,
+            creature_types=("Undead",),
+            is_general=False, source_cr_float=0.25,
+        ),
+        ExtractedBestiaryAbility(
+            id="3", name="Frightful Presence", section="action", recharge="",
+            description="Frighten foes in 120 ft.", source_monster="Adult Red Dragon",
+            source_cr="17", source_book="SRD 5.1", source_group="SRD 5e",
+            creature_type="Dragon, Fiend", monster_count=40,
+            creature_types=("Dragon", "Fiend"),
+            is_general=False, source_cr_float=17.0,
+        ),
+    ]
+
+    # General filter returns only 3+ type general abilities
+    gen = filter_and_sort_bestiary_abilities(rows, creature_type_filter="__general__")
+    assert [r.name for r in gen] == ["Magic Resistance"]
+
+    # Specific Creature Type excludes general abilities so signature powers stand out
+    undead_only = filter_and_sort_bestiary_abilities(rows, creature_type_filter="Undead")
+    assert [r.name for r in undead_only] == ["Undead Fortitude"]
+
+    # Active + General combines active creature type with general abilities
+    undead_plus_gen = filter_and_sort_bestiary_abilities(
+        rows, creature_type_filter="__active_and_general__", active_creature_type="Undead"
+    )
+    assert [r.name for r in undead_plus_gen] == ["Magic Resistance", "Undead Fortitude"]
+
+    # Active Type First sort puts Undead signature abilities ahead of General and unrelated types
+    active_sorted = filter_and_sort_bestiary_abilities(
+        rows, active_creature_type="Undead", sort_by="active_first"
+    )
+    assert [r.name for r in active_sorted] == ["Undead Fortitude", "Magic Resistance", "Frightful Presence"]
+
+    # CR ascending & descending sorts
+    cr_asc = filter_and_sort_bestiary_abilities(rows, sort_by="cr_asc")
+    assert [r.name for r in cr_asc] == ["Undead Fortitude", "Magic Resistance", "Frightful Presence"]
+    cr_desc = filter_and_sort_bestiary_abilities(rows, sort_by="cr_desc")
+    assert [r.name for r in cr_desc] == ["Frightful Presence", "Magic Resistance", "Undead Fortitude"]

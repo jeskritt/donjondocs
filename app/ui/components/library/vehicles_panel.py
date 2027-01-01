@@ -18,6 +18,7 @@ from app.services.library_browser_service import (
     list_system_vehicles,
 )
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.components.library._helpers import (
     PAGE_SIZE,
     book_options_for,
@@ -58,6 +59,7 @@ def build_vehicles_panel(user: UserContext, system_key: str) -> Callable[[], Non
         _filters.refresh()
         _results.refresh()
 
+    @single_flight
     async def _clone_vehicle_to_catalog(entry: SystemVehicleEntry) -> None:
         body = entry.stat_block_md or entry.description or entry.summary
         parsed = parse_stat_block(body)
