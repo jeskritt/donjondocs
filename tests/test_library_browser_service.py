@@ -21,6 +21,7 @@ from app.services.library_browser_service import (
     classify_item_bucket,
     extract_item_rarity,
     filter_armor,
+    filter_character_options,
     filter_items_bucket,
     filter_malice_sets,
     filter_maneuvers,
@@ -158,13 +159,39 @@ async def test_scifi_vehicles_cybernetics_and_all_5e_mode(db_session, test_user)
     vr_stat_vehicles = filter_vehicles(vr_vehicles, stat_block_only=True)
     assert len(vr_stat_vehicles) >= 100
 
-    # UM5: Cybernetics, Vigor Spells, Vehicles & Drones, Templates
+    # UM5: Cybernetics, Powers & Spells (DARK + NeuroSpasta + Martial Manual Apex),
+    # Vehicles & Drones, Options & Feats (Ladders, Archetypes, Feats, Backgrounds), Templates
     um5_tabs = {t.key: t for t in await get_system_library_tabs(db_session, SheetStyle.UM5.value, uctx)}
-    assert um5_tabs["spells"].label == "Vigor Spells"
+    assert um5_tabs["spells"].label == "Powers & Spells"
+    assert um5_tabs["spells"].count >= 470
     assert um5_tabs["cybernetics"].count >= 150
     assert um5_tabs["vehicles"].count >= 700
+    assert "options" in um5_tabs
+    assert um5_tabs["options"].label == "Options & Feats"
+    assert um5_tabs["options"].count >= 240
     um5_templates = await list_monster_templates(db_session, [SheetStyle.UM5], owner_id=test_user.id)
     assert len(filter_templates(um5_templates, source_system=SheetStyle.UM5.value)) >= 120
+
+    # Verify Martial Manual character options filter cleanly and never leak into Bestiary
+    um5_abilities = await list_abilities(db_session, SheetStyle.UM5, owner_id=test_user.id)
+    assert len(filter_character_options(um5_abilities, option_kind="ladder")) == 19
+    assert len(filter_character_options(um5_abilities, option_kind="archetype")) == 37
+    assert len(filter_character_options(um5_abilities, option_kind="feat")) == 163
+    assert len(filter_character_options(um5_abilities, option_category="Epic Boon")) == 18
+    assert len(filter_character_options(um5_abilities, option_kind="background")) == 29
+    um5_creatures = await list_system_creatures(db_session, SheetStyle.UM5.value, uctx)
+    um5_creature_names = {c.name for c in um5_creatures}
+    assert "Achievement Hunter" not in um5_creature_names
+    assert "Animal Handler" not in um5_creature_names
+    assert "Born Leader" not in um5_creature_names
+
+    # Verify UM5 classes deduplication (17 Martial Manual + Magus, Techie, Freediver = 20 unique)
+    um5_ref = await load_reference_bundle(db_session, SheetStyle.UM5.value, uctx)
+    um5_class_names = [c.name for c in um5_ref["classes"]]
+    assert len(um5_class_names) == 20
+    assert len(set(um5_class_names)) == 20
+    for expected_cls in ("Charlatan", "Chrysalis", "Equestrian", "Grounder", "Inquisitor", "Maven", "Maverick", "Striker", "Magus", "Techie", "Freediver"):
+        assert expected_cls in um5_class_names
 
     # All 5e combined mode spans all ingested 5e systems
     all5e_creatures = await list_system_creatures(db_session, ALL_5E_KEY, uctx)

@@ -416,3 +416,82 @@ async def test_ingest_armor_populates_ac_numerics(db_session):
         assert by_name["Shield"].base_ac == 2
     finally:
         os.remove(filepath)
+
+
+@pytest.mark.asyncio
+async def test_ingest_supersedes_reference_in_place_without_duplicates(db_session):
+    """Updating a catalog entry with `supersedes_reference` repoints the old seeded row
+    in-place (preserving UUID) and removes stale duplicates if both already exist."""
+    old_path = _write_json_catalog({
+        "style": SheetStyle.UM5.value,
+        "kind": "classes",
+        "items": [
+            {
+                "name": "Grounder",
+                "hit_dice": "d10",
+                "primary_ability": "Strength",
+                "saving_throws": "Strength, Dexterity",
+                "proficiencies": "All armor",
+                "reference": "UM5 REDUX 1.2",
+            },
+            {
+                "name": "Magus",
+                "hit_dice": "d6",
+                "primary_ability": "Vigor",
+                "saving_throws": "Intelligence, Vigor",
+                "proficiencies": "Simple weapons",
+                "reference": "UM5 REDUX 1.2",
+            },
+        ],
+    })
+    new_path = _write_json_catalog({
+        "style": SheetStyle.UM5.value,
+        "kind": "classes",
+        "items": [
+            {
+                "name": "Grounder",
+                "hit_dice": "d10",
+                "primary_ability": "Strength or Dexterity",
+                "saving_throws": "Strength, Dexterity",
+                "proficiencies": "All armour, shields; Simple weapons",
+                "description": "Updated Martial Manual Grounder",
+                "reference": "UM5 Martial Manual",
+                "supersedes_reference": "UM5 REDUX 1.2",
+            },
+            {
+                "name": "Magus",
+                "hit_dice": "d6",
+                "primary_ability": "Vigor",
+                "saving_throws": "Intelligence, Vigor",
+                "proficiencies": "Simple weapons",
+                "reference": "UM5 REDUX 1.2",
+            },
+        ],
+    })
+    try:
+        await ingest_json_file(db_session, old_path)
+        await db_session.commit()
+        old_grounder = (await db_session.execute(
+            select(GlobalClass).where(GlobalClass.name == "Grounder")
+        )).scalars().one()
+        original_id = old_grounder.id
+
+        await ingest_json_file(db_session, new_path)
+        await db_session.commit()
+
+        grounders = (await db_session.execute(
+            select(GlobalClass).where(GlobalClass.name == "Grounder")
+        )).scalars().all()
+        assert len(grounders) == 1
+        assert grounders[0].id == original_id
+        assert grounders[0].reference == "UM5 Martial Manual"
+        assert grounders[0].description == "Updated Martial Manual Grounder"
+
+        # Preserved non-superseded class untouched
+        magus = (await db_session.execute(
+            select(GlobalClass).where(GlobalClass.name == "Magus")
+        )).scalars().one()
+        assert magus.reference == "UM5 REDUX 1.2"
+    finally:
+        os.remove(old_path)
+        os.remove(new_path)

@@ -166,7 +166,7 @@ def is_five_e_key(system_key: str) -> bool:
 
 def system_spell_tab_label(system_key: str) -> str:
     if system_key == SheetStyle.UM5.value:
-        return "Vigor Spells"
+        return "Powers & Spells"
     if system_key == SheetStyle.VOIDRUNNER.value:
         return "Psionics & Spells"
     if system_key == SheetStyle.GENEFUNK.value:
@@ -356,13 +356,17 @@ async def get_system_library_tabs(
             vehicle_seen.add(k)
         bucket_counts[b] += 1
 
-    # Count ability-backed vehicles/drones/mounts (deduped against item-backed) & SRA2 shadow amps
+    # Count ability-backed vehicles/drones/mounts (deduped against item-backed),
+    # SRA2 shadow amps, and character options (ladders, archetypes, feats, backgrounds)
     ability_rows = await list_abilities(session, styles, owner_id=owner_id)
     shadow_amps_cnt = 0
+    options_cnt = 0
     for row in ability_rows:
         info = extract_ability_stat_block(row)
         if info.get("amp_type"):
             shadow_amps_cnt += 1
+        if extract_character_option(row) is not None:
+            options_cnt += 1
         if info.get("ally_type") in {"Vehicle", "Drone", "Mount"}:
             k = ((row.name or "").strip().lower(), (row.source or "").strip().lower(), (row.reference or "").strip().lower())
             if k not in vehicle_seen:
@@ -404,6 +408,8 @@ async def get_system_library_tabs(
                 bucket_counts["vehicle"],
             )
         )
+    if options_cnt > 0:
+        tabs.append(LibraryTabSpec("options", "Options & Feats", "military_tech", options_cnt))
     ref_total = classes_cnt + destinies_cnt + skills_cnt
     if ref_total > 0:
         tabs.append(
@@ -1132,6 +1138,70 @@ def filter_vehicles(
             if q not in hay:
                 continue
         out.append(e)
+    return out
+
+
+def extract_character_option(row: GlobalAbility) -> dict | None:
+    """Return structured Character Option metadata from a `GlobalAbility` row, if present.
+
+    Character options (Ladders, Archetypes, General/Teamwork Feats, Epic Boons,
+    Backgrounds) carry `features.option_kind` without `stat_block_md`, so they
+    stay strictly isolated from the Bestiary, Allies, Vehicles, and Shadow Amps.
+    """
+    meta = _parse_json_dict(row.features)
+    if not meta:
+        return None
+    opt_kind = str(meta.get("option_kind") or "").strip().lower()
+    if not opt_kind:
+        return None
+    return {
+        "option_kind": opt_kind,
+        "option_category": str(meta.get("option_category") or opt_kind.title()).strip(),
+        "requirement": str(meta.get("requirement") or "").strip(),
+        "body_md": str(meta.get("body_md") or row.description or "").strip(),
+    }
+
+
+def filter_character_options(
+    rows: Sequence[GlobalAbility],
+    *,
+    search: str = "",
+    source_system: str = "__all__",
+    source_book: str = "__all__",
+    option_kind: str = "__all__",
+    option_category: str = "__all__",
+) -> list[tuple[GlobalAbility, dict]]:
+    """Filter `GlobalAbility` character option rows (Ladders, Archetypes, Feats, Backgrounds)."""
+    q = (search or "").strip().lower()
+    kind_order = {"ladder": 0, "archetype": 1, "feat": 2, "background": 3}
+    out: list[tuple[GlobalAbility, dict]] = []
+    for r in rows:
+        info = extract_character_option(r)
+        if info is None:
+            continue
+        if source_system != "__all__" and (r.source or "") != source_system:
+            continue
+        if source_book != "__all__" and (r.reference or "").strip() != source_book:
+            continue
+        if option_kind != "__all__" and info["option_kind"] != option_kind.lower():
+            continue
+        if option_category != "__all__" and info["option_category"].lower() != option_category.lower():
+            continue
+        if q:
+            hay = (
+                f"{r.name} {info['option_category']} {info['requirement']} "
+                f"{r.description or ''} {info['body_md']} {r.reference or ''}"
+            ).lower()
+            if q not in hay:
+                continue
+        out.append((r, info))
+    out.sort(
+        key=lambda pair: (
+            kind_order.get(pair[1]["option_kind"], 9),
+            pair[1]["option_category"].lower(),
+            (pair[0].name or "").lower(),
+        )
+    )
     return out
 
 

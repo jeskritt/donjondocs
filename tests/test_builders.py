@@ -1198,6 +1198,21 @@ def test_um5_optional_weapon_mastery_and_context_aware_magic_labels():
     multi.vigor_enabled = True
     assert get_builder(multi).build()["style_flags"]["magic_tab_label"] == "Magic & Hacking"
 
+    # 6. Chrysalis (UM5 Martial Manual Apex superhero class) -> "Apex Talent" spell noun
+    chry = create_mock_character(SheetStyle.UM5)
+    chry.classes = [CharacterClassEntry(name="Chrysalis", level=4, hit_dice="d8")]
+    chry.vigor_enabled = False
+    sf_chry = get_builder(chry).build()["style_flags"]
+    assert sf_chry["magic_tab_label"] == "Magic & Hacking"
+    assert sf_chry["spell_noun"] == "Apex Talent"
+
+    # 7. Martial Manual martial classes (Equestrian, Maverick, Striker) -> 3 weapon masteries
+    for cls_name in ("Equestrian", "Maverick", "Striker"):
+        mc = create_mock_character(SheetStyle.UM5)
+        mc.classes = [CharacterClassEntry(name=cls_name, level=1, hit_dice="d10")]
+        mc.weapon_mastery_enabled = True
+        assert get_builder(mc).build()["style_flags"]["weapon_mastery_default_limit"] == 3
+
 
 def test_cyberpunk_scifi_ability_sources():
     """Carbon, GeneFunk, UM5, and Voidrunner each expose their native cyber/aug ability source."""

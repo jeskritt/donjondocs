@@ -158,6 +158,18 @@ def test_um5_magus_vigor_lock_and_dark_magic(
     # Magus has Mastery off by default -> no Masteries counter in Equipment.
     expect(eq_card.get_by_text(re.compile(r"^Masteries \d+ / \d+$"))).to_have_count(0)
 
+    # Abilities -> Add from Catalog (UM5 Martial Manual Ladders/Archetypes/Feats/Backgrounds)
+    feat_card.get_by_role("tab", name="Abilities", exact=True).click()
+    feat_card.get_by_role("button", name="Add from Catalog").click()
+    cat_dlg = active_dialog(authed_page)
+    expect(cat_dlg.get_by_text(re.compile(r"Showing \d+ of \d+ options"))).to_be_visible(timeout=10000)
+    cat_dlg.get_by_placeholder("Search ladders, archetypes, feats, epic boons, backgrounds…").fill("Born Leader")
+    expect(cat_dlg.get_by_text("Born Leader").first).to_be_visible(timeout=10000)
+    cat_dlg.locator("div.row", has_text="Born Leader").first.get_by_role("button", name="Add").click()
+    expect(cat_dlg).to_be_hidden()
+    expect(feat_card.get_by_role("tab", name="Ladder", exact=True)).to_be_visible()
+    expect(feat_card.get_by_text("Born Leader").first).to_be_visible()
+
 
 def test_um5_import_armoury_and_freediver_examples(
     authed_page: Page, e2e_server: dict[str, str]
