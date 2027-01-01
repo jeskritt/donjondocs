@@ -74,6 +74,7 @@ async def test_a5e_library_tabs_and_granular_filters(db_session, test_user):
         "magic_items",
         "items",
         "vehicles",
+        "options",
         "reference",
     }
     assert tab_map["spells"].count >= 1294
@@ -82,6 +83,8 @@ async def test_a5e_library_tabs_and_granular_filters(db_session, test_user):
     assert tab_map["items"].count >= 200
     assert tab_map["vehicles"].count >= 35
     assert tab_map["vehicles"].label == "Vehicles & Mounts"
+    assert tab_map["options"].label == "Options & Feats"
+    assert tab_map["options"].count >= 750
     assert tab_map["reference"].label == "Classes & Destinies"
 
     # Magic items rarity + attunable filter
@@ -145,15 +148,17 @@ async def test_scifi_vehicles_cybernetics_and_all_5e_mode(db_session, test_user)
     assert carbon_tabs["cybernetics"].label == "Augmentations"
     assert carbon_tabs["spells"].label == "Exploits"
     assert carbon_tabs["vehicles"].label == "Vehicles"
+    assert "options" in carbon_tabs and carbon_tabs["options"].count >= 30
 
     carbon_vehicles = await list_system_vehicles(db_session, SheetStyle.CARBON.value, uctx)
     assert len(carbon_vehicles) == 23
     assert all(v.stat_block_md for v in carbon_vehicles)
 
-    # Voidrunner: Starships & Vehicles + Psionics & Spells
+    # Voidrunner: Starships & Vehicles + Psionics & Spells + Options & Feats (VRC + Alpha Star Magazine)
     vr_tabs = {t.key: t for t in await get_system_library_tabs(db_session, SheetStyle.VOIDRUNNER.value, uctx)}
     assert vr_tabs["vehicles"].label == "Starships & Vehicles"
     assert vr_tabs["spells"].label == "Psionics & Spells"
+    assert "options" in vr_tabs and vr_tabs["options"].count >= 150
     vr_vehicles = await list_system_vehicles(db_session, SheetStyle.VOIDRUNNER.value, uctx)
     assert len(vr_vehicles) >= 115
     vr_stat_vehicles = filter_vehicles(vr_vehicles, stat_block_only=True)

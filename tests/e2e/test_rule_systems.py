@@ -163,7 +163,7 @@ def test_um5_magus_vigor_lock_and_dark_magic(
     feat_card.get_by_role("button", name="Add from Catalog").click()
     cat_dlg = active_dialog(authed_page)
     expect(cat_dlg.get_by_text(re.compile(r"Showing \d+ of \d+ options"))).to_be_visible(timeout=10000)
-    cat_dlg.get_by_placeholder("Search ladders, archetypes, feats, epic boons, backgrounds…").fill("Born Leader")
+    cat_dlg.get_by_placeholder("Search feats, heritages, cultures, backgrounds, archetypes, ladders…").fill("Born Leader")
     expect(cat_dlg.get_by_text("Born Leader").first).to_be_visible(timeout=10000)
     cat_dlg.locator("div.row", has_text="Born Leader").first.get_by_role("button", name="Add").click()
     expect(cat_dlg).to_be_hidden()

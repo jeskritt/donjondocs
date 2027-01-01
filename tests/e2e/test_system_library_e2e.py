@@ -72,6 +72,7 @@ def test_system_library_granular_per_system_tabs(
     expect(page.get_by_role("tab", name=re.compile(r"Weapons \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Armor \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Vehicles & Mounts \("))).to_be_visible()
+    expect(page.get_by_role("tab", name=re.compile(r"Options & Feats \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Classes & Destinies \("))).to_be_visible()
 
     # Search A5e Spells & switch to Combat Maneuvers

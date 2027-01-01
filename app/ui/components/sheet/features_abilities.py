@@ -30,22 +30,62 @@ DEFAULT_ABILITY_SOURCES = [
     "Class", "Background", "Heritage", "Culture", "Feat", "Item", "DM Gift", "General",
 ]
 
+_CATALOG_OPTION_STYLES: frozenset[SheetStyle] = frozenset({
+    SheetStyle.DND5E,
+    SheetStyle.DND5E_2024,
+    SheetStyle.A5E,
+    SheetStyle.UM5,
+    SheetStyle.VOIDRUNNER,
+    SheetStyle.GENEFUNK,
+    SheetStyle.CARBON,
+})
+
+_OPTION_KIND_LABELS: dict[str, str] = {
+    "heritage": "Heritages & Origins",
+    "culture": "Cultures",
+    "background": "Backgrounds",
+    "ladder": "Ladders",
+    "archetype": "Archetypes & Subclasses",
+    "feat": "Feats & Boons",
+    "feature": "Class Features",
+}
+
 _OPTION_KIND_TO_SHEET_SOURCE: dict[str, str] = {
+    "heritage": "Heritage",
+    "culture": "Culture",
+    "background": "Background",
     "ladder": "Ladder",
     "archetype": "Archetype",
     "feat": "Feat",
-    "background": "Background",
+    "feature": "Class",
 }
 
 _OPTION_BADGE_COLORS: dict[str, str] = {
+    "Heritage": "green-9",
+    "Species": "green-9",
+    "Race": "green-9",
+    "Origin": "green-9",
+    "Genome": "green-9",
+    "Genome (Engineered)": "light-green-9",
+    "Paragon Gift": "light-green-9",
+    "Culture": "cyan-9",
+    "Background": "blue-grey-8",
+    "Apex Background": "purple-9",
     "Normal Ladder": "indigo-8",
     "Supernatural Ladder": "deep-purple-8",
     "Archetype": "teal-8",
+    "Subclass": "teal-8",
+    "Prestige Class": "teal-9",
+    "Feat": "amber-9",
+    "Origin Feat": "amber-8",
     "General Feat": "amber-9",
+    "Fighting Style Feat": "orange-9",
+    "Synergy Feat": "deep-orange-9",
     "Teamwork Feat": "cyan-9",
     "Epic Boon": "pink-9",
-    "Background": "blue-grey-8",
-    "Apex Background": "purple-9",
+    "Genetic Enhancement": "deep-purple-8",
+    "Class Feature": "light-blue-9",
+    "Eldritch Invocation": "purple-8",
 }
 
 
@@ -137,20 +177,30 @@ def _render_abilities_tab(state, cs, features, _save, user=None):
 
     with ui.row().classes('items-center gap-2 flex-wrap mt-2'):
         ui.button("Add Ability / Feature", icon='add', on_click=_open_add, color="primary").props('unelevated dense no-caps').classes('rounded-lg px-3')
-        if cs.style == SheetStyle.UM5:
+        if cs.style in _CATALOG_OPTION_STYLES:
             ui.button(
                 "Add from Catalog",
                 icon='menu_book',
-                on_click=lambda: _open_catalog_option_picker(state, cs, _save, user),
+                on_click=lambda: _open_catalog_option_picker(state, cs, _save, user, source_options),
                 color="secondary",
             ).props('outline dense no-caps').classes('rounded-lg px-3')
 
 
-async def _open_catalog_option_picker(state, cs, _save, user=None):
-    """Searchable modal to add seeded Character Options (Ladders, Archetypes, Feats, Backgrounds) onto the sheet."""
+async def _open_catalog_option_picker(state, cs, _save, user=None, source_options=None):
+    """Searchable modal to add seeded Character Options (Feats, Heritages, Cultures, Backgrounds, Archetypes, Ladders, Class Features) onto the sheet."""
     owner_id = getattr(user, "id", None) if user is not None else None
     async with service_session() as session:
         rows = list(await list_abilities(session, cs.style, owner_id=owner_id))
+
+    all_pairs = filter_character_options(rows)
+    present_kinds = {inf["option_kind"] for _, inf in all_pairs}
+    type_options: dict[str, str] = {"__all__": f"All ({len(all_pairs)})"}
+    for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
+        if k in present_kinds:
+            cnt = sum(1 for _, inf in all_pairs if inf["option_kind"] == k)
+            type_options[k] = f"{_OPTION_KIND_LABELS[k]} ({cnt})"
+
+    valid_sources = set(source_options or DEFAULT_ABILITY_SOURCES)
 
     picker_state: dict = {
         "rows": rows,
@@ -167,22 +217,16 @@ async def _open_catalog_option_picker(state, cs, _save, user=None):
 
         with ui.row().classes('w-full items-center gap-2 flex-wrap'):
             ui.input(
-                placeholder="Search ladders, archetypes, feats, epic boons, backgrounds…",
+                placeholder="Search feats, heritages, cultures, backgrounds, archetypes, ladders…",
                 on_change=lambda e: (picker_state.__setitem__("search", e.value or ""), _list_view.refresh()),
             ).props('dense outlined dark clearable debounce=250').classes('flex-1 min-w-[200px]')
 
             ui.select(
-                options={
-                    "__all__": "All Options",
-                    "ladder": "Ladders",
-                    "archetype": "Archetypes",
-                    "feat": "Feats & Boons",
-                    "background": "Backgrounds",
-                },
+                options=type_options,
                 value="__all__",
                 label="Type",
                 on_change=lambda e: (picker_state.__setitem__("option_kind", e.value or "__all__"), _list_view.refresh()),
-            ).props('dense outlined dark options-dense').classes('w-40')
+            ).props('dense outlined dark options-dense').classes('w-52')
 
         @ui.refreshable
         def _list_view():
@@ -214,7 +258,15 @@ async def _open_catalog_option_picker(state, cs, _save, user=None):
                             return
                         picker_state["adding"] = True
                         try:
-                            src = _OPTION_KIND_TO_SHEET_SOURCE.get(inf["option_kind"], "General")
+                            preferred_src = _OPTION_KIND_TO_SHEET_SOURCE.get(inf["option_kind"], "General")
+                            if preferred_src in valid_sources:
+                                src = preferred_src
+                            elif inf["option_kind"] == "archetype" and "Class" in valid_sources:
+                                src = "Class"
+                            elif inf["option_kind"] == "culture" and "Background" in valid_sources:
+                                src = "Background"
+                            else:
+                                src = "General"
                             entry = CharacterAbilityEntry(
                                 name=row.name,
                                 source=src,

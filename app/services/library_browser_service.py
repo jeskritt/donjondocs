@@ -1171,9 +1171,17 @@ def filter_character_options(
     option_kind: str = "__all__",
     option_category: str = "__all__",
 ) -> list[tuple[GlobalAbility, dict]]:
-    """Filter `GlobalAbility` character option rows (Ladders, Archetypes, Feats, Backgrounds)."""
+    """Filter `GlobalAbility` character option rows (Heritages, Cultures, Backgrounds, Ladders, Archetypes, Feats, Features)."""
     q = (search or "").strip().lower()
-    kind_order = {"ladder": 0, "archetype": 1, "feat": 2, "background": 3}
+    kind_order = {
+        "heritage": 0,
+        "culture": 1,
+        "background": 2,
+        "ladder": 3,
+        "archetype": 4,
+        "feat": 5,
+        "feature": 6,
+    }
     out: list[tuple[GlobalAbility, dict]] = []
     for r in rows:
         info = extract_character_option(r)

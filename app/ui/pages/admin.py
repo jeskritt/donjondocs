@@ -521,7 +521,9 @@ async def admin_users_page():
                 {"name": "spells", "label": "Spells", "field": "spells", "align": "center"},
                 {"name": "maneuvers", "label": "Maneuvers", "field": "maneuvers", "align": "center"},
                 {"name": "destinies", "label": "Destinies", "field": "destinies", "align": "center"},
-                {"name": "abilities", "label": "Allies/Amps", "field": "abilities", "align": "center"},
+                {"name": "options", "label": "Options/Feats", "field": "options", "align": "center"},
+                {"name": "abilities", "label": "Bestiary/Amps", "field": "abilities", "align": "center"},
+                {"name": "cards", "label": "Cards", "field": "cards", "align": "center"},
                 {"name": "total", "label": "Total", "field": "total", "align": "center", "sortable": True},
             ]
             # rowsPerPage=0 disables Quasar's default 5-row pagination so every
@@ -541,11 +543,13 @@ async def admin_users_page():
                     book_cols = [
                         {"name": "source", "label": "Rule System", "field": "source", "align": "left", "sortable": True},
                         {"name": "reference", "label": "Source Book", "field": "reference", "align": "left", "sortable": True},
+                        {"name": "classes", "label": "Classes", "field": "classes", "align": "center"},
                         {"name": "weapons", "label": "Weapons", "field": "weapons", "align": "center"},
                         {"name": "armor", "label": "Armor", "field": "armor", "align": "center"},
                         {"name": "items", "label": "Gear", "field": "items", "align": "center"},
                         {"name": "spells", "label": "Spells", "field": "spells", "align": "center"},
                         {"name": "maneuvers", "label": "Maneuvers", "field": "maneuvers", "align": "center"},
+                        {"name": "options", "label": "Options/Feats", "field": "options", "align": "center"},
                         {"name": "abilities", "label": "Monsters/Allies", "field": "abilities", "align": "center"},
                         {"name": "cards", "label": "Cards", "field": "cards", "align": "center"},
                         {"name": "total", "label": "Total", "field": "total", "align": "center", "sortable": True},

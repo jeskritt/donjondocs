@@ -844,7 +844,7 @@ async def test_a5e_step4_weapons_vehicles_gear_and_magic_items(db_session, test_
 
 async def test_voidrunner_expansion_catalogs_and_idempotency(db_session, test_user):
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "voidrunner"))
-    assert report1["files"] == 14
+    assert report1["files"] == 16
     assert report1["inserted"] >= 1000
 
     # Double-ingest idempotency: zero new rows inserted on second pass
@@ -913,7 +913,7 @@ async def test_a5e_moar_and_martial_artistry_expansion(db_session, test_user):
     from app.services.global_items_service import list_armor, list_classes, list_destinies
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
-    assert report1["files"] == 37
+    assert report1["files"] == 39
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
     assert report2["inserted"] == 0
     assert report2["updated"] == report1["inserted"]

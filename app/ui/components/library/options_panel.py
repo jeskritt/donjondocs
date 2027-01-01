@@ -25,21 +25,41 @@ from app.user_context import UserContext
 
 OPTION_KIND_LABELS: dict[str, str] = {
     "__all__": "All Options",
-    "ladder": "Ladders",
-    "archetype": "Archetypes",
-    "feat": "Feats & Boons",
+    "heritage": "Heritages & Origins",
+    "culture": "Cultures",
     "background": "Backgrounds",
+    "ladder": "Ladders",
+    "archetype": "Archetypes & Subclasses",
+    "feat": "Feats & Boons",
+    "feature": "Class Features",
 }
 
 OPTION_CATEGORY_BADGE_COLORS: dict[str, str] = {
+    "Heritage": "green-9",
+    "Species": "green-9",
+    "Race": "green-9",
+    "Origin": "green-9",
+    "Genome": "green-9",
+    "Genome (Engineered)": "light-green-9",
+    "Paragon Gift": "light-green-9",
+    "Culture": "cyan-9",
+    "Background": "blue-grey-8",
+    "Apex Background": "purple-9",
     "Normal Ladder": "indigo-8",
     "Supernatural Ladder": "deep-purple-8",
     "Archetype": "teal-8",
+    "Subclass": "teal-8",
+    "Prestige Class": "teal-9",
+    "Feat": "amber-9",
+    "Origin Feat": "amber-8",
     "General Feat": "amber-9",
+    "Fighting Style Feat": "orange-9",
+    "Synergy Feat": "deep-orange-9",
     "Teamwork Feat": "cyan-9",
     "Epic Boon": "pink-9",
-    "Background": "blue-grey-8",
-    "Apex Background": "purple-9",
+    "Genetic Enhancement": "deep-purple-8",
+    "Class Feature": "light-blue-9",
+    "Eldritch Invocation": "purple-8",
 }
 
 
@@ -103,7 +123,7 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
 
             present_kinds = {info["option_kind"] for _, info in all_pairs}
             kind_opts: dict[str, str] = {"__all__": f"All ({len(all_pairs)})"}
-            for k in ("ladder", "archetype", "feat", "background"):
+            for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
                 if k in present_kinds:
                     cnt = sum(1 for _, inf in all_pairs if inf["option_kind"] == k)
                     kind_opts[k] = f"{OPTION_KIND_LABELS[k]} ({cnt})"

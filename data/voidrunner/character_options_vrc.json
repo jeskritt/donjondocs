@@ -1,0 +1,776 @@
+{
+  "style": "Voidrunner",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Android",
+      "description": "All androids share common traits that set them apart from purely organic beings.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Android Traits\n\nAll androids share common traits that set them apart from purely organic beings.\n\n**Age.** An android's lifespan varies widely depending on its purpose. Some are constructed with predetermined lifespans, some built on organic frames that face insurmountable aging challenges, and others are potentially immortal with proper maintenance, upgrades, and care.\n\n**Size.** Small or Medium, unless otherwise stated by your gift.\n\n**Speed.** 30 feet.\n\n**Artificial Advantage.** You have the construct creature type instead of humanoid. You are immune to poison damage and do not need to breathe. You do have to consume Supply, though this takes the form of power cells or other fuel, rather than food.\n\n**Constructed Constitution.** Many standard healing methods for humanoids are completely ineffective on you, as in the case of psionic powers. Medical treatments utilizing nanobots work on you as normal, however, and specialized treatments exist. Most rolls that would call for a Medicine check for an organic creature are substituted for an Engineering check, depending on the condition and availability of parts.\n\nAdditionally, you can still expend Hit Dice and regain hit points as normal on a short or long rest due to your self-repair functions.\n\n**Basic Programming.** You gain proficiency in computers.\n\n### Android Gifts\n\nYou gain the following heritage gift.\n\n### Integrated Systems\n\nYou have specialist systems integrated into your frame which enhance your performance or grant you unique capabilities. Choose two of the following traits.\n\n### Access Ports. You are able to plug into computer systems directly, granting you an expertise die on all computers checks when you are within reach of the target system.\n\n**Armored Chassis. **You are built to withstand the violence of battle. While you wear no other armor your chassis provides an AC of 13 + your Dexterity modifier. You also have disadvantage on Dexterity (Stealth) rolls due to the clank of metal, the buzz of processors or the whirring of mechanized parts. You can use a shield and still gain this benefit.\n\nYou can select this trait a second time to gain an AC of 14 + your Dexterity modifier instead.\n\n**Compact.** Your size is Tiny. You gain a +1 to your Armor Class against creatures of a size category larger than you.\n\nYou can select this trait a second time, gaining the ability to hover up to 5 feet off the ground and a fly speed equal to your normal Speed.\n\nYour carrying capacity is halved and you can't carry bulky items. Additionally, you suffer disadvantage when wielding weapons without the light property and can't use shields or armor that haven't been made for you (this restriction doesn't apply to force shields). Customizing items or equipment for your size generally costs three times as much as the item's standard price. Your base Speed is 25 feet.\n\n**Enhanced Senses.** You gain proficiency and an expertise die in Perception. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Expert Subroutines.** You gain proficiency in one of the following skills: Culture, Engineering, History, Nature, Science, or Religion. In addition, you gain a specialty of your choice in the chosen skill.\n\nYou can select this trait a second time to gain proficiency and a speciality in a second skill from the above list.\n\n**Integrated Transmitter.** You are always considered to be carrying a personal communicator, which cannot be taken from you.\n\n**Integrated Weaponry.** You have either an integrated ranged weapon or an integrated melee weapon. You may choose the appearance of this weapon. The weapon cannot be disarmed or thrown, and deals damage equal to 1d4 + your Strength modifier (if it is a melee weapon) or 1d4 + your Dexterity modifier (if it is a ranged weapon). Choose the damage type of this weapon when you first select this trait from the following list: slashing, piercing, bludgeoning, fire, lightning.\n\n**Jump Jets.** You can jump 30 feet vertically and horizontally. You can use this feature a number of times equal to your proficiency bonus, after which you must take a long rest in order to reset your uses.\n\n**Linguist.** You are programmed with many languages. You can automatically speak, sign, understand, and write in any current language. Extinct languages require a DC 15 History check. This does not enable you to break codes, cyphers, or encryptions.\n\n**Mechanized Might.** You count as one size larger when determining your carrying capacity and you can carry a number of additional bulky items equal to your proficiency bonus.\n\n**Mimic.**You have a voice synthesizer which can mimic any voice or sound.\n\n**Organic Appearance.** Your synthetic technological capabilities are subtle and not immediately apparent to the casual observer. Your inorganic systems are hidden beneath layers of skin-like polymers making you look wholly organic without close inspection.\n\nCreatures can discern your cybernetic nature if they observe you take lightning damage or if they succeed on a Medicine check against your passive Deception.\n\n**Reconnaissance Drone.** You have the service of a utility drone (you may select any variety of utility drone), a robot you command with voice control or through one of your devices. Your drone normally rests in a docking port amidst your machinery, but you can deploy it as an action. In combat it takes its turn immediately after you. It follows your directions, but commanding it to Attack uses your action and its reaction. Repairing your drone is free if you have access to its remains and your gear over the course of a long rest. Otherwise, the materials to replace your drone cost 25 credits.\n\n**Sentinel.** Your charge cycle does not require you to lose consciousness. This allows you to monitor systems and perform other low level activities and you remain fully conscious during rests.\n\n**Tractor Beam.** You have the power to project a small tractor beam as an action. This beam can reach up to 30 feet, carry up to 10 pounds, and can be used to operate simple switches. You can move a held object 10 feet each round using your bonus action.\n\n**Tracks.** You move on tracks rather than legs. You are able to ignore the effects of difficult terrain.\n\n**Wheels.** You move on wheels rather than legs. Your base Speed increases by 5 feet.\n\n### Android Paragon\n\nYour subroutines constantly suggest ways to enhance your performance. At 10th level you finally complete a significant upgrade. Choose one from the following list.\n\n### Cybernetically Superior\n\nOne of your ability scores increases by 2.\n\n### Jet Propulsion\n\nYou gain a fly speed of 30 feet. Maintaining this speed requires a check after the first minute and every minute after as though you were undertaking a forced march. You gain an expertise die on these checks to avoid fatigue from a forced march.\n\n### Lore Upload\n\nChoose four from the following: Arcana, Culture, Engineering, History, Nature, Religion, and Science. You gain an expertise die on checks using the chosen skills, as well as two specialities of your choice. These specialties must be selected from the chosen skills.\n\n### Systems Upgrade\n\nChoose two more traits from the Android Gifts section."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Axon",
+      "description": "Characters with the axon heritage share a variety of traits in common.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Axon Traits\n\nCharacters with the axon heritage share a variety of traits in common.\n\n**Age.** Axons mature at about the age of 40, and typically live about 200 years.\n\n**Size.** Medium.\n\n**Speed.** 30 feet.\n\n**Powerful Build.** You count as size Large for the purposes of determining carrying capacities.\n\n**Fur Coat.** Your thick fur protects you from cold environments. You have resistance to cold damage, and you gain an expertise die on Survival checks made in arctic environments.\n\n**Keen Senses.** You gain an expertise die on skill checks that rely on hearing or smell.\n\n### Axon Gifts\n\nIn addition to the traits found in your axon heritage, select one of the following gifts.\n\n### Extendable Claws\n\nSome axons sport sharp, extendable claws. The claws are natural weapons, which you can use to make unarmed strikes that deal slashing damage equal to 1d6 + your Strength modifier.\n\n### Mighty Roar\n\nAs a bonus action you can bellow a loud and frightening roar. Choose a target you can see who can see and hear you within 30 feet. That target must make a Wisdom saving throw or become frightened of you until the end of its next turn. The DC of the saving throw is equal to 8 + your proficiency bonus + your Constitution modifier. Once you have used this feature you cannot use it again until you take a long rest.\n\n### Thick Fur\n\nYour fur is thick enough to protect you from attacks. While you aren't wearing armor, your AC equals 12 + your Constitution modifier. You can use a shield and still gain this benefit.\n\n### Axon Paragon\n\nWhen you reach 10th level, you are an exemplar of axonkind, and you gain one paragon gift from the following list.\n\n### Bellowing Roar\n\n***Prerequisite:** Mighty Roar*\n\nWhen you use your Mighty Roar feature, it affects all non-allied creatures within 30 feet of you.\n\n### Fierce Claws\n\n***Prerequisite:** Extendable Claws*\n\nYour claws, and your fang-like teeth, are longer and sharper than many of your kind. Your claws and teeth are natural weapons which do damage equal to 1d10 + your Strength modifier. Your claws do slashing damage and your teeth do piercing damage.\n\n### Massive Build\n\nAll axons are strong, but some grow even larger as they get older. You have advantage on all Strength ability checks and saving throws.\n\n**Mighty Roar (Axon).** As a bonus action you can bellow a loud and frightening roar. Choose a target you can see who can see and hear you within 30 feet. That target must make a Wisdom saving throw or become frightened of you until the end of its next turn. The DC of the saving throw is equal to 8 + your proficiency bonus + your Constitution modifier. Once you have used this feature you cannot use it again until you take a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Grey",
+      "description": "Characters with the grey heritage share a variety of traits in common.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Grey Traits\n\nCharacters with the grey heritage share a variety of traits in common.\n\n**Age.** Greys are fairly long-lived, reaching adulthood at around 30 years of age, and entering old age at about 150.\n\n**Size.** Small.\n\n**Speed.** 25 feet.\n\n**Telekinesis.** You can freely telekinetically move and manipulate a single object which you can see within 30 feet, weighing up to 3 pounds, a distance of up to 30 feet. If the object is held by another creature, they can make a Strength saving throw against a DC equal to 8 + your Wisdom ability modifier + your proficiency bonus to prevent you from moving it.\n\nIf the object would normally require a Strength check to move, you must make a Wisdom check to move it against the same DC.\n\nYou can only move one object at a time using this feature, and you cannot use it to make attacks.\n\n### Grey Gifts\n\nIn addition to the traits found in your grey heritage, select one of the following gifts.\n\n### Improved Telekinesis\n\nYou can freely telekinetically move and manipulate a single object weighing 10 pounds or less which you can see within 60 feet.\n\nIf the object is held by somebody else, they can make a Strength saving throw against a DC equal to 8 + your Wisdom ability modifier + your proficiency bonus.\n\nIf the object would normally require a Strength check to move, you must make a Wisdom check to move it against the same DC.\n\nYou can only move one object at a time using this feature, and you cannot use it to make attacks.\n\n### Telekinetic Shield\n\nYou maintain a telekinetic shield to protect yourself from damage. When you are not using a shield, you can use your bonus action to gain temporary hit points equal to 3 times your proficiency bonus. The temporary hit points wear off after 1 minute. You can use this feature a number of times equal to your proficiency bonus. Your uses reset when you finish a long rest.\n\n### Grey Paragon\n\nWhen you reach 10th level, you are an exemplar of greykind, and you gain one paragon gift from the following list.\n\n### Greater Shield\n\n***Prerequisite:** Telekinetic Shield*\n\nYour telekinetic shield grants you even more protection. When you are not using a shield, the temporary hit points granted by your Telekinetic Shield feature are doubled to 6 times your proficiency bonus.\n\n### Greater Telekinesis\n\n***Prerequisite:** Improved Telekinesis*\n\nYou can freely telekinetically move and manipulate a single object weighing 30 pounds or less which you can see within 100 feet. If the object is held by somebody else, they can make a Strength saving throw against a DC equal to 8 + your Wisdom ability modifier + your proficiency bonus.\n\nIf the object would normally require a Strength check to move, you must make a Wisdom check to move it against the same DC.\n\nYou can only move one object at a time using this feature, and you cannot use it to make attacks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Houseki",
+      "description": "All characters with the houseki heritage share the following traits.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Houseki Traits\n\nAll characters with the houseki heritage share the following traits.\n\n**Age.** Houseki do not die of old age. They reach maturity somewhere between 40 and 150 years.\n\n**Size.** The growth process of the houseki is not fully understood. Your size is based on your adventuring tier. At Tier 0 you are Small and weigh between 50 and 75 pounds; at Tier 1 you are Small and weigh about 100 pounds; at Tier 2 you are Medium and weigh between 200 and 300 pounds; at Tier 3 you are Medium and weigh between 300 and 400 pounds; and at Tier 4 you become Large and weigh in excess of 400 pounds.\n\n**Speed.** 25 feet.\n\n**Crystalline.** As a crystalline creature, you do not need to breathe, and are unaffected by vacuum. Additionally, you are immune to poisons and poison damage, but when you take thunder damage you make a DC 10 Constitution saving throw or become rattled until the end of your next turn.\n\n**Enervore.** You consume energy instead of food. A small hand-held electronic device contains enough power to constitute 1 Supply for you.\n\n**Grinding.** When you move, you cannot hide the tinkling and grinding noises of your crystalline joints. Unless you remain still, you make Stealth checks with disadvantage.\n\n### Houseki Gifts\n\nHouseki characters may choose one of the following gifts.\n\n### Color-change\n\nWhenever you take a long rest, you may alter the color of your crystalline body. You can only be one color all over, usually choosing from red, blue, green, and yellow. The color you choose grants you resistance to one damage type–fire (red), cold (blue), acid (green), or radiant (yellow).\n\n### Crystal Healing\n\nYour crystalline body repairs itself at a rapid rate, visible as new crystals form and grow. You can use an action to expend one hit die, rolling it and adding your Constitution modifier. You recover that many hit points.\n\n### Implacable\n\nHouseki are noted for their slow, ponderous nature. You have advantage on saving throws made to resist the charmed, confused, and frightened conditions.\n\n### Jagged Crystal\n\nJagged crystals protrude from your body. Creatures who hit you with a natural melee weapon take 1d4 piercing damage.\n\n### Houseki Paragon\n\nWhen you reach 10th level, you have grown into a paragon of houseki-kind. Choose one of the following paragon gifts.\n\n### Hard As Diamond\n\nYour crystalline body is as tough as diamond. You gain resistance to slashing and piercing damage.\n\n### Ponderous\n\nYou are so slow and deliberate in your thoughts that you rarely make mistakes. When you make an ability check, any roll of less than 10 on the d20 counts as a 10. This does not apply to attack rolls or saving throws.\n\n### Shockwave\n\nAs a bonus action you can emit the energy you consume as a spherical shockwave emanating from you. All creatures within 10 feet of you must make a Strength saving throw with a DC equal to 8 + your proficiency bonus + your Constitution modifier. On a failure, the target takes 6d8 force damage and is pushed 10 feet and knocked prone. On a success, the target takes half damage and is not pushed or knocked prone. Once you have used this feature you cannot use it again until you take a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Human (Voidrunner's Codex)",
+      "description": "Characters with human heritage share a variety of traits in common.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Human Traits\n\nCharacters with human heritage share a variety of traits in common.\n\n**Age.** Humans reach basic maturity around age 18, although most continue to grow in body and mind through their twenties. Without medical intervention, 100 years is a life for a human.\n\n**Size.** Medium or Small.\n\n**Speed.** 30 feet.\n\n**Fast Learner.** Although short-lived, humans are remarkably fast learners, even adapting to new technologies quickly. You gain proficiency in one additional skill of your choice. In addition, you require half as much time as normal to train yourself in the use of a suit of armor, skill, tool, or weapon during downtime.\n\n**Intrepid.** You possess a powerful survival instinct. When you make an ability check, attack roll, or saving throw, you can choose to gain an expertise die on that roll. Once you use this trait, you cannot use it again until you finish a short or a long rest.\n\n### Human Gifts\n\nHumans are highly adaptable. Their originally remarkable physical and mental endurance pushed them to adapt to the harshness of the greater galaxy. In addition to the traits found in your human heritage, select one of the following gifts.\n\n### Adapted\n\nAs humans began to venture away from their world and explore the galaxy, they encountered hardships and challenges they never could have imagined—and proved themselves to be one of the most adaptable species in the cosmos. Confronting each new hurdle head-on, humans began to tinker with their genetics, creating new adaptations capable of surviving anything the galaxy could throw at it. Through splicing non-human or synthetic DNA, ancestors of these humans take human survival skills to a new frontier. Beyond basic survivability, you are adapted for one specific environment. You gain the following trait:\n\n**Just Like Home. **Choose one type of terrain, reflecting the area from which your family hails: arctic, desert, mountain, or swamp. You ignore all naturally created difficult terrain of that type. Additionally, you gain an expertise die on Survival checks made within this terrain type, and gain a type of damage resistance related to your chosen terrain: arctic—cold, desert—fire, mountain—lightning, swamp—poison.\n\n### Diehard Survivor\n\nFoes of humanity may see them as ants, but humans are equally difficult to eliminate. The ancestors of human beings learned to survive through the harshest conditions, including drought, winter, and famine. Humans, in their stubbornness, can even pull themselves back from the brink of death to fulfill their dreams. You have the following traits:\n\n**Feast and Famine.** You can tighten your belt during hard times. You can go a number of days equal to your Constitution modifier without suffering any fatigue from lack of Supply. Afterward you require twice as much Supply for as many days as you went without.\n\n**Radical Perseverance.** Through your sheer stubbornness and will to live, you sometimes manage to wriggle out of death's grasp. You die after 4 failed death saving throws instead of 3.\n\n### Ingenious Focus\n\nNot all human minds work the same—some have a nearly miraculous level of focus. People with this intellectual mode often bring a surprising level of insight and passion to almost any topic they engage. In spite of their brilliance, they typically have difficulty with more general awareness. You have the following traits:\n\n**Inexorable Concentration.** When you fail a Constitution saving throws to maintain concentration, you can immediately reroll it, taking the new result. You may use this trait a number of times equal to your Intelligence modifier (minimum 1), and regain all expended uses after a long rest.\n\n**Resident Expert.** You have a reputation for painstaking detail on certain tasks and subjects. Choose two tools with which you are proficient, or a skill with which you are proficient from Animal Handling, Arcana, Culture, Engineering, History, Medicine, Nature, Science, or Religion. When you make a check with that tool or skill and the d20 shows a natural result of less than 10, you can count the d20 result as being 10.\n\n### Jovian\n\nGrowing up on a high-gravity world has lent you remarkable endurance. You recover one level of fatigue during a short rest as long as you have only two or fewer levels of fatigue, and you count as size Large when determining your carrying capacity.\n\n### Prodigy\n\nHumans once believed they only used a portion of their total brain, and that using more would give them access to supernatural abilities. Whether through natural or forced evolution, space-time anomalies, or other strange quirks of galactic exploration, some humans have evolved beyond the limitations of the physical. Many people with this gift are marked by some telltale sign of their mental power or their evolution, such as glowing eyes or loss of vestigial or unused traits.\n\nYour natural abilities allow you limited ability to command a potent effect. Choose a level I psionic power. You know your chosen power and you can manifest it once without expending psionic points. You must finish a long or a short rest before you can manifest it in this way again. Your manifesting ability modifier for this trait is the same as the ability score used in the manifesting class in which you have the highest level, or Intelligence if you have no levels in a manifesting class.\n\n### Spirited Traveler\n\nThe power of movement is one of humanity's evolutionary advantages. An ancient human hunting strategy for killing fast game is persistence hunting—following prey relentlessly, shifting between walking and running endlessly until a beast became too exhausted to defend itself. Many humans maintain their health through running, and foot races are a universal favorite game. In a word, humans gifted at running will go far. You have the following traits:\n\n**Desperate Dash.** When you take the Dash action, your movement this turn does not provoke opportunity attacks. During this movement, you gain an expertise die on Athletics checks made to jump, and Dexterity saving throws. Once you use this trait, you cannot use it again until you finish a short rest.\n\n**Marathon Runner.** The first time between each long rest you would gain a level of fatigue, you do not gain that level of fatigue. You still suffer a level of fatigue from finishing a long rest without any Supply.\n\n**Sojourner's Fortitude.** You gain an expertise die on saving throws made to resist fatigue for marching longer than 8 hours.\n\n### Unbound\n\nWhen humans began to venture into deep space, many never settled down. Whether living their lives as asteroid miners within their solar system, living aboard space stations, or as members of generational colony ships, some humans found themselves particularly suited to life within zero gravity. For some, this is evolution in action, for others it is wanderlust turned outward toward the stars. You have the following traits:\n\n**Space Legs.** You are adapted to the unique rigors of zero gravity, suffering minimal disorientation and even showing increased mobility. While in zero gravity, your base speed increases by 10 feet and you gain a climb speed equal to your base speed.\n\n**Vacuum Resistance.** The harsh vacuum of space is an ever-present threat in space travel, but you are adapted to it, for a time. You gain an expertise die to Constitution checks to resist the effects of a hard vacuum, and add your proficiency bonus to the number of minutes you can hold your breath. In addition, you gain resistance to cold damage.\n\n### Human Paragon\n\nWhen you reach 10th level, you are an exemplar of humankind, and you gain one paragon gift from the following list.\n\n### Determined\n\nWhen you are bloodied and make an attack roll or saving throw, you can use this feature to treat the result of the d20 roll as a natural 20. Once you use this feature, you cannot use it again until you finish a short or long rest.\n\n### Enduring Persistence\n\nYou become proficient in your choice of two saving throws.\n\n### Supreme Adaption\n\n***Prerequisite:** Adapted*\n\nYou are now immune to the damage type you were resistant to and gain darkvision to 30 feet (or extend your existing darkvision by that amount).\n\n### Voracious Learner\n\nYou gain an expertise die in each of three different skill or tool proficiencies.\n\n### Wind At Your Back\n\nYour Speed increases by 10 feet. You ignore difficult terrain when you Dash. When you make a melee weapon attack against a creature, until the end of your turn you do not provoke opportunity attacks from it.\n\n**Wild Talent.** Psionic power sometimes simply occurs at random.\n\n-\n\nYou gain the Telekinesis or Telepathy power\n-\n\nAt 3rd level you gain a reservoir with a single 1d4 psi die\n-\n\nAt 5th level you gain a second 1d4 psi die\n-\n\nYour manifestation ability is Intelligence or Charisma, chosen at level 1\n\n**Fast Learner (Human).** With their shorter life spans, humans can acquire knowledge at a higher rate than more long-lived heritages (although not all acquire the wisdom to use it). You gain proficiency in one additional skill of your choice. In addition, you require half as much time as normal to train yourself in the use of a suit of armor, tool, or weapon during downtime.\n\n**Intrepid (Human).** Your survival instinct is remarkably strong. When you make an ability check, attack roll, or saving throw, you can choose to gain an expertise die on that roll. Once you use this trait, you cannot use it again until you finish a short or long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hurroc",
+      "description": "All characters with hurroc heritage share the following traits:",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Hurroc Traits\n\nAll characters with hurroc heritage share the following traits:\n\n**Age.** Hurrocs reach physical maturity at around 18–20 years of age and die of natural causes at around 150.\n\n**Size.** Medium.\n\n**Speed.** 30 feet.\n\n**Lesser Darkvision.** You have darkvision to 30 feet.\n\n**No Use For Doubt.** You gain an expertise die on saving throws against fear effects.\n\n**Adrenal Burst.** Hurroc can use their adrenaline to perform incredible feats of physical prowess. You can choose to gain advantage on any Strength, Dexterity, or Constitution check, attack roll, or death saving throw. Once you have done so, you cannot use this feature again until you have taken a long rest.\n\n### Hurroc Gifts\n\nThe hurrocs' survival prowess does not present in only one form. Like all heritages, they are varied and adaptable, filling a wide range of roles across the cosmos. Choose one of the following gifts.\n\n### Adrenal Surge\n\nThe adrenal glands for which Hurroc are known are even more pronounced in your metabolism. You can use your Adrenal Burst feature a number of times equal to your proficiency bonus between long rests.\n\n### Deadly Horns\n\nYour horns are particularly sharp and are considered to be natural weapons with which you are proficient. You can make a horn attack which deals piercing damage equal to 1d6 + your Strength bonus, and if your target is a creature of your Size or smaller it must succeed on a Strength saving throw vs. your maneuver DC or be knocked prone.\n\n### Indomitable\n\nThe adrenaline which permeates your body lends you courage. You are immune to the frightened condition. Additionally, you can use a bonus action to use your Adrenal Burst feature to recover a number of hit points equal to three times your proficiency bonus.\n\n### Resilient\n\nWhile all hurroc are physically tenacious, you have a particularly tough physique and determined mindset that's unusually difficult to harm. You gain the following traits:\n\n**Naturally Armored.** While you aren't wearing armor, your AC equals 13 + your Constitution modifier. You can use a shield and still gain this benefit.\n\n**Diehard**. When you are reduced to 0 hit points, you are instead reduced to 1 hit point. You cannot use this trait again until you have taken a long rest.\n\n### Hurroc Paragon\n\nThe trials you encounter on your path to 10th level have made you one of the most impressive of your people. Choose one of the following paragon gifts.\n\n### Iron Core\n\n***Prerequisite:** Resilient*\n\nYour adventures have made you one of the hardiest of your kind. You gain one additional hit point per level, as well as resistance to poison damage and an expertise die on saving throws against poison effects. Additionally, your Constitution score increases by 1, to a maximum of 20.\n\n### Unstoppable\n\nYour tenacity and determination know no bounds. You are unaffected by difficult terrain, immune to the slowed condition, and your armor class increases by 1.\n\n### Relentless Pursuit\n\nLike the greatest warriors and hunters of legend, your skill for pursuing your enemies knows little equal. Your base Speed increases by 10 feet. You gain both a climb speed and a swim speed equal to your base Speed. In addition, your dextrous grip means you can climb even on difficult surfaces, including upside down on ceilings, without having to make an ability check. Additionally, you gain an expertise die on Perception and Survival checks made to track."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Keridani",
+      "description": "Characters with the keridani heritage share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Keridani Traits\n\nCharacters with the keridani heritage share a variety of traits in common with one another.\n\n**Age.** Keridani physically mature at a similar rate as humans. They intellectually mature faster, as they possess lifetimes of memories from birth, but their emotional maturity develops at the same rate as their bodies. Keridani can live to be 200 years old without advanced medicine.\n\n**Size.** Medium.\n\n**Speed.** 30 feet.\n\n**Telepathy.**Keridani are able to communicate mentally with others. You can speak telepathically to any creature you can see within 60 feet of you that shares a language with you. This does not give the creature the ability to respond to you telepathically.\n\n**Venomous Mandibles**. Your mandibles are natural weapons, which you can use to make unarmed strikes that deal piercing damage equal to 1d4 + your Strength modifier. A creature damaged by your mandibles makes a Constitution saving throw. The DC for this saving throw is 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d4 poison damage on a failed save. You can use the poison element of this feature number of times equal to your proficiency bonus before you need to take a long rest.\n\n**Adhesive Pads.** Keridani are able to secrete adhesive fluid from their hands and feet, helping them to climb. You gain an expertise die on ability checks made to climb and on saving throws to resist being disarmed.\n\n### Keridani Gifts\n\nKeridani are exemplified by their mental control, their telepathy, and their ancestral memories. In addition to the traits found in your keridani heritage, select one of the following gifts.\n\n### Ancestral Walking\n\nSome keridani have stronger ties to their ancestral memories. They gain access to the skills and wisdom of their ancestors as they lucidly walk through those past lives. Whenever you finish a long rest, choose one skill, tool, or language. You are proficient with the chosen skill, tool, or language until you complete a long rest. If you were already proficient, you instead gain an expertise die.\n\n### Empathic Sense\n\nSome keridani display more sensitive innate psychic ability than others. You are able to sense emotions in creatures you can see. A creature may attempt to hide their emotions from you by making a Deception check vs. your passive Insight.\n\n### Stronger Poison\n\nYour poisonous bite is even more toxic. Your target makes their saving throw against it at disadvantage, and additionally gains the slowed condition upon a failed save. If you do not already have the Venomous Mandibles trait, you gain the Venomous Mandibles trait instead.\n\n### Telepathic Bond\n\nYou can create a mental link between you and up to a number of willing creatures equal to your proficiency bonus. For the next hour, you and the targets can speak telepathically with each other. You need physical contact in order to create the bond, but once it is established it continues to operate no matter the distance, as long as you are on the same plane of existence. After you use this trait, you must complete a long rest before you can use it again.\n\n### Keridani Paragon\n\nIt takes a lifetime of experience to master one's mental abilities. Upon reaching 10th level, you gain one of the following paragon gifts.\n\n### Ancestral Awakening\n\n***Prerequisite:** Ancestral Walking*\n\nYou can channel the skills and strengths of your forebears. Each time you use this feature, choose two ability scores to represent these ancestors. As a bonus action, you can gain an expertise die to all rolls using the chosen ability scores for 1 minute. Once you have used this feature a number of times equal to your proficiency modifier, you can't do so again until you finish a long rest.\n\n### Inscrutable Mind\n\nYour insectoid mind is almost impenetrable. You are immune to effects which would detect or read your thoughts or emotions, and you have advantage on saving throws made to resist the charmed, confused, frightened, or rattled conditions, or to maintain concentration. Finally, you recover one level of strife any time you take a long rest, even if you are not at a haven.\n\n### Telepathic Intrusion\n\n***Prerequisite:** Empathic Sense*\n\nYour empathic sense becomes sensitive enough to read the very thoughts of your targets. You learn the read mind psionic power and can activate it once without expending psionic points. Choose Intelligence, Wisdom, or Charisma to be your manifesting ability for this power. Once you make this choice, you cannot change it. If you have a psychic reservoir and are able to use psionic powers, you can activate this power with those points as normal.\n\n**Telepathy (Keridani).** Keridani are able to communicate mentally with others. You can speak telepathically to any creature you can see within 60 feet of you that shares a language with you. This does not give the creature the ability to respond to you telepathically."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Naato",
+      "description": "Characters with the naato heritage share the following traits:",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Naato Traits\n\nCharacters with the naato heritage share the following traits:\n\n**Age.**Naato are long-lived, reaching adulthood at about the age of 30, and becoming old-aged at around 150 years.\n\n**Size.**Medium.\n\n**Speed.** 30 feet.\n\n**Cold-blooded.** When you take cold damage you are slowed until the end of your next turn.\n\n**Balancing Tail.** You get advantage on ability checks and saving throws made to balance or avoid falling prone.\n\n**Scales.**When you are not wearing armor, your AC is equal to 13 + your Dexterity modifier. You can use a shield and still gain this benefit.\n\n### Naato Gifts\n\nIn addition to the traits found in your naato heritage, select one of the following gifts.\n\n### Amphibious\n\nYou can breathe normally in both air and water and you have a swim speed of 30 feet.\n\n### Camouflage\n\nWhile all naato have some ability to alter their coloring, you can use a bonus action to change the color of your scales to match your surroundings for a period of up to one minute. You gain advantage on Stealth checks. Once you have used this feature you cannot use it again until you have taken a long rest.\n\n### Spiky\n\nWhen a creature grabs you it takes 1d6 piercing damage. Each turn it maintains the grab, it takes this damage again.\n\n### Tail Swipe\n\nYour tail is edged with spikes, making it a potent weapon. You can use a bonus action to make an attack with your tail with a reach of 5 feet, and which counts as a natural weapon and does piercing damage equal to 1d4 + your Strength modifier. Alternatively, if you use it to trip your target with the knockdown basic maneuver, the target makes their saving throw at disadvantage.\n\n### Naato Paragon\n\nUpon reaching 10th level, you become a personification of the ideals of your people. You gain the following paragon gift.\n\n### Perfect Camouflage\n\n***Prerequisite:** Camouflage*\n\nYour camouflage ability becomes more pronounced, enabling you to blend in perfectly with the environment. You can use a bonus action to become invisible. You remain invisible for as long as you continue to use your bonus actions to maintain your camouflage. If you take damage, you must make a Wisdom saving throw against a DC equal to 10 + the amount of damage, or your camouflage ends. Once you have used this feature you cannot use it again until you take a long rest.\n\n### Poison Breath\n\nYou are able to exhale poisonous fumes in a 15-foot cone in front of you. As an action, you exhale poisonous fumes, and all creatures (except yourself and other naato) in the area must make a Constitution saving throw or take poison damage equal to 3d8 + your Constitution modifier. The DC of this saving throw is 8+ your proficiency bonus + your Constitution modifier. You can use this feature a number of times equal to your proficiency bonus, after which you must take a long rest before using it again.\n\n**Amphibious (Naato).** You can breathe normally in both air and water and you have a swim speed of 30 feet.\n\n**Scales (Naato).** When you are not wearing armor, your AC is equal to 13 + your Dexterity modifier. You can use a shield and still gain this benefit."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Sipher",
+      "description": "Characters with the sipher heritage share the following traits:",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Heritage",
+        "requirement": "",
+        "body_md": "### Sipher Traits\n\nCharacters with the sipher heritage share the following traits:\n\n**Age.** Siphers mature more slowly than humans and are typically found to settle down into an adult life in their late 60s. They can live to be nearly 300 years old.\n\n**Size.** Small.\n\n**Speed.**25 feet.\n\n**Darkvision.** You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.\n\n**Hiveminded.** You draw strength from the hivemind, gaining an expertise die when making an Intelligence, Wisdom, or Charisma saving throw. Once you have used this feature you cannot use it again until you have taken a long rest.\n\n**Insightful.** A sipher's life of connectivity grants them a natural intuitive empathy. You gain an expertise die when making Insight checks.\n\n### Sipher Gifts\n\nWhile most siphers are born with a variety of ways to connect to and benefit from the hivemind, some are born without any connection at all. Some siphers are able to harness planetary energy, and use it to directly aid or harm those around them. In addition to the traits found in your sipher heritage, select one of the following gifts.\n\n### Core Child\n\nA sipher born particularly close to a planet's core amidst the heat, may have a particular kind of connection to such places. You have resistance to fire damage.\n\nAdditionally, you are able to superheat yourself for one minute as a bonus action. While superheated, your skin glows red, and your unarmed attacks do fire damage. Any creature which touches you or which hits you with a natural weapon or unarmed attack automatically takes 1d6 fire damage. Once you have superheated yourself, you cannot do so again until you finish a long rest.\n\n### Earthmeld\n\nYou have a burrowing speed of 10 feet. As long as it has not been manipulated with psionic powers, you can use your burrowing speed to move through sand, loose earth, loamy soil, or mud, but not solid rock. You do not naturally leave any sort of tunnel behind, but you can attempt to create a 5-foot by 5-foot wide tunnel in earth or soil by spending extra time and effort shoring up and adding support. This reduces your burrowing speed to 5 feet every 15 minutes.\n\n### Energy Bolt\n\nChoose an energy type from acid, cold, fire, and lightning. As an action you can muster a bolt of planetary energy and make a ranged attack with a range of 30 feet. This attack counts as a natural weapon for you. On a hit, the bolt does damage equal to 1d8 + your Dexterity modifier.\n\n### Hivebound\n\nSome siphers are more connected to the hivemind than others. You can tap into the hivemind to gain advantage on an Intelligence, Wisdom, or Charisma saving throw. You cannot use this feature again until you finish a long rest.\n\n### Planetary Invocation\n\nAs an action you can touch a creature and channel planetary energy. The target regains hit points equal to your level. You can use this feature a number of times equal to your proficiency bonus. Your number of uses resets when you take a long rest.\n\n### Tremorsense\n\nAs long as you are in contact with the ground, you can sense vibrations and use them to pinpoint the location of anything that is moving and also in contact with the ground within 30 feet of you.\n\n### Sipher Paragon\n\nUpon reaching 10th level, you become a personification of the ideals of your people. You gain one of the following paragon gifts.\n\n### Planetary Connection\n\n***Prerequisite:** Core Child*\n\nYou gain immunity to fire damage.\n\n### Hivemind Expertise\n\n***Prerequisite:** Hivebound*\n\nWhenever you would make an ability check, you can use this gift to tap into the hivemind and gain an expertise die on the roll. You can use this gift a number of times equal to your proficiency bonus and regain all uses upon completing a long rest. Additionally, you gain proficiency with Intelligence saving throws. If you already had proficiency, you instead gain an expertise die.\n\n### Warded Mind\n\nYour connection to the hivemind allows you to better ward yourself against psychic attacks. You gain proficiency in Wisdom saving throws (if you already had proficiency, you instead gain an expertise die) and gain an expertise die on all Intelligence, Wisdom, and Charisma saves to resist psionic abilities."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Ancestral Awakening",
+      "description": "You can channel the skills and strengths of your forebears. Each time you use this feature, choose two ability scores to represent these ancestors. As a bonus action, you can gain an expertise die…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Ancestral Walking",
+        "body_md": "You can channel the skills and strengths of your forebears. Each time you use this feature, choose two ability scores to represent these ancestors. As a bonus action, you can gain an expertise die to all rolls using the chosen ability scores for 1 minute. Once you have used this feature a number of times equal to your proficiency modifier, you can't do so again until you finish a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Bellowing Roar",
+      "description": "When you use your Mighty Roar feature, it affects all non-allied creatures within 30 feet of you.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Mighty Roar",
+        "body_md": "When you use your Mighty Roar feature, it affects all non-allied creatures within 30 feet of you."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Cybernetically Superior",
+      "description": "One of your ability scores increases by 2.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "One of your ability scores increases by 2."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Enduring Persistence",
+      "description": "You become proficient in your choice of two saving throws.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "You become proficient in your choice of two saving throws."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Fierce Claws",
+      "description": "Your claws, and your fang-like teeth, are longer and sharper than many of your kind. Your claws and teeth are natural weapons which do damage equal to 1d10 + your Strength modifier. Your claws do s…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Extendable Claws",
+        "body_md": "Your claws, and your fang-like teeth, are longer and sharper than many of your kind. Your claws and teeth are natural weapons which do damage equal to 1d10 + your Strength modifier. Your claws do slashing damage and your teeth do piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Greater Shield",
+      "description": "Your telekinetic shield grants you even more protection. When you are not using a shield, the temporary hit points granted by your Telekinetic Shield feature are doubled to 6 times your proficiency…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Telekinetic Shield",
+        "body_md": "Your telekinetic shield grants you even more protection. When you are not using a shield, the temporary hit points granted by your Telekinetic Shield feature are doubled to 6 times your proficiency bonus."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Greater Telekinesis",
+      "description": "You can freely telekinetically move and manipulate a single object weighing 30 pounds or less which you can see within 100 feet. If the object is held by somebody else, they can make a Strength sav…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Improved Telekinesis",
+        "body_md": "You can freely telekinetically move and manipulate a single object weighing 30 pounds or less which you can see within 100 feet. If the object is held by somebody else, they can make a Strength saving throw against a DC equal to 8 + your Wisdom ability modifier + your proficiency bonus.\n\nIf the object would normally require a Strength check to move, you must make a Wisdom check to move it against the same DC.\n\nYou can only move one object at a time using this feature, and you cannot use it to make attacks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hard As Diamond",
+      "description": "Your crystalline body is as tough as diamond. You gain resistance to slashing and piercing damage.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Your crystalline body is as tough as diamond. You gain resistance to slashing and piercing damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hivemind Expertise",
+      "description": "Whenever you would make an ability check, you can use this gift to tap into the hivemind and gain an expertise die on the roll. You can use this gift a number of times equal to your proficiency bon…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Hivebound",
+        "body_md": "Whenever you would make an ability check, you can use this gift to tap into the hivemind and gain an expertise die on the roll. You can use this gift a number of times equal to your proficiency bonus and regain all uses upon completing a long rest. Additionally, you gain proficiency with Intelligence saving throws. If you already had proficiency, you instead gain an expertise die."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Inscrutable Mind",
+      "description": "Your insectoid mind is almost impenetrable. You are immune to effects which would detect or read your thoughts or emotions, and you have advantage on saving throws made to resist the charmed, confu…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Your insectoid mind is almost impenetrable. You are immune to effects which would detect or read your thoughts or emotions, and you have advantage on saving throws made to resist the charmed, confused, frightened, or rattled conditions, or to maintain concentration. Finally, you recover one level of strife any time you take a long rest, even if you are not at a haven."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Iron Core",
+      "description": "Your adventures have made you one of the hardiest of your kind. You gain one additional hit point per level, as well as resistance to poison damage and an expertise die on saving throws against poi…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Resilient",
+        "body_md": "Your adventures have made you one of the hardiest of your kind. You gain one additional hit point per level, as well as resistance to poison damage and an expertise die on saving throws against poison effects. Additionally, your Constitution score increases by 1, to a maximum of 20."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Jet Propulsion",
+      "description": "You gain a fly speed of 30 feet. Maintaining this speed requires a check after the first minute and every minute after as though you were undertaking a forced march. You gain an expertise die on th…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "You gain a fly speed of 30 feet. Maintaining this speed requires a check after the first minute and every minute after as though you were undertaking a forced march. You gain an expertise die on these checks to avoid fatigue from a forced march."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Lore Upload",
+      "description": "Choose four from the following: Arcana, Culture, Engineering, History, Nature, Religion, and Science. You gain an expertise die on checks using the chosen skills, as well as two specialities of you…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Choose four from the following: Arcana, Culture, Engineering, History, Nature, Religion, and Science. You gain an expertise die on checks using the chosen skills, as well as two specialities of your choice. These specialties must be selected from the chosen skills."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Massive Build",
+      "description": "All axons are strong, but some grow even larger as they get older. You have advantage on all Strength ability checks and saving throws.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "All axons are strong, but some grow even larger as they get older. You have advantage on all Strength ability checks and saving throws."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Perfect Camouflage",
+      "description": "Your Camouflage ability becomes more pronounced, enabling you to blend in perfectly with the environment. You can use a bonus action to become invisible. You remain invisible for as long as you con…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Camouflage",
+        "body_md": "Your Camouflage ability becomes more pronounced, enabling you to blend in perfectly with the environment. You can use a bonus action to become invisible. You remain invisible for as long as you continue to use your bonus actions to maintain your camouflage. If you take damage, you must make a Wisdom saving throw against a DC equal to 10 + the amount of damage, or your camouflage ends. Once you have used this feature you cannot use it again until you take a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Planetary Connection",
+      "description": "You gain immunity to fire damage.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Core Child",
+        "body_md": "You gain immunity to fire damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Poison Breath",
+      "description": "You are able to exhale poisonous fumes in a 15-foot cone in front of you. As an action, you exhale poisonous fumes, and all creatures (except yourself and other naato) in the area must make a Const…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "You are able to exhale poisonous fumes in a 15-foot cone in front of you. As an action, you exhale poisonous fumes, and all creatures (except yourself and other naato) in the area must make a Constitution saving throw or take poison damage equal to 3d8 + your Constitution modifier. The DC of this saving throw is 8+ your proficiency bonus + your Constitution modifier. You can use this feature a number of times equal to your proficiency bonus, after which you must take a long rest before using it again."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Ponderous",
+      "description": "You are so slow and deliberate in your thoughts that you rarely make mistakes. When you make an ability check, any roll of less than 10 on the d20 counts as a 10. This does not apply to attack roll…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "You are so slow and deliberate in your thoughts that you rarely make mistakes. When you make an ability check, any roll of less than 10 on the d20 counts as a 10. This does not apply to attack rolls or saving throws."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Relentless Pursuit",
+      "description": "Like the greatest warriors and hunters of legend, your skill for pursuing your enemies knows little equal. Your base Speed increases by 10 feet. You gain both a climb speed and a swim speed equal t…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Like the greatest warriors and hunters of legend, your skill for pursuing your enemies knows little equal. Your base Speed increases by 10 feet. You gain both a climb speed and a swim speed equal to your base Speed. In addition, your dextrous grip means you can climb even on difficult surfaces, including upside down on ceilings, without having to make an ability check. Additionally, you gain an expertise die on Perception and Survival checks made to track."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Shockwave",
+      "description": "As a bonus action you can emit the energy you consume as a spherical shockwave emanating from you. All creatures within 10 feet of you must make a Strength saving throw with a DC equal to 8 + your…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "As a bonus action you can emit the energy you consume as a spherical shockwave emanating from you. All creatures within 10 feet of you must make a Strength saving throw with a DC equal to 8 + your proficiency bonus + your Constitution modifier. On a failure, the target takes 6d8 force damage and is pushed 10 feet and knocked prone. On a success, the target takes half damage and is not pushed or knocked prone. Once you have used this feature you cannot use it again until you take a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Supreme Adaption",
+      "description": "You are now immune to the damage type you were resistant to and gain darkvision to 30 feet (or extend your existing darkvision by that amount).",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Adapted",
+        "body_md": "You are now immune to the damage type you were resistant to and gain darkvision to 30 feet (or extend your existing darkvision by that amount)."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Systems Upgrade",
+      "description": "Choose two more traits from the Android Gifts section.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Choose two more traits from the Android Gifts section."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Telepathic Intrusion",
+      "description": "Your empathic sense becomes sensitive enough to read the very thoughts of your targets. You learn the read mind psionic power and can activate it once without expending psionic points. Choose Intel…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "Empathic Sense",
+        "body_md": "Your empathic sense becomes sensitive enough to read the very thoughts of your targets. You learn the read mind psionic power and can activate it once without expending psionic points. Choose Intelligence, Wisdom, or Charisma to be your manifesting ability for this power. Once you make this choice, you cannot change it. If you have a psychic reservoir and are able to use psionic powers, you can activate this power with those points as normal."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Unstoppable",
+      "description": "Your tenacity and determination know no bounds. You are unaffected by difficult terrain, immune to the slowed condition, and your armor class increases by 1.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Your tenacity and determination know no bounds. You are unaffected by difficult terrain, immune to the slowed condition, and your armor class increases by 1."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Warded Mind",
+      "description": "Your connection to the hivemind allows you to better ward yourself against psychic attacks. You gain proficiency in Wisdom saving throws (if you already had proficiency, you instead gain an experti…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Paragon Gift",
+        "requirement": "",
+        "body_md": "Your connection to the hivemind allows you to better ward yourself against psychic attacks. You gain proficiency in Wisdom saving throws (if you already had proficiency, you instead gain an expertise die) and gain an expertise die on all Intelligence, Wisdom, and Charisma saves to resist psionic abilities."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Artificial",
+      "description": "Characters raised in the artificial culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the artificial culture share a variety of traits in common with one another.\n\n**I Know A Back Door.** Your lifelong familiarity with robotics and computers gives you an intuitive sense of how they work. You get an expertise die when using hacking tools.\n\n**Pattern Recognition.** You are so used to an environment where everything is ordered and in its place that something unusual sticks out to you like a sore thumb. You gain an expertise die on Investigation checks and initiative rolls.\n\n**Surrounded By Tech.** You gain proficiency in computers and Engineering, and an Engineering specialty in robotics.\n\n**Languages.** You can read, sign, speak, and write Common and Machine."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Backwater",
+      "description": "Characters raised in the backwater culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the backwater culture share a variety of traits in common with one another.\n\n**Blastin' Rats.** You gain proficiency with rifles and land vehicles and gain an expertise die on checks to repair them, even if you do not have the appropriate tools.\n\n**Eye for Parts.** Whether you're at a spaceport, on a space station, or visiting an alien world, you know how to find parts and components for ships, weapons, and armor, as well as where to get the right parts at the right price. So long as you have two hours to work through junk yards and consignment shops, you can get almost any part or material component for 15% below market value.\n\n**Tightened Belt.** On backwater worlds supplies can be scarce. You can go a number of days equal to half your Constitution modifier without suffering any fatigue from lack of Supply.\n\n**Versatile Skill.** Living in a lonely world where the population tends to be very condensed into pockets of civilization means you often need to be self-sufficient just to make it through the day. You gain proficiency in Survival and one other skill of your choice.\n\n**Languages.** You can read, sign, speak, and write Common and one other language.\n\n**Blastin’ Rats.** You gain proficiency with rifles and land vehicles and gain an expertise die on checks to repair them, even if you do not have the appropriate tools."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Belter",
+      "description": "Characters raised in the belter culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the belter culture share a variety of traits in common with one another.\n\n**All Hands on Deck.** From an early age you got to know the machines of your asteroid hopper, and as you grew up you were instructed on their care and maintenance. You gain proficiency in the Engineering skill and space vehicles. In addition, when you undertake the Repair journey activity, you count your result as one higher. Critical failures become failures, failures become successes, and successes become critical successes. If you roll a critical success, you can remove an additional critical malfunction of your choice.\n\n**Gauge Threat.**Growing up on asteroid hoppers and the space stations where you dropped your cargo, you learned how to pick out the petty toughs from the actual threats. You can use an action to make either an Insight check against a DC equal to the target's passive Deception check score (or an Engineering check in the case of androids and other constructs) against a creature you can see within 60 feet. On a success, you learn the creature's Challenge Rating. (or level in the case of a creature with character levels).\n\n**Vent-Rat.** As a child and young adult you got skilled at hiding in cramped spaces, particularly if you were boarded. You gain an expertise die when making a Stealth check in cramped spaces and can move at full speed while squeezing.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Drifter",
+      "description": "Characters raised in the drifter culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the drifter culture share a variety of traits in common with one another.\n\n**At The Ready.** You developed the habit of keeping your tools on your person for quick access. You are proficient with a tool of your choice. Taking the Use an Object action to use this tool is a bonus action for you.\n\n**Familiar Operations.** Living in a space colony means you are well-versed in such systems. You gain proficiency in Engineering, and with space vehicles or computers. You also gain an expertise die on checks with the chosen skill that involve working with your home ship or station or similar system.\n\nIn addition, being born into a life in the cold blackness has made you mentally resilient. You gain an expertise die on checks to resist becoming rattled or suffering a level of strife.\n\n**System Hotwire.** Your familiarity with starships and space stations allows you to optimize their systems. Choose two deck types. Up to three times per long rest, when you make a system maneuver through those decks, you can reduce the power point cost of the maneuver by 1, to a minimum of 0. You can change your chosen deck type over the course of a long rest.\n\n**Void Native.** You know how to maneuver easily with little gravity. Zero-g does not count as difficult terrain for you. When you make a Dexterity check to maneuver in zero- or low-gravity conditions, any rolls under 10 count as 10 instead.\n\n**Languages.** You can read, sign, speak, and write Common and two other languages."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Enlightened",
+      "description": "Characters raised in the enlightened culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the enlightened culture share a variety of traits in common with one another.\n\n**Defensive Training.** Self-cultivation also includes the practice of meditation and martial arts. Choose one of the following:\n\n- *Student of the Body:* Choose one 1st degree combat maneuver from any tradition. Once per short rest, you can use this combat maneuver without spending exertion.\n- *Student of the Mind:* You learn one psionic reflex. Your psionic ability for this trait is your choice of Intelligence, Wisdom, or Charisma.\n\n**Inner Path.** Your people value cultivating the intellect and spirit, so you can always find your way in life. Choose two from History, Insight, Nature, Religion, Performance, or Science. You have proficiency in the chosen skills.\n\n**Artisan.** You have proficiency in a musical instrument or artisanal tools.\n\n**Languages.** You can read, sign, speak, and write Common, plus three other languages."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Honorbound",
+      "description": "Characters raised in an honorbound culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in an honorbound culture share a variety of traits in common with one another.\n\n**Gentler Pursuits.** While combat and physical capabilities are important to your culture, there is little respect for one who spurns intellect and beauty. You are proficient with your choice of either Culture, Performance, two musical instruments, or two artisan's tools.\n\n**Peak Performance.** You have trained relentlessly to become a paragon of physical capability. Choose two from Athletics, Acrobatics, or Intimidation. You are proficient with the chosen skills.\n\n**Save Face.** You are careful not to show weakness, lest your capabilities or dedication be questioned. If you miss with an attack roll or fail an ability check, you can gain a bonus to the roll equal to the number of allies you can see within 30 feet of you (maximum +3), possibly changing a failure into a success. Once you use this trait, you cannot do so again until you finish a short or long rest.\n\n**Weapon Training.** You have been taught the ways of combat from an early age. You gain proficiency with 2 martial weapons of your choice and with starship weapons.\n\n**Languages.** You can read, sign, speak, and write Common, plus one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Imperium",
+      "description": "Characters raised as an imperium subject share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised as an imperium subject share a variety of traits in common with one another.\n\n**Conscript.** All citizens must register for the draft and receive basic training packets and educational courses on blaster safety, as well as basic vehicle skills. You are proficient with pistols and rifles. You also have proficiency with land, air, and space vehicles.\n\n**Sheltered Education.** Those at the safe center of empires often have privileged access to fine teachers and the opportunity to follow academic interests that might otherwise be too impractical. You gain proficiency in History and either Culture, Nature, Performance, or Religion.\n\n**Station in Society.** As a citizen of the empire you benefited from some measure of station that those outside your society did not. When interacting with merchants from a sector associated with your empire, you are able to use your station to secure a 10% discount on most goods and services.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mercantile",
+      "description": "Characters raised in a mercantile culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a mercantile culture share a variety of traits in common with one another.\n\n**Accumulated Wealth.** You start play with twice the credits you ordinarily would.\n\n**Expert Trader.** Negotiation is a fundamental skill. You gain proficiency in Culture, Insight, and Persuasion.\n\n**Quick Valuation.** You can readily determine the value of any object by examining it for one minute.\n\n**Languages.** You can read, sign, speak and write Common and two other languages."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Militant",
+      "description": "Characters raised in a militant culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a militant culture share a variety of traits in common with one another.\n\n**Dueling Challenge.** You can issue a challenge of single combat to a single creature you can see who can hear and understand you. If that creature accepts your challenge, you enter a duel with them. When engaged in a duel, you gain an expertise die on your attack rolls. If any other creature attacks your foe, or assists you in any manner, you no longer gain that expertise die.\n\n**Military Traditions.** You are proficient in History, and gain a specialization in military history. You are also proficient with light armor, simple weapons, starship weapons, one martial weapon of your choice, and your choice of land, air, or space vehicles.\n\n**Languages.** You can read, sign, speak and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pre-Industrial",
+      "description": "Characters raised in a pre-industrial culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a pre-industrial culture share a variety of traits in common with one another.\n\n**Rural Life.** You are proficient in Animal Handling, Nature, and Survival. Additionally, you are proficient in your choice of artisan's tools, a musical instrument, or smith's tools.\n\n**Simple Cooking.** You gain an expertise die on saving throws made to resist the effects of poisons.\n\n**Temporary Expert.** You pick up new skills quickly. Each time you gain a level, you may choose to lose proficiency in one skill or tool and gain proficiency in a different skill or tool in its place. You cannot trade a skill proficiency for a tool proficiency, and vice versa.\n\n**Weather Sense.** After observing an area for 1 minute, you can predict the weather in this terrain within the next 24 hours. You cannot foresee non-natural changes, but you can use an action to make an Insight or Perception check to notice them.\n\n**Languages.** You can read, sign, speak and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Rebel",
+      "description": "Characters raised in a rebel culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a rebel culture share a variety of traits in common with one another.\n\n**Beacon of Hope.** Once per long rest, if you have inspiration, you can use your reaction to transfer it to another ally within 30 feet.\n\n**Born Fighter.** Raised in near-constant conflict, you gain an expertise die to resist the frightened and rattled conditions. Additionally, you are proficient with pistols, rifles, and one martial melee weapon of your choice.\n\n**Versatile.** Your people are adept at mastering skills necessary to survive. Choose two from Athletics, Science, Stealth, and Survival. You are proficient with the chosen skills as well as space vehicles or computers.\n\n**Languages.** You can read, sign, speak, and write your native language, Common, and two other languages of your choice."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Rustic",
+      "description": "Characters raised in a rustic culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a rustic culture share a variety of traits in common with one another.\n\n**Natural Movement.** You gain your choice of either a climb speed or a swim speed equal to your base Speed.\n\n**Hidden Technology.** You are adept at making technology blend into the surroundings. You can hide a number of items equal to your proficiency modifier which you are carrying and which weigh 5 pounds or less about your person; these items will not be noticed unless you are searched, in which case the searcher must make an Investigation check opposed by your Sleight of Hand check to discover them.\n\n**Outdoor Living.** You have proficiency in Survival and Nature, and one set of tools.\n\n**Languages.** You can read, sign, speak and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Stoic",
+      "description": "Characters raised in a stoic culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a stoic culture share a variety of traits in common with one another.\n\n**Defensive Training.** Self-cultivation includes effective countermeasures. Choose one of the following:\n\n- *Student of the Body:* Choose one 1st degree combat maneuver from any tradition. Once per short rest, you can use this combat maneuver without spending exertion.\n- *Student of the Mind:* You learn one psionic reflex. Your psionic ability for this trait is your choice of Intelligence, Wisdom, or Charisma.\n\n**Unshakable.** You are immune to the effects of the rattled condition and gain an expertise die on saving throws made to resist being charmed, frightened, paralyzed, poisoned, stunned, or put to sleep.\n\n**Scientific Upbringing.** You have proficiency in Science and with computers.\n\n**Languages.** You can read, sign, speak and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Technetronic",
+      "description": "Characters raised in a technetronic culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a technetronic culture share a variety of traits in common with one another.\n\n**Enclave Specialization.** You have grown up learning a particular scientific approach, as much a part of your identity as the color of your eyes. You gain proficiency with your choice of computers and one other specialist tool and your choice of land, air, or space vehicles. Also, you gain proficiency with Science and one of your choice from Engineering, Medicine, or Nature.\n\n**Hereditary Expert.** You gain two specialities from Science or the skill you chose from Enclave Specialization. In addition, you know the related jargon so well, you can always use it to assert something confidently. When you use either Deception or Persuasion to make a point related to these specialties, you gain your expertise die from the specialty and use your choice of Intelligence or Wisdom for your ability check.\n\n**Ingrained Expertise.** You gain an expertise die on Science checks, to a maximum of 1d10, exceeding the usual limit on expertise die.\n\n**Languages.** You can read, sign, speak, and write Common, Machine, and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Underclass",
+      "description": "Characters raised in the underclass culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the underclass culture share a variety of traits in common with one another.\n\n**Faceless.** Few truly see those of your social standing as individuals, and you've learned to use this to your advantage. You gain an expertise die to Deception, Persuasion, Stealth and disguise kit checks made to pose as a servant (such as custodial crew, wait staff, or the like), likely granting you access to areas where you would otherwise be unable to access, and to move unobtrusively through such spaces (though doing so still likely requires an appropriate uniform or other prop). Additionally, you gain an expertise die on Stealth checks to blend into crowds.\n\n**Good in a Pinch.** You are used to defending yourself by whatever means available. You are proficient with improvised weapons.\n\n**One Step Ahead.**Growing up on the wrong side of everything has taught you to be hyper aware of authority figures. You gain an expertise die to Insight and Perception checks made to spot active-duty law enforcers, such as police and security, and to discern plainclothes police, undercover security, and the like as being in disguise.\n\n**Pull Together.** Relying and being relied upon by your community makes you adept at lending a hand. You can perform the Help action as a bonus action.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Union",
+      "description": "Characters raised in a union culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a union culture share a variety of traits in common with one another.\n\n**Broad Education.** Your education was through and broad. Choose two skills from the following list: History, Nature, Religion, Science. You are proficient in those skills and with the use of computers.\n\n**Diverse Worlds.** Accustomed to meeting beings from other worlds, you are proficient in Culture.\n\n**Good Healthcare.** You had ready access to excellent healthcare. Your hit point maximum increases by one hit point per character level and you gain an expertise die when making saving throws against an illness or disease.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Urbanite",
+      "description": "Characters raised in the urbanite culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in the urbanite culture share a variety of traits in common with one another.\n\n**Crowd Proficiency.** Choose one of the following skills: Deception, Persuasion, Sleight of Hand, or Stealth. You gain proficiency in that skill.\n\nAdditionally, you have an expertise die on checks to use the chosen skill on or while in a crowd, such as pickpocketing in a packed train or asking around a teeming tourist attraction for directions.\n\n**Opportunistic.** You are quick to act when the opportunity presents itself. A number of times equal to your proficiency bonus, you can add your expertise die to your initiative roll or move up to your Speed as a bonus action.\n\n**Pseudo-Polyglot.** Pick two languages you do not know. You cannot speak, write, or sign in these languages, but you can understand and read them. You also gain an expertise die to Culture or Insight checks to discern what is being said in a language you are unfamiliar with.\n\n**Starting Line.** Your family or upbringing determined what kind of opportunities you had when young, though you may have chosen a different crowd. Choose one of the following:\n\n- *Boarding School:* You are proficient in your choice of either Culture and History.\n- *Street-Roamer:* You are proficient in your choice of either Insight or Survival.\n- *Trade Institute:* You are proficient in your choice of either Engineering, or two tools.\n\n**Urban Exposure.** You're used to the stressors of city life. You gain an expertise die on saving throws against environmental effects such as intense heat, smog, or bright lights.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Virtual",
+      "description": "Characters raised in a virtual culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a virtual culture share a variety of traits in common with one another.\n\n**Digital Literacy.** You are proficient with computers and gain an expertise die on checks using them and hacking tools.\n\n**Information Overlay.** You can navigate and access data much faster than others. During a short or long rest, you may choose to become proficient with one skill, weapon, or tool of your choice. You remain proficient with your chosen skill, weapon, or tool until you choose another.\n\n**Neural Interface.** In addition to your normal starting gear, you begin play with a portable computer, uplink, and set of hacking tools that are integrated into your brain or neural processor, all of which your are proficient with. Assuming that you have the proper credentials, these tools allow you to access a network through purely mental commands, although you still need physical proximity to an access point for certain procedures.\n\n**Languages.** You can read, sign, speak, and write Common and Machine."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Warped",
+      "description": "Characters raised in a warped culture share a variety of traits in common with one another.",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Characters raised in a warped culture share a variety of traits in common with one another.\n\n**Mindwarps.** Nobody quite understands how warped minds work. Creatures attempting to make Intimidation or Persuasion checks vs. a creature from a warped culture do so at disadvantage.\n\n**Ghostly Allies.** The ghosts which the warped interact with are able to impart information. You may ask the Narrator one yes/no question, which they will answer truthfully. Once you have used this feature you cannot use it again until you take a long rest.\n\n**Warped Psionics.**Choose one psionic reflex. You are able to use this reflex even if you have no psionic class features. Once you have used this feature you cannot use it again until you take a long rest.\n\n**Languages.** You can read, sign, speak, and write Common and one other language."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Academy Graduate",
+      "description": "Ability Score:+1 to Intelligence and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score:**+1 to Intelligence and one other ability score.\n\n**Skill Proficiencies:** Choose two from Engineering, History, Medicine, Nature, and Persuasion.\n\n**Weapon Proficiencies:** You are proficient in space vehicles and starship weapons.\n\n**Tool Proficiencies:** Choose two from computers, multi-scanners, and space vehicles, plus one additional tool of your choice.\n\n**Languages:** You can read, sign, speak, and write any two additional languages of your choice.\n\n**Suggested Equipment (Cost 60 credits):** fleet uniform, individual communication device (badge), tactical baton.\n\n***Feature: Fleet Rank.*** You hold military rank in the Fleet, whether you are in active duty or in the reserves. You can use the Fleet's vast resources under request, though such use is scrutinized by your superiors. Minor information or replacement equipment is expected, but access to more powerful equipment (such a starship) or classified information will be harder to justify and may be outright denied without further explanation.\n\n***Adventures and Advancement.*** In the course of your voidrunners, if you engage with alien civilizations in a respectful and peaceful manner, you might achieve a promotion. If you do so, use of your fleet rank feature becomes easier and, at the Narrator's discretion, you might be awarded command over your own starship.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.nF5nXf7WZhcXkMt9 caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.4okK95WuTwxP4mkM caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Celebrity",
+      "description": "Ability Score Increases: +1 to Charisma and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Skill Proficiencies:** Performance and either Insight or Persuasion.\n\n**Tool Proficiencies:** Any one artisan tool or musical instrument, disguise kit.\n\n**Suggested Equipment (Cost 32–80 credits):** Any instrument, costume, disguise kit.\n\n***Feature: Star Power.*** Unless you put active effort into disguising yourself, you're instantly recognized on your home planet, as well as a number of settled planets or capitol ships equal to half your Charisma modifier. These locations must have access to the network that made you famous. Work with the Narrator to make sure your selections make sense for the story being told. While at one of these locations, you and your companions are treated to a rich lifestyle by a fan, as long as you indulge them with appearances at parties and the like. Being recognized can be a double-edged sword, however. There may be no such thing as bad publicity, but there's no end of bad intentions.\n\n***Adventures and Advancement.*** You might not be actively pursuing the limelight right now, but you still have influence that grows with every mission you undertake. Powerful figures will seek you out to endorse or decry certain people or policies as the media clamors for your opinions. The more you accept these jobs and lean into your role, the more well known you become until your face is seen across the galaxy. You gain the benefits of your Star Power feature on every settled planet.\n\n***Connection and Memento***. Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.EdKFqOgXCBMJkcOw caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.PwaFNv6gZmgJndif caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Clone",
+      "description": "Ability Score Increases: +1 to each of any two ability scores.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to each of any two ability scores.\n\n**Skill Proficiencies:** Choose any two skills.\n\n**Tool Proficiencies:** Choose any one tool or vehicle proficiency.\n\n**Suggested Equipment (Cost 0 credits):** Basic clothing.\n\n***Feature: Rapid Healing.*** Your genetic makeup allows you to heal slightly faster than most others. When you spend a hit die to recover hit points, you recover an extra hit point per die.\n\n***Adventures and Advancement.*** You were a clone of somebody–your template–and they may decide to seek you out, either to know you, or to destroy you. Alternatively, the facility which created you may seek to recover you.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.8GSjfur1s9o8WMo3 caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.7NTVTy4VfsmdBuL6 caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Convict",
+      "description": "Ability Score Increases: +1 to Constitution and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to Constitution and one other ability score.\n\n**Skill Proficiencies:** Insight and either Athletics, Intimidation, or Sleight of Hand.\n\n**Languages:** One of your choice\n\n**Suggested Equipment (Cost 6 credits):**Common clothes, crowbar, light blade.\n\n***Feature: Prison Lessons.*** Incarceration affects different people differently. Choose one of the following options.\n\n*Hardened Reputation.* You gain an expertise die on Intimidation checks against other former prisoners, criminals, and others who know how tough those who have served time can be.\n\n*Cell-Dwelling Scholar*. You spent your time locked up reading anything you could get your hands on, but had a particular interest that you studied over all others. You gain a skill specialty of your choice from either Arcana, Culture, Engineering, History, Nature, Science, or Religion.\n\n***Adventures and Advancement.*** You may occasionally meet someone you knew from your time as a prisoner or one of the parties who put you there. They will be interested to see how you are using your freedom. Depending on how you play your cards, you may acquire the services of up to 8 bandits who may form the start of a new gang or an organization devoted to something less nefarious, depending on the example you set.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.O1p5OtFdIMmKfHKk caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.fYk4RdTdoGvc9rcZ caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Detective",
+      "description": "Ability Score Increases: +1 to your choice of Intelligence or Wisdom, plus one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to your choice of Intelligence or Wisdom, plus one other ability score.\n\n**Skill Proficiencies:**Investigation, and either Deception, Perception, or Stealth.\n\n**Tool Proficiencies:** Choose two from computers, hacking tools, thieves' tools.\n\n**Suggested Equipment (Cost 29 gold):** Data wafer, flashlight, handcuffs, plastic mirror, synthetic rope (50 feet), traveler's clothes.\n\n***Feature: On The Case.*** You gain an expertise die when making Investigation or Insight check.\n\n***Adventures and Advancement.*** Your employer, practice, precinct, or patron provides you with as much detective work as you could desire, including administrative work during your downtime.\n\nAfter you crack an important case, big names will seek you out to have you on retainer—to have you at their beck and call. If you accept this high profile patronage, you acquire a yearly retainer fee, which accrues wealth yearly and allows you to live a rich lifestyle.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.7ZlYRT2949gLDSXP caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.YqPRsqDZQizKF24r caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Devotee",
+      "description": "Ability Score Increases: +1 to your choice of Charisma or Wisdom, plus one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to your choice of Charisma or Wisdom, plus one other ability score.\n\n**Skill Proficiencies:** Religion, and either Arcana, Insight, Performance, or Persuasion.\n\n**Tool Proficiencies:** Any one artisan tool or musical instrument.\n\n**Language Proficiencies:** You can read, sign, speak, and write an additional language of your choice.\n\n**Suggested Equipment (Cost 37 credits):** Acoustic guitar, sacred amulet, traveler's clothes.\n\n***Feature: Convene the Flock.*** You can use your religious training to convene a spiritual space, such as to meditate, deliver a sermon, or discuss occult matters. When you do, determine the size and effectiveness of the gathering with a Wisdom or Charisma check using one of your devotee skill or tool proficiencies. In a public livestream or while in a city, capital ship, or other highly populated area, on a result other than a natural 1, you attract a crowd of people no smaller than your Charisma or Wisdom score (whichever is better).\n\n***Adventures and Advancement.*** Certain attendees of your flock might come to you in a moment of crisis, seeking help for spiritual matters, interpersonal problems, unexplained phenomena, or the like.\n\nSolving these problems spreads word of your activities, which popularizes your outreach and mission, granting you a following of your own. You gain the free service of up to 4 devotees (use the stats for an Acolyte) , and when you convene your flock the minimum size is multiplied by your character level.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.FL3ZcrgkVRHZa1ex caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.r6jBOEceQW9mhvpZ caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Diplomat",
+      "description": "Ability Score: +1 to Charisma and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score:** +1 to Charisma and one other ability score.\n\n**Skill Proficiencies:** Persuasion and Insight.\n\n**Tool Proficiencies:** Computers and space vehicles.\n\n**Languages:** You can read, sign, speak, and write an additional three languages of your choice.\n\n**Suggested Equipment (Cost 20 credits):** formal clothes, a book on the culture you're currently studying, signet ring, a data wafer expressing the goodwill of your country or employer.\n\n***Feature: Diplomatic Language.*** Even if you don't know a creature's language, if you can listen to their speech (or engage with their communicatory means, if it's not a speech-based language) for one hour you can make out enough of their language to understand simple meaning. You can't grasp elaborate ideas, but you can get the gist of what they're saying. Your own communication is much more limited-basically \"yes\" and \"no\", adjusted for tone.\n\n***Adventures and Advancement.*** As you learn about more cultures and travel across space, your name becomes known. Your growing fame (or infamy) in diplomatic circles causes you to be invited for social events such as concerts, birthday dinners and art exhibits. Certain planets might want to hire you as an attachee for special jobs or even get you as an official diplomatic representative.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.K0iZvfy2bxT4kcPb caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.oXlVjQ2iPp6U78rx caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Employee",
+      "description": "Ability Score: +1 to Charisma and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score:** +1 to Charisma and one other ability score.\n\n**Skill Proficiencies:** Deception and either Engineering, Intimidation, or Persuasion.\n\n**Tools:** Computers, land or space vehicles.\n\n**Languages:** You can read, sign, speak, and write an additional language of your choice.\n\n**Suggested Equipment (60 credits):** formal clothes, individual computing device, any game set.\n\n***Feature: Ruthless Work Ethics.*** You still remember how your old bosses used to think, with an eye towards results and no concern towards the wellbeing of others. When you are involved in a group check, if you succeed, you can transform another character's failure into success, but that character must spend a hit die.\n\n***Adventures and Advancement.*** It's more likely that your corporate past is going to bring you trouble as you adventure more and more. Life as a voidrunner might put you against the corporation itself, and is more than likely to force you to face the consequences of choices you made back in the company days. Worse, your exploits might intrigue the company enough that they want you back. And no one knows better than you that they don't take no for an answer.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.gVa86WbTWLKGtug1 caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.GTnJPlrIGYUfbkTF caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Gambler (VRC)",
+      "description": "Ability Score Increases: +1 to Charisma and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Skill Proficiencies:** Deception, and either Insight or Sleight of Hand.\n\n**Tool Proficiencies:** Gaming set (dice set, playing cards set).\n\n**Suggested Equipment (Cost 16 credits):** Fine clothes, dice set, playing card set.\n\n***Feature: Lady Luck.*** Each week you may attempt a \"lucky throw\" to support yourself by gambling. Roll a d6 to determine the lifestyle you can afford with your week's winnings (1–2: poor, 3–5: moderate, 6: rich).\n\n***Adventures and Advancement.*** Once you've had more than your fair share of lucky throws, you attract the attention of richer opponents. You add +1 to all your lucky throws. Additionally, you and your friends may be invited to exclusive games with more at stake than money.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.mqxIiRMwfC3tHXRA caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.CqQKheL3p7HCHpt9 caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Miner (VRC)",
+      "description": "Ability Score Increases:+1 to Constitution and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:**+1 to Constitution and one other ability score.\n\n**Skill Proficiencies:** Engineering and Survival.\n\n**Tool Proficiencies:** Multi-scanners and land vehicles.\n\n**Suggested Equipment (Cost 177 credits):** Flashlight, gas mask, multitool.\n\n***Feature: Danger Sense.*** You are accustomed to underground hazards and know how to avoid them. You gain an expertise die on skill checks made to detect a trap or hazard.\n\n***Adventures and Advancement.*** Hardship breeds strong bonds, and you feel a connection to those you left behind. Perhaps you may get the opportunity to return and make their lives better in some way, or get revenge on the organization which exploited you.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.51RxA0t34HLL3qlR caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.YsRtKbid2UyN148E caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pilot",
+      "description": "Ability Score Increases:+1 to Constitution or Dexterity and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:**+1 to Constitution or Dexterity and one other ability score.\n\n**Skill Proficiencies:** Perception and either Acrobatics or Performance.\n\n**Tool Proficiencies:** Air vehicles, space vehicles, and engineer's toolbox.\n\n**Weapon Proficiencies:** Starship weapons.\n\n**Suggested Equipment (Cost 20 credits):** uniform, flashlight, first aid kit.\n\n***Feature: Piloting Instincts.*** With your experience as a pilot you know how to anticipate and power through challenges behind the control column. You gain an expertise die on saving throws made while piloting a flying vehicle.\n\n***Adventures and Advancement.*** You may be flying for voidrunners now, but whatever organization you flew for before may want you for a special job, or they might go after you for wrecking their ship with your hot-rodding. An accomplished pilot is useful for any number of endeavors and you may find your services are desperately needed. Your pilot's credentials may even be able to get you jobs that can take you and your allies off-world.\n\n***Connection and Memento***. Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.XaFzdMd2Y3TDrREy caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.NWTcnpjWT1GwQze9 caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Preserver",
+      "description": "Ability Score Increases: +1 to your choice of Intelligence or Wisdom and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to your choice of Intelligence or Wisdom and one other ability score.\n\n**Skill Proficiencies:** Culture and one other skill of your choice, which represents the knowledge you bear.\n\n**Tool Proficiencies:** One artisan tool of your choice and one musical instrument.\n\n**Suggested Equipment (Cost 10–87 credits):** musical instrument, any set of artisan's tools except alchemist's supplies, traveler's clothes, pen and notebook\n\n***Feature: Bearer of the Flame.*** You are almost universally respected by those of your culture (or those whose family once was) and are expected to share your knowledge with them—teaching traditional arts, performing religious ceremonies, and the like. In exchange, such communities (which may be neighborhoods, districts, settlements, or similar groups) will provide you and your companions food, lodging, and a moderate lifestyle.\n\nAlternately, the Narrator may say that you have similarly caught the interest of other such groups, such as academic institutions or fellow historians, and can gain the same benefit from them.\n\n***Adventures and Advancement.*** Once you have made a name for yourself, people may approach you out of respect for your specialized knowledge. After aiding such folk, whether by helping in preservation methods of their own, shielding them from persecution, or recovering lost artifacts and the like, you may be granted access to restricted archives (such as those necessary for a DC 25 knowledge check) and files. You may also be asked to speak on your culture by academies and other institutions of learning.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.N2nOhFDcIdSzIw3A caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.ZLRQMmaGaKUFSY4o caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Salvager",
+      "description": "Ability Score Increases: +1 to Wisdom and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to Wisdom and one other ability score.\n\n**Skill Proficiencies:** Engineering and Investigation\n\n**Tool Proficiencies:** Land, water, and space vehicles, computers, multi-scanners, engineer's toolbox.\n\n**Suggested Equipment (Cost 18 credits):** Chemical light stick (5), common clothes, earplugs, entrenching tool, flashlight, plastic mirror, spraypaint, synthetic rope (50 feet)\n\n***Feature: Multitasker.*** You've developed a keen eye for useful material and pick it up almost without thinking. While traveling you can undertake two journey activities instead of one, as long as one of them is Salvaging.\n\n***Adventures and Advancement.*** No matter where you go, you don't forget your roots. Salvagers are usually among some of the most vulnerable of a given population, and either are or live with young children, the elderly, the unhomed, and the impoverished. The more you lend aid to such folk, the more the whisper network about you grows, even from port to port. Often overlooked, a child or beggar may come to you with important information they overheard. Furthermore, you can consult the whisper network yourself. If you roll lower than a 15 on an Investigation check to gather information while in a space port, capital ship, or city, your roll is treated as a 15.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.gs44BAqbtjbz9s46 caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.loqNJbK4zjZrU2Gw caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Socialite",
+      "description": "Ability Score Increases: +1 to Charisma and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Skill Proficiencies:** Culture, History, and either Insight or Persuasion.\n\n**Tool Proficiencies:** One gaming set.\n\n**Suggested Equipment (Cost 21 credits):** fine clothes, gaming set, signet ring.\n\n***Feature: Well-Connected.*** You don't know every old money family in the galaxy, but you do know a friend of a friend most of the time. On most settled planets such families will offer you (and your companions, if they comport themselves properly) a rich lifestyle, as well as assistance, such as weapons repairs, invitations to upscale parties, and the like. Be cautious, however, as being associated with certain families may carry a degree of risk.\n\n***Adventures and Advancement.*** Since you insist on gallivanting about, your family (and perhaps those they are allied with) will expect you to be useful on occasion: discreetly settle a score, keep a certain scandal from reaching the press, serve as a representative of your family's interests at a political or social event. If you continue to advance the agenda of the rich and powerful you gain the free service of 4 cadets from a private security firm. Additionally, you and your group will find yourselves invited to exclusive clubs and gatherings, opening doors to opportunities and clientele you would otherwise never have access to.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.vA5JxfBUtEFUIpCD caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.1MJY33I4jHVvvXUw caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Soldier (VRC)",
+      "description": "Ability Score Increases:+1 to Strength and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score Increases:**+1 to Strength and one other ability score.\n\n**Skill Proficiencies:** Athletics, and either Engineering or Intimidation.\n\n**Tool Proficiencies:** One type of gaming set.\n\n**Languages:** One of your choice.\n\n**Suggested Equipment (Cost 5 credits):** Uniform, common clothes, 7 days rations.\n\n***Feature: Military Bearing.*** Soldiers recognize their own. Off duty soldiers are usually willing to trade tales and gossip with you. On duty soldiers, while not obeying your orders, are likely to answer your questions and treat you respectfully on the off chance that you're an unfamiliar officer who can get them in trouble.\n\n***Adventures and Advancement.*** You will occasionally run into old comrades, some of whom may need favors. If you perform a few celebrated martial deeds your old military outfit (or a new one) is likely to offer you an officer's rank. You gain the free service of up to 8 troopers. Your new commanders will occasionally give you objectives: you will be expected to act independently in order to achieve these objectives.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.MltGOVf8FSWnC2cn caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.gQZTwgiBMVnZ4AeK caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Space Pirate",
+      "description": "Ability Score:+1 to Strength or Dexterity and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score:**+1 to Strength or Dexterity and one other ability score.\n\n**Skill Proficiencies:**Athletics, Deception.\n\n**Tools:** Engineer's toolbox, weapon and armor maintenance tools, space vehicles.\n\n**Weapon Proficiences:** Starship weapons.\n\n**Languages:** You can read, sign, speak, and write an additional language of your choice.\n\n**Suggested Equipment (Cost 35):** antiseptic, fine clothes, stun stick, pistol.\n\n***Feature: Rough Living.*** You know how to make do with very little, even in open space. You can go a number of days equal to half your Constitution modifier without suffering any fatigue from lack of Supply.\n\n***Adventures and Advancement.*** Aside from the violence and greed, life as a voidrunner is not that different from life as a pirate. With a few adventures under your belt, perhaps enough money to get your own pirate ship, you might even consider: why not? On the other hand, your old crew might have different ideas, and any survivors from previous raids definitely have grudges of their own.\n\nOnce you have won enough fame, through either legal or illicit means, your name becomes synonymous with high adventure( and potentially a handsome reward). Your reputation means informants are eager to bring you news of\npotential targets and also brings you the services of 8 aspiring crewmates (use stats for a bandit).\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.zQEv2xgDx2Ob3xic caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.HnAGWBTtt0M1KzHD caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Student",
+      "description": "Ability Score:+1 to Intelligence and one other ability score.",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Ability Score:**+1 to Intelligence and one other ability score.\n\n**Skill Proficiencies:** Choose two from Engineering, History, Medicine, Nature, and Persuasion. You gain proficiency in both, and a specialization in one of them.\n\n**Tool Proficiencies:**Choose one from computers, multi-scanner, and medical pouch.\n\n**Languages:** You can read, sign, speak, and write one additional language of your choice.\n\n**Suggested Equipment (Cost 125 credits):** individual communication device, portable computing device.\n\n***Feature: Qualified.*** You have a qualification in your chosen area of expertise. When in a non-hostile urban area, you are able to gain access to major educational institutions during normal working hours in order to perform research or access specialized equipment.\n\n***Adventures and Advancement.*** In the course of your studies, you may gain higher level qualifications and greater recognition in your field, or even publish a text. Those who are dedicated to the same academic field as you will recognise your name.\n\n***Connection and Memento.*** Roll 1d10, choose, or make up your own.\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.a3D1RD7hSHoxBmge caption=false cite=true rollable=true]\n\n@Embed[Compendium.a5e.a5e-roll-tables.RollTable.FjGROwEe9SWVN0AM caption=false cite=true rollable=true]"
+      },
+      "reference": "Voidrunner's Codex"
+    }
+  ]
+}
