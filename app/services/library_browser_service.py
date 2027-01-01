@@ -1208,6 +1208,10 @@ def filter_character_options(
         "feat": 5,
         "feature": 6,
     }
+    um5_only_scope = (
+        source_system == SheetStyle.UM5.value
+        or (source_system == "__all__" and bool(rows) and all((r.source or "") == SheetStyle.UM5.value for r in rows))
+    )
     out: list[tuple[GlobalAbility, dict]] = []
     for r in rows:
         info = extract_character_option(r)
@@ -1222,12 +1226,17 @@ def filter_character_options(
         if option_category != "__all__" and info["option_category"].lower() != option_category.lower():
             continue
         if rc != "__all__":
-            # Keep entries matching the requested class (or class-agnostic UM5 archetypes)
             r_req = (info.get("requirement") or "").strip()
-            if r_req:
+            if rc == "__agnostic__":
+                if r_req or info["option_kind"] != "archetype":
+                    continue
+            elif r_req:
                 if not _matches_any_class(r_req, {rc}):
                     continue
-            elif info["option_kind"] != "archetype":
+            elif um5_only_scope and info["option_kind"] == "archetype" and (r.source or "") == SheetStyle.UM5.value:
+                # Ultramodern5 archetypes are class-agnostic and valid for any UM5 class
+                pass
+            else:
                 continue
         if q:
             hay = (

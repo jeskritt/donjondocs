@@ -106,62 +106,122 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
         with ui.row().classes(
             "w-full items-center gap-2 flex-wrap p-3 rounded-lg bg-[#161623] border border-slate-800"
         ):
-            ui.input(
-                placeholder="Search ladders, archetypes, feats, epic boons, or backgrounds…",
+            search_inp = ui.input(
+                placeholder="Search class features, archetypes, heritages, cultures, backgrounds, feats, or ladders…",
                 value=state["search"],
                 on_change=lambda e: (
                     state.__setitem__("search", e.value or ""),
                     state.__setitem__("limit", PAGE_SIZE),
+                    _filters.refresh(),
                     _results.refresh(),
                 ),
-            ).props("dense outlined dark clearable debounce=300").classes("flex-1 min-w-[220px]")
+            ).props("dense outlined dark clearable debounce=300").classes("flex-1 min-w-[240px]")
+
+        def _reset_filters() -> None:
+            state["search"] = ""
+            state["sub_system"] = "__all__"
+            state["book"] = "__all__"
+            state["option_kind"] = "__all__"
+            state["option_category"] = "__all__"
+            state["req_class"] = "__all__"
+            state["limit"] = PAGE_SIZE
+            search_inp.value = ""
+            _filters.refresh()
+            _results.refresh()
 
         @ui.refreshable
         def _filters() -> None:
             if not state["loaded"]:
                 return
             all_pairs = filter_character_options(state["rows"])
-            opt_rows = [r for r, _ in all_pairs]
-            sub_sys_opts = sub_system_options_for(opt_rows, system_key)
-            book_opts = book_options_for(opt_rows)
+            all_opt_rows = [r for r, _ in all_pairs]
+            sub_sys_opts = sub_system_options_for(all_opt_rows, system_key)
 
-            present_kinds = {info["option_kind"] for _, info in all_pairs}
-            kind_opts: dict[str, str] = {"__all__": f"All ({len(all_pairs)})"}
+            # Scope Type counts, Classes, Categories, and Source Books to the selected System
+            sys_pairs = (
+                [p for p in all_pairs if (p[0].source or "") == state["sub_system"]]
+                if state["sub_system"] != "__all__"
+                else all_pairs
+            )
+
+            present_kinds = {info["option_kind"] for _, info in sys_pairs}
+            kind_opts: dict[str, str] = {"__all__": f"All ({len(sys_pairs)})"}
             for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
                 if k in present_kinds:
-                    cnt = sum(1 for _, inf in all_pairs if inf["option_kind"] == k)
+                    cnt = sum(1 for _, inf in sys_pairs if inf["option_kind"] == k)
                     kind_opts[k] = f"{OPTION_KIND_LABELS[k]} ({cnt})"
 
-            cats = sorted({
-                info["option_category"]
-                for _, info in all_pairs
-                if state["option_kind"] == "__all__" or info["option_kind"] == state["option_kind"]
-            })
+            cur_kind = state["option_kind"] if state["option_kind"] in kind_opts else "__all__"
+            if cur_kind != state["option_kind"]:
+                state["option_kind"] = cur_kind
+
+            kind_pairs = [
+                p for p in sys_pairs
+                if cur_kind == "__all__" or p[1]["option_kind"] == cur_kind
+            ]
+            book_opts = book_options_for([r for r, _ in kind_pairs])
+            if state["book"] not in book_opts:
+                state["book"] = "__all__"
+
+            cats = sorted({info["option_category"] for _, info in kind_pairs})
             cat_opts = {"__all__": "All Categories", **{c: c for c in cats}}
+            if state["option_category"] not in cat_opts:
+                state["option_category"] = "__all__"
 
             req_classes = sorted({
                 extract_req_class(info.get("requirement") or "")
-                for _, info in all_pairs
+                for _, info in sys_pairs
                 if info["option_kind"] in {"archetype", "feature"} and extract_req_class(info.get("requirement") or "")
             })
-            cls_opts = {"__all__": "All Classes", **{c: c for c in req_classes}}
+            has_agnostic = any(
+                info["option_kind"] == "archetype" and not (info.get("requirement") or "").strip()
+                for _, info in sys_pairs
+            )
+            cls_opts: dict[str, str] = {"__all__": "All Classes"}
+            if has_agnostic:
+                cls_opts["__agnostic__"] = "Class-Agnostic (Any Class)"
+            for c in req_classes:
+                cls_opts[c] = c
+            if state["req_class"] not in cls_opts:
+                state["req_class"] = "__all__"
 
-            with ui.row().classes(
-                "w-full items-center justify-between gap-2 flex-wrap px-3 py-2 rounded-lg bg-[#141420] border border-slate-800/80"
+            has_active_filters = any([
+                bool((state["search"] or "").strip()),
+                state["sub_system"] != "__all__",
+                state["book"] != "__all__",
+                state["option_kind"] != "__all__",
+                state["option_category"] != "__all__",
+                state["req_class"] != "__all__",
+            ])
+
+            with ui.column().classes(
+                "w-full gap-2 px-3 py-2.5 rounded-lg bg-[#141420] border border-slate-800/80"
             ):
-                ui.toggle(
-                    options=kind_opts,
-                    value=state["option_kind"] if state["option_kind"] in kind_opts else "__all__",
-                    on_change=lambda e: (
-                        state.__setitem__("option_kind", e.value or "__all__"),
-                        state.__setitem__("option_category", "__all__"),
-                        state.__setitem__("limit", PAGE_SIZE),
-                        _filters.refresh(),
-                        _results.refresh(),
-                    ),
-                ).props("dense unelevated no-caps")
+                with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
+                    ui.toggle(
+                        options=kind_opts,
+                        value=state["option_kind"],
+                        on_change=lambda e: (
+                            state.__setitem__("option_kind", e.value or "__all__"),
+                            state.__setitem__("option_category", "__all__"),
+                            state.__setitem__("req_class", "__all__")
+                            if (e.value or "__all__") not in {"__all__", "archetype", "feature"}
+                            else None,
+                            state.__setitem__("limit", PAGE_SIZE),
+                            _filters.refresh(),
+                            _results.refresh(),
+                        ),
+                    ).props("dense unelevated no-caps")
 
-                with ui.row().classes("items-center gap-2 flex-wrap"):
+                    if has_active_filters:
+                        ui.button(
+                            "Clear Filters",
+                            icon="filter_alt_off",
+                            on_click=_reset_filters,
+                            color="grey-7",
+                        ).props("flat dense no-caps").classes("text-xs text-slate-300")
+
+                with ui.row().classes("w-full items-center gap-2 flex-wrap"):
                     if sub_sys_opts:
                         ui.select(
                             options=sub_sys_opts,
@@ -169,47 +229,55 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
                             label="System",
                             on_change=lambda e: (
                                 state.__setitem__("sub_system", e.value or "__all__"),
+                                state.__setitem__("book", "__all__"),
+                                state.__setitem__("option_category", "__all__"),
+                                state.__setitem__("req_class", "__all__"),
                                 state.__setitem__("limit", PAGE_SIZE),
+                                _filters.refresh(),
                                 _results.refresh(),
                             ),
-                        ).props("dense outlined dark options-dense").classes("w-40")
+                        ).props("dense outlined dark options-dense").classes("w-44")
 
-                    if len(cat_opts) > 2:
-                        ui.select(
-                            options=cat_opts,
-                            value=state["option_category"] if state["option_category"] in cat_opts else "__all__",
-                            label="Category",
-                            on_change=lambda e: (
-                                state.__setitem__("option_category", e.value or "__all__"),
-                                state.__setitem__("limit", PAGE_SIZE),
-                                _results.refresh(),
-                            ),
-                        ).props("dense outlined dark options-dense").classes("w-48")
-
-                    if len(cls_opts) > 2 and state["option_kind"] in {"__all__", "archetype", "feature"}:
+                    if len(cls_opts) > 1 and state["option_kind"] in {"__all__", "archetype", "feature"}:
                         ui.select(
                             options=cls_opts,
-                            value=state["req_class"] if state["req_class"] in cls_opts else "__all__",
+                            value=state["req_class"],
                             label="Class",
                             with_input=True,
                             on_change=lambda e: (
                                 state.__setitem__("req_class", e.value or "__all__"),
                                 state.__setitem__("limit", PAGE_SIZE),
+                                _filters.refresh(),
                                 _results.refresh(),
                             ),
-                        ).props("dense outlined dark options-dense").classes("w-44")
+                        ).props("dense outlined dark options-dense").classes("w-48")
+
+                    if len(cat_opts) > 2:
+                        ui.select(
+                            options=cat_opts,
+                            value=state["option_category"],
+                            label="Category",
+                            on_change=lambda e: (
+                                state.__setitem__("option_category", e.value or "__all__"),
+                                state.__setitem__("limit", PAGE_SIZE),
+                                _filters.refresh(),
+                                _results.refresh(),
+                            ),
+                        ).props("dense outlined dark options-dense").classes("w-48")
 
                     if len(book_opts) > 2:
                         ui.select(
                             options=book_opts,
-                            value=state["book"] if state["book"] in book_opts else "__all__",
+                            value=state["book"],
                             label="Source Book",
+                            with_input=True,
                             on_change=lambda e: (
                                 state.__setitem__("book", e.value or "__all__"),
                                 state.__setitem__("limit", PAGE_SIZE),
+                                _filters.refresh(),
                                 _results.refresh(),
                             ),
-                        ).props("dense outlined dark options-dense").classes("min-w-[190px]")
+                        ).props("dense outlined dark options-dense").classes("min-w-[200px]")
 
         _filters()
 

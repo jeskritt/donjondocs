@@ -377,3 +377,21 @@ async def test_filter_options_for_character_smart_defaults_and_override(db_sessi
     )
     assert len(um5_gf) >= 5
     assert all(inf["requirement"] == "Grounder" for _, inf in um5_gf)
+
+    # 3. System Library `filter_character_options`: Class + Class-Agnostic filtering in All 5e mode
+    combined_rows = d24_rows + um5_rows
+    wiz_lib = filter_character_options(combined_rows, req_class="Wizard")
+    assert any(r.name == "Evoker (Wizard)" for r, _ in wiz_lib)
+    assert all(r.source != SheetStyle.UM5.value for r, _ in wiz_lib)  # UM5 class-agnostic doesn't pollute Wizard!
+
+    agnostic_lib = filter_character_options(combined_rows, req_class="__agnostic__")
+    assert len(agnostic_lib) == 44
+    assert all(inf["option_kind"] == "archetype" and not inf["requirement"] for _, inf in agnostic_lib)
+
+    um5_grounder_lib = filter_character_options(
+        combined_rows,
+        source_system=SheetStyle.UM5.value,
+        req_class="Grounder",
+    )
+    assert any(r.name == "Animal Handler" for r, _ in um5_grounder_lib)
+    assert any(inf["option_kind"] == "feature" and inf["requirement"] == "Grounder" for _, inf in um5_grounder_lib)

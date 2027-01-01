@@ -141,7 +141,7 @@ def _render_system_library(initial_system: str | None = None, initial_tab: str =
             with ui.column().classes("gap-0"):
                 ui.label("System Library").classes("text-2xl font-bold text-white")
                 ui.label(
-                    "Browse rulebook spells, combat maneuvers, weapons, armor, magic items, vehicles, cards, and classes across every system."
+                    "Browse rulebook character options, class features, archetypes, heritages, cultures, backgrounds, feats, spells, maneuvers, gear, vehicles, cards, and classes across every system."
                 ).classes("text-xs text-slate-400")
 
             with ui.row().classes("items-center gap-2 flex-wrap"):

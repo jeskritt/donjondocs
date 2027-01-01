@@ -15,7 +15,12 @@ from app.services.library_browser_service import (
     resolve_styles_for_key,
 )
 from app.services.session import service_session
-from app.ui.components.library._helpers import PAGE_SIZE, copy_text_button
+from app.ui.components.library._helpers import (
+    PAGE_SIZE,
+    book_options_for,
+    copy_text_button,
+    sub_system_options_for,
+)
 from app.ui.components.sheet.helpers import render_markdown
 from app.user_context import UserContext
 
@@ -163,6 +168,8 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
         "loaded": False,
         "loading": False,
         "search": "",
+        "sub_system": "__all__",
+        "book": "__all__",
         "expanded": set(),
     }
 
@@ -199,6 +206,17 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
                 opts["attributes"] = f"Attributes ({len(bundle['attributes'])})"
             if not opts:
                 return
+            cur_rows = bundle.get(state["section"]) or []
+            sub_sys_opts = sub_system_options_for(cur_rows, system_key)
+            sys_rows = (
+                [r for r in cur_rows if (getattr(r, "source", "") or "") == state["sub_system"]]
+                if state["sub_system"] != "__all__"
+                else cur_rows
+            )
+            book_opts = book_options_for(sys_rows)
+            if state["book"] not in book_opts:
+                state["book"] = "__all__"
+
             with ui.row().classes(
                 "w-full items-center justify-between gap-2 flex-wrap p-3 rounded-lg bg-[#161623] border border-slate-800"
             ):
@@ -207,16 +225,41 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
                     value=state["section"] if state["section"] in opts else next(iter(opts)),
                     on_change=lambda e: (
                         state.__setitem__("section", str(e.value)),
+                        state.__setitem__("book", "__all__"),
                         state["expanded"].clear(),
+                        _section_bar.refresh(),
                         _results.refresh(),
                     ),
                 ).props("dense unelevated no-caps")
 
-                ui.input(
-                    placeholder="Filter by name or text…",
-                    value=state["search"],
-                    on_change=lambda e: (state.__setitem__("search", e.value or ""), _results.refresh()),
-                ).props("dense outlined dark clearable debounce=300").classes("w-64")
+                with ui.row().classes("items-center gap-2 flex-wrap"):
+                    if sub_sys_opts:
+                        ui.select(
+                            options=sub_sys_opts,
+                            value=state["sub_system"],
+                            label="System",
+                            on_change=lambda e: (
+                                state.__setitem__("sub_system", e.value or "__all__"),
+                                state.__setitem__("book", "__all__"),
+                                _section_bar.refresh(),
+                                _results.refresh(),
+                            ),
+                        ).props("dense outlined dark options-dense").classes("w-44")
+                    if len(book_opts) > 2:
+                        ui.select(
+                            options=book_opts,
+                            value=state["book"],
+                            label="Source Book",
+                            on_change=lambda e: (
+                                state.__setitem__("book", e.value or "__all__"),
+                                _results.refresh(),
+                            ),
+                        ).props("dense outlined dark options-dense").classes("w-48")
+                    ui.input(
+                        placeholder="Filter by name or text…",
+                        value=state["search"],
+                        on_change=lambda e: (state.__setitem__("search", e.value or ""), _results.refresh()),
+                    ).props("dense outlined dark clearable debounce=300").classes("w-56")
 
         _section_bar()
 
@@ -230,6 +273,10 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
 
             sec = state["section"]
             rows = state["bundle"].get(sec) or []
+            if state["sub_system"] != "__all__":
+                rows = [r for r in rows if (getattr(r, "source", "") or "") == state["sub_system"]]
+            if state["book"] != "__all__":
+                rows = [r for r in rows if (getattr(r, "reference", "") or "").strip() == state["book"]]
             q = (state["search"] or "").strip().lower()
             show_sys = system_key == ALL_5E_KEY
 
@@ -238,8 +285,12 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
                     r for r in rows
                     if not q or q in f"{r.name} {r.primary_ability or ''} {r.proficiencies or ''} {r.description or ''}".lower()
                 ]
+                ui.label(f"Showing {len(filtered)} classes").classes("text-xs text-slate-400")
+                if not filtered:
+                    ui.label("No classes match your filters.").classes("text-sm text-slate-400 italic py-4")
+                    return
                 with ui.column().classes("w-full gap-2"):
-                    for r in filtered[:PAGE_SIZE]:
+                    for r in filtered:
                         is_open = r.id in state["expanded"]
 
                         def _toggle(rid=r.id) -> None:

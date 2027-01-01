@@ -113,7 +113,7 @@ def test_system_library_granular_per_system_tabs(
 
     page.get_by_role("tab", name=re.compile(r"Options & Feats \(")).click()
     expect(page.get_by_text(re.compile(r"Showing \d+ of \d+ character options"))).to_be_visible(timeout=10000)
-    page.get_by_placeholder("Search ladders, archetypes, feats, epic boons, or backgrounds…").fill("Achievement Hunter")
+    page.get_by_placeholder("Search class features, archetypes, heritages, cultures, backgrounds, feats, or ladders…").fill("Achievement Hunter")
     expect(page.get_by_text("Achievement Hunter").first).to_be_visible(timeout=10000)
     page.get_by_text("Achievement Hunter", exact=True).first.click()
     expect(page.get_by_text("Proficiency in the History skill").first).to_be_visible()
