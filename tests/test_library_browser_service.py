@@ -179,13 +179,14 @@ async def test_scifi_vehicles_cybernetics_and_all_5e_mode(db_session, test_user)
     um5_templates = await list_monster_templates(db_session, [SheetStyle.UM5], owner_id=test_user.id)
     assert len(filter_templates(um5_templates, source_system=SheetStyle.UM5.value)) >= 120
 
-    # Verify Martial Manual character options filter cleanly and never leak into Bestiary
+    # Verify Martial Manual + REDUX 1.2 + NeuroSpasta character options filter cleanly and never leak into Bestiary
     um5_abilities = await list_abilities(db_session, SheetStyle.UM5, owner_id=test_user.id)
-    assert len(filter_character_options(um5_abilities, option_kind="ladder")) == 19
-    assert len(filter_character_options(um5_abilities, option_kind="archetype")) == 37
-    assert len(filter_character_options(um5_abilities, option_kind="feat")) == 163
+    assert len(filter_character_options(um5_abilities, option_kind="ladder")) == 20
+    assert len(filter_character_options(um5_abilities, option_kind="archetype")) == 44
+    assert len(filter_character_options(um5_abilities, option_kind="feat")) == 166
     assert len(filter_character_options(um5_abilities, option_category="Epic Boon")) == 18
-    assert len(filter_character_options(um5_abilities, option_kind="background")) == 29
+    assert len(filter_character_options(um5_abilities, option_kind="background")) == 44
+    assert len(filter_character_options(um5_abilities, option_kind="heritage")) == 4
     um5_creatures = await list_system_creatures(db_session, SheetStyle.UM5.value, uctx)
     um5_creature_names = {c.name for c in um5_creatures}
     assert "Achievement Hunter" not in um5_creature_names
@@ -278,11 +279,13 @@ async def test_load_character_editor_options_across_systems(db_session, test_use
     assert d24["archetypes_by_class"]["barbarian"] == ["Path of the Berserker"]
     assert d24["archetypes_by_class"]["wizard"] == ["Evoker"]
 
-    # UM5: 37 class-agnostic archetypes under __any__ + 29 backgrounds
+    # UM5: 44 class-agnostic archetypes under __any__ + 44 backgrounds + 4 NeuroSpasta births
     um5 = await load_character_editor_options(db_session, SheetStyle.UM5, owner_id=test_user.id)
-    assert len(um5["backgrounds"]) == 29
-    assert len(um5["archetypes_by_class"]["__any__"]) == 37
+    assert len(um5["backgrounds"]) == 44
+    assert len(um5["archetypes_by_class"]["__any__"]) == 44
     assert "Animal Handler" in um5["archetypes_by_class"]["__any__"]
+    assert "Darkslinger" in um5["archetypes_by_class"]["__any__"]
+    assert "Nugenic" in um5["heritages"]
 
     # Voidrunner: Heritages (excluding Paragon Gifts), Cultures, Backgrounds, Psion archetypes
     vr = await load_character_editor_options(db_session, SheetStyle.VOIDRUNNER, owner_id=test_user.id)
@@ -347,7 +350,7 @@ async def test_filter_options_for_character_smart_defaults_and_override(db_sessi
     assert len(unfiltered_archs) == 12
     assert chips_off == []
 
-    # 2. UM5 archetypes are class-agnostic -> Grounder with no archetype sees all 37 archetypes!
+    # 2. UM5 archetypes are class-agnostic -> Grounder with no archetype sees all 44 archetypes!
     um5_rows = list(await list_abilities(db_session, SheetStyle.UM5, owner_id=test_user.id))
     um5_archs_all, _ = filter_options_for_character(
         um5_rows,
@@ -355,7 +358,7 @@ async def test_filter_options_for_character_smart_defaults_and_override(db_sessi
         option_kind="archetype",
         match_character=True,
     )
-    assert len(um5_archs_all) == 37
+    assert len(um5_archs_all) == 44
 
     # Once an archetype IS set on UM5, it narrows to that archetype (and Grounder class features)
     um5_arch_one, _ = filter_options_for_character(

@@ -170,6 +170,37 @@ def extract_genefunk_classes() -> list[dict]:
                 md = f"**Class:** {cls_nm}\n\n{md_body}"
                 opts.append(_make_option(f"{nm} ({cls_nm})", "archetype", "Subclass", md, REF_GF_CRB, requirement=cls_nm))
 
+        # C. Samurai Bujutsu Training modular techniques (TisaPro-Bold 11pt under "Bujutsu Training")
+        if cls_nm.lower() == "samurai":
+            buj_i = next(
+                (i for i, ln in enumerate(st) if "SemiExpanded" in ln.font and "bujutsu training" in ln.text.lower()),
+                None,
+            )
+            if buj_i is not None:
+                buj_slice = st[buj_i + 1 :]
+                # Stop at SC700 ("Ability Score Improvement", "Extra Attack", etc.) or Quick Build sidebar
+                tech_starts: list[tuple[str, int]] = []
+                for idx_b, ln in enumerate(buj_slice):
+                    if ln.font == "TisaPro-Bold" and 10.5 <= ln.size <= 11.8:
+                        nm = ln.text.strip()
+                        if nm and not nm.lower().startswith(("prerequisite", "table")):
+                            tech_starts.append((nm, idx_b))
+                for idx_t, (nm, s_i) in enumerate(tech_starts):
+                    e_i = tech_starts[idx_t + 1][1] if idx_t + 1 < len(tech_starts) else len(buj_slice)
+                    # Trim at any SC700 or TisaSansPro-Bold Quick Build box inside the slice
+                    chunk: list = []
+                    for ln in buj_slice[s_i + 1 : e_i]:
+                        if "SC700" in ln.font or ("TisaSansPro" in ln.font and ln.size >= 12.0) or "quick build" in ln.text.lower():
+                            break
+                        if "TisaSansPro-Bold" in ln.font and ln.text.strip().startswith(("Genome:", "Class:", "Background:", "Saving Throws:", "STR", "HP:", "Speed:", "AC:", "DR:", "Skill Proficiencies:", "Attacks:", "Equipment:")):
+                            break
+                        chunk.append(ln)
+                    md_body = _gf_lines_to_md(chunk, skip_h_fonts={"SC700"})
+                    if len(md_body) < 35:
+                        continue
+                    md = f"**Class:** Samurai — Bujutsu Training\n\n{md_body}"
+                    opts.append(_make_option(nm, "feature", "Class Feature", md, REF_GF_CRB, requirement="Samurai"))
+
     return opts
 
 

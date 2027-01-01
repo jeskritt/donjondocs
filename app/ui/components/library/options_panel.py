@@ -37,6 +37,7 @@ OPTION_KIND_LABELS: dict[str, str] = {
 
 OPTION_CATEGORY_BADGE_COLORS: dict[str, str] = {
     "Heritage": "green-9",
+    "Birth": "green-9",
     "Species": "green-9",
     "Race": "green-9",
     "Origin": "green-9",
@@ -56,6 +57,7 @@ OPTION_CATEGORY_BADGE_COLORS: dict[str, str] = {
     "General Feat": "amber-9",
     "Fighting Style Feat": "orange-9",
     "Synergy Feat": "deep-orange-9",
+    "Martial Knack": "deep-orange-8",
     "Teamwork Feat": "cyan-9",
     "Epic Boon": "pink-9",
     "Genetic Enhancement": "deep-purple-8",

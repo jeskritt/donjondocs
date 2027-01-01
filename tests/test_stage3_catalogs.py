@@ -34,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 156
-    assert report1["inserted"] > 16000
+    assert report1["files"] == 159
+    assert report1["inserted"] > 16500
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -284,10 +284,10 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     by_src = {r["source"]: r for r in stats}
     assert by_src[SheetStyle.DND5E.value]["options"] >= 200
     assert by_src[SheetStyle.DND5E_2024.value]["options"] >= 200
-    assert by_src[SheetStyle.A5E.value]["options"] >= 1200
-    assert by_src[SheetStyle.UM5.value]["options"] >= 300
+    assert by_src[SheetStyle.A5E.value]["options"] >= 1750
+    assert by_src[SheetStyle.UM5.value]["options"] >= 380
     assert by_src[SheetStyle.VOIDRUNNER.value]["options"] >= 300
-    assert by_src[SheetStyle.GENEFUNK.value]["options"] >= 200
+    assert by_src[SheetStyle.GENEFUNK.value]["options"] >= 220
     assert by_src[SheetStyle.CARBON.value]["options"] >= 80
     assert by_src[SheetStyle.DAGGERHEART.value]["options"] == 0
 

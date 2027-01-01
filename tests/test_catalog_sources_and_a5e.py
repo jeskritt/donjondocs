@@ -913,7 +913,7 @@ async def test_a5e_moar_and_martial_artistry_expansion(db_session, test_user):
     from app.services.global_items_service import list_armor, list_classes, list_destinies
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
-    assert report1["files"] == 40
+    assert report1["files"] == 42
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
     assert report2["inserted"] == 0
     assert report2["updated"] == report1["inserted"]
