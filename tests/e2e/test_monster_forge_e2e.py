@@ -67,11 +67,13 @@ def test_monster_forge_full_workflow_e2e(
     expect(page.locator(".phb").get_by_text("Iron Roar").first).to_be_visible()
     expect(page.locator(".phb").get_by_text("10 psychic damage").first).to_be_visible()
 
-    # Switch to Bestiary Abilities subtab and verify license-clean abilities load + General/Type filters & Sort work
+    # Switch to Bestiary Abilities subtab and verify license-clean abilities load + General/Type filters, Sort & Pagination work
     page.get_by_role("tab", name=re.compile(r"Bestiary Abilities")).click()
-    expect(page.get_by_text(re.compile(r"deduplicated abilities"))).to_be_visible(timeout=15000)
+    expect(page.get_by_text(re.compile(r"Showing 1–40 of .*deduplicated abilities")).first).to_be_visible(timeout=15000)
     expect(page.get_by_text("General", exact=True).first).to_be_visible(timeout=5000)
     expect(page.get_by_label("Sort")).to_be_visible()
+    page.get_by_label("Next abilities page").first.click()
+    expect(page.get_by_text(re.compile(r"Showing 41–80 of .*deduplicated abilities")).first).to_be_visible(timeout=5000)
     page.get_by_label("Creature Type").last.click()
     page.locator(".q-menu").get_by_text("Dragon", exact=True).click()
     expect(page.get_by_text("Dragon", exact=True).first).to_be_visible(timeout=5000)
@@ -102,7 +104,7 @@ def test_monster_forge_full_workflow_e2e(
         page.get_by_role("tab", name="Powers & Templates").click()
         page.get_by_text("Author Custom Power or AoE / Save Action").click()
         page.get_by_role("tab", name=re.compile(r"Bestiary Abilities")).click()
-        expect(page.get_by_text(re.compile(r"deduplicated abilities"))).to_be_visible(timeout=15000)
+        expect(page.get_by_text(re.compile(r"deduplicated abilities")).first).to_be_visible(timeout=15000)
         page.wait_for_timeout(400)
         page.screenshot(path=str(img_dir / "monster_forge_powers.png"), full_page=False)
 
