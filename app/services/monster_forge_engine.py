@@ -39,6 +39,7 @@ from app.services.monster_forge_data import (
     CASTER_STARTER_PACKS,
     CR_ORDER,
     CREATURE_TYPE_TEMPLATES,
+    ELEMENTAL_DAMAGE_TYPES,
     FORGE_OF_FOES_CR_ROWS,
     FORGE_OF_FOES_CR_TABLE,
     FORGE_POWER_BY_ID,
@@ -1292,6 +1293,47 @@ def evaluate_power_budget(bp: MonsterBlueprint) -> dict[str, Any]:
         "badge": badge,
         "tooltip": f"{tier} ({rec_range} core powers): {base_tip}{action_note}",
     }
+
+
+_ELEMENTAL_DAMAGE_SET: frozenset[str] = frozenset(e.lower() for e in ELEMENTAL_DAMAGE_TYPES)
+
+
+def detect_searched_element(query: str) -> str | None:
+    """Return the first elemental damage type mentioned in a power search query (e.g. 'fire damage' -> 'fire')."""
+    for tok in re.findall(r"[a-z]+", (query or "").lower()):
+        if tok in _ELEMENTAL_DAMAGE_SET:
+            return tok
+    return None
+
+
+def matches_fof_power_query(power: Any, query: str, current_element: str = "fire") -> bool:
+    """Tokenized full-text match against a Forge of Foes power, resolving `{element}` dynamically.
+
+    If the user searches for any elemental damage type (e.g. 'fire', 'fire damage', 'cold breath'),
+    parameterized `{element}` powers match because they can be assigned that element.
+    """
+    tokens = [t for t in (query or "").strip().lower().split() if t]
+    if not tokens:
+        return True
+    searched_el = detect_searched_element(query)
+    eff_el = searched_el or (current_element or "fire").lower()
+    tmpl = (power.text_template or "").lower()
+    if "{element}" in tmpl:
+        tmpl = tmpl.replace("{element}", eff_el)
+    hay = f"{power.name} {power.theme} {power.category} {tmpl}".lower()
+    return all(tok in hay for tok in tokens)
+
+
+def matches_bestiary_ability_query(ability: Any, query: str) -> bool:
+    """Tokenized full-text match against a Bestiary Ability (name, description, source monster, type, book)."""
+    tokens = [t for t in (query or "").strip().lower().split() if t]
+    if not tokens:
+        return True
+    hay = (
+        f"{ability.name} {ability.description} {ability.source_monster} "
+        f"{ability.creature_type} {ability.source_book}"
+    ).lower()
+    return all(tok in hay for tok in tokens)
 
 
 def has_custom_dials(bp: MonsterBlueprint) -> bool:

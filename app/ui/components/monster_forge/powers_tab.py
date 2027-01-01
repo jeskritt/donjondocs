@@ -41,7 +41,10 @@ from app.services.monster_forge_engine import (
     apply_system_template,
     clear_lair_actions,
     clear_legendary_actions,
+    detect_searched_element,
     evaluate_power_budget,
+    matches_bestiary_ability_query,
+    matches_fof_power_query,
     recalculate_blueprint,
     remove_system_template,
     resolve_power_text,
@@ -535,9 +538,12 @@ def build_powers_tab(
                         else lib_state["fof_type_theme"]
                     )
 
+                    searched_el = detect_searched_element(q)
+                    widened_search = bool(q) and flt == "recommended"
+
                     items = []
                     for p in FORGE_POWER_CATALOG:
-                        if flt == "recommended" and rec_ids and p.id not in rec_ids:
+                        if flt == "recommended" and not widened_search and rec_ids and p.id not in rec_ids:
                             continue
                         elif flt not in ("recommended", "all") and p.category != flt:
                             continue
@@ -545,10 +551,14 @@ def build_powers_tab(
                             continue
                         if flt == "Type" and sel_type_theme != "__all__" and p.theme != sel_type_theme:
                             continue
-                        if q and q not in p.name.lower() and q not in p.theme.lower() and q not in p.text_template.lower():
+                        p_cur_el = str(
+                            lib_state["fof_power_elements"].get(p.id)
+                            or ("poison" if p.id == "poisonous_demise" else lib_state["fof_element"])
+                        )
+                        if q and not matches_fof_power_query(p, q, p_cur_el):
                             continue
                         items.append(p)
-                    if not items and flt == "recommended":
+                    if not items and flt == "recommended" and not q:
                         items = list(FORGE_POWER_CATALOG)[:20]
 
                     # Contextual Role/Type sub-filter + summary + 1-click + Add Suggested
@@ -581,7 +591,9 @@ def build_powers_tab(
                                     ),
                                 ).props("dense outlined dark options-dense").classes("w-48")
 
-                            if flt == "recommended":
+                            if widened_search:
+                                summary_lbl = f"Search across all Forge of Foes powers ({len(items)})"
+                            elif flt == "recommended":
                                 summary_lbl = f"Recommended for {role_spec.label} · {bp.creature_type} ({len(items)})"
                             elif flt == "Role":
                                 lbl_r = "All Roles" if sel_role_theme == "__all__" else f"{sel_role_theme} Role"
@@ -618,7 +630,7 @@ def build_powers_tab(
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):
                         for p in items:
                             uses_el = "{element}" in p.text_template
-                            default_el = "poison" if p.id == "poisonous_demise" else lib_state["fof_element"]
+                            default_el = searched_el or ("poison" if p.id == "poisonous_demise" else lib_state["fof_element"])
                             p_el = str(lib_state["fof_power_elements"].get(p.id) or default_el)
                             preview = resolve_power_text(p.text_template, bp, element=p_el)
                             already_added = p.id in existing_pids
@@ -725,7 +737,7 @@ def build_powers_tab(
                         r for r in rows
                         if (src == "__all__" or r.source_group == src)
                         and (sec == "__all__" or r.section == sec)
-                        and (not q or q in r.name.lower() or q in r.description.lower() or q in r.source_monster.lower() or q in r.creature_type.lower())
+                        and (not q or matches_bestiary_ability_query(r, q))
                     ]
                     ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes("text-[11px] text-slate-400 mb-1")
                     with ui.column().classes("w-full gap-1.5 max-h-72 overflow-y-auto pr-1"):

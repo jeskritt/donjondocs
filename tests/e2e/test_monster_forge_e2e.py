@@ -81,6 +81,7 @@ def test_monster_forge_full_workflow_e2e(
     page.get_by_role("button", name="Save to Catalog").click()
     expect(page.get_by_text("Editing Catalog Entry")).to_be_visible(timeout=10000)
     expect(page.get_by_role("button", name="Update Catalog")).to_be_visible()
+    expect(page).to_have_url(re.compile(r"/creatures/forge/[0-9a-f-]+"))
 
     if os.environ.get("CAPTURE_GALLERY") == "1":
         img_dir = Path(__file__).resolve().parents[2] / "docs" / "images"
@@ -171,6 +172,13 @@ def test_monster_forge_full_workflow_e2e(
     el_sel.click()
     page.locator(".q-menu").get_by_text("cold", exact=True).click()
     expect(page.get_by_text(re.compile(r"cold damage")).first).to_be_visible(timeout=5000)
+
+    # Verify searching "fire damage" matches assignable {element} Forge of Foes powers live
+    fof_search = page.get_by_placeholder("Search powers…")
+    fof_search.fill("fire damage")
+    expect(page.get_by_text("Damaging Aura").first).to_be_visible(timeout=5000)
+    expect(page.get_by_text(re.compile(r"fire damage")).first).to_be_visible(timeout=5000)
+    fof_search.fill("")
 
     # Verify Legendary & Lair toggles add features when enabled and remove them cleanly when disabled
     leg_sw = page.get_by_role("switch", name="Legendary")

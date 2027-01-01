@@ -353,52 +353,60 @@ async def creatures_page(tab: str = ""):
                 if ambiguous_minion:
                     _prompt_minion_role_picker()
 
+            save_guard = {"in_flight": False}
+
             async def _save_click():
+                if save_guard["in_flight"]:
+                    return
                 name = (name_in.value or "").strip()
                 if not name:
                     notify_error("Name is required.")
                     return
-                # Multi-select returns a list — join into the canonical CSV.
-                types_value = ", ".join(type_in.value or []) if type_in.value else ""
-                selected_role = role_in.value if role_in.value in MONSTER_ROLE_OPTIONS else "standard"
-                async with service_session() as session:
-                    try:
-                        if is_new:
-                            payload = CreatureCreate(
-                                name=name,
-                                body_md=body_in.value or "",
-                                creature_type=types_value,
-                                size=size_in.value or "",
-                                challenge_rating=(cr_in.value or "").strip(),
-                                monster_role=selected_role,  # type: ignore[arg-type]
-                                habitat=(habitat_in.value or "Any").strip() or "Any",
-                                is_public=bool(public_in.value),
-                                columns=int(columns_in.value or 1),
-                            )
-                            await create_creature(session, user, payload)
-                        else:
-                            patch = CreatureUpdate(
-                                name=name,
-                                body_md=body_in.value or "",
-                                creature_type=types_value,
-                                size=size_in.value or "",
-                                challenge_rating=(cr_in.value or "").strip(),
-                                monster_role=selected_role,  # type: ignore[arg-type]
-                                habitat=(habitat_in.value or "Any").strip() or "Any",
-                                is_public=bool(public_in.value),
-                                columns=int(columns_in.value or 1),
-                            )
-                            await update_creature(session, existing["id"], patch, user)
-                    except CreatureServiceError as exc:
-                        notify_error(exc.message)
-                        return
-                    except Exception as exc:
-                        logger.exception("creature save failed")
-                        notify_error(f"Save failed: {exc}")
-                        return
-                notify_success("Saved")
-                dialog.close()
-                await _reload()
+                save_guard["in_flight"] = True
+                try:
+                    # Multi-select returns a list — join into the canonical CSV.
+                    types_value = ", ".join(type_in.value or []) if type_in.value else ""
+                    selected_role = role_in.value if role_in.value in MONSTER_ROLE_OPTIONS else "standard"
+                    async with service_session() as session:
+                        try:
+                            if is_new:
+                                payload = CreatureCreate(
+                                    name=name,
+                                    body_md=body_in.value or "",
+                                    creature_type=types_value,
+                                    size=size_in.value or "",
+                                    challenge_rating=(cr_in.value or "").strip(),
+                                    monster_role=selected_role,  # type: ignore[arg-type]
+                                    habitat=(habitat_in.value or "Any").strip() or "Any",
+                                    is_public=bool(public_in.value),
+                                    columns=int(columns_in.value or 1),
+                                )
+                                await create_creature(session, user, payload)
+                            else:
+                                patch = CreatureUpdate(
+                                    name=name,
+                                    body_md=body_in.value or "",
+                                    creature_type=types_value,
+                                    size=size_in.value or "",
+                                    challenge_rating=(cr_in.value or "").strip(),
+                                    monster_role=selected_role,  # type: ignore[arg-type]
+                                    habitat=(habitat_in.value or "Any").strip() or "Any",
+                                    is_public=bool(public_in.value),
+                                    columns=int(columns_in.value or 1),
+                                )
+                                await update_creature(session, existing["id"], patch, user)
+                        except CreatureServiceError as exc:
+                            notify_error(exc.message)
+                            return
+                        except Exception as exc:
+                            logger.exception("creature save failed")
+                            notify_error(f"Save failed: {exc}")
+                            return
+                    notify_success("Saved")
+                    dialog.close()
+                    await _reload()
+                finally:
+                    save_guard["in_flight"] = False
 
             with ui.row().classes("w-full justify-between mt-3 gap-2"):
                 ui.button(
@@ -773,39 +781,46 @@ async def system_creature_detail_page(row_kind: str, row_id: str):
         "error": None,
         "phb_style": True,
         "columns": 1,
+        "cloning": False,
     }
 
     async def _clone_to_user_catalog() -> None:
+        if view_state["cloning"]:
+            return
         entry = view_state["entry"]
         if entry is None or entry.preset is None:
             return
+        view_state["cloning"] = True
         try:
-            st = SheetStyle(entry.source_system)
-        except ValueError:
-            st = SheetStyle.DND5E
-        payload_dict = build_seeded_creature_payload(entry.preset, st)
-        async with service_session() as session:
             try:
-                rec = await create_creature(
-                    session,
-                    user,
-                    CreatureCreate(
-                        name=payload_dict["name"],
-                        body_md=payload_dict["body_md"],
-                        creature_type=payload_dict.get("creature_type", ""),
-                        size=payload_dict.get("size", ""),
-                        challenge_rating=payload_dict.get("challenge_rating", ""),
-                        monster_role=payload_dict.get("monster_role", "standard"),  # type: ignore[arg-type]
-                        habitat="Any",
-                        is_public=False,
-                        columns=view_state["columns"],
-                    ),
-                )
-            except CreatureServiceError as exc:
-                notify_error(exc.message)
-                return
-        notify_success(f"Cloned {rec.name!r} to User Creature Catalog")
-        ui.navigate.to(f"/creatures/{rec.id}")
+                st = SheetStyle(entry.source_system)
+            except ValueError:
+                st = SheetStyle.DND5E
+            payload_dict = build_seeded_creature_payload(entry.preset, st)
+            async with service_session() as session:
+                try:
+                    rec = await create_creature(
+                        session,
+                        user,
+                        CreatureCreate(
+                            name=payload_dict["name"],
+                            body_md=payload_dict["body_md"],
+                            creature_type=payload_dict.get("creature_type", ""),
+                            size=payload_dict.get("size", ""),
+                            challenge_rating=payload_dict.get("challenge_rating", ""),
+                            monster_role=payload_dict.get("monster_role", "standard"),  # type: ignore[arg-type]
+                            habitat="Any",
+                            is_public=False,
+                            columns=view_state["columns"],
+                        ),
+                    )
+                except CreatureServiceError as exc:
+                    notify_error(exc.message)
+                    return
+            notify_success(f"Cloned {rec.name!r} to User Creature Catalog")
+            ui.navigate.to(f"/creatures/{rec.id}")
+        finally:
+            view_state["cloning"] = False
 
     @ui.refreshable
     def _viewer():

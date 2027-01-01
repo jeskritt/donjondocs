@@ -30,6 +30,7 @@ from app.services.monster_forge_engine import (
     clear_legendary_actions,
     compute_hit_dice_formula,
     compute_spell_slots,
+    detect_searched_element,
     equip_catalog_armor,
     evaluate_monster_budget,
     evaluate_power_budget,
@@ -37,6 +38,8 @@ from app.services.monster_forge_engine import (
     get_cr_benchmark,
     has_custom_dials,
     is_five_e_forgeable_markdown,
+    matches_bestiary_ability_query,
+    matches_fof_power_query,
     recalculate_blueprint,
     remove_system_template,
     render_blueprint_to_markdown,
@@ -563,3 +566,36 @@ def test_accept_effective_cr_reset_dials_and_encounter_context():
     assert "Solo boss" in ctx_mid and "Squad of 4" in ctx_mid
     ctx_epic = format_encounter_context("20")
     assert "Solo boss" in ctx_epic and "Squad of 4" not in ctx_epic
+
+
+def test_power_search_matches_body_text_and_assignable_elements():
+    assert detect_searched_element("fire damage") == "fire"
+    assert detect_searched_element("cold breath") == "cold"
+    assert detect_searched_element("pack tactics") is None
+
+    # Searching "fire damage" matches all 9 parameterized {element} Forge of Foes powers
+    fire_hits = [p.id for p in FORGE_POWER_CATALOG if matches_fof_power_query(p, "fire damage")]
+    assert "damaging_aura" in fire_hits
+    assert "dragons_breath" in fire_hits
+    assert "elemental_aura" in fire_hits
+    assert "leg_blast" in fire_hits
+    assert "lair_elemental_damage" in fire_hits
+
+    # Multi-word elemental search ("cold breath") matches Dragon's Breath via {element}
+    cold_breath_hits = [p.id for p in FORGE_POWER_CATALOG if matches_fof_power_query(p, "cold breath")]
+    assert "dragons_breath" in cold_breath_hits
+
+    # Bestiary Abilities search matches full description text & multi-word queries
+    from types import SimpleNamespace
+
+    ab = SimpleNamespace(
+        name="Storm of Cinders",
+        description="Each creature in a 15-foot cone must make a DC 13 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save.",
+        source_monster="Ash Goblin",
+        creature_type="Humanoid",
+        source_book="Kobold Press",
+    )
+    assert matches_bestiary_ability_query(ab, "fire damage") is True
+    assert matches_bestiary_ability_query(ab, "fire cone") is True
+    assert matches_bestiary_ability_query(ab, "storm cinders") is True
+    assert matches_bestiary_ability_query(ab, "cold damage") is False
