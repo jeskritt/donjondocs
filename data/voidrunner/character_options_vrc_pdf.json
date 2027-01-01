@@ -25,6 +25,17 @@
       "reference": "Alpha Star Magazine #1"
     },
     {
+      "name": "Devotee",
+      "description": "Cultures steeped in religious or philosophical ideas seek to give or find meaning to life amongst the infinite void. Some are shaped by widespread psionic powers, influencing their social norms, co…",
+      "features": {
+        "option_kind": "culture",
+        "option_category": "Culture",
+        "requirement": "",
+        "body_md": "Cultures steeped in religious or philosophical ideas seek to give or find meaning to life amongst the infinite void. Some are shaped by widespread psionic powers, influencing their social norms, commerce, and outlook on the universe. Others might be cloister or monastery worlds, isolated in their devotion and focus on achieving some sort of transcendence, and conspicuous for their suspicion of off-worlders and differing ideals. Exceptional individuals have unlocked inner powers in one form or another that can be drawn upon in moments of great need.\n\nCharacters raised in the Devotee culture share a variety of traits in common with one another.\n\n**Inner Discipline.** Choose one of the following skills: Acrobatics, Athletics, Insight, Performance, or Survival. You gain proficiency in that skill. Additionally, you get an expertise die on checks to use the chosen skill when you take at least five minutes to meditate and center yourself before attempting the check.\n\n**Unknowable Instincts.** You learn one psionic reflex of your choice.\n\n**Languages.** You can speak, read, write, and sign Common and one other language."
+      },
+      "reference": "Alpha Star Magazine #2"
+    },
+    {
       "name": "Flotsam",
       "description": "Trash. Nobody wants to talk about trash. They just get rid of it or hide it to the best of their ability. And why shouldn't they? It isn't pretty, doesn't glitter, and generally stinks. But it has…",
       "features": {

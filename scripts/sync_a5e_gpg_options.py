@@ -28,12 +28,32 @@ GPG_BOOKS: list[tuple[str, Path]] = [
 
 # Known A5e class names (for matching "Name (Class)" archetype headings)
 A5E_CLASSES = {
-    "adept", "artificer", "bard", "berserker", "cleric", "druid", "elementalist",
-    "esper", "fighter", "herald", "marshal", "ranger", "rogue", "savant",
-    "scholar", "sorcerer", "trooper", "warlock", "wielder", "witch", "wizard",
-    "scout", "scientist", "psion", "psyknight", "bloodblade", "dirgesinger",
-    "knight", "medic", "pugilist", "strategist",
+    "adept", "artificer", "bard", "berserker", "champion", "cleric", "druid",
+    "elementalist", "esper", "fighter", "gunslinger", "herald", "marshal",
+    "pactweaver", "ranger", "rogue", "savant", "scholar", "sentinel", "sorcerer",
+    "trooper", "warcaster", "warlock", "wielder", "witch", "wizard", "scout",
+    "scientist", "psion", "psyknight", "bloodblade", "dirgesinger", "knight",
+    "medic", "pugilist", "strategist",
 }
+
+# Plural/title aliases -> canonical class name for single-class GPG archetype articles
+_TITLE_CLASS_HINTS: list[tuple[str, str]] = [
+    (r"\brangers?\b", "Ranger"),
+    (r"\bheralds?\b", "Herald"),
+    (r"\bclerics?\b", "Cleric"),
+    (r"\bwarlocks?\b", "Warlock"),
+    (r"\bdr(?:uid|uids)\b", "Druid"),
+    (r"\bartificers?\b", "Artificer"),
+    (r"\bbards?\b", "Bard"),
+    (r"\bsorcerers?\b", "Sorcerer"),
+    (r"\bwizards?\b", "Wizard"),
+    (r"\bsavants?\b", "Savant"),
+    (r"\bmarshals?\b", "Marshal"),
+    (r"\bfighters?\b", "Fighter"),
+    (r"\brogues?\b", "Rogue"),
+    (r"\badepts?\b", "Adept"),
+    (r"\bberserkers?\b", "Berserker"),
+]
 
 
 @dataclass
@@ -232,18 +252,60 @@ def _make_option(name: str, kind: str, cat: str, body_md: str, ref: str, *, requ
     }
 
 
+def _infer_class_from_title(tl: str) -> str:
+    for pat, cls_nm in _TITLE_CLASS_HINTS:
+        if re.search(pat, tl, re.I):
+            return cls_nm
+    return ""
+
+
+def _parse_arch_heading(nm: str) -> tuple[str, str, str] | None:
+    """Parse `<Name> (<Class>)`, `<Name> (<Class> Patron/Archetype)`, or `<Name> (Prestige Class)`.
+
+    Returns `(clean_name, category, requirement)` or `None`.
+    """
+    m = re.match(r"^(.+?)\s*\(([^)]+)\)$", nm.strip())
+    if m:
+        base = m.group(1).strip()
+        inner = m.group(2).strip()
+        inner_l = inner.lower()
+        if "prestige" in inner_l:
+            return (base, "Prestige Class", "")
+        inner_cls = re.sub(r"\s+(?:archetype|patron|subclass)$", "", inner_l).strip()
+        if inner_cls in A5E_CLASSES:
+            cls_nm = inner_cls.title()
+            return (f"{base} ({cls_nm})", "Archetype", cls_nm)
+    # Handle `<Name> Warlock` style (e.g. `Pactbreaker Warlock`)
+    m2 = re.match(r"^(.+?)\s+(Warlock|Ranger|Cleric|Herald|Fighter|Wizard|Druid|Rogue|Bard|Sorcerer|Marshal|Adept|Berserker|Artificer|Savant)$", nm.strip(), re.I)
+    if m2 and len(m2.group(1).strip()) >= 3:
+        base = m2.group(1).strip()
+        cls_nm = m2.group(2).strip().title()
+        return (f"{base} ({cls_nm})", "Archetype", cls_nm)
+    return None
+
+
 def _extract_article_options(doc: pymupdf.Document, ref: str, title: str, p1: int, p2: int) -> list[dict]:
     tl = title.lower()
+    # Skip GPG #0 Artificer & Constructed Heritage (already extracted from Foundry & GPG #0 extra-classes)
+    if ref == "GPG Annual 2022" and tl in {"artificer", "constructed heritage", "jabberwock"}:
+        return []
+    # Skip pure non-option article types (monsters, adventures, spells, combat traditions without feats/options, gear)
+    if any(k in tl for k in ("cultural gear", "magic items", "exploration challenges", "year of celebration", "villain spotlight", "curious creatures", "tome of tables", "combat arenas", "house faeries", "peculiar plants", "monster", "behemoth", "poltergeist", "fellspire", "mechanoskulls", "blastfire", "wailrus")):
+        if not any(k in tl for k in ("feat", "heritage", "culture", "background", "origin", "archetype", "prestige")):
+            return []
+
     st = _extract_stream(doc, p1, p2)
+    if not st:
+        return []
     out: list[dict] = []
 
     # 1. Feat / Synergy Feat articles (word boundary so "Class Features" doesn't match "feat"!)
     if re.search(r"\bfeats?\b", tl):
         is_synergy_art = "synergy" in tl
-        # Identify feat start indices (RogueSansCond >= 16pt)
         skip_titles = {
             "feats", "synergy feats", "new feats", "combat tradition", "maneuvers",
             "scrap crafter", "scrap crafter (artificer)", "bonus proficiencies",
+            "pankration synergy feat chain",
         }
         starts: list[tuple[str, int]] = []
         for i, ln in enumerate(st):
@@ -252,13 +314,11 @@ def _extract_article_options(doc: pymupdf.Document, ref: str, title: str, p1: in
                 if lt.lower() in skip_titles or lt.lower().startswith("table:") or "tradition" in lt.lower():
                     starts.append(("__SKIP__", i))
                     continue
-                # Stop if we hit a combat maneuver section (1st degree / 2nd degree)
                 if re.search(r"\b(1st|2nd|3rd|4th|5th)\s+degree\b", lt, re.I):
                     starts.append(("__STOP__", i))
                     continue
-                # Check if it's an archetype inside a mixed article (e.g. "Scrap Crafter (Artificer)")
-                m_arch = re.match(r"^(.+?)\s*\(([^)]+)\)$", lt)
-                if m_arch and m_arch.group(2).strip().lower() in A5E_CLASSES:
+                parsed_arch = _parse_arch_heading(lt)
+                if parsed_arch is not None:
                     starts.append(("__ARCH__" + lt, i))
                     continue
                 starts.append((lt, i))
@@ -273,14 +333,12 @@ def _extract_article_options(doc: pymupdf.Document, ref: str, title: str, p1: in
             if not bl:
                 continue
             if nm.startswith("__ARCH__"):
-                arch_nm = nm[len("__ARCH__"):]
-                m_a = re.match(r"^(.+?)\s*\(([^)]+)\)$", arch_nm)
-                cls_nm = m_a.group(2).strip() if m_a else ""
+                arch_raw = nm[len("__ARCH__"):]
+                parsed = _parse_arch_heading(arch_raw)
                 md = _lines_to_md(bl)
-                if len(md) >= 120:
-                    out.append(_make_option(arch_nm, "archetype", "Archetype", md, ref, requirement=cls_nm))
+                if parsed and len(md) >= 120:
+                    out.append(_make_option(parsed[0], "archetype", parsed[1], md, ref, requirement=parsed[2]))
                 continue
-            # Check if this heading is actually a feat (mentions Prerequisite or "You gain" / "benefits" / feat text)
             head_txt = " ".join(x.text for x in bl[:4])
             m_req = re.search(r"Prerequisite:\s*([^\n]+)", bl[0].text if bl else "", re.I)
             if not m_req and len(bl) > 1:
@@ -289,128 +347,179 @@ def _extract_article_options(doc: pymupdf.Document, ref: str, title: str, p1: in
             md = _lines_to_md(bl)
             if len(md) < 80:
                 continue
-            # Skip non-feat prose headings (intro/sidebar headers without feat rules)
             if not req and not any(k in head_txt.lower() for k in ("you gain", "benefit", "when you", "you can", "your ", "as an action", "as a bonus action", "as a reaction")):
                 continue
             cat = "Synergy Feat" if (is_synergy_art or "levels in" in req.lower() or "feat" in req.lower()) else "Feat"
             out.append(_make_option(nm, "feat", cat, md, ref, requirement=req))
         return out
 
-    # 2. Optional Class Feature articles (e.g. Fighter / Rogue / Ranger / Savant / Druid Class Features)
-    if "class features" in tl or "class options" in tl:
-        cls_req = ""
-        for cls in A5E_CLASSES:
-            if re.search(rf"\b{cls}\b", tl):
-                cls_req = cls.title()
-                break
+    # 2. Optional Class Feature articles (incl. Extra Witchy, Aspects of Divinity, Minor Magics for Martials)
+    if any(k in tl for k in ("class features", "class options", "extra witchy", "aspects of divinity", "minor magics for martials")):
+        cls_req = _infer_class_from_title(tl)
+        if "extra witchy" in tl:
+            cls_req = "Warlock"
+        elif "aspects of divinity" in tl:
+            cls_req = "Cleric"
+        # Special case: Extra Witchy has 24pt section headers ("New Warlock Pacts", "New Invocations") + 18pt entries
+        if "extra witchy" in tl:
+            in_inv = False
+            starts = [(ln.text.strip(), i, ln.size) for i, ln in enumerate(st) if "RogueSans" in ln.font and ln.size >= 17.0]
+            for idx_i, (nm, s_i, sz) in enumerate(starts):
+                nl = nm.lower()
+                if sz >= 22.0:
+                    if "invocation" in nl:
+                        in_inv = True
+                    continue
+                e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
+                md = _lines_to_md(st[s_i + 1 : e_i])
+                if len(md) >= 80:
+                    cat = "Eldritch Invocation" if in_inv else "Class Feature"
+                    out.append(_make_option(nm, "feature", cat, f"**Class:** Warlock\n\n{md}", ref, requirement="Warlock"))
+            return out
+        # Special case: Aspects of Divinity has 24pt "Channel Divinity: ..." features (stop at "New Monster")
+        if "aspects of divinity" in tl:
+            starts = [(ln.text.strip(), i) for i, ln in enumerate(st) if "RogueSans" in ln.font and ln.size >= 22.0]
+            for idx_i, (nm, s_i) in enumerate(starts):
+                if nm.lower().startswith("new monster"):
+                    break
+                e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
+                md = _lines_to_md(st[s_i + 1 : e_i])
+                if len(md) >= 120:
+                    out.append(_make_option(nm, "feature", "Class Feature", f"**Class:** Cleric\n\n{md}", ref, requirement="Cleric"))
+            return out
         starts = [(ln.text.strip(), i) for i, ln in enumerate(st) if "RogueSans" in ln.font and ln.size >= 17.5]
         for idx_i, (nm, s_i) in enumerate(starts):
-            if nm.lower().startswith(("table:", "sidebar:", "gpg annual", "index", "optional ", "new ")):
+            if nm.lower().startswith(("table:", "sidebar:", "gpg annual", "index", "optional ", "new ", "minor magics")):
                 continue
             e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
             bl = st[s_i + 1 : e_i]
             md = _lines_to_md(bl)
-            if len(md) >= 120 and any(k in md.lower()[:350] for k in ("level", "you gain", "you can", "prerequisite", "replaces", "when you")):
+            if len(md) >= 100 and any(k in md.lower()[:350] for k in ("level", "you gain", "you can", "prerequisite", "replaces", "when you", "exertion", "as an action", "as a bonus action")):
                 out.append(_make_option(nm, "feature", "Class Feature", md, ref, requirement=cls_req))
         return out
 
-    # 3. Archetype articles: RogueSansCond >= 21pt headings matching "Name (Class)" or archetype titles
-    if "archetype" in tl or "prestige" in tl:
-        starts = []
-        for i, ln in enumerate(st):
-            if "RogueSans" in ln.font and ln.size >= 21.0:
-                starts.append((ln.text.strip(), i))
-        for idx_i, (nm, s_i) in enumerate(starts):
-            e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
-            bl = st[s_i + 1 : e_i]
-            md = _lines_to_md(bl)
-            if len(md) < 250:
-                continue
-            nl = nm.lower()
-            if nl.startswith(("table:", "sidebar:", "archetype", "prestige", "playing ", "suggested ", "variants", "gpg annual", "assembling ", "day ", "exploration ", "index")):
-                continue
-            req = ""
-            m_cls = re.match(r"^(.+?)\s*\(([^)]+)\)$", nm)
-            if m_cls:
-                if m_cls.group(2).strip().lower() not in A5E_CLASSES:
-                    continue
-                req = m_cls.group(2).strip()
-            else:
-                # Must either infer class from article title or be a Prestige Class with level features
-                for cls in A5E_CLASSES:
-                    if re.search(rf"\b{cls}\b", tl):
-                        req = cls.title()
-                        nm = f"{nm} ({req})"
-                        break
-                if not req and "prestige" not in tl:
-                    continue
-                if "prestige" in tl and "1st level" not in md.lower() and "prerequisite" not in md.lower():
-                    continue
-            # Require actual archetype/class level progression text
-            if not any(k in md.lower() for k in ("3rd level", "2nd level", "1st level", "6th level", "7th level", "archetype")):
-                continue
-            cat = "Prestige Class" if "prestige" in tl else "Archetype"
-            out.append(_make_option(nm, "archetype", cat, md, ref, requirement=req))
+    # 3. General content-based scan across ALL remaining articles:
+    # Detect top-level RogueSansCond >= 21pt blocks (Heritages, Cultures, Backgrounds, Archetypes, Prestige Classes)
+    starts = [(ln.text.strip(), i) for i, ln in enumerate(st) if "RogueSans" in ln.font and ln.size >= 21.0]
+    if not starts:
         return out
 
-    # 3. Heritage / Culture / Background / Origins articles
-    if any(k in tl for k in ("heritage", "culture", "background", "origin", "birdfolk")):
-        # Detect top-level RogueSansCond >= 21pt blocks
-        starts = [(ln.text.strip(), i) for i, ln in enumerate(st) if "RogueSans" in ln.font and ln.size >= 21.0]
-        # Special case: single-heritage spotlight article with "<Name> Traits", "<Name> Gifts", "<Name> Paragon"
-        trait_hdr = next((nm for nm, _ in starts if nm.lower().endswith(" traits")), None)
-        if trait_hdr:
-            h_name = re.sub(r"\s+traits$", "", trait_hdr, flags=re.I).strip()
-            h_start = next(i for nm, i in starts if nm == trait_hdr)
-            # Collect everything from Traits through Gifts & Paragon until a Culture or Background or Archetype starts
+    # 3a. Single-heritage spotlight block: "<Name> Traits" (+ Gifts + Paragon)
+    # Handle multiple heritages in one article too (e.g. "Galeoni Traits" + "Pode Traits")
+    consumed_indices: set[int] = set()
+    for idx_i, (nm, s_i) in enumerate(starts):
+        if nm.lower().endswith(" traits") and not nm.lower().startswith("variants:"):
+            h_name = re.sub(r"\s+traits$", "", nm, flags=re.I).strip()
+            # Normalize plural ("Pantherans" -> "Pantheran") if preceded by singular "(Heritage)" heading
+            if idx_i > 0 and "(heritage)" in starts[idx_i - 1][0].lower():
+                h_name = re.sub(r"\s*\(heritage\)\s*$", "", starts[idx_i - 1][0], flags=re.I).strip()
+                consumed_indices.add(idx_i - 1)
+            consumed_indices.add(idx_i)
             h_end = len(st)
-            for nm, idx in starts:
-                if idx > h_start and not nm.lower().startswith(h_name.lower()) and not any(w in nm.lower() for w in ("trait", "gift", "paragon", "suggested culture")):
-                    h_end = idx
-                    break
-            md = _lines_to_md(st[h_start:h_end])
-            if len(md) >= 180 and h_name:
+            for j in range(idx_i + 1, len(starts)):
+                nm2, idx2 = starts[j]
+                nl2 = nm2.lower()
+                if nl2.startswith(h_name.lower()[:5]) and any(w in nl2 for w in ("trait", "gift", "paragon", "suggested culture", "culture")):
+                    consumed_indices.add(j)
+                    continue
+                if nl2 in {"suggested cultures", "suggested flightless cultures", "suggested mystic cultures"}:
+                    consumed_indices.add(j)
+                    continue
+                h_end = idx2
+                break
+            md = _lines_to_md(st[s_i:h_end])
+            if len(md) >= 180 and h_name and h_name.lower() not in {"planetouched"}:
                 out.append(_make_option(h_name, "heritage", "Heritage", md, ref))
 
-        # Also extract any explicitly tagged or clearly structured Cultures / Backgrounds / Heritages in the article
-        for idx_i, (nm, s_i) in enumerate(starts):
-            nl = nm.lower()
-            if any(nl.endswith(suf) for suf in (" traits", " gifts", " paragon", " culture", " names", " suggested cultures")) and trait_hdr and nl.startswith(trait_hdr.lower().split()[0]):
-                continue
-            e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
-            bl = st[s_i + 1 : e_i]
-            md = _lines_to_md(bl)
-            if len(md) < 160:
-                continue
-            low_md = md.lower()
-            if "(culture)" in nl or "characters raised in" in low_md[:350] or ("culture" in tl and ("languages." in low_md or "skill proficiencies" in low_md) and "ability score increase" not in low_md[:350]):
-                clean_nm = re.sub(r"\s*\(culture\)\s*$", "", nm, flags=re.I).strip()
+    # 3b. Scan each remaining 21pt+ heading by explicit tag OR unmistakable mechanical structure
+    inferred_cls = _infer_class_from_title(tl)
+    if "exemplars of the academy" in tl:
+        inferred_cls = "Savant"
+
+    for idx_i, (nm, s_i) in enumerate(starts):
+        if idx_i in consumed_indices:
+            continue
+        nl = nm.lower()
+        if nl.startswith(("table:", "sidebar:", "archetype", "prestige", "playing ", "suggested ", "variants", "gpg annual", "assembling ", "day ", "exploration ", "index", "new monster", "choosing a ", "languages in ")):
+            continue
+        e_i = starts[idx_i + 1][1] if idx_i + 1 < len(starts) else len(st)
+        bl = st[s_i + 1 : e_i]
+        md = _lines_to_md(bl)
+        if len(md) < 160:
+            continue
+        low_md = md.lower()
+
+        # Explicit Culture or unmistakable Culture body ("Characters raised in ...")
+        if "(culture)" in nl or "characters raised in" in low_md[:380]:
+            clean_nm = re.sub(r"\s*\(culture\)\s*$", "", nm, flags=re.I).strip()
+            if clean_nm and clean_nm.lower() not in {"culture", "dual heritage cultures"}:
                 out.append(_make_option(clean_nm, "culture", "Culture", md, ref))
-            elif "(background)" in nl or ("ability score increase" in low_md[:400] and ("equipment" in low_md or "memento" in low_md or "connection" in low_md)):
-                clean_nm = re.sub(r"\s*\(background\)\s*$", "", nm, flags=re.I).strip()
+            continue
+
+        # Explicit Background or unmistakable Background body (Ability Score Increase + Connection/Memento/Equipment)
+        if "(background)" in nl or (
+            "ability score increase" in low_md[:1400]
+            and any(k in low_md for k in ("memento", "connection"))
+            and "size." not in low_md[:350]
+            and "3rd level" not in low_md[:1200]
+        ):
+            clean_nm = re.sub(r"\s*\(background\)\s*$", "", nm, flags=re.I).strip()
+            if clean_nm:
                 out.append(_make_option(clean_nm, "background", "Background", md, ref))
-            elif "(heritage)" in nl or ("age." in low_md[:400] and "size." in low_md[:500] and "speed." in low_md[:600]):
-                clean_nm = re.sub(r"\s*\(heritage\)\s*$", "", nm, flags=re.I).strip()
+            continue
+
+        # Explicit Heritage (when not already handled via "<Name> Traits")
+        if "(heritage)" in nl or ("age." in low_md[:400] and "size." in low_md[:500] and "speed." in low_md[:600]):
+            clean_nm = re.sub(r"\s*\(heritage\)\s*$", "", nm, flags=re.I).strip()
+            if clean_nm:
                 out.append(_make_option(clean_nm, "heritage", "Heritage", md, ref))
-            elif re.match(r"^(.+?)\s*\(([^)]+)\)$", nm):
-                m_c = re.match(r"^(.+?)\s*\(([^)]+)\)$", nm)
-                if m_c and m_c.group(2).strip().lower() in A5E_CLASSES:
-                    out.append(_make_option(nm, "archetype", "Archetype", md, ref, requirement=m_c.group(2).strip()))
+            continue
+
+        # Explicit Archetype / Prestige Class heading (`Name (Class)`, `Name (Warlock Patron)`, `Name (Prestige Class)`, `Pactbreaker Warlock`)
+        parsed = _parse_arch_heading(nm)
+        if parsed is not None:
+            arch_nm, cat, req = parsed
+            if len(md) >= 240 and any(k in low_md for k in ("3rd level", "2nd level", "1st level", "6th level", "7th level", "archetype", "patron", "prerequisite")):
+                out.append(_make_option(arch_nm, "archetype", cat, md, ref, requirement=req))
+            continue
+
+        # Untagged Archetype inside a single-class article (e.g. Lone Rangers, Favored Hands of Divinity, Heralds of the Dark, Rangers Past the Gate)
+        if inferred_cls and len(md) >= 260 and any(
+            k in low_md for k in ("3rd level", "2nd level", "1st level", "at 1st level", "at 2nd level", "at 3rd level", "archetype school", "tenets of the")
+        ) and not any(k in low_md[:250] for k in ("armor class", "hit points", "challenge", "str dex con")):
+            out.append(_make_option(f"{nm} ({inferred_cls})", "archetype", "Archetype", f"**Class:** {inferred_cls}\n\n{md}", ref, requirement=inferred_cls))
+            continue
 
     return out
 
 
 def main() -> None:
-    # Load existing Foundry A5e options to deduplicate cleanly
-    foundry_path = REPO_ROOT / "data" / "a5e" / "character_options_foundry.json"
-    existing_names: set[str] = set()
-    if foundry_path.is_file():
-        for it in json.loads(foundry_path.read_text(encoding="utf-8"))["items"]:
-            existing_names.add(it["name"].strip().lower())
+    # Load ALL other A5e JSON files to prevent DB collisions and avoid duplicating Foundry/AG/Ext options
+    out_path = REPO_ROOT / "data" / "a5e" / "character_options_gpg.json"
+    existing_kind_names: set[tuple[str, str]] = set()
+    existing_name_refs: set[tuple[str, str]] = set()
+    for f in out_path.parent.glob("*.json"):
+        if f.name == out_path.name:
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("kind") != "abilities":
+            continue
+        for it in d.get("items", []):
+            nm_l = it["name"].strip().lower()
+            ref_l = (it.get("reference") or "").strip().lower()
+            existing_name_refs.add((nm_l, ref_l))
+            feat = it.get("features")
+            if isinstance(feat, str) and feat.startswith("{"):
+                try:
+                    feat = json.loads(feat)
+                except Exception:
+                    feat = None
+            if isinstance(feat, dict) and feat.get("option_kind"):
+                existing_kind_names.add((nm_l, feat["option_kind"].strip().lower()))
 
-    kws = ("feat", "synergy", "heritage", "culture", "background", "origin", "archetype", "prestige", "birdfolk", "class features", "class options")
     all_opts: list[dict] = []
-    seen_gpg: set[str] = set()
+    seen_kn: set[tuple[str, str]] = set()
+    seen_nr: set[tuple[str, str]] = set()
 
     for ref, pdf_path in GPG_BOOKS:
         if not pdf_path.is_file():
@@ -423,20 +532,24 @@ def main() -> None:
             if lvl != 2:
                 continue
             t = _clean(title)
-            if not any(k in t.lower() for k in kws):
-                continue
-            # Find end page (next TOC entry at lvl <= 2)
+            # Include next article's start page when an article finishes on the same page
+            # (skipping any headings that belong to the next article's title/issue banner)
             end_pg = len(doc)
             for j in range(i + 1, len(toc)):
-                if toc[j][0] <= 2 and toc[j][2] >= pg:
-                    end_pg = toc[j][2]
+                if toc[j][0] <= 2 and toc[j][2] > pg:
+                    end_pg = toc[j][2] if "cubero" in t.lower() else max(pg, toc[j][2] - 1)
                     break
             extracted = _extract_article_options(doc, ref, t, pg, end_pg)
             for opt in extracted:
-                nk = opt["name"].strip().lower()
-                if nk in existing_names or nk in seen_gpg:
+                nm_l = opt["name"].strip().lower()
+                knd = opt["features"]["option_kind"].strip().lower()
+                ref_l = ref.strip().lower()
+                if (nm_l, knd) in existing_kind_names or (nm_l, knd) in seen_kn:
                     continue
-                seen_gpg.add(nk)
+                if (nm_l, ref_l) in existing_name_refs or (nm_l, ref_l) in seen_nr:
+                    continue
+                seen_kn.add((nm_l, knd))
+                seen_nr.add((nm_l, ref_l))
                 all_opts.append(opt)
                 book_cnt += 1
         print(f"  {ref}: +{book_cnt} unique options")
@@ -444,12 +557,13 @@ def main() -> None:
     kind_order = {"heritage": 0, "culture": 1, "background": 2, "archetype": 3, "feat": 4, "feature": 5}
     all_opts.sort(key=lambda o: (kind_order.get(o["features"]["option_kind"], 9), o["features"]["option_category"].lower(), o["name"].lower()))
 
-    out_path = REPO_ROOT / "data" / "a5e" / "character_options_gpg.json"
     out_path.write_text(
         json.dumps({"style": "Level Up: Advanced 5e", "kind": "abilities", "items": all_opts}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(f"Wrote {out_path.relative_to(REPO_ROOT)}: {len(all_opts)} GPG options")
+    from collections import Counter
+    print("  By kind:", dict(Counter(o["features"]["option_kind"] for o in all_opts)))
 
 
 if __name__ == "__main__":

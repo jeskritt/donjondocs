@@ -331,21 +331,23 @@ def extract_asm(pdf_path: Path, ref: str) -> list[dict]:
 
 def main() -> None:
     existing_path = REPO_ROOT / "data" / "voidrunner" / "character_options_vrc.json"
-    existing_names = {
-        it["name"].strip().lower()
-        for it in json.loads(existing_path.read_text(encoding="utf-8"))["items"]
-    } if existing_path.is_file() else set()
+    existing_kind_names: set[tuple[str, str]] = set()
+    if existing_path.is_file():
+        for it in json.loads(existing_path.read_text(encoding="utf-8"))["items"]:
+            feat = it.get("features") or {}
+            knd = (feat.get("option_kind") or "").strip().lower() if isinstance(feat, dict) else ""
+            existing_kind_names.add((it["name"].strip().lower(), knd))
 
     all_opts: list[dict] = []
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     for batch in (
         extract_vrc_pdf(),
         extract_asm(ASM1_PDF, "Alpha Star Magazine #1"),
         extract_asm(ASM2_PDF, "Alpha Star Magazine #2"),
     ):
         for opt in batch:
-            nk = opt["name"].strip().lower()
-            if nk in existing_names or nk in seen:
+            nk = (opt["name"].strip().lower(), opt["features"]["option_kind"].strip().lower())
+            if nk in existing_kind_names or nk in seen:
                 continue
             seen.add(nk)
             all_opts.append(opt)
