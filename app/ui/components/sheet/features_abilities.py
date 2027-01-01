@@ -7,27 +7,89 @@ dialogs.
 
 from nicegui import ui
 
+from app.rule_systems import SheetStyle
 from app.schemas.char_sheet_specific import (
     AbilityTracker,
     CharacterAbilityEntry,
     SubAbilityEntry,
 )
+from app.services.global_items_service import list_abilities
+from app.services.library_browser_service import filter_options_for_character
 from app.services.reorder_helpers import reorder_by_ordered_ids, sort_subset_in_place
+from app.services.session import service_session
 from app.ui.components.sheet.helpers import _render_ability_tracker, render_plain_markdown
 from app.ui.components.sheet.reorder_ui import (
     render_drag_handle,
     render_sort_menu,
     wire_sortable_list,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 
 DEFAULT_ABILITY_SOURCES = [
     "Class", "Background", "Heritage", "Culture", "Feat", "Item", "DM Gift", "General",
 ]
 
+_CATALOG_OPTION_STYLES: frozenset[SheetStyle] = frozenset({
+    SheetStyle.DND5E,
+    SheetStyle.DND5E_2024,
+    SheetStyle.A5E,
+    SheetStyle.UM5,
+    SheetStyle.VOIDRUNNER,
+    SheetStyle.GENEFUNK,
+    SheetStyle.CARBON,
+})
 
-def _render_abilities_tab(state, cs, features, _save):
+_OPTION_KIND_LABELS: dict[str, str] = {
+    "heritage": "Heritages & Origins",
+    "culture": "Cultures",
+    "background": "Backgrounds",
+    "ladder": "Ladders",
+    "archetype": "Archetypes & Subclasses",
+    "feat": "Feats & Boons",
+    "feature": "Class Features",
+}
+
+_OPTION_KIND_TO_SHEET_SOURCE: dict[str, str] = {
+    "heritage": "Heritage",
+    "culture": "Culture",
+    "background": "Background",
+    "ladder": "Ladder",
+    "archetype": "Archetype",
+    "feat": "Feat",
+    "feature": "Class",
+}
+
+_OPTION_BADGE_COLORS: dict[str, str] = {
+    "Heritage": "green-9",
+    "Species": "green-9",
+    "Race": "green-9",
+    "Origin": "green-9",
+    "Genome": "green-9",
+    "Genome (Engineered)": "light-green-9",
+    "Paragon Gift": "light-green-9",
+    "Culture": "cyan-9",
+    "Background": "blue-grey-8",
+    "Apex Background": "purple-9",
+    "Normal Ladder": "indigo-8",
+    "Supernatural Ladder": "deep-purple-8",
+    "Archetype": "teal-8",
+    "Subclass": "teal-8",
+    "Prestige Class": "teal-9",
+    "Feat": "amber-9",
+    "Origin Feat": "amber-8",
+    "General Feat": "amber-9",
+    "Fighting Style Feat": "orange-9",
+    "Synergy Feat": "deep-orange-9",
+    "Teamwork Feat": "cyan-9",
+    "Epic Boon": "pink-9",
+    "Genetic Enhancement": "deep-purple-8",
+    "Class Feature": "light-blue-9",
+    "Eldritch Invocation": "purple-8",
+}
+
+
+def _render_abilities_tab(state, cs, features, _save, user=None):
     source_options = list(state["vd"].get("style_flags", {}).get("ability_sources") or DEFAULT_ABILITY_SOURCES)
     if not features:
         ui.label("No abilities or features added yet.").classes('text-gray-500 italic text-sm py-2')
@@ -113,7 +175,180 @@ def _render_abilities_tab(state, cs, features, _save):
     def _open_add():
         _open_add_ability(state, _save, source_options)
 
-    ui.button("Add Ability / Feature", icon='add', on_click=_open_add, color="primary").props('unelevated dense no-caps').classes('mt-2 rounded-lg px-3')
+    with ui.row().classes('items-center gap-2 flex-wrap mt-2'):
+        ui.button("Add Ability / Feature", icon='add', on_click=_open_add, color="primary").props('unelevated dense no-caps').classes('rounded-lg px-3')
+        if cs.style in _CATALOG_OPTION_STYLES:
+            ui.button(
+                "Add from Catalog",
+                icon='menu_book',
+                on_click=lambda: _open_catalog_option_picker(state, cs, _save, user, source_options),
+                color="secondary",
+            ).props('outline dense no-caps').classes('rounded-lg px-3')
+
+
+async def _open_catalog_option_picker(state, cs, _save, user=None, source_options=None):
+    """Searchable modal to add seeded Character Options onto the sheet with smart character-aware default filtering."""
+    owner_id = getattr(user, "id", None) if user is not None else None
+    async with service_session() as session:
+        rows = list(await list_abilities(session, cs.style, owner_id=owner_id))
+
+    char_classes = [ce.name for ce in (cs.classes or []) if (ce.name or "").strip()]
+    char_archetypes = [ce.archetype for ce in (cs.classes or []) if (ce.archetype or "").strip()]
+    char_ancestry = (cs.race.ancestry or "").strip() if cs.race else ""
+    char_culture = (cs.race.culture or "").strip() if cs.race else ""
+    char_background = (cs.background or "").strip()
+
+    valid_sources = set(source_options or DEFAULT_ABILITY_SOURCES)
+
+    picker_state: dict = {
+        "rows": rows,
+        "search": "",
+        "option_kind": "__all__",
+        "match_character": True,
+        "expanded": set(),
+        "adding": False,
+    }
+
+    def _compute_type_options() -> dict[str, str]:
+        cur_pairs, _ = filter_options_for_character(
+            picker_state["rows"],
+            classes=char_classes,
+            archetypes=char_archetypes,
+            ancestry=char_ancestry,
+            culture=char_culture,
+            background=char_background,
+            match_character=picker_state["match_character"],
+        )
+        all_pairs, _ = filter_options_for_character(picker_state["rows"], match_character=False)
+        present_kinds = {inf["option_kind"] for _, inf in all_pairs}
+        opts: dict[str, str] = {"__all__": f"All ({len(cur_pairs)})"}
+        for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
+            if k in present_kinds:
+                cnt = sum(1 for _, inf in cur_pairs if inf["option_kind"] == k)
+                opts[k] = f"{_OPTION_KIND_LABELS[k]} ({cnt})"
+        return opts
+
+    with ui.dialog() as dialog, ui.card().classes('w-full max-w-2xl').style(DIALOG_CARD_STYLE):
+        with ui.row().classes('w-full items-center justify-between gap-2 mb-1'):
+            ui.label("Add from Character Options Catalog").classes('text-lg font-bold text-white')
+            ui.button(icon='close', on_click=dialog.close, color=None).props('flat round dense').classes('text-slate-400')
+
+        with ui.row().classes('w-full items-center gap-2 flex-wrap'):
+            ui.input(
+                placeholder="Search feats, heritages, cultures, backgrounds, archetypes, ladders…",
+                on_change=lambda e: (picker_state.__setitem__("search", e.value or ""), _list_view.refresh()),
+            ).props('dense outlined dark clearable debounce=250').classes('flex-1 min-w-[200px]')
+
+            @ui.refreshable
+            def _type_select():
+                t_opts = _compute_type_options()
+                cur_val = picker_state["option_kind"] if picker_state["option_kind"] in t_opts else "__all__"
+                ui.select(
+                    options=t_opts,
+                    value=cur_val,
+                    label="Type",
+                    on_change=lambda e: (picker_state.__setitem__("option_kind", e.value or "__all__"), _list_view.refresh()),
+                ).props('dense outlined dark options-dense').classes('w-52')
+
+            _type_select()
+
+        with ui.row().classes('w-full items-center justify-between gap-2 flex-wrap mt-1'):
+            match_switch = ui.switch(
+                "Match my character",
+                value=True,
+                on_change=lambda e: (
+                    picker_state.__setitem__("match_character", bool(e.value)),
+                    _type_select.refresh(),
+                    _list_view.refresh(),
+                ),
+            ).props('dense color=indigo-4').classes('text-xs text-slate-300')
+
+        @ui.refreshable
+        def _list_view():
+            matches, chips = filter_options_for_character(
+                picker_state["rows"],
+                classes=char_classes,
+                archetypes=char_archetypes,
+                ancestry=char_ancestry,
+                culture=char_culture,
+                background=char_background,
+                search=picker_state["search"],
+                option_kind=picker_state["option_kind"],
+                match_character=picker_state["match_character"],
+            )
+            with ui.row().classes('w-full items-center justify-between gap-2 flex-wrap mt-1'):
+                ui.label(f"Showing {min(len(matches), 50)} of {len(matches)} options").classes('text-xs text-slate-400')
+                if chips:
+                    with ui.row().classes('items-center gap-1 flex-wrap'):
+                        for ch in chips:
+                            ui.badge(ch, color="indigo-8").props('outline').classes('text-[11px]')
+            if not matches:
+                with ui.row().classes('w-full items-center gap-2 py-4'):
+                    ui.label("No matching catalog options.").classes('text-sm text-slate-400 italic')
+                    if picker_state["match_character"]:
+                        ui.button(
+                            "Show all options",
+                            on_click=lambda: setattr(match_switch, "value", False),
+                            color="primary",
+                        ).props('flat dense no-caps')
+                return
+
+            with ui.column().classes('w-full gap-1.5 mt-1 pr-1').style('max-height: 420px; overflow-y: auto;'):
+                for r, info in matches[:50]:
+                    is_open = r.id in picker_state["expanded"]
+                    cat = info["option_category"]
+                    bcol = _OPTION_BADGE_COLORS.get(cat, "indigo-8")
+
+                    def _toggle(rid=r.id):
+                        if rid in picker_state["expanded"]:
+                            picker_state["expanded"].discard(rid)
+                        else:
+                            picker_state["expanded"].add(rid)
+                        _list_view.refresh()
+
+                    async def _add_opt(row=r, inf=info):
+                        if picker_state["adding"]:
+                            return
+                        picker_state["adding"] = True
+                        try:
+                            preferred_src = _OPTION_KIND_TO_SHEET_SOURCE.get(inf["option_kind"], "General")
+                            if preferred_src in valid_sources:
+                                src = preferred_src
+                            elif inf["option_kind"] == "archetype" and "Class" in valid_sources:
+                                src = "Class"
+                            elif inf["option_kind"] == "culture" and "Background" in valid_sources:
+                                src = "Background"
+                            else:
+                                src = "General"
+                            entry = CharacterAbilityEntry(
+                                name=row.name,
+                                source=src,
+                                description=inf["body_md"],
+                            )
+                            updated = [a.model_dump() for a in state["cs"].abilities] + [entry.model_dump()]
+                            state["features_source_tab"] = src
+                            await _save({"abilities": updated})
+                            notify_success(f"Added {row.name} ({src})")
+                            dialog.close()
+                        finally:
+                            picker_state["adding"] = False
+
+                    with ui.column().classes('w-full p-2.5 gap-1 rounded-lg bg-[#141420] border border-slate-700/70'):
+                        with ui.row().classes('w-full items-center justify-between gap-2 no-wrap'):
+                            with ui.row().classes('items-center gap-1.5 flex-wrap flex-1 min-w-0 cursor-pointer').on('click', _toggle):
+                                ui.icon('expand_more' if is_open else 'chevron_right', size='xs').classes('text-slate-400')
+                                ui.label(r.name).classes('text-sm font-semibold text-white')
+                                ui.badge(cat, color=bcol)
+                                if info.get("requirement"):
+                                    ui.badge(info["requirement"], color="amber-4").props('outline')
+                            ui.button("Add", icon='add', on_click=_add_opt, color="primary").props('unelevated dense no-caps').classes('px-2.5 shrink-0')
+                        if is_open:
+                            ui.separator().classes('my-1')
+                            render_plain_markdown(info["body_md"], classes='w-full text-xs text-slate-300')
+
+        _list_view()
+
+    dialog.open()
 
 
 def _open_add_ability(state, _save, source_options=None):

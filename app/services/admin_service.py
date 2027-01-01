@@ -17,7 +17,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import func, literal, select, union_all
+from sqlalchemy import func, literal, or_, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cli.ingest import run_ingestion_in_session
@@ -83,27 +83,71 @@ def _require_admin(current_user: UserContext) -> None:
         raise AdminServiceError("Admin privileges required.", status_code=403)
 
 
+_STAT_KEYS: tuple[str, ...] = (
+    "attributes",
+    "skills",
+    "classes",
+    "weapons",
+    "armor",
+    "items",
+    "spells",
+    "maneuvers",
+    "destinies",
+    "options",
+    "abilities",
+    "cards",
+)
+
+
 async def get_global_catalog_overview(
     session: AsyncSession,
     current_user: UserContext,
 ) -> tuple[list[dict[str, int | str]], list[dict[str, int | str]]]:
     """Return `(by_rule_system, by_source_book)` seeded row counts in a single DB round-trip.
 
-    Uses one `UNION ALL` aggregate across all 11 global catalog tables instead of
-    22 sequential queries, keeping `/admin/users` fast even over remote Postgres.
+    Uses one `UNION ALL` aggregate across all global catalog tables (splitting
+    `GlobalAbility` into `options` for Character Options/Feats vs `abilities`
+    for Bestiary/Allies/Templates/Shadow Amps), keeping `/admin/users` fast even
+    over remote Postgres.
     """
     _require_admin(current_user)
-    subqueries = [
-        select(
-            literal(col_key).label("col_key"),
-            model.source.label("source"),
-            model.reference.label("reference"),
-            func.count().label("cnt"),
-        )
-        .where(model.owner_id.is_(None))
-        .group_by(model.source, model.reference)
-        for col_key, model in _GLOBAL_TABLES
-    ]
+    subqueries = []
+    for col_key, model in _GLOBAL_TABLES:
+        if model is GlobalAbility:
+            # Split Character Options/Feats (`"option_kind"` in features JSON) from Bestiary/Allies/Amps
+            subqueries.append(
+                select(
+                    literal("options").label("col_key"),
+                    model.source.label("source"),
+                    model.reference.label("reference"),
+                    func.count().label("cnt"),
+                )
+                .where(model.owner_id.is_(None))
+                .where(model.features.like('%"option_kind"%'))
+                .group_by(model.source, model.reference)
+            )
+            subqueries.append(
+                select(
+                    literal("abilities").label("col_key"),
+                    model.source.label("source"),
+                    model.reference.label("reference"),
+                    func.count().label("cnt"),
+                )
+                .where(model.owner_id.is_(None))
+                .where(or_(model.features.is_(None), ~model.features.like('%"option_kind"%')))
+                .group_by(model.source, model.reference)
+            )
+        else:
+            subqueries.append(
+                select(
+                    literal(col_key).label("col_key"),
+                    model.source.label("source"),
+                    model.reference.label("reference"),
+                    func.count().label("cnt"),
+                )
+                .where(model.owner_id.is_(None))
+                .group_by(model.source, model.reference)
+            )
     rows = (await session.execute(union_all(*subqueries))).all()
 
     by_source: dict[str, dict[str, int]] = {}
@@ -113,10 +157,10 @@ async def get_global_catalog_overview(
         src_name = src or "(unspecified)"
         ref_name = (ref or "").strip() or "(unspecified)"
 
-        src_bucket = by_source.setdefault(src_name, {k: 0 for k, _ in _GLOBAL_TABLES})
+        src_bucket = by_source.setdefault(src_name, {k: 0 for k in _STAT_KEYS})
         src_bucket[col_key] += count_int
 
-        book_bucket = by_book.setdefault((src_name, ref_name), {k: 0 for k, _ in _GLOBAL_TABLES})
+        book_bucket = by_book.setdefault((src_name, ref_name), {k: 0 for k in _STAT_KEYS})
         book_bucket[col_key] += count_int
 
     system_stats: list[dict[str, int | str]] = []

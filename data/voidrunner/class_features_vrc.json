@@ -1,0 +1,1887 @@
+{
+  "style": "Voidrunner",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Cognitive Discoveries",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 2nd level you gain one cognitive discovery of your choice. As a psion, much of your exploration is inward facing. However, sometimes being aware of your surroundings is exactly what is needed to reach the next level of psionic mastery. Your discoveries are detailed at the end of the class description. The Discoveries Known column of the Psion table shows when you learn more cognitive discoveries. If you gain a bonus discovery, it does not count against your Discoveries known."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Demanding Excellence",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 4th level, and again at 9th and 17th level, choose one of the following skills: Insight, Perception, Persuasion, or Religion. You gain proficiency with the chosen skill. If you are already proficient, you gain an expertise die in that skill instead."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Enhanced Blast",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 6th level choose two of the following improvements to your Psionic Blast feature. A level prerequisite refers to your level in the psion class.\n\nYou may choose one additional improvement from this list at 9th level, and again at 12th level and 15th level. Unless otherwise noted, these effects are cumulative. When you gain a level in this class, you can choose one of the improvements you know and replace it with another improvement that you could learn at that level.\n\n### Blast Accuracy\n\nYou gain an expertise die to your Psionic Blast attack roll. You can choose this enhancement multiple times, improving the expertise die each time.\n\n### Blast Alternator\n\nEach time you use your Psionic Blast, you can choose to inflict a damage type based on your Unassailable Ego choice: force (Order), necrotic (Ambition), or radiant (Selflessness).\n\n### Blast Multiplier\n\n*Prerequisite 9th level*\n\nWhen you make a Psionic Blast attack, you can make a second Psionic Blast attack at a different target.\n\n### Blast Output\n\nYour Psionic Blast deals additional damage equal to your proficiency bonus.\n\n### Blast Radius\n\nYou can pick a spot within range instead of individual targets. Make an attack roll against each creature within 10 feet of that spot and apply damage to each target successfully hit as normal; however., your damage it halved.\n\n### Blast Range\n\nYour range increases by 30 feet.\n\n### Blast Response\n\nWhen a creature you can see within 30 feet deals damage to you, you can use your reaction to make one Psionic Blast attack against it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Guarded Mind",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 10th level, you gain resistance to psychic damage. Additionally, choose one of the following conditions: charmed, frightened, poisoned, rattled. Once between long rests when you would suffer the chosen condition, you can choose to ignore it instead.\n\nAt 15th level you can use this feature with all of the listed conditions."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mental Fortitude",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 13th level, you gain an expertise die on concentration checks and can use a psionic focus to channel up to 3 powers simultaneously. The sum of the power levels must be less than or equal to your power rating."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Blast",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nStarting at 1st level you learn to direct your mental energies as a focused blast. Choose a damage type from the following list: cold, fire, lightning, psychic, or thunder. Your Psionic Blast deals damage of the chosen type, also called your primary damage type. Once this choice is made it cannot be changed. You can use an action to strike a creature you can see within 30 feet. Make a ranged psionic attack against the creature, dealing 1d8 damage plus your psionic ability modifier of the chosen type. The damage dealt increases as you gain Psion levels, as shown in the Blast Damage column of the Psion table."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Effort",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nStarting at 5th level, you may use a bonus action to expend one or more hit dice to gain a number of psionic points equal to the number of hit dice you expended."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Powers (Psion)",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 1st level you have learned to tap into your reservoir of psychic energy to manifest and channel psionic powers.\n\n### Reflexes\n\nAt 1st level, you learn certain fundamentals of psionics. Level 0 psionic powers, called reflexes, can be channeled without spending psionic points. You learn one reflex of your choice from the psionics powers list. You learn additional reflexes of your choice at higher levels, as shown in the Reflexes Known column of the Psion table. Whenever you gain a level in this class, you can replace one of the psychic reflexes you know with another reflex from the psionics powers list.\n\n### Psionic Points\n\nThe Psion table shows the total number of psionic points you have. To use one of your psionic powers, you must expend a number of points equal to its level. When you finish a short rest, you may expend one or more hit dice to regain some of your energy. You gain a number of psionic points equal to the result, up to your total psionic points. You regain all spent psionic points when you finish a long rest.\n\n### Psionic Powers Known of Level I And Higher\n\nYou know one level I psionic power of your choice from the psionic powers list.\n\nWhenever your power rating increases, as shown in the Power Rating column of the Psion table, you learn one new power of your choice. This power must be of a level less than or equal to your power rating.\n\nAdditionally, when you gain a level in this class, you can replace one power you know with a different power of your choice. This power must also be of a level less than or equal to your power rating.\n\n### Psionics Ability\n\nThere are many paths to mental mastery. Choose Intelligence, Wisdom, or Charisma to be your psionics ability. Once you make this choice, you cannot change it. You use the chosen ability whenever a power or feature refers to your psionics ability. In addition, you use that ability modifier when setting the saving throw DC for a psionic power or feature and when making an attack roll with one.\n\nPsionics save DC = 8 + your proficiency bonus + your chosen ability modifier\n\nPsionics attack modifier = your proficiency bonus + your chosen ability modifier\n\n### Psionic Focus\n\nYou can use a psionic focus, such as a psychic crystal, for any of your powers. This enables you to concentrate on one additional power you know, as long as the sum of the powers' levels is less than or equal to your power rating. If you have to make a check to maintain concentration, roll for both powers individually."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Speciality",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nWhen you reach 2nd level and again at 11th level, you can choose a psionic discipline to specialize in: dynakinetic, kinesthetic, telekinetic, or telepathic (see Chapter 5: Psionics). All psionic powers belong to one or more of these disciplines. As your psionic power grows, your focused dedication allows you to manifest more strongly within one discipline over the others. You gain the following benefits from this focused specialization:\n\n- You learn one power from this discipline. This power does not count against your number of powers known.\n- Once per long rest you can manifest a power you know from this discipline without expending points from your reservoir as long as that power's level doesn't exceed your current power rating. You must still expend points for any surge options you wish to apply."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Self Evolution",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 14th level, you gain proficiency in Wisdom and Charisma saving throws."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Space & Mind",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 20th level, your mental power is unparalleled and you transcend the barriers between space, matter, and mind. With only a thought, your consciousness can travel the cosmos, taking your physical form along with you. As an action you can teleport instantly to any location in the universe. Once you have used this feature, you cannot do so again until you have finished a long rest.\n\n### Cognitive Discoveries\n\nIf a cognitive discovery has prerequisites, you must meet them to learn it. You can learn the discovery at the same time that you meet its prerequisites. A level prerequisite refers to your psion class level.\n\n### Buoy Spirits\n\nYou use your empathic resonance to uplift your companions' spirits as they travel. Once per region (or planetary system), allies can gain an expertise die for one journey activity they undertake.\n\n### Empty Mind\n\nYou are able to clear your mind of emotional distraction. Any psionic attempt to read or detect your emotions automatically fails, and Insight checks against you are made at disadvantage.\n\n### Energy Conservation\n\nYou can forgo your Supply requirement for a number of days equal to your Constitution modifier. Once you use this feature you cannot do so again until you complete a long rest at a haven.\n\n### Into the Void\n\n*Prerequisite: Suspended Breath*\n\nYou can survive in the void of space for a number of minutes equal to your Constitution modifier. Once you use this feature you cannot do so again until you complete a long rest at a haven.\n\n### Meditative Rest\n\nWhen you take a long rest, you can choose to meditate instead. You remain conscious during the rest, although you may not undertake strenuous actions.\n\n### Psychic Isometric\n\nYou learn one of the following psyknight isometrics, which counts as a cognitive discovery for you: Diplomatic Intervention, Faceless Mask, Mystic Hunter, Haptic Feedback. You can take this discovery more than once, each time learning a new psychic isometric.\n\n### Sense Disturbance\n\nYou can always choose to use your psionics ability when making Perception checks and determining your passive Perception. You also gain an expertise die on checks made to detect or identify hidden emotions, imminent danger, and psionic or other supernatural powers.\n\n### Speed of Thought\n\n*Prerequisite: 3rd Level*\n\nWhen you manifest a reflex that requires 1 action, you can use 1 bonus action instead.\n\n### Suppress Hunger\n\n*Prerequisite: Energy Conservation*\n\nYou can share your ability to forgo Supply requirements with others, dividing the number of days between yourself and the chosen creatures.\n\n### Suspended Breath\n\nOnce between long rests, you can go without breathing for up to one hour."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Unassailable Ego",
+      "description": "Class: Psion",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psion",
+        "body_md": "**Class:** Psion\n\nAt 2nd level, the ability to transform reality with the power of your mind requires removing any self-imposed limits or doubts. It requires a measure of belief that borders on blind faith. Choose one of the following features.\n\n### Ambition\n\nYou believe you are born for greatness and nothing must stand in your way; the rules that pertain to most don't apply to you. You gain proficiency with History and Intimidation or an expertise die if you already have proficiency.\n\n### Order\n\nYou believe you must always follow a strict code, whether that be religious or legal. Whatever the consequences, the ends justify the means. You gain proficiency with Culture and Investigation or an expertise die if you already have proficiency.\n\n### Selflessness\n\nYou believe your powers must be used in service to a greater purpose. You gain proficiency with Medicine and Religion or an expertise die if you already have proficiency."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Beyond Death",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 20th level you are at the apex of your training. Your martial skills are honed to perfection, and your psionic power is formidable. You have finally learned how to overcome even death itself.\n\nWhen you die, except when you die of old age, you return to life, fully healed, the next day. Optionally, you can choose not to return to life, and instead pass into the next world.\n\n### Psychic Isometrics\n\nWhen you gain access to a new psychic isometric, choose one of the following. You can learn the discovery at the same time that you meet its prerequisites. A level prerequisite refers to your psyknight level."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Code of Conscience",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nTranscending the physical nature of one's own body requires an unwavering strength of will. By aligning with a core set of values, you narrow your focus and solidify your will. At 2nd level, choose an option from the following.\n\n### The High Road\n\nYou value life and peace, understanding that powers used irresponsibly can cause great harm. As an action you can expend one of your hit dice and roll it. An adjacent creature you can touch recovers a number of hit points equal to your roll. You cannot gain hit points yourself by using this feature. Additionally, you gain an expertise die with Persuasion checks.\n\n### The Steep Climb\n\nYou value knowledge and power, trusting in and relying on no one but yourself to excel; others are but footholds to boost you ever higher. As a bonus action you can expend one of your hit dice and roll it. The next attack you make does additional damage equal to your roll. Additionally, you gain an expertise die with Intimidation checks.\n\n### The Axis of Balance\n\nYou value the natural ebb and flow of the universe, respecting the danger of upsetting the cosmic balance and seeing past the constraints of a binary morality. As an action you can expend one of your hit dice and roll it. You recover a number of hit points equal to your roll. Additionally, you gain an expertise die with Insight checks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Cognitive Discovery",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nYou learn one of the following Psion Cognitive Discoveries which counts as a Psychic Isometric for you: Into the Void (Prerequisite: Suspended Breath), Sense Disturbance, Suspended Breath. You may take this Isometric more than once."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Combat Maneuvers (Psyknight)",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions from the following list: Ace Starfighter, Blazing Starglaive, Mindful Body, Mirror's Glint, Rapid Current, Razor's Edge, and Tooth and Claw. You learn two maneuvers of your choice from traditions you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, regaining any spent exertion at the end of a short or long rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Psyknight table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest degree you can select maneuvers from at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same level from a tradition you are proficient with."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Diplomatic Intervention",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nYou can spend 1 exertion point and use an action to reduce the effects of strong and harmful emotions within 10 feet. You choose which of the following effects to apply to each sentient organic creature within the area.\n\n- A target suffering the charmed or frightened condition makes a new saving throw against the DC of the effect that caused the condition and gains a bonus equal to your Wisdom modifier on the roll.\n- A target that has hostile feelings towards creatures of your choice makes a Charisma saving throw or its hostile feelings are suppressed until the end of your next turn. This suppression ends early if a target is attacked or sees its allies being attacked."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Emergent Psionics",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 1st level, you have expanded your mind, and your latent psionic powers have begun to manifest in meaningful ways.\n\n### Psionics Ability\n\nWhile mastering control of their psychic talent takes effort and discipline, a psyknight's connection to it is intuitive and natural. Wisdom is your psionics ability for your powers. You use your Wisdom whenever a power of feature refers to your psionics ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a psionics power or feature and when making an attack roll with one.\n\nPsionics save DC = 8 + your proficiency bonus + your Wisdom modifier\n\nPsionics attack modifier = your proficiency bonus + your Wisdom modifier\n\n### Psychic Impulse\n\nAlso at 1st level you gain the following abilities. Once you have used any ability granted by feature, you can't use this feature again until you finish a long rest.\n\n**Psychic Detonation.** When an enemy moves to flank you, you can use your reaction to send a concussive force outward; enemies in flanking positions make a Strength saving throw or be knocked back 5 feet.\n\nTable: Psyknight\n\nPROFICIENCY ISOMETRICS LEVELFEATURES BONUSKNOWN Emergent Psionics, Psionic 1st2Guard, Psychic Isometrics, 1 Kinetic Burst\n\nCombat Maneuvers, 2nd2Psionic Powers, 1 Code of Conscience\n\nExtra Effort, Psyknight 3rd21 Archetype\n\nAbility Score Improvement, 4th22 Starwielder Tactics (2)\n\n5th3Extra Attack2\n\nPsyknight Archetype 6th32 feature\n\n7th3Starwielder Tactics (3)3\n\n8th3Ability Score Improvement3\n\nPsyknight Archetype 9th43 feature\n\n10th4Sixth Sense4\n\n11th4Starwielder Tactics (4)4\n\n12th4Ability Score Improvement4\n\n13th5Glaring Recognition5\n\nPsyknight Archetype 14th55 feature\n\n15th5Starwielder Tactics (5)5\n\n16th5Ability Score Improvement6\n\n17th6Master Wielder6\n\n18th6Starwielder Tactics (6)6\n\n19th6Ability Score Improvement7\n\n20th6Beyond Death7\n\n**Mind Share.** As a bonus action you can share a brief thought of up to 10 words with one person you know or can see within 60 feet.\n\n**Snap Reflex.** If you use your reaction to make an attack of opportunity, you can immediately make a second attack against the same target.\n\n**Gut Feeling.** You gain an expertise die on your next Perception check.\n\nREFLEXES POWERS POWER MANEUVERS MANEUVER KNOWNKNOWNRATINGKNOWNDEGREE\n\n—————\n\n11I21st\n\n12I21st\n\n12I32nd\n\n13I32nd\n\n23I42nd\n\n23I42nd\n\n23II52nd\n\n24II52nd\n\n24II63rd\n\n24II63rd\n\n24II73rd\n\n35II73rd\n\n35III84th\n\n35III84th\n\n35III94th\n\n36III94th\n\n36III104th\n\n36III104th\n\n36IV115th"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Endure Elements",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nFor one hour you may ignore environmental effects caused by heat or cold. This feature does not protect you from damage. Once you have used this feature you may not do so again until you have taken a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extra Attack (Psyknight)",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 5th level, you can attack twice instead of once whenever you take the attack action on your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extra Effort",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 3rd level, your exertion pool increases by 1 exertion point. At every third psyknight class level (6th, 9th, 12th, 15th, 18th) your pool increases by an additional exertion point. In addition, you regain use of an expended Psychic Impulse feature at the end of a short rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Faceless Mask",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nYou have honed your ability to conceal your presence from others. You gain an expertise die on Stealth and Performance checks made to disappear into a crowd."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Glaring Recognition",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nBy 13th level, the code by which you live visibly leaves its mark on you and impacts your social interactions. Your eyes and complexion reflect the deep emotions gathered within as you strive to control every aspect of your core being.\n\n**Illumination (The High Road).** Your eyes give off a soft glow, exuding peace and comfort. You gain darkvision within 30 feet, and you gain an expertise die on Persuasion checks. If you already had darkvision, its range increases by 30 feet.\n\n**Flames (The Steep Climb).** Blazing fire seems to smolder in your eyes and burn in your veins, making you feverish to the touch. You gain resistance to fire damage and an expertise die on Intimidation checks.\n\n**Mystery (The Axis of Balance).** Like dark pools reflecting the infinite night sky, your eyes are impossible to fathom. You gain truesight within 5 feet and an expertise die on Insight checks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Haptic Feedback",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\n*Prerequisite 3rd level*\n\nYou gain tremorsense with a range of 10 feet. You may take this isometric a second time to extend the range of your tremorsense to 30 feet."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Kinetic Burst",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nStarting at 1st level you can use a bonus action to direct a burst of psychokinetic force at a creature or object within 30 feet. Make a ranged psionic attack against the creature, dealing force damage equal to 1d4 + your Wisdom modifier. Each time your power rating increases (at levels 8, 14, and 20), your Kinetic Burst damage increases by 1d4. You can use this feature a number of times equal to your proficiency bonus, regaining spent uses when you complete a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Master Wielder",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 17th level, power both awesome and terrible is at your fingertips. Choose one of the following:\n\n### Bladed Victory\n\nYour combat skill is unparalleled. You can use your action and forgo your bonus action and reaction to leap, flip, sunder, and strike in quick succession all over the battlefield performing a bladed victory. While performing a bladed victory your Speed doubles, and your movement does not provoke opportunity attacks until the start of your next turn.\n\nWhile performing a bladed victory you may move, make an attack against a single target, move, and attack a second target. You may repeat this process until you have no movement speed remaining. You cannot attack any target more than once, and you must move at least 5 feet between attacks. Once you use this feature you cannot do so again until you finish a long rest.\n\n### Crushing Weight\n\nYour powers of telekinesis know no bounds. When you use this feature you exert an invisible force of pressure that can counter a starship's engines or crumple a blast door like a sheet of paper. As an action you can spend 1 or more exertion and make a ranged psionic attack against an object you can see. On a hit, you deal 1d12 force damage for each point of exertion that you spend.\n\nAlternatively, you can choose to do no damage but instead to halt a vehicle or starship which is not moving at FTL speed. Spend exertion equal to the ship's grade (minimum 1 exertion). The ship's speed is reduced to 0 until the start of your next turn.\n\n### Impervious Defense\n\nWhile wielding a starglaive you can use a bonus action and spend 1 exertion point to enter a defensive state of mind. Your starglaive moves so fast, it forms a translucent sphere 5 feet in diameter centered on you until the start of your next turn. Neither matter nor energy can penetrate your shielding sphere, your speed is halved, and you cannot benefit from your extra attack feature, but you can otherwise move and take actions as normal."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mind and Body",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nYou double your Strength score when determining your carrying capacity and the weight you can lift, push, or drag. In addition, during a short rest, you can participate in strenuous activity (e.g. scouting the area, physical exercise, combat training or sparring, etc.) for up to 30 minutes and still gain the benefits of the rest. During a long rest, you can participate in strenuous activity for up to 1 hour, and your required sleep time is halved. You still require 8 hours of rest, but you only require 4 hours of actual sleep."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mystic Hunter",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nWhen tracking a creature that can use psionics, you can attempt to do so by focusing on the psychic energy it leaves in its wake, allowing you to use your psionics ability for any ability checks made to track it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Negate Fall",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nWhen you fall, or jump down, from a height and spend 1 or more exertion points you may treat the falling distance as 30 feet less for each exertion point that you spend."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Guard",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nWhether by subconscious telekinetic shield or heightened dodge reflexes, at 1st level you learn psionic defensive techniques. Choose one of the following options.\n\n### Foreseeing Guard\n\nWhile you are wearing no armor and not wielding a shield, your AC equals 10 + your Wisdom modifier + your Dexterity modifier.\n\n### Unseen Shield\n\nWhile you are wearing armor, you replace your Dexterity modifier with your psionics ability modifier for AC."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psionic Powers (Psyknight)",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nBeginning at 2nd level, your true psychic aptitude has become evident and your training allows you to harness your psionic talent.\n\n### Reflexes\n\nAt 2nd level, you learn certain fundamentals of psionics. Power level 0 psionic powers, called reflexes, can be used without spending psionic points. You learn one reflex of your choice from the psionic powers list. You learn additional reflexes of your choice at higher levels, as shown in the Reflexes Known column of the Psyknight table. Whenever you gain a level in this class, you can replace one of the psychic reflexes you know with another reflex from the psionics powers list.\n\n### Psychic Exertion\n\nYou gain access to a reservoir of psychic energy. Your access to this energy is represented by your exertion pool. You spend 1 exertion point for each psionic point required to fuel a psionic power or feature.\n\n### Psionic Powers Known of Level I And Higher\n\nYou know one level I psionic power of your choice from the psionic powers list.\n\nThe Powers Known column of the Psyknight table tells you how many psionic powers you know. Whenever this number increases, you learn one new power of your choice. This power must be of a level less than or equal to your power rating.\n\nAdditionally, when you gain a level in this class, you can replace one power you know with a different power of your choice. This power must also be of a level less than or equal to your power rating.\n\n### Psionic Focus\n\nYou can use a psychic crystal as a psionic focus for any of your powers."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psychic Isometrics",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 1st level, you gain one psychic isometric of your choice. Your isometrics are detailed at the end of the class description. The Isometrics Known column of the Psyknight table shows when you learn more psychic isometrics. If you gain a bonus isometric, it does not count against your isometrics known."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psychic Rejuvenation",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nYou can spend an action to use your psionic energy to heal willing ally within reach. Spend one or more of your ally's hit dice. Your ally recovers hit points equal to the total you roll on the expended hit dice."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Psychic Tradeoff",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nWhenever you would suffer the enervated condition, you may choose to gain a level of strife or fatigue instead."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Purge Toxins",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\n*Prerequisite: 3rd Level*\n\nYou gain resistance to poison damage and an expertise die on saving throws against being poisoned. Additionally, as an action you can spend 2 exertion points to negate and end one poison affecting you. If more than one poison is affecting you, you negate one poison you know is present (otherwise you negate one at random) and can negate additional poisons with the same action by spending 1 additional exertion point per poison."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Sixth Sense",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nAt 10th level, you gain the ability to sense danger before it happens. You gain advantage on initiative checks and your passive Perception increases by 2."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Starwielder Tactics",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\nPsyknights integrate psychic powers into their combat styles to great effect. Some tactics use exertion points, and if a tactic requires a saving throw you use your psionics save DC.\n\nAt 4th level, you learn two starwielder tactics of your choice from the list below. You learn one additional tactic at 7th level, and again 11th, 15th, and 18th level. Some tactics have requirements, such as a minimum psyknight level or another starwielder tactic. You must meet those requirements before you choose that starwielder tactic.\n\nA level prerequisite refers to your psyknight level.\n\n### At the Speed of Thought\n\n*Prerequisite: 7th level*\n\nYou can take one additional bonus action or reaction on your turn. You can use this feature once between long rests.\n\n### Starglaive Expert\n\n*Prerequisite: 10th Level*\n\nChoose one of the following starglaive types: blades, mauls, or polearms. You treat all starglaives of that type as though you were attuned to them.\n\n### Starglaive Master\n\n*Prerequisite: 15th Level, Starglaive Expert*\n\nYou treat all starglaives as though you were attuned to them.\n\n### Hurl Object\n\nYou telekinetically hurl a nearby object at your foe in order to distract them. Use a bonus action and spend 1 exertion point. The target must make a Wisdom saving throw. On a failed save, attacks against the target gain an expertise die until the start of your next turn.\n\n### Instant Stand\n\nWhen you are knocked prone you can use your reaction to spend 1 exertion point to instantly stand again.\n\n### Knockdown Blast\n\nYou spend 1 exertion and use your bonus action to knock a creature to the ground with a wave of psychic force. The target makes a Strength saving throw against your psionics save DC or is knocked prone. The size creature you can affect with this feature is shown on Table: Knock Prone.\n\nTable: Knock Prone\n\nPsyknight LevelSize\n\n1–10Medium or smaller\n\n11–16Large\n\n17–20Huge\n\n### Plyometric Leap\n\nSpend 1 exertion point and use your bonus action. Until the end of your turn, your jump distances increase 15 feet vertically and 30 feet horizontally. You can further increase these distances by +5 feet per exertion point spent.\n\n### Positional Sense\n\nYou are acutely aware of who is occupying space immediately adjacent to and surrounding you. Other creatures cannot gain expertise dice by flanking you.\n\n### Preturnatural Awareness\n\nYou gain an expertise die to initiative checks.\n\n### Preternatural Escape\n\nYou can spend 1 exertion to use the disengage action as a bonus action, moving so fast that you appear to be a blur.\n\n### Psychic Choke\n\n*Prerequisite: 10th Level, The Steep Climb*\n\nYou can squeeze the breath out of a humanoid target you can see within 30 feet of you. Use an action and spend 1 exertion point. The target must make a Constitution saving throw against your psionics save DC. On a successful save, the target is unaffected by the attack but is aware of your attempt. On a failed save, the target is paralyzed and levitated 5 feet into the air until the start of your next turn, and suffers bludgeoning damage equal to 1 + your psionic ability modifier.\n\nWhile you are choking your target, you may not move, you must maintain line of sight with your target, attacks against you are made with advantage, and you make saving throws at disadvantage.\n\n### Psychic Push\n\nYou spend 1 exertion and use your bonus action to push a Large or smaller target within 30 feet in a direction of your choosing. The target makes a Strength saving throw or is pushed a distance depending on its size as shown on Table: Push. Table: Push\n\nSizeDistance\n\nTiny20 feet\n\nSmall15 feet\n\nMedium10 feet\n\nLarge5 feet\n\n### Telekinetic Parry\n\nWhen you are hit by a melee attack, you may use your reaction to spend one or more exertion points. Your AC against the triggering attack increases by the number of exertion points that you spend, negating the attack if your new AC is one which would have cause the attack to miss you.\n\n### Trust Your Instincts\n\n*Prerequisite: The High Road*\n\nYou clear your mind, and enter a calm state, allowing your psionic energies to wash over you. As a Bonus Action, you can gain advantage on your next ability check or attack roll. Once you have used this tactic you may not use it again until you have taken a short or long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Suggestive Words",
+      "description": "Class: Psyknight",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Psyknight",
+        "body_md": "**Class:** Psyknight\n\n*Prerequisite: 3rd Level*\n\nAs an action you make a short suggestion to a creature within 10 feet who can hear and understand you. The target makes a Wisdom saving throw against your psionics save DC.. On a failed save, it follows your suggestion to the best of its ability. If the suggestion would harm the target or its allies, they target automatically succeeds in its saving throw.\n\nYou can use this isometric a number of times equal to your proficiency bonus. You regain all spent uses when you finish a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Academic Standing",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 3rd level, you complete the final stages of your academic training. Choose one of the following features:\n\n### Doctor of Science\n\nYou have a degree (or the equivalent) from a prestigious university or other institution certifying that you have both mastered and advanced your academic field. You gain a title that reflects your erudition, such as \"doctor\" or a similar term from the culture that educated you. Presentation of your degree (such as on the wall in your office or a digital copy attached to your resume) may compel certain people of neutral disposition to better trust your discretion, judgment, and professional opinion. Your Prestige score increases by 1 rank, and you gain an expertise die on all Science checks.\n\n### Officer's Academy\n\nYou got your education by virtue of your proximity to a military force, where learning is not for its own sake but for the sake of the security of your people. You have a military rank and title (unless you have retired from service), potentially opening doors that would not be available to a civilian. You gain proficiency with Insight. You also gain an expertise die on opposed rolls against Intimidation checks and saves made to resist fear effects.\n\n### Renegade Innovator\n\nCreation and discovery are more important to you than anything else, such as law, decorum, and even your personal health. During a long rest, you can use tools for crafting instead of sleeping and still receive the full benefits of the long rest. Your raw demeanor resulting from your many sleepless nights grants you an expertise die on Intimidation checks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Acceleration Dampener",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 8th level*\n\nYou have a vial of unguent which protectively reduces acceleration. Once between long rests as an action, you can apply it to a willing creature within reach. For 10 minutes, the target gains resistance to nonmagical and nonpsionic bludgeoning, piercing, and slashing damage, and its speed is reduced by 10 feet."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Anti-Surveillance Ward",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 5th level*\n\nOnce between long rests, you can ward one Large or smaller target against detection by devices for 8 hours. This creature has advantage on Stealth checks made against Constructs, and does not trigger alarms. On digital recordings and live streams, this creature is nearly invisible except for faint visual static of their general shape. Any noise they make is also replaced by static."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Applied Bioscience",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 6th level*\n\nYou have a device that employs both radiation and nutrient-dense nanites to enable plants to grow at an unnatural speed. You can set the device to emit its payload immediately, or for a prolonged period for a long-term benefit.\n\nYou can use an action to cause all plants within 100 feet of a point you can see to grow suddenly. Vegetation in the area immediately becomes thick and overgrown. Every foot of movement a creature takes within this area costs 2 extra feet. Plant creatures instead gain temporary hit points equal to 3 × your scientist level.\n\nAlternatively, you can monitor the device as it safely irradiates all plants in a half-mile radius over the course of 8 hours. The affected plants yield double their crop for 1 year.\n\nYou can use this praxis once between long rests."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Applied Pharmacology",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou know what materials can be repurposed to quickly synthesize a wide variety of medicine, drugs, and other healthcare needs. Over the course of 1 minute, you can create one of the following items:\n\nantiseptic (1 use)immune booster\n\nanti-g cocktailquicksober patch\n\nanti-inhibitivereflex enhancer\n\nanti-radsmelling salts\n\nanxiety medicationsteroid\n\near plugsstimulant\n\nfirst aid kit (1 use)universal airhypo\n\nfocusing agent\n\nAt 4th level, you can also make nano-bandage, gullibility serum, truth serum, and styx. At 6th level, you can also make synthetic adrenaline.\n\nItems produced in this way lose effectiveness after 1 hour. You can use this feature to create a number of items equal to your proficiency bonus and regain all expended uses when you finish a short or long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Applied Social Sciences",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou gain proficiency and an expertise die with two skills from the following: Culture, Deception, Intimidation, Insight, or Persuasion."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Chroniton Grenade",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 6th level*\n\nYou have a chroniton grenade, whose explosion slows the flow of time in that area. You can use it once between long rests. You can deploy the grenade as an action, throwing it up to 30 feet, after which it explodes in a 10 foot radius sphere. Creatures and devices in the explosion radius make Constitution saving throws against your Science save DC. On a successful saving throw, a target is rattled until the end of its next turn. On a failure, the target becomes slowed for 1 minute. At the end of each of its turns, a slowed target repeats the saving throw to end the effect on it.\n\nAlternatively, as an action you can cause the grenade to implode, increasing the flow of time for a single creature in your line of effect within 30 feet. For 1 minute, the target's Speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains one additional action on each of its turns. This action can be used to make a single weapon attack, or to take the Dash, Disengage, Hide, or Use an Object action. Such an effect is taxing, however. At the end of the duration, the target can't use movement or take actions until after its next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Cloaking Device",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 4th level*\n\nOnce between long rests, you can deploy an experimental device to hide a creature from view. As an action, you cloak one creature you touch with a fragile device, turning it invisible. Anything the target is carrying or wearing is invisible as long as it remains in the target's possession. The device functions for 30 minutes, but malfunctions if the target attacks or uses a psionic power, ending the invisibility early."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Custom Blaster",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou have a weapon you've personally crafted, an energy blaster. This weapon uses the same statistics as a blaster except its range is doubled, it does force damage, and it requires no ammunition. You are proficient with it while you wield it.\n\nAs a bonus action, you can change its damage type to be cold, fire, or lightning, and you can change it back to force as another action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Devise Contraption",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou know how to quickly turn extraneous materials into high-tech marvels. As a bonus action, you can create one of the following items:\n\nchemical detectorGeiger counter\n\nchemical light stickspray adhesive\n\ncryosprayspray paint (1 use)\n\nduct tape (30 feet)zero-friction lubricant\n\nflashlight\n\nItems produced in this way lose effectiveness after 1 hour. You can use this feature to create a number of items equal to your proficiency bonus. You regain all expended uses when you finish a short or long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Efficient Storage",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou create a duffle bag or other similarly-sized container lined with mysterious materials, bigger on the inside than on the outside, increasing its capacity without much affecting its size or weight. This container can store 500 pounds or 10 cubic feet of material, and it never weighs more than 16 lbs.\n\nThis experimental container malfunctions after 1 hour of use by another creature. Replacing this item requires another container and 50 credits of materials."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Emergency Biome",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 5th level*\n\nYou have one emergency biome, stored in a pressurized smart capsule nearly the size of a coin. You can use it once between long rests, and preparing each use consumes 200 credits of materials.\n\nDeploying the emergency biome capsule takes 1 minute. Once deployed, the capsule emits a 10-foot radius hemisphere of immobile protective force. Creatures you designate can pass through the dome, although external atmospheric conditions and radiation (other than visible light) do not. It is proofed for use against a hard vacuum. The capsule fills that hemisphere with the atmospheric conditions you designate (such as the air, temperature, and humidity of a pleasant day on your homeworld). This dome can fit up to 10 Medium creatures inside, provides shelter, and can be used as a safe haven. The dome is transparent from the inside, but it can't be seen through from the outside and is the color of your choice. The interior is dimly lit, and you can turn the light off or on during your turn without using an action. This device fails if more than 10 Medium creatures occupy it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Encyclopedic Knowledge",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 1st-level you gain an expertise die on all Science checks and for you expertise dice in the Science skill can be upgraded to d12, exceeding the usual limit on expertise dice. In addition to your personal wealth of information, you also know how to quickly scour digital databases to find whatever answer you might need. When you make a skill check related to scientific knowledge (such as those made to identify a lifeform, natural phenomenon, or technology) and you have access to a computer network, you can supplement your knowledge with the computer's database as an action. When you do, you treat a d20 roll of 9 or lower as a 10."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Energetic Shielding",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 3rd level*\n\nAs part of a long rest, designate a number of spacecraft or devices equal to your proficiency modifier. You must spend at least an hour with these targets as part of the long rest. The designated targets gain resistance to a damage type you choose, which lasts for 24 hours.\n\nAt 11th level, your designated targets have advantage on saving throws against space hazards, saving throws against malfunctions, and checks related to navigation."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Energized Blaster",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 5th level, Custom Blaster praxis*\n\nYou can attack with your Custom Blaster twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Escape Beam",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 11th level*\n\nOnce between long rests, as an action you can teleport yourself back to the deck of a spaceship you have crewed in the last 48 hours. You can bring up to 5 willing creatures within reach. The destination spaceship must be in the same star system as you."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Experimental Teleporter",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 8th level*\n\nOnce between long rests, you can use an experimental teleportation device. You can use it as an action to teleport to any location you can visualize or designate within 500 feet. You can bring along another creature of your size or smaller, plus anything you two carry up to your carrying capacity. If you would arrive in an occupied space the effect fails, and you and any creature with you each take 4d6 force damage."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extended Scan",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nWhen you use a multi-scanner, its range increases to 30 feet.\n\nAt 5th level, its range increases to 50 feet, and at 10th level it increases to 100 feet."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Fabrication Device",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 7th level*\n\nAs long as you have access to a science bay or field laboratory, once between long rests you can spend one hour to create any item worth 50 credits or less.\n\nAt 11th level, you can also fabricate healthy meals. Once between long rests, you can fabricate a number of Supply equal to twice your proficiency modifier.\n\nAt 15th level, a creature who consumes one of these Supply as part of their long rest during the next 6 hours has the following benefits, which last for 24 hours: Advantage on Constitution saving throws.\n\nResistance against damage from poison, disease, and radiation.\n\nThe creature's hit point maximum increases by 2d10."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Financial Exploit",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 13th level*\n\nYour finances are organized to exploit the same economic loopholes as used by the ultra wealthy. Each week, a large sum of money is credited to one of your digital wallets accessible through your devices.\n\nThis sum varies depending on your scientist level. Add your scientist level to your Intelligence modifier and multiply the total by the amount shown in Table: Financial Exploit. For example, if you are 14th level, and have an Intelligence modifier of +2, you would multiply 100 credits by 16, earning 1,600 credits per week.\n\nTable: Financial Exploit\n\nLEVELMULTIPLIER\n\n13th100 credits\n\n17th1,000 credits Whenever the total wealth you have amassed using this feature exceeds 50,000 credits, market fluctuations wipe it out, resetting the total to zero unless you have already spent it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Flight Plan",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 15th level*\n\nYou have a semi-automated starfighter that tracks your location from orbit. You may select any starfighter that costs 1,200 credits or less for this feature. Once between long rests you can command the on-board AI to extract you from a location you designate within 5 miles of your current location. The starfighter arrives as soon as it can, usually in about 30 minutes. Repairing or rebuilding your spacecraft takes the same amount of time as normal, but at no cost to you."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Galactic Genius",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 20th level, your knowledge of the universe is unparalleled. You become proficient in all scientist class skills and you gain advantage whenever you use those skills. If you are already proficient in a skill, instead you gain a speciality in that skill. Additionally you can apply your brilliance to any problem and use your Intelligence ability modifier whenever you would normally use a different ability score to make an ability check or saving throw.\n\n### Scientific Praxes\n\nIf a praxis has prerequisites, you must meet them to learn it. You can learn the praxis at the same time that you meet its prerequisites. A level prerequisite refers to your scientist level.\n\nItems produced as a result of a scientific praxis are non-standard and cannot be sold or transferred to other creatures unless otherwise specified, and cease working in the hands of anybody other than yourself."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Geographic Spectrometer",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 3rd level*\n\nOnce between long rests, you can deploy a satellite spectrometer to get a readout of your local area, up to a 5 mile radius. The satellite sends to your devices a topographical map of your area, as well as a spectrometer analysis of the area, detailing near surface-level deposits of valuable resources (water, minerals, gasses, etc.).\n\nAt 11th level, the area scanned is a 50 mile radius and includes information on major lifeforms in the area, as well as mineral deposits up to 5 miles beneath the surface. At 19th level, this effect scans the entire planet you're on, and includes information on key civilizations and landmarks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Glimpse of Infinity",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 15th level, at the risk of sounding somewhat unscientific, your deep experiences in science grant you insights some might call \"mystical\"— and you put them to logical use. Choose one of the following.\n\n### Alien Resonance\n\nWhen communicating with a creature with which you share neither a language nor a creature type, you have advantage on Charisma checks made against that creature.\n\n### Intuit Probability\n\nEquations of chaos and cosmic probability stream constantly through your mind. Three times between long rests, you can assess the likely results of a specific course of action that you intend to take within the next 30 minutes. The Narrator chooses from the following:\n\n- Favorable (good results likely)\n- Unfavorable (bad results likely)\n- Costly (both good and bad results likely)\n- Inconsequential (results that aren't especially good or bad)\n\nThis calculation does not account for possible circumstances that could change the outcome, such as making additional preparations.\n\n### Radical Interdisciplinarian\n\nAt your stage in learning, each new lesson informs the next, creating in you a cascading chain of expertise. You gain a number of additional skill specialties equal to your proficiency bonus, and an additional new specialty whenever your proficiency bonus increases."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Grenade Enthusiast",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAll voidrunners should know about the hazardous materials common to their trade— and their reaction to open flame. Over the course of 1 minute, you can use this feature to create one grenade, mine, or remote detonator. Items produced in this way lose effectiveness after 1 hour.\n\nYou can use this feature to create a number of items equal to your proficiency bonus and regain all expended uses when you finish a short or long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Interplanetary Mutagen",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 4th level*\n\nYou have a dose of mutagen, which you can further modify on the spot to help your fellow voidrunners. Once between long rests, you can inject the mutagen as an action to a willing creature of the humanoid or beast type within reach, causing one of the following effects for 30 minutes:\n\n- **Amphibian.** The target can breathe underwater normally and gains a swimming speed equal to its base Speed.\n- **Atmospheric Adaptation.** The target becomes adapted to the present environmental conditions (temperature, atmospheric composition, pressure, etc.) To use this option, there must be a humanoid or beast naturally adapted to this environment (such as a native to that planet or biome) within your reach.\n- **Natural Weapons.** The target grows a biologically enhanced natural weapon, such as claws or teeth, with a +1 bonus to attack and damage. Its unarmed strikes with that natural weapon deal 1d6 bludgeoning, piercing, or slashing damage, as appropriate.\n- **Sturdy Hide.** The target's AC increases by your Intelligence modifier (minimum 1). To use this option, you must be 8th level or higher.\n- **Wings.** The target gains a fly speed equal to its base Speed. To use this option, you must be 10th level or higher."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Jet Pack",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 10th level*\n\nYou develop or obtain a standard jetpack. If it is lost or stolen, it malfunctions within 24 hours and turns to useless scrap. You are able to replace a lost, stolen, or damaged jetpack using raw materials whenever you finish a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Lab Assistant",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 9th level*\n\nYou gain the service of a follower chosen from the following: engineer, medic, scientist, or hacker. If you lose this follower, you can replace them through this feature at 50% cost."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Main Engine Innovator",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 13th level*\n\nAs part of a long rest, you can tune up one spacecraft you have access to. For the next 24 hours, the ship's impulse speed improves by one category, and if it is capable of FTL travel it's FTL speed is improved by 2."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Makeshift Forcefield",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou have a small reserve of imperfect but useful forcefield projector devices. You have a number of these projectors equal to your proficiency bonus, and you replace any used ones when you complete a long rest. You can use a makeshift forcefield in one of two ways:\n\n- As an action, you can deploy a projector on yourself or a creature within reach. The projector has 5 hit points and remains deployed for 1 minute. When the target takes damage, the projector absorbs up to 5 points of damage, and is destroyed once its hit points are depleted. At the start of the target's turn, if the projector has any hit points remaining it is restored to 5 hit points.\n- As a reaction when you are subject to an attack, you can deploy a projector to deflect sudden harm. Attacks (including the triggering attack) against you are made with disadvantage that lasts until the end of your next turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Mimic Nanites",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 10th level*\n\nYou have control over a nanite swarm crafted from exotic matter. Once between long rests as an action, you can command the mimic nanites to take the form of a physical object no larger than a 5 foot cube, and with a value no more than 1,000 cr. You also direct the material for the nanites to mimic, which determines the duration of the effect.\n\nTable: Mimic Nanites\n\nMATERIALDURATION\n\nVegetable matter1 day\n\nStone or crystal12 hours\n\nPrecious metals1 hour\n\nGems10 minutes\n\nExotic matter1 minute"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Modify Armor",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou gain proficiency with weapons and armor maintenance tools, or an expertise die with them if you are already proficient. Once between long rests, you can spend one hour to apply coating to a set of armor or to recoat it (See Chapter 3: Equipment).\n\nStarting at 4th level, you create auxiliary armor mods designed for adaptability and ease of use. You have a total number of auxiliary armor mods equal to your proficiency modifier, and as part of a short or long rest you can install or uninstall any of them on armor you touch. An installed auxiliary armor mod malfunctions and dislodges itself from the mod port after 24 hours unless you perform maintenance on it as part of a long rest. The mods available are limited by your scientist level, as shown below. LEVELAVAILABLE MODS\n\nBiosensors, advanced cold shielding, drone port (sans drone), first aid kit, grappling hook, ground anchors, hazmat shielding, advanced heat shielding, integrated tool (sans tool), per- 4+ sonal jammer, mindshielding, pocket, recharge port, repair kit, secondary armor plating, weapon hatch (sans weapon), advanced weapon hatch (sans weapon)\n\nGlider wings, mass jammer, kinetic assistance, 6+recon apparatus, environmental recycling, nightvision goggles\n\n8+Jetpack, power claw"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Modify Weaponry",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou gain proficiency with weapons and armor maintenance tools, or an expertise die with them if you are already proficient. Once between long rests, you can spend one hour to retrofit a weapon, permanently adding or replacing a weapon augment (See Chapter 3: Equipment). Once a weapon has a number of augments equal to your proficiency bonus, you can add no more to it.\n\nStarting at 4th level, once between long rests, you can spend 1 minute to improve 10 pieces of unattended firearm or spacefighter ammunition. That ammunition gains a +1 bonus to attack and damage rolls, and you can change the damage type dealt with that ammunition to any type. This benefit ends after 24 hours.\n\nAt 8th level, your modified ammunition improves to a +2 bonus to attack and damage rolls. At 12th level, your modified ammunition improves to a +3 bonus to attack and damage rolls."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Multimodal Analysis",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYour insight is good on its own, and with the help of high-end computers, few mysteries are outside your reach. You gain proficiency with Investigation. When you make a skill check to examine materials, samples, or other forms of evidence in a field laboratory or a science bay, you treat a d20 roll of 14 or lower as a 15.\n\nAt 9th level, you automatically learn any cultural or mythological information related to materials you examine in a field laboratory or science bay, as well as the basic functioning of most technology. Analysis of extremely esoteric technology may yield incomplete or encrypted information."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Orbital Artillery",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 14th level*\n\nYou enjoy cover fire provided by an ally in orbit, such as a satellite station directing hijacked asteroids or a ship's main gun. Your artillery has 4 shots, which recharge when you complete a long rest. As an action, you can launch up to all remaining shots, directing the target square for each within 120 feet. Each creature within 10 feet of a target square makes a Dexterity saving throw against your science save DC, taking 6d6 fire damage and 6d6 bludgeoning damage on a failed save, or half as much damage on a successful one. A creature in more than one area of effect is only affected by one impact.\n\nAt 16th level, the damage improves to 10d6 fire and 10d6 bludgeoning. Each shot produces a 20-foot radius sphere.\n\nAt 18th level, the damage improves to 14d6 fire and 14d6 bludgeoning. Each shot produces a 40-foot radius sphere and your range increases to 1 mile (or in space combat, within the same star system)."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Portal Gun",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 15th level*\n\nYou develop a gateway projection device (See Chapter 3: Equipment). If it is lost or stolen, it malfunctions within 24 hours and turns to useless scrap."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Praxes",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 1st level, you have a particular means of putting your theories into practice as you discover new theories or build new inventions. Your praxes options are detailed at the end of the class description. When you gain scientist levels, you gain additional praxes of your choice, as shown in the \"Praxes Known\" column of the Scientist table. If you should gain bonus praxes, they do not count against your Praxes Known.\n\nIntelligence is the ability for your scientific praxis features. You use your Intelligence whenever a praxis refers to your scientific ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a scientist feature and when making an attack roll using the Science skill.\n\nScience save DC = 8 + your proficiency bonus + your Intelligence modifier\n\nScience attack modifier = your proficiency bonus + your Intelligence modifier\n\n### Tools of Science\n\nScientists use a wide variety of high-end technology and techniques to supplement both their research and their needs as voidrunners.\n\nYou access your praxes using your tools of science, such as a medical pouch, hacking tools, or engineer's toolbox, which are defined by your archetype. You gain proficiency in those tools. Your tools also include expendable resources which can limit the frequency with which you use certain features. If you become separated from your gear, your praxes are ineffective or unable to be used. Your features are restored to normal once you retrieve or replace your tools."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Recharge",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 18th level*\n\nOnce between long rests, you can use this praxis to regain one use of an expended praxis."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Remote Comms",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nOnce between long rests, you can spend 1 minute to create a distress beacon.\n\nAlso, while you have access to your tools of science, you can spend 1 hour establishing a remote comms station. The remote comms station is a Tiny-sized device that targets one location you know in the same star system, such as a planetary capital, lunar base, or known spacecraft. Distress beacons and other devices within 10 feet of your remote comms station can communicate with the target's reception devices, even if communications are otherwise lost or backed out."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Resilient Forcefield",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 8th level*\n\nOnce between long rests, you can use an action to project a spherical forcefield around a target within 30 feet (or in space combat, within 1 combat zone). Unwilling or enemy targets can make a Dexterity saving throw against your Science save DC to negate the effect.\n\nThe forcefield lasts for 1 minute, during which time the target's speed is halved. The forcefield can be destroyed without harming anyone inside by being dealt at least 15 force damage at once. It can also be hacked. Other attacks and effects do not pass in or out. The forcefield is immune to all damage besides force, it is proofed against hard vacuum, and atmospheric effects do not enter."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Scientific Achievement",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 9th level, you are granted a distinction from an important scientific group, political faction, or military force. Roll 1d6, choose, or work with the Narrator to determine the origin and nature of this distinction. As a recipient of that prize, your Prestige score increases by 1, and you gain 1,000 credits.\n\nFurthermore, choose a skill related to this achievement. You gain proficiency in that skill and an expertise die on checks made with it. For you, expertise dice in the chosen skill can be upgraded to d12, exceeding the usual limit on expertise dice.\n\n### Awarding Faction\n\n1The Fleet.\n\n2Scientific research organization.\n\n3Famous charity.\n\n4Social media icon or news outlet.\n\n5Religious organization.\n\n6Criminal organization.\n\n### Achievement\n\n1Physics or Chemistry.\n\n2Biology or Medicine.\n\n3Information Technology or Cybernetics.\n\n4Peacemaking or Social Justice.\n\n5Courage or Public Service.\n\n6\"Person of the Year.\"\n\n### Prize\n\nTrophy of gold, platinum, or other precious substance.\n\n2Medal, insignia, or ribbon.\n\n3Portrait, bust, or statue.\n\n4University or hospital wing named after you.\n\n5Honorary doctoral degree.\n\n6Honorary title of nobility."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Scientific Leadership",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nStarting at 7th level, your impact in the scientific field becomes undeniable. Choose one of the following features.\n\n### Crew Efficiency\n\nAs a leader on your space vessel, the organization and discipline you promote among the crew helps ensure safety and camaraderie. You gain an expertise die on Intimidation checks. Crew members of your capital ship have advantage on saving throws and checks against critical malfunctions.\n\n### Loyal Interns\n\nYour unique genius inspires a cohort of interns who are dedicated to learning under you, and they are willing to put in the work for their on-the-job education. You gain the service of an aspiring **scientist** or a number of **cadets** equal to your proficiency bonus. If one of these followers leaves your service, your mystique attracts replacements within one month.\n\n### Science Communicator\n\nYou regularly reach out to the public to share what you know, including recordings or transcripts of your lectures, reflections, and interviews. You gain an expertise die on Persuasion checks. Additionally, your Prestige score increases by 1 rank."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Scrutinize",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nAt 1st level, you can apply your deep cunning to analyze enemy weaknesses. You can use a bonus action to critically assess a target you can see within 30 feet (or in space combat, within firing range of your spacecraft). When you do, you learn of any vulnerabilities that creature has.\n\nAdditionally, you can identify a specific weakness and choose one damage type. Damage of the chosen type dealt against the target increases by an amount equal to your proficiency bonus for 1 minute.\n\nYour range for this feature increases by 30 feet at 6th, 11th, and 16th level. At 20th level your range is limited only by sight.\n\nYou have one use of this feature, gaining a second at 11th level. You regain all spent uses whenever you finish a short or long rest.\n\nAdditionally, you may always use your Intelligence modifier instead of Strength or Dexterity on attack and damage rolls with weapons in which you are proficient."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Spatial Instability Beacon",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 6th level*\n\nYou have a curious badge infused with exotic matter, which allows you to slip through the cracks in space-time. As a bonus action, you can use this item to teleport to an unoccupied space you can see within 30 feet. You can use this item a number of times between long rests equal to your proficiency bonus. Its enigmatic qualities prevent it from being lost or stolen."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Spectral Storage",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 7th level*\n\nYou have a storage crate with a volume of 12 cubic feet wedged in a convenient extradimensional space. You can bring forth your spectral crate as an action in an unoccupied space within reach. You can safely store the crate back in extradimensional space when you touch it as an action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Surveillance Drone",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 7th level, Utility Drone Helper praxis*\n\nYour **utility drone** is proficient in Stealth. Once between long rests when you deploy your handy drone, you can activate a cloaking function. When deployed in this way, it gains temporary hit points equal to your scientist level + your Intelligence modifier. This invisibility lasts for 1 hour, and ends early if the drone attacks or if it runs out of temporary hit points."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Surveillance Technician",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 3rd level*\n\nYou know how to support intelligence operations with just-in-time inventions. Once between short or long rests, you can create one of the following items over the course of 1 minute:\n\nBinocularBug detector\n\nGas maskGrapple gun\n\nHacking toolsHandcuffs\n\nNightvision gogglesPortable x-ray scanner\n\nRange earmuffsSignal jammer\n\nTracer\n\nItems produced in this way lose effectiveness after 5 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Truth Serum",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nThis injectable serum unlocks and untethers the mind. A creature makes a Constitution saving throw against your Science save DC when it is subjected to the serum, and on a failure it becomes poisoned. While poisoned in this way a creature cannot knowingly lie.\n\nForm a countdown dice pool equal to your proficiency bonus. Each time the target is forced to answer a question truthfully, roll the countdown dice pool and remove any dice which result in a 6. When the pool is depleted, the truth serum wears off. If the pool is not depleted, the serum wears off after 10 minutes.\n\nA target who has been affected by truth serum cannot be affected again until after they have finished a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Universal Translator",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\n*Prerequisite: 5th level*\n\nOne of your devices is synched to a galactic language database, giving you access to over 1 million forms of aural and visual language. The device translates most any language you could see or hear into the spoken or written language of your choosing, such as your mother tongue. As a bonus action, the device can coach you on how to say, write, or sign your desired message in another language. The device works on most languages, but hidden or secret languages (such as Druidic, Thieves' Cant, and certain rare dialects) cannot be translated.\n\nYou can also let another creature borrow the device for up to 1 hour. If this device is lost or stolen, it de-syncs from the translation server."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Utility Drone Helper",
+      "description": "Class: Scientist",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scientist",
+        "body_md": "**Class:** Scientist\n\nYou have the service of a **utility drone**, a robot you command with voice control or through one of your devices. Your drone normally hides amidst your gear, but you can deploy it as an action. In combat it takes its turn immediately after you. It follows your verbal directions with no action required, but commanding it to attack uses your action and its reaction.\n\nRepairing your drone is free if you have access to its remains and your tools of science over the course of a long rest. Otherwise, the materials to replace your drone cost 25 credits. If its signal is ever jammed, your drone does its best to return to your last known location."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Aggressive Retreat",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\n*Requirement: 9th level*\n\nSometimes the best offense is saving your own skin while returning fire. Whenever you take the Disengage action, Sprint action, or make the Evasive Maneuvers starfighter maneuver, you may also make a single ranged attack as a part of that action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Back Channel Gear",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWhile in a city, spaceport, or any area with access to backchannel markets, you can use your contacts to acquire weapons or any item from the Security, Clothing, or Survival Gear tables (see Chapter 3: Equipment) at half the normal cost. If you publicly utilize or attempt to resell items acquired in this way, at the Narrator's discretion you may attract the attention of local law enforcement."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Beast Tricks",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWhen it comes down to it, trapping a beast isn't that much different from fleecing a mark. You gain proficiency in Animal Handling. In addition, you can always choose to use Charisma when making Animal Handling checks, and when making Survival checks for hunting or the Hunt and Gather journey activity."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Buddy Hijinks",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYour options open up when you have a friend or a willing patsy. Whenever you are back to back with an ally and either you or your ally is targeted by an attack, you can choose to swap the target between you or your ally."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Bully",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou can really get an edge in situations where you're able to gang up on one target. While you are flanking a target, you can use a bonus action to attempt to bully and distract it. The target makes a Charisma saving throw or one creature of your choice also flanking the target may make an attack of opportunity against it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Card Shark",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nGames of chance are your method of choice for separating fools from their money. You gain proficiency with all gaming sets. In addition, you gain an expertise on Sleight of Hand checks made to cheat."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Carefree",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nStress seems to roll right off you and you know how to really enjoy the downtime. You have advantage on saving throws made to resist strife or mental stress effects. In addition, you have advantage on checks made for the Destress journey activity."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Clever Tricks",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 1st level, your ability to befuddle and outplay your opponents has risen to an art form. You learn one clever trick of your choice. Your clever tricks are detailed at the end of the class description. The Clever Tricks column of the Scout table shows when you learn more clever tricks. Some clever tricks have requirements, such as minimum scout level, class feature, or another trick. You must meet those requirements before you choose that trick. If you should learn a bonus trick, it does not count against your clever tricks known.\n\nSome of your clever tricks require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:\n\nClever tricks save DC = 8 + your proficiency bonus + your Charisma modifier"
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Coin Biter",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWith some thorough inspection you can determine if just about anything is genuine and how much it is worth. As an action you can accurately determine if an object you can both see and touch is authentic or a replica, and you can roughly determine how much it costs."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Combat Maneuvers (Scout)",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in one combat tradition from the following list: Ace Starfighter, Biting Zephyr, Mist and Shade, or Rapid Current. You learn two maneuvers of your choice from tradition you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, regaining any spent exertion at the end of a short or long rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Scout table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest degree you can select maneuvers from at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same degree from a tradition you are proficient with."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Crowd Diver",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nOnce you dive back into the streets you disappear into the crowd. You have advantage on Stealth checks made in crowded or densely populated areas."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Dastardly Devil",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\n*Requirement: 9th level*\n\nYour devilish luck spills over to your charm. Whenever you use Lucky Devil to reroll a die that would add your Dastardly Gambit die, you may choose to reroll the Dastardly Gambit die as well."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Dastardly Flying",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nGoading misdirects can be just as effective as skilled piloting. While piloting a starfighter you may spend Dastardly Gambit dice as if they were exertion points to perform starfighter maneuvers."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Dastardly Gambit",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 1st level, you have an infuriating ability to distract, goad, or otherwise throw your opponents off their game at just the right moment. This takes the form of a Dastardly Gambit die, a d6. When a creature or vehicle that can hear or see you makes an ability check, attack roll, or saving throw, you can use your reaction to expend a use of Dastardly Gambit, rolling a Dastardly Gambit die and subtracting the number rolled from the creature's roll. You can choose to use this feature after the creature makes its roll. You have a number of Dastardly Gambit dice equal to your Charisma modifier (minimum one). You regain any expended Dastardly Gambit dice when you finish a long rest.\n\nAt 5th level your Dastardly Gambit die increases to a d8, at 10th level it increases to a d10, and at 15th level it increases to a d12."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Digital Angler",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou can be anyone online, and with enough effort your fake online personality can be very persuasive. If you spend at least a week with regular access to an online network, you can catfish a random stranger and convince them to perform one of the following actions:\n\n- Be at a location at a certain time (that they could reasonably access).\n- Pay you 6d6 credits.\n\nAlternatively, you can attempt to catfish a specific target connected to the network. If you do, at the end of the week of catfishing the target makes a Charisma saving throw against your clever tricks save DC. On a failed save the target performs one of the listed actions as normal or a small favor it is capable of performing, such as leaving a specific door unlocked for you, telling you something confidential, or absolving a minor crime. The exact nature of this favor is at the Narrator's discretion but should be limited to something a person would conceivably do for a friend they met online. Once you convince or attempt to convince a target to do something in this way, you must spend another week catfishing before you can do so again."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Dirty Fighting",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 2nd level you learn the subtle art of fighting dirty. You gain the following benefits:\n\n- You gain proficiency with improvised weapons.\n- You can attempt to confuse, trick, or otherwise distract a creature that can see or hear you as a bonus action. The target makes a Charisma saving throw against your clever tricks DC or is tricked, giving the next attack against it advantage. Once you have used this feature against a creature it is immune to this feature's effects for the next 24 hours.\n- You can attempt the Disarm basic maneuver as a bonus action. Disarm basic maneuvers made in this way use your clever tricks DC instead of your Maneuver You may use the Disarm maneuver with a ranged weapon as long as your target is within 30 feet.\n- You can use a bonus action to take the Dash action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Divine Appeal",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nHoly men are often flush with cash so why not get in on the racket? You gain proficiency in Religion. In addition, you gain an expertise die on checks made to convince others of your faith (regardless of your actual beliefs)."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Duct Rat",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nThe first thing a good scout does on a large ship is learn all the ducts, back passages, and hiding places—spaces people rarely think to barricade. When you move between decks you can take back passages to move to barricaded decks without breaching them. When you do so, willing creatures can use their reactions to follow you."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extra Attack (Scout)",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 5th level you can attack twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extra Dastardly",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWith a bit of practice you're just that much more clever and underhanded. You gain one Dastardly Gambit die (in addition to those gained from your Charisma modifier). This clever trick may be selected more than once, up to a maximum number of times equal to your proficiency bonus."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Fake It Until You Make It",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 10th level, you can bluff your way through practically anything by projecting confidence, educated guessing, and sharing a few memorized talking points. You can always choose to use Charisma when making an ability check using a skill or tool you aren't proficient with."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "False Identities",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWhen a badge demands your papers it's always nice to have a name to give them. By spending 1 hour of uninterrupted work you can make fraudulent versions of all the appropriate legal documentation needed to prove that you or someone else is a completely different person. You may choose the name and any specifics of these false identities. Creatures can determine that your documentation is fraudulent by succeeding on an Investigation check made against your clever tricks save DC."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Filch",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWith disguised or lightning fast movements you snag something or slip something into a pocket.\n\nWhen a creature is within your reach, you can use your reaction to make a Sleight of Hand check against it."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "First Impressions",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nA good first impression can make all the difference and you've put a lot of effort into making the best of first meetings. You gain an expertise die on Charisma checks relating to creatures you are meeting for the first time for up to 1 minute after your first interaction."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Font of Falsehood",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nStarting at 6th level, you regain all expended Dastardly Gambit dice whenever you finish a short rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Fortunate Defense",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYour ability to survive deadly encounters through sly maneuvering or dumb luck is extraordinary. At 1st level, choose one of the following options.\n\n### Artful Defense\n\nWhile you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Charisma modifier.\n\n### Sly Defense\n\nWhile you are wearing light armor, you replace your Dexterity modifier with your Charisma modifier for AC."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Glass to Diamond",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nThere's a sucker born every minute. You gain an expertise die on checks made to haggle or convince a creature that something is more valuable than it actually is."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Graceful Misdirect",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou misdirect incoming danger at the last possible moment. When you are hit by an attack, you may roll one of your Dastardly Gambit dice, reducing the damage dealt by twice the result."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hammy Tragedian",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWhen you are hit by an attack you can use your reaction to pretend to die. When you do so, you scream, gurgle, and perhaps utter a few poignant final words before falling prone and appearing to die. So long as you remain in the space where you seem to die creatures believe you to be dead. While playing dead in this way you can perform minor actions without breaking your ruse such as retrieving or stowing items, applying medical aid, or reloading weapons. Creatures can see through your ruse by using an action to interact with you directly, if their passive Perception score is equal to or higher than your clever tricks save DC, or if they similarly succeed on a Perception check against your clever tricks save DC. You can cease playing dead at any time. Once a creature sees you die and revive from your faked death it is immune to this feature's effects for the next 24 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Handcuff Fighting",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou know how to handle yourself even when they've got a hold of you, and a pair of cuffs can be an excellent weapon if you know what you're doing. You ignore the following penalties that are normally incurred by the restrained condition:\n\n- Attacks made against you do not have advantage due to the restrained condition.\n- Attacks you make do not have disadvantage due to the restrained condition."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hidden Threat",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou can artfully hide or disguise weapons. Over the course of a long rest you can add the concealed weapon augment to a light melee or light ranged weapon in your possession at no cost."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Hotwiring",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAll it takes is a little rewiring to take the perfect ride as your own. While inside an inactive vehicle or starfighter you can use an action to begin hotwiring it, creating a fast countdown pool using 5d6. At the end of each of your turns that you spend hotwiring, roll these dice and remove any with a result of 4–6. When there are no more dice remaining in the countdown pool the device is successfully hotwired, and any creature can pilot it even if it normally requires a key, password, or other security measure."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Improvised Decoy",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nThe guard triumphantly tackles you only to discover that they've arrested a garbage bag wearing your hat. As an action you can hastily construct an improvised decoy in an adjacent space out of whatever materials you have on hand, often incorporating an article of your clothing but not requiring one. Any creature that did not directly observe you creating this decoy believes it is you unless they physically interact with it or succeed on a Perception check made against your clever tricks save DC. Once you have fooled a creature with an improvised decoy it is immune to this feature's effects for the next 24 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Insult the Hidden",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWith enough provocation you can force more insecure infiltrators to reveal their position. As an action you can spend a Dastardly Gambit die to make vicious insults directed at any potential hidden hostile creatures. Any creatures currently hidden from you that can hear you and that can understand you makes a Charisma saving throw. On a failed save creatures respond to your insults and are no longer hidden. Once you have used this feature against a creature it is immune to this feature's effects for the next 24 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Junk Flier",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nA flying hunk of junk just needs the right handling to really soar. Through a light touch and clever workarounds you can repair a critical malfunction of a deck you are crewing as an action. Repairs you make in this way are only temporary fixes and are suffered again if not repaired properly after 8 hours. Once you repair a critical malfunction using this feature you cannot do so again until you finish a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Lucky Devil",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nStarting at 9th level, things have a way of working out for you. Whenever you roll a d20 for an ability check, attack roll, or saving throw, you may immediately roll again and take the new result. You may wait until after a die is rolled before deciding to use this ability, but you must decide before the Narrator says whether the roll succeeds or fails.\n\nYou gain an additional use of this feature at 13th level and a third use starting at 17th level. You regain all spent uses of this feature whenever you finish a short rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Make it Happen",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\n*Requirement: 5th level*\n\nYou know how to force the issue with an extra layer of charm or effort. Whenever you would roll your Dastardly Gambit die, you may expend an additional Dastardly Gambit die to treat it as if it rolled the maximum possible result."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Master Plan",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAt 20th level you've developed mind games within mind games and your plans run deep. You may spend a point of inspiration to reveal your master plan as an action. When your master plan is revealed, describe a theoretically possible sequence of events that has led to a suddenly revealed boon for you and your allies, however implausible. Some examples include:\n\n- An underling working for the villain was actually your friend working undercover this entire time.\n- That the important item the enemy just got away with was actually a fake, only to reveal the real item.\n- That a character was actually a different character in disguise, only to reveal the real character.\n\nThis feature is highly subject to the Narrator's discretion, and you should discuss your master plan with the Narrator before activating this feature and revealing it. Your story can be implausible but not impossible, and you must fully explain a reasonable rationale for how such a con was possible in your reveal. Once the Narrator approves of your changes and you reveal your master plan, your story becomes reality, potentially even retroactively changing events. Once you use this feature, you cannot use it again until you spend at least a week resting in a safe haven to plan out your next master plan.\n\n### Clever Tricks\n\nIf a clever trick has prerequisites, you must meet them to learn it. You can learn the trick at the same time that you meet its prerequisites. A level prerequisite refers to your scout level."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Nobody's Fool",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nIt takes one to know one, and you know when somebody is trying to pull one over on you. You gain proficiency in Insight. In addition, you may always choose to use Charisma when making Insight checks."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pressing Bravado",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWith enough bluster you can take ground even without the strength to back it up. Whenever you take the Press the Attack action, the target creature makes a Charisma saving throw. On a failure, attacks made against you until your next turn only gain an expertise die (instead of advantage)."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pull the Pin",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\n*Requirement: 11th level*\n\nHow kind of your enemies to bring their own petards for hoisting! You can attempt to activate an explosive worn or held by a target adjacent creature or device as a bonus action. The target makes a Dexterity saving throw or the explosive is activated and detonates (centered on the target) at the end of your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pyramid Scheme",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nWhy take on risk when you can convince other people to do it for you? You can perform the Rob journey activity even in regions that would not normally allow it so long as you have a connection to an open network. In addition, you suffer no negative effects from critical failures for Rob journey activities made in this way."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Quick Change",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nEither through physical currency or quick digital transfers you can fluster the other person in a transaction so that you end up on top. You can attempt to scam a creature when you make a purchase from it. If you do, the creature makes an Intelligence saving throw against your clever tricks save DC or you steal a number of credits equal to 1d12 × your proficiency bonus. On a successful save you don't steal anything but the confusion is passed off as a mistake, though on a success by 10 or more the creature realizes that you were trying a scam."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Reckless Overload",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\n*Requirement: 7th level*\n\nWith just a snipped wire here and there, practically any energy weapon can make for a handy improvised explosive. As a bonus action, you can set a weapon you are holding to explode so long as it uses an energy battery or long-life battery as ammunition. Once set in this way, you may use the weapon exactly as if it were a frag grenade that detonates at the end of your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Reliable Flimflam",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nAlso at 2nd level, you figure an approach that works for you—a practiced smile, a dependable bluff, or a tried and true lie. Choose Deception, Intimidation, or Persuasion. You gain an expertise die in the chosen skill."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Right in the Tenders",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nIn a truly dishonorable fashion, you hit your target where it's most vulnerable. When you hit a creature with an attack roll, you may roll your Dastardly Gambit die and add the result to the damage dealt."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Sheer Audacity",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nStarting at 18th level, your dastardly gambits have gotten so bold and so ridiculous that your enemies are often left completely stunned at your sheer audacity. Whenever you use Dastardly Gambit to reduce a creature's roll it makes a Wisdom saving throw against your clever tricks save DC. On a failed save the creature is stunned until the beginning of its next turn or until it takes damage. Once a creature makes a successful save against this feature it is immune to your Sheer Audacity for the next 24 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Shift Approach",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nBeginning at 11th level, you've had enough experiences with your gambits going badly that you know the signs and how to quickly shift your approach. Whenever you roll the Dastardly Gambit die and the result is a 1 or 2, you may immediately reroll the die and must use the new roll, even if the new roll is a 1 or 2."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Shoot First",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou won't be caught off guard and innately know when a deal is going south. When you roll for initiative you gain a bonus equal to your Charisma modifier."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Showboater",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nOften it all comes down to putting on a good show. You gain proficiency in Performance. In addition, whenever you need to make a Dexterity (Acrobatics) check you may instead make a Dexterity (Performance) check."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Skilled",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou never know what skill will come in handy. You gain proficiency in any one skill or any two tool kits of your choice. This clever trick can be selected multiple times, each time choosing a different skill or two tool kits."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Specialized",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nScouts are often full of eclectic specialities. You gain two skill specialties in two different skills of your choice. This clever trick can be selected multiple times, each time choosing two new different skill specialties in skills that have not yet been chosen in this way."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Technobabble",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nPeople will trust a fast-talker if they're wearing a lab coat and spitting enough convincing jargon. You gain proficiency in Science. In addition, you can attempt to deceive people using scientific fast talk by making a Charisma (Science) check. Lies told in this way can only be opposed using Science (instead of Insight as normal)."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Twisted Thinking",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nBeginning at 7th level, your mind is so used to double-think and twisted schemes that those that try to invade it find a resilient mental labyrinth. You gain an expertise die on Intelligence, Wisdom, and Charisma saving throws. In addition, when you are subjected to an effect that allows you to make an Intelligence, Wisdom, or Charisma saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Witty Repartee",
+      "description": "Class: Scout",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scout",
+        "body_md": "**Class:** Scout\n\nYou know just how to draw attention and ire. As a bonus action you can engage a creature that can hear and understand you in witty repartee. If you do, the creature's first attack during its next turn has disadvantage unless it targets you. Once you have used this feature against a creature it is immune to this feature's effects for the next 24 hours."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Action Hero",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou're daring, dynamic, and rush headlong into danger. On your turn, you can take an additional Dash action and gain an expertise die on Acrobatics and Athletics checks you make during the Dash. Once you use this feature, you must finish a short or long rest before you can use it again."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Basic Training",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYour training brought you into contact with people from all sorts of different backgrounds. At 2nd level, choose one of the following options.\n\n### Chains of Command\n\nYou know who's in charge—and more importantly, who's *really* in charge of an organization (such as a police precinct) or group of individuals (such as a party of rival voidrunners). If you have encountered an organization's leader, you know who's officially in charge according to that group's chain of command, as well as the attitudes of each of the group's members towards their leader.\n\n### Soldier of Fortune\n\nYou've worked (or currently work) as a mercenary, taking part in military conflicts for personal profit. Anyone in need of a little extra muscle may come to you with job offers, and you have advantage on ability checks you make to find such jobs or negotiate their terms. The jobs may involve some measure of danger, and they may not pay particularly well. But you're never out of work, at least not for long.\n\n### War Stories\n\nEven soldiers who haven't fought together often share similar experiences. If you spend a few minutes swapping stories from your past with someone from a military background, you have advantage on the next Persuasion check you make to influence them."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Combat Maneuvers (Trooper)",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nAt 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions of your choice. You learn two maneuvers of your choice from traditions you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, regaining any spent exertion at the end of a short or long rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Trooper table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest degree you can select maneuvers from at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same degree from a tradition you are proficient with."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Combat Medic",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nEven under the worst conditions, you can apply first aid to keep your allies alive. You can use an action to restore a number of hit points to an ally within reach equal to twice your proficiency bonus. You can use this drill a number of times equal to your proficiency bonus. Your expended uses are restored when you take a long or short rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Combat Theater",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nIf your experience on the battlefield has taught you anything, it's that warfare is as much psychological as it is physical. At 6th level, choose one of the following options.\n\n### Crowd Control\n\nWith a few simple, barked commands, you can impose order on an otherwise unruly crowd. You gain an expertise die on Intimidation checks.\n\n### Finger on the Trigger\n\nSometimes polite requests must be backed up with threats of violence. When one of your allies makes a Persuasion check, you can use your reaction to ready your firearm or brush the hilt of your blade. If the target of the Persuasion check can see you, your ally gains an expertise die on the check.\n\n### Hearts and Minds\n\nIt is a sad fact of war that the innocent are often caught in the crossfire, but you do your best to keep them safe. When you make efforts to keep a non-combatant out of harm's way, word of your heroism spreads, and any members of their community who were previously indifferent to you become friendly."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Defensive Reload",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou can keep your wits about you as you get ready to fire. You can reload a weapon with the reload property as part of a Dodge action."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Double Time",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou move efficiently while on the march and can help those you travel with keep pace. You can move twice as fast on a journey. Any allies without this drill that you choose to keep pace with can move 50 percent faster than they would normally be able to."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Drills",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nThanks to your years of training, you know how to handle yourself in almost any situation. At 1st level you gain two drills of your choice, detailed at the end of the class description. The Drills Known column of the Trooper table shows when you learn more drills."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Endurance",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nStarting at 9th level, you can use a bonus action on your turn to push your body and mind beyond their natural limits. For the next minute, you ignore the negative effects of any fatigue, strife, or mental stress effects you are currently suffering. At the end of that time, the negative effects return, and you gain one level of either fatigue or stress (your choice).\n\nYou can use this feature once. You gain an additional use of this feature at 13th level and a third use starting at 17th level. You regain all spent uses of this feature whenever you finish a long rest."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Extra Attack (Trooper)",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nAt 5th level, you can attack twice instead of once whenever you take the attack action on your turn."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Favored Front",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou've learned to fight in different kinds of terrain. Choose one type of terrain: arctic, coast, desert, forest, grassland, mountain, subterranean, or swamp. You gain an expertise die on Perception, Stealth, and Survival checks made in this terrain. You can take this drill multiple times, choosing a new terrain each time."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Favored Ordnance",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nAll weapons are deadly in your hands, but one type of weapon is your favorite. At 1st level, choose a specific category of weapon, such as light mauls, medium casters, or cannons. You can also choose a miscellaneous weapon (such bio-chakram or combat chainsaw) as your favored ordnance.\n\nAttacks you make with your favored ordnance deal an additional 1d4 damage of the weapon's type. Your favored ordnance damage applies only to damage that requires an attack roll. Thus, you can't increase the damage dealt by a grenade or a weapon's burst property, unless you have a special ability that allows you to do so. This extra damage increases as you gain trooper levels, as shown in the Favored Ordnance column of the Trooper table. Once you deal your favored ordnance damage, you can't do so again until the start of your next turn.\n\nWhen you gain a level in this class, you can replace one of your favored ordnance selections with another weapon."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Gear Up",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nA soldier's gear helps keep them alive, so you've learned to pack and handle it efficiently. You can don and doff armor in half the time it would normally take. Your Strength score is considered 5 higher when determining your carrying capacity and the weight you can lift, push, or drag."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Grunt Work",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou're not above getting a little dirt under your fingernails. You gain proficiency in carpenter's tools, cook's utensils, or another set of artisan's tools allowed by the Narrator. In addition, when performing manual labor, you gain an expertise die on Constitution saving throws to resist fatigue."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Lead the Charge",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nWhen the time comes to engage the enemy, you make sure you're always on the front lines, with your allies close behind. You gain an expertise die on initiative rolls. When you roll initiative, you can select one willing ally who rolled lower than you. For the rest of the encounter, that ally acts in the initiative count directly after you."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Legion Commander",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nAt this point in your career, you may find yourself commanding hundreds, or even thousands, of people. At 18th level, you gain one of the following options.\n\n### Address the Troops\n\nYour words inspire those under your command to fight without fear. You gain proficiency in Persuasion. If you're already proficient in Persuasion, you instead gain an expertise die. In addition, if you spend 10 minutes giving an inspiring speech, each creature you choose with an Intelligence of 4 or greater that can hear and understand you is filled with courage and resolve. Affected creatures gain 20 temporary hit points. While the temporary hit points last, the creature gains an expertise die on saving throws against becoming frightened.\n\nWith the right technology on hand, you can greatly extend the number of creatures you can affect and the distance at which you can do so, even on a galactic scale.\n\nOnce you've used this ability, you must finish a short or long rest before you can do so again.\n\n### Security Clearance\n\nGovernments and military organizations trust you with their most guarded secrets. With a few phone calls to the right people, you can make a Prestige check to obtain a high-level security clearance, granting you access to data such as the location of a topsecret military installation, the blueprints of The Fleet's capital ship, or the medical files of the Emperor. Organizations hostile to you will never knowingly issue you a security clearance. Under most circumstances, your security clearance expires after 2 days. Once you've used this ability, you must wait a week before you can do so again.\n\n### Thousand-Foot View\n\nYou can survey the broad strokes of a military campaign to pinpoint an enemy's weak spot. This survey takes the duration of a long rest and might involve reviewing stacks of field reports, analyzing thousands of AI-generated combat simulations, or simply pushing a few small-scale models across a replica battlefield. At the end of the long rest (which you still benefit from normally), you uncover a fatal flaw in your enemy's organization, such as an easily disrupted supply line or a shield generator they've left undefended.\n\nThe Narrator determines the nature of the information you uncover. Your stratagem is often time sensitive, and even if you act on it, there's no guarantee the plan will succeed. Once you've used this ability in a campaign, you can't do so again until the specifics of the campaign you're analyzing significantly change."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Never Surrender",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nEven a mortal wound can't stop you from fighting—at least for a while. At 20th level, when you take damage that reduces you to 0 hit points but doesn't kill you, you don't fall unconscious and can continue acting normally. You still make death saving throws at the start of your turn, suffer death saving throws whenever you take damage, and die after three failed death saving throws. If you are stabilized during this time, you remain conscious, but fall unconscious after 1 minute if you do not regain at least 1 hit point.\n\n### Drills\n\nWhen you gain access to a new drill, choose one of the following."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "No One Left Behind",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou gain an expertise die on Acrobatics and Athletics checks made to climb, jump, run, and swim. When your party makes a group Acrobatics or Athletics check, you may apply the results of your roll to yourself and one ally. You can choose which ally to apply your result to after everyone has rolled, but must do so before the Narrator says whether you succeed or fail."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Paratrooper",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou gain an expertise die on Acrobatics and Athletics checks you make while falling or skydiving. When you take falling damage, you can use your reaction to make an Acrobatics check and reduce the damage by an amount equal to the result of the check."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Pillar of Strength",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nIn the heat of battle, others look to you for guidance. The faith that others place in you extends to non-combat situations, as well. At 10th level, you gain one of the following options.\n\n### Celebrity Soldier\n\nYour victories on the battlefield have won you the respect of leaders across the galaxy. Regardless of your Prestige score, your Prestige Center covers an entire planet, or even multiple planets, at the Narrator's discretion. In addition, prominent politicians, businesspeople, and celebrities come to you asking for favors and may be willing to perform favors for you in return. The Narrator determines the nature of these interactions. For example, the head of a shipping conglomerate may arrange transport for you and your companions to one of their off-planet facilities in return for a review of the facility's security. Similarly, if you endorse a politician's run for office, they may open doors for you in the future.\n\n### Impartial Judge\n\nYour integrity is known to be above reproach, and others may call upon you to issue punishments or settle disputes. Your Prestige rating increases by an amount equal to half your proficiency bonus. In addition, other people can always sense when you're telling the truth (or at least, the truth as you see it). While others may not always agree with your decisions, so long as you do your best to remain impartial, your integrity is rarely called into question.\n\n### Veteran's Insight\n\nOthers seek out your advice, hoping to gain insight from the lessons you've learned on the battlefield. A creature that listens to your advice for at least 1 minute gains an expertise dice on one ability check of its choice that it makes in the next 24 hours. Once someone has benefited from your Veteran's Insight, they can't do so again for another 24 hours. If an NPC follows your advice and it works out well for them, they become friendly towards you and remain so until you give them reason to change their mind."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Quick Reload",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nWhen reloading your weapon in the heat of battle, your hands act from muscle memory alone. You can reload a weapon with the reload property as a bonus action instead of an action. Once you use this feature, you must finish a short or long rest before you can use it again."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Recon",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nHours spent on patrol have honed your senses. You gain proficiency in Perception. If you're already proficient in Perception, you instead gain an expertise die. Additionally, when performing the Scout journey activity, you don't suffer a level of fatigue on a critical failure."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Rest and Relaxation",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou know how important a little R & R can be. When you spend hit dice during a short rest to recover hit points, you can roll each die twice and use the better result."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Security Detail",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou're always on the lookout for trouble. Your passive Perception score increases by 3, and you can never be surprised."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Starship Trooper",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou're well accustomed to life aboard starships. While aboard a starship or similar vehicle, you gain an expertise die if you're using a skill you're proficient in."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Tenacity",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYour courage never wavers, even in the face of overwhelming odds. Choose one of the following options.\n\n### Cool Under Pressure\n\nRegardless of the pressures placed upon you, you somehow manage to keep it together. You have advantage on saving throws against effects that inflict strife or mental stress, as well as on Constitution saving throws to maintain concentration.\n\n### Indomitable Soul\n\nYou never back down, not while lives hang in the balance. While you are bloodied, you can use a bonus action on your turn to gain temporary hit points equal to 1d10 + your trooper level. These temporary hit points last for 1 minute. While the temporary hit points last, you are immune to the frightened and rattled conditions. If you are frightened or rattled when you use this ability, the effects of these conditions are suspended until the end of this effect. Rounds spent under the influence of Indomitable Soul count towards the duration of these frightened and rattled conditions.\n\nOnce you use this feature, you must finish a short or long rest before you can use it again.\n\n### Tireless Loyalty\n\nNothing can convince you to turn on those you've promised to protect or break the ideals you've sworn to uphold. You have advantage on saving throws against being charmed. While you are charmed by a condition that allows a saving throw at the end of your turn, you can choose to make the save at the start of your turn instead."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Tour of Duty",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nYou've learned to interact with people of cultures different from your own. You are proficient in Culture and gain a skill specialty in Culture. In addition, you learn three languages of your choice."
+      },
+      "reference": "Voidrunner's Codex"
+    },
+    {
+      "name": "Weapons Maintenance",
+      "description": "Class: Trooper",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Trooper",
+        "body_md": "**Class:** Trooper\n\nKeeping your gear in proper working order can mean the difference between life and death when the bullets start to fly. You gain an expertise die on checks to maintain or repair weapons and armor."
+      },
+      "reference": "Voidrunner's Codex"
+    }
+  ]
+}

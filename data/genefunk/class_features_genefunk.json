@@ -1,0 +1,1161 @@
+{
+  "style": "GeneFunk 2090",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Cytomancer (Biohacker)",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nCytomancers are experts at manipulating physiology and DNA, and most are doctors, bioengineers or molecular geneticists, though they also might just be self-taught bio-gurus. Cytomancers are to organisms what mechanics are to cars. They get into it, modifying and repairing, healing or destroying. Typically, they use their biohacks on others more often than themselves.\n\nSeasoned\n\nAt 3rd level, you are able to draw upon your experience as a medic to act quickly under pressure. When you run a hack that has a launch time of 1 action, you can launch it as a bonus action instead. You can use this feature a number of times equal to your Wisdom modifier (a minimum of once). You regain all expended uses when you finish a long rest.\n\nPharmacist\n\nStarting at 3rd level, you can employ your considerable pharmaceutical expertise to make a variety of drugs. You learn the following hacks for free:\n\n- *Angel*\n- *Blood dope*\n- *Buddha*\n- *Carnal*\n- *Perk*\n- *Shark*\n- *Superman*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know. Cytomancer Quick Build\n\n**Genome:** Engineered - Sherlock\n\n**Class:** Level 1 Biohacker\n\n**Background:** Investigator\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 13 **Speed:** 6 **AC:** 15 **DR:** 0\n\n**Skill Proficiencies:** Insight +8exp, Investigation +8exp, Life Science +8exp, Perception +8exp, Mechanics +6, Physical Science +6\n\n**Hacks Known:***anesthetic, blood dope, nanodoc,* *forensic scan, necrotic injection*\n\n**Attacks:* 9mm Handgun*. +4 to hit, 12/36 m., 2d6+2 P damage (close, light, reload 15)\n\n**Equipment:** 9 mm handgun, armor vest, duffle bag, biohacking kit, breathing mask, drugs (angel x2, nanodoc x3, nootro x2, perk x2) first aid kit, flashlight, forensic field kit, hypospray, magazines (9mm x2)\n\nOne For Me, One For You\n\nBeginning at 6th level, the healing hacks you perform on others heal you as well, since you give yourself a little dose first. When you run a hack that restores hit points to another creature, you regain hit points equal to 4 + the hack's level.\n\nPoisoner's Handbook\n\nBeginning at 10th level, you have become very adept at knowing precisely how to administer toxins and pathogens for maximum effect. You learn the following hacks for free:\n\n- *Anesthetize*\n- *Envenom*\n- *Infect*\n- *Paralytic Injection*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know. Additionally, when you run the *anesthetize*, *envenom*, *infect*, or *paralytic injection* hacks, you may have the target make their first saving throw at disadvantage. You must take a short rest before using this feature again.\n\nMaster of Life and Death\n\nStarting at 14th level, your knowledge of cellular machinery enables you to better preserve and destroy life. Any biohack you run that either reduces or restores hit to your Intelligence modifier.\n\nPersistent Chemistry\n\nAt 17th level, the duration of all of your bio-hacks is doubled.\n\nDr . F . rankenstein rankenstein\n\nwith creating your own lifeform, one that you can\n\nstand your work.\n\nTransgenic Pet\n\nStarting at 3rd level, you've begun your experiments\n\n*combinant beast* hack for free. In addition, the hack is\n\n- You can run this hack using a 1st-level hack slot,\n- You can select two genetic enhancements and roll for two genetic enhancements for the recombinant\n- You may not choose to amplify an enhancement, though it can happen randomly\n- Your recombinant beast adds 3 hit points per bio-hacker level to its maximum hit points.\n- Your recombinant beast uses your proficiency bonus instead of its own\n- Your recombinant beast adds your proficiency\n- The first time you run this hack, it doesn't cost any money in materials (you've been scrounging them up for a while now).\n\nTweaked Companion\n\nAt 6th level, you add further modifications to your re-combinant beast, pushing the limits of its genome. It gains the following benefits:\n\n- Your beast gains two new genetic enhancements. You can select one and randomly roll for the other, but you must also randomly roll one more genetic flaw.\n- Whenever you can select a genetic enhancement for your transgenic pet, you can instead choose to amplify an existing enhancement.\n- It gains proficiency in all saving throws.\n\nIt takes one week for these abilities to take effect. Evolutionary Milestone\n\nAfter further experimentation, at 10th level your creation is even stronger, some would say too strong, but they don't understand. Your recombinant beast gains the following benefits:\n\n- Your beast gains two new genetic enhancements. You can select one and randomly roll for the other, but you must also randomly roll one more genetic flaw.\n- Your beast gains a bonus to damage rolls equal to your Intelligence modifier\n\nIt takes one week for these abilities to take effect.\n\nBiological Paragon\n\nAt level 14, you have stretched the genome of your re-combinant beast to its very limit, splicing in every advantageous gene you can think of and upregulating them to 11! Your recombinant beast gains the following benefits:\n\n- Your beast gains two new genetic enhancements. You can select one and randomly roll for the other, but you must also randomly roll one more genetic flaw.\n- Your beast benefits from the Surgical Strikes feature in the same way you do, and can use it separately.\n\nIt takes one week for these abilities to take effect.\n\nPygmalion's Dream\n\nAt 17th level, you've done it: you've created the ultimate life form! By splicing in parts of your own genome, you've given your recombinant beast a human form. Your recombinant beast gains the following benefits:\n\n- Your beast gains two new genetic enhancements. You can select one and randomly roll for the other, but you must also randomly roll one more genetic flaw.\n- If you choose, you may have it become a human of the same size, capable of wearing armor and wielding weapons just as any other human could. It has the same armor and weapon proficiencies that you do. It still has physical features of its original genome present in its current appearance and demeanor, but it can articulate speech (if it has the intelligence for it).\n- It gains proficiency in any two skills\n\nIt takes one week for these abilities to take effect. Dr. Frankenstein Quick Build\n\n**Genome:** Optimized\n\n**Class:** Level 1 Biohacker\n\n**Background:** Academic\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 15 **Speed:** 9 **AC:** 16 **DR:** 0\n\n**Skill Proficiencies:** Bureaucracy +5, Computers +5, Deception +4, Investigation +5, Life Science +7exp, Physical Science +5, Social Science +5\n\n**Hacks Known:***anesthetic, blood dope, enhance* *ability, forensic scan, nanodoc*\n\n**Attacks:* 10mm Handgun.* +4 to hit, 13/39 m., 3d4+4 P damage (close, light, reload 12)\n\n**Equipment:** 10 mm handgun, biohacking kit, duffle bag, drugs (nanodoc x2), hypospray, magazines (10mm x2), nanofiber vest"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Protean Grinder (Biohacker)",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nYou are extremely interested, perhaps even obsessed, with self-improvement through genetic enhancements and cybernetic augmentation. You can see that post-humanity is on the horizon, and you'd like to get there sooner rather than later. Conservative attachment to what is \"natural\" are fear-based delusions, impediments to progress. Biological evolution had its heyday, now its time for the biological revolution.\n\nTranshumanist\n\nBeginning at 3rd level, you learn the following hacks for free:\n\n- *Chitin*\n- *Chromatophores*\n- *Claws*\n- *Darkvision*\n- *Gecko Skin*\n- *Gills*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know.\n\nVenomous Claws\n\nStarting at 3rd level, your *claws* hack is especially effective, as you've modified them to vector a deadly poison that dissolves flesh and bone. Once on each of your turns, when you hit a creature with a melee attack using your *claws* hack, or another natural or retractable weapon you gain through genetic enhancements or upgrades, you can expend one hack slot to deal poison damage to the target, in addition to the weapon's damage. The extra damage is 3d12 for a 1st-level hack slot, plus 2d12 for each hack slot level higher than 1st, to a maximum of 11d12.\n\nVital Strike\n\nAt 6th level, you can call upon your biohacked fight or flight response to go the extra mile and strike at your enemies with greater intensity. When you use the Attack action, you can make one weapon attack as a bonus action. You can use this feature a number of times equal to your Intelligence modifier (a minimum of once). You regain all expended uses when you finish a short rest.\n\nGene Splice Expertise\n\nBy 6th level, you learn the *genetic enhancement* hack. Your competence and passion for genetic improvement allows you to treat the *genetic enhancement* hack it on yourself. This also applies to running it at higher\n\nusing a 4th-level hack slot, there are no genetic flaws at all. This feature doesn't work if you are using *genetic* *enhancement* on others.\n\nStarting at 10th level, you've tailor-made your body\n\nhave their duration doubled. Protean Grinder Quick Build\n\n**Genome:** Unmodified - Cyborg (+1 Dex, +1 Int, Unbreakable feat, Stealth proficiency, chemical sensor - TruHound, cognitive boost – Hyperborea, medicomp - Nightingale, motor chip – Hexie)\n\n**Class:** Level 1 Biohacker\n\n**Background:** Ideologue\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 16 **Speed:** 9 **AC:** 17 **DR:** 0\n\n**Skill Proficiencies:** Computers +5, Intimidation +3, Investigation +5, Life Science +7exp, Physical Science +5, Stealth +6\n\n**Hacks Known:* chitin, claws, gecko skin, forensic* *scan, nanodoc*\n\n**Attacks:* 10mm Handgun*. +6 to hit, 13/39 m., 3d4+4 P damage (close, light, reload 12) *Claws*. +6 to hit, melee, 2d4+4 P damage (armor-piercing, finesse, light)\n\n**Equipment:** 200, 10 mm handgun, armor vest, シ biohacking kit, breathing mask, drugs (angel x2, perk x2, nanodoc x2, nootro x2), duffle bag, first aid kit, flashlight, goggles, hypospray, magazines (10mm x2)\n\nKiller Instinct\n\nYou've amped up lethal intuitions deep inside your reptile-brain, you know how to go for the kill. Starting at 10th level, your weapon attacks score a critical hit on a roll of 19 or 20.\n\nFluidity of Form\n\nStarting at 14th level, your affinity for transformation is even greater, and your maximum number of upgrades is increased by 2.\n\nPosthuman Dream\n\nAt level 17, your personal biohacks are sublime and approaching perfection, just like you. When you run the following hacks, their duration is permanent, unless you will them to end.\n\n- *Chitin*\n- *Chromatophores*\n- *Claws*\n- *Darkvision*\n- *Gecko Skin*\n- *Gills*"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cracker (Codehacker)",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nBreaking through digital security is your forte. Crackers tend to be on the wrong side of the law, since these things are completely illegal unless you are working directly for a law enforcement agency.\n\nSecurity Slicer\n\nBeginning at 3rd level, whenever you make an Intelligence (Computers) ability check to get past a system's security, and you roll below a 6, the roll automatically becomes a 10. Additionally, you learn the following hacks for free:\n\n- *Camfect*\n- *Database Dip*\n- *Detect security*\n- *Disable security*\n- *Encrypt*\n- *Satellite imagery*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know.\n\nSuper Skim\n\nStarting at 3rd level, you automatically learn the *skim* hack. If you already know this hack, you may select any\n\n**Genome:** Optimized\n\n**Saving Throws:** Int and Wis\n\n**HP:** 15 **Speed:** 9 **AC:** 16 **DR:** 0 exp tion +5, Mechanics +5, Perception +4, Physical\n\n*security, mind reader, unlock*\n\n3d4+3 P damage (close, light, reload 12)\n\n**Equipment:** 10mm handgun, binoculars, armor vest, bug detector, caltrops, crowbar, drugs (nanodoc x2), disguise kit, distance microphone,\n\nmoney you get from this hack is doubled.\n\nExploit Search History\n\nStarting at 6th level, your information gathering exploits have unearthed a great deal of useful information on the people and places of your current city. As\n\nligence modifier to yourself or an ally making a Charisma (Intimidation) or Charisma (Persuasion) ability\n\nmake manipulation easier. You can use this feature a number of times per session equal to your Intelligence modifier.\n\nTraffic Exceptions\n\nAt level 6, you can hack the city traffic grid, so you and your allies are treated as emergency vehicles. When not in combat, you can travel twice as fast in a city, bypassing traffic jams with ease. Additionally, when you are in a chase (see Chapter 8), you can provide one vehicle or person a +3 on their Move checks as a free action.\n\nEffortless Cracking\n\nStarting at 10th level, you've gotten very quick at hacking through security. When you run any software hack, you can use bonus action instead of a regular action. In addition, when using *taking your time* with these hacks, it only takes 1 minute instead of the usual 10 minutes (see Chapter 10). Puppeteer Quick Build\n\n**Genome:** Eucypher\n\n**Class:** Level 1 Codehacker\n\n**Background:** Military Veteran*\n\n**Saving Throws:** Int and Wis **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 14 **Speed:** 9 **AC:** 17 **DR:** 0\n\n**Skill Proficiencies:** Computers exp +8, Drive +4, Insight +5, Mechanics +6\n\n**Hacks Known:***camfect, cataracts, command, de-* *crypt, ego flay, fear, mind reader, synergistic defense,* *unlock*\n\n**Attacks:* 10mm Handgun.* +4 to hit, 13/39 m., 3d4+2 P damage (close, light, reload 12)\n\n**Equipment:** 10mm handgun, binoculars, breathing mask, caltrops, climbing gear, darkvision goggles, drugs (nanodoc x3, nootro x3) grappling hook, crowbar, flashlight, first aid kit, handcuffs, magazines (10mm armor-piercing x3), mini breather, plate vest, spike strip **Medium Armor Proficiency from Military Veteran* *background*\n\nI Don't %&*# Up!\n\nStarting at 14th level, your code hacking is in your muscle memory, and you don't make mistakes. Whenever a software hack requires a roll, either from you or a target, you may force a reroll. The second roll is used instead of the first.\n\nNo Secrets\n\nStarting at 17th level, you've got tabs on nearly everything of note that is happening in your city. When you make an Intelligence (Investigation) check relating to anything that can be found online, the check automatically succeeds. You must take a short rest before using this ability again. Additionally, the GM will provide you with all publicly available information about any person, place, or thing whenever you ask."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Puppeteer (Codehacker)",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nYou are a master of manipulation, able to hack people's minds and control their behavior. Puppeteers are among the most feared people on the planet, casting doubt on agency and personhood as a whole. Modification of memories, compulsion of behaviors, and tweaking of emotions are all highly illegal, but you were born to do it. Mind Molder\n\nAt 3rd level, you have mastered some of the basics of mind hacking, and gain the following hacks for free.\n\n- *Cataracts*\n- *Charm*\n- *Command*\n- *Fear*\n- *Mind Reader*\n- *Sleep*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know.\n\nPuppet Strike\n\nAt 3rd level, you jack a target's nervous system, turning them on your enemy. As an action, target someone within 36 meters that you can see. They must make a Charisma save, and if they fail, they use their re-action to make a weapon attack on another target of your choice. If they aren't wielding a weapon, they make an unarmed strike. If they cannot target anyone from their position, this feature has no effect. This feature is considered a mind hack.\n\nBrain Burner\n\nBy 6th level, your mind hacks leave a wake of destruction in the target's mind, in addition to any other effects. If you choose, the target(s) of your mind hacks take additional psychic damage equal to your Intelligence modifier. Processing Efficiency\n\nStarting at 10th level, you've refined your custom OS even further, and its ability to multitask is almost poetry. You can run an additional program or upgrade that requires concentration (you may concentrate on one more effect than normal). This feature stacks with all other sources that allow you to concentrate on additional effects.\n\nMind Piercer\n\nStarting at 14th level, cracking minds has become a specialty for you. When you run a mind hack that forces someone to make a saving throw to resist its effects, if you spend a hack slot one level higher than the hack normally is, the target(s) have disadvantage on their saving throws.\n\nTireless Coder\n\nAt level 17 your fluency with hacking is so great that when you take a short rest, you regain 1 hack slot for levels 1 through 5 (one hack slot of each level)."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Synergist (Codehacker)",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nThe problem of other minds is less of a problem for you. You specialize in bridging the gaps between people through their daemons. You bring their discrete psyches into gestalt synergy, maximizing shared utility. Being students of the human mind, synergists tend to be more socially savvy than other codehackers, and their melting of mental barriers makes them effective leaders. For small teams like cadres, bringing minds together into a cohesive entity is especially effective.\n\nMind Melder\n\nAt 3rd level, you have mastered some of the basics of synching minds, and gain the following hacks for free.\n\n- *Detect Minds*\n- *Linked Battlemind*\n- *Mind Reader*\n- *Synergistic Defense*\n- *Ventriloquist*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dealer (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nYou are a businessman, only your business involves goods and services that are illegal, and you have a knack for finding sources of these illicit commodities. You use your cunning and social savvy to build a network suppliers and buyers of contraband. Smugglers, fences, drug lords, pimps, and arms dealers follow this path. Your business acumen, fearsome reputation, guile and streetwise are tools to build your lucrative criminal empire.\n\nFence\n\nStarting at 3rd level, whenever making any ability checks involving the finding, buying or selling of illicit goods or services, you have advantage.\n\nUnderworld Connections\n\nStarting at 3rd level, you can tap your criminal reputation to obtain resources from the black market. The re-sources can take the form of any combination of dirty money, restricted or banned goods like drugs or weapons, or any other form of goods and services available on the black market. Once per session you can make a Charisma (Persuasion) or Charisma (Intimidation) ability check towards an appropriate criminal, and the シ value of the goods or services obtained equals your Crook level x the result of your ability check x 50. For example, a 5th level Crook that scored a 24 on their Charisma check would get シ6,000 worth of illicit goods and services (5 x 24 x 50). At 9th level, your Underworld Connections ability grants a シ value of illicit goods or services equals your Crook level x the result of your ability check x 100, at 13th level it equals your Crook level x the result of your ability check x 200, and at 17th level it equals your Crook level x the result of your ability check x 400. The Fence class feature works in conjunction with this ability check. The illicit goods or services are obtained at an in-game time determined by the Gamemaster, appropriate to the context.\n\nMinions\n\nAt 9th level, you've amassed a solid reputation in the criminal underground. You can leverage this rep with up-and-comers to gain some backup when you know violence is on the horizon. As an action, you can send you in the next combat. They arrive at your designated\n\nyou choose one of the following options:\n\n- One NPC of challenge rating 5\n- Two NPCs of challenge rating 2\n\nthat you issue to them (no action required by you). The\n\naround until the completion of your next encounter, or for 6 hours, whatever comes first. When the protection\n\nOnce you use this feature, Dealer Quick Build\n\n**Genome:** Espion\n\n**Class:** Level 1 Crook\n\n**Background:** Outlaw\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 14 **Speed:** 9 **AC:** 15 **DR:** 0\n\n**Skill Proficiencies:** Deception +8exp, Insightexp +7, Intimidation +8exp, Persuasion +6, Stealth +5, Streetwise +3\n\n**Attacks:* 9mm Handgun.* +5 to hit, 12/36 m., 2d6+3 P damage (close, light, reload 15) *Nanoblade.* +5 to hit, melee, 1d6+3 P damage (armor-piercing, finesse, light, thrown, quick)\n\n**Equipment:** 9mm handgun, binoculars, bolt cutters, breathing mask, crowbar, caltrops, drugs (hype x2, nanodoc x2, nootro x6, wrath x2), duffle bag, first aid kit, flashlight, freezing spray, handcuffs, mini breather, magazines (9mm armor-piercing x2) reinforced clothing, spike strip\n\nCredible Threat\n\nAt 13th level, your fluency with underworld bravado and posturing are keen, and your words carry a deadly threatening weight of violence and mayhem. As a bonus action, you can target a number of people equal to your Charisma modifier (minimum 1) and make a Charisma (Intimidation) ability check contested by their Wisdom saves. If successful, the targets become frightened until the end of the encounter. You must take a short or long rest before using this ability again.\n\nCrime Lord\n\nAt 17th level, you have connections that run deep into a vast criminal empire. You can recruit a bunch of experienced gangsters and thugs to do your bidding with a simple phone call, or employ a single elite killer looking to climb the ladder. This ability functions like Minions, with the following options:\n\n- One NPC of challenge rating 10\n- Two NPCs of challenge rating 6\n- Four NPCs of challenge rating 2\n\nLike Minions, once you use this feature, you can't use it again until you finish a long rest. Additionally, you can boss around entry-level criminals, sending them on errands or using them as messengers. These NPCs are challenge rating ¼ and are happy to serve. You can use this aspect of Crime Lord as much as you like, without requiring a long rest in between uses."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hitman (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nYou are a hunter of people, and you are good at finding and killing them, simple as that. This path is appropriate for contract killers, gangland executioners, bounty hunters, or covert government assassins. Stealth, surprise, and knowledge of your target are your bread and butter.\n\nAssassinate\n\nStarting at 3rd level, you are at your deadliest when you get the drop on your enemies. You have advantage on attack rolls against any target that hasn't taken a turn in the combat yet. In addition, any hit you score against a target that is surprised is a critical hit.\n\nPrey Dossier\n\nStarting at 3rd level, you may target a particular individual as your prey. While designated, you gain advantage on any ability check involving gathering information about, spotting, or tracking your prey. After a long rest, you may designate a new prey.\n\nUp Close and Personal\n\nStarting at 9th level, when you perform an attack within 1.5 meters of your target, your Sneak Attack damage increases from d6s to d8s. This ability only works with weapons that have the light property. Hitman Quick Build\n\n**Genome:** Spartan – Wraith\n\n**Class:** Level 1 Crook\n\n**Background:** Military Veteran*\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 15 **Speed:** 12 **AC:** 16 **DR:** 0\n\n**Skill Proficiencies:** Athletics +2, Investigation +3, Perception +6exp, Stealthexp +8, Streetwiseexp +5, Sleight of Hand +6,\n\n**Attacks:* 10mm Handgun (silenced).* +6 to hit, 13/39 m., 3d4+4 P damage (close, light, reload 15) *5.56 mm Assault Rifle*.* +6 to hit, 100/300 m., 2d8+4 P damage (auto, reload 40, two-handed)\n\n**Equipment:** 10 mm handgun, binoculars, bolt cutters, breathing mask, caltrops, climbing gear, crowbar, drugs (nanodoc x3), duffle bag, grappling hook, flashlight, first aid kit, handcuffs x2, mini breather, reinforced clothing, silencer, spike strip **Martial Ranged Weapon Proficiency from Military* *Veteran background*\n\nApex Predator\n\nAt 13th level, you are a true master of dispatching your specified target. When you are attacked by the target specified by your Prey Dossier feature, the attack is made at a disadvantage. In addition, when your prey attacks you, you can use your reaction to immediately attack them.\n\nDeath Strike\n\nStarting at the 17th level, you become a master of in-stant death. When you attack and hit a target that is surprised, it must make a Constitution saving throw (DC 8 + your Dexterity modifier + your proficiency bonus.) On a failed save, double the damage of your attack against the person. This ability stacks with Assassinate."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Robber (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nYou develop a skill-set to take things that do not belong to you and to break into things or places. This path exemplifies bank robbers, jailbreakers, safecrackers, car thieves, and burglars. Security systems are often run by computer code and electronics, so your expertise includes ways to bypass both mechanical and digital security. You use your deft hands, quick wits, and trickery to achieve your goals. At 3rd level, whenever you make a Dexterity (Sleight\n\nSafecracker\n\nBeginning at 3rd level, whenever you make an ability check to open or unlock a door, safe, or any other\n\nYou must take the result of the new roll, even if it is\n\nIf you have advantage on the ability check and both\n\nAdditionally, you learn the following hacks for free:\n\n- *Back door*\n- *Detect security*\n\nyou have no hack slots, these hacks will be run using\n\n10 minutes longer than normal to run (see Chapter 10: Hacking).\n\nSecurity Infiltrator\n\nand bypassing security. Whenever you make an ability check related to spotting or disabling security and\n\nAdditionally, you learn the following hacks for free:\n\n- *Database Dip*\n- *Camfect*\n- *Disable security*\n- *False ID*\n\nIf you already know one or more of these hacks, you may select different level 1 or 2 software hacks instead. If you have no hack slots, these hacks will be run using the *taking your time* feature\n\nQuick Heist\n\nAt 9th level, when you use hacks acquired through the Safecracker and Security Infiltrator features, it only takes 1 minute to use the *taking your time* feature of software hacks instead of the usual 10 minutes. Robber Quick Build\n\n**Genome:** Unmodified - Veteran (+1 Dex, +1 Int, Expertise feat, Stealth proficiency)\n\n**Class:** Level 2 Crook\n\n**Background:** Slum Dog, Technician\n\n**Saving Throws:** Dex and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 22 **Speed:** 9 **AC:** 17 **DR:** 2\n\n**Skill Proficiencies:** Acrobatics +5, Athletics +2, Computers +6 exp, Investigation +4, Mechanics +6 exp, Perception +3, Sleight of Hand +7 exp, Stealth +7 exp, Streetwise +4\n\n**Attacks:* 10mm Handgun.* +5 to hit, 13/39 m., 3d4+3 P damage (close, light, reload 12) *NanoEdge Kerambit.* +5 to hit, melee, 1d8+3 P damage (armor-piercing, finesse, light, quick)\n\n**Equipment:** 10mm handgun, ball bearings, binoculars, bug detector, bolt cutters, caltrops, crowbar, distance microphone, flashlight, freezing spray, frictionless spray, drugs (nanodoc x2), goggles, magazines (10mm x2), mechanics tools, NanoEdge kerambit, 2 tracking devices, Spyder Sylk outfit, wall microphone\n\nCat Burglar\n\nAt 13th level, you've mastered the physical aspect of burglary. Whenever you make a Dexterity (Acrobatics) or Strength (Athletics) ability check, you can treat a d20 roll of 9 or lower as a 10.\n\nContingency Plan\n\nAt 17th level, you've reached such levels of detail in your 4-dimensional crime chess, that you always have an ace up your sleeve. This ability allows you to change the narrative of the game in one small but very important way. As a reaction, when confronted with a situation or combat that seems difficult to overcome you can say \"Good thing I planned for this, and…\", followed by a declaration that alters the game in a way that helps you succeed in that sticky situation. Listed below are some examples of narrative alternations. ***Good thing I planned for this, and…***\n\n- ...have an expert getaway driver parked outside in a souped-up Porsche!\n- ...planted an EMP trap around the corner, which will trigger if the killer robot pursues us!"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gadgeteer (Engineer)",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nThe tech-crazy gadgeteers are incredible at taking existing technology and adapting and enhancing it to suit their needs. Talent with all hardware is their hall-\n\nparticular specialty of this archetype.\n\nStarting at 3rd level, you can modify much of the equipment that you purchase, upgrading it in some meaningful way. You learn the following hacks for free:\n\n- *Armor Plating*\n- *Armor Smith*\n- *Gunsmith*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know. You can also think of other modifications to any equipment at the GM's discretion, usually involving a small bonus to the gear's primary function, making it smaller, changing its appearance, adding an additional function, etc.\n\nImproved Construct Gear\n\nAt 3rd level, you may use your Construct Gear feature to construct weapons and armor. In addition, when you use the Construct Gear feature, you don't need to roll a 1d20 to see if the equipment malfunctions.\n\nDemolitions Expertise\n\nAt 6th level, you gain fluency in setting and disarming explosives. You gain advantage on any Intelligence (Mechanics) ability check relating to explosives of any type.\n\nConstruct Explosives\n\nAt 6th level, you gain expertise in constructing various explosives. You learn the following hacks for free:\n\n- *Concussion Bomb*\n- *Flashbang Bomb*\n- *Fragmentation Bomb*\n- *Smoke Bomb*\n- *Specialty Detonator*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know.\n\nReliable Taser\n\nStarting at 6th level, you've crafted a custom Taser. Using the*tase* hack no longer expends a hack slot. Additionally, you can run the *tase* hack as a bonus action.\n\nBomberman\n\nAt 10th level, you've mastered the creation of even more explosives. You learn the following hacks for free:\n\n- *EMP Bomb*\n- *Incendiary Bomb*\n- *Knockout Bomb*\n- *Poison Bomb*\n- *Shaped Charge Bomb*\n- *Sticky Bomb*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know.\n\nMegataser\n\nStarting at 10th level, the *tase* hack does an additional 1d10 electrical damage. This increases to 2d10 electrical damage at level 14, and 3d10 electrical damage at level 17.\n\nBlast Master\n\nStarting at 14th level, you can pack your explosives with extra punch. When you run a craft explosive Gadgeteer Quick Build\n\n**Genome:** Optimized\n\n**Class:** Level 1 Engineer\n\n**Background:** Trust Fund Kid\n\n**Saving Throws:** Con and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 16 **Speed:** 9 **AC:** 17 **DR:** 0\n\n**Skill Proficiencies:** Computers +5, Investigation +5, Mechanicsexp +7, Persuasion +3, Physical Science +5, Social Science +5, Stealth +5\n\n**Hacks Known:* arc drone, cushion, frictionless spray,* *noxious cloud, tase*\n\n**Attacks:* 10mm Handgun.* +5 to hit, 13/39 m., 3d4+3 P damage (close, light, reload 12)\n\n**Equipment:** 10 mm handgun, darkvision goggles, gadget hack kit, freezing spray, magazines (10mm x4), mechanics tools, nanofiber vest\n\nhack, you can either spend an extra シ500 to add your Intelligence modifier to the damage roll when the explosive actually detonates, or another シ2,000 so that anyone caught in the blast radius must make their saving throw at a disadvantage when they first must make a save.\n\nSublime Mods\n\nStarting at 17th level, your tech upgrades are especially potent. When you use the *Armor Plating*, *Armor Smith*, or *Gunsmith* hacks, the effects are doubled if you spend twice as much money."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gearhead (Engineer)",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nGearheads are obsessed with vehicles. They excel at both the mechanical enhancement and piloting of. Racecar drivers, body shop grease monkeys, chop shop mechanics, and getaway drivers all find a home with this archetype.\n\nDriver\n\nAt 3rd level, you gain proficiency in the Drive skill. If you already have this proficiency, or you gain it at a later time, you can add twice your proficiency bonus to Drive ability checks. In addition, you get a +3 bonus to Move checks in a Chase (see Chapter 8: Completing Contracts) while driving a vehicle, and the ram maneuver in vehicle combat inflicts additional damage equal to your proficiency bonus. Gearhead Quick Build\n\n**Genome:** Spartan Naiad\n\n**Class:** Level 1 Engineer\n\n**Background:** Military Veteran*\n\n**Saving Throws:** Con and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 16 **Speed:** 9 **AC:** 19 **DR:** 0\n\n**Skill Proficiencies:** Athletics +4, Computers +4, Drive +6, Mechanicsexp +6, Perception +2\n\n**Hacks Known***: AP ammo, arc drone, gunsmith,* *linked battlemind, tase*\n\n**Attacks:* 11mm Handgun.* +6 to hit, 14/42 m., 2d8+4 P damage (close, light, reload 10) *10 gauge Shotgun.* +6 to hit, 50/150 m., 2d10+4 P damage (reload 8, shotgun, two-handed)\n\n**Equipment:** 10 gauge shotgun, 11 mm handgun, gadget hack kit, magazines (10 gauge x4,11mm x4), mechanics tools, plate vest* **Medium Armor Proficiency from Military Veteran* *background*\n\nSoup-Up\n\nStarting at 3rd level, you can modify vehicles, like cars, motorcycles, planes, etc. You learn the following hacks for free:\n\n- *Armor Plating*\n- *Tough Tires*\n- *Upgrade Vehicle Handling*\n- *Upgrade Vehicle Speed*\n- *Weapon Mount*\n\nIf you already know one or more of these hacks, you may immediately select any other hack of your choice for each one you already know. Additionally, you can think of other modifications to vehicles at the GM's discretion, usually involving a small bonus to the vehicle's function, changing its appearance, adding an additional function, etc.\n\nVehicular Restoration\n\nBeginning at 3rd level, restoring cars, bikes, and other vehicles to pristine status is a passion and talent of yours. You can use the Construct Gear class feature on vehicles as well as gear, and there is no listed cost maximum when you use it to construct vehicles (though it still takes you the normal amount of money and time). Additionally, vehicles acquired in this fashion do not have to roll a 1d20 to see if they malfunction. Beginning at 6th level, you can attack twice, instead of\n\nMartial Weapon Proficiency\n\nAt level 6, you gain proficiency with martial weapons.\n\nAction Surge\n\nyour normal limits for a moment. On your turn, you\n\nOnce you use this feature, you must finish a short Merge with the Machine\n\nStarting at 10th level, when you drive, you take in the camera feed and other sensor information from the vehicle into your own consciousness. Essentially, you take on the sense perceptions of the vehicle, making it a part of your body. In addition to your Dexterity modifier, you can also add your Intelligence modifier to any Dexterity (Drive) checks. In addition, while piloting a vehicle, your bonus to Move checks during a Chase increases to +6, and the ram maneuver in vehicle combat inflicts additional damage equal to your twice your proficiency bonus.\n\nMaster Mechanic\n\nStarting at 14th level, you gain advantage on all Intelligence (Mechanics) ability checks dealing with vehicles. In addition, when using your Construct Gear feature to restore vehicles, you only need to pay ¼ of the vehicles listed cost, not ½.\n\nUltimate Pimp Out\n\nAt 17th level, your ability to soup-up vehicles has reached near perfection. When you use the *Armor* *Plating*,*Nitro Boost*, *Upgrade Vehicle Handling,* and *Up-* *grade Vehicle Speed* hacks, the effects are doubled if you spend twice as much money."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Roboticist (Engineer)",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nRobots are the air you breathe, and you relish constructing marvels of technology, be it drones or droids. You tinker with one prototype robot in particular, making it the pinnacle of your talents, a perfect expression of your mastery of robotics.\n\nDrone Enthusiast\n\nBeginning at 3rd level, the*arc drone* hack's duration is increased from 1 minute to 10 minutes. In addition, you can launch this hack or inflict damage with it using your action instead of your bonus action.\n\nPrototype Robot\n\nAt 3rd level, you can construct your own robot, based on the blueprints of a base factory model, but improved by your own ingenious modifications! With 1 week of work and the expenditure of シ 2,000 worth of materials, you fabricate a robot of one of the following types: a*Eupro - Riff Raff*, a*Grease Monkey*, a *Lab Rat*, a *Spot*, a *Tarantula MK I*, or a *Phantom MK I*. If you have another idea on building a base robot from scratch, work with your GM based upon the robots above to make your own base model. Your prototype robot has the same game statistics as the base model, except it uses your proficiency modifier rather than its own, and it complete recovers hit points on a long rest. In combat, it takes its turn on your initiative. On your turn, you can verbally or wirelessly command the prototype robot where to move (no action required by you). You can use your bonus action to command it to take the Attack, Dash, Disengage, or Help action. If you don't issue a command, the prototype robot takes the Dodge action. If you are incapacitated or absent, the prototype robot acts on its own, focusing on protecting you and itself. It never requires your command to use its reaction, such as when making an opportunity attack. If your prototype robot is destroyed beyond repair, you can create another one. You can only have one prototype robot at once.\n\nIngenious Improvements I\n\nAt 3rd level, your prototype robot gains two of the following improvements:\n\n**Tanky Boi.**\n\n- Your prototype robot adds your proficiency bonus to its AC.\n\n**Redundancy Systems.**\n\n- Your prototype robot adds 3 hit points per engineer level to its maximum hit points.\n\n**Savvy Boi.**\n\n- Your prototype robot gains proficiency in three skills and can speak every known language.\n\n**Olfactory Boost.**\n\n- Your prototype robot can recognize people's unique scent, track them easily (as long as it hasn't rained), and gain incredible details about an object based on its scent. While tracking people, your robot can learn their exact number, their sizes, and how long ago they passed through the area. If the robot is downwind of someone, it is impossible for that person to hide, or keep themselves disguised without some major alteration of their scent. Additionally, your robot has advantage on Wisdom (Perception) checks that rely on smell.\n\nRobot Artisan\n\nBeginning at 6th level, your expertise at robotics grants you the*upgrade robot* hack for free. In addition, you can run this hack using a 2nd-level hack slot, in-stead of a 3rd-level slot. If used to enhance your prototype robot, it costs シ2,000 rather than the cost listed in the hack description.\n\nIngenious Improvements II\n\nAt 6th level, your prototype robot gains two improvements from the following list, or from Ingenious Improvements I. Roboticist Quick Build\n\n**Genome:** Eucypher\n\n**Class:** Level 1 Engineer\n\n**Background:** Technician\n\n**Saving Throws:** Con and Int **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 14 **Speed:** 9 **AC:** 13 **DR:** 0\n\n**Skill Proficiencies:** Computers +6, Investigation +6, Mechanicsexp +8, Physical Science +6, Perception +6\n\n**Hacks Known:** anonymity, arc drone, decrypt, unlock, database dip, linked battlemind, noxious cloud, tase, toxic jet\n\n**Attacks:* Taser*. +3 to hit, 3/6 m., 1 E damage, DC 13 Con save or stunned until end of next turn (close, light, reload 2)\n\n**Equipment:** ball bearings, crowbar, bolt cutters, drugs (nanodoc x3, nootro x3, perk x1), duffle bag, flash light, freezing spray, frictionless spray, gadget hack kit, goggles, taser, reinforced clothing, and mechanics tools.\n\n**Insulated.**\n\n- Your prototype robot no longer has vulnerability to electrical damage.\n\n**Reliable Systems.**\n\n- Your prototype robot gains proficiency in all saving throws.\n\n**Weapons Programs.**\n\n- Your prototype robot gains proficiency in all weapons.\n\n**Smarty Boi.**\n\n- Your prototype robot increases their Intelligence and Wisdom scores by 4 each (up to a maximum of 20).\n\n**Fierce Boi.**\n\n- Your prototype robot adds your proficiency bonus to its damage rolls.\n\nIngenious Improvements III\n\nAt 10th level, your prototype robot gains two improvements from the following list, or from Ingenious Improvements I or II.\n\n**Combat Firmware.**\n\n- Your prototype robot can attack twice, instead of once, whenever it takes the Attack action on your turn.\n\n**Turtle Boi.**\n\n- Your prototype robot increases their DR by your proficiency bonus but decreases their movement by 3 meters.\n\n**Speedy Boi.**\n\n- Your prototype robot increases its speed by 6 meters.\n\n**Inhuman Skill Software.**\n\n- Your prototype robot gains expertise in two skills they are already proficient in. Their proficiency bonus is doubled for any ability check made using either skill. Beginning at 10th level, you learn the*drone swarm*\n\naddition, you can launch this hack or inflict damage with it using either your action or your bonus action.\n\nMaster Craftsman\n\nrobot and bring it to the next level is second nature.\n\nally, its maximum ability score for Strength and Dex-\n\nIngenious Improvements IV\n\nments from the following list, or from Ingenious Im-\n\n**Bodyguard Software.**\n\n- Whenever\n\nyour prototype\n\n6 meters of you, you can choose for your robot to spend their reaction to move adjacent to you, ignoring opportunity\n\n- As long as you don't move this turn, you can command your prototype robot\n\nwithout spending your bonus action.\n\n**Sensor Overhaul.**\n\n- Your prototype robot gains blindsight within 9 meters, and spectrum vision within 18 meters, as well as advantage on Wisdom (Perception) checks.\n\n**Sacrificial Bomb-Boi.**\n\n- Your prototype robot can overload its power systems, self-destructing and doing massive damage. As an Attack action, your prototype robot explodes, inflicting 50 heat damage and 10d10 piercing damage to everything in a 6-meter radius. As a result, your prototype robot drops to 0 hit points and becomes irreparable, since it is a molten collection of slag and shrapnel."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gunslinger (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nLike desperados of yore, the handgun is your specialty. Gunslingers excel at quick draw, rapid attacks in succession, and deadly accuracy.\n\nImproved Handgun Critical\n\nBeginning at 3rd level, when you attack with a firearm with the \"close\" property, attacks with that weapon score a critical hit on a roll of 19 or 20.\n\nQuickdraw\n\nStarting at 3rd level, you've developed a canny ability to draw your weapon and attack before your opponent has even had a chance to react. You have advantage on attack rolls against any target that hasn't taken a turn in the combat yet. Additionally, you gain a +5 bonus to initiative.\n\nPistoleer\n\nAt 7th level, you gain Fighting Style: Pistoleer. If you already picked this feature at level 2, you may select an additional Fighting Style.\n\nExtra Handgun Attack\n\nAt 10th level, as long as you are attacking with a firearm with the \"close\" property, you can make three attacks with that weapon (or another firearm with the \"close\" property) whenever you take the Attack action on your turn. At 18th level, the Attack action grants you four attacks when used in the way described above.\n\nSuperior Handgun Critical\n\nBeginning at 15th level, when you attack with a firearm with the \"close\" property, attacks with that weapon score a critical hit on a roll of 18, 19, or 20."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sniper (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nYou master the skills of the sniper, taking your time to make the perfect shot. Snipers favor precision marksmanship, putting their bullets exactly where they want them.\n\nDeadly Aim\n\nStarting at 3rd level, if you take an entire turn to aim at a target, they are \"marked\" at the end of your turn. If the marked target disappears from your view, they are no longer marked. Keeping a target marked requires concentration. When you make an attack roll against a target that you have marked, you have advantage. Additionally, you can target specific areas of an in-dividual's body, as described in the Deadly Aim Targets table below. Once you have made an attack against a marked target, they are no longer marked (whether or not you hit with the attack). Additionally, you cannot use the Extra Attack feature with Deadly Aim (the extra attacks cannot be used for those turns that you are using deadly aim).\n\n**Target****Effect** OpeningThis attack hits a weak spot in the armor, making the damage armor-piercing. If the damage is already armor-piercing, the attack completely ignores damage reduction. HeadshotIf it hits, the attack is automatically a critical hit and does extra damage equal to twice your Gunfighter level. HandThe attack does half damage, but the target drops their weapon (or whatever else they are holding) and for the rest of combat they have disadvantage on attack rolls with that hand. FootThe attack does half damage, and the target is knocked prone, and for the rest of the combat they move at half speed. Centre MassYou get a +10 bonus to your Attack roll.\n\n**Genome:** Spartan – Wraith\n\n**Saving Throws:** Dex and Con\n\n**HP:** 18 **Speed:** 12 **AC:** 19 **DR:** 0\n\nStealth +8 exp, Streetwise +1, Survival +4\n\n*Knife.* +6 to hit, melee, 1d4+4 P damage (finesse,\n\n**Equipment:** 7.62mm sniper rifle,binoculars, breathing mask, caltrops, climbing gear, grappling hook, crowbar, flashlight, first aid kit, hand-cuffs, knife, magazines (7.62mm armor-piercing Improved Deadly Aim\n\nAt 7th level you have become such a fluid shot that you can use your Deadly Aim feature to mark a target with a bonus action instead of your entire turn, meaning you can make an attack the same turn you mark a target. This feature only works if you don't move during your turn.\n\nMarksman\n\nAt 10th level, you gain Fighting Style: Marksman. If you already picked this feature at level 2, you may select an additional Fighting Style.\n\nCrack Shot\n\nAt 15th level your marksmanship has achieved levels where you can calculate for the Coriolis Effect, the curvature of the earth, and your own heartbeat, granting the following benefits:\n\n- Attacking at long range doesn't cause disadvantage on attack rolls.\n- Your ranged attacks ignore cover unless it is complete cover.\n- Whenever you have advantage on a ranged attack roll, you can reroll one of the dice once.\n\nSuperior Deadly Aim\n\nAt 18th level, taking aim with lethal accuracy is second nature, and you can use your Deadly Aim feature to mark a target by using your bonus action, and you are free to use your movement as well."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Soldier (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nYour training and experience reflect the life of a soldier, and you are at home using armor, automatic firearms, explosives, and military cyberware. Armed forces, SWAT, or any other regimented combatants are exemplified by this.\n\nSoldier Military Upgrade\n\nAt 3rd level, you acquire an upgrade from Chapter 5: Upgrades. The upgrade can cost up to シ20,000. This feature uses the same rules as the Military Upgrade class feature, first obtained at level 6, and explained later in this class description. The upgrade obtained through this feature can be traded in for a more expensive one when you reach level 6, as described in the Military Upgrade class feature.\n\nArmored Comfort\n\nAt 3rd level, you are used to wearing a heavy combat kit and armor. As such, you don't suffer disadvantage when making Stealth checks in any type of armor."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Damage Sponge (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nNobody can take a hit like you, and you are always ready to come back for more. A combination of grit, luck, will, and toughness keeps you up and ready no matter how much damage you take. This specialty is for anyone that can take a licking and keep on ticking.\n\nSoak it Up\n\nStarting at 3rd level, you have a knack for rolling with the punches and getting lucky with \"flesh wounds\". As a bonus action, you gain resistance to all damage for one minute. This ability cannot be used again until you take a long rest.\n\nRugged\n\nBeginning at level 7, you can use your fortitude to withstand forces that others try to evade. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage (like from grenades), you can instead choose to use your Constitution saving throw.\n\nMental Grit\n\nStarting at 7th level, you gain proficiency in Wisdom and Charisma saving throws.\n\nReservoir of Vitality\n\nAt 9th level, your Second Wind ability restores 4d10 + your hardcase level.\n\nGlutton for Punishment\n\nStarting at 14th level, when you use your Relentless Stamina class feature, you can roll your Constitution save with advantage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gangster (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nYou have a degree from the school of hard knocks, and the street has taught you how to survive in a kill or be killed world. This specialty is appropriate for street enforcers, mafia hitmen, and, well, gangsters! Like a true alpha wolf, you capitalize on a reputation for ultraviolence and a scorched earth attitude to get what you want. Damage Sponge Quick Build\n\n**Genome:** Traceur\n\n**Class:** Level 1 Hardcase\n\n**Background:** Athlete\n\n**Saving Throws:** Str and Con **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 24 **Speed:** 12 **AC:** 17 **DR:** 0\n\n**Skill Proficiencies:** Acrobaticsexp +8, Athletics +4, Sleight of Hand +6, Stealth +6\n\n**Attacks:* 12mm Handgun.* +6 to hit, 15/45 m., 3d6+6 P damage (close, reload 6)\n\n**Equipment:** 12mm handgun,binoculars, breathing mask, caltrops, climbing gear, drugs (mars x3, nanodoc x5, perk x3) grappling hook, crowbar, flashlight, first aid kit, handcuffs, knife, magazines (12mm armor-piercing x6), mini breather, spike strip\n\n**Genome:** Leviathan\n\n**Saving Throws:** Str and Con\n\n**HP:** 22 **Speed:** 6 **AC:** 18 **DR:** 4\n\n(+6 if within 6m.), Perceptionexp +5, Streetwise +3\n\n6/18, quick)\n\nmor-piercing, can only be done on grappled targets) *Unarmed strike. +*6 to hit, melee, 1d4+4 B damage\n\n**Equipment:** bolt cutters, crowbar, drugs (mars x2,\n\nBeginning at 3rd level, you know how to strike subtly\n\ndeal an extra 1d6 damage to one person you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or ranged weapon. You don't need advantage on the attack roll if an-\n\nenemy isn't incapacitated, and you don't have disadvantage on the attack roll.\n\n7, 3d6 at level 9, and 4d6 at level 14.\n\nAt level 3, you gain proficiency with ranged martial weapons.\n\nReckless Attack\n\nStarting at 7th level, you can throw aside all concern for defense to attack with fierce desperation. When you make your first attack on your turn, you can decide to attack recklessly. Doing so gives you advantage on all of your attacks, but attack rolls against you have advantage until your next turn.\n\nCredible Threat\n\nAt 9th level, your fluency with underworld bravado and posturing are keen, and your words carry a deadly threatening weight of violence and mayhem. As a bonus action, you can target a number of people equal to Unarmed Fighter Quick Build\n\n**Genome:** Titan\n\n**Class:** Level 1 Hardcase\n\n**Background:** Pro Fighter\n\n**Saving Throws:** Str and Con **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 25 **Speed:** 9 **AC:** 17 **DR:** 0\n\n**Skill Proficiencies:** Athletics +6, Intimidation +3, Performance +3, Stealth +4\n\n**Attacks:* 10 gauge Shotgun.* +4 to hit, 50/150 m., 2d10+2 P damage (reload 8, shotgun, two-handed) *Unarmed strike.* +6 to hit, melee, 1d4+6 B damage\n\n**Equipment:** 10 gauge shotgun, binoculars, breathing mask, caltrops, climbing gear, drugs (mars x6, nanodoc x9, perk x6) grappling hook, crowbar, flashlight, first aid kit, handcuffs, knife, magazines (10 gauge x4), mini breather, spike strip\n\nyour Charisma modifier (minimum 1) and make a Charisma (Intimidation) ability check against their Wisdom saving throws. If successful, the targets become frightened until the end of the encounter. You must take a short or long rest before using this ability again.\n\nBravado\n\nAt 9th level, your reputation and your ego cannot let you back down or be scared. You gain advantage on all saving throws that would result in you becoming frightened.\n\nRetaliation\n\nStarting at 14th level, when you take damage from someone that is within 12 meters of you, you can use your reaction to make an attack against them."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Unarmed Fighter (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nYou have a knack for using your body to inflict devastating violence on people. You spend countless hours at the gym, sparring and mastering every martial art that ups your fight game. Bouncers, kung-fu movie stars, bodyguards, MMA teachers, and especially professional fighters make up the bulk of this specialty.\n\nMixed Martial Arts\n\nBeginning at 3rd level, you become skilled in a variety of martial arts maneuvers that you can use in unarmed combat. You learn four maneuvers from the ones listed below. You may only use one maneuver every time you take the attack action. You learn two additional maneuvers of your choice at 7th, 9th, and 14th level. Each time you learn new maneuvers, you can also replace one maneuver you know with a different one. It takes a lot out of you to perform these techniques, so you can only perform these maneuvers a number of times equal to your Constitution modifier + 3 before you have to take a short or long rest to regain their use. If the maneuver is an attack, you must declare which maneuver that you are using before making the Attack roll. The use of the maneuver is expended whether or not the attack hits. If a maneuver requires a saving throw, the DC is 8+ your proficiency bonus + your Strength or Dexterity modifier (your choice).\n\n**Block:**\n\n- When another person damages you with a melee attack, you can use your reaction to reduce the damage by half your level + your Dexterity modifier.\n\n**Choke:**\n\n- You can only use this maneuver if you begin your turn having your target grappled. The target must succeed at a Constitution saving throw, or they become unconscious. They regain consciousness 1 full round after you release the choke.\n\n**Counterpunch:**\n\n- When someone misses you with a melee attack, you can use your reaction and make an unarmed strike against them.\n\n**Feinting Attack:**\n\n- In addition to the regular damage from the unarmed strike, you have advantage on your next attack roll against that person.\n\n**Float like a Butterfly:**\n\n- You can spend a bonus action to gain a + 5 bonus to your AC against melee attacks until the start of your next turn.\n\n**Leg Kick:**\n\n- In addition to the regular damage from an unarmed strike, your target takes a 3-meter penalty to their Speed for one minute.\n\n**Maneuvering Attack:**\n\n- In addition to the regular damage from the unarmed strike, one of your allies that can see you moves up to half their Speed without provoking opportunity attacks. They must spend their reaction to do so.\n\n**Menacing Attack:**\n\n- In addition to the regular damage from the unarmed strike, the target must make a Wisdom saving throw. On a failed save, it is frightened of you until the end of your next turn.\n\n**Penetrating Strike:**\n\n- This unarmed strike is armor-piercing.\n\n**Rattling Blow:**\n\n- In addition to the regular damage from the unarmed strike, the next attack roll against the target (from you, or anyone else) has advantage, as long as the attack is made before the start of your next turn.\n\n**Sting like a Bee:**\n\n- This unarmed strike does an additional 1d8 damage.\n\n**Superman Punch:**\n\n- You can move up to 3 meters (in addition to your speed) before making an unarmed strike.\n\n**Takedown:**\n\n- In addition to the regular damage from an unarmed strike, you and the target both become prone, and you may initiate a grapple as a free action.\n\n**Trip:**\n\n- In addition to the regular damage from an unarmed strike it also acts as a shove (using the shove rules).\n\n**Wrist Strike:**\n\n- In addition to the regular damage the unarmed strike, you can disarm the target. If you hit, the target must make a Strength saving throw. On a failed save, it drops an object of your choice. The object lands at its feet.\n\nSubmission Artist\n\nAt 7th level, you have advantage on attack rolls against the target you are grappling, and they have disadvantage on attack rolls made against you.\n\nFamous\n\nAt 9th level, you count as one more category higher for your lifestyle granted by your Mosaic score. For example, if your Mosaic score would normally grant you a lifestyle of Middle Class, it instead grants you a lifestyle of Well Off. Additionally, you immediately receive シ 50,000 from an advertising contract. Lastly, you gain advantage on Charisma ability checks with people the GM determines as your fans.\n\nKnock Out Artist\n\nAt 14th level, when you roll a natural 20 on an unarmed strike (including MMA unarmed strikes), it results in the target being knocked unconscious until the end of your next turn."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Commander (Suit)",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nYou are a born tactical leader, and likely have some military training under your belt. Your strategic planning covers both the boardroom and the battlefield. Military officers, SWAT captains, intelligence agency field operatives, and mercenary squad leaders are all examples of the kind of career covered by this path.\n\nArmor and Weapon Proficiency\n\nAt 3rd level, you gain proficiency with medium armor and martial weapons.\n\nCombat Inspiration\n\nBeginning at 3rd level, you learn to inspire others in battle. Someone that has an Inspiration die from you can roll that die and add the number rolled to a weapon damage roll it just made. Alternatively, when an attack roll is made against them, they can use their reaction to roll the Inspiration die and add the number rolled to their AC against that attack, after seeing the roll but before knowing whether it hits or misses.\n\nStrategic Attack\n\nStarting at 6th level, when you use the Attack action, you can make one weapon attack as a bonus action. You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You re-gain all expended uses when you finish a long rest.\n\nFierce Inspiration\n\nAt 9th level, when someone that has your Inspiration die uses it, they may roll it twice, keeping the higher of the two results. Commander Quick Build\n\n**Genome:** Espion\n\n**Class:** Level 1 Suit\n\n**Background:** Investigator\n\n**Saving Throws:** Wis and Cha **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 14 **Speed:** 9 **AC:** 16 **DR:** 0\n\n**Skill Proficiencies:** Deception +6, Insightexp +7, Intimidation +6, Perception +5, Persuasion +6, Stealth +5\n\n**Attacks:* 9mm Handgun.* +5 to hit, 12/36 m., 2d6+3 P damage (close, light, reload 15)\n\n**Equipment:** 9mm handgun, armor vest, binoculars, bug detector, caltrops, crowbar, distance microphone, disguise kit, flashlight, tracking devices x2, wall microphone\n\nTactical Inspiration\n\nAt 9th level, people that have your Inspiration die may use it as extra movement. The die result × 2 is added to the user's Speed until the end of their turn, and they may take the Disengage action as a free action.\n\nViolent Moxy\n\nAt 13th level, your Moxy feature provides a bonus to weapon damage rolls equal to your Charisma modifier (minimum of +1). This works in conjunction with Contagious Moxy, providing this bonus to allies within range. A person can benefit from this feature from only one commander at a time.\n\nSquad Leader\n\nAt 17th level, when you use your Inspiration feature you may give an Inspiration die to two different allies.\n\nG- M an an You are a capable and elite agent with training from a corporate or government intelligence agency. Espionage and assassination are your bread and butter, and you are an incredible sleuth. Corporate or governmental spies, detectives, and other intelligence agents are all examples of a G-man.\n\nAuthority Figure\n\nStarting at 3rd level, when you use Call in a Favor as a background check, disable vehicle, harass, guest pass, or legal assistance, you count as three suit levels high-er, both for the effect and the prerequisite. At 3rd level your training allows you to pick up on the\n\n- You are automatically considered to be taking the Search action at all times, and your GM may call for Intelligence (Investigation) or Wisdom (Perception) ability checks whenever there is a clue that the\n- Whenever you make an Intelligence (Investiga-\n- Increase your Intelligence score by 1, up to\n\nJack of all Trades\n\nbonus, rounded down, to any ability check you make\n\nDiscerning Aim\n\n(your choice) to both the attack and damage\n\nlevel, the damage bonus increases to double your Intelligence or Wisdom modifier.\n\nAssassinate\n\nwhen you get the drop on your enemies. You have advantage on attack rolls\n\nturn in the combat yet. In addition, any hit you score against a target that is surprised is a critical hit.\n\nElite Detective\n\nAt 13th level, you've honed your perceptions to a razor's edge, granting the following benefits:\n\n- Whenever you make a Wisdom (Perception) or Wisdom (Insight) ability check, you can treat a d20 roll of 9 or lower as a 10.\n- You have a +5 bonus to your passive Wisdom (Perception), passive Wisdom (Insight), and passive Intelligence (Investigation) scores.\n- Increase your Wisdom score by 1, up to your maximum. G-Man Quick Build\n\n**Genome:** Optimized\n\n**Class:** Level 1 Suit\n\n**Background:** Stargazer\n\n**Saving Throws:** Wis and Cha **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 14 **Speed:** 9 **AC:** 16 **DR:** 2\n\n**Skill Proficiencies:** Computers +4, Deception +5, Insight +5, Intimidation +5, Mechanics +4, Perception +5, Persuasion +5, Stealth +4\n\n**Attacks:* 9mm Handgun.* +5 to hit, 12/36 m., 2d6+2 P damage (close, light, reload 15)\n\n**Equipment:** 9mm handgun, binoculars, bug detector, caltrops, crowbar, distance microphone, disguise kit, flashlight, nanofiber vest, tracking devices x2, wall microphone\n\nProtection\n\nAt 17th level, whenever you use your Call in a Favor ability for a safe house, it is also guarded by your choice of two bodyguards that may be up to CR 6 each (see Chapter 12). Additionally, the safe house is equipped with cameras, reinforced security doors, bulletproof glass windows, and an alarm system that triggers if any unauthorized people enter the abode. The DC to get by any of these security measures is 8 + your proficiency bonus + your Charisma modifier."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Shark (Suit)",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nYou are the classic social predator, mercilessly climbing the ladder of whatever hierarchy you happen to be in. Master manipulation, wealth, and networking are your tools to achieve your ends. Hungry executives, spiritual leaders, Wall Street phenoms, and savvy smooth talkers exemplify this path.\n\nStrings Attached\n\nAt 3rd level, thanks to your savvy networking and social acumen, you can use your Call in a Favor feature three additional times per session.\n\nRich\n\nAt 3rd level, you count as one category high-er for your lifestyle granted by your Mosaic score. For example, if your Mosaic score would normally grant you a lifestyle of Middle Class, it instead grants you a lifestyle of Well Off. Additionally, you immediately receive シ10,000 from an investment that pays of big.\n\nHacking\n\nStarting at 6th level, you are able to use hacks to aid you in your climbing of the ladder, in a similar way to the Codehacker class. Intelligence is your hacking ability, and you use your Intelligence whenever a hack refers to your hacking ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a hack you run and when making an attack roll with one.\n\n**Hack save DC**\n\n- = 8 + your proficiency bonus + your Intelligence modifier **Hack Attack modifier**\n- = your proficiency bonus + your Intelligence modifier\n\nHack Slots\n\nThe Shark Hacking table shows how many hack slots you have. To use one of these hacks, you must expend a slot of the hack's level or higher. You regain all expended hack slots when you finish a long rest. For example, if you know the 1st-level hack *sleep* and have a 1st-level and a 2nd-level hack slot available, you can run *sleep* using either slot.\n\nHacks Known\n\nAt 6th level you know three 1st-level hacks of your choice, from the codehacker hack list. You learn additional hacks as shown on the Shark Hacking table.\n\n**Suit Hacks Level 1 Level 2** **Level****Known****Slots****Slots** 633— 734— 844— 944— 1055— 1155— 1265— Shark Quick Build\n\n**Genome:** Companion\n\n**Class:** Level 1 Suit\n\n**Background:** Ideologue\n\n**Saving Throws:** Wis and Cha **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 13 **Speed:** 9 **AC:** 15 **DR:** 0\n\n**Skill Proficiencies:** Computers +5, Deception +6, Insight +4, Performance +6, Perception +4, Persuasion +8exp, Stealth +4\n\n**Attacks:* 9mm Handgun.* +4 to hit, 12/36 m., 2d6+2 P damage (close, light, reload 15)\n\n**Equipment:** 9mm handgun, armor vest, binoculars, bug detector, caltrops, crowbar, distance microphone, disguise kit, flashlight, tracking devices x2, wall microphone\n\nFilthy Rich\n\nAt 9th level, you count as one more category higher for your lifestyle granted by your Mosaic score (stacking with the Rich feature). For example, if your Mosaic score would normally grant you a lifestyle of Middle Class, it instead grants you a lifestyle of Affluent. Additionally, you immediately receive シ50,000 from an investment that pays off big.\n\nCredible Threat\n\nAt 13th level, your status and power precede you, and it is known that you can ruin careers and lives with a few words to the right people. You can leverage this reputation to strike fear in the hearts of your enemies. As a bonus action, you can target a number of people equal to your Charisma modifier (minimum 1), and make a Charisma (Intimidation) ability check contested by their Wisdom saves. If successful, the targets become frightened until the end of the encounter. You must take a short or long rest before using this ability again.\n\nCorporate Hit Squad\n\nAt 17th level, when you use your Call in a Favor ability to recruit a bodyguard, you recruit two NPCs instead of one."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Biohacker Contact",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nStarting at 5th level, you gain a contact with ties to the medical or biohacker community. This could be an EMT, doctor, nurse, biologist, geneticist, bioengineer, or any other person you can think of that has ties to genetic engineering or medicine. You get an additional contact at level 13 and 18."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Biotic Aptitude",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nThe Biotic Aptitude you choose reflects your approach to biohacking. It grants you features at 3rd level and then again at 6th, 10th, 14th, and 17th level. The individual abilities of this feature are detailed at the end of this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Bioware Upgrade",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nAt 7th level, you acquire an upgrade from Chapter 5: Upgrades. You gain an additional upgrade at 11th, 14th, and 18th level. You gain these upgrades through your connection to possibly illicit circles, so you can get upgrades that are restricted or banned.\n\n**7th level:**\n\n- You may select an upgrade worth up to シ 50,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade\n\nAdditionally, at levels 11, 14, and 18, you can replace one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular upgrade, which results in one level of exhaustion until you take a long rest."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Conscientious Focus",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nAt 2nd level, you've trained your mind to be especially disciplined. This enables you to run an additional hack or upgrade that requires concentration (you may concentrate on one more effect than normal). This feature stacks with any other ability or implant that allows you to concentrate on additional hacks or upgrades."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Double Helix Guru",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nAt 20th level, you have achieved such mastery over certain hacks that you can run them with ease. Choose two 1st-level and one 2nd-level hacks that you know. You can run those hacks at their lowest level without expending a hack slot.\n\n### Biotic AptitudeBiotic Aptitude\n\nWhile all biohackers are good with altering biology, different hackers choose different areas to focus their hacking on."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacking (Biohacker)",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nphysiology and anatomy the way a potter molds clay.\n\nIntelligence whenever a hack refers to your hacking ability. In addition, you use your Intelligence modifier\n\nand when making an attack roll with one.\n\n**Hack save DC**\n\nIntelligence modifier\n\n- = your proficiency bonus +\n\nThe Biohacker table shows how many hack slots you have. To use one of these hacks, you must expend a slot of the hack's level or higher. You regain all expended hack slots when you finish a long rest.\n\n*injection* and have a 1st-level and a 2nd-level hack slot available, you can run *necrotic injection* using either slot.\n\nHacks Known\n\nAt 1st level you know three 1st-level hacks of your choice from the Biohacker hack list (Chapter 10: Hacking), as well as the *nanodoc* and*forensic scan* hacks. You learn additional hacks as shown on the Biohacker table."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Life Scientist",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nYou gain expertise in Life Science. Your proficiency bonus is doubled for any ability check you make using this proficiency. Additionally, *forensic scan* can be run without expending a hack slot as long as you choose to take 10 minutes longer to run it than normal."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Surgical Strikes",
+      "description": "Class: Biohacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Biohacker",
+        "body_md": "**Class:** Biohacker\n\nStarting at 9th level, your knowledge of anatomy and physiology allows you to strike with surgical precision on vital organs. Once on each of your turns when you hit with a weapon attack, you can cause the attack to deal an extra 1d8 damage of the same type dealt by the weapon. When you reach 15th level, the extra damage increases to 2d8."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Adept Coder",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nbonus is doubled for any ability check you make us-"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Codemaster",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nAt 20th level, you have achieved such mastery over certain hacks that you can run them ease. Choose two 1st-level and one 2nd-level hacks that you know. You can run those hacks at their lowest level without expending a hack slot.\n\n### Hacker ArchetypeHacker Archetype\n\nWhile all codehackers are good with computers, different hackers choose different areas to focus their hacking on."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Custom OS",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nYou've custom made your own OS, and it runs in-credibly efficiently. This enables you to run an additional program or upgrade that requires concentration (you may concentrate on one more effect than normal). This feature stacks with any other ability or implant that allows you to concentrate on additional hacks or upgrades."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cyber Contact",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nStarting at 5th level, you gain a contact with ties to the hacker community. This could be a government whitehat, criminal cracker, Silicon Valley coder, basement troll, or any other hacker you can think of. You get an additional contact at levels 9, 13 and 18."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Dataport",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\ndaemon directly to other devices that have jacks without\n\nCCTV and databases containing sensitive data. This im-"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacker Archetype",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nThe hacker archetype you choose reflects your approach to hacking. Your hacker archetype choice grants you features at 3rd level and then again at 6th, 10th, 14th, and 17th level. The individual features of this feature are detailed at the end of this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacking (Codehacker)",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nthrough anything that has a computer inside, which is pretty much everything, including human minds. Intelligence is your hacking ability, and you use your Intelligence whenever a hack refers to your hack-\n\nifier when setting the saving throw DC for a hack you run and when making an attack roll with one.\n\n**Hack save DC**\n\n- = 8 + your proficiency bonus + your Intelligence modifier\n- **Hack Attack modifier** = your proficiency bonus + your Intelligence modifier\n\nHack Slots\n\nThe Codehacker table shows how many hack slots you have. To use one of these hacks, you must expend a slot of the hack's level or higher. You regain all expended hack slots when you finish a long rest. For example, if you know the 1st-level hack *sleep* and have a 1st-level and a 2nd-level hack slot available, you can run *sleep* using either slot.\n\nHacks Known\n\nAt 1st level, you know three 1st-level hacks of your choice from the Codehacker hack list (Chapter 10), as well as the *decrypt* and *unlock* hacks. You learn additional hacks as shown on the Codehacker table."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Pirate Upgrade",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nAt 7th level, you acquire an upgrade from Chapter 5: Upgrades. You gain an additional upgrade at 11th, 14th, and 18th level. You gain these upgrades through your connection to pirate hacker circles, so you can get upgrades that are restricted or banned.\n\n**7th level:**\n\n- You may select an upgrade worth up to シ 50,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade Additionally, at levels 11, 14, and 18, you can replace one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace cyberware upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular enhancement, which results in one level of exhaustion until you take a long rest."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Targeting Firmware",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nAt 9th level, you've developed firmware that optimizes your hand-eye coordination when aiming and firing. You gain a damage bonus to all Damage rolls equal to your Intelligence modifier."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Traumatize",
+      "description": "Class: Codehacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Codehacker",
+        "body_md": "**Class:** Codehacker\n\nAt 2nd level, you developed a technique to inflict confusion, pain, and psychic trauma on an individual. You hack their daemon and blast a cacophony of terrible psychic noise into their head, burning out neurons and surrounding tissue. As an action, target an enemy within 36 meters that you can see. They must make a Wisdom save, and if they fail, they take 1d12 psychic damage. This damage increases to 2d12 at level 6, and 3d12 at level 11, and 4d12 at level 17. This feature is considered a mind hack."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Crooked Path",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nAt 3rd level, you choose a path focuses on particular techniques that lend to your chosen life of crime. Your Crooked Path choice grants you features at 3rd level and then again at 9th, 13th, and 17th level. The individual features of this feature are detailed at the end of this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cunning Action",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nStarting at 2nd level, your quick thinking and agility allow you to move and act swiftly. You can take a bonus action on each of your turns in combat. This action can be used only to take the Dash, Disengage, or Hide action."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Expertise (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nChoose two of your proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Illicit Upgrade",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nAt 5th level, you acquire an upgrade from Chapter 5: Upgrades. You gain an additional upgrade at 7th, 11th, 14th, and 18th level. You gain these upgrades through your connection to the underground, so you can get upgrades that are restricted or banned.\n\n**5th level**\n\n- : You may select an upgrade worth up to シ 25,000\n\n**7th level:**\n\n- You may select an upgrade worth up to シ 50,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade\n\nAdditionally, at levels 7, 11, 14, and 18, you can re-place one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular upgrade, which results in one level of exhaustion until you take a long rest."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Safe House",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nStarting at 10th level, you have a safe house organized in your home city (or outside the city) that is off the map and unknown to almost anyone. It could be an apartment, cabin, abandoned house, or some other accommodation; you get to decide the specifics as long as it only provides basic amenities. It isn't glitzy, but it enough to get a good night sleep. It is stocked with enough food and water for 5 people to live for 1 week. While hiding in this space, any attempts to track you or your allies there are made at disadvantage. Once your Safe House is compromised, you can automatically gain a new one starting next session.\n\nNotorious\n\nAt level 20 you have become such an infamous figure of the underworld that even the thought of causing you harm makes people take pause. Any person wishing to attack you must make a successful Wisdom save against a DC = 8 + your proficiency bonus + your Charisma modifier. If they fail, they become frightened and must take some other action (but do not lose their action). If successful, they are immune to this effect for the remainder of the combat.\n\n### Crooked PathsCrooked Paths\n\nThere are many different types of criminals, and the path you choose reflects the types of crime you tend to be good at."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Shady Contact (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nStarting at 3rd level, you gain a contact with ties to the criminal underground. This could be a fence, corrupt cop, getaway driver, hitman, burglar, drug dealer, pimp, prostitute, arms dealer, hacker, or any other person operating on the wrong side of the law. You get an additional contact at levels 7, 11, 15, and 18."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sneak Attack (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nBeginning at 1st level, you know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to one person you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or ranged weapon. You don't need advantage on the attack roll if another enemy of the target is within 1.5 meters of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll. The amount of the extra damage increases as you gain levels in this class, as shown in the Sneak Attack column of the Crook table."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Uncanny Dodge (Crook)",
+      "description": "Class: Crook",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Crook",
+        "body_md": "**Class:** Crook\n\nStarting at 6th level, when an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Builder Contact",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nStarting at 5th level, you gain a contact who is somehow connected to mechanics, construction, or engineering. This could be a street racer, autobody mechanic, electrician, contractor, junkyard tinkerer, or anything else you can think of. You get an additional contact at level 13 and 18."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Construct Gear",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nYou can fabricate your own devices and gadgets, either repairing second-hand stuff that people have thrown away or making it from scratch in a DIY fashion. Instead of buying any item listed in the gear section of Chapter 4, you can make it yourself, paying only half of the money for it. Using this feature takes 1 hour for every シ1,000 in the listed price (minimum 1 hour). The listed price of the gear may not exceed シ5,000 x your engineer level. This feature can't be used to construct weapons or armor. In addition, you must have access to an appropriate area to work, and the proper tools (you couldn't use this feature while hiking in the mountains, unless the GM rules otherwise). A side effect of this DIY gear is that you must roll a 1d20 every time you use it; on a roll of a 1, it malfunctions and doesn't work for 1 minute. You may attempt another roll after this time has elapsed."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "echnical xpertise",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nYou gain expertise in Mechanics. Your proficiency bo-\n\nthis proficiency.\n\nStarting at 1st level you are able to use hacks to modify, create, and enhance technology. Intelligence is your hacking ability, and you use your Intelligence whenever a hack refers to your hacking ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a hack you run and when making an attack roll with one.\n\n**Hack save DC**\n\n- = 8 + your proficiency bonus + your Intelligence modifier **Hack Attack modifier**\n- = your proficiency bonus + your Intelligence modifier\n\nHack Slots\n\nThe Engineer table shows how many hack slots you have. To use one of these hacks, you must expend a slot of the hack's level or higher. You regain all expended hack slots when you finish a long rest. **Hack Slots Per Level** **Hacks** **Known****1st****2nd****3rd****4th****5th** 34———— 45———— 56———— 67———— 771——— 872——— 973——— 1074——— 11851—— 12852—— 13853—— 14854—— 149551— 159552— 169553— 179554—\n\nFor example, if you know the 1st-level hack *alert* and have a 1st-level and a 2nd-level hack slot available, you can run *alert* using either slot.\n\nHacks Known\n\nAt 1st level, you know three 1st-level hacks of your choice from the engineer hack list (Chapter 10: Hacking), as well as the *arc drone* and *tase* hacks. You learn additional hacks as shown on the Engineer table."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Engineer Archetype",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nThe engineer archetype you choose reflects your approach to engineering. Your engineer archetype choice grants you features at 3rd level and then again at 6th, 10th, 14th, and 17th level. The individual features of this feature are detailed at the end of this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Patented Hacks",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nAt 20th level, you have achieved such mastery over certain hacks that you can run them with ease. Choose\n\nYou can run those hacks at their lowest level without\n\n### Engineer ArchetypeEngineer Archetype\n\nfocus their hacking on."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Structural Exploit",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nAt 9th level, you can see design flaws in machines, and exploit them to your advantage. Any time you inflict\n\nmaximum damage instead of rolling dice for dam-"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Tech Upgrade",
+      "description": "Class: Engineer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Engineer",
+        "body_md": "**Class:** Engineer\n\nAt 7th level, you acquire an upgrade from chapter 5: Upgrades. You gain an additional upgrade at 11th, 14th, and 18th level. You gain these upgrades through your connection to potentially illicit channels, so you can get upgrades that are restricted or banned.\n\n**7th level:**\n\n- You may select an upgrade worth up to シ 50,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade\n\nAdditionally, at levels 11, 14, and 18, you can replace one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace upgrades you have acquired with this class feature, not those purchased with シ. ate facility, and it takes 24 hours to install a particular"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Action Surge",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\ncan take one additional action on top of your regular\n\nOnce you use this feature, you must finish a short or long rest before you can use it again. Starting at 13th level, you can use it twice before a rest, but only once on the same turn. At 20th level, you can use it three"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Evasion (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nBeginning at 9th level, you can nimbly dodge out of the way of certain area effects, such as a grenade blast or a falling object. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.\n\n### Way of the GunWay of the Gun\n\nYes, you're good with guns, but what types of guns, and in what ways? Are you a quick draw desperado type, or an army ranger? Gunslinger Quick Build\n\n**Genome:** Unmodified - Cyborg (+1 Dex, +1 Con, Gun Fu Guru feat, Stealth proficiency, medicomp – Nightingale, motor chip – Hexie, subdermal plates – Ronin, targeting computer – Ronin)\n\n**Class:** Level 1 Gunslinger\n\n**Background:** Military Veteran\n\n**Saving Throws:** Dex and Con **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 18 **Speed:** 9 **AC:** 19 **DR:** 0\n\n**Skill Proficiencies:** Athletics +4, Drive +6, Perception +3, Stealth +6, Streetwise +5\n\n**Attacks:* 12mm Handgun.* +8 to hit, 15/45 m., 3d6+6* P damage (close, reload 6) *10mm Handgun.* +8 to hit, 13/39 m., 3d4+6 P damage (close, light, reload 12)\n\n**Equipment:** 10 mm handgun, 12 mm handgun binoculars, breathing mask, caltrops, climbing gear, drugs (nanodoc x5), grappling hook, crowbar, flashlight, first aid kit, handcuffs, magazines (12mm armor-piercing x3), mini breather, spike strip, 10mm armor-piercing magazines **+2 damage from pistoleer*"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Extra Attack (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nBeginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fighting Style (Gunfighter)",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nYou adopt a particular style of fighting as your specialty. Choose a Fighting Style below. You can't take the same Fighting Style option more than once, even if you get to choose again.\n\n**Marksman**\n\n- : You gain a +2 bonus to attack rolls you make with ranged weapons.\n\n**Defense:**\n\n- While you are wearing armor, you gain a +1 bonus to AC.\n\n**Machine Gunner:**\n\n- You reduce recoil by 3 when you use the auto feature of a firearm.\n\n**Pistoleer:**\n\n- You gain a +2 bonus to damage rolls with firearms with the \"close\" property.\n\n**Shotgun Specialist:**\n\ndamage die for an attack you make with a shotgun,\n\n**Two-Weapon Fighting:**\n\n- When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.\n\nWhen the bullets start flying, you know how to avoid\n\nan amount equal to 1d10 + twice your gunfighter level.\n\nfore the damage is rolled. Once you use this feature, you must finish a short\n\nlevel, you can use it twice before a rest, and at 20th lev-"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Military Contact",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nStarting at 7th level, you gain a contact with ties to law enforcement, the military, or a mercenary company. This could be a cop, FBI agent, marine, merc, or any other gun-toting person. You get an additional contact at level 13."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Military Upgrade",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nAt 6th level, you acquire an upgrade from Chapter 5: Upgrades. You gain an additional upgrade at 9th, 11th, 14th, and 18th level. You gain these upgrades through your connection to either private, municipal or national military forces, so you can get upgrades that are re-stricted or banned.\n\n**6th level**\n\n- : You may select an upgrade worth up to シ 30,000\n\n**9th level:**\n\n- You may select an upgrade worth up to シ 75,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**17th level:**\n\n- You may select any upgrade\n\nAdditionally, at levels 6, 9, 11, 14, and 17, you can re-place one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular upgrade, which results in one level of exhaustion until you take a long rest."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Way of the Gun",
+      "description": "Class: Gunfighter",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Gunfighter",
+        "body_md": "**Class:** Gunfighter\n\nwant to be. Your Way of the Gun choice grants you features at 3rd level and then again at 7th, 10th, 15th, and 18th level. The individual features of this feature are detailed at the end of this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Brutal Focus",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at 1st level, as a bonus action you can choose a target you can see within 18 meters and single it out as the total focus of your violent tendencies. You deal an extra 1d4 damage to the target whenever you hit it with a weapon attack. This ability requires concentration. In combat, all of your attacks must be directed towards the target of your Brutal Focus. Area effect attacks can be performed, but only if the target of your Brutal Focus is affected. You can stop using Brutal Focus as a free action. The bonus damage granted by Brutal Focus increases to 1d6 at level 6, 1d8 at level 11, 1d10 at level 16, and 1d12 at level 20."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Extra Attack (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nBeginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fighting Style (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nAt 2nd level, you adopt a particular style of fighting as your specialty. Choose a Fighting Style below. You can't take the same Fighting Style option more than once, even if you get to choose again.\n\n**Marksman**\n\n- : You gain a +2 bonus to attack rolls you make with ranged weapons.\n\n**Defense:**\n\n- While you are wearing armor, you gain a +1 bonus to AC.\n\n**Pistoleer:**\n\n- you gain a +2 bonus to damage rolls with firearms with the \"close\" property.\n\n**Shotgun Specialist:**\n\n- When you roll a 1 or 2 on a damage die for an attack you make with a shotgun, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2.\n\n**Striker:**\n\n- Your unarmed strikes score a critical hit on a roll of 18, 19, or 20.\n\n**Dueling:**\n\n- When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.\n\n**Great Weapon Fighting:**\n\n- When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit. Your Brute Specialty choice grants you features at 3rd\n\nof this class description."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Heavy Hands",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at 6th level, whenever you score a critical hit against an opponent large sized or smaller with an unarmed strike, you knock them prone."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Indomitable",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nBeginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "llicit pgrade",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nAt 7th level, you acquire an upgrade from Chapter 5:\n\n15th, and 18th level. You gain these upgrades through your connection to the underground, so you can get upgrades that are restricted or banned.\n\n**7th level:**\n\n- You may select an upgrade worth up to シ 50,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**15th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade\n\nAdditionally, at levels 11, 15, and 18, you can replace one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular upgrade, which results in one level of exhaustion until you take a long rest."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Pugilist",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at level 1, you are trained in unarmed combat, and your unarmed strikes hit like clubs.\n\n- You can make one unarmed strike or initiate a grapple as a bonus action.\n- Your unarmed strikes do extra damage as shown on the Hardcase table.\n- You can use your action to try to pin a person grappled by you. To do so, make another grapple check. If you succeed, you and the person are both restrained until the grapple ends."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rampage",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at 20th level, you can enter a state of crazed but controlled fury, all directed towards the target of your Brutal Focus. All successful attacks made against the target of your Brutal Focus are considered critical hits, and as long as you have a target for your Brutal Focus, you gain a +5 bonus to your Relentless Stamina checks.\n\n### Brute SpecialtyBrute Specialty\n\nAre you better at beating people up, taking a punch, or instilling fear in your enemies with your criminal reputation? Your specialty embodies your particular type of badassery."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Relentless Stamina",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at 10th level, your grit can keep you fighting despite grievous wounds. If you drop to 0 hit points and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead. Each time you use this feature after the first, the DC increases by 5. When you finish a short or long rest, the DC resets to 10."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Scary",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nBeginning at 11th level, you can use your action to frighten someone with your menacing presence. When you do so, choose one person that you can see within 6 meters of you. If the person can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened person until the end of your next turn. This effect ends if the person ends their turn out of line of sight or more than 12 meters away from you. If the person succeeds on its saving throw, you can't use this feature on that person again for 24 hours."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Second Wind",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nYou have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your hardcase level. Once you use this feature, you must finish a short or long rest before you can use it again. You gain additional uses of this feature at levels 10 and 15."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Shady Contact (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nrupt cop, getaway driver, hitman, burglar, drug dealer,\n\nadditional contact at level 13 and 17."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Unarmored Defense (Hardcase)",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at level 1, while you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Unwavering Might",
+      "description": "Class: Hardcase",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hardcase",
+        "body_md": "**Class:** Hardcase\n\nStarting at 18th level, whenever you make a Strength check, if your result is less than your Strength score, you can use your Strength score in place of rolled result."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Evasion (Samurai)",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 9 You can nimbly dodge out of the way of certain area effects, such as a grenade blast or a falling object. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Execute",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 9 You are at your deadliest when you first draw your weapons. If you spend a ki point, any hit you score against a target that hasn't taken a turn in combat yet is a critical hit."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fighting Style (Samurai)",
+      "description": "Class: Samurai",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai\n\nyour specialty. Choose a Fighting Style below. You can't\n\n- : You gain a +2 bonus to attack rolls you make with ranged weapons.\n\n**Dodger:**\n\n- While you are not wearing armor, you gain a +1 bonus to AC.\n\n**Pistoleer:**\n\n- you gain a +2 bonus to damage rolls with\n- Your unarmed strikes score a critical hit on a roll of 18, 19, or 20.\n- When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.\n- **Dueling:** When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.\n\n**Great Weapon Fighting:**\n\n- When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit.\n\n### Bujutsu TrainingBujutsu Training\n\nBujutsu training teaches you to master techniques for war, violence, and self-defense. At 3rd level, you can choose one bujutsu training feature from the list below. You can choose an additional bujutsu training feature at level 6, 9, 13, 15, 17, and 20. If a bujutsu training feature has prerequisites, you must meet them to learn it. You can learn the bujutsu feature at the same time that you meet its prerequisites. The level prerequisite refers to your samurai class level. Each time you get new Bujutsu Training (at level 6, 9, 13, 15, 17, and 20), you may also replace one feature you know with a different one.\n\nEvasion\n\n**Prerequisite:** Level 9 You can nimbly dodge out of the way of certain area effects, such as a grenade blast or a falling object. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.\n\nExecute\n\n**Prerequisite:** Level 9 You are at your deadliest when you first draw your weapons. If you spend a ki point, any hit you score against a target that hasn't taken a turn in combat yet is a critical hit.\n\nHard Adept\n\n**Prerequisite:** Striker (Fighting Style) You can spend a ki point to perform any of the following unarmed melee attacks.\n\n**Leg Kick:**\n\n- In addition to the regular damage from the unarmed strike, your target takes a 3-meter penalty to their Speed for one minute.\n\n**Float like a Butterfly:**\n\n- You can spend your reaction to gain a + 5 bonus to your AC against melee attacks until the start of your next turn.\n\n**Sting like a Bee:**\n\n- This unarmed strike does an additional 1d8 damage.\n\n**Counterpunch:**\n\n- When someone misses you with a melee attack, you can use your reaction and make an unarmed strike against them.\n\nHard Master\n\n**Prerequisite:** Level 9, Hard Adept When you roll a natural 20 on an unarmed strike, you can spend a ki point to render the target unconscious until the end of your next turn.\n\nIaijutsu Adept\n\nThrough iaijutsu training, you have developed a canny ability to draw your weapon and attack before your opponent has even had a chance to react. You have advantage on attack rolls against any target that hasn't taken a turn in the combat yet. Additionally, you gain a +5 bonus to initiative\n\nIaijutsu Master\n\n**Prerequisite:** Iaijutsu Adept Your iajutsu training has developed to a point where you are constantly on guard against danger. You gain the following benefits:\n\n- You can't be surprised while you are conscious.\n- You gain a +5 bonus to initiative.\n- Enemies don't gain advantage on attack rolls against you as a result of being unseen by you.\n\nIttōjutsu Adept\n\n**Prerequisite:** Level 3, Great Weapon Fighting (Fighting Style) When making damage rolls with a melee weapon that you are wielding with two hands, you can spend a ki point to inflict an extra 2d8 damage. This ability can be used after you make your attack roll, but before you know it hits. At level 6 you can spend 2 ki points to in-flict an extra 3d8 damage, at level 11 you can spend 3 ki points to inflict an extra 4d8 damage, and at level 16 you can spend 4 ki to inflict an extra 5d8 damage.\n\nIttōjutsu Master\n\n**Prerequisite:** Level 9, Ittōjutsu Adept When wielding a melee weapon with two hands, you gain +2 AC. In addition, you may use your reaction and spend a ki point to make a weapon attack with a two-handed weapon against anyone within 1.5 meters who makes a weapon attack against you.\n\nJujutsu Adept\n\nYou can spend a ki point to perform any of the following unarmed melee attacks.\n\n**Trip:**\n\n- In addition to the regular damage from the unarmed strike, it also acts as a shove (using the shove rules).\n\n**Takedown:**\n\n- In addition to the regular damage from the unarmed strike, you and the target both become prone, and you may initiate a grapple as a free action.\n\n**Choke:**\n\n- You can only use this maneuver if you begin your turn having your target grappled. The target must succeed at a Constitution saving throw, or they become unconscious. They regain consciousness at the end of their turn after you release the choke.\n\n**Wrist Strike:**\n\n- When you make a successful unarmed strike, in addition to the regular damage, Iaijutsu Quick Build\n\n**Genome:** Optimized\n\n**Class:** Level 1 Samurai\n\n**Background:** Pro Fighter\n\n**Saving Throws:** Str and Dex **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 18 **Speed:** 9 **AC:** 18 **DR:** 0\n\n**Skill Proficiencies:** Acrobatics +5, Athletics +4, Insight +5, Life Science +2, Mechanics +2, Perception +5, Stealth +5\n\n**Attacks:* 12mm Handgun.* +5 to hit, 15/45 m., 3d6+3 P damage (close, reload 6) *Unarmed strike.* +5 to hit, melee, 1d4+2 B damage\n\n**Equipment:** 12mm handgun, binoculars, breathing mask, caltrops, climbing gear, crowbar, drugs (nanodoc x2), flashlight, first aid kit, grappling hook, handcuffs, magazines (12mm armor-piercing x2), mini breather, spike strip, nanoblade, plate vest\n\nthe target must make a Strength saving throw. On a failed save, it drops an object of your choice. The object lands at its feet.\n\nJujutsu Master\n\n**Prerequisite:** Jujutsu Adept You have advantage on attack rolls against the target you are grappling, and they have disadvantage on attack rolls made against you.\n\nNinjutsu Adept\n\n**Prerequisite:** Sneak Attack Your bujutsu training focuses on stealth and subtlety, and you gain the following benefits:\n\n- You gain proficiency in the Stealth skill. If you are already proficient in the skill, or later gain proficiency, you add double your proficiency bonus to checks you make with it.\n- If you are unseen, you can move up to 3 meters in the open without revealing yourself if you end the move in an area with cover of some type.\n\nNinjutsu Master\n\n**Prerequisite:** Level 17, Ninjutsu Adept You become a master of instant death. When you attack and hit a target that is surprised, if you spend a ki point, it must make a Constitution saving throw. On a failed save, double the damage of your attack against the target.\n\n**Genome:** Canary\n\n**Saving Throws:** Str and Dex\n\n**HP:** 22 **Speed:** 9 **AC:** 18 **DR:** 2\n\nception +3, Social Science +2, Streetwise +2\n\n*Nanoblade.* +6 to hit, melee, 1d6+4 P/S damage\n\n*Unarmed strike.* +6 to hit, melee, 1d4+4 B damage\n\n**Equipment:** binoculars, breathing mask, caltrops, climbing gear, crowbar, flashlight, first aid kit, grappling hook, greatsword, handcuffs, kevlar body\n\n(Fighting Style)\n\nlee weapon or firearm with the \"close\" property that you're holding in one hand, if you spend a ki point, you can use a bonus action to make *two* attacks with a different light melee weapon or firearm with the \"close\"\n\nNitōjutsu Master\n\nWhen you take the Attack action and attack with a melee weapon or firearm with the \"close\" property that you're holding in one hand, if you spend two ki points, you can use a bonus action to make *three* attacks with a different light melee weapon or firearm with the \"close\" property that you're holding in the other hand.\n\nSneak Attack\n\nYou know how to strike subtly and exploit a foe's distraction. Once per turn, if you spend a ki point you can deal an extra 1d6 damage to one person you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or ranged weapon. You don't need advantage on the attack roll if another enemy of the target is within 1.5 meters of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll. Ninjutsu Quick Build\n\n**Genome:** Coelhomortos\n\n**Class:** Level 1 Samurai\n\n**Background:** Slum Dog\n\n**Saving Throws:** Str and Dex **STR****DEX****CON****INT****WIS****CHA**\n\n**HP:** 18 **Speed:** 12 **AC:** 19 **DR:** 0\n\n**Skill Proficiencies:** Acrobatics +6, Athletics +4, Drive +6, Insight +2, Perception +2, Sleight of Hand +6, Stealth +6\n\n**Attacks:* 12mm Handgun.* +6 to hit, 15/45 m., 3d6+4 P damage (close, reload 6) *Nanoblade.* +6 to hit, melee, 1d6+4 P/S damage (armor-piercing, finesse, light, thrown 6/18, quick)\n\n**Equipment:** 12mm handgun, binoculars, breathing mask, caltrops, climbing gear, crowbar, drugs (nanodoc x2), flashlight, first aid kit, grappling hook, handcuffs, magazines (12mm armor-piercing x3), mini breather, spike strip, nanoblade, plate vest\n\nYour sneak attack damage increases to 2d6 at level 6, 3d6 at level 10, and 4d6 at level 13, 5d6 at level 17, and 6d6 at level 20.\n\nStunning Strike\n\n**Prerequisite:** Level 6 You know several nerve points and muscle attachments that you can exploit with your strikes. When you hit someone with a melee attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn.\n\nUncanny Dodge\n\n**Prerequisite:** Level 13 When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hard Adept",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Striker (Fighting Style) You can spend a ki point to perform any of the following unarmed melee attacks.\n\n**Leg Kick:**\n\n- In addition to the regular damage from the unarmed strike, your target takes a 3-meter penalty to their Speed for one minute.\n\n**Float like a Butterfly:**\n\n- You can spend your reaction to gain a + 5 bonus to your AC against melee attacks until the start of your next turn.\n\n**Sting like a Bee:**\n\n- This unarmed strike does an additional 1d8 damage.\n\n**Counterpunch:**\n\n- When someone misses you with a melee attack, you can use your reaction and make an unarmed strike against them."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hard Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 9, Hard Adept When you roll a natural 20 on an unarmed strike, you can spend a ki point to render the target unconscious until the end of your next turn."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Iaijutsu Adept",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\nThrough iaijutsu training, you have developed a canny ability to draw your weapon and attack before your opponent has even had a chance to react. You have advantage on attack rolls against any target that hasn't taken a turn in the combat yet. Additionally, you gain a +5 bonus to initiative"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Iaijutsu Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Iaijutsu Adept Your iajutsu training has developed to a point where you are constantly on guard against danger. You gain the following benefits:\n\n- You can't be surprised while you are conscious.\n- You gain a +5 bonus to initiative.\n- Enemies don't gain advantage on attack rolls against you as a result of being unseen by you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ittōjutsu Adept",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 3, Great Weapon Fighting (Fighting Style) When making damage rolls with a melee weapon that you are wielding with two hands, you can spend a ki point to inflict an extra 2d8 damage. This ability can be used after you make your attack roll, but before you know it hits. At level 6 you can spend 2 ki points to in-flict an extra 3d8 damage, at level 11 you can spend 3 ki points to inflict an extra 4d8 damage, and at level 16 you can spend 4 ki to inflict an extra 5d8 damage."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ittōjutsu Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 9, Ittōjutsu Adept When wielding a melee weapon with two hands, you gain +2 AC. In addition, you may use your reaction and spend a ki point to make a weapon attack with a two-handed weapon against anyone within 1.5 meters who makes a weapon attack against you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Jujutsu Adept",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\nYou can spend a ki point to perform any of the following unarmed melee attacks.\n\n**Trip:**\n\n- In addition to the regular damage from the unarmed strike, it also acts as a shove (using the shove rules).\n\n**Takedown:**\n\n- In addition to the regular damage from the unarmed strike, you and the target both become prone, and you may initiate a grapple as a free action.\n\n**Choke:**\n\n- You can only use this maneuver if you begin your turn having your target grappled. The target must succeed at a Constitution saving throw, or they become unconscious. They regain consciousness at the end of their turn after you release the choke.\n\n**Wrist Strike:**\n\n- When you make a successful unarmed strike, in addition to the regular damage,"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Jujutsu Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Jujutsu Adept You have advantage on attack rolls against the target you are grappling, and they have disadvantage on attack rolls made against you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ki",
+      "description": "Class: Samurai",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai\n\nStarting at 1st level, your training allows you to harness the ki energy, which you can view as mystical energy, or simply extra effort, depending on your worldview. Your access to this energy is represented by a number of ki points. Your samurai level determines the number of points you have, as shown in the Ki column of the Samurai table. You can spend these points to fuel various ki features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class. When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points. Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:\n\n**Ki save DC** = 8 + your proficiency bonus + your Wisdom modifier\n\n**Flurry of Blows:**\n\n- Immediately after you take the Attack action on your turn, you can spend 1 ki point to make two unarmed strikes as a bonus action.\n\n**Patient Defense:**\n\n- You can spend 1 ki point to take the Dodge action as a bonus action on your turn.\n\n**Step of the Wind:**\n\n- You can spend 1 ki point to take the Disengage or Dash action as a bonus action on your turn, and your jump distance is doubled for the turn. The extra jumping distance does not stack with upgrades or genetic enhancements."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ninjutsu Adept",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Sneak Attack Your bujutsu training focuses on stealth and subtlety, and you gain the following benefits:\n\n- You gain proficiency in the Stealth skill. If you are already proficient in the skill, or later gain proficiency, you add double your proficiency bonus to checks you make with it.\n- If you are unseen, you can move up to 3 meters in the open without revealing yourself if you end the move in an area with cover of some type."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ninjutsu Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 17, Ninjutsu Adept You become a master of instant death. When you attack and hit a target that is surprised, if you spend a ki point, it must make a Constitution saving throw. On a failed save, double the damage of your attack against the target."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Nitōjutsu Master",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\nWhen you take the Attack action and attack with a melee weapon or firearm with the \"close\" property that you're holding in one hand, if you spend two ki points, you can use a bonus action to make *three* attacks with a different light melee weapon or firearm with the \"close\" property that you're holding in the other hand."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Senshi Upgrade",
+      "description": "Class: Samurai",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai\n\nAt 5th level, you acquire an upgrade from Chapter 5: Upgrades. You gain an additional upgrade at 7th, 11th,"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sneak Attack (Samurai)",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\nYou know how to strike subtly and exploit a foe's distraction. Once per turn, if you spend a ki point you can deal an extra 1d6 damage to one person you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or ranged weapon. You don't need advantage on the attack roll if another enemy of the target is within 1.5 meters of it, that enemy isn't incapacitated, and you don't have disadvantage on the attack roll."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Stunning Strike",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 6 You know several nerve points and muscle attachments that you can exploit with your strikes. When you hit someone with a melee attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Unarmored Defense (Samurai)",
+      "description": "Class: Samurai",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai\n\nStarting at 1st level, while you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Wisdom modifier. Starting at level 1, your practice of martial arts gives\n\nYou gain the following benefits while you are unarmored or wearing light or medium armor.\n\n- You can use Dexterity instead of Strength for the\n- Your unarmed strikes inflict increased damage, as\n\nple as a bonus action.\n\npin a person grappled by you. To do so, make another grapple check. If you succeed, you and the person"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Uncanny Dodge (Samurai)",
+      "description": "Class: Samurai — Bujutsu Training",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Samurai",
+        "body_md": "**Class:** Samurai — Bujutsu Training\n\n**Prerequisite:** Level 13 When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Adaptive Learning",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAt 7th level, you've learned a thing or two from your experience, and you gain proficiency with one skill of your choice."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Call in a Favor",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAs an important asset, you can tap your relationship with your power network to pull strings to tilt things in your favor. It pays to have friends in high places. Some of these favors have a suit level prerequisite that must be met in order to use them. The number of favors you have is shown on the Suit table. At the start of each game session, you regain all of your favors.\n\nAegis Particle Beam\n\n**Prerequisite:** Level 17 As an action, you can use the orbital Aegis network to rain hot death upon your enemies. The particle beam does 20d6 + 70 heat damage on a failed Dexterity saving throw, or half as much damage on a successful one. The save DC = 8 + your proficiency bonus + your Charisma modifier. You choose the size of the beam, it can anywhere from a 1.5 to 12-meter radius cylinder centered on a point of your choosing. If the target area involves individuals that are in-doors, the GM determines how much of the damage is mitigated by the buildings' structure (often ½). Calling in a favor to use an AEGIS particle beam costs three favors instead of one.\n\nBackground Check\n\n**Prerequisite:** Level 5 You can contact your patron to ferret out any information that exists on a person you inquire about, either on pubpolice DNA databanks, etc. Your patron automatically\n\nget to provide the basis for the search, such as a photograph, fingerprint, DNA sample, name, address, etc. The GM determines exactly what information can be found out, but it can be quite extensive, including\n\nrecords, health records, employment past and present,\n\nhour to be retrieved at the GM's discretion.\n\nBodyguard\n\n**Prerequisite:** Level 3\n\nof their important assets. As an action, you can send a\n\nThe bodyguard can be an NPC of your choice with a\n\nown turns. They obey any verbal commands that you\n\nguard will stick around until the completion of your next encounter, or for 6 hours, whatever comes first. When the protection arrives is up to the Gamemaster.\n\nLevel 8 As an action, you order a drone to take a shot at a spec-\n\na bonus equal to your proficiency bonus + your Charisma modifier. If it hits, it does 1d10 piercing damage for every suit level, and it is armor-piercing. This ability can only be activated if you are out-doors, know where your target is, and your target is visible from a bird's eye view.\n\nDrone Strike\n\n**Prerequisite:** Level 8 As an action, you order a drone to strafe an area with a hail of gunfire. The drone strike does 1d10 piercing damage for every two suit levels, or half as much damage on a successful Dexterity saving throw. The save DC = 8 + your proficiency bonus + your Charisma modifier. It affects everything in a 6-meter-radius sphere centered on a point of your choosing. This ability can only be activated if your targets are outdoors and have line of sight on your target area. Clean Up Crew\n\n**Prerequisite:** Level 5 Sometimes, life is messy, especially if violence is in-volved. You can call in a favor to clean up a bloody scene, dispose of a body or vehicle, or any other cover up that needs doing. The time it takes for the clean up to take place is determined by the GM.\n\nDisable Vehicle\n\n**Prerequisite:** Level 9 As an action, you can get law enforcement agencies to remotely shut down a target's vehicle, making it pull over to the side of the road. The effect takes place at the start of the following round. You must have the vehicle's license plate or have it in line of sight to use this ability.\n\nExtraction Vehicle\n\nAs an action, you can contact your people to arrange a nearby autonomous car, boat, or airbus to pop by and pick you up in a jiffy. If you happen to be in an area where a vehicle can't reach you (like inside a building), it waits in the street (or water body), by the nearest exit. If you are in an area with a high frequency of the type of vehicle you are arranging for extraction, it arrives in 2d10 rounds. Otherwise, the GM determines when it arrives. The vehicle is a \"burner\", and after dropping you off at your desired destination, it can't easily be traced back to you, presumably being chopped up and reconstituted into other vehicles. Your suit level determines the types of extraction vehicle that you may select from.\n\n**Level****1-5**\n\n- : Basic sedan, motor boat\n\n**Level 6-13:**\n\n- Luxury sedan/truck, personal helicopter, sports boat\n\n**Level 14-20:**\n\n- Air-bus, mini-sub, sports car\n\nYou may make a successful Charisma ability check where applicable to use extraction vehicle as though you were 5 levels higher.\n\nGuest Pass\n\nYou can call in a favor to get into places that you wouldn't normally be allowed. After contacting your patron, they can arrange for the proper clearance re-quired within mere moments. Your suit level determines how secure a location you can get access to, and at the GM's discretion, the visit will be supervised. **Level****1-5**\n\n- : A business after-hours, concerts, onto a sold-out plane, or private clubs.\n\n**Level 6-13:**\n\n- Morgues, crime scenes, backstage at concerts, research facilities, restricted areas in prisons or hospitals, other people's budget hotel rooms or apartments when they are out.\n\n**Level 14-20:**\n\n- Pretty much anywhere, as long as it is a place where *someone* has clearance, and it's not a privately-owned place.\n\nYou may make a successful Charisma ability check where applicable to use guest pass as though you were 5 levels higher.\n\nHarassment\n\n**Prerequisite:** Level 5 You can arrange for a target to be inconveniently stopped by police, security, or some other enforcement body with institutional power. As an action, you can send a simple text to arrange this harassment, though the effect occurs 2d10 minutes after you arrange it. The target can be on foot, or in a vehicle when harassed. This essentially stops the target in their tracks and ties them up for 3d10 minutes. If the target happens to be involved in something illegal at the time (like carrying banned weapons, blood-stained clothing, or driving a stolen car), then the harassment is especially effective, possibly outright putting the target under arrest.\n\nLegal Aid\n\nThis favor allows you to get yourself out of a sticky situation with the law. The severity of the situation you can escape from depends on your suit level. The aid can occur at the level of an arresting officer who is told by your patron not to pursue it, or even in the courtroom.\n\n**Level 1-5:**\n\n- Misdemeanors like drugs, traffic tickets, simple assault, or minor theft.\n\n**Level 6-10:**\n\n- Felonies like possession of a banned firearm, theft, aggravated assault, manslaughter.\n\n**Level 11-15:**\n\n- Major felonies like stolen cars, major arson, bank robberies, murders.\n\n**Level 16-20:**\n\n- Mass murders, major thefts or incredible property damage.\n\nYou may make a successful Charisma ability check on the applicable law enforcement agent to use legal aid as though you were 5 levels higher. Resources\n\nYou can contact your power network for financial support. You put out the call, and the cash appears in your account, no questions asked. To use this ability, you must make a Charisma (Persuasion) ability check towards your patron, and the money obtained equals your suit level x the result of your ability check x 100. For example, a 5th level suit that scored a 24 on their Charisma (Persuasion) ability check would get シ12,000 (5 x 24 x 100).\n\nSafe House\n\nYour power network hooks you up with a safe house that is off the map and unknown to almost anyone. It could be an apartment, cabin, abandoned house, or some other accommodation; your GM decides the specifics as long as it only provides basic amenities. It isn't glitzy, but it enough to get a good night sleep. It is stocked with enough food and water for 5 people to live for 1 week. While hiding in this space, any attempts to track you or your allies there suffer are made at disadvantage.\n\nTail\n\n**Prerequisite:** Level 2 Your power network hooks you up with an investigator to follow a person you are interested in. As an action, you can send a simple text to recruit an investigator's help, who will follow your target of choice and report back with any information they find. The investigator is an NPC with a CR equal to one half of your suit level, and the GM has their statistics. They will follow the target for up to 24 hours, after which time you must use another favor to keep them tailing the target."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Career Path",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAt 3rd level, you choose a career that reflects the type of patron you have. Your Career Path choice grants you\n\nand 17th level. See the end of this class section for details on the individual paths."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Contact",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nStarting at 3rd level, you gain a contact of any type you can imagine, as suits make connections with all walks of life to further their goals. You get an additional contact at level 6, 9, 15, and 18."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Contagious Moxy",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nWhen you reach 7th level, your Moxy ability also applies to every ally within 3 meters of you. At 18th level, it applies to every ally within 6 meters."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Easy Inspiration",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAt 14th level, you may use your Inspiration ability as a free action."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Inspiration",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nYou can inspire others through stirring words or leadership. To do so, you use a bonus action on your turn to choose one person other than yourself within 12 meters of you who can hear you. That person gains one Inspiration die, a d6. Once within the next 10 minutes, the person can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The person can wait until after it rolls the d20 before deciding to use the Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Inspiration die is rolled, it is lost. A person can have only one Inspiration die at a time. You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest. tain levels in this class. The die becomes a d8 at 5th lev-"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Moxy",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nStarting at 2nd level, your confidence, competitive drive, ambition, and unwillingness to fail is apparent. Whenever you must make a saving throw, you gain\n\nmodifier (with a minimum bonus of +1). You must be"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Power Network",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nSuits are always backed by a powerful organization of some sort. It could be a government agency, a branch of the military, a powerful corporation, an ideological group, or a shadowy crime syndicate. At level 1, decide which power network you associate with and have power in. Listed below are some examples, but you can choose another powerful group if you like.\n\n***Government or Military Agency.*** The details are up to you, including imagining an agency with your GM that fits the world. Below are some examples: *FBI, CIA, NSA, MI5, INTERPOL, Ministry of Security,* *Mossad, Intelligence Bureau, Joint Cipher Bureau, Finan-* *cial Intelligence Unit, Cyber Security Bureau, Department* *of Defense, Alcohol Tobacco and Firearms* **Proficiency Sneak** **Level****Bonus****Favors****Attack****Features** 1st+22—Inspiration (d6), Power Network, Call in a Favor 2nd+221d6Moxy, Sneak Attack 3rd+231d6Career Path, Contact 4th+231d6Ability Score Improvement 5th+332d6Promotion, Inspiration (d8) 6th+342d6Career Path Feature, Contact (2nd) 7th+342d6Contagious Moxy, Adaptive Learning 8th+353d6Ability Score Improvement 9th+453d6Career Path Feature, Contact (3rd) 10th+453d6Ability Score Improvement 11th+464d6Promotion, Inspiration (d10) 12th+464d6Ability Score Improvement 13th+574d6Career Path Feature 14th+575d6Promotion, Easy Inspiration, 15th+575d6Inspiration (d12), Contact (4th) 16th+585d6Ability Score Improvement 17th+686d6Career Path Feature 18th+696d6Promotion, Contact (5th) 19th+696d6Ability Score Improvement 20th+6107d6Superior Inspiration\n\n***Corporations***. Each megacorporation has dozens of subsidiaries devoted entirely to intelligence, security, or financial espionage. You can imagine a mandate and name of one of these to fit your campaign with your GM. Below are the \"big nine\" syndicates that control over half of the world's business: *Apex International, Apollo Laboratories, Ronin, Cornu-* *copia, Worldgroup Holdings, Infinity Industries, Unicom,* *Omnitech, Hexie.*\n\n***Crime Syndicates.*** The world's larger organized crime syndicates have sophisticated intelligence and business wings, providing a good ecosystem for suits. Below are some examples: *Camorra (Italian mafia), North Jopok (North Korean* *mafia), Ndrangheta (Italian mafia), Sinaloa (Mexican* *cartel), Solntsevskaya Bratva (Russian mafia), Yamaguchi* *Gumi (Yakuza).* Alternatively, your patron could be an up-and-coming smaller, but hungry and capable, corporation or crime syndicate."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Promotion",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAchieving 5th level represents another step up in your hierarchy, and you acquire special training or cyber-netic upgrades to reflect this. Choose one of the promotion abilities from the following list. You gain an additional promotion at level 11, 14, and 18. Upgrade\n\nYou acquire an upgrade from chapter 5: Upgrades. You gain these upgrades through very powerful people, so you can get upgrades that are restricted or banned.\n\n**5th level**\n\n- : You may select an upgrade worth up to シ 25,000\n\n**11th level:**\n\n- You may select an upgrade worth up to シ 100,000\n\n**14th level:**\n\n- You may select an upgrade worth up to シ 200,000\n\n**18th level:**\n\n- You may select any upgrade\n\nAdditionally, at level 11, 14, and 18, you can replace one of the upgrades that you already have with another that you could acquire at that level (it doesn't cost an additional upgrade to do this). In other words, you can trade a cheaper upgrade for a more expensive one. This can only be used to replace cyberware upgrades you have acquired with this class feature, not those purchased with シ. As with any upgrade, you must be in an appropriate facility, and it takes 24 hours to install a particular upgrade, which results in one level of exhaustion until you take a long rest.\n\nExtra Attack\n\nYou can attack twice, instead of once, whenever you take the Attack action on your turn.\n\nExpertise\n\nChoose two of your proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies.\n\nWeapon Master\n\nYou adopt a particular style of fighting as your specialty. Choose a Fighting Style below. You can't take the same Fighting Style option more than once, even if you get to choose again.\n\n**Marksman**\n\n- : You gain a +2 bonus to attack rolls you make with ranged weapons.\n\n**Pistoleer:**\n\n- you gain a +2 bonus to damage rolls with firearms that have the \"close\" property."
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sneak Attack (Suit)",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nand exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to one person you hit with\n\nattack must use a finesse or ranged weapon.\n\nenemy isn't incapacitated, and you don't have disad-\n\ngain levels in this class, as shown in the Sneak Attack"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Superior Inspiration",
+      "description": "Class: Suit",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Suit",
+        "body_md": "**Class:** Suit\n\nAt 20th level, when you roll initiative and have no uses of Inspiration left, you regain one use.\n\n### Career PathCareer Path\n\nYour career path scaffolds what kind of professional environment you've trained for and thrive in best. Are you a military, corporate, or government suit?"
+      },
+      "reference": "GeneFunk 2090 CRB (OGL 1.0a)"
+    }
+  ]
+}

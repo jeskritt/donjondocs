@@ -158,6 +158,38 @@ def test_um5_magus_vigor_lock_and_dark_magic(
     # Magus has Mastery off by default -> no Masteries counter in Equipment.
     expect(eq_card.get_by_text(re.compile(r"^Masteries \d+ / \d+$"))).to_have_count(0)
 
+    # Abilities -> Add from Catalog (UM5 Martial Manual Ladders/Archetypes/Feats/Backgrounds)
+    feat_card.get_by_role("tab", name="Abilities", exact=True).click()
+    feat_card.get_by_role("button", name="Add from Catalog").click()
+    cat_dlg = active_dialog(authed_page)
+    expect(cat_dlg.get_by_text(re.compile(r"Showing \d+ of \d+ options"))).to_be_visible(timeout=10000)
+    cat_dlg.get_by_placeholder("Search feats, heritages, cultures, backgrounds, archetypes, ladders…").fill("Born Leader")
+    expect(cat_dlg.get_by_text("Born Leader").first).to_be_visible(timeout=10000)
+    cat_dlg.locator("div.row", has_text="Born Leader").first.get_by_role("button", name="Add").click()
+    expect(cat_dlg).to_be_hidden()
+    expect(feat_card.get_by_role("tab", name="Ladder", exact=True)).to_be_visible()
+    expect(feat_card.get_by_text("Born Leader").first).to_be_visible()
+
+    # Edit Character modal: pick Background and Archetype from the catalog dropdown pickers
+    top_bar = authed_page.locator("div.sticky").first
+    icon_button(top_bar, "edit").first.click()
+    ed_dlg = active_dialog(authed_page)
+    expect(ed_dlg.get_by_text("Edit Character")).to_be_visible()
+
+    # Pick "Affluent" Background from dropdown
+    bg_field = ed_dlg.locator(".q-field", has=authed_page.locator(".q-field__label", has_text=re.compile(r"^Background$"))).first
+    icon_button(bg_field, "arrow_drop_down").first.click()
+    authed_page.locator(".q-menu").last.get_by_text("Affluent", exact=True).click()
+
+    # Pick "Animal Handler" Archetype from dropdown
+    arch_field = ed_dlg.locator(".q-field", has=authed_page.locator(".q-field__label", has_text=re.compile(r"^Archetype$"))).first
+    icon_button(arch_field, "arrow_drop_down").first.click()
+    authed_page.locator(".q-menu").last.get_by_text("Animal Handler", exact=True).click()
+
+    click_and_wait_refresh(authed_page, ed_dlg.get_by_role("button", name="Save"))
+    expect(authed_page.get_by_text("Animal Handler").first).to_be_visible()
+    expect(authed_page.get_by_text("Affluent").first).to_be_visible()
+
 
 def test_um5_import_armoury_and_freediver_examples(
     authed_page: Page, e2e_server: dict[str, str]

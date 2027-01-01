@@ -95,7 +95,7 @@ async def dashboard_page():
                 ).props("unelevated no-caps").classes("rounded-lg px-4")
                 ui.button(
                     "Monster Forge",
-                    icon="auto_fix_high",
+                    icon="hardware",
                     on_click=lambda: ui.navigate.to("/creatures/forge"),
                     color=None,
                 ).props("outline no-caps").classes("text-amber-300 border-amber-500/50 hover:bg-amber-500/10 rounded-lg px-3.5")
@@ -195,7 +195,7 @@ async def dashboard_page():
                 (
                     "5e Monster Forge",
                     "Craft CR-balanced 5e monsters using Forge of Foes dials and bestiary powers.",
-                    "auto_fix_high",
+                    "hardware",
                     "/creatures/forge",
                     "text-orange-400",
                     "Open Forge",

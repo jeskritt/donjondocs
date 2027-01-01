@@ -1,0 +1,644 @@
+{
+  "style": "Ultramodern 5e",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Nugenic",
+      "description": "\"Breaking the ladder\" is a term referred to a new generation of genetically engineered people. Couples, hoping to offer their children the best chance in the world, spend exorbitant amounts of money to have their…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Birth",
+        "requirement": "",
+        "body_md": "\"Breaking the ladder\" is a term referred to a new generation of genetically engineered people. Couples, hoping to offer their children the best chance in the world, spend exorbitant amounts of money to have their offspring custom designed. Sperm and ova are extracted from the parents and technology removes inherited disease, unwanted mutations, propensity towards obesity and substance abuse. Their intellect can be increased but, despite numerous attempts, physical characteristics are unable to go beyond the limits of what can be produced naturally. This has created a new breed of intellectual elite, as the upper echelons of society are increasingly populated by this growing demographic.\n\nSince the process of producing genetic perfection is costly, only the wealthy could originally produce modified offspring, and while their children continue the trend in its original form, the modifications can be passed on the same as any other genetic trait. Despite this, nugenics are still not an overwhelming demographic even among the rich, nor are they to be found in every government. Naturals (or trueborn) are often skittish around those publicly admitting to be modified, and few have been elected to office, though certain exceptions do exist in Europe and in many seats of the UN. Some nugenics often display a certain level of arrogance toward what they consider \"inferior stock\".\n\n### Physical\n\n### Description\n\nNugenics do not possess most of the so-called imperfections that make it easier to describe \"normal\" people. Baldness, obesity, poor eyesight, crooked teeth—all of it can be fixed before birth. They are never short but are also rarely too tall. Though they do not universally excel in athletics, they are neither weak nor slow. Mentally, they exhibit superior recall and problem solving skills. They are known for their empathy, and many are natural leaders in whatever groups they are found. This is not to say all nugenics are born alike. There are an infinite number of factors which can be tweaked depending on the budget of the family investing as well as their personal interests. At base, the subject may only have been afforded a traditional \"gene-filtration\"— screening out mutations and genetic errors, giving the newborn the best state of health without the extreme of the full psycho-physical makeover.\n\nAdditionally, certain features have also been allowed to pass on like freckles and body hair. Although many nugenics become scientists and engineers, they are still bound by their parents' upbringing and their genetic predisposition to certain careers. Though this can also be altered, it is far less common. The richest families in the world have produced children that are so altered and custom-designed, there is little of the original genetic imprint left.\n\n### Playing a Nugenic\n\nNugenics have grown up to be psychologists, prime ministers, social workers, and police officers. Because of genetic tinkering, you usually exhibit one trait over others. It has been discovered that often enough, pushing one path on a child leaves others lacking: this is especially true when one's predisposition for that path is hard-coded into their genes. For example, if you were hard-wired to become a doctor more than anything else, than most everything else probably won't interest you. Unlike average, or true-born people, you never pursue multiple careers in life. What you wanted to do when you were a child is what you sought throughout your progression to adulthood. There was seldom a time where you deviated from that. Because of your physical and mental perfection, you stray away from cybernetic augmentation save for a SEED.\n\n### Nugenic Traits\n\nYour nugenic character has a variety of options depending on what your parents intended for you at birth.\n\nAbility Score Increase. Increase two of the following ability scores by two: Intelligence, Wisdom, or Charisma.\n\nAge. Nugenics enter puberty the same as normal humans (9-13 for girls, 11-15 for boys) but they don't exhibit any physical depreciation due to their age until their late 60s to even early 80s. Given the recent development of nugenic technology, no nugenic has died from an age-relate causes; as such, there is no clear indication of their maximum age, so some evidence indicates it can be in excess of 110 years.\n\nSize. Nugenics range between 5'8\" and 6'2\". They weigh between 135 and 170 pounds. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nSuperior Vision. Genetic tampering has improved your vision. You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light.\n\nLanguages. You begin play speaking English. You can chose two additional languages.\n\nControlled Psyche. You can resist mental effects. You have advantage with all Intelligence, Wisdom, and Charisma saving throws against any non-dive effects.\n\nPhenomenal Skills. You gain proficiency in two skills of your choice.\n\nProgressive Individual. You gain a \"FullPlay\" SEED as a free cybernetic.\n\nUnfaltering Resolve. Select either Charisma, Intelligence, or Wisdom. If you fail any ability check using your selected attribute by 4 or less, you may reroll. You must take the second result. You may only attempt this once per check."
+      }
+    },
+    {
+      "name": "Prosthetic",
+      "description": "You were born as an organic human. At some point during your life, you were forced or chose to swap out your body for an artificial one. This was not done lightly. You could have been a child when the incident…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Birth",
+        "requirement": "",
+        "body_md": "You were born as an organic human. At some point during your life, you were forced or chose to swap out your body for an artificial one. This was not done lightly. You could have been a child when the incident occurred, requiring multiple body swaps to match your age; or you may have swapped it out later as part of an accident or from entering a vocation that made such a choice advantageous. This could include the obvious military application but police, counterintelligence, security, and even construction can all benefit. You could have swapped out because of a desire to extend your own life or because the definition of being human is no longer characterized by the husk your soul chose to embody. You can look younger or older, change your gender, your race, anything. Beyond external applications, purely selfish reasons may very well be the deciding factor.\n\nRegardless of the reason, the organic part of you is no more than a heavily cyber-grafted brain in an entirely synthetic body forged from advanced ceramics, carbon composites, organic simulations, and billions of nanomachines. Since you are most likely not independently wealthy, you require significant income to maintain the various systems of your prosthetic body. Other than the prosthetic food you eat to resupply your brain with nutrients and your body with power, everything else must be supplied by outside maintenance. While the body's self\n\n- repair systems will cover minor injuries, the costs for major repairs are much higher than traditional medicine, and most countries don't cover full-body replacement or maintenance under Medicare (notable exceptions include Canada and Sweden). Therefore, you are naturally predisposed toward careers that pay enough to cover these costs or you're employed in a profession where being a prosthetic is beneficial enough for the company to cover the costs of maintenance. Nearly any career involving physical strain that can exceed a human's capacity will be happy to recruit you. Of these, military roles are the most popular, but the wage isn't high—it only offers the basic coverage, making it incredibly difficult to save for retirement. The challenges are severe but the end result may be worth it.\n\n### Physical Description\n\nThe advances of synthetic flesh have made artificial bodies indistinguishable from the real thing. The uncanny valley has been bridged. Prosthetics are easily distinguishable from androids thanks to legal restrictions that require purely artificial life to be clearly identifiable as such in ways that cannot be concealed, although such regulations are slowly being changed: additionally, prosthetics display the same unconscious physical tics as purely natural lifeforms, generally out of habit. At first glance, prosthetics are physically similar to a nugenic—ideal representations of a human body. The big deviation lies that prosthetics can push themselves beyond the limit of human biology.\n\nUnlike cyberpunk fiction of the 20th century, nearly all cybernetics are made to look human, but you can be made to be taller or thinner or fatter and not have that greatly affect your physical abilities. You are not bound by any gender or ethnicity. Whatever you were at birth can be adjusted. The only thing that can identify you definitively is your brain signature.\n\n### Playing a Prosthetic\n\nProsthetics have normal human brains with normal limitations. You can adjust nearly everything else. For some, this provokes a strong introspection on personal identity. What defines you as you? It's no longer your eyecolor, your hairline, or your voice. Anything you are can be modified except your soul. You may have cast away your heritage and ethnicity, changing for another or swapping it several times through your life. Perhaps your body looks different than your organic form would, or perhaps it is exactly the same, as you treat your new body just like any other prosthesis. Unlike organics, you have the capacity to improve upon your body in ways they could only dream, including adding concealed weapons, super speed, and great strength. More advanced models can jump across city blocks while the most expensive military models have been known to change their identity in an eyeblink, concealing themselves into their surroundings. Or perhaps you can fly. Anything is possible.\n\n### Prosthetic Traits\n\nYour prosthetic character has a variety of options depending on what your parents intended for you at birth.\n\nAbility Score Increase. Increase two of the following ability scores by two: Constitution, Dexterity, Strength.\n\nAge. Prosthetics can become so at technically any age, though younger ones are uncommon. However, as long as a prosthetic body has routine maintenance, it is effectively ageless. Thus, you can choose how old you actually look, and remain that \"age\" as long as you remain in the same body.\n\nLanguages. You begin play speaking English.\n\nSize. Prosthetic models cover a range from 5' to 6'2\". Prosthetics weigh more than traditional organics despite how large they actually look. Your actual weight is 25% more than how you're perceived. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nFully Body Prosthesis. As having a complete artificial body, you are able to purchase and upgrade FBP cyberware. You do not gain a cyberbody from the equipment section. Your attributes represent the model you have acquired at character creation.\n\nProgressive Individual. You gain a \"FullPlay\" SEED as a free cybernetic.\n\nEnhanced Model. You may choose ONE of the following upgrades to your prosthetic body:\n\nFedor Alpha One: You gain a +1 bonus to all melee damage rolls. At 11th level, this bonus increases to +2. You also gain proficiency with Strength (Athletics). Panther Mark II: If you roll a natural 1 with any Dexterity ability check or saving throw, you can reroll. You also gain proficiency with Dexterity (Acrobatics).\n\nTitan Ironshell: Your hit point maximum increases by 1 and it increases by 1 every time you gain a level. Also, your speed is not reduced while wearing heavy armor."
+      }
+    },
+    {
+      "name": "True-Born",
+      "description": "Despite claims by many, there are no radical differences between ethnicities and cultures to warrant any separation of any group from the rest of the human race. The only deviation occurs through the use of…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Birth",
+        "requirement": "",
+        "body_md": "Despite claims by many, there are no radical differences between ethnicities and cultures to warrant any separation of any group from the rest of the human race. The only deviation occurs through the use of technology. The vast majority, over 95%, of the remaining population of the planet is still born under traditional methods, growing up as flesh and blood, bound by their inherited genes as governed by biology from the beginning of time. This provokes distinctions in height, weight, skin color, fitness and intelligence between every single person on the planet.\n\nAs a true-born, you fall into the largest demographic— those still embracing the old ways of reproduction and child development. You may not necessarily have a revulsion for progressive ways—you can just blame your parents for that one. They were content just with you having ten fingers and ten toes. The opportunities available to you are not dictated by your genes but by your heritage—where you were born and how you were raised and by whom. A nugenic or prosthetic would necessarily have some loyalty to the new age but as a traditional individual, your personality can be as varied as every other soul on the planet. You can be born anywhere. You can be raised with all the advantages possible or you could have crawled from the bottom rung to earn everything you have gained in adulthood. This offers a distinction others envy, an adaptability in your life, where you have probably tried several different paths— different careers, different jobs—until finding the right one. The majority of the planet is still run by true-borns, and that may never change.\n\n### Playing a\n\n### True-Born\n\nUnlike other races, true-born can be and do anything. Prosthetics often are slaved into a profession because of the unique capacities of their body while nugenics are often in the same restraints because of the unique capabilities of their minds. Nugenics are often programmed with a career preference before bursting from the womb, while with you, everything was left up to chance. Genetically, the human body is a trustworthy machine, with the odds in your favor you will emerge a perfectly healthy member of society. Because true-born are in the majority, there is no geneism towards you, but your feelings towards the others depend, once again, on your upbringing.\n\n### Physical Description\n\nTrue-born have the greatest range of physical and mental characteristics. By leaving everything to chance, or more specifically, to your parents, there are billions of different combinations of features you can possess. Unlike the other three \"races\" presented, it is vitally important you specify where you were born and how you were raised. Those factors can alter your life in the present more than any genetic tinkering and prosthetic augmentation ever could. It is important to note that the majority of the members of other races are not necessarily stronger or smarter. They are only programmed by will or by genes to be more focused.\n\n### True-Born Traits\n\nTrue-born are identical to humans from Ultramodern5, with the notable addition below.\n\nProgressive Individual. You gain a \"FullPlay\" SEED as a free cybernetic."
+      }
+    },
+    {
+      "name": "Virtuant",
+      "description": "You never have been and never will be human. That being said, you take it as a personal insult to be labeled a \"robot\" or even an \"A.I.\". Artificial Intelligence implies simulating intelligence without actual…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Birth",
+        "requirement": "",
+        "body_md": "You never have been and never will be human. That being said, you take it as a personal insult to be labeled a \"robot\" or even an \"A.I.\". Artificial Intelligence implies simulating intelligence without actual sentience. Simulated personalities replicate responses without generating them on their own. It was only recently with the onset of nanonerve artificial brains that the concept of growing a genuine personality came to fruition. Such a controversial concept was met with severe opposition until the prototypes emerged from Japan.\n\nThe first Genuine Inorganic Personality (GIP) was conceived in a computer as a child-like persona and accelerated with simulated experiences, reaching the level of an adult in a few years. Because of the precise control of the simulated experiences and the ability to modify the persona's actual programming, what emerged could be completely controlled right down to the slightest personality quirk. The blossoming personality was fully aware of its purpose and programming, but possessed a knack for human-like responses that were dictated by the personality itself and not by an external programmer. The original intent was to create powerful sentient servers for company switchboards, but have since expanded into more major corporate systems and even private residences.\n\nNowadays, the formative process has been reduced to only a matter of months, though many of the limitations have remained. The emerging personalities are always loyal with a built-in drive to accomplish the tasks assigned by their programming. They possess a natural attachment to their creators and/or owners which are innately developed, although they still have failsafes programmed in to ensure that they do not go rogue. However, never once in the history of the GIP program has a failsafe been activated to override a virtuant's actions. Because even the most cutting-edge GIP core processor is twice the size of a human head, implanting them within an artificial body is still not possible. Thankfully, recent developments have permitted (with legal restrictions) the capacity for a virtuant to implant part of her programming and a remote access controller into a robot or slaved prosthetic body and control it remotely.\n\nFor all purposes, the virtuant is within that body, even though the majority of the system is still at home. Though a popular, albeit divisive, concept, it does have certain risks: because the uplink must be constantly active for best effect, both slave and core server are left vulnerable to digital attack, which has the potential for unimaginable damage to the personality. Security-conscious virtuants are thus very serious about their firewall and antivirus software.\n\n### Playing a Virtuant\n\nModern technology has been able to shorten the development of a virtuant like yourself and you were \"grown to order\" for a specific role. Many corporate headquarters have one often single-handedly running a switchboard or tech support. Several large police organizations possess one as well. They are popular for these purposes because of their ability to ape human behavior as well as their natural and legitimate problem solving skills.\n\nBecause their growth is simulated in a computer, you still lack many of the experiences others take for granted. You're aware of your simulated background but also consider it a blessing since it places you above the stature of archaic \"bot AI\". Even still, you were commissioned for a purpose and will be forever loyal to that end. Although taking joy in your sentience, it is sometimes depressing that the majority of the human race still considers you mindless—a drone programmed to think that it possesses more. To you, your development is no different than the organic nugenics that have their purpose written into their genetic code before they were born. You may walk around in a synthetic body but so do thousands of prosthetic humans. If you had even a handful of organic cells, there may be nothing to distinguish you from them.\n\nYour weakness is the lack of extreme emotions. You dislike derogatory labels categorizing you as an AI, robot, or droid. Even the term \"gip\" is used negatively in some circles, resulting in some virtuants preferring the clumsier term PARSYN (Pattern Recognition SYNthetic) though most still call themselves virtuants. Even still, you are property and understand that you would not exist if it wasn't for the company, organization, or individual that paid for you.\n\nOne of the biggest misconceptions of virtuants is that you are totally subservient. This is not the case. Because of your \"grown\" personality, you've developed traits that can be discerned as morals and desires. As these morals and interests are forged because of your simulated upbringing, the majority of your ethics are intentional and warranted. This does not prevent you from engaging in heated conversations or even arguments over a subject you're passionate about. Your loyalty is part of who you are but you don't like thinking of yourself as a slave, any more than a child is a slave to its parent. You would never quit what you are doing because you enjoy it...but you enjoy it because you were created to believe so.\n\n### Physical Description\n\nWith virtuants, your personality is what truly counts. While controlling a body, you possess a level of disconnection, aware that you exist in two places, though understanding that everyone believes the machine they are addressing is actually you.\n\nYour body is commonly a human-like prosthetic, with the differences being on the inside. You have neither an organic brain nor even a life support system for one. Yours is a totally inorganic body with a nano-nerve artificial brain tied into a powerful encrypted cellular/satellite link. A fragment of your personality is implanted in the slave with the remainder sitting in a home server. Because of laws in place to distinguish androids from full-body prosthetics, your body is required to have a non-concealable design, usually a facial tattoo (often the logo of the organization that commissioned you), that indicates your artificial status. This stigma often sours your relationships with others.\n\nAlternatively, you can choose to use a robot as your physical body. This is more common than many people would think, as not only are clearly non-human robots not subject to stigmata laws, but larger robots can contain the entire virtuant cyberbrain, negating the security disadvantages of operating the body remotely. Robotwearing virtuants are common in the military as well as in ERT and law enforcement. The downside is that people who don't know you (and some who do) will often treat you like any other robot.\n\n### Virtuant Traits\n\nYour virtuant character has a variety of options depending on how you were programmed.\n\nAge. Virtuants enter the real world as developed adults, and considering they assume prosthetic bodies, are virtually ageless.\n\nEncyclopedic Recall. You have proficiency in all Intelligence checks when recalling lore of any kind.\n\nLanguages. You begin play speaking English as well as four additional languages.\n\nProgressive Individual. You gain a \"FullPlay\" SEED as a free cybernetic.\n\nFixed Origin. You cannot select a background despite where you were built or conceived. You gain two skill proficiencies and two tools of your choice. Your lifepath can be a mix of fabricated and real events.\n\nMachine Origin. You might have a personality, but there still remains something inflexible in your mind. You have proficiency with all Wisdom saving throws.\n\nRemote. Your prosthetic body only contains a fragment of your personality and your short term memory. You cannot control more than one slave prosthetic at any one time. If a slave prosthetic you are connected to is destroyed, you must acquire a new one and have it synced with your home server. You cannot simply dive into a nearby machine. You must acquire a new body and have it fitted.\n\nSevered Link. Unlike other races, only part of your personality sits in your physical body. The majority exists in an external memory you constantly access. You are assumed always connected as only your short term memory sits in the slave. If your connection to your home system is severed (by either a dive attack, entering a jamming field, or going paranoid), you can still operate as the slave body but have disadvantage with all Intelligence, Wisdom, and Charisma ability checks, attacks, and saving throws. Your server can be physically destroyed. It is a 1 hit point minion. If destroyed, you are dead.\n\nSubrace. The two main kinds of virtuant is dependent on if they are implanted in a human-like prosthetic body or a less-attractive, inhuman-like robotic body.\n\nProsthetic\n\nAs a prosthetic, you closely resemble an organic human, with only stigma markings revealing your true origin. You often wonder what truly separates you from the humans that created you.\n\nAbility Score Increase. Increase two ability scores by two. Strength, Dexterity, and Constitution cannot be higher than 18 at 1st level.\n\nSize. As virtuants control prosthetic bodies, they cover a range from 5' to 6'2\". Prosthetics weigh more than traditional organics despite how large they actually look. Your actual weight is 25% more than how you are perceived. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nFully-Body Prosthesis. As a complete artificial body, you are able to purchase and upgrade FBP cyberware. You do not gain a cyberbody from the equipment section. Your attributes represent the model you have acquired at character creation. Robotic\n\nYou have never been mistaken for a human. Despite your social personality, you look like a machine—built for a purpose. You excel in the tasks assigned to you, which are often physical in nature.\n\nAbility Score Increase. Increase one ability score by two, and another by one. Charisma cannot be higher than 14 at 1st level.\n\nSize. Depending on the model of robot chosen, your size can be Small, Medium, or Large. While it is an uncommon choice for obvious reasons, a Large chassis can optionally house your entire cyberbrain, so you never lose connection with your body.\n\nSpeed. Your speed is determined by the robot body you occupy. Your initial body can have one of three movement modes: Walking speed of 30 feet. Walking speed of 20 feet, ignoring penalties for difficult terrain. Wheeled chassis with a drive speed of 40, but you have disadvantage on all movement-related rolls in difficult terrain.\n\nRobot Upgrades. You may use a robot body, but you are still a virtuant. You cannot install robot upgrades but can employ cybernetics as long as the upgrade makes physical sense. You can also swap out your body later for others listed in the Opponents chapter. If you do so, you replace your physical ability scores, size, movement speeds, and Armor Class with those of the new model. You do not gain any of that model's other traits. You are not limited to the appearance of the models described in the Opponents chapter—hundreds of robot designs exist, so your appearance is up to you."
+      }
+    },
+    {
+      "name": "African Oil Security",
+      "description": "Although the African oil explosion has been reduced to little more than a candle, several surviving warlords in the region still maintain an iron grip on the last few surrounding citystates. They often hire-out…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Although the African oil explosion has been reduced to little more than a candle, several surviving warlords in the region still maintain an iron grip on the last few surrounding citystates. They often hire-out security firms that either handle internal security or, more often, escort shipments from their city, through the no-man's land to the docks for export. These shipments are worth millions, treasures that every rival for a thousand miles would kill to get their hands on. Many of these states collapsed when unable to export outside of their city. You have seen more action than any other member of an armed service. Regardless of your origin, this is where your resume was written. You have more experience in desert and urban warfare than anyone else. You either came from the local militia or entered through an independent contractor. Your survival and intelligence in combat have earned a reputation as more than just a mindless mercenary.\n\nSkill Proficiencies: Perception, Survival, History (Africa) Languages: Arabic, French, or Swahili (choose one). Equipment: Common clothes, an archaic simple melee weapon of your choice, $25 in various currencies. Boosted Awareness: You gain a +1 bonus to Initiative."
+      }
+    },
+    {
+      "name": "Corporate Protection",
+      "description": "You have been under contract as a bodyguard for an established corporation. Even the most respected company has enemies, from corporate insurgents and competing firms to ordinary anarchists. It has been your duty to…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You have been under contract as a bodyguard for an established corporation. Even the most respected company has enemies, from corporate insurgents and competing firms to ordinary anarchists. It has been your duty to protect VIPs and division heads from those threats. Your past may include stints with the military, mercenary companies, and special forces. You may have also had time in the inner circle of several governments, running security for state officials. A background in law enforcement is also common. Your wards have praised your self-sacrifice and your cool demeanor under extreme duress.\n\nSkill Proficiencies: Insight, Perception Languages: One language of your choice. Equipment: A set of fine clothes, a security pass to a major corporation, $25 in various currencies. Trained Bodyguard: As a bonus action, you can designate one ally within 5 feet as your charge. As long as your charge does not make an attack, they use your AC and saving throw bonuses if less than yours. You can take any damage and additional effects dealt by successful attacks against your charge, unless the attack succeeded by 5 or more. This effect ends if your charge moves out of range."
+      }
+    },
+    {
+      "name": "Criminal Syndicate Expatriate",
+      "description": "You were once a high-level member of a prominent criminal organization or a peripheral member of a criminal family. You have either concealed your past or turned over evidence to incriminate your old comrades (or you…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You were once a high-level member of a prominent criminal organization or a peripheral member of a criminal family. You have either concealed your past or turned over evidence to incriminate your old comrades (or you might still be a member of this organization). Your talents are obvious, but they don't reveal themselves easily. You keep your history to yourself and expose details only if unavoidable. You might have changed your name or place of birth. The truth of your past may not only threaten you but all those you care about and work with.\n\nSkill Proficiencies: Insight, History (local) Languages: One language favored by your former organization. Equipment: Common clothes, $25 in various currencies. Contact: You receive one $500 contact."
+      }
+    },
+    {
+      "name": "Ex-Mercenary",
+      "description": "You claim the entire planet as your jurisdiction. You don't come from one hot-zone: chances are you have worked them all. From the IAZ to the African exclusion zones to the civil war in Iran, you have dipped your toe…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You claim the entire planet as your jurisdiction. You don't come from one hot-zone: chances are you have worked them all. From the IAZ to the African exclusion zones to the civil war in Iran, you have dipped your toe in several conflicts without particular loyalty to any side. You have been hired by corporations, governments, and even private citizens. Your company may have included a half-dozen trained personal or been a global organization of thousands. Beyond your desire for money, the reason to lease out your talents may come from a disenchantment with your home country's internal or foreign policy. Even now, as you have moved into a new role, your particular interests may be limited to the paycheck or just the opportunity to keep from having to return home.\n\nSkill Proficiencies: History (two countries of your choice), Survival Languages: Two languages of your choice. Equipment: Common clothes. One free small-arm under $300. Be specific on its model and specification. You are proficient with this weapon."
+      }
+    },
+    {
+      "name": "Government Intelligence",
+      "description": "Whether an analyst or a field operative, you have spent the majority of the past few years in the employment of government intelligence. This includes the acquisition of sensitive information, its dissemination and…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Whether an analyst or a field operative, you have spent the majority of the past few years in the employment of government intelligence. This includes the acquisition of sensitive information, its dissemination and interpretation, and its counteraction. You may not necessarily know how to kill a man with a newspaper, but you have training to understand why that person may need to be killed. You know how to blend into a crowd, fake dozens of accents, and even master difficult regional dialects. You can spot and avoid cameras, track patterns in security movements, and size up opponents before a possible fight. Even if you have a license to kill, your job is much more successful, not to mention elegant, if you can accomplish a mission without anyone ever knowing you were there.\n\nSkill Proficiencies: Deception and Performance Languages: Arabic, German, Mandarin, or Russian (choose one); three other languages of your choice. Equipment: Common clothes from three different countries, $25 in various currencies."
+      }
+    },
+    {
+      "name": "I/O Eden I/T Specialist",
+      "description": "You were hired for your computer expertise, regardless of any other talents you may possess. Your history with I/O Eden has given you certain opinions regarding governmental oversight. You have issues with the…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You were hired for your computer expertise, regardless of any other talents you may possess. Your history with I/O Eden has given you certain opinions regarding governmental oversight. You have issues with the control and regulation of information. You believe the internet should have no limits and that all information should be free for everyone. Even if you can understand the reason why a place like Archon would have a massive firewall, you still believe it may be overkill. Whether you work for or against the system, you still believe that everyone is a dry sponge, and information should flow like water throughout the world. You are by no means an anarchist, neither are you a criminal (I/O Eden performs extensive background checks on potential employees), but you also believe that a smaller government is a more efficient government, and you may have creative opinions regarding the interpretation of information security laws.\n\nSkill Proficiencies: Computer Use, Engineer, History (I/O Eden). You gain an additional +1 bonus to either Computer Use or Engineering (your choice). Languages: You can use programming languages to convey hidden messages. The recipient of your message must either also have this ability, be provided with a separate decrypt code, or have an equal or higher score in Intelligence (Computer Use). Equipment: Common clothes, $300 in your wallet— I/O Eden pays well."
+      }
+    },
+    {
+      "name": "IAZ CPF",
+      "description": "For the past while, your time has been spent in the IAZ— the International Autonomous Zone, consisting of Jerusalem and its outlining towns. As a member of the CPF, or Corpus Police Force, you have been tasked with…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "For the past while, your time has been spent in the IAZ— the International Autonomous Zone, consisting of Jerusalem and its outlining towns. As a member of the CPF, or Corpus Police Force, you have been tasked with maintaining the peace of the volatile region. You are also an and under their jurisdiction as mandated in the charter. The region has a special status given its history and those employed in the CPF are heavily scrutinized and vetted. There are five stages of interviews and background checks, and your religious affiliation is taken into account. The CPF has a very specific affirmative action policy requiring absolute parity at all levels between the three major Abrahamic religions. You need not be devout, but you do have some faith. Your talents were applied, not in the enforcement of petty crime, but in the awareness of possible threats. Millions of people come and go through the territory each week. Security and electronic gates can only do so much. You were that last line of defense against those that would threaten the peace.\n\nSkill Proficiencies: Perception, Religion Languages: Arabic and Hebrew. Equipment: Common clothes, $25 in various currencies."
+      }
+    },
+    {
+      "name": "Interpol Agent",
+      "description": "You came from either a regional police department or transferred from Europol. You don't deal with minor infractions. Your specialty is in the pursuit of major criminals across international borders, negotiating with…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You came from either a regional police department or transferred from Europol. You don't deal with minor infractions. Your specialty is in the pursuit of major criminals across international borders, negotiating with foreign police agencies, and cooperating with various countries in the apprehension of international fugitives. In many ways, you are less a law enforcement officer and more a diplomat. In spite of what films like to brag about, you are not some jet setting international super hero. Most of your work is over the phone or in the field along with local police groups. Your skill in navigating the political ocean to catch your prey is unequalled.\n\nSkill Proficiencies: Investigation, Insight Languages: Arabic, French, German, Mandarin, or Russian (choose one): one additional language of your choice. Equipment: $50 in various currencies. Contact: You receive one $500 contact."
+      }
+    },
+    {
+      "name": "Lunarian",
+      "description": "You were born or spent the majority of your life either in space or in a lunar colony. Frequent visits back to Earth have staved off any lasting effects associated with microgravity, unlike the true lunarians you…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You were born or spent the majority of your life either in space or in a lunar colony. Frequent visits back to Earth have staved off any lasting effects associated with microgravity, unlike the true lunarians you have read about. You have traveled between space stations and the lunar colonies, seen unbelievable sights, and lived with the possibility that at any second, for any number of reasons, you could die. It may be an air leak or a microwave surge. Your skin could freeze or broil. Radiation from a dozen different sources, not the least of which being the sun, could mutate your genes. Cancer, cataracts, and bone disorders are all possibilities. Your arrival on Earth may be due to health or personal reasons. Maybe it was necessary, you being the one of the rare expert out there willing to come back. With few exceptions, there are no murders or thefts in space. Your biggest threat is space garbage. Knowing that a grain of dust can, at any time, penetrate your skull, all other matters have their volume turned down a tad. With that in mind, very little bothers you.\n\nSkill Proficiencies: Acrobatics, History (lunar colonies and all orbiting stations) Languages: French, Hindi, Korean, Mandarin, or Russian (choose one). Equipment: $25 in various currencies. Zero Experience: You have advantage with Acrobatics checks when in microgravity or freefall. Cool and Controlled: You have advantage with saving throws against fear."
+      }
+    },
+    {
+      "name": "MZP Transfer",
+      "description": "You were a traditional police officer but was assigned a position of law enforcement in the highest profile city in the world. In your heart, you're a conventional cop, cutting your teeth on a beat, enforcing basic…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You were a traditional police officer but was assigned a position of law enforcement in the highest profile city in the world. In your heart, you're a conventional cop, cutting your teeth on a beat, enforcing basic laws, never involving in terrorism or political dissidents. MZP is not some grungy backwater precinct but one of the most disciplined and efficient law enforcement agencies in the world. Officers are filtered through strict employment standards and rarely has there been any accusation of corruption. Having lived in Archon, you know its corners and alleys better than most. You know where people hide and why they would hide there. The city may be considered a utopia to some, but it still has shadows, and you know where they lurk.\n\nSkill Proficiencies: History (Archon), Insight Languages: Arabic, Farsi, or French (choose one). Equipment: $25 in various currencies. Investigative Instinct: If you fail a Charisma (Insight) check by five or more, you may re-roll (pick one when you choose this trait). Once you use this ability, you cannot use it again until you finish a long rest."
+      }
+    },
+    {
+      "name": "Old Martial Discipline",
+      "description": "Since you were young, you've followed a strict physical discipline. Whether it was culturally significant where you were raised or not, you chose this path for its clarity of thought and its application to your state…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Since you were young, you've followed a strict physical discipline. Whether it was culturally significant where you were raised or not, you chose this path for its clarity of thought and its application to your state of physical and mental well-being. It is also useful when you have no other option and need to pummel an enemy into submission. Whether or not you truly respect the history of this path is up to you. It took years just to master the fundamentals and years more to earn the respect of your teacher. Despite whatever role you took in life after, the impact of your teacher's lessons (as well as his fists) have carried with you and have affected how you handle the affairs of the day. The advent of self control prevents you from losing your cool or your temper. Your hands are lethal weapons and you treat that power with respect.\n\nSkill Proficiencies: Acrobatics, Religion Weapon Proficiencies: All simple melee, simple ranged, and martial melee weapons. Languages: Cantonese, Japanese, Korean, or Hebrew (choose one). Equipment: $25 in various currencies."
+      }
+    },
+    {
+      "name": "PPA / UNPK Reassignment",
+      "description": "You were once a member of the UN's military force. You could have been either part of a national military on attachment to the United Nations or part of the new and growing group that directly enlisted. You took your…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You were once a member of the UN's military force. You could have been either part of a national military on attachment to the United Nations or part of the new and growing group that directly enlisted. You took your assignment as either part of Archon's Perimeter Patrol Authority or the traditional UN Peacekeepers. As a peacekeeper, most of your duties were in foreign countries, maintaining public safety, and ensuring the stability of regions, though not often getting involved in actual combat. If you were part of the PPA, you haven't seen any combat at all, as no organized force as ever attempted an assault on Archon. Regardless of your post, you have been trained to deal with combat situations, but unlike other armed forces, you are taught to not use your firearm as a reflex action. Safeties remain on, and your words often save the day. Discharging a weapon means an end to peace and a failure of your objective.\n\nSkill Proficiencies: Diplomacy, Survival Weapon Proficiencies: One handed and two-handed small arms. Languages: One language of your choice. Equipment: $25 in various currencies."
+      }
+    },
+    {
+      "name": "Rez Immigrant",
+      "description": "The overwhelming majority of REZ immigrants are extremely well educated, often employed by the UN or closely affiliated with them, which allowed their asylum in the first place. As a REZ immigrant, you find false…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "The overwhelming majority of REZ immigrants are extremely well educated, often employed by the UN or closely affiliated with them, which allowed their asylum in the first place. As a REZ immigrant, you find false stereotypes of being jobless—a worthless bum—repugnant. You have obtained the proper permits and visas and consider Archon your country, one of the first residents able to make that claim. Whether or not you make your home in the REZ is dependent on your upbringing. You take extra effort in everything you do, proving your usefulness in every situation. There is no threat of deportation or that your visa will be suspended, but you still apply yourself to your occupation as if it was still a threat. Archon was and is your haven. Where you came from may be no more, or it has become so hostile as to prevent your return. You are a part of a new order, a citizen of the new age.\n\nSkill Proficiencies: Deception, Sleight of Hand, Stealth (pick two). You also gain History (the REZ). Tool Proficiency: One tool of your choose Languages: One language of your choice. Equipment: $5 in your pocket."
+      }
+    },
+    {
+      "name": "Special Forces Officer",
+      "description": "Your history is classified even though your previous vocation probably isn't. It may be common knowledge to your comrades and employers what you did before, but the specifics are hard to come by. You seldom talk…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Your history is classified even though your previous vocation probably isn't. It may be common knowledge to your comrades and employers what you did before, but the specifics are hard to come by. You seldom talk about your past and your previous employer refuses to release any information. You were specialized in small-team, discreet engagements where stealth was key. You performed rescue, reconnaissance, and perhaps assassination. You have worked in a half dozen different countries but entered at night and left before the sunrise. Your successes were never acknowledged but your failures were never forgotten. Your reasons for leaving are important and should be understood. One does not enter special forces unless they are patriotic to their cause and country. Abandoning it or accepting a transfer elsewhere is a rarity, and everyone, especially you, knows that.\n\nSkill Proficiencies: Demolitions, Stealth Tool Proficiency: Thieves tools Weapon Proficiencies: One-handed small-arms and onehanded melee weapons. Languages: One language of your choice."
+      }
+    },
+    {
+      "name": "University Resident",
+      "description": "Whether at Archon's own UUA or any of the other hundreds of schools across the world, you have spent the whole of your adult life within the walls of higher education. You might have been a full-time student or a…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Whether at Archon's own UUA or any of the other hundreds of schools across the world, you have spent the whole of your adult life within the walls of higher education. You might have been a full-time student or a professor. Finally away from the school, you might reconsider the logic of your choice. You have no obvious talents beyond what you have picked up behind a desk or in a laboratory, but it seems somebody thinks those talents have application in a field which may put you in harm's way. Your expertise in a specific field is unrivaled.\n\nSkill Proficiencies: Any one Intelligence or Wisdom skill. You gain an additional +2 to this skill. Tool Proficiency: One tool of your choice. Languages: One language of your choice."
+      }
+    },
+    {
+      "name": "Occultist",
+      "description": "Regardless of state-run agencies and cults, the manners of magic are known to few. It is hidden, often in plain sight. It is knowledge of the immeasurable, alien wisdom bleeding into our reality from another world, a…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "ladder",
+        "option_category": "Supernatural Ladder",
+        "requirement": "",
+        "body_md": "Regardless of state-run agencies and cults, the manners of magic are known to few. It is hidden, often in plain sight. It is knowledge of the immeasurable, alien wisdom bleeding into our reality from another world, a dimension so foreign as to drive those who look too deep insane. So many people peered into that darkness with the smallest of candles. You were born with a flashlight.\n\nKey Abilities. Intelligence, Vigor\n\n### The Esoteric\n\nBeginning when you choose this ladder at 1st level, you can always choose to use Vigor instead of Wisdom for Perception checks. Additionally, you gain proficiency in one Vigor-based skill of your choice and gain a +1 bonus to asset.\n\n### A New Age\n\nAt 4th level, you can increase one ability score of your choice by 1. You can't increase an ability score above 20 using this feature except for Vigor, which has a maximum value of 22. Additionally, your vessel increases by 3.\n\n### Natural Magic\n\nAt 8th level, you can increase one ability score of your choice by 1. You can't increase an ability score above 20 using this feature except for Vigor, which has a maximum value of 22. Additionally, your Vessel Regeneration increases by 2.\n\n### Qualities of Aether\n\nAt 12th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. You can't increase an ability score above 20 using this feature except for Vigor, which has a maximum value of 22. Additionally, select two Vigor-based skills—you gain a +2 bonus with these skill checks.\n\n### Arcane Synthesis\n\nAt 16th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. You can't increase an ability score above 20 using this feature except for Vigor, which has a maximum value of 22. Additionally, select one Vigor based skill—you double your proficiency modifier with this skill.\n\n### Traditional Master\n\nAt 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. You can't increase an ability score above 20 using this feature except for Vigor, which has a maximum value of 22. Additionally, as an action, you completely refill your vessel. Once you use this ability, you cannot use it again until you finish a long rest.\n\n### Ladder Gains\n\nAt 5th, 11th, and 17th level, select one of the following abilities. Each ability can only be selected once, but there is no order they need to be acquired.  You gain a +1 bonus to AC  You gain a +1 bonus to attack and damage rolls.  Your vessel increases by 2."
+      }
+    },
+    {
+      "name": "Black Hat, White Hat, Gray Hat",
+      "description": "While others are fascinated with unlocking the human mind, tampering with memory, and playing with consciousness, you are a pure hacker, one of the best in the world. You spend your off hours creating programs and…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "While others are fascinated with unlocking the human mind, tampering with memory, and playing with consciousness, you are a pure hacker, one of the best in the world. You spend your off hours creating programs and finding vulnerabilities in computer systems. This can be a serious vocation where you test the susceptibilities in a system, or alternately, you could be an anarchist only in it for personal gain, leaving nothing out of your portfolio. Identity theft, service attacks, you've tried it all. There is also the middle ground, where you dabble in both fields. You have a code of ethics—whether you cross that line is up to you.\n\n### Synergy\n\nThis archetype works best with the face, marshal, techie, and freediver classes.\n\n### Proficiencies\n\nYou are proficient with Intelligence (Computer Use) and with firewall attacks.\n\n### Hacker Talents\n\nBeginning when you choose this archetype at 3rd level, you gain access to drive talents as if you were a 1st-level freediver. At 7th, 11th, 15th, and 18th levels, your virtual freediver level increases by 1. This does not stack with actual freediver class levels, and confers no other benefits from that class.\n\n### Adept Hacker\n\nBeginning when you choose this archetype at 3rd level, the DCs for all fabrication programs are reduced by 3. You also count as level +1 to acquire fabrication programs.\n\n### Firewall Exception\n\nStarting at 7th level, you can use a reaction re-break one firewall you have breached in the past 72 hours in a server or robot. Once you use this feature, you cannot use it again until you finish a short or long rest.\n\n### Server Experience\n\nStarting at 11th level, before making an Intelligence (Computer Use) check when accessing memories or systems, you set your d20 roll to 20. Once you use this feature, you cannot use it again until finish a long rest.\n\n### Shortcut on\n\n### The Superhighway\n\nStarting at 15th level, you gain a +2 bonus to attack rolls against firewalls of servers and robots.\n\n### Blurring the Line\n\nStarting at 18th level, your SEED's program capacity doubles."
+      }
+    },
+    {
+      "name": "Darkslinger",
+      "description": "To you, the dark is less a mystery and more just a means to an end. You employ it as you would any other tool. You may lack the discipline of others, and by consequence, the proficiency in the dark arts, but that…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "To you, the dark is less a mystery and more just a means to an end. You employ it as you would any other tool. You may lack the discipline of others, and by consequence, the proficiency in the dark arts, but that doesn't equate ignorance. It's less lack of interest and a desire to focus within a specific path—the integration of magic with everyday items, often weapons. In many circles, you are the one most feared, the one believed to have made a deal with supernatural forces to gain an edge in combat. You can be a member of a secret order or skilled vagabond wandering the land with the world often oblivious to what you can do.\n\n### Synergy\n\nThis archetype works best with the gunslinger, grounder, infiltrator, and magus classes.\n\n### Proficiencies\n\nYou have proficiency with one-handed and two-handed small arms. You also gain proficiency with Vigor (Induce).\n\n### Dark Precision\n\nBeginning when you choose this archetype at 3rd level, you can invest energy from your vessel into your ranged weapons. Once for free on your turn, before making a ranged non-auto attack, you can spend 2 points from your vessel to have advantage on your next attack roll. You can also spend up to 3 points before making an attack to add that much bonus damage. If you spend any quantity from your vessel on an attack, the attack is also counted as being magical. If you have not selected the magus class, you also gain a +2 bonus to your vessel.\n\n### Ways of the Shadow\n\nStarting at 7th level, if you spend any dark from your vessel on a ranged attack via your Dark Precision feature, that attack gains the AP property and is counted as silver and adamantine; you also no longer suffer disadvantage when firing beyond normal range. The amount of points you can spend to add damage with Dark Precision is increased to 5. If you have not selected the magus class, you also gain a +2 bonus to your vessel.\n\n### Mutualistic Spell\n\nStarting at 11th level, you can channel a spell employing a ranged spell attack through your traditional weapon-based ranged attack. The selected spell must come from your river and attaches to your weapon for free on your turn. You can then make a traditional non-auto ranged attack with a one- or two-handed firearm. If you hit with the weapon, you inflict the weapon's damage plus the effect of the spell. You can combine a mutualistic spell with your Dark Precision feature. Vocal and somatic spell components are ignored. If you have not selected the magus class, you also gain a +2 bonus to your vessel.\n\n### Weapon Hex\n\nStarting at 15th level, each point you spend to add damage with Dark Precision adds 2 damage instead of 1. You can also spend 4 points before making the attack to turn a hit into a critical hit. This critical hit only applies to the weapon's damage, not any damage as a result of Mutualistic Spell. If you have not selected the magus class, you also gain a +2 bonus to your vessel.\n\n### Grimshot\n\nStarting at 18th level, instead of spending 2 points from your vessel to gain advantage on your next attack, you can spend 3 points to make your next ranged non-auto weapon attack an automatic hit. You can ignore cover as well. You can still spend points to add damage and to turn the attack into a critical hit. If you have not selected the magus class, you also gain a +2 bonus to your vessel."
+      }
+    },
+    {
+      "name": "Dominator",
+      "description": "You find computer systems and robotics boring and have committed yourself to cracking through the walls of the human mind. Playing with memories and emotions is the realm of gods and you frolic through them…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "You find computer systems and robotics boring and have committed yourself to cracking through the walls of the human mind. Playing with memories and emotions is the realm of gods and you frolic through them willingly. Reality can be adjusted, and the world is run by those whom control that reality.\n\n### Synergy\n\nThis archetype works best with the face, marshal, techie, and freediver classes.\n\n### Proficiencies\n\nYou are proficient with Intelligence (Computer Use) and with firewall attacks.\n\n### Hacker Talents\n\nBeginning when you choose this archetype at 3rd level, you gain access to drive talents as if you were a 1st-level freediver. At 7th, 11th, 15th, and 18th levels, your virtual freediver level increases by 1. This does not stack with actual freediver class levels, and confers no other benefits from that class.\n\n### Workings of the Mind\n\nBeginning when you choose this archetype at 3rd level, all targets of dive talents requiring a Wisdom saving throw suffer a –1 penalty to those saving throws. This penalty is -1 at 3rd level, -2 at 7th level, -3 at 11th level, and –4 at 15th level. This ability does not affect other saving throws.\n\n### Hacker Specialization\n\nStarting at 7th level, you can select one dive talent of second level or lower that requires a Wisdom saving throw. You gain one free use of this talent per long rest that does not use up a dive talent slot. After finishing a long rest, you can select a new talent.\n\nAt 7th level, you can select two talents or select the same talent twice. At 9th level, you can select three talents or one talent three times (or two of one and one of another).\n\n### Bandwidth Overload\n\nStarting at 11th level, you can concentrate on two dive talents simultaneously. You can do this for a number of turns per long rest equal to your Intelligence modifier + your character level. You can break up how often you use this talent as, just as long as your have turns available. You cannot implant this feature in a program (you can only sustain a talent from your brain using bandwidth overload).\n\n### Good GIA Guesswork\n\nStarting at 15th level, if you gain a target's GIA through line of sight, you automatically know the GIAs of all other targets within 20 feet of the initial target, even if you don't have line of sight on them.\n\n### Lingering Refresh\n\nStarting at 18th level, you have developed a program that calculates a million possible combinations to guess a target's new location. Taking no action, you can regain the GIA of a target you just lost in the previous round. Once you use this talent, you cannot use it again until you finish a long rest."
+      }
+    },
+    {
+      "name": "Ghost",
+      "description": "\"[Man] is not designed to remain in his present biologic state any more than a tadpole is designed to remain a tadpole.\" —William S. Burroughs.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "\"[Man] is not designed to remain in his present biologic state any more than a tadpole is designed to remain a tadpole.\" —William S. Burroughs.\n\nIn the annals of transhumanism, the Holy Grail is one's capacity to exist beyond the confines of flesh. Despite having one's memories copied onto external and cybernetic devices, despite the amount of flesh swapped out for synthetic, despite the molecular machines buzzing around inside your veins, and despite the genetic tampering to ensure your resistance to dying, there still remains one inescapable impasse, the amorphous and undefined realm of human consciousness and its binding to an organic prison. Legally, functioning organic brain cells is what differentiates a human from a machine, regardless of how much of that brain had been enhanced or replaced. But you are still you, bound to you, and like everyone else, when you dive, you're simply shifting perception. You're still not going anywhere.\n\nThat final challenge, the ultimate prize, awaits those gifted to see the barriers of their own confinement, and be able to break them. If you don't possess organic components at all, then perhaps you've finally stumbled across the one intangible advantage of being human, that of possesses an immortal soul. You may still employ a body, but it's as archaic as a pencil is to a computer. One day, all that you may be is a stream of information traveling at will through the cosmos. Until then, the wireless global network of planet Earth will have to do.\n\n### Synergy\n\nThis archetype works best with the face, marshal, techie, and freediver class.\n\n### Proficiencies\n\nYou are proficient with Intelligence (Computer Use) and with firewall attacks.\n\n### Hacker Talents\n\nBeginning when you choose this archetype at 3rd level, you gain access to drive talents as if you were a 1st-level freediver. At 7th, 11th, 15th, and 18th levels, your virtual freediver level increases by 1. This does not stack with actual freediver class levels, and confers no other benefits from that class.\n\n### Machine Be\n\n### Our Children\n\nBeginning when you choose this archetype at 3rd level, you can spend three Hit Dice as a bonus action, recover no hit points, and gain a +20 bonus to your next Intelligence (Computer Use) check, which you must use within one minute of spending the Hit Dice. There is no limit on the uses of this ability and the bonus compounds with each use.\n\n### Approaching\n\n### Singularity\n\nStarting at 7th level, you gain resistance to psychic damage.\n\n### Split Second Opening\n\nStarting at 11th level, if you score a critical hit when attacking a firewall, you gain an additional bonus action that same turn you can use only on dive talents. You can only gain one additional bonus action per turn this way.\n\n### Iron Mind\n\nStarting at 15th level, you cannot be reduced to 0 hit points via psychic damage. Any damage stops at 1 hit point.\n\n### Transcendence\n\nStarting at 18th level, you are immortal. If you are killed, 2d4 hours later, your consciousness reappears online. You are insubstantial and immune to all damage. You cannot make any physical attacks while in this state and cannot communicate with anyone paranoid or without a GIA. You remain in this state until able to re-download into a new prosthetic body."
+      }
+    },
+    {
+      "name": "Magician",
+      "description": "You are a classic magic-user with this modern world but embracing archetypal ideals doesn't mean you walk around with a pointy hat in a long flowing robe—those guys are weirdos. It's best to remain inconspicuous; you…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "You are a classic magic-user with this modern world but embracing archetypal ideals doesn't mean you walk around with a pointy hat in a long flowing robe—those guys are weirdos. It's best to remain inconspicuous; you look like anyone else…until someone requires your services. Even then, a magician never reveals her tricks. A lot of people would freak out if they discovered there was real magic. Keep your powers silent, quick, and hidden; leave little evidence that it was you. You could make a career out of what you know. Let watchers think it was an illusion. You know the truth.\n\n### Synergy\n\nThis archetype works best with the face, infiltrator, and magus classes.\n\n### Proficiencies\n\nYou gain proficiency with Intelligence (Arcana) and Vigor (Induce).\n\n### Black Art\n\nBeginning when you choose this archetype at 3rd level, you no longer are required to vocalize spells requiring a vocal component. If a spell requires you to give commands, you must still do so. You gain a +1 bonus to your river. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Tenkai Palm\n\nStarting at 7th level, you no longer are required to employ somatic methods when casting spells requiring a somatic component. If a spell requires a specific hand movement (such as touching a target), you must still do so. You also gain a +1 bonus to your Vessel Regeneration. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Equivocation\n\nStarting at 11th level, you can cast spells onto simple, tiny, non-mechanical objects. These can be as large as a basketball or as small as a playing card. That spell remains hidden but attached to the object as long as the object remains within 500 feet of you. When you cast the spell, you can dictate how you want the spell to activate, either by giving it a trigger or by activating it with a bonus action. The spell can remain on the object for up to two days, and you can have as many concurrent spells on objects as your Vigor modifier. An object can only possess one spell each. This can be used to deliver a spell in a non-revealing way or as a way to bank certain spells when needed. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Fairy Dust\n\nStarting at 15th level, you are no longer required to use material components in your spells unless a component carries a monetary value. You can also concentrate on two spells at once and gain a +1 your asset. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset (+2 total).\n\n### Gaff\n\nStarting at 18th level, select an object, which can be anything that can be held in one hand. You can set aside one spell within it. That spell is counted as part of your river and costs 1 less dark from your vessel when casting it. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset."
+      }
+    },
+    {
+      "name": "Robotologist",
+      "description": "You have dedicated a portion or your education in the study of robotics. Not so much in the development of top-tier, high functioning artificial intelligence, but in the variations that make robots more unique than…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "You have dedicated a portion or your education in the study of robotics. Not so much in the development of top-tier, high functioning artificial intelligence, but in the variations that make robots more unique than just replications of people. This includes research into soft computing, machine learning, and evolutionary computing. As such, you find machines more interesting than humans or even machines trying to pose as humans.\n\n### Synergy\n\nThis archetype works best with the face, marshal, techie, and freediver classes.\n\n### Proficiencies\n\nYou are proficient with Intelligence (Computer Use) and with firewall attacks.\n\n### Robopathy\n\nBeginning when you choose this archetype at 3rd level, you can activate one robot in line of sight that you have control over as an action. The robot gains a full turn as usual but you increase your Control Bonus for this turn by half your Intelligence modifier. When you use this feature, you cannot use it again until you finish a long rest. You can also spend 2 Hit Dice to recover the use of this feature.\n\n### Machine Affinity\n\nStarting at 7th level, when controlling a robot remotely (physically or via a SEED), instead of using an action to control it, you can expend 30 feet of movement. In addition, when controlling a vehicle remotely (physically or via a SEED), you only require a bonus action to control the vehicle instead of using movement.\n\n### Unusual Response\n\nSometimes, your robot appears to act according to your wishes without your explicit commands. Starting at 11th level, you can activate one robot in line of sight you have control over taking no action at all. The robot gains a full turn. This does not count as the robot's activation that turn and can be activated again. When you use this feature, you cannot use it again until you finish a long rest. You can also spend 2 Hit Dice to recover the use of this feature.\n\n### RC Hobbyist\n\nYou've been doing this a while, starting with small RC cars. Robots are only slightly more complicated. Starting at 15th level, you gain +2 to your Control Bonus.\n\n### Temporary Emergence\n\nYour robot has a tendency to act on its own in response to your plight. Starting at 18th level, as a reaction, if you suffer physical damage from an attack, one robot you own (under its own control or yours) gains a full turn. If it can move, it must move closer to you or to your enemy. If it is armed, it must attempt to attack the target that hit you. When you use this feature, you cannot use it again until you finish a short rest."
+      }
+    },
+    {
+      "name": "Technomancer",
+      "description": "In this decidedly non-traditional fantasy, you have emerged as a decidedly non-traditional fantasy wizard. Your specialty falls with the blending of magic with technology. It's naïve to think that if magic were to…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "",
+        "body_md": "In this decidedly non-traditional fantasy, you have emerged as a decidedly non-traditional fantasy wizard. Your specialty falls with the blending of magic with technology. It's naïve to think that if magic were to exist in the real world that no one would attempt to mix the two in some way. As long you're not inhabiting that annoying setting where magic breaks down technology, there would be those wanting to combine them. Already, there are spells employing technology in some way, you focus on melding the two in personal ways. While everyone else tries to hide what they can do, you brandish it openly.\n\n### Synergy\n\nThis archetype works best with the medic, the techie, and magus.\n\n### Proficiencies\n\nYou gain proficiency with Vigor (Induce) and Vigor (Commune).\n\n### Mechanical Homunculus\n\nBeginning when you choose this archetype at 3rd level, you build yourself a semi-magical familiar; this is not an animal spirit but a mechanism you have instilled with life and a modicum of intelligence. This machine can take an animal octopus, owl, snake, fish, rat, raven, sea horse, spider, weasel, or any other Small or smaller animal you can think up (GM's allowance). The familiar has the statistics of the chosen form, though it is a construct instead of a beast. I n s t e a d of animal forms, the GM may allow you to select a robot from the Antagonists chapter instead. You can take a day of construction to disassemble your familiar and give it a new form. Your familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can't attack, but it can take other actions as usual. When the familiar drops to 0 Hit Points, it falls apart, requiring a day of engineering work to reassemble. While your familiar is within 100 feet of you, you can communicate with it telepathically. Additionally, as an action, you can see through your familiar's eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses that the familiar has. During this time, you are deaf and blind concerning your own senses. Finally, when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell. Your familiar must be within 100 feet of you, and it must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your attack modifier for the roll. At 3rd level, you can't have more than one familiar at a time. At 11th level, you can operate two familiars at once, or have one familiar replicating an animal form up to Medium size. At 18th level, you can operate three Small or smaller familiars or two Medium familiars at once, or have one familiar replicating an animal form up to Large size. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Raw Energy\n\nStarting at 7th level, you can use your vessel to recharge energy cells. Regardless of listed cell capacities, you can spend 3 dark to recharge a B cell, 6 for an M cell, and 12 for an H cell. To recharge a single cell costs an action. If you are proficient with the Engineering skill, you can also use Vigor for Engineering instead of Intelligence. Additionally, when repairing or crafting technological objects (at least TL1), you can use magic as if it was currency. Each day you can spend 20% more a day in currency in your build schedule; this extra 20% is in magic and does not cost currency. You must be able to provide the regular amount in currency to gain the magical bonus. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Mechanical Abominations\n\nStarting at 11th level, you increase the TL of any engineering kit you use by 1. This increases to +2 at 15th level and +3 at 18th level. This may raise your current engineering kit's TL over 5. You can also craft items +1 tech level over the established setting (GM discretion). If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Transcend Hijack\n\nStarting at 15th level, any enchantment spell you cast can now affect machines or robots; this includes machines with no Intelligence. Additionally, you can draw energy from a battery cell to recharge your vessel. Technically, the power systems are unrelated, but somehow, you make it work. A B-cell will regain you 2 to your vessel; an M-cell will regain you 5 to your vessel, and an H-cell will regain you 10 to your vessel. You can even draw power from present non-battery sources like power grids and reactors. Instead of gaining you a fixed amount, it doubles the value of your Vessel Regeneration. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset.\n\n### Master Technomage\n\nStarting at 18th level, you have advantage with all Vigor (Induce) check with technology path spells. If you have not selected the magus class, you also gain a +2 bonus to your vessel and a +1 bonus to your asset."
+      }
+    },
+    {
+      "name": "Biological Engine",
+      "description": "You gain a +3 bonus to your vessel. You also regain 1 to your vessel at the beginning of your turn for free even if you are concentrating.",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "You gain a +3 bonus to your vessel. You also regain 1 to your vessel at the beginning of your turn for free even if you are concentrating."
+      }
+    },
+    {
+      "name": "Comes Naturally",
+      "description": "Your Asset increases by 3 this Your Asset level and increases by 1 every level and in subsequent level you gain. subsequent le",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Your Asset increases by 3 this Your Asset level and increases by 1 every level and in subsequent level you gain. subsequent le"
+      }
+    },
+    {
+      "name": "Mild Headache",
+      "description": "You have advantage with Vigor (Induce) checks when boosting You have advantage with Vigor (Induce) c a spell. You also have resistance a spell. You al to the damage resulting from to the dam making a Vigor (Induce)…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "You have advantage with Vigor (Induce) checks when boosting You have advantage with Vigor (Induce) c a spell. You also have resistance a spell. You al to the damage resulting from to the dam making a Vigor (Induce) check. making a Vig"
+      }
+    },
+    {
+      "name": "Active Security (Diving Knack)",
+      "description": "Instead of using Passive Perception to detect enemy dives in your system or brain, you employ Passive Computer Use (Computer Use skill bonus + 10).",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Instead of using Passive Perception to detect enemy dives in your system or brain, you employ Passive Computer Use (Computer Use skill bonus + 10)."
+      }
+    },
+    {
+      "name": "Advanced Firewall Attack",
+      "description": "Starting at 1st level, you are able to dive into opponents using a variety of ciphers and shortcuts most others don't have. You are proficient with firewall attacks.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Starting at 1st level, you are able to dive into opponents using a variety of ciphers and shortcuts most others don't have. You are proficient with firewall attacks.\n\nYou can also spend 30 feet of movement to attempt a firewall attack. At 10th level, you can attempt a firewall attack as a bonus action."
+      }
+    },
+    {
+      "name": "Back-Hack (Diving Knack)",
+      "description": "You can attempt to back-hack an opponent attempting a dive on you. You must be aware an enemy is diving. If so, you can make a Computer Use skill check against your opponents ProgDC as a reaction. If you succeed, you…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "You can attempt to back-hack an opponent attempting a dive on you. You must be aware an enemy is diving. If so, you can make a Computer Use skill check against your opponents ProgDC as a reaction. If you succeed, you gain the target's GIA (not their physical location) until the end of your next turn. You are not in a dive unless you initiate a firewall attack and succeed. If the target does not move (or cannot), you maintain knowledge of the target's GIA until it does so or until it is able to scramble its GIA. If the target has a GIAS (GIA Scrambler) and you hit, you must make a Computer Use skill check against the GIAS's ProgDC before attempting to locate the attacker. This takes no additional action. You only gain one attempt against the GIAS per use of back-hack. After you employ a back-hack, you cannot attempt another until the beginning of your next turn."
+      }
+    },
+    {
+      "name": "Batch File (Diving Knack)",
+      "description": "Prerequisite: 6th level You can activate a program requiring an action as a bonus action.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 6th level You can activate a program requiring an action as a bonus action."
+      }
+    },
+    {
+      "name": "Competent Hacker (Diving Knack)",
+      "description": "Prerequisite: 2nd level You gain a +1 bonus to attack rolls when attempting a firewall attack.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 2nd level You gain a +1 bonus to attack rolls when attempting a firewall attack."
+      }
+    },
+    {
+      "name": "Compression (Diving Knack)",
+      "description": "For every four slots your SEED possesses, you gain one additional slot. Special. You can select this knack a second time—for every three slots your SEED possesses, you gain one additional slot.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "For every four slots your SEED possesses, you gain one additional slot. Special. You can select this knack a second time—for every three slots your SEED possesses, you gain one additional slot."
+      }
+    },
+    {
+      "name": "Custom Compression (Diving Knack)",
+      "description": "Prerequisite: 13th level You gain an additional slot in your SEED that can only be used for a second firewall. You must purchase the firewall separately (you cannot just copy your existing one).",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 13th level You gain an additional slot in your SEED that can only be used for a second firewall. You must purchase the firewall separately (you cannot just copy your existing one)."
+      }
+    },
+    {
+      "name": "Dive Talents",
+      "description": "Starting at 1st level, a freediver gains dive talents he can use each day. Dive talents do not need to be prepared ahead of time—you can use any talent on the list provided you are of sufficient level.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Starting at 1st level, a freediver gains dive talents he can use each day. Dive talents do not need to be prepared ahead of time—you can use any talent on the list provided you are of sufficient level.\n\nAt 1st level, you also know two hotkeys of your choice from the hotkey list. These are at-will abilities you can use any time. You learn additional hotkeys of your choice at higher levels, as shown in the hotkey column of the freediver table.\n\nThe freediver table shows how many slots you have to use your talents of 1st level and higher. To enact one of these talents, you must expend a slot of the talent's level or higher. You regain all expended talent slots when you finish a long rest.\n\nWhen you become a freediver, select either your Wisdom or Intelligence as your freediver ability. The chosen ability is used to determine the saving throw DC of your dive talents, the ProgDC of programs you create, your firewall attack rolls, and your key ability for the Computer Use skill."
+      }
+    },
+    {
+      "name": "Diving Knack",
+      "description": "Starting at 1st level, you can select a diving knack. This is an additional ability relating to hacking ability. You can select one additional diving knack at 2nd, 5th, 6th, 9th, 13th, 14th, 17th, and 20th level.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Starting at 1st level, you can select a diving knack. This is an additional ability relating to hacking ability. You can select one additional diving knack at 2nd, 5th, 6th, 9th, 13th, 14th, 17th, and 20th level."
+      }
+    },
+    {
+      "name": "Electron and the Switch (Diving Knack)",
+      "description": "You gain one additional hotkey. Special. At 5th level, you can select this knack a second time. At 11th level, you can select this knack a third time.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "You gain one additional hotkey. Special. At 5th level, you can select this knack a second time. At 11th level, you can select this knack a third time."
+      }
+    },
+    {
+      "name": "Embedded Command (Diving Knack)",
+      "description": "Any dive talent that does no damage can have its effects delayed until you give an activation word as a reaction to any trigger. Because the command has already been implanted, you don't need to be in a dive to…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Any dive talent that does no damage can have its effects delayed until you give an activation word as a reaction to any trigger. Because the command has already been implanted, you don't need to be in a dive to activate, and no reset firewalls will prevent it. The command remains in the brain/network for up to five minutes. This is a basic virus and not a full program. It takes up no space in your memory."
+      }
+    },
+    {
+      "name": "Expanded Talent (Diving Knack)",
+      "description": "Prerequisite: 5th level The number of 1st level dive talents you can use increase by",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 5th level The number of 1st level dive talents you can use increase by\n\nSpecial. At 13th level, you can select this knack a second time, gaining 1 additional 1st level dive talent."
+      }
+    },
+    {
+      "name": "Exposed but Not Defenseless",
+      "description": "Starting at 1st level, if you wear light armor or no armor at all, you gain a +2 bonus to AC.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Starting at 1st level, if you wear light armor or no armor at all, you gain a +2 bonus to AC."
+      }
+    },
+    {
+      "name": "Improved Firewall Defense (Diving Knack)",
+      "description": "You can spend an action and increase your Firewall defense by +3 until the end of your next turn.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "You can spend an action and increase your Firewall defense by +3 until the end of your next turn."
+      }
+    },
+    {
+      "name": "Lingering Malware (Diving Knack)",
+      "description": "Prerequisite: 9th level Any dive talents you activate that require saving throws gain a +1 to their DCs.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 9th level Any dive talents you activate that require saving throws gain a +1 to their DCs."
+      }
+    },
+    {
+      "name": "Neural Shock (Diving Knack)",
+      "description": "Prerequisite: 13th level You score a critical hit with all firewall attacks on a natural roll of 19 or 20.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 13th level You score a critical hit with all firewall attacks on a natural roll of 19 or 20."
+      }
+    },
+    {
+      "name": "Pain Threshold (Diving Knack)",
+      "description": "Any dive talents or abilities that inflict damage increase their damage dice by one step (1d4 > 1d6 > 1d8 > 1d10 > 1d12 > 2d6 > 2d10). You can select this knack twice.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Any dive talents or abilities that inflict damage increase their damage dice by one step (1d4 > 1d6 > 1d8 > 1d10 > 1d12 > 2d6 > 2d10). You can select this knack twice."
+      }
+    },
+    {
+      "name": "Phishing Macro (Diving Knack)",
+      "description": "Prerequisite: 5th level You have advantage on your first firewall attack on your turn.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 5th level You have advantage on your first firewall attack on your turn."
+      }
+    },
+    {
+      "name": "Risk an Aneurysm (Diving Knack)",
+      "description": "As a bonus action, spend your largest Hit Die, but recover no hit points: instead, you take damage equal to the die's maximum result and gain an additional action this turn. Special. You can select this knack a…",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "As a bonus action, spend your largest Hit Die, but recover no hit points: instead, you take damage equal to the die's maximum result and gain an additional action this turn. Special. You can select this knack a second time—you no longer suffer damage, but you still spend a Hit Die."
+      }
+    },
+    {
+      "name": "Virulent Programmer (Diving Knack)",
+      "description": "Prerequisite: 6th level Benefit: All programs you create gain a +2 bonus to their ProgDC. Special. You can select this knack a second time—the bonus increases to +4.",
+      "reference": "UM5 NeuroSpasta",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Freediver",
+        "body_md": "Prerequisite: 6th level Benefit: All programs you create gain a +2 bonus to their ProgDC. Special. You can select this knack a second time—the bonus increases to +4."
+      }
+    },
+    {
+      "name": "Asset / Vessel Bonus",
+      "description": "At 1st level, and every subsequent level, you receive a bonus to your vessel and asset scores. At 1st level, this bonus is +2 for vessel and +4 for asset. At 2nd level, this bonus is +2 and +1 respectfully,…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Magus",
+        "body_md": "At 1st level, and every subsequent level, you receive a bonus to your vessel and asset scores. At 1st level, this bonus is +2 for vessel and +4 for asset. At 2nd level, this bonus is +2 and +1 respectfully, increasing to +3 and +2 at 10th level."
+      }
+    },
+    {
+      "name": "Endowment",
+      "description": "At 1st level, and at levels 2, 6, 10, 14, and 20, you gain a +1 bonus to your Vessel Regeneration (VR). You can also elect to reduce the hit points gained this level (reducing your hit point maximum) by 2 to gain a…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Magus",
+        "body_md": "At 1st level, and at levels 2, 6, 10, 14, and 20, you gain a +1 bonus to your Vessel Regeneration (VR). You can also elect to reduce the hit points gained this level (reducing your hit point maximum) by 2 to gain a +2 increase to your vessel or a +4 increase to your asset. You can reduce your hit points gained this level by 3 to gain both rewards."
+      }
+    },
+    {
+      "name": "Mystic Arts",
+      "description": "At 1st level, you begin your training of knowledge seemingly prohibited in today's modern world. Some take it as a hobby; for you, it's a life. Select one of the Mystic Paths and unlock the lowest spell in that…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Magus",
+        "body_md": "At 1st level, you begin your training of knowledge seemingly prohibited in today's modern world. Some take it as a hobby; for you, it's a life. Select one of the Mystic Paths and unlock the lowest spell in that sequence you have not already selected (you must have purchased that path already). At 5th, 9th, 13th, and 17th level, you may select another path and unlock the lowest spell in that sequence you have not already selected. You may pick a path chosen already, and if given two equal options, you may select whichever you like."
+      }
+    },
+    {
+      "name": "McGuy Something",
+      "description": "Starting at 10th level, you can construct useful items or tools to accomplish something generally not allowed given the available resources available. Either the GM can supply a random assortment of items you can use…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Techie",
+        "body_md": "Starting at 10th level, you can construct useful items or tools to accomplish something generally not allowed given the available resources available. Either the GM can supply a random assortment of items you can use to create a tool, or you can make a case for everyday items one is likely to find to solve an immediate crisis. This may involve searching an area or assuming certain items are available; if your widget bag currently contains at least $20 worth of parts, you can always be assumed to have a variety of small useful items such as screws, nails, paper clips, duct tape, and chewing gum. If the GM is convinced by your argument, make an Intelligence (Engineering) check to see if the improvised gadget or solution works (Set the GM). When you use this trait, you cannot use it again until you finish a long rest."
+      }
+    },
+    {
+      "name": "Pioneer",
+      "description": "Starting at 6th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. This increases to three attacks at 14th level in this class.",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Techie",
+        "body_md": "Starting at 6th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. This increases to three attacks at 14th level in this class."
+      }
+    },
+    {
+      "name": "Shiny Red Button",
+      "description": "At 1st level, you can put a ou can put a button on your firearm. You r firearm. You only need eight hours of work to hours of work to put the button on a new firearm on a new firearm but only you can press it without…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Techie",
+        "body_md": "At 1st level, you can put a ou can put a button on your firearm. You r firearm. You only need eight hours of work to hours of work to put the button on a new firearm on a new firearm but only you can press it without n press it without breaking the weapon. pon.\n\nThe button itself doesn't do anything self doesn't do anything on its own: it is only the activator for a only the activator for a programmed \"configuration\" that you nfiguration \" that you implant into the weapon. weapon. tion functions\n\nA configuration is a set of functions. is a set of . When you press the shiny red button s the shiny red button (which takes no action), you activate ALL action), you activate ALL the functions tied to that configuration. Each to that configuration. Each button can possess up one configuration and ss up one configuration and each weapon can only possess one button. only possess one button.\n\nWhen you press the button, you spend ress the button, you spend the tech points corresponding with each of corresponding with each of the functions added. If you don't have enough ded. If you don't have enough tech points when you press the button, the n you press the button, the entire configuration does not function (points ion does not function (points are only spent when functions go into effect). when functions go into effect). Once pressed, its effects last five minutes. effects last five minutes.\n\nYou can own multiple weapons with different wn multiple weapons with different configurations, as the points are not spent unless the button the points are not spent unless the button is pushed. You can reprogram a configuration, taking five minutes to do so. If you don't alter a configuration outside of a battle, the previous one is used. You can attempt to change a configuration as an action with a DC 15 Intelligence (Engineering) check (you cannot change a configuration while one is in effect without voiding the invested tech points of the previous configuration).\n\nUnless otherwise stated, each function can only be inplanted once in a configuration. Additionally, you can attempt to regain a lost tech point with a DC5 Intelligence (Engineering) check. Each check takes 1 minute, and successive checks increase the DC by 5 (DC 10, DC 15, etc.). The DC increases regardless if you succeed in recovering the point or not, and the check reverts back to DC5 when you finish a long rest.\n\n### Charge Shot\n\nCost. 1 or 2 points\n\nEach time you hit a target your size or smaller, you shove it 5 feet. If the target cannot be shoved, it takes 1d6 additional damage. You can add this modification twice to push the target 10 feet and increase the damage to 2d6. Larger creatures are unaffected.\n\n### Explosive Round\n\nCost. 1 point\n\nWhen you score a critical hit, you roll all damage dice thrice instead of twice.\n\n### Floating Reticle\n\nCost. 2 points\n\nYou gain a +1 bonus to attack rolls.\n\n### Hydroshock\n\nCost. 2 or 4 points\n\nYou deal additional damage with a hit equal to the difference between your attack roll and the target's AC to a maximum of 4. Add this modification a second time to increase the maximum to 8.\n\n### Increased Caliber\n\nCost. 2, 4, or 6 points\n\nYour weapon's damage gains a +2 bonus. This stacks with any other effects that increases damage. You can add this modification up to three times.\n\n### Increased Rate of Fire\n\nCost. 2 points\n\nYou double the rate of fire of your weapon (10 for auto, 20 for auto-heavy). When using burst fire, you add double your proficiency bonus to the save DC, and you always use the upscaled damage dice. If targeting single creatures, your weapon's damage bonus increases by +2. This stacks with any other effect that increases this damage bonus.\n\n### Increased Round Velocity\n\nCost. 1 point\n\nWhen you roll a 1 or 2 on a damage die, you can reroll. You must accept the new roll, even if it is a 1 or a 2.\n\n### Muzzle Flash / Bang\n\nCost. 2 points\n\nAny creature you hit within 20 feet of you has disadvantage on attack rolls against you until the beginning of your next turn.\n\n### Pop-Up Eyepiece\n\nCost. 1 point\n\nIf you roll a 2 or 3 on your attack roll, you can re-roll. You must accept the second result.\n\n### Rapid Loader\n\nCost. 4 or 8 points\n\nYou gain one additional attack whenever you take the Attack action on your turn. You can add this modification up to two times. This stacks with Pioneer.\n\n### Smart Tracking\n\nCost. 6 points\n\nYou have advantage on attack rolls.\n\n### Target Scanning\n\nCost. 3 points\n\nYour weapon scores a critical hit on a natural roll of 19 or 20."
+      }
+    },
+    {
+      "name": "Tech Savant Exploits",
+      "description": "Starting at 1st level, you gain one of the following exploits that reflect the uniqueness of your talents. Some require the spending of tech points.",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Techie",
+        "body_md": "Starting at 1st level, you gain one of the following exploits that reflect the uniqueness of your talents. Some require the spending of tech points.\n\nYou gain additional tech savant traits at 2nd level, 5th level, 9th level, 13th level, 17th level, and 20th level.\n\nCandy-Like Button. Each button you implant on a weapon can hold up to three different configurations. Deciding which configuration to use takes no action.\n\nEconomical Plating. You gain a +1 bonus to AC. Additionally, you can temporarily increase your armor's potential, spending one tech point as an action to increase your AC an additional +1 for five minutes.\n\nFailsafe. If someone other than you attempts to use your weapon with a shiny red button on it (regardless if they press it), the weapon explodes, inflicting a critical hit of weapon damage on the unlucky handler and (if they are Medium-sized or smaller) stunning them until the beginning of your next turn. The weapon is now broken (it can be fixed normally).\n\nFriggin' Love Science. Spend a tech point, and you have advantage on Intelligence (Science) or Intelligence (Engineer) checks until the end of your next turn. If you point to set your next d20 roll Intelligence (Science) or Intelligence (Engineer) check to a natural 20.\n\nImmediacy. Spend one tech point as a bonus action to gain an additional action on this turn. This action can be used to take any action except an Attack action.\n\nLike Machines. Your maximum tech points increase by 2. You can select this trait up to four times.\n\nMidas Touch. While you are wielding a firearm, your damage bonus increases by +2. You can select this trait twice, and its effects stack with others that increase this damage bonus.\n\nPriorities. Instead of using your Hit Dice to recover hit points during a short rest, you can spend them to regain tech points. For each Hit Die spent, you recover 2 tech points rather than recover hit points. You cannot have more tech points than your maximum.\n\nScientist, Not A Soldier. When you use the Disengage action, you can also make a single ranged attack as part of the same action. You inflict half damage on a hit.\n\nShrapnel Modification. You can now spend tech points in combat for an immediate boost to the weapon with your shiny red button while it is active. Spend 1 tech point after you hit, and the target is vulnerable to ally attacks until the beginning of your next turn."
+      }
+    },
+    {
+      "name": "Widget Bag",
+      "description": "Starting at 1st level, you gain a widget bag. It contains random spare parts, useful materials, and salvage worth $200. During a short or long rest, you can scavenge for components. In most areas, you will be able to…",
+      "reference": "UM5 REDUX 1.2",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Techie",
+        "body_md": "Starting at 1st level, you gain a widget bag. It contains random spare parts, useful materials, and salvage worth $200. During a short or long rest, you can scavenge for components. In most areas, you will be able to recover $10 worth during a short rest and $20 worth during a long rest, but the GM may award more or less (or none at all) at their discretion."
+      }
+    }
+  ]
+}

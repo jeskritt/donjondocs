@@ -195,6 +195,23 @@ async def ingest_json_file(session, filepath: str) -> dict[str, int]:
             parsed_row["dex_cap"] = dex_cap
             parsed_row["is_shield"] = is_shield
 
+        # Handle optional `supersedes_reference` (string or list of strings) so updated
+        # rulebook editions cleanly replace superseded seeded rows in-place on re-ingest
+        # without leaving duplicate entries behind in existing databases.
+        raw_sup = raw.get("supersedes_reference")
+        if raw_sup and ModelCls is not GlobalCard:
+            sup_refs = [raw_sup] if isinstance(raw_sup, str) else list(raw_sup)
+            new_key = _cache_key_for(ModelCls, parsed_row)
+            for old_ref in sup_refs:
+                old_key = f"{parsed_row['name']}||{str(old_ref or '').strip()}"
+                if old_key != new_key and old_key in existing_by_name:
+                    old_obj = existing_by_name.pop(old_key)
+                    if new_key not in existing_by_name:
+                        # Repoint in place so UUIDs stay stable across re-ingests
+                        existing_by_name[new_key] = old_obj
+                    else:
+                        await session.delete(old_obj)
+
         status = _upsert_cached_row(session, ModelCls, style, parsed_row, existing_by_name)
         counts[status] += 1
 

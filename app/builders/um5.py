@@ -17,6 +17,7 @@ from app.schemas.char_sheet_global import MagicType
 
 
 _UM5_MASTERY_TIERS: dict[str, tuple[tuple[int, int], ...]] = {
+    "equestrian": ((1, 3),),
     "grounder": ((16, 6), (10, 5), (4, 4), (1, 3)),
     "gunslinger": ((1, 3),),
     "heavy": ((1, 3),),
@@ -24,7 +25,9 @@ _UM5_MASTERY_TIERS: dict[str, tuple[tuple[int, int], ...]] = {
     "marshal": ((1, 3),),
     "marshall": ((1, 3),),
     "martial artist": ((1, 3),),
+    "maverick": ((1, 3),),
     "sniper": ((1, 3),),
+    "striker": ((1, 3),),
 }
 
 
@@ -55,11 +58,17 @@ class Um5Builder(DnD2014Builder):
             (ce.name or "").strip().lower() == "freediver"
             for ce in (c.classes or [])
         )
+        has_chrysalis = any(
+            (ce.name or "").strip().lower() == "chrysalis"
+            for ce in (c.classes or [])
+        )
         has_dark_or_vigor = bool(c.vigor_enabled) or any(
             r.magic_type == MagicType.DARK for r in (c.magic_resources or [])
         )
         if has_freediver and not has_dark_or_vigor:
             flags["spell_noun"] = "Talent / Program"
+        elif has_chrysalis and not has_dark_or_vigor:
+            flags["spell_noun"] = "Apex Talent"
 
         # Include UM5-native sources (Ladder, Archetype, Cybernetic) so players
         # can add active cybernetic abilities/trackers right from the Abilities tab.

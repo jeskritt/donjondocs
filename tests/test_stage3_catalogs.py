@@ -34,8 +34,8 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert list(REPO_DATA_DIR.glob("*.csv")) == []
 
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
-    assert report1["files"] == 139
-    assert report1["inserted"] > 13500
+    assert report1["files"] == 159
+    assert report1["inserted"] > 16500
 
     # Re-running ingestion updates every seeded row in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR))
@@ -93,7 +93,7 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert any(p.name == "Mastiff" for p in dnd_presets)
     assert any(p.name == "Owl" for p in dnd_presets)
 
-    # --- Ultramodern5 (REDUX 1.2 + Armoury + Desert Power + NeuroSpasta) ---
+    # --- Ultramodern5 (REDUX 1.2 + Martial Manual + Armoury + Desert Power + NeuroSpasta) ---
     um5_attrs = await list_attributes(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_classes = await list_classes(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_weapons = await list_weapons(db_session, SheetStyle.UM5, owner_id=test_user.id)
@@ -102,8 +102,10 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     um5_items = await list_items(db_session, SheetStyle.UM5, owner_id=test_user.id)
     um5_presets = await list_ally_presets(db_session, SheetStyle.UM5, owner)
     assert len(um5_attrs) == 7  # Includes Vigor
-    assert len(um5_classes) == 13
+    assert len(um5_classes) == 20
     assert any(c.name == "Freediver" for c in um5_classes)
+    assert any(c.name == "Chrysalis" and c.reference == "UM5 Martial Manual" for c in um5_classes)
+    assert any(c.name == "Striker" and c.reference == "UM5 Martial Manual" for c in um5_classes)
     assert len(um5_weapons) >= 700
     assert any(w.name == "Heckler & Koch HK433" and "Mastery: Vex" in (w.notes or "") for w in um5_weapons)
     mod_w = next(w for w in um5_weapons if w.name == "Modular Weapon (Custom Build)")
@@ -113,11 +115,12 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert any(a.name == "KDH Magnum TAC-1" and a.base_ac == 16 and a.dex_cap == 2 for a in um5_armor)
     assert any(a.name == "Desert Suit" and a.base_ac == 12 for a in um5_armor)
     assert any(a.name == "Kinetic Shield" and a.is_shield is True for a in um5_armor)
-    assert len(um5_spells) >= 280
+    assert len(um5_spells) >= 470
     # Confirm legacy garbled spell rows and school typo are gone
     assert not any(s.name in {"V,S,M", "V, S", "V,S", "S, M"} for s in um5_spells)
     assert not any((s.school or "") == "Path of Knowlegdge" for s in um5_spells)
     assert any(s.name == "Attack Blocker" and s.school == "Dive Talent" for s in um5_spells)
+    assert any(s.name == "Bullet-Time" and s.school == "Apex: Flux" for s in um5_spells)
     assert any(s.name == "Worm (Program)" and "Program" in (s.school or "") for s in um5_spells)
     biofort = next(i for i in um5_items if i.name == "Biofort")
     assert "+2 bonus to Constitution" in (biofort.description or "")
@@ -275,6 +278,18 @@ async def test_full_data_dir_json_only_ingestion_all_six_systems_and_idempotency
     assert ds_row["classes"] == 11
     assert ds_row["cards"] >= 1800
     assert ds_row["abilities"] >= 570
+
+    # Verify Admin stats split `options` (Feats/Heritages/Cultures/Backgrounds/Archetypes)
+    # cleanly from `abilities` (Bestiary/Allies/Templates/Shadow Amps) across all 7 5e systems
+    by_src = {r["source"]: r for r in stats}
+    assert by_src[SheetStyle.DND5E.value]["options"] >= 200
+    assert by_src[SheetStyle.DND5E_2024.value]["options"] >= 200
+    assert by_src[SheetStyle.A5E.value]["options"] >= 1750
+    assert by_src[SheetStyle.UM5.value]["options"] >= 380
+    assert by_src[SheetStyle.VOIDRUNNER.value]["options"] >= 300
+    assert by_src[SheetStyle.GENEFUNK.value]["options"] >= 220
+    assert by_src[SheetStyle.CARBON.value]["options"] >= 80
+    assert by_src[SheetStyle.DAGGERHEART.value]["options"] == 0
 
     ds_presets = await list_ally_presets(db_session, SheetStyle.DRAW_STEEL, owner)
     assert len(ds_presets) >= 500

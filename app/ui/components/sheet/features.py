@@ -45,7 +45,7 @@ def _render_features(state, char_id, user, _save):
             with ui.tab_panels(outer_tabs, value=state["features_tab"]).classes('w-full bg-transparent').bind_value(state, "features_tab").style('max-height: 440px; overflow-y: auto;'):
 
                 with ui.tab_panel(tab_abilities):
-                    _render_abilities_tab(state, cs, features, _save)
+                    _render_abilities_tab(state, cs, features, _save, user=user)
 
                 with ui.tab_panel(tab_magic):
                     _render_magic_tab(state, cs, magic, _save, user=user)

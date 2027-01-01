@@ -1,0 +1,369 @@
+{
+  "style": "Carbon 2185",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Badlander",
+      "description": "An orange dust storm obscures the view over the dunes of a Californian desert. High on a ridge a group of figures battle near what appears to be a downed vehicle. A badlander hails from the outskir…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "An orange dust storm obscures the view over the dunes of a Californian desert. High on a ridge a group of figures battle near what appears to be a downed vehicle. A badlander hails from the outskirts of civilization, in the mostly uninhabited, heavily polluted areas outside of the megacities. They grow up in the dusty, dirty, violent wilds, where death and desolation are just parts of everyday life.\n\n### Badlander Traits\n\n**ABILITY SCORE INCREASE.** It is important to have quick reactions, and steady feet in the badlands. Your Dexterity score increases by 1.\n\n**AGE.** Badlanders are born and raised in radiation. Their typical lifespan is between 70 and 80 years. With advanced and expensive medical treatment, the effects of this radiation can be reversed, and those lucky enough can expect to live to 100. Badlanders are typically born to parents who once lived in the cities, but due to financial problems, were forced to move away from the safety of the city streets and try their luck in the radiated wilderness. Badlander clothing and housing is made from garbage dumped in the wilds by the megacity trash collectors. The ability to reuse and recycle waste into some thing of use is very common among badlanders.\n\n### Radioactive Economy\n\nThe whole economy of the badlands runs not on wonlongs but on power cells, which are bartered for food and clothing. Due to the effects of the radiation leakage from scavenged powercells, badlanders typically stand slightly taller, and have larger eyes than those born in cities.\n\n**SPEED.** Neither particularly fast, nor slow, your standard movement speed is 30ft.\n\n**ALWAYS READY.** Badlanders spend their lives under the constant threat of attack. From a young age you were forced to wear armor at all times. You are proficient in Light and Medium Armor.\n\n**HOLLOW SIGHT.** The radiation poisoning that has doomed you to a short lifespan has also gifted you with the ability to see in the dark unaided. You can see in complete darkness as if it were dim light up to a distance of 60ft. You cannot discern color in darkness, seeing only in shades of grey.\n\n### Suborigin\n\nThere are two very different types of Badlander. Badlanders are either **Bruisers**, who use their strength, intimidation, and violence to survive, or they are **Scavengers** who tear apart broken and discarded tech for the radiation leaking powercells within. Your suborigin grants you additional traits along with the base traits for your origin. You may only select one suborigin.\n\n**Choose your suborigin.**\n\n### Bruiser\n\n**ABILITY SCORE INCREASE.** Your Strength Score increases by 2.\n\n**ONE SCARY DUDE.** You've grown accustomed to violence and threats and have proficiency in the Intimidation skill. You know how to use your hands when intimidation fails. Your unarmed strikes deal 1d6+Str modifier points of bludgeoning damage.\n\n**LANGUAGES.** You can speak, read, and write English, and one other language of your choice.\n\n### Scavenger\n\n**ABILITY SCORE INCREASE.** Your Technology score increases by 2.\n\n**SCAVENGER.** You have proficiency in the Mechanics skill.\n\n**IRRADIATED.** Due to constant exposure, your body has built up a tolerance to radiation. You have resistance to radiation damage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Gutter Punk",
+      "description": "A group of aimless youths clad in painted leather jackets and faces full of metal piercings sit drinking alcohol, illuminated by the glow of neon, heckling",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "A group of aimless youths clad in painted leather jackets and faces full of metal piercings sit drinking alcohol, illuminated by the glow of neon, heckling\n\nGutter punks are part of an anti-social movement that rejects mainstream society and attempts to emulate their version of the punk movement from centuries past. Inspired by the punk rockers of history, gutter punks often wear ragged clothing consisting of torn pants, loose-fitting shirts, and sleeveless leather or jean jackets. Their jackets are decorated by themselves or their gang members using paint anybody who happens to walk by.\n\nor markers. They favor spiked or studded embellishments and wear outlandish hairstyles and brightly painted augmentations designed to draw maximum attention. Gutter punks mostly live in slums or abandoned buildings alongside their fellows. Their counter culture ideals put them at odds with most authority figures, making honest work scarce, which in turn makes it hard for them to escape poverty.\n\n### Gangs And Violence\n\nGutter punk gangs feature members that are either born into the lifestyle or join through their own free will, often during their teens. These gangs act as family for the gutter punks who in turn swear loyalty to the gang. Given their rebellious attitudes it's not only authority figures that gutter punks have difficulty with. They often have issues within their own gangs, or in intense and bloody rivalries with other gangs.\n\n### Gutter Punk Traits\n\n**ABILITY SCORE INCREASE.** Your Dexterity score increases by 2, your Constitution and Technology scores increases by 1.\n\n**AGE.** Gutter punks often don't live to old age, although this is due to their living conditions and lifestyle rather than any genetic reasons. If they are fortunate to live a healthy lifestyle, a gutter punk can expect to live around 100 years.\n\n**SPEED.** Due to many years running away from law enforcement and running towards trouble, you're slightly quicker on your feet than most people. Your base walking speed is 35 ft.\n\n**SHOTGUNNERS.** Due to its effectiveness in tight alleyways, the weapon of choice for gutter punks is the combat shotgun. You are proficient with this weapon.\n\n**ADAPTIVE.** Gangs need a wide variety of skills. You may pick one skill of your choice to become proficient in.\n\n**MISSPENT YOUTH.** You've grown up on the streets and have some basic contacts and a small reputation for yourself. You begin with Influence: Street 3.\n\n**LANGUAGES.** You can speak, read, and write English, and two other languages of your choice."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Korporate Kid",
+      "description": "Rows of children dressed neatly in identical clothing and matching hairstyles, sit in a bright warehouse assembling mechanical components. This is not a factory, however, but a for-profit orphanage…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "Rows of children dressed neatly in identical clothing and matching hairstyles, sit in a bright warehouse assembling mechanical components. This is not a factory, however, but a for-profit orphanage. Korporate Kids are orphans raised in one of the corporate orphanages. The orphanages are in fact for-profit businesses, and the children within perform hours of work daily in exchange for shelter. These megacorporations use brainwashing and social manipulation techniques to ensure brand loyalty from those they raise. This brainwashing is incredibly effective, and many Korporate Kids feel that they owe their lives to the corporations and will willingly work with them for the rest of their lives. Occasionally there are rebels who break the mental programming and see their corporation for what it really is. Korporate Kids have been raised and directed from a very young age to fill the specific roles picked for them by their handlers. You may choose which role your handler assigned to you, or work with your GM to decide.\n\n### Corporate Identity\n\nWhen they're 'acquired' by one of the various corporations, Korporate Kids are stripped of their birth names and given an identifying number prefixed by the company's stock listing in place of the name. For example, a young girl born Samantha and acquired by Shenzhen Solutions may be renamed 'SHNZN 196-746'. Korporate Kids are strongly discouraged from using their birth names and will often forget them before they reach adulthood. Instead, many Korporate Kids use nicknames.\n\n### Korporate Kid Traits\n\n**ABILITY SCORE INCREASE.** You were well educated by the corporations. A smarter worker is a more profitable worker. Your Intelligence score increases by 2 and your Technology score increases by 1.\n\n**AGE.** Raised on corporation rations and with access to basic medicine and healthcare means that a Korporate Kid can expect to live to 110.\n\n**SPEED.** Your base walking speed is 30 feet.\n\n**LANGUAGES.** You can speak, read, and write English, and two other languages of your choice.\n\n### Suborigin\n\nIt's no secret that growing up in a for-profit orphanage is one of the worst ways for anybody to experience their childhood. People tend to react in one of two ways to growing up under these circumstances; they either embrace it, or they learn to live unnoticed and hope to avoid the worst of it. How you spent your childhood determines your abilities as an adult. Your suborigin grants you additional traits along with the base traits for your origin. You may only select one suborigin.\n\n**Choose your suborigin.**\n\n### High Flyer\n\nThese are the children who performed the best, seeking approval and validation from their corporation handlers. Their positive performance has been rewarded. You gain the following feature.\n\n**AUGMENTED.** Your corporation has invested in you to help you make them money. You have a Tier 1 Augmentation that was given to you to aid in your job. You may pick a Tier 1 Augmentation of your choice, related to the role you were given by your handler.\n\n### Sleeker\n\nThe majority of children decide to try and avoid confrontation, and you were one of them. You've learned how to stay out of sight and how to run away when you have to.\n\n**AVOIDANCE.** You may take either the Hide or Disengage action as a bonus action on your turn."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Lab Rat",
+      "description": "Scientists made you what you are. They did it in a corporate lab, away from the eyes of the authorities, where laws on human experimentation did not apply. Your baseline is human but you have been…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "Scientists made you what you are. They did it in a corporate lab, away from the eyes of the authorities, where laws on human experimentation did not apply. Your baseline is human but you have been fundamen tally altered in an irreversible way. You might have been a prisoner or kidnap victim experimented on, or perhaps you were grown from scratch in test tubes and vats.\n\nYou escaped from your lab, or were rescued. Most Lab Rats flee into the Underbelly where they find a home in the Lab Rat colony of Gethsemane. You could have emerged from the lab without the abil ity to function in society, or even any memory of your past (if you have one). Since then you have learned enough to get by, and the ways your artificially-induced mutation and body grafts can put you a cut above other humans. There is no place for you in the world above, but in the world beneath, there are cyberpunks and Underbelly gangs who will welcome you for your unique skills. Perhaps, among their company, you can eventu ally decide who you are.\n\n### Lab Rat Traits\n\n**ABILITY SCORE INCREASE.** Exper imentation has increased your body's natural abilities. You have A +2 to your Con stitution score and +1 your Strength score.\n\n**IMPRINTED ABILITY.** You have proficency in one of your choice.\n\n**AGE.** Harsh chemical experimentation have dam aged your longevity as a result Lab Rats tend to have a shelf life of 70 years.\n\n**SPEED.** Genetic engineering has improved your ability to traverse the environment, you have a base movement speed of 35ft and a climbing speed of 30ft.\n\n**LANGUAGES.** You can speak, read and write one language.\n\n**THICK SKIN.** Your skin is unnaturally thick and pro vides a natural armor of 12 + your Dexterity modifier. Even when wearing armor your AC cannot be any lower than your natural armor.\n\n**TIME IN A TUBE.** Your grotesque appearance causes people to feel uneasy. Social interactions are nega tively affected by your physical appearance. You have a -2 to your People score.\n\n**DEFENCE AGAINST DISEASE.** During testing you were pumped with low doses of most poisons and survived, this has bolstered your immune sys tem and given you have an advantage on checks against diseas es."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Regular Joe",
+      "description": "A woman bustles past on her way to work. The wet market worker sets up his stall for the day, laying out tank-grown synth fish. A grizzled detective sits eating noodles at 2am. A regular joe is you…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "A woman bustles past on her way to work. The wet market worker sets up his stall for the day, laying out tank-grown synth fish. A grizzled detective sits eating noodles at 2am. A regular joe is your average person living a day-to-day life. They aren't as tough as badlanders, nor as dexterous as gutter punks, but they fit easily into society and know how to deal with other people. The appearance of regular joes is the most common among the origins, with numerous people from all walks of life falling squarely into this category. Regular Joes gain the following traits.\n\n### Regular Joe Traits\n\n**ABILITY SCORE INCREASE.** Your People score increases by 2, plus two other ability scores of your choice increase by 1.\n\n**AGE.** Regular joes are normal people in an abnormal world. They live the longest, and healthiest lives, reaching middle age at 45 and dying between 100 and 110 years old.\n\n**SPEED.** Your base walking speed is 30 feet.\n\n**VARIED.** You may pick proficiency in two skills of your choice.\n\n**TOOL PROFICIENCY.** You may pick one tool of your choice to become proficient in.\n\n**LANGUAGES.** You can speak, read, and write English, and one language of your choice."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Synth",
+      "description": "You were manufactured by one of the large robotics corporations using a combination of biological and robotic components. Then they added advanced AI inside a robotic brain. You are physically indi…",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "You were manufactured by one of the large robotics corporations using a combination of biological and robotic components. Then they added advanced AI inside a robotic brain. You are physically indistinguishable from a real human aside from identical bar codes under each eyelid. Synths were first created off-world in 2130. Those created from this first batch are very rare and are the oldest known of their kind at 55 years old.\n\n**COMPOSITE WEAVING.** Your skin and muscles are interwoven with high-strength composite materials, granting you a natural armor of 13 + your Dexterity modifier. Even when wearing armor your AC cannot be any lower than that of your natural armor.\n\n**LANGUAGES.** You can speak, read, and write English, and one other language of your choice. Synths gain the following traits\n\n### Synth Traits\n\n**ABILITY SCORE INCREASE.** You aren't human. In many respects you are better than human. Your Constitution score increases by 2.\n\n**AGE.** Synths are fully functioning adults at creation and appear to be in their early twenties. They age at a much slower rate than humans, but have a shortened lifespan. Even the most ancient synths tend to only look around 35 years old.\n\n**SPEED.** Your movement speed is 30ft.\n\n**BIOENHANCED.** As a synth, you have advantage on checks made to avoid disease.\n\n**RECHARGE.** Instead of regular sleep, your enhancements allow you to sleep for just four hours a day and still gain the benefits of an eight-hour rest. Your AI produces the illusion of dreams for you in this state, usually of robot sheep.\n\n### Manufacturer\n\nThree corporations manufacture advanced synthetics such as yourself, with each design specializing in specific features and abilities. Your manufacturer grants you additional traits along with the base traits for your origin. You may only select one manufacturer.\n\n**Choose your manufacturer.**\n\n### Houston Dynamics Mk. Iv\n\nFor those who need more sophisticated security than a standard mech, Houston Dynamics offers the MK. IV Personal Security Synth.\n\n**ABILITY SCORE INCREASE.** Your Dexterity score increases by 1.\n\n**ADVANTAGEOUS POSITIONING.** You have a climb speed of 30ft.\n\n**MEMORY IMPLANT.** You have advanced combat training memories implanted in your brain. You are proficient with assault rifles.\n\n### Shenzhen Solutions Paramour\n\nThe Paramour by Shenzhen Solutions makes the ideal host, counter intelligence asset, or personal companion.\n\n**ABILITY SCORE INCREASE.** You were built to deal with people, and emit pheromones that help you deal with people smoothly. Your People score increases by 1.\n\n**INBUILT CHARM.** You have advantage on People (Persuasion) checks made to flatter, charm, or seduce.\n\n### Visser Robotics Advanced Synth\n\nThe Advanced Synth by Visser Robotics was designed to work in the colonies as cheap labor. They have enhanced strength and night vision.\n\n**ABILITY SCORE INCREASE.** Your Strength score increases by 1.\n\n**NIGHT VISION.** You can see in dim light as if it were bright light, and darkness as if it were dim light up to a distance of 120ft."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Wormer",
+      "description": "A poorly lit bar with bricked over windows hosts groups of abnormally tall, unusually thin people. A heavily accented, gangly man loudly advertises his 'offworld charms' at the night market.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Origin",
+        "requirement": "",
+        "body_md": "A poorly lit bar with bricked over windows hosts groups of abnormally tall, unusually thin people. A heavily accented, gangly man loudly advertises his 'offworld charms' at the night market.\n\nWormers are born in the offworld colonies, or to parents from the colonies. They are named after the wormholes that voyagers must travel through to reach the colonies. The low gravity of the colonies has caused wormers to grow unusually tall and lanky compared to people from Earth. Those born in the colonies must rely on their natural hardiness to survive the harsh unknowns. In the offworld colonies, wormers are used as slave labor, and treated no better than synths. Many wormers work for food and board, born into contracts naively signed by their ancestors who believed they were leaving Earth for a better life. Wormers who live on Earth have defied the quarantine and snuck back onto the planet, gaining citizenship as soon as they set foot on Earth's soil. Treated as less than human, wormers are usually blamed for most of the petty crimes in the modern world and are quite often the victims of crime themselves.\n\n### Life In The Shadows\n\nThe only wormers found on Earth are either refugees from Mars or Acquarii 1e.\n\nRefugees from Mars do not have to travel through any wormholes to reach Earth but try explaining that to the ignorant masses. Alternatively, many wormers on Earth are from Aquarii 1e. The Aquarii system has the worst space defense of all the colonies, and it is not uncommon for refugee ships to slip through their defenses.\n\nWhether they are from Mars or Aquarii 1e, all the wormers on Earth have grown up in low light environments and find the bright lights of Earth during the day incredibly uncomfortable.\n\n### Wormer Traits\n\n**ABILITY SCORE INCREASE.** Your Constitution score increases by 2, and your Dexterity score increases by 1.\n\n**AGE.** The human body isn't designed for low gravity, and wormers don't live as long as their earthborn counterparts. They generally live to around 70 years old.\n\n**SPEED.** Your long limbs aid in your movement. Your base movement speed is 40ft.\n\n**LIKE A BOOK.** You are especially proficient in Sense Motive; double your proficiency bonus when you use this skill.\n\n**DARKVISION.** You live in a colony far from its solar system's star and have grown up used to the darkness. You can see in complete darkness as if it were dim light up to a distance of 60ft. You cannot discern color in darkness, seeing only in shades of grey.\n\n**A TWILIGHT PLANET**. You have disadvantage on attack rolls and Intelligence (Perception) checks when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.\n\n**HARD AS NAILS.** You have to be tough to survive in the colonies. Your ancestors were the survivors of the brutalist worlds. You gain an additional 1 hit point per level.\n\n**GENERATIONS OF HARDSHIP.** Wormers are the descendants of the fittest of the fit, and the strongest of the strong. Your upper limits are doubled when determining your carrying capacity and the weight you can push, drag, or lift\n\n**LANGUAGES.** You can speak, read, and write Offworld Creole, English, and two other languages of your choice."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Assassin",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nThe gangs have many, many needs, one of which is the removal of problem individuals. Unlike cleaners, assassins don't bother with what happens after the target is dead. One leaves the mess and the other cleans it up. As a result, there is an unwritten code between assassins and cleaners – neither will target the other, out of professional respect.\n\n**Injury.** DC6\n\n**Skill.** Acrobatics, Athletics, Deception, Medicine, Navigation, Perception, Tracking, Vehicles (Air craft), Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 10000₩\n\n**Role.** Eliminate targets\n\n**Parting Gift.** 1. 40 000₩ 2. Holster, One Handed (Concealable) 3. Alternative ID and history 4. Stun Baton 5. Pocket Computer 6. 20 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 44 000₩\n\n**5 Terms.** 70 000₩\n\n**6 Terms.** 95 000₩\n\nAt the end of your Sixth term you are officially moved into retirement by the gang – too many people know who you are. However, you are not inactive. At any moment the gang may summon you for a special job that requires your touch."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Boater",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nOutside the Sea Wall there's a lot of water, a lot of space for a lone wolf operative to move about on the high tides. Boaters are just that, the nickname and background for someone who spends their life plying those waters in a variety of ways. You can operate as a ferryman, taking people where they want to go – no matter the risk. Pirates threaten everyone on the waves the way some punk gangs run the streets. Those looking to mix fame and danger take part as racers. These risk-takers participate in dangerous water races for high profit ... and eventual loss.\n\n**Injury.** DC8\n\n**Skill.** Navigation, Tracking, Streetwise, Vehicles (air), Vehicles (land), Mechanics, Engineering, Investigation.\n\n**Language/Tools.** One of your choice\n\n**Wage.** 2d4 x 16 000₩\n\n**Role.** Ferryman Pirate Racer\n\n**Parting Gift.** 1. Small boat 2. Medium boat 3. Large boat 4. 15 000₩ 5. Assault rifle 6. Diving gear\n\n**Retirement Payout.**\n\n**4 Terms.** 15 000₩\n\n**5 Terms.** 35 000₩\n\n**6 Terms.** 58 000₩\n\n**7 Terms.** 79 000₩ Each additional term. 28 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Cleaner",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nNot the janitorial kind of staff, but the kind that make bodies, files, and AI files disappear. You are an expert at arriving \"on scene\" and quickly working out how to remove all evidence from the area, including the surveillance footage and witnesses. Sometimes, if you are lucky (or unlucky depending on your mind), there are a few loose ends to tie-up else where.\n\n**Injury.** DC7\n\n**Skill.** Athletics, Intimidation, Investigation, Per ception, Presence, Streetwise, Tracking, Vehicles (Land/Air).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 8000₩\n\n**Role.** Hide Evidence Remove witnesses Clean up a scene\n\n**Parting Gift.** 1. KMHA Heavy Pistol 2. 40 000₩ 3. Holster, One Handed (Concealable) 4. Lifetime of cleaning products 5. Pocket Computer 6. 30 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 40 000₩\n\n**5 Terms.** 65 000₩\n\n**6 Terms.** 75 000₩\n\n**7 Terms.** 150 000₩*\n\n*At the end of your 7th term, you get to elect which cleaner will clean you up. You've become such a liability to the corporation, and thus the gang that you work for, it is no longer an option to have you around. By selecting which cleaner will handle your exit, you help train up the next batch of cleaners."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Corporate Drone",
+      "description": "Injury. DC7",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC7\n\n**Skill.** Bureaucracy, Computing, Deception, Engineering, Hacking, Perception, Persuasion, Sense Motive.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 10 000₩\n\n**Role.** Facility Manager IT Support Office Worker\n\n**Parting Gift.** 1. Expensive Watch (15 000₩) 2. 25 000₩ 3. Comms, Advanced 4. Nanopack 5. Pocket Computer 6. Clothes, Average\n\n**Retirement Payout.** 4 Terms. 30 000₩ 5 Terms. 50 000₩ 6 Terms. 70 000₩ 7 Terms. 90 000₩ Each additional term. 30 000₩ You worked for the corporations, and it was as safe as work comes. Corporate jobs require at least some level of basic skill. Every major corporation requires a hive of workers to function, for without them a corporation is just a capitalist ideal. Corporation workers are more dedicated to their companies than to their nation or even their own names. Drones are quick and proud to describe themselves as a Paragon Star or Crown Estate employee first and foremost.\n\n**FACILITY MANAGER** Someone to watch over the low-level workers and ensure that quotas are met. They rarely work on the floor of any operation instead reporting to the higher ups. Managers are usually good at motivating employees and seeing through the lies. A good manager is willing to let white lies slide as long as the staff maintain a high level of productivity. Because of their mid-level status, managers are always the ones with the most to lose.\n\n**IT SUPPORT** The lifeblood of any corporations is its computer network. From the hardware interfaces to the software that keeps it connected to the larger, world-driving internet, it takes an army of behind the scenes IT support workers to keep it all functional. These people are experts in computing and a central component in the success or failure of a coproration.\n\n**OFFICE WORKER** While vital, the office worker is the most easily replaceable part of any corporation. Office workers deal with the day-to-day details that keep a company going, whether that be handling customers on a 'support' line or working out the budgets. As entry-level workers they are also disposable. When corporate says you're out, where do you go from there?"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Criminal",
+      "description": "Injury. DC8",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC8\n\n**Skill.** Deception, Hacking, Intimidation, Performance, Presence, Sense Motive, Sleight of Hand, Streetwise.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 8000₩\n\n**Role.** Muscle Smuggler Thief\n\n**Parting Gift.** 1. 10 000₩ 2. 20 000₩ 3. 21st Century Pistol 4. Vibroknife 5. Crowbar 6. Firebomb\n\n**Retirement Payout.** 4 Terms. 35 000₩ 5 Terms. 55 000₩ 6 Terms. 75 000₩ 7 Terms. 95 000₩ Each additional term. 30 000₩ The gangs in the street are the only buffer between the common people and the corporations. People are desperate: for work, for food, and for an actual community. Many of them turn to the gangs. Solo criminals rarely last long in the city. It can be hard to collect the resources required for big jobs, and big jobs are where the money is. Beginning a life of crime often means finding allies. It will take some experience before the lone street punk has the skills and materials to go it alone.\n\n**MUSCLE** No matter the organization someone needs to be there to pull the trigger and rough up those who go against the will of the gang. Protection rackets are huge in the city, and it takes muscle to enforce those rackets. Who better than the cyberpunk with the strength and personality to beat up or kill anyone who goes against them? Just choose your missions carefully. Crime does not forget.\n\n**SMUGGLER** For as long as there has been contraband there have been people willing to move it. Few things pay as readily and as well as illegal goods! That's where the smuggler comes in. These crafty criminals know the back routes and shady contacts in any city. It's their job to keep the drugs on the street and weapons in the hands of other criminals. Someone's going to do it – it might as well be you.\n\n**THIEF** When it comes to criminals thieves are more common as solo agents than the other types. It's harder, after all, to break in a whole team just to steal a single object when an individual prowler can do the job. While hackers are aces at getting into digital sources, it takes a thief for physical breaking and entering. It's not all data out there, and there are some tempting baubles behind those good old lock-and-key (albeit computermonitored) vaults and safes."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Crown Enforcement Officer",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nThe punk gangs are a real problem for the rich and famous, especially for the king and the Crown Estates. The Crown enforcement officers are the king's answer to that particular fly in his ointment, trained in a variety of law enforcement techniques and empowered to mete out justice where possible. A Crown copper is the regular police force, with the authority to perform arrests. Crown enforcers can mete out judgement on the spot, even shooting criminals down like dogs. The Crown agent is highly trained and very perceptive. They are not quite secret agents, but they're close.\n\n**Injury.** DC8\n\n**Skill.** Intimidation, Tracking, Perception, Athletics, Vehicles (Land), Investigation, Streetwise, Presence.\n\n**Language/Tools.** One of your choice\n\n**Wage.** 3d4 x 9 000₩\n\n**Role.** Crown Copper Crown Enforcer Crown Agent\n\n**Parting Gift.** 1. Clothes, Wealthy 2. 40 000₩ 3. High Quality Dress Shoes (10 000₩) 4. KHMA Heavy Pistol 5. Explosive Lighter (functions as Frag Grenade Mk I) 6. 25 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 37 000₩\n\n**5 Terms.** 57 000₩\n\n**6 Terms.** 79 000₩\n\n**7 Terms.** 98 000₩ Each additional term. 35 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Crown Exec",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nCrown Estates execs are well looked after finan cially. The top-tier corporation in the United King dom makes sure that, even though it sucks the life from your body, it lines your pockets with wonlong. You work as one of the higher paid employees, such as a corporation manager for a small offshoot of Crown Estates, an I.T. trouble-shooter for the Crown's tech concerns, or a highly paid PR rep for the Crown Estates public relations department.\n\n**Injury.** DC7\n\n**Skill.** Persuasion, Deception, Hacking, Perception, Engineering, Sense Motive, Bureaucracy, Computing.\n\n**Language/Tools.** One of your choice\n\n**Wage.** 2d4 x 12 000₩\n\n**Role.** Crown Corp Manager Crown IT Department Exec Crown Office PR Rep\n\n**Parting Gift.** 1. Crown Estate pocket watch (22 000₩) 2. 30 000₩ 3. High end pocket computer 4. Clothes, wealthy 5. Comms, implant 6. 50 000₩\n\n**Retirement payout.**\n\n**4 Terms.** 32 000₩\n\n**5 Terms.** 53 000₩\n\n**6 Terms.** 74 000₩\n\n**7 Terms.** 95 000₩ Each additional term. 33 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Entertainer",
+      "description": "Injury. DC7",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC7\n\n**Skill.** Acrobatics, Bureaucracy, Gambling, Performance, Presence, Religion, Sense Motive, Streetwise.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 3d4 x 6000₩\n\n**Role.** Bartender Dancer Gambler\n\n**Parting Gift.** 1. 50 000₩ 2. Comms, Implant 3. Clothes, Wealthy 4. Drink Bottle 5. Mirror 6. 20 000₩\n\n**Retirement Payout.** 4 Terms. 25 000₩ 5 Terms. 45 000₩ 6 Terms. 65 000₩ 7 Terms. 85 000₩ Each additional term. 30 000₩ Most of the time life in 2185 is drab and boring, with brief moments of excitement mostly involving violence or vice. Entertaining never goes out of style, however, and those who entertain garner as much love and adoration as ever in human history. Entertainers have their own dark side, though; and while they bring inspiration and joy to the industry their own lives are often danger-filled.\n\n**BARTENDER** On many of the street corners and back alleys of the city are small, run-down bars that serve as watering holes for the regulars. Here the bartenders act as part enabler and part adviser. They hear it all, and as such they know a lot more than most people about the history of the greater region, to say nothing of the dark secrets, alliances, and betrayals that happen every single day throughout the city.\n\n**DANCER** Dancers perform in many of the bars, clubs, and other adult establishments across the city. Their performances attract a sort of fandom, including the gamut of the rich, the powerful, and the dangerous. Dancers are paid to distract, and those who are good at their jobs tend to know a lot about the political intrigue inside various organizations from the streets to the corps, including the police and media.\n\n**GAMBLER** Wealth and poverty are two sides of the city coin, and no one knows that better than the gambler. The best live a celebrated life. They drive the nicest cars, wear the nicest clothes, and hang with the richest and most powerful personalities on the spectrum. The worst gamble away their rent and food money just for the thrill of a success that may never come. Gamblers are better at one thing over anything else, including the game itself; they can read people. They'll hesitate to admit it, but they know more high-profile secrets than are good for them, and that's both a strength and a liability."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Environmentalist",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nWhatever happened to the nature conservation pol icy? Oh yes, when the corporations took over, the policies vanished. Believing in the spiritual teach ings of Jodo Shinshu and as someone who cares for nature, you've taken it upon yourself to fight a spiritual and physical battle against the corporations.\n\n**Injury.** DC5\n\n**Skill.** Engineering, Navigation, Perception, Persua sion, Tracking, Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 8000₩\n\n**Role.** Monitor environmental impacts Seek alternative sources of sustainable survival Pathfind in the barren wastes\n\n**Parting Gift.** 1. 12 000₩ 2. Comms, Implant 3. Access to Geographic and scientific data 4. Clothes, rugged and old 5. Free Medical Treatment for Radiation Exposure (10 years) 6. 20 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 40 000₩\n\n**5 Terms.** 65 000₩\n\n**6 Terms.** 75 000₩\n\n**7 Terms.** 90 000₩ Each additional term. 30 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Explorer",
+      "description": "Injury. DC8",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC8\n\n**Skill.** Engineering, Investigation, Mechanics, Navigation, Streetwise, Tracking, Vehicles (Aircraft), Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 15 000₩\n\n**Role.** Pilot Scout Surveyor\n\n**Parting Gift.** 1. 10 000₩ 2. Colony Mine Share (1000₩ per month) 3. 30 000₩ 4. Clothes, Wealthy 5. Energy Drink 6. Coupé\n\n**Retirement Payout.** 4 Terms. 40 000₩ 5 Terms. 60 000₩ 6 Terms. 80 000₩ 7 Terms. 100 000₩ Each additional term. 30 000₩ You have seen things that most people would never believe. You have wandered beyond the furthest colonies and you can tell tales of the great fleets of ships that the wealthy send out further and further every year; of the strange effects that space has on people; of the new riches that the Earth may never see. For now, though, you are grounded. Stuck on the miserable ball of rock that birthed the human race. Maybe you long to return to the stars. Perhaps you came home for your own reasons, leaving star travel for some necessary purpose. Whatever the case you are here now, and dreams don't conjure food.\n\n**PILOT** You have flown to the furthest reaches of the known galaxy. Every ship needs someone to watch over her, to guide her safely among the stars, and that was your job. Now here, without a ship, you use expert timing and breakneck driving skills to your advantage in this forsaken city. Whether as the driver of a getaway car or as a mechanic fixing up bits of broken tech, your old skills still serve you well enough to make a living.\n\n**SCOUT** As humans travel through the gates of outer space toward newfound worlds, onboard teams of individuals prepare to explore these new planets at the ground level. You would never have the money to live on the worlds you explored, and so this was your chance to see what was out there. You saw enough in your time to know that there's a lot more happening in space than the average cyberpunk could imagine.\n\n**SURVEYOR** The new worlds are mapped heavily and then surveyed for valuable resources both from space and on the ground. You have an eye for details and a mind for geology, making sure the new worlds are exploited for everything they are worth. It won't make you rich – that's someone else's privilege – but with seemingly endless worlds it's a job for life, or at least it should be."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Ganger",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nOuter London is full of gangs. A person can't move without passing a punk gang or two lazing around on the streets or spraying anti-establishment propa ganda on the walls. The latter is the job of special ized, well- trained punk graffiti sprayers, who mix parkour with their trademark anti-establishment tags. Other gangers sit at the right hand of a punk gang leader as punk thugs, making sure people do what the boss lady wants. Or if you really feel like getting something for nothing, take the path of a robber and sneak through the houses of those peo ple with the stuff that you want.\n\n**Injury.** DC7\n\n**Skill.** Intimidation, Deception, Hacking, Acrobatics, Performance, Sense Motive, Computing, Presence.\n\n**Language/Tools.** One of your choice\n\n**Wage.** 2d4 x 8 500₩\n\n**Role.** Graffiti Sprayer Punk Thug Robber\n\n**Parting Gift.** 1. Vibroknife 2. Crowbar 3. Flashlight 4. Frag Grenade Mk I 5. 13 000₩ 6. 20 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 33 000₩\n\n**5 Terms.** 54 000₩\n\n**6 Terms.** 80 000₩\n\n**7 Terms.** 100 000₩ Each additional term. 31 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Insurgent",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nYou are ready to fight! Japan is not lost, and the war only proved that the Futurists need to be stopped even more than before. Their reliance on technology has done nothing but erode Japanese values and corrupt a once beautiful system. Life is spent living side-by-side with your cell of operatives carrying out work for the separatist movement.\n\n**Injury.** DC8\n\n**Skill.** Acrobatics, Athletics, Deception, Navi gation, Perception, Tracking, Vehicles (Aircraft), Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 5000₩\n\n**Role.** Sabotage Exploit Follow the edicts of your cell and the ones who lead it\n\n**Parting Gift.** 1. New Name and Identity 2. 20 000₩ 3. Stun Baton 4. ZA Korp Kevlar Jacket 5. Backpack 6. 10 000₩\n\n**Retirement Payout.** Generally, there is no retirement option. You oper ate as an insurgent. Your needs are taken care of — housing, food, and a job as a member of a cell. The average lifespan of an insurgent is 34 days. Some make it to 3 or 4 years, but after that so much data exists on your activities that everyone knows who you are."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Kagema Boy",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nSomehow you ended up selling your body to make money. Then you got noticed by the leadership of the Kagema Boys. Your life transformed — no longer just a plaything for those who could afford you, you have been trained in the art of hacking, industrial espionage, and corporate infiltration.\n\n**Injury.** DC6\n\n**Skill.** Computing, Deception, Hacking, Percep tion, Performance, Persuasion, Presence, Sense Motive, Sleight of Hand.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 11000₩\n\n**Role.** Infiltration Hacking Seduction\n\n**Parting Gift.** 1. 60 000₩ 2. Pocket Computer 3. Clothes, Wealthy 4. Perfect Complexion 5. Gym Membership for life 6. 30 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 80 000₩\n\nYou cannot serve more than 4 terms. You'll become too well known as a Kagema Boy, and you'll be too old anyway. Time to move on out and try working a corporate job, or just retire and enjoy life on a syn thetic beach somewhere."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Laborer",
+      "description": "Injury. DC6",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC6\n\n**Skill.** Acrobatics, Athletics, Engineering, Gambling, Mechanics, Perception, Robotics, Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 9000₩\n\n**Role.** Engineer Factory Worker Mechanic\n\n**Parting Gift.** 1. Comms, Advanced 2. Clothes, Average 3. Antitoxin 4. Phase Shift Sword 5. Knife 6. Sledge Hammer\n\n**Retirement Payout.** 4 Terms. 20 000₩ 5 Terms. 40 000₩ 6 Terms. 60 000₩ 7 Terms. 80 000₩ Each additional term. 30 000₩ Knowing a useful trade is a solid way to ensure that you have at least some work available to you at all times. Learning new skills and staying diverse in your abilities is necessary to ensure that the work gets done so you can keep your job. Still, you are oftentimes replaced by the next lowest bidder. The work is there but it's cheap, and cheap doesn't pay for bread and a roof. Maybe it's time to reconsider your options?\n\n**FACTORY WORKER** Engineers design but it's the factory workers who build. An entire floor of workers building alongside factory mechs and robotic machines, makes for a tiring life and steady pay. That is until the profits stop coming in and the factory only needs half of its employees. But you can build anything from a schematic. What if the rumors of new, high-tech designs are true? What if you could get your hands on the plans and materials for that?\n\n**MECHANIC** A mechanic's job is to repair stuff. If something's broken a mechanic can fix it. Most mechanics get their training through corporate or military work, but when the gig is done there's always demand elsewhere. Mechanics can find work work anywhere, at any level of the city. But it's a path that takes serious consideration. Good luck getting a job in law enforcement or a new corporation once you've dabbled in a life of crime – even if you never left the garage.\n\n**MECH ASSEMBLY** As humanity grew to rely on machines it quickly became obvious that mechs were the key to an automated future. But it took a human hand to create a mech in the first place, and the knowledge of how mechs are built is important to the ongoing development of this technology. Mech assemblers are kept busy building new machines in upstart factories, but when the work is done the job turns over to the mech repair specialists. There are plenty of groups looking to hire a discreet assembler to build their stolen shipment of mechs while they plan their own little wars."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Law Enforcement",
+      "description": "Injury. DC8",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC8\n\n**Skill.** Athletics, Intimidation, Investigation, Perception, Presence, Streetwise, Tracking, Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 3d4 x 8000₩\n\n**Role.** Detective Desk Jockey Vice\n\n**Parting Gift.** 1. Heavy Pistol 2. 30 000₩ 3. Holster, One Handed (Concealable) 4. Stun Baton 5. Pocket Computer 6. Tough Leather Jacket\n\n**Retirement Payout.** 4 Terms. 35 000₩ 5 Terms. 55 000₩ 6 Terms. 75 000₩ 7 Terms. 95 000₩ Each additional term. 30 000₩ Some say that this city is lawless, that the streets are run by the gangs, the cyberpunks, the corporations; and maybe that's true. When you look beneath the grime you see that the law is buried under corruption and red tape, that people who signed up to do the right thing cannot contain the crime that permeates the city. But if there is a shred of hope for the common people, that once in a while someone will respond to their cry for help, just maybe it's the local law.\n\n**DETECTIVE** It's very rare to catch a criminal in the act of performing a crime, but some crimes still need to be solved. That's the job of a detective – to examine the evidence and put the clues together to figure out who did it. It's a dangerous job even by the standards of law enforcement, and smart detectives know they have to rely on the fringes of their community to get the answers they need. A detective asks a lot of questions, but there's a whole lot that goes unsaid until the crucial moment when it all comes together.\n\n**DESK JOCKEY** Perhaps the safest job in law enforcement, desk jockeys push pencils and fill in forms. Someone has to be there to process the constant flow of arrestees. It's a safe job and many prefer the quiet life as a desk jockey. But some await their shot at the action. Being in close proximity to an isolated thug is a data mine if one is willing to dig a little. The right information might be the key to breaking from the desk to the streets in no time.\n\n**VICE** This underfunded division has the responsibility of dealing with the multitude of vices that permeate the city: drugs, illegal gambling, unlicensed bars, prostitution, trafficking. There's still the law. To many this monumental task seems overwhelming, but for those with the resolve it matters. Fighting vice is a fight for what remains of human dignity. It's an uphill battle but piecing together the web of crime occasionally leads to big busts, proving that sometimes you can still make a difference."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Media Star",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nLondon 2185 has a lot of work for you if you know how to entertain, and if you can keep a crowd of bored movers and shakers from dozing off. The Inner City has a lot of time for performers who have something new to show. As a media star in London you're one of those elite performers who actually get people's attention, whether you're a singer, a musician, or a poet. You can find work as a street magician, too, if you have the right act. A con artist can sell an imaginary festival and escape with the wonlong before any of the guests ever arrive. Sev eral popular programs focus on the art of the con, and how to spot it, to keep the corps from making bad investments.\n\n**Injury.** DC6\n\n**Skill.** Performance, Presence, Acrobatics, Sense Motive, Streetwise, Sleight of Hand, Deception, History\n\n**Language/Tools.** One of your choice\n\n**Wage.** 3d4 x 6 500₩\n\n**Role.** Media Personality (Singer etc.) Street Magician Con Artist\n\n**Parting Gift.** 1. 4 5000₩ 2. Clothes, wealthy 3. Hauler 4. 27 000₩ 5. Solid gold mic (50 000₩) 6. 25 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 26 000₩\n\n**5 Terms.** 47 000₩\n\n**6 Terms.** 68 000₩\n\n**7 Terms.** 88 000₩ Each additional term. 32 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Merchant (Background)",
+      "description": "Injury. DC8",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC8\n\n**Skill.** Deception, Gambling, Navigation, Perception, Persuasion, Presence, Sense Motive, Streetwise.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 15 000₩\n\n**Role.** Broker Food Stall Trader\n\n**Parting Gift.** 1. 20 000₩ 2. 30 000₩ 3. Clothes, Wealthy 4. ZA Korp Kevlar Jacket 5. Backpack 6. Pocket Computer\n\n**Retirement Payout.** 4 Terms. 35 000₩ 5 Terms. 55 000₩ 6 Terms. 75 000₩ 7 Terms. 95 000₩ Each additional term. 30 000₩ Merchants have been the core of commerce since the beginning of civilization. In San Francisco they come in all forms, from megacorporation brokers dealing goods in the millions of longs, to the ramen merchant at the end of the road barely making ends meet. All of them trade goods and services for wealth. A few merchants trade in more subtle wares, operating as arms dealers, espionage, and other black-market dealings.\n\n**BROKER** As gamblers of a different type, brokers arrange sales and organize the transport of the goods. A broker is an important third party, making sure both sides get their fair share while also skimming some off of the top for themselves. Brokers often own private firms and work with corporations much larger than themselves. But they must be careful. At the slightest mistake a corp may attempt to ruin the broker for good – just to prove a point.\n\n**FOOD STALL** An honest career if ever there was one, street food always was, and always will be, popular with the masses. Everyone from the lowest beggar to the richest CEO needs to eat, and while their dinning is remarkably different, someone needs to be there to supply quick food to the people on the street. But the job doesn't always stop there. A street vendor sees a lot from their little corner of the city. A stealthy eye might be worth a lot of cash to the right interests.\n\n**TRADER** From the shop fronts and back alley dealerships you who sold just about anything: some of it legal, some of it not. The method of acquiring your goods varied from day to day, whether buying wholesale from the corps or getting a shipment in from a connection on the black market. And you never really left that life behind. There are a lot of people interested in what you might be able to find with short notice, especially when money is no issue."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Military",
+      "description": "Injury. DC9",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC9\n\n**Skill.** Acrobatics, Athletics, Medicine, Navigation, Perception, Tracking, Vehicles (Aircraft), Vehicles (Land)\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 3d4 x 10 000₩\n\n**Role.** Bounty Hunter Government Contract Private Military\n\n**Parting Gift.** None\n\n**Retirement Payout.** 4 Terms. 40 000₩ 5 Terms. 60 000₩ 6 Terms. 80 000₩ 7 Terms. 100 000₩ Each additional term. 30 000₩\n\nLife in this world is a violent one and the military forces of the world fight as many battles at home as abroad. A military needs trained killers that are willing to fight and defend whatever their overlords deem necessary. Whether private or public, military forces are the norm. Soldiers are a dime a dozen; another faceless pawn in the struggle for dominance, disposable and easily forgotten. Until you make them remember. **BOUNTY HUNTER** The city of San Francisco is a hotbed of criminal activity and wherever the law is unable or incapable of handling criminals, you'll find bounty hunters. These warriors dispense a bit of rogue justice. Their trade is in the worst of criminals, and both corporate and public law enforcers are happy to pay the fee that comes with a bounty hunter's apprehension of these monsters. In addition, bounty hunters have a good, if not always friendly, relationship with the law. Careful not to overstep their boundaries, a wise bounty hunter navigates the thin line between justice and mercy, lest the hunter becomes the hunted.\n\n**GOVERNMENT CONTRACT** While private militaries are the norm for private corporations, the world's governments still keep a small but well-armed force to 'defend themselves' from outside threats. Those who have served a full government contract are sought after for their dedicated minds and well-trained bodies. After their service ends, these veterans often look for new contracts as mercenaries or security specialists, offering their skills as covert operatives, bodyguards of the rich elite, or as freelance fighters in one of the endless wars.\n\n**PRIVATE MILITARY** Powerful corporations need their own security far more than the citizens do and, more importantly, they can afford it. Soldiers form both a frontline defense and a vanguard for assault on behalf of a company's interests. Whether standing ready at the gates of a corp tower, ready to ship to the stars for an interplanetary corporate war, there's no shortage of work for these warriors."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Reclamation Expert",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nWhen the waters rolled in and the sea level rose, a lot of London east of the ring-road Sea Wall van ished beneath the ocean. This dumped a lot of old world tech beneath the waves, and led to the cre ation of islands of buildings poking up out of the water. So, into this world you dive or climb, and bring up the relics of a time long gone. You can work as one of the many underwater salvagers, picking through the depths for interesting things from the past, or as a scavenger picking through the remains of old buildings. Want to leave the dirty work behind? Become a corporate reclaimer and locate things for the corporations that they lost during the flood.\n\n**Injury.** DC8\n\n**Skill.** Navigation, Tracking, Vehicles (Air), Mechan ics, Engineering, Investigation, Athletics, Perception\n\n**Language/Tools.** One of your choice\n\n**Wage.** 2d4 x 17 000₩\n\n**Role.** Underwater Salvager Scavenger Corporate Reclaimer\n\n**Parting Gift.** 1. Old World tech (10 000₩) 2. KMHA Heavy Pistol 3. Shares in a salvage operation plus watercraft. (10 000₩) 4. Clothes, Average 5. Backpack, Enhanced 6. 30 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 41 000₩\n\n**5 Terms.** 62 000₩\n\n**6 Terms.** 83 000₩\n\n**7 Terms.** 104 000₩ Each additional term. 32 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Roadman",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nTo be a roadman in London 2185 is to be someone who not only knows where their towel is, but they can wet said towel and beat back a pack of starving dogs with it. You have to be as hard as nails, tough as an old boot, and packed with local knowledge. A roadman is slang for someone who knows their shit and can get shit done. A proper roadman is capa ble and hardy; they work outside in London's more dangerous zones beyond Outer City. A combat guide takes you where you need to go but can fight like hell to get you there. Trackers can find almost anyone or anything – for the right price.\n\n**Injury.** DC8\n\n**Skill.** Athletics, Acrobatics, Navigation, Tracking, Perception, Vehicles (land), Medicine, Streetwise.\n\n**Language/Tools.** One of your choice\n\n**Wage.** 3d4 x 11 000₩\n\n**Role.** Roadman Combat Guide Tracker\n\n**Parting Gift.** 1. Street Shotgun 2. KMHA Heavy Pistol 3. Backpack 4. Medical kit 5. 50 000₩ 6. 25 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 39 000₩\n\n**5 Terms.** 61 000₩\n\n**6 Terms.** 82 000₩\n\n**7 Terms.** 101 000₩ Each additional term. 30 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Sagawa Sister",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nWhereas the Kagema Boys engage in shady technol ogy tricks to get their information, a Sagawa Sister is far more cunning, and plays a much longer game. Focusing on the entertainment and enthrallment of their clients rather than just the sexual nature of their profession, Sagawa Sisters build into their target's lives before stealing their secrets.\n\n**Injury.** DC5\n\n**Skill.** Acrobatics, Deception, Gambling, Hack ing, Investigation, Performance, Presence, Sense Motive, Streetwise.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 3d4 x 10000₩\n\n**Role.** Geisha – entertainer and companion Interrogator Infiltrator\n\n**Parting Gift.** 1. 45 000₩ 2. Holster, One Handed (Concealable) 3. Clothes, Wealthy 4. Perfect Complexion 5. Fertility Augment 6. 20 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 40 000₩\n\n**5 Terms.** 65 000₩*\n\n*The sad truth of the profession is that age is a major factor. Once a Sagawa Sister has achieved a certain age, they move from this line of work and become corporate execs for one of the Sagawa Sisters many operations"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Salaryman",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nYou've spent five years since graduation kissing one person's butt and while working your own clean off. 15 or 16-hour work days, sleeping in office 'sleeping pods,' and wearing adult diapers; you've finally clawed your way into the upper-lower-management of your com pany. You have access to a small apartment in a skytree of your choice while working for one of the major gangs That control Tokyo Megacity.\n\n**Injury.** DC6\n\n**Skill.** Bureaucracy, Computing, Deception, Engineering, Hacking, Perception, Persuasion, Sense Motive.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 15 000₩\n\n**Role.** Management Control of Sensitive Information Access to Upper Level Events\n\n**Parting Gift.** 1. Corporate Contacts 2. 30 000₩ 3. Wife/Husband/Significant other 4. Street Influence: 3 5. Clothes, Expensive 6. 40 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 50 000₩\n\n**5 Terms.** 70 000₩*\n\n**6 Terms.** 120 000₩*\n\n**7 Terms.** 240 000₩* No more than 7 terms can be served.\n\n*After more than 5 terms you are so entrenched within the gang you work for you cannot stop work ing for them. You know too much."
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Sumo Wrestler",
+      "description": "City: Tokyo",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** Tokyo\n\nAs a titan in the ring you dominate your opponents. Out of it, you are a showpiece of power and focus. Integration into the normal world isn't possible as you are literally three times the weight of the aver age Tokyo Mega resident. But that's who you are and how you like it.\n\n**Injury.** DC8\n\n**Skill.** Athletics, Gambling, Intimidation, Mechan ics, Medicine, Perception, Performance, Presence, Sense Motive.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 3d4 x 8000₩\n\n**Role.** Intimidation Muscle Sportsman\n\n**Parting Gift.** 1. 55 000₩ 2. Clothes, Wealthy 3. Free drinks for yourself 4. Backpack 5. Pocket Computer 6. 20 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 40 000₩\n\n**5 Terms.** 65 000₩\n\n**6 Terms.** 75 000₩\n\n**7 Terms.** 150 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    },
+    {
+      "name": "Technician",
+      "description": "Injury. DC7",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC7\n\n**Skill.** Gambling, Hacking, Investigation, Mechanics, Navigation, Perception, Persuasion, Presence.\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 7 000₩\n\n**Role.** Mech Repair Vehicle Maintenance Mech Assembly\n\n**Parting Gift.** None\n\n**Retirement Payout.** 4 Terms. 25 000₩ 5 Terms. 45 000₩ 6 Terms. 65 000₩ 7 Terms. 85 000₩ Each additional term. 30 000₩ Whenever something important breaks that is beyond the skills of a mechanic to fix, it's time to call a technician. For the corporations that invest the time it takes to train them, technicians are worth their weight in gold. In the rare occasion that their contract ends, techs find immediate work elsewhere. Outside agencies work hard to recruit talented techs away from other companies, though rarely if ever do they resort to kidnapping. A good tech is easy enough to pay, and the expense is reasonable enough to keep hiring interests honest.\n\n**ENGINEER** You work in design. Your knowledge of machines and their functionality gives you an advantage with new technology, but the work comes in waves. Sometimes a new idea strikes at the right time, and your engineering team designs a product that gives your employer an edge. Sometimes the ideas dry up, and the work stops at the end of the contract. It's hard because, for you, the ideas never stop – they always return.\n\n**MECH REPAIR** Whenever things go horribly wrong the corps and the government deploy mechs: from camera drones to spider tanks, mechs are the first (and for some the last) line of defense. A damaged mech is no good to anyone and the cost of a replacement is expensive. This is where a mech repair specialist saves the team, keeps a corporation in business, or makes the difference between battles won or lost.\n\n**VEHICLE MAINTENANCE** Breachers, magtrains, and automobiles, the world is a place constantly on the move. Stop for too long and you get swept away. To keep things moving takes vehicle maintenance and repair, nd a good mech is never out of work. When the car starts to rattle and shake, when the magtrains are delayed, or flights are cancelled, a team of these specialists can put things back on track, assuring that no one, especially themselves, gets left behind."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Unskilled Worker",
+      "description": "Injury. DC5",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**Injury.** DC5\n\n**Skill.** Athletics, Computers, Gambling, Mechanics, Perception, Persuasion, Sense Motive, Vehicles (Land).\n\n**Languages/Tools.** One of your choice\n\n**Wage.** 2d4 x 6 000₩\n\n**Role.** Store Assistant Service Industry Janitor\n\n**Parting Gift.** None\n\n**Retirement Payout.** 4 Terms. 15 000₩ 5 Terms. 35 000₩ 6 Terms. 55 000₩ 7 Terms. 75 000₩ Each additional term. 30 000₩ Wherever you go in the world you find people who lack the qualifications and experience necessary to get a more complex job with one of the corporations. Those not desperate enough to fall to crime often work dead end jobs that pay very little, and which offer less in terms of a suitable lifestyle. These people make up the faceless masses that move from work to home each day, but from the depths of this despair rises an occasional diamond in the rough.\n\n**STORE ASSISTANT** Every shop has that person who stocks the shelves, makes sure everything is in the right place, and who serves customers with a pleasant greeting and a plastic smile. Retail work is job that is tedious and soul draining. Still, it teaches some skills that are very handy in a life. 2185 is an era of opportunity, after all.\n\n**SERVICE INDUSTRY** From the advertising experts at Mauk Interplanetary to the servers at a Crown Estate chain restaurant, service workers impact the public. Understanding what people want means knowing how to manipulate them. Kniwing how to manipulate people without them knowing it is a vastly underrated ability in a world of violence and decadence. Where some try to intimidate to get what they want, service workers have learned to trade promises for favors. No violence, no contracts. Just a subtle suggestion and the doors start to open.\n\n**JANITOR** No matter where you are, dirt and dust accumulate, and a dirty office is one that is difficult to work in. While mechs can do the job, a human or synth is cheaper and better at catching the finer details. Despite the low pay, janitors have a lot of control. They often know more about the buildings they work in than the architects that designed them, and with easy access to all but the most secure areas this low paying job makes them a target, or perhap an accomplice, of exploitive criminals. Especially clever janitors might even exploit the company themselves."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Wrecker",
+      "description": "City: London",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "**City:** London\n\nSomeone builds things; you're hired on to break them. You can do it by hand, or with a variety of high-tech machines, solving problems via a destruc tive solution. Wreckers find a lot of work in London, whether breaking stuff for the Punks, or knocking down old buildings so that some corp exec can have a nice view of the skyline for a change. Some wreck ers work as demolitions experts, blowing things up with high explosives and controlled demolitions. Others find work as robo wreckers, using robots to break stuff down. Sledgers breaks things, too — with a massive two-handed hammer.\n\n**Injury.** DC6\n\n**Skill.** Athletics, Acrobatics, Robotics, Intimida tion, Engineering, Mechanics, Perception, Vehicles (Land).\n\n**Language/Tools.** One of your choice\n\n**Wage.** 2d4 x 9 100₩\n\n**Role.** Demolitions Expert Robo Wrecker Sledger\n\n**Parting Gift.** 1. Sledge hammer 2. 20 000₩ 3. 30 000₩ 4. 10 000₩ 5. Gold-plated watch (6 000₩) 6. 50 000₩\n\n**Retirement Payout.**\n\n**4 Terms.** 21 000₩\n\n**5 Terms.** 41 000₩\n\n**6 Terms.** 62 000₩\n\n**7 Terms.** 84 000₩ Each additional term. 31 000₩"
+      },
+      "reference": "Carbon 2185 Cities Sourcebook v1.1 (OGL 1.0a)"
+    }
+  ]
+}

@@ -1,0 +1,611 @@
+{
+  "style": "Dungeons & Dragons 5e",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Dragonborn",
+      "description": "Your draconic heritage manifests in a variety of traits you share with other dragonborn.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Dragonborn Traits\n\nYour draconic heritage manifests in a variety of traits you share with other dragonborn.\n\n***Ability Score Increase.*** Your Strength score increases by 2, and your Charisma score increases by 1.\n\n***Age.*** Young dragonborn grow quickly. They walk hours after hatching, attain the size and development of a 10-­‐‑year-­‐‑old human child by the age of 3, and reach adulthood by 15. They live to be around 80.\n\n***Alignment.*** Dragonborn tend to extremes, making a conscious choice for one side or the other in the cosmic war between good and evil. Most dragonborn are good, but those who side with evil can be terrible villains.\n\n***Size.*** Dragonborn are taller and heavier than humans, standing well over 6 feet tall and averaging almost 250 pounds. Your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n**Draconic Ancestry**\n\n**Dragon** **Damage Type** **Breath Weapon** Black Acid 5 by 30 ft. line (Dex. save) Blue Lightning 5 by 30 ft. line (Dex. save) Brass Fire 5 by 30 ft. line (Dex. save) Bronze Lightning 5 by 30 ft. line (Dex. save) Copper Acid 5 by 30 ft. line (Dex. save) Gold Fire 15 ft. cone (Dex. save) Green Poison 15 ft. cone (Con. save) Red Fire 15 ft. cone (Dex. save) Silver Cold 15 ft. cone (Con. save) White Cold 15 ft. cone (Con. save)\n\n***Draconic Ancestry.*** You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.\n\n***Breath Weapon.*** You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.\n\n***Damage Resistance.*** You have resistance to the damage type associated with your draconic ancestry.\n\n***Languages.*** You can speak, read, and write Common and Draconic. Draconic is thought to be one of the oldest languages and is often used in the study of magic. The language sounds harsh to most other creatures and includes numerous hard consonants and sibilants."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Dwarf",
+      "description": "Your dwarf character has an assortment of inborn abilities, part and parcel of dwarven nature.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Dwarf Traits\n\nYour dwarf character has an assortment of inborn abilities, part and parcel of dwarven nature.\n\n***Ability Score Increase.*** Your Constitution score increases by 2.\n\n***Age.*** Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.\n\n***Alignment.*** Most dwarves are lawful, believing firmly in the benefits of a well-­‐‑ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.\n\n***Size.*** Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.\n\n***Speed.*** Your base walking speed is 25 feet. Your speed is not reduced by wearing heavy armor.\n\n***Darkvision.*** Accustomed to life underground, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Dwarven Resilience.*** You have advantage on saving throws against poison, and you have resistance against poison damage.\n\n***Dwarven Combat Training.*** You have proficiency with the battleaxe, handaxe, light hammer, and warhammer.\n\n***Tool Proficiency.*** You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies, or mason's tools.\n\n***Stonecunning.*** Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus.\n\n***Languages.*** You can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.\n\n### Hill Dwarf\n\nAs a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.\n\n***Ability Score Increase.*** Your Wisdom score increases by 1.\n\n***Dwarven Toughness.*** Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Elf",
+      "description": "Your elf character has a variety of natural abilities, the result of thousands of years of elven refinement.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Elf Traits\n\nYour elf character has a variety of natural abilities, the result of thousands of years of elven refinement.\n\n***Ability Score Increase.*** Your Dexterity score increases by 2.\n\n***Age.*** Although elves reach physical maturity at about the same age as humans, the elven understanding of adulthood goes beyond physical growth to encompass worldly experience. An elf typically claims adulthood and an adult name around the age of 100 and can live to be 750 years old.\n\n***Alignment.*** Elves love freedom, variety, and self-­‐‑ expression, so they lean strongly toward the gentler aspects of chaos. They value and protect others' freedom as well as their own, and they are more often good than not.\n\n***Size.*** Elves range from under 5 to over 6 feet tall and have slender builds. Your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n***Darkvision.*** Accustomed to twilit forests and the night sky, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Keen Senses.*** You have proficiency in the Perception skill.\n\n***Fey Ancestry.*** You have advantage on saving throws against being charmed, and magic can't put you to sleep.\n\n***Trance.*** Elves don't need to sleep. Instead, they meditate deeply, remaining semiconscious, for 4 hours a day. (The Common word for such meditation is \"trance.\") While meditating, you can dream after a fashion; such dreams are actually mental exercises that have become reflexive through years of practice. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.\n\n***Languages.*** You can speak, read, and write Common and Elvish. Elvish is fluid, with subtle intonations and intricate grammar. Elven literature is rich and varied, and their songs and poems are famous among other races. Many bards learn their language so they can add Elvish ballads to their repertoires.\n\n### High Elf\n\nAs a high elf, you have a keen mind and a mastery of at least the basics of magic. In many fantasy gaming worlds, there are two kinds of high elves. One type is haughty and reclusive, believing themselves to be superior to non-­‐‑elves and even other elves. The other type is more common and more friendly, and often encountered among humans and other races.\n\n***Ability Score Increase.*** Your Intelligence score increases by 1.\n\n***Elf Weapon Training.*** You have proficiency with the longsword, shortsword, shortbow, and longbow.\n\n***Cantrip.*** You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.\n\n***Extra Language.*** You can speak, read, and write one extra language of your choice."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Gnome",
+      "description": "Your gnome character has certain characteristics in common with all other gnomes.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Gnome Traits\n\nYour gnome character has certain characteristics in common with all other gnomes.\n\n***Ability Score Increase.*** Your Intelligence score increases by 2.\n\n***Age.*** Gnomes mature at the same rate humans do, and most are expected to settle down into an adult life by around age 40. They can live 350 to almost 500 years.\n\n***Alignment.*** Gnomes are most often good. Those who tend toward law are sages, engineers, researchers, scholars, investigators, or inventors. Those who tend toward chaos are minstrels, tricksters, wanderers, or fanciful jewelers. Gnomes are good-­‐‑hearted, and even the tricksters among them are more playful than vicious.\n\n***Size.*** Gnomes are between 3 and 4 feet tall and average about 40 pounds. Your size is Small.\n\n***Speed.*** Your base walking speed is 25 feet.\n\n***Darkvision.*** Accustomed to life underground, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Gnome Cunning.*** You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic.\n\n***Languages.*** You can speak, read, and write Common and Gnomish. The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world.\n\n### Rock Gnome\n\nAs a rock gnome, you have a natural inventiveness and hardiness beyond that of other gnomes.\n\n***Ability Score Increase.*** Your Constitution score increases by 1.\n\n***Artificer's Lore.*** Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply.\n\n***Tinker.*** You have proficiency with artisan's tools (tinker's tools). Using those tools, you can spend 1 hour and 10 gp worth of materials to construct a Tiny clockwork device (AC 5, 1 hp). The device ceases to function after 24 hours (unless you spend 1 hour repairing it to keep the device functioning), or when you use your action to dismantle it; at that time, you can reclaim the materials used to create it. You can have up to three such devices active at a time. When you create a device, choose one of the following options:\n\n*Clockwork Toy.* This toy is a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier. When placed on the ground, the toy moves 5 feet across the ground on each of your turns in a random direction. It makes noises as appropriate to the creature it represents. *Fire Starter.* The device produces a miniature flame, which you can use to light a candle, torch, or campfire. Using the device requires your action. *Music Box.* When opened, this music box plays a single song at a moderate volume. The box stops playing when it reaches the song's end or when it is closed."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Half-Elf",
+      "description": "Your half-­‐‑elf character has some qualities in common with elves and some that are unique to half-­‐‑elves.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Half-Elf Traits\n\nYour half-­‐‑elf character has some qualities in common with elves and some that are unique to half-­‐‑elves.\n\n***Ability Score Increase.*** Your Charisma score increases by 2, and two other ability scores of your choice increase by 1.\n\n***Age.*** Half-­‐‑elves mature at the same rate humans do and reach adulthood around the age of 20. They live much longer than humans, however, often exceeding 180 years.\n\n***Alignment.*** Half-­‐‑elves share the chaotic bent of their elven heritage. They value both personal freedom and creative expression, demonstrating neither love of leaders nor desire for followers. They chafe at rules, resent others' demands, and sometimes prove unreliable, or at least unpredictable.\n\n***Size.*** Half-­‐‑elves are about the same size as humans, ranging from 5 to 6 feet tall. Your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n***Darkvision.*** Thanks to your elf blood, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Fey Ancestry.*** You have advantage on saving throws against being charmed, and magic can't put you to sleep.\n\n***Skill Versatility.*** You gain proficiency in two skills of your choice.\n\n***Languages.*** You can speak, read, and write Common, Elvish, and one extra language of your choice."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Half-Orc",
+      "description": "Your half-­‐‑orc character has certain traits deriving from your orc ancestry.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Half-Orc Traits\n\nYour half-­‐‑orc character has certain traits deriving from your orc ancestry.\n\n***Ability Score Increase.*** Your Strength score increases by 2, and your Constitution score increases by 1.\n\n***Age.*** Half-­‐‑orcs mature a little faster than humans, reaching adulthood around age 14. They age noticeably faster and rarely live longer than 75 years.\n\n***Alignment.*** Half-­‐‑orcs inherit a tendency toward chaos from their orc parents and are not strongly inclined toward good. Half-­‐‑orcs raised among orcs and willing to live out their lives among them are usually evil.\n\n***Size.*** Half-­‐‑orcs are somewhat larger and bulkier than humans, and they range from 5 to well over 6 feet tall. Your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n***Darkvision.*** Thanks to your orc blood, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Menacing.*** You gain proficiency in the Intimidation skill.\n\n***Relentless Endurance.*** When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest.\n\n***Savage Attacks.*** When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.\n\n***Languages.*** You can speak, read, and write Common and Orc. Orc is a harsh, grating language with hard consonants. It has no script of its own but is written in the Dwarvish script."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Halfling",
+      "description": "Your halfling character has a number of traits in common with all other halflings.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Halfling Traits\n\nYour halfling character has a number of traits in common with all other halflings.\n\n***Ability Score Increase.*** Your Dexterity score increases by 2.\n\n***Age.*** A halfling reaches adulthood at the age of 20 and generally lives into the middle of his or her second century.\n\n***Alignment.*** Most halflings are lawful good. As a rule, they are good-­‐‑hearted and kind, hate to see others in pain, and have no tolerance for oppression. They are also very orderly and traditional, leaning heavily on the support of their community and the comfort of their old ways.\n\n***Size.*** Halflings average about 3 feet tall and weigh about 40 pounds. Your size is Small.\n\n***Speed.*** Your base walking speed is 25 feet.\n\n***Lucky.*** When you roll a 1 on the d20 for an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll.\n\n***Brave.*** You have advantage on saving throws against being frightened.\n\n***Halfling Nimbleness.*** You can move through the space of any creature that is of a size larger than yours.\n\n***Languages.*** You can speak, read, and write Common and Halfling. The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling.\n\n### Lightfoot\n\nAs a lightfoot halfling, you can easily hide from notice, even using other people as cover. You're inclined to be affable and get along well with others. Lightfoots are more prone to wanderlust than other halflings, and often dwell alongside other races or take up a nomadic life.\n\n***Ability Score Increase.*** Your Charisma score increases by 1.\n\n***Naturally Stealthy.*** You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Human",
+      "description": "It's hard to make generalizations about humans, but your human character has these traits.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Human Traits\n\nIt's hard to make generalizations about humans, but your human character has these traits.\n\n***Ability Score Increase.*** Your ability scores each increase by 1.\n\n***Age.*** Humans reach adulthood in their late teens and live less than a century.\n\n***Alignment.*** Humans tend toward no particular alignment. The best and the worst are found among them.\n\n***Size.*** Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n***Languages.*** You can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Tiefling",
+      "description": "Tieflings share certain racial traits as a result of their infernal descent.",
+      "features": {
+        "option_kind": "heritage",
+        "option_category": "Race",
+        "requirement": "",
+        "body_md": "### Tiefling Traits\n\nTieflings share certain racial traits as a result of their infernal descent.\n\n***Ability Score Increase.*** Your Intelligence score increases by 1, and your Charisma score increases by 2.\n\n***Age.*** Tieflings mature at the same rate as humans but live a few years longer.\n\n***Alignment.*** Tieflings might not have an innate tendency toward evil, but many of them end up there. Evil or not, an independent nature inclines many tieflings toward a chaotic alignment.\n\n***Size.*** Tieflings are about the same size and build as humans. Your size is Medium.\n\n***Speed.*** Your base walking speed is 30 feet.\n\n***Darkvision.*** Thanks to your infernal heritage, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n***Hellish Resistance.*** You have resistance to fire damage.\n\n***Infernal Legacy.*** You know the *thaumaturgy* cantrip. When you reach 3rd level, you can cast the *hellish rebuke* spell as a 2nd-­‐‑level spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the *darkness* spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.\n\n***Languages.*** You can speak, read, and write Common and Infernal."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Acolyte (Background)",
+      "description": "You have spent your life in the service of a temple to a specific god or pantheon of gods. You act as an intermediary between the realm of the holy and the mortal world, performing sacred rites and…",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "You have spent your life in the service of a temple to a specific god or pantheon of gods. You act as an intermediary between the realm of the holy and the mortal world, performing sacred rites and offering sacrifices in order to conduct worshipers into the presence of the divine. You are not necessarily a cleric—performing sacred rites is not the same thing as channeling divine power. Choose a god, a pantheon of gods, or some other quasi-­‐‑divine being from among those listed in \"Fantasy-­‐‑Historical Pantheons\" or those specified by your GM, and work with your GM to detail the nature of your religious service. Were you a lesser functionary in a temple, raised from childhood to assist the priests in the sacred rites? Or were you a high priest who suddenly experienced a call to serve your god in a different way? Perhaps you were the leader of a small cult outside of any established temple structure, or even an occult group that served a fiendish master that you now deny.\n\n**Skill Proficiencies:** Insight, Religion\n\n**Languages:** Two of your choice\n\n**Equipment:** A holy symbol (a gift to you when you entered the priesthood), a prayer book or prayer wheel, 5 sticks of incense, vestments, a set of common clothes, and a pouch containing 15 gp\n\n### Feature: Shelter of the Faithful\n\nAs an acolyte, you command the respect of those who share your faith, and you can perform the religious ceremonies of your deity. You and your adventuring companions can expect to receive free healing and care at a temple, shrine, or other established presence of your faith, though you must provide any material components needed for spells. Those who share your religion will support you (but only you) at a modest lifestyle. You might also have ties to a specific temple dedicated to your chosen deity or pantheon, and you have a residence there. This could be the temple where you used to serve, if you remain on good terms with it, or a temple where you have found a new home. While near your temple, you can call upon the priests for assistance, provided the assistance you ask for is not hazardous and you remain in good standing with your temple.\n\n### Suggested Characteristics\n\nAcolytes are shaped by their experience in temples or other religious communities. Their study of the history and tenets of their faith and their relationships to temples, shrines, or hierarchies affect their mannerisms and ideals. Their flaws might be some hidden hypocrisy or heretical idea, or an ideal or bond taken to an extreme.\n\n**d8** **Personality Trait** 1 I idolize a particular hero of my faith, and constantly refer to that person's deeds and example. 2 I can find common ground between the fiercest enemies, empathizing with them and always working toward peace. 3 I see omens in every event and action. The gods try to speak to us, we just need to listen 4 Nothing can shake my optimistic attitude. 5 I quote (or misquote) sacred texts and proverbs in almost every situation. 6 I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods. 7 I've enjoyed fine food, drink, and high society among my temple's elite. Rough living grates on me. 8 I've spent so long in the temple that I have little practical experience dealing with people in the outside world.\n\n**d6** **Ideal** 1 Tradition. The ancient traditions of worship and sacrifice must be preserved and upheld. (Lawful) 2 Charity. I always try to help those in need, no matter what the personal cost. (Good) 3 Change. We must help bring about the changes the gods are constantly working in the world. (Chaotic) 4 Power. I hope to one day rise to the top of my faith's religious hierarchy. (Lawful) 5 Faith. I trust that my deity will guide my actions. I have faith that if I work hard, things will go well. (Lawful) 6 Aspiration. I seek to prove myself worthy of my god's favor by matching my actions against his or her teachings. (Any)\n\n**d6** **Bond** 1 I would die to recover an ancient relic of my faith that was lost long ago. 2 I will someday get revenge on the corrupt temple hierarchy who branded me a heretic. 3 I owe my life to the priest who took me in when my parents died. 4 Everything I do is for the common people. 5 I will do anything to protect the temple where I served. 6 I seek to preserve a sacred text that my enemies consider heretical and seek to destroy.\n\n**d6** **Flaw** 1 I judge others harshly, and myself even more severely. 2 I put too much trust in those who wield power within my temple's hierarchy. 3 My piety sometimes leads me to blindly trust those that profess faith in my god. 4 I am inflexible in my thinking. 5 I am suspicious of strangers and expect the worst of them. 6 Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Champion (Fighter)",
+      "description": "Class: Fighter",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Fighter",
+        "body_md": "**Class:** Fighter\n\nThe archetypal Champion focuses on the development of raw physical power honed to deadly perfection. Those who model themselves on this archetype combine rigorous training with physical excellence to deal devastating blows.\n\n### Improved Critical\n\nBeginning when you choose this archetype at 3rd level, your weapon attacks score a critical hit on a roll of 19 or 20.\n\n### Remarkable Athlete\n\nStarting at 7th level, you can add half your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus. In addition, when you make a running long jump, the distance you can cover increases by a number of feet equal to your Strength modifier.\n\n### Additional Fighting Style\n\nAt 10th level, you can choose a second option from the Fighting Style class feature.\n\n### Superior Critical\n\nStarting at 15th level, your weapon attacks score a critical hit on a roll of 18–20.\n\n### Survivor\n\nAt 18th level, you attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than half of your hit points left. You don't gain this benefit if you have 0 hit points."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Circle of the Land (Druid)",
+      "description": "Class: Druid",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Druid",
+        "body_md": "**Class:** Druid\n\nThe Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.\n\n### Bonus Cantrip\n\nWhen you choose this circle at 2nd level, you learn one additional druid cantrip of your choice.\n\n### Natural Recovery\n\nStarting at 2nd level, you can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest. For example, when you are a 4th-­‐‑level druid, you can recover up to two levels worth of spell slots. You can recover either a 2nd-­‐‑level slot or two 1st-­‐‑level slots.\n\n### Circle Spells\n\nYour mystical connection to the land infuses you with the ability to cast certain spells. At 3rd, 5th, 7th, and 9th level you gain access to circle spells connected to the land where you became a druid. Choose that land—arctic, coast, desert, forest, grassland, mountain, or swamp—and consult the associated list of spells. Once you gain access to a circle spell, you always have it prepared, and it doesn't count against the number of spells you can prepare each day. If you gain access to a spell that doesn't appear on the druid spell list, the spell is nonetheless a druid spell for you.\n\n**Arctic**\n\n**Druid Level** **Circle Spells** 3rd *hold person*, *spike growth* 5th *sleet storm*, *slow* 7th *freedom of movement*, *ice storm* 9th *commune with nature*, *cone of cold*\n\n**Coast**\n\n**Druid Level** **Circle Spells** 3rd *mirror image*, *misty step* 5th *water breathing*, *water walk* 7th *control water*,*freedom of movement* 9th *conjure elemental*, *scrying*\n\n**Desert**\n\n**Druid Level** **Circle Spells** 3rd *blur*, *silence* 5th *create food and water*, *protection from* *energy* 7th *blight*, *hallucinatory terrain* 9th *insect plague*, *wall of stone*\n\n**Forest**\n\n**Druid Level** **Circle Spells** 3rd *barkskin*, *spider climb* 5th *call lightning*, *plant growth* 7th *divination*, *freedom of movement* 9th *commune with nature*, *tree stride*\n\n**Grassland**\n\n**Druid Level** **Circle Spells** 3rd *invisibility*, *pass without trace* 5th *daylight*, *haste* 7th *divination*, *freedom of movement* 9th *dream*, *insect plague*\n\n**Mountain**\n\n**Druid Level** **Circle Spells** 3rd *spider climb*, *spike growth* 5th *lightning bolt*, *meld into stone* 7th *stone shape*, *stoneskin* 9th *passwall*, *wall of stone*\n\n**Swamp**\n\n**Druid Level** **Circle Spells** 3rd *acid arrow, darkness* 5th *water walk*, *stinking cloud* 7th *freedom of movement*, *locate creature* 9th *insect plague*, *scrying*\n\n### Land's Stride\n\nStarting at 6th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the *entangle* spell.\n\n### Nature's Ward\n\nWhen you reach 10th level, you can't be charmed or frightened by elementals or fey, and you are immune to poison and disease.\n\n### Nature's Sanctuary\n\nWhen you reach 14th level, creatures of the natural world sense your connection to nature and become hesitant to attack you. When a beast or plant creature attacks you, that creature must make a Wisdom saving throw against your druid spell save DC. On a failed save, the creature must choose a different target, or the attack automatically misses. On a successful save, the creature is immune to this effect for 24 hours. The creature is aware of this effect before it makes its attack against you.\n\nSacred Plants and Wood\n\nA druid holds certain plants to be sacred, particularly alder, ash, birch, elder, hazel, holly, juniper, mistletoe, oak, rowan, willow, and yew. Druids often use such plants as part of a spellcasting focus, incorporating lengths of oak or yew or sprigs of mistletoe. Similarly, a druid uses such woods to make other objects, such as weapons and shields. Yew is associated with death and rebirth, so weapon handles for scimitars or sickles might be fashioned from it. Ash is associated with life and oak with strength. These woods make excellent hafts or whole weapons, such as clubs or quarterstaffs, as well as shields. Alder is associated with air, and it might be used for thrown weapons, such as darts or javelins. Druids from regions that lack the plants described here have chosen other plants to take on similar uses. For instance, a druid of a desert region might value the yucca tree and cactus plants. Druids and the Gods\n\nSome druids venerate the forces of nature themselves, but most druids are devoted to one of the many nature deities worshiped in the multiverse (the lists of gods in appendix PH-­‐ B include many such deities). The worship of these deities is often considered a more ancient tradition than the faiths of clerics and urbanized peoples."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "College of Lore (Bard)",
+      "description": "Class: Bard",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Bard",
+        "body_md": "**Class:** Bard\n\nBards of the College of Lore know something about most things, collecting bits of knowledge from sources as diverse as scholarly tomes and peasant tales. Whether singing folk ballads in taverns or elaborate compositions in royal courts, these bards use their gifts to hold audiences spellbound. When the applause dies down, the audience members might find themselves questioning everything they held to be true, from their faith in the priesthood of the local temple to their loyalty to the king. The loyalty of these bards lies in the pursuit of beauty and truth, not in fealty to a monarch or following the tenets of a deity. A noble who keeps such a bard as a herald or advisor knows that the bard would rather be honest than politic. The college's members gather in libraries and sometimes in actual colleges, complete with classrooms and dormitories, to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-­‐‑important figures of authority.\n\n### Bonus Proficiencies\n\nWhen you join the College of Lore at 3rd level, you gain proficiency with three skills of your choice.\n\n### Cutting Words\n\nAlso at 3rd level, you learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend one of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature's roll. You can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage. The creature is immune if it can't hear you or if it's immune to being charmed.\n\n### Additional Magical Secrets\n\nAt 6th level, you learn two spells of your choice from any class. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip. The chosen spells count as bard spells for you but don't count against the number of bard spells you know.\n\n### Peerless Skill\n\nStarting at 14th level, when you make an ability check, you can expend one use of Bardic Inspiration. Roll a Bardic Inspiration die and add the number rolled to your ability check. You can choose to do so after you roll the die for the ability check, but before the GM tells you whether you succeed or fail."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Draconic Bloodline (Sorcerer)",
+      "description": "Class: Sorcerer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Sorcerer",
+        "body_md": "**Class:** Sorcerer\n\nYour innate magic comes from draconic magic that was mingled with your blood or that of your ancestors. Most often, sorcerers with this origin trace their descent back to a mighty sorcerer of ancient times who made a bargain with a dragon or who might even have claimed a dragon parent. Some of these bloodlines are well established in the world, but most are obscure. Any given sorcerer could be the first of a new bloodline, as a result of a pact or some other exceptional circumstance.\n\n### Dragon Ancestor\n\nAt 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\n**Draconic Ancestry**\n\n**Dragon** **Damage Type** Black Acid Blue Lightning Brass Fire Bronze Lightning Copper Acid Gold Fire Green Poison Red Fire Silver Cold White Cold\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.\n\n### Draconic Resilience\n\nAs magic flows through your body, it causes physical traits of your dragon ancestors to emerge. At 1st level, your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class. Additionally, parts of your skin are covered by a\n\nthin sheen of dragon-­‐‑like scales. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier.\n\n### Elemental Affinity\n\nStarting at 6th level, when you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to one damage roll of that spell. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.\n\n### Dragon Wings\n\nAt 14th level, you gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn. You can't manifest your wings while wearing\n\narmor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them.\n\n### Draconic Presence\n\nBeginning at 18th level, you can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened. As an action, you can spend 5 sorcery points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 60 feet. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Hunter (Ranger)",
+      "description": "Class: Ranger",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Ranger",
+        "body_md": "**Class:** Ranger\n\nEmulating the Hunter archetype means accepting your place as a bulwark between civilization and the terrors of the wilderness. As you walk the Hunter's path, you learn specialized techniques for fighting the threats you face, from rampaging ogres and hordes of orcs to towering giants and terrifying dragons.\n\n### Hunter's Prey\n\nAt 3rd level, you gain one of the following features of your choice.\n\n***Colossus Slayer.*** Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn.\n\n***Giant Killer.*** When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature.\n\n***Horde Breaker.*** Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within range of your weapon.\n\n### Defensive Tactics\n\nAt 7th level, you gain one of the following features of your choice.\n\n***Escape the Horde.*** Opportunity attacks against you are made with disadvantage.\n\n***Multiattack Defense.*** When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn.\n\n***Steel Will.*** You have advantage on saving throws against being frightened.\n\n### Multiattack\n\nAt 11th level, you gain one of the following features of your choice.\n\n***Volley.*** You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target.\n\n***Whirlwind Attack.*** You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target.\n\n### Superior Hunter's Defense\n\nAt 15th level, you gain one of the following features of your choice.\n\n***Evasion.*** When you are subjected to an effect, such as a red dragon's fiery breath or a *lightning bolt* spell, that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.\n\n***Stand Against the Tide.*** When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice.\n\n***Uncanny Dodge.*** When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Life Domain (Cleric)",
+      "description": "Class: Cleric",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Cleric",
+        "body_md": "**Class:** Cleric\n\nThe Life domain focuses on the vibrant positive energy—one of the fundamental forces of the universe—that sustains all life. The gods of life promote vitality and health through healing the sick and wounded, caring for those in need, and driving away the forces of death and undeath. Almost any non-­‐‑evil deity can claim influence over this domain, particularly agricultural deities (such as Chauntea, Arawai, and Demeter), sun gods (such as Lathander, Pelor, and Re-­‐‑Horakhty), gods of healing or endurance (such as Ilmater, Mishakal, Apollo, and Diancecht), and gods of home and community (such as Hestia, Hathor, and Boldrei).\n\n**Life Domain Spells**\n\n**Cleric Level** **Spells** 1st *bless, cure wounds* 3rd *lesser restoration, spiritual weapon* 5th *beacon of hope, revivify* 7th *death ward, guardian of faith* 9th *mass cure wounds, raise dead*\n\n### Bonus Proficiency\n\nWhen you choose this domain at 1st level, you gain proficiency with heavy armor.\n\n### Disciple of Life\n\nAlso starting at 1st level, your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell's level.\n\n### Channel Divinity: Preserve Life\n\nStarting at 2nd level, you can use your Channel Divinity to heal the badly injured. As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to five times your cleric level. Choose any creatures within 30 feet of you, and divide those hit points among them. This feature can restore a creature to no more than half of its hit point maximum. You can't use this feature on an undead or a construct.\n\n### Blessed Healer\n\nBeginning at 6th level, the healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell's level.\n\n### Divine Strike\n\nAt 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 radiant damage to the target. When you reach 14th level, the extra damage increases to 2d8.\n\n### Supreme Healing\n\nStarting at 17th level, when you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Oath of Devotion (Paladin)",
+      "description": "Class: Paladin",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Paladin",
+        "body_md": "**Class:** Paladin\n\nThe Oath of Devotion binds a paladin to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these paladins meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels—the perfect servants of good—as their ideals, and incorporate images of angelic wings into their helmets or coats of arms.\n\n### Tenets of Devotion\n\nThough the exact words and strictures of the Oath of Devotion vary, paladins of this oath share these tenets.\n\n***Honesty.*** Don't lie or cheat. Let your word be your promise.\n\n***Courage.*** Never fear to act, though caution is wise.\n\n***Compassion.*** Aid others, protect the weak, and punish those who threaten them. Show mercy to your foes, but temper it with wisdom.\n\n***Honor.*** Treat others with fairness, and let your honorable deeds be an example to them. Do as much good as possible while causing the least amount of harm.\n\n***Duty.*** Be responsible for your actions and their consequences, protect those entrusted to your care, and obey those who have just authority over you.\n\n### Oath Spells\n\nYou gain oath spells at the paladin levels listed.\n\n**Oath of Devotion Spells**\n\n**Paladin** **Level** **Spells** 3rd *protection from evil and good, sanctuary* 5th *lesser restoration, zone of truth* 9th *beacon of hope, dispel magic* 13th *freedom of movement, guardian of faith* 17th *commune, flame strike*\n\n### Channel Divinity\n\nWhen you take this oath at 3rd level, you gain the following two Channel Divinity options.\n\n***Sacred Weapon.*** As an action, you can imbue one weapon that you are holding with positive energy, using your Channel Divinity. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (with a minimum bonus of +1). The weapon also emits bright light in a 20-­‐‑foot radius and dim light 20 feet beyond that. If the weapon is not already magical, it becomes magical for the duration. You can end this effect on your turn as part of any other action. If you are no longer holding or carrying this weapon, or if you fall unconscious, this effect ends.\n\n***Turn the Unholy.*** As an action, you present your holy symbol and speak a prayer censuring fiends and undead, using your Channel Divinity. Each fiend or undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage. A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.\n\n### Aura of Devotion\n\nStarting at 7th level, you and friendly creatures within 10 feet of you can't be charmed while you are conscious. At 18th level, the range of this aura increases to 30 feet.\n\n### Purity of Spirit\n\nBeginning at 15th level, you are always under the effects of a *protection from evil and good* spell.\n\n### Holy Nimbus\n\nAt 20th level, as an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 30-­‐‑foot radius, and dim light shines 30 feet beyond that. Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage. In addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead. Once you use this feature, you can't use it again until you finish a long rest.\n\nBreaking Your Oath\n\nA paladin tries to hold to the highest standards of conduct, but even the most virtuous paladin is fallible. Sometimes the right path proves too demanding, sometimes a situation calls for the lesser of two evils, and sometimes the heat of emotion causes a paladin to transgress his or her oath. A paladin who has broken a vow typically seeks absolution from a cleric who shares his or her faith or from another paladin of the same order. The paladin might spend an all-­‐ night vigil in prayer as a sign of penitence, or undertake a fast or similar act of self-­‐denial. After a rite of confession and forgiveness, the paladin starts fresh. If a paladin willfully violates his or her oath and shows no sign of repentance, the consequences can be more serious. At the GM's discretion, an impenitent paladin might be forced to abandon this class and adopt another."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Path of the Berserker (Barbarian)",
+      "description": "Class: Barbarian",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Barbarian",
+        "body_md": "**Class:** Barbarian\n\nFor some barbarians, rage is a means to an end— that end being violence. The Path of the Berserker is a path of untrammeled fury, slick with blood. As you enter the berserker's rage, you thrill in the chaos of battle, heedless of your own health or well-­‐‑being.\n\n### Frenzy\n\nStarting when you choose this path at 3rd level, you can go into a frenzy when you rage. If you do so, for the duration of your rage you can make a single melee weapon attack as a bonus action on each of your turns after this one. When your rage ends, you suffer one level of exhaustion (as described in appendix PH-­‐‑A).\n\n### Mindless Rage\n\nBeginning at 6th level, you can't be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage.\n\n### Intimidating Presence\n\nBeginning at 10th level, you can use your action to frighten someone with your menacing presence. When you do so, choose one creature that you can see within 30 feet of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 60 feet away from you. If the creature succeeds on its saving throw, you can't use this feature on that creature again for 24 hours.\n\n### Retaliation\n\nStarting at 14th level, when you take damage from a creature that is within 5 feet of you, you can use your reaction to make a melee weapon attack against that creature."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "School of Evocation (Wizard)",
+      "description": "Class: Wizard",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Wizard",
+        "body_md": "**Class:** Wizard\n\nYou focus your study on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some evokers find employment in military forces, serving as artillery to blast enemy armies from afar. Others use their spectacular power to protect the weak, while some seek their own gain as bandits, adventurers, or aspiring tyrants.\n\n### Evocation Savant\n\nBeginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved.\n\n### Sculpt Spells\n\nBeginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n### Potent Cantrip\n\nStarting at 6th level, your damaging cantrips affect even creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against your cantrip, the creature takes half the cantrip's damage (if any) but suffers no additional effect from the cantrip.\n\n### Empowered Evocation\n\nBeginning at 10th level, you can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast.\n\n### Overchannel\n\nStarting at 14th level, you can increase the power of your simpler spells. When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with that spell. The first time you do so, you suffer no adverse effect. If you use this feature again before you finish a long rest, you take 2d12 necrotic damage for each level of the spell, immediately after you cast it. Each time you use this feature again before finishing a long rest, the necrotic damage per spell level increases by 1d12. This damage ignores resistance and immunity.\n\nYour Spellbook\n\nThe spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard's chest, for example, or in a dusty tome in an ancient library.\n\n***Copying a Spell into the Book.*** When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it. Copying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation. For each level of the spell, the process takes 2 hours and costs 50 gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells.\n\n***Replacing the Book.*** You can copy a spell from your own spellbook into another book—for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10 gp for each level of the copied spell. If you lose your spellbook, you can use the same procedure to transcribe the spells that you have prepared into a new spellbook. Filling out the remainder of your spellbook requires you to find new spells to do so, as normal. For this reason, many wizards keep backup spellbooks in a safe place.\n\n***The Book's Appearance.*** Your spellbook is a unique compilation of spells, with its own decorative flourishes and margin notes. It might be a plain, functional leather volume that you received as a gift from your master, a finely bound gilt-­‐edged tome you found in an ancient library, or even a loose collection of notes scrounged together after you lost your previous spellbook in a mishap."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "The Fiend (Warlock)",
+      "description": "Class: Warlock",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Warlock",
+        "body_md": "**Class:** Warlock\n\nYou have made a pact with a fiend from the lower planes of existence, a being whose aims are evil, even if you strive against those aims. Such beings desire the corruption or destruction of all things, ultimately including you. Fiends powerful enough to forge a pact include demon lords such as Demogorgon, Orcus, Fraz'Urb-­‐‑luu, and Baphomet; archdevils such as Asmodeus, Dispater, Mephistopheles, and Belial; pit fiends and balors that are especially mighty; and ultroloths and other lords of the yugoloths.\n\n### Expanded Spell List\n\nThe Fiend lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Fiend Expanded Spells**\n\n**Spell Level** **Spells** 1st *burning hands, command* 2nd *blindness/deafness, scorching ray* 3rd *fireball, stinking cloud* 4th *fire shield, wall of fire* 5th *flame strike, hallow*\n\n### Dark One's Blessing\n\nStarting at 1st level, when you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum of 1).\n\n### Dark One's Own Luck\n\nStarting at 6th level, you can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add a d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur. Once you use this feature, you can't use it again until you finish a short or long rest.\n\n### Fiendish Resilience\n\nStarting at 10th level, you can choose one damage type when you finish a short or long rest. You gain resistance to that damage type until you choose a different one with this feature. Damage from magical weapons or silver weapons ignores this resistance.\n\n### Hurl Through Hell\n\nStarting at 14th level, when you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape. At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience. Once you use this feature, you can't use it again until you finish a long rest.\n\nYour Pact Boon\n\nEach Pact Boon option produces a special creature or an object that reflects your patron's nature.\n\n***Pact of the Chain.*** Your familiar is more cunning than a typical familiar. Its default form can be a reflection of your patron, with imps and quasits tied to the Fiend.\n\n***Pact of the Blade.*** If you serve the Fiend, your weapon could be an axe made of black metal and adorned with decorative flames.\n\n***Pact of the Tome.*** Your Book of Shadows could be a weighty tome bound in demon hide studded with iron, holding spells of conjuration and a wealth of forbidden lore about the sinister regions of the cosmos, a gift of the Fiend."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Thief (Rogue)",
+      "description": "Class: Rogue",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Rogue",
+        "body_md": "**Class:** Rogue\n\nYou hone your skills in the larcenous arts. Burglars, bandits, cutpurses, and other criminals typically follow this archetype, but so do rogues who prefer to think of themselves as professional treasure seekers, explorers, delvers, and investigators. In addition to improving your agility and stealth, you learn skills useful for delving into ancient ruins, reading unfamiliar languages, and using magic items you normally couldn't employ.\n\n### Fast Hands\n\nStarting at 3rd level, you can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action.\n\n### Second-Story Work\n\nWhen you choose this archetype at 3rd level, you gain the ability to climb faster than normal; climbing no longer costs you extra movement. In addition, when you make a running jump, the\n\ndistance you cover increases by a number of feet equal to your Dexterity modifier.\n\n### Supreme Sneak\n\nStarting at 9th level, you have advantage on a Dexterity (Stealth) check if you move no more than half your speed on the same turn.\n\n### Use Magic Device\n\nBy 13th level, you have learned enough about the workings of magic that you can improvise the use of items even when they are not intended for you. You ignore all class, race, and level requirements on the use of magic items.\n\n### Thief's Reflexes\n\nWhen you reach 17th level, you have become adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal initiative and your second turn at your initiative minus 10. You can't use this feature when you are surprised."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Way of the Open Hand (Monk)",
+      "description": "Class: Monk",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Monk",
+        "body_md": "**Class:** Monk\n\nMonks of the Way of the Open Hand are the ultimate masters of martial arts combat, whether armed or unarmed. They learn techniques to push and trip their opponents, manipulate ki to heal damage to their bodies, and practice advanced meditation that can protect them from harm.\n\n### Open Hand Technique\n\nStarting when you choose this tradition at 3rd level, you can manipulate your enemy's ki when you harness your own. Whenever you hit a creature with one of the attacks granted by your Flurry of Blows, you can impose one of the following effects on that target:\n\n- It must succeed on a Dexterity saving throw or be knocked prone.\n- It must make a Strength saving throw. If it fails, you can push it up to 15 feet away from you.\n- It can't take reactions until the end of your next turn.\n\n### Wholeness of Body\n\nAt 6th level, you gain the ability to heal yourself. As an action, you can regain hit points equal to three times your monk level. You must finish a long rest before you can use this feature again.\n\n### Tranquility\n\nBeginning at 11th level, you can enter a special meditation that surrounds you with an aura of peace. At the end of a long rest, you gain the effect of a *sanctuary* spell that lasts until the start of your next long rest (the spell can end early as normal). The saving throw DC for the spell equals 8 + your Wisdom modifier + your proficiency bonus.\n\n### Quivering Palm\n\nAt 17th level, you gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence. When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage. You can have only one creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Grappler",
+      "description": "Prerequisite: Strength 13 or higher",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "Strength 13 or higher",
+        "body_md": "*Prerequisite: Strength 13 or higher*\n\nYou've developed the skills necessary to hold your own in close-­‐‑quarters grappling. You gain the following benefits:\n\n- You have advantage on attack rolls against a creature you are grappling.\n- You can use your action to try to pin a creature grappled by you. To do so, make another grapple check. If you succeed, you and the creature are both restrained until the grapple ends."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Agonizing Blast",
+      "description": "Prerequisite: eldritch blast cantrip",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (eldritch blast cantrip When you cast eldritch blast, add your Charisma)",
+        "body_md": "*Prerequisite:* eldritch blast *cantrip*\n\nWhen you cast *eldritch blast*, add your Charisma modifier to the damage it deals on a hit."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Armor of Shadows",
+      "description": "You can cast mage armor on yourself at will, without expending a spell slot or material components.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *mage armor* on yourself at will, without expending a spell slot or material components."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Ascendant Step",
+      "description": "Prerequisite: 9th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (9th level You can cast levitate on yourself at will, without)",
+        "body_md": "*Prerequisite: 9th level*\n\nYou can cast *levitate* on yourself at will, without expending a spell slot or material components."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Beast Speech",
+      "description": "You can cast speak with animals at will, without expending a spell slot.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *speak with animals* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Beguiling Influence",
+      "description": "You gain proficiency in the Deception and Persuasion skills.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You gain proficiency in the Deception and Persuasion skills."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Bewitching Whispers",
+      "description": "Prerequisite: 7th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (7th level You can cast compulsion once using a warlock spell)",
+        "body_md": "*Prerequisite: 7th level*\n\nYou can cast *compulsion* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Book of Ancient Secrets",
+      "description": "Prerequisite: Pact of the Tome feature",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (Pact of the Tome feature You can now inscribe magical rituals in your Book of)",
+        "body_md": "*Prerequisite: Pact of the Tome feature*\n\nYou can now inscribe magical rituals in your Book of Shadows. Choose two 1st-­‐‑level spells that have the ritual tag from any class's spell list (the two needn't be from the same list). The spells appear in the book and don't count against the number of spells you know. With your Book of Shadows in hand, you can cast the chosen spells as rituals. You can't cast the spells except as rituals, unless you've learned them by some other means. You can also cast a warlock spell you know as a ritual if it has the ritual tag. On your adventures, you can add other ritual spells to your Book of Shadows. When you find such a spell, you can add it to the book if the spell's level is equal to or less than half your warlock level (rounded up) and if you can spare the time to transcribe the spell. For each level of the spell, the transcription process takes 2 hours and costs 50 gp for the rare inks needed to inscribe it."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Chains of Carceri",
+      "description": "Prerequisite: 15th level, Pact of the Chain feature",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (15th level, Pact of the Chain feature You can cast hold monster at will—targeting a)",
+        "body_md": "*Prerequisite: 15th level, Pact of the Chain feature*\n\nYou can cast *hold monster* at will—targeting a celestial, fiend, or elemental—without expending a spell slot or material components. You must finish a long rest before you can use this invocation on the same creature again."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Devil's Sight",
+      "description": "You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Dreadful Word",
+      "description": "Prerequisite: 7th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (7th level You can cast confusion once using a warlock spell)",
+        "body_md": "*Prerequisite: 7th level*\n\nYou can cast *confusion* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Eldritch Sight",
+      "description": "You can cast detect magic at will, without expending a spell slot.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *detect magic* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Eldritch Spear",
+      "description": "Prerequisite: eldritch blastcantrip",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (eldritch blast cantrip When you cast eldritch blast, its range is 300 feet.)",
+        "body_md": "*Prerequisite:* eldritch blast*cantrip*\n\nWhen you cast *eldritch blast*, its range is 300 feet."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Eyes of the Rune Keeper",
+      "description": "You can read all writing.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can read all writing."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Fiendish Vigor",
+      "description": "You can cast false life on yourself at will as a 1st-­‐‑level spell, without expending a spell slot or material components.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *false life* on yourself at will as a 1st-­‐‑level spell, without expending a spell slot or material components."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Gaze of Two Minds",
+      "description": "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use yo…",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use your action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. While perceiving through the other creature's senses, you benefit from any special senses possessed by that creature, and you are blinded and deafened to your own surroundings."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Lifedrinker",
+      "description": "Prerequisite: 12th level, Pact of the Blade feature",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (12th level, Pact of the Blade feature When you hit a creature with your pact weapon, the)",
+        "body_md": "*Prerequisite: 12th level, Pact of the Blade feature*\n\nWhen you hit a creature with your pact weapon, the creature takes extra necrotic damage equal to your Charisma modifier (minimum 1)."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Mask of Many Faces",
+      "description": "You can cast disguise self at will, without expending a spell slot.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *disguise self* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Master of Myriad Forms",
+      "description": "Prerequisite: 15th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (15th level You can cast alter self at will, without expending a)",
+        "body_md": "*Prerequisite: 15th level*\n\nYou can cast *alter self* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Minions of Chaos",
+      "description": "Prerequisite: 9th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (9th level You can cast conjure elemental once using a warlock)",
+        "body_md": "*Prerequisite: 9th level*\n\nYou can cast *conjure elemental* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Mire the Mind",
+      "description": "Prerequisite: 5th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (5th level You can cast slow once using a warlock spell slot.)",
+        "body_md": "*Prerequisite: 5th level*\n\nYou can cast *slow* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Misty Visions",
+      "description": "You can cast silent image at will, without expending a spell slot or material components.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *silent image* at will, without expending a spell slot or material components."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "One with Shadows",
+      "description": "Prerequisite: 5th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (5th level When you are in an area of dim light or darkness,)",
+        "body_md": "*Prerequisite: 5th level*\n\nWhen you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Otherworldly Leap",
+      "description": "Prerequisite: 9th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (9th level You can cast jump on yourself at will, without)",
+        "body_md": "*Prerequisite: 9th level*\n\nYou can cast *jump* on yourself at will, without expending a spell slot or material components."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Repelling Blast",
+      "description": "Prerequisite: eldritch blast cantrip",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (eldritch blast cantrip When you hit a creature with eldritch blast, you can)",
+        "body_md": "*Prerequisite:* eldritch blas*t cantrip*\n\nWhen you hit a creature with *eldritch blast*, you can push the creature up to 10 feet away from you in a straight line."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Sculptor of Flesh",
+      "description": "Prerequisite: 7th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (7th level You can cast polymorph once using a warlock spell)",
+        "body_md": "*Prerequisite: 7th level*\n\nYou can cast *polymorph* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Sign of Ill Omen",
+      "description": "Prerequisite: 5th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (5th level You can cast bestow curse once using a warlock spell)",
+        "body_md": "*Prerequisite: 5th level*\n\nYou can cast *bestow curse* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Thief of Five Fates",
+      "description": "You can cast bane once using a warlock spell slot. You can't do so again until you finish a long rest.",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "You can cast *bane* once using a warlock spell slot. You can't do so again until you finish a long rest."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Thirsting Blade",
+      "description": "Prerequisite: 5th level, Pact of the Blade feature",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (5th level, Pact of the Blade feature You can attack with your pact weapon twice, instead)",
+        "body_md": "*Prerequisite: 5th level, Pact of the Blade feature*\n\nYou can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Visions of Distant Realms",
+      "description": "Prerequisite: 15th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (15th level You can cast arcane eye at will, without expending a)",
+        "body_md": "*Prerequisite: 15th level*\n\nYou can cast *arcane eye* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Voice of the Chain Master",
+      "description": "Prerequisite: Pact of the Chain feature",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (Pact of the Chain feature You can communicate telepathically with your)",
+        "body_md": "*Prerequisite: Pact of the Chain feature*\n\nYou can communicate telepathically with your familiar and perceive through your familiar's senses as long as you are on the same plane of existence. Additionally, while perceiving through your familiar's senses, you can also speak through your familiar in your own voice, even if your familiar is normally incapable of speech."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Whispers of the Grave",
+      "description": "Prerequisite: 9th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (9th level You can cast speak with dead at will, without)",
+        "body_md": "*Prerequisite: 9th level*\n\nYou can cast *speak with dead* at will, without expending a spell slot."
+      },
+      "reference": "SRD 5.1"
+    },
+    {
+      "name": "Witch Sight",
+      "description": "Prerequisite: 15th level",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock (15th level You can see the true form of any shapechanger or)",
+        "body_md": "*Prerequisite: 15th level*\n\nYou can see the true form of any shapechanger or creature concealed by illusion or transmutation magic while the creature is within 30 feet of you and within line of sight."
+      },
+      "reference": "SRD 5.1"
+    }
+  ]
+}

@@ -24,8 +24,8 @@ REPO_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 async def test_ingest_a5e_json_catalogs_is_idempotent_and_complete(db_session, test_user):
     report1 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))
-    assert report1["files"] == 37
-    assert report1["inserted"] > 4650
+    assert report1["files"] == 42
+    assert report1["inserted"] > 5150
 
     # Second run updates in place with zero duplicates.
     report2 = await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "a5e"))

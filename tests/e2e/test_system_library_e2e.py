@@ -72,6 +72,7 @@ def test_system_library_granular_per_system_tabs(
     expect(page.get_by_role("tab", name=re.compile(r"Weapons \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Armor \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Vehicles & Mounts \("))).to_be_visible()
+    expect(page.get_by_role("tab", name=re.compile(r"Options & Feats \("))).to_be_visible()
     expect(page.get_by_role("tab", name=re.compile(r"Classes & Destinies \("))).to_be_visible()
 
     # Search A5e Spells & switch to Combat Maneuvers
@@ -102,3 +103,17 @@ def test_system_library_granular_per_system_tabs(
     page.get_by_text("Broadsword", exact=True).first.click()
     expect(page.get_by_text("Trait:").first).to_be_visible()
     expect(page.get_by_text('"base_major"')).to_have_count(0)
+
+    # 6. Direct per-system route: Ultramodern5 (Powers & Spells + Options & Feats from Martial Manual)
+    page.goto(f"{base}/library/um5")
+    expect(page.get_by_role("tab", name=re.compile(r"Powers & Spells \("))).to_be_visible(timeout=15000)
+    expect(page.get_by_role("tab", name=re.compile(r"Options & Feats \("))).to_be_visible()
+    page.get_by_placeholder("Search spell name, class, school, or effect…").fill("Bullet-Time")
+    expect(page.get_by_text("Bullet-Time").first).to_be_visible(timeout=10000)
+
+    page.get_by_role("tab", name=re.compile(r"Options & Feats \(")).click()
+    expect(page.get_by_text(re.compile(r"Showing \d+ of \d+ character options"))).to_be_visible(timeout=10000)
+    page.get_by_placeholder("Search class features, archetypes, heritages, cultures, backgrounds, feats, or ladders…").fill("Achievement Hunter")
+    expect(page.get_by_text("Achievement Hunter").first).to_be_visible(timeout=10000)
+    page.get_by_text("Achievement Hunter", exact=True).first.click()
+    expect(page.get_by_text("Proficiency in the History skill").first).to_be_visible()

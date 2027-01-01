@@ -33,6 +33,7 @@ from app.ui.components.library.gear_panels import (
     build_weapons_panel,
 )
 from app.ui.components.library.maneuvers_panel import build_maneuvers_panel
+from app.ui.components.library.options_panel import build_options_panel
 from app.ui.components.library.reference_panels import (
     build_reference_panel,
     build_shadow_amps_panel,
@@ -128,6 +129,8 @@ def _render_system_library(initial_system: str | None = None, initial_tab: str =
             return build_vehicles_panel(user, sys_key)
         if k == "shadow_amps":
             return build_shadow_amps_panel(user, sys_key)
+        if k == "options":
+            return build_options_panel(user, sys_key)
         if k == "reference":
             return build_reference_panel(user, sys_key)
         return None
@@ -138,7 +141,7 @@ def _render_system_library(initial_system: str | None = None, initial_tab: str =
             with ui.column().classes("gap-0"):
                 ui.label("System Library").classes("text-2xl font-bold text-white")
                 ui.label(
-                    "Browse rulebook spells, combat maneuvers, weapons, armor, magic items, vehicles, cards, and classes across every system."
+                    "Browse rulebook character options, class features, archetypes, heritages, cultures, backgrounds, feats, spells, maneuvers, gear, vehicles, cards, and classes across every system."
                 ).classes("text-xs text-slate-400")
 
             with ui.row().classes("items-center gap-2 flex-wrap"):
