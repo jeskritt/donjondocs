@@ -25,6 +25,7 @@ from app.services.library_browser_service import (
     filter_items_bucket,
     filter_malice_sets,
     filter_maneuvers,
+    filter_options_for_character,
     filter_shadow_amps,
     filter_spells_for_browser,
     filter_system_creatures,
@@ -295,3 +296,81 @@ async def test_load_character_editor_options_across_systems(db_session, test_use
     cb = await load_character_editor_options(db_session, SheetStyle.CARBON, owner_id=test_user.id)
     assert "Badlander" in cb["heritages"] and "Lab Rat" in cb["heritages"]
     assert "Merchant" in cb["backgrounds"] and "Merchant (Background)" not in cb["backgrounds"]
+
+
+async def test_filter_options_for_character_smart_defaults_and_override(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "dnd2024"))
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "um5"))
+
+    # 1. D&D 2024 Wizard (Elf, Sage, no archetype set yet)
+    d24_rows = list(await list_abilities(db_session, SheetStyle.DND5E_2024, owner_id=test_user.id))
+    wiz_archs, chips = filter_options_for_character(
+        d24_rows,
+        classes=["Wizard"],
+        ancestry="Elf",
+        background="Sage",
+        option_kind="archetype",
+        match_character=True,
+    )
+    arch_names = [r.name for r, _ in wiz_archs]
+    assert "Evoker (Wizard)" in arch_names
+    assert "Path of the Berserker (Barbarian)" not in arch_names
+    assert any("Wizard" in c for c in chips)
+
+    # Class features default to Wizard only (not Barbarian Rage)
+    wiz_feats, _ = filter_options_for_character(
+        d24_rows,
+        classes=["Wizard"],
+        option_kind="feature",
+        match_character=True,
+    )
+    assert all(inf["requirement"].lower().startswith("wizard") for _, inf in wiz_feats)
+    assert len(wiz_feats) >= 5
+
+    # Heritage & Background default to the character's set Elf / Sage
+    elf_only, _ = filter_options_for_character(d24_rows, ancestry="Elf", option_kind="heritage", match_character=True)
+    assert [r.name for r, _ in elf_only] == ["Elf"]
+    sage_only, _ = filter_options_for_character(d24_rows, background="Sage", option_kind="background", match_character=True)
+    assert [r.name for r, _ in sage_only] == ["Sage"]
+
+    # Custom/homebrew ancestry falls back cleanly to showing all 9 Species
+    custom_anc, _ = filter_options_for_character(d24_rows, ancestry="Starforged Homebrew", option_kind="heritage", match_character=True)
+    assert len(custom_anc) == 9
+
+    # Disabling `match_character` removes all restrictions (Wizard can view Barbarian subclass)
+    unfiltered_archs, chips_off = filter_options_for_character(
+        d24_rows,
+        classes=["Wizard"],
+        option_kind="archetype",
+        match_character=False,
+    )
+    assert len(unfiltered_archs) == 12
+    assert chips_off == []
+
+    # 2. UM5 archetypes are class-agnostic -> Grounder with no archetype sees all 37 archetypes!
+    um5_rows = list(await list_abilities(db_session, SheetStyle.UM5, owner_id=test_user.id))
+    um5_archs_all, _ = filter_options_for_character(
+        um5_rows,
+        classes=["Grounder"],
+        option_kind="archetype",
+        match_character=True,
+    )
+    assert len(um5_archs_all) == 37
+
+    # Once an archetype IS set on UM5, it narrows to that archetype (and Grounder class features)
+    um5_arch_one, _ = filter_options_for_character(
+        um5_rows,
+        classes=["Grounder"],
+        archetypes=["Animal Handler"],
+        option_kind="archetype",
+        match_character=True,
+    )
+    assert [r.name for r, _ in um5_arch_one] == ["Animal Handler"]
+    um5_gf, _ = filter_options_for_character(
+        um5_rows,
+        classes=["Grounder"],
+        option_kind="feature",
+        match_character=True,
+    )
+    assert len(um5_gf) >= 5
+    assert all(inf["requirement"] == "Grounder" for _, inf in um5_gf)

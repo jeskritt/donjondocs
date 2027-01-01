@@ -10,6 +10,7 @@ from app.rule_systems import short_label_for_style
 from app.services.global_items_service import list_abilities
 from app.services.library_browser_service import (
     ALL_5E_KEY,
+    extract_req_class,
     filter_character_options,
     resolve_styles_for_key,
 )
@@ -74,6 +75,7 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
         "book": "__all__",
         "option_kind": "__all__",
         "option_category": "__all__",
+        "req_class": "__all__",
         "limit": PAGE_SIZE,
         "expanded": set(),
     }
@@ -135,6 +137,13 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
             })
             cat_opts = {"__all__": "All Categories", **{c: c for c in cats}}
 
+            req_classes = sorted({
+                extract_req_class(info.get("requirement") or "")
+                for _, info in all_pairs
+                if info["option_kind"] in {"archetype", "feature"} and extract_req_class(info.get("requirement") or "")
+            })
+            cls_opts = {"__all__": "All Classes", **{c: c for c in req_classes}}
+
             with ui.row().classes(
                 "w-full items-center justify-between gap-2 flex-wrap px-3 py-2 rounded-lg bg-[#141420] border border-slate-800/80"
             ):
@@ -175,6 +184,19 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
                             ),
                         ).props("dense outlined dark options-dense").classes("w-48")
 
+                    if len(cls_opts) > 2 and state["option_kind"] in {"__all__", "archetype", "feature"}:
+                        ui.select(
+                            options=cls_opts,
+                            value=state["req_class"] if state["req_class"] in cls_opts else "__all__",
+                            label="Class",
+                            with_input=True,
+                            on_change=lambda e: (
+                                state.__setitem__("req_class", e.value or "__all__"),
+                                state.__setitem__("limit", PAGE_SIZE),
+                                _results.refresh(),
+                            ),
+                        ).props("dense outlined dark options-dense").classes("w-44")
+
                     if len(book_opts) > 2:
                         ui.select(
                             options=book_opts,
@@ -204,6 +226,7 @@ def build_options_panel(user: UserContext, system_key: str) -> Callable[[], None
                 source_book=state["book"],
                 option_kind=state["option_kind"],
                 option_category=state["option_category"],
+                req_class=state["req_class"],
             )
             total = len(matches)
             shown = matches[: state["limit"]]

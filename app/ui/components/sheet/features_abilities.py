@@ -14,7 +14,7 @@ from app.schemas.char_sheet_specific import (
     SubAbilityEntry,
 )
 from app.services.global_items_service import list_abilities
-from app.services.library_browser_service import filter_character_options
+from app.services.library_browser_service import filter_options_for_character
 from app.services.reorder_helpers import reorder_by_ordered_ids, sort_subset_in_place
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import _render_ability_tracker, render_plain_markdown
@@ -187,18 +187,16 @@ def _render_abilities_tab(state, cs, features, _save, user=None):
 
 
 async def _open_catalog_option_picker(state, cs, _save, user=None, source_options=None):
-    """Searchable modal to add seeded Character Options (Feats, Heritages, Cultures, Backgrounds, Archetypes, Ladders, Class Features) onto the sheet."""
+    """Searchable modal to add seeded Character Options onto the sheet with smart character-aware default filtering."""
     owner_id = getattr(user, "id", None) if user is not None else None
     async with service_session() as session:
         rows = list(await list_abilities(session, cs.style, owner_id=owner_id))
 
-    all_pairs = filter_character_options(rows)
-    present_kinds = {inf["option_kind"] for _, inf in all_pairs}
-    type_options: dict[str, str] = {"__all__": f"All ({len(all_pairs)})"}
-    for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
-        if k in present_kinds:
-            cnt = sum(1 for _, inf in all_pairs if inf["option_kind"] == k)
-            type_options[k] = f"{_OPTION_KIND_LABELS[k]} ({cnt})"
+    char_classes = [ce.name for ce in (cs.classes or []) if (ce.name or "").strip()]
+    char_archetypes = [ce.archetype for ce in (cs.classes or []) if (ce.archetype or "").strip()]
+    char_ancestry = (cs.race.ancestry or "").strip() if cs.race else ""
+    char_culture = (cs.race.culture or "").strip() if cs.race else ""
+    char_background = (cs.background or "").strip()
 
     valid_sources = set(source_options or DEFAULT_ABILITY_SOURCES)
 
@@ -206,9 +204,29 @@ async def _open_catalog_option_picker(state, cs, _save, user=None, source_option
         "rows": rows,
         "search": "",
         "option_kind": "__all__",
+        "match_character": True,
         "expanded": set(),
         "adding": False,
     }
+
+    def _compute_type_options() -> dict[str, str]:
+        cur_pairs, _ = filter_options_for_character(
+            picker_state["rows"],
+            classes=char_classes,
+            archetypes=char_archetypes,
+            ancestry=char_ancestry,
+            culture=char_culture,
+            background=char_background,
+            match_character=picker_state["match_character"],
+        )
+        all_pairs, _ = filter_options_for_character(picker_state["rows"], match_character=False)
+        present_kinds = {inf["option_kind"] for _, inf in all_pairs}
+        opts: dict[str, str] = {"__all__": f"All ({len(cur_pairs)})"}
+        for k in ("heritage", "culture", "background", "ladder", "archetype", "feat", "feature"):
+            if k in present_kinds:
+                cnt = sum(1 for _, inf in cur_pairs if inf["option_kind"] == k)
+                opts[k] = f"{_OPTION_KIND_LABELS[k]} ({cnt})"
+        return opts
 
     with ui.dialog() as dialog, ui.card().classes('w-full max-w-2xl').style(DIALOG_CARD_STYLE):
         with ui.row().classes('w-full items-center justify-between gap-2 mb-1'):
@@ -221,23 +239,58 @@ async def _open_catalog_option_picker(state, cs, _save, user=None, source_option
                 on_change=lambda e: (picker_state.__setitem__("search", e.value or ""), _list_view.refresh()),
             ).props('dense outlined dark clearable debounce=250').classes('flex-1 min-w-[200px]')
 
-            ui.select(
-                options=type_options,
-                value="__all__",
-                label="Type",
-                on_change=lambda e: (picker_state.__setitem__("option_kind", e.value or "__all__"), _list_view.refresh()),
-            ).props('dense outlined dark options-dense').classes('w-52')
+            @ui.refreshable
+            def _type_select():
+                t_opts = _compute_type_options()
+                cur_val = picker_state["option_kind"] if picker_state["option_kind"] in t_opts else "__all__"
+                ui.select(
+                    options=t_opts,
+                    value=cur_val,
+                    label="Type",
+                    on_change=lambda e: (picker_state.__setitem__("option_kind", e.value or "__all__"), _list_view.refresh()),
+                ).props('dense outlined dark options-dense').classes('w-52')
+
+            _type_select()
+
+        with ui.row().classes('w-full items-center justify-between gap-2 flex-wrap mt-1'):
+            match_switch = ui.switch(
+                "Match my character",
+                value=True,
+                on_change=lambda e: (
+                    picker_state.__setitem__("match_character", bool(e.value)),
+                    _type_select.refresh(),
+                    _list_view.refresh(),
+                ),
+            ).props('dense color=indigo-4').classes('text-xs text-slate-300')
 
         @ui.refreshable
         def _list_view():
-            matches = filter_character_options(
+            matches, chips = filter_options_for_character(
                 picker_state["rows"],
+                classes=char_classes,
+                archetypes=char_archetypes,
+                ancestry=char_ancestry,
+                culture=char_culture,
+                background=char_background,
                 search=picker_state["search"],
                 option_kind=picker_state["option_kind"],
+                match_character=picker_state["match_character"],
             )
-            ui.label(f"Showing {min(len(matches), 50)} of {len(matches)} options").classes('text-xs text-slate-400 mt-1')
+            with ui.row().classes('w-full items-center justify-between gap-2 flex-wrap mt-1'):
+                ui.label(f"Showing {min(len(matches), 50)} of {len(matches)} options").classes('text-xs text-slate-400')
+                if chips:
+                    with ui.row().classes('items-center gap-1 flex-wrap'):
+                        for ch in chips:
+                            ui.badge(ch, color="indigo-8").props('outline').classes('text-[11px]')
             if not matches:
-                ui.label("No matching catalog options.").classes('text-sm text-slate-400 italic py-4')
+                with ui.row().classes('w-full items-center gap-2 py-4'):
+                    ui.label("No matching catalog options.").classes('text-sm text-slate-400 italic')
+                    if picker_state["match_character"]:
+                        ui.button(
+                            "Show all options",
+                            on_click=lambda: setattr(match_switch, "value", False),
+                            color="primary",
+                        ).props('flat dense no-caps')
                 return
 
             with ui.column().classes('w-full gap-1.5 mt-1 pr-1').style('max-height: 420px; overflow-y: auto;'):

@@ -1,0 +1,556 @@
+{
+  "style": "Carbon 2185",
+  "kind": "abilities",
+  "items": [
+    {
+      "name": "Sengoku (Daimyo)",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nThe sengoku are weapons experts capable of using them in such a way that makes them even more deadly.\n\n### Superheated Weaponry\n\nYour focus allows you to strike foes at their weakest and wield weapons in a dangerous state. At 3rd level, while using fury, once per turn when you hit a creature with a ranged weapon attack you can deal an additional 1d6 damage (same damage type) to the target.\n\n### Heavy Gunner\n\nYou know how to wield the heaviest of weapons with little problem. Starting at 6th level, as a bonus action you may choose to ignore damage reduction of armor when firing a heavy weapon. You may use this a number of times per day equal to your People modifier. You regain all expended uses of this ability at the end of a long rest.\n\n### Walking Platform\n\nAt 10th level your training in heavy weapons is unmatched. You ignore penalties of long range and all cover except total cover when firing a heavy weapon."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sugo (Daimyo)",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nThe sugo is the real deal when it comes to taking damage. It's as if they don't feel pain the same way as normal people.\n\n### Ballistic Fury\n\nYou have learned to ignore all but the most serious of pain. Starting at 3rd level, in addition to the regular resistances, your fury ability grants you resistance to ballistic, fire, and radiation damage.\n\n### Furious Focus\n\nYour fury gives clarity whilst others lose their way. Starting at 6th level you cannot be ghosted while in a fury. If you enter fury while being ghosted, the effect is suspended until the fury ends.\n\n### Fever Pitch\n\nYou know how to inspire confidence and work together to bring down the largest of foes. At 10th level your fury inspires others to fight harder. Whenever a creature spends a rally die within 60ft. of you, they roll with advantage.\n\n### Unstoppable\n\nYou are a juggernaut on the battlefield stopping at nothing to obtain victory. Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Combat Medic (Doc)",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nThe combat medic focuses on combat support and taking out enemies. They are the toughest docs in the field.\n\n### Bonus Proficiency\n\nWhen you choose this specialty at level 1, you gain proficiency with heavy armor, assault rifles, and combat shotguns.\n\n### Distraction\n\nYou know how to create a distraction to keep allies alive. Beginning at 1st level, when you, or an ally is attacked by a creature that you can see within 30ft. of you, you can use your reaction to impose disadvantage on the attack roll. You can use this feature a number of times equal to your Tec modifier. You regain all expended uses after a long rest.\n\n### Precision Aiming\n\nStarting at 3rd level, you can focus all you know about medicine and engineering to deal extra damage to vulnerable parts of your target. When you hit with an attack you automatically deal maximum damage for that attack. Once you use this ability, you must finish a short or long rest before you can use it again.\n\n### Head Down, Hard At Work\n\nYou've learned to utilise cover more effectively when administering aid. Starting at 6th level, when behind any cover, if you take the Dodge action or spend your action healing another creature you count as being in total cover until the end of your next turn.\n\n### Defensive Combat\n\n### Experience\n\nYou have learned to keep yourself safe in the field and know when to move or stay still. At 10th level you may take the Dash, Dodge, Disengage, or Hide action as a bonus action on your turn."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cybersurgeon (Doc)",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nThe cybersurgeon focuses on healing creatures and using advanced cybernetics.\n\n### Boosted Healing\n\nYou have developed extremely advanced nanobots for use with your medical implant. At 1st level, when using your Basic Healing ability, the creature regains a number of hit points equal to 2d8 + your Tec modifier.\n\n### Bedside Manner\n\nAt 1st level, you gain proficiency in one additional language, and two skills of your choice from the following: Bureaucracy, Investigation, Persuasion, Presence, Sense Motive.\n\n### Touch Of Respite\n\nYou have learnt to alleviate symptoms and strengthen one's immune system. Starting at 3rd level, as an action you are able to touch a willing creature and either cure them of one disease, or give them five temporary hit points. The temporary hit points last for 1 hour, or until they are depleted. You may use this ability a number of times equal to your Tec modifier. You regain all expended uses at the end of a Long Rest.\n\n### Cybernetics Specialists\n\nYou are an expert at restoring the flesh and treating cybernetics. Starting at 6th level, whenever you restore hit points to a creature that has tier 1 or above cybernetic implants they regain additional hit points equal to the number of those implants.\n\n### Multiprocess Cybernetic\n\n### Treatment\n\nYou program dozens of microscopic nanobots capable of healing the wounds of multiple creatures with a quick burst of processing power. At 10th level, as an action choose up to six creatures in a 30ft. radius. Each target regains hit points equal to 3d8 + your Tec ability modifier. You may use this feature once per long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Marine (Enforcer)",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nThe Marine is trained to use one type of weapon better than any other. Marines form a bond with their weapon of choice.\n\n### Specialized Shooting\n\nAt 2nd level, you choose a weapon type to specialize in: For example, pistols, or assault rifles. When using a specialized weapon, you deal extra damage of the same type as the weapon, equal to half your level, rounded down. For example: at level 2, you deal an additional +1 damage, at level 4 you deal +2.\n\n### Deadshot\n\nYou know your gun better than the back of your hand. From 7th level, when you score a critical hit with your specialized firearm type, you do not need to roll damage dice and instead deal maximum damage.\n\n### Broad Firing Solution\n\nYou are an expert with firearms and know how to land perfect shots. Starting at 10th level, whenever you take the attack action using your specialized weapon type, you may make an additional attack as a bonus action using that weapon."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rapid Deployment (Enforcer)",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nA Rapid Deployment archetype is tough as nails. These make up the bulk of combatants on the streets of San Francisco – on both sides of the law.\n\n### Improved Critical\n\nAt 2nd level, your weapon attacks score a critical hit on a roll of 19 or 20.\n\n### Unparalleled Athleticism\n\nStarting at 7th level, you can add half your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus. In addition, when you make a running long jump, the distance you can cover increases by a number of feet equal to your Strength modifier.\n\n### Master Critical\n\nStarting at 10th level, you know how to bring the enemy down with the right strike. Whenever you score a critical hit you deal 3x the damage, instead of the normal 2x.\n\n### Extra Attack\n\nBeginning at 5th level, you can attack twice, instead of once, whenever you take the attack action on your turn.\n\n### Tough To Kill\n\nStarting at 9th level, you are determined to stay alive no matter what happens. If you are reduced to 0 hit points or are killed outright, you can make a DC 10 Fortitude saving throw. On a success you regain 1 hit point and consciousness. Once you have used this feature you must complete a long rest before you are able to do so again."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Street Samurai (Enforcer)",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nA swordsman rejects guns, and ranged weapons, preferring the more honorable blade-based combat.\n\n### Bonus Proficiency\n\nYou know all about the history of swordplay. When you select this archetype, you gain proficiency in History. In addition, whenever you make a History check to recall knowledge about bladed weapons, you double your proficiency bonus.\n\n### Bladed Damage\n\nYou've learned to strike vital organs with bladed weapons. Whenever you hit with a melee attack using a bladed weapon, you deal an additional damage die as shown below. The additional dice you roll changes as you gain enforcer levels: At 2nd level the additional die is 1d4. At 5th level the die is 1d6, and at 10th level, 1d8.\n\n### Way Of The Blade\n\nYou flow like a dancer using a blade. Starting at 7th level, whenever you take the attack action using a bladed weapon, you may make an additional attack with the same weapon as a bonus action.\n\n### Sword Mastery\n\nStarting at 10th level your skill with a bladed weapon is unparalleled. Whenever you take the attack action with a bladed weapon you may Dash or Disengage without using an action or bonus action."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Combat Hacker (Hacker)",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nThe Combat Hacker focuses on combining gunplay with hacking exploits to control the battlefield and take out enemies.\n\n### Weapon Proficiency\n\nAt 3rd level when you select this archetype, you can select one weapon type with which to become proficient.\n\n### Fighting Style\n\nAlso at 3rd level, you adopt a particular style of fighting as your specialty. Choose a fighting style from the list of optional features. You can't take the same Fighting Style option more than once, even if you get to choose again.\n\n### Marksman\n\nYou gain a +2 bonus to attack rolls you make with Ranged Weapons.\n\n### Defensive\n\nWhile you are wearing armor, you gain a +1 bonus to armor class.\n\n### Point Blank Shooter\n\nYou suffer no penalties from making ranged attacks at close range. When making a ranged attack while you are within 5ft. of the target, you do not have disadvantage on the attack roll.\n\n### Extra Attack\n\nBeginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.\n\n### Neurotoxic Weapons\n\nYou have learned to treat your weapons with a special chemical designed to disconnect a creature from it's neural augmentation. At 10th level you deal an additional 1d6 psychic damage to the first creature you hit with a melee or ranged weapon at-tack a turn."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Robomancer (Hacker)",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nThe Robomancer uses advanced robotics to aid in and out of combat.\n\n### Robotics Proficiency\n\nWhen you choose this speciality at level 3, you gain proficiency with the Robotics and Mechanics skills.\n\n### Robotic Companion\n\nAt 3rd level, you are able to construct a robotic companion that is neurolinked to you. With 4 hours of work, and 75 000₩ of materials, you are able to construct a companion to aid you. You can select your robotic companion from the following two options: a **Multi-Rotor Combat**\n\n**Drone**, **Canine Mech,** or a**Mini-Spiderbot.** As you built it and programmed the AI, you determine the personality of your robotic companion. You can only have one robotic companion at a time. If your robotic companion is destroyed, you are able to repair it, or rebuild it for 25 000₩ with 2 hours of work.\n\n### Companion Bond\n\nYour robotic companion rolls its own initiative, but you control it. Your robotic companion obeys your commands, which you send via neurolink, as best it can. Your companion has advanced AI and is capable of making its own decisions if you cannot command it. Your companion uses your proficiency bonus in place of its own, it also adds half your level rounded up to its AC and damage rolls, and is considered proficient with all saving throws. You can telepathically communicate with your robotic companion via your neurolink and, as an action you can see and hear what it does until the start of your next turn. While doing so, your body is blind and deaf. Each time you gain a new level, the robotic companion gains an additional hit die, and new hitpoints. When you gain a Character Improvement, your companion also gains a Character Improvement.\n\n### Team Attack\n\nBeginning at 5th level, whenever you take the Attack action on your turn, your robotic companion can use its reaction to perform an attack simultaneously.\n\n### Advanced Processing\n\n### Units\n\nYou have learnt to control multiple units at the same time. From 10th level you may construct and use an additional robotic companion. You must issue the same command to both of your companions via basic neurolinks, or you can telepathically communicate with your robotic companions via your neurolink and, as an action you can see and hear what they do until the start of your next turn. While doing so, your body is blind and deaf."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Journalist (Investigator)",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nNews is everywhere, fake or real, live chats and dead blog posts. The people deserve to know the truth, or whatever version of it suits you. That's where the investigative journalist comes in. Wherever there's a story of corporate corruption or criminal activity the journalist is there exposing it to the world; even at the risk of making powerful enemies.\n\n### Trained Wiretapping\n\nEvery journalist knows how to do at least a little hacking, it helps get to the bottom of all hidden networks. At 3rd level you gain access to two of the exploits from the Hacker class, and two botnets. You gain the Computer Interface exploit and one other of your choice. The saving throw for your Exploits is 8 + your Proficiency Bonus + your Tec Modifier.\n\n### Deductive Reasoning\n\nYou have learned to work backwards through a crime scene making logical jumps that elude others. Starting at 7th level once per day you may make a DC 15 Mind saving throw about a crime or investigation. On a fail you stretch yourself too far and are stunned for 1 minute as your mind tries to calculate too many possibilities. On a successful save, you can ask the GM up to five questions. You must ask your questions within the next minute. The GM answers each question with one word, such as yes, no, maybe, never, irrelevant, unclear. If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer. You regain this ability at the end of a long rest.\n\n### Journalistic Integrity\n\nAs a journalist you know how to ignore the bluster of those around you and can keep a cool head to remember the situation. Starting at 6th level you have advantage on saving throws made against the frightened condition. Additionally you can ignore attempts to intimidate you using the intimidation skill.\n\n### Dedicated\n\nYou have learned how to focus through even the worst trauma. Starting at 9th level you gain proficiency in mind saving throws, if you already have proficiency with mind saving throws you instead gain proficiency with fortitude saves. If you already are proficient in both mind and fortitude saves, increase your hit point maximum by two per character level.\n\n### Get To The Bottom Of This\n\nYou know how to get your hands on secrets that others would rather keep buried either through hacking their security software, or through advanced interrogation techniques. At 10th level you gain two more botnets, and learn the Master Ghosting and Master Computer Interface exploits from the Hacker class."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Private Investigator (Investigator)",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nEveryday someone in the city gets into trouble way above their pay grade. A kid goes missing, kidnapped by some shady gang, and the cops won't do anything about it. Maybe they're in on it. At this point there's only one place to turn: a private investigator.\n\n### Bonus Proficiency\n\nThe street has taught you a trick or two and you play fast and loose with your hands. You gain proficiency with Investigation and Sleight of Hand. If you already have proficiency in either of these skills then your proficiency bonus is doubled with that skill.\n\n### Preferred Mark\n\nYou are an expert at tracking and following particular individuals. Beginning at 3rd level you can choose a particular group with which you are an expert about. Choose one from the following list: Civilians, Corporate, Criminal, Synthetics, Machines. You gain advantage on Intelligence checks to follow, or learn information about your marks activities. You gain an additional preferred mark at 9th level. Additionally if you successfully hit a creature which is one of your marks you may accurately follow that creature within a 1 mile radius. Only one creature may be subject to this effect at a time, it ends when the target gets outside of the 1 mile radius, the target becomes incapacitated, or you take a long rest.\n\n### Can I Talk To You For A\n\n### Minute?\n\nYou're an expert in talking your way into areas and places you don't belong. Starting at 6th level you gain advantage on presence, deception, and disguise kit checks made to hide or alter your identity.\n\n### Killer Instincts\n\nYou know more than you ever thought possible about your preferred marks. Starting at 9th level you gain a +2 bonus to hit and a +2 bonus to damage dealt against your marks.\n\n### Expert Shadow\n\nYou have learned to hide in and move between shadows with ease. From 10th level you gain proficiency with the stealth skill. If you already have proficiency with the stealth skill your proficiency bonus is doubled for this skill, and you can take the hide action as a bonus action. Additionally making ranged attacks while hidden only reveals your location if the attacks hit."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Smuggler (Scoundrel)",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nSmugglers are witty, quick thinking Scoundrels. Speed is everything in combat. The faster your reflexes, the more likely you are to survive.\n\n### Shoot First\n\nAt 3rd level when you chose this archetype, you gain proficiency with initiative. You add your proficiency modifier to any initiative rolls.\n\n### Run And Gun\n\nStarting at 3rd level, if you move çat least 10 feet in any direction during your turn, you gain a +1 bonus to damage rolls until the start of your next turn.\n\n### Dodge And Weave\n\nStarting at 7th level your movement speed increases by 5ft. Additionally if you take the dash action on your turn, the next ranged attack roll made against you has disadvantage to hit until the start of your next turn.\n\n### Expert Maneuvers\n\nYou know how to pilot practically anything. At 10th level you gain proficiency in Vehicles (Aircraft) and Vehicles (Land). Whilst piloting a vehicle you add your dexterity bonus to its armor class. If you already have proficiency in these skills, your proficiency bonus is doubled for them."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Stuntman (Scoundrel)",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nStuntmen use their agility and dexterity to move around the battlefield during combat.\n\n### Stunt Jump\n\nAt 3rd level when you choose this archetype, jumping or falling through panes of glass no longer deals you damage, and additionally, any damage taken from jumping or falling out of windows is halved.\n\n### Stunt Shooting\n\nStarting at 3rd level, ranged attacks made while diving or falling have a higher chance to hit their targets. While jumping or falling, you have a +1 bonus to hit ranged attack rolls provided that you travel at least 5 feet during the jump or fall that turn.\n\n### Trained Jumping\n\nStarting at 7th level you are an expert at jumping and may use your dexterity ability score instead of your strength ability score when calculating jump distances.\n\n### Orbital Jump\n\nFrom 10th level you are prepared to land in any situation and ready for the worst of falls. Any time you would take fall damage, reduce that damage by 100 points. Additionally whilst falling you are capable of taking the attack action as a reaction once per fall."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Troublemaker (Scoundrel)",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Subclass",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nA troublemaker is a special kind of scoundrel that's quite a bit tougher than usual.\n\n### Bonus Proficiencies\n\nStarting at level 3, choosing this archetype grants you proficiency in medium armor, assault rifles, sniper rifles and combat shotguns.\n\n### Finish Him\n\nAlso starting at 3rd level, you can make a Sneak Attack with any weapon in which you are proficient.\n\n### Kick'Em Down\n\nYou know how to shoot at downed targets to make sure they stay down. Starting at 7th level you no longer suffer penalties to make ranged attack rolls against prone targets.\n\n### Dirty Fighting\n\nYou fight dirty to keep yourself alive. Starting at 10th level whenever you hit with a melee attack the target of the attack must make a Fortitude save with a DC equal to 8+ your Proficiency Bonus + your Dexterity Modifier or they gain one of the following negative buffs of your choice. • They become stunned until the start of their next turn • They are blinded until the end of your next turn • They gain the poisoned condition for 1d4+1 rounds\n\n### Evasion\n\nBeginning at 9th level, you can nimbly dodge out of the way of certain area effects, such as a gas explosion. When you are subjected to an effect that allows you to make a reflex saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Danger Sense",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nAt 2nd level, you gain an uncanny sense of nearby threats. You have advantage on Reflex saving throws against effects that you can see, such as traps and explosions. To gain this benefit, you cannot be blinded, deafened, or incapacitated."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Extra Attack",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nBeginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fury",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nIn battle, you fight with primal ferocity. On your turn, you can enter a fury as a bonus action. While in a fury, you gain the following benefits: • You have advantage on Strength checks and Fortitude saving throws. • When you make a weapon attack using Strength, you gain a +2 bonus to the damage roll. This bonus increases to +3 at level 9. • You have resistance to bludgeoning, piercing, and slashing damage. Your fury lasts for one minute. It ends early if you are knocked unconscious, or if your turn ends and you haven't attacked a hostile creature or taken damage since your last turn. You can also end your fury on your turn as a bonus action. Once you spend the maximum number of furies for your daimyo level, you must finish a long rest before you can engage fury again. You may fury two times beginning at 1st level."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Keep Your Head",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nStarting at 7th level, your allies are motivated by your very presence. Allies within 60ft. of you have advantage on savings throws against being ghosted."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rallying Cry",
+      "description": "Class: Daimyo",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Daimyo",
+        "body_md": "**Class:** Daimyo\n\nA natural leader, you're able to rally your allies. Beginning at 2nd level you can use a bonus action on your turn to choose one ally within 60ft. who **THE DAIMYO** **PROFICIENCY** **LEVEL** **BONUS** **FURIES** **FEATURES** Fury Danger Sense, Rallying Cry Daimyo Focus Character Improvement Extra Attack Focus Feature Keep Your Head Character Improvement Unstoppable Focus Feature 1st 2nd +2 +2\n\n3rd 4th +2 +2\n\n5th 6th 7th 8th +3 +3 +3 +4\n\n9th 10th +4 +4\n\ncan hear you, or on ally connected to you by a neurolink. That ally gains one d8 rally die. Once within the next 10 minutes, the affected ally can roll the rally die and add the number rolled to one ability check, attack roll, or saving throw it makes. The affected ally can wait until after it rolls the d20 before deciding to use the rally die but must decide before the GM says whether the roll succeeds or fails. Once the rally die is rolled, it is lost. A creature can have only one rally die at a time. You can use this feature a number of times equal to your People modifier (a minimum of once). You regain any expended uses when you finish a long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cybernetics Expert",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nAt 2nd level, you gain the ability to repair cybernetics, computers, and tech. You can use a bonus action and expend one 'part' worth 100₩ to repair a single break or tear in an object that you are touching, such as a broken display, a severed cybernetic finger, or a smashed light. The break or tear may be no larger than 1 foot in any dimension for the repair to work."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Expertise (Doc)",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nAt 3rd level, choose two of your skill proficiencies. Your proficiency bonus is doubled for the chosen proficiencies."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Line Of Sight Stabilizers",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nBeginning at 7th level, you have developed microtechnology that can fly to and stabilize an injured creature. As an action choose an unconscious creature within 30ft. of you and not behind total cover. That creature is stabilized. In 1d4 rounds the target also regains 1 hit point and returns to consciousness. You may use this feature a number of times equal to your Tec ability modifier (minimum 1). You regain all expended uses of this ability at the end of a short or long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Long Ranged Strike",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nBeginning at 5th level, you reverse-engineer your medical implant with the option to deal serious damage. As an action, you can shoot a beam of life draining energy from your palm. You are proficient in this attack. Make a ranged attack against a target within 150ft. On a hit, the target takes 3d10 radiation damage. You can use your medical implant this way three times before completing a long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Medical Implant",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nYou have a medical implant in the palm of your hand that grants abilities others do not have. Originally designed for surgeons, these medical implants have become more and more popular and use specialised nanobots to heal. You can use yours in multiple ways depending on your specialty, but all implant users are capable of at least the following two abilities from first level.\n\n**BASIC HEALING** Using an action you touch a willing creature. That creature regains a number of hit points equal to 1d8 + your Tec modifier. You can use this ability twice before completing a short or long rest.\n\n**QUICK HEAL** Using a dangerous modified stimulant you are capable of helping those around you rapidly. As a bonus action you may touch a willing creature, allowing it to regain 1d4 hit points per level of doc that you possess. You can use this ability a number of times equal to 2 + your Tec modifier (minimum 2). You regain all expended uses of this ability at the end of a short or long rest. **THE DOC** **PROFICIENCY** **LEVEL** **BONUS** **FEATURES** Specialty, Medical Implant Cybernetics Expert, Patch 'em up Specialist Feature, Expertise Character Improvement Medical Implant: Long Ranged Strike Specialist Feature Medical Implant: Line of Sight Stabilizers Character Improvement Medical Implant: H.A.R.S. Specialist Feature 1st 2nd +2 +2\n\n3rd 4th 5th +2 +2 +3\n\n6th 7th +3 +3\n\n8th 9th 10th +4 +4 +4"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Patch 'Em Up",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nStarting at 2nd level, you can aid your allies when they take a short rest. At the end of a short rest, each creature that you have shared the rest with may gain an additional 2d4 hit points. This healing increases to 3d4 at 8th level, to 4d4 at 10th level."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Resuscitation Software",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nYou have learned to program nanobots that you can inject to save all but the most critically injured creatures. At 9th level you may touch a creature tha has been dead for no longer than 10 minutes. The bots cost 20 000₩ of medical supplies per use, and the target returns to life with 1 hit point. This effect cannot return a creature to life that has died of old age, nor can it restore any missing body parts."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Specialty",
+      "description": "Class: Doc",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Doc",
+        "body_md": "**Class:** Doc\n\nAt 1st level, you choose your specialty. Each specialty gives different abilities."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Action Surge",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nStarting at 3rd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action. Once you use this feature, you must finish a short or long rest before you can use it again."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Combat Archetype",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nAt 2nd level, you choose your combat archetype. Each archetype gives different abilities."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Fighting Style",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nYou adopt a particular style of fighting as your specialty. Choose a fighting style from the list of optional features. You can't take the same Fighting Style option more than once, even if you get to choose again.\n\n### Marksman\n\nYou gain a +2 bonus to attack rolls you make with ranged weapons.\n\n### Defensive\n\nWhile you are wearing armor, you gain a +1 bonus to armor class.\n\n### Dueling\n\nWhen you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.\n\n### Heavy Weapon Specialist\n\nWhen you roll a 1 or 2 on a damage die for an attack you make with a heavy weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. **THE ENFORCER**\n\n**LEVEL** **PROFICIENCY BONUS** **FEATURES** Fighting Style, Second Wind Combat Archetype Action Surge Character Improvement Extra Attack Character Improvement Combat Archetype Feature Character Improvement Tough to Kill Combat Archetype Feature 1st +2\n\n2nd 3rd 4th 5th 6th 7th +2 +2 +2 +3 +3 +3\n\n8th 9th 10th +4 +4 +4\n\n### Two-Weapon Fighting\n\nWhen you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack if you add it to the first.\n\n### Point Blank Shooter\n\nYou suffer no penalties from making ranged attacks at close range. When making a ranged attack while you are within 5ft. of the target, you do not have disadvantage on the attack roll."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Second Wind",
+      "description": "Class: Enforcer",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Enforcer",
+        "body_md": "**Class:** Enforcer\n\nYou have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your enforcer level. Once you use this feature, you must finish a short rest or long rest before you can use it again."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Exploit Mastery",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nOnce you reach level 9, you are a master of exploits and gain access to expert exploits. You may now consider expert exploits as options when learning new exploits. These work in the same way as your current exploits but are significantly more powerful.\n\n### Expert Exploit\n\n**Master Ghosting**\n\n**Range.** 60ft.\n\n**Duration.** 1 minute You have learned to take complete control of a target's neural network. Choose one creature you can see in range. It must succeed on a Mind saving throw or be ghosted by you for the duration. While the target is ghosted, you have a neuropathic link with it as long as the two of you are within 5 miles. You can use this neuropathic link to issue commands to the creature while you are conscious (no action required), which it does its best to obey. You can specify a simple and general course of action, such as \"Attack that man\" \"Run over there,\" or \"Fetch that object.\" If the target completes the order and doesn't receive further direction from you, it defends and preserves itself to the best of its ability. You can use your action to take total and precise control of the target. Until the end of your next turn, the target takes only the actions you choose, and doesn't do anything that you don't allow it to do. During this time, you can also cause the target to use a reaction, but this requires you to use your own reaction as well.\n\n**Bio Augment Paralysis**\n\n**Range.** 60ft.\n\n**Duration.** 1 minute Using a process similar to ghosting you take control of a creature's augmentations, and cause joints to harden. The target must succeed on a Mind saving throw or be paralyzed for the duration. At the end of each of its turns, the target can make another Mind saving throw. On a success, the effect ends. Targets made entirely of metal and those with augmentations on all four limbs have disadvantage on this saving throw.\n\n**Mental Manipulation**\n\n**Range.** 30ft.\n\n**Duration.** 1 minute (special) You attempt to reshape another person's memories. One creature of your choice that you can see must make a Mind saving throw. If you are fighting the creature, it has advantage on the saving throw. On a failed save, the target becomes ghosted by you for the duration. The ghosted target is incapacitated and unaware of its surroundings, though it can still hear you. If the target takes any damage during the duration this effect ends, and none of the target's memories are modified. While the ghosted condition lasts, you can affect the target's memory of an event that it experienced within the last 24 hours and that lasted no more than 10 minutes. You can permanently eliminate all memory of the event, allow the target to recall the event with perfect clarity and exacting detail, change its memory of the details of the event, or create a memory of some other event. You must speak to the target to describe how its memories are affected. Its mind fills in any gaps in the details of your description. If the effect ends before you have finished describing the modified memories, the creature's memory isn't altered. Otherwise, the modified memories take hold when the effect ends. A modified memory doesn't necessarily affect how a creature behaves, particularly if the memory contradicts the creature's natural inclinations or beliefs. An illogically modified memory, such as implanting a memory of how much the creature enjoyed dousing itself in acid, is dismissed, perhaps as a bad dream. The GM might deem a modified memory too nonsensical to affect a creature in a significant manner.\n\n**Master Computer Interface**\n\n**Range.** 10ft.\n\n**Duration.** — When you are within 10ft. of a computer terminal of any security rating, you may interface with the computer to gain additional information. You may then ask the GM one question that the computer would know.\n\n**Interpersonal HUD Manipulation Software**\n\n**Range.** 30ft.\n\n**Duration.** 8hrs This effect allows you to change the appearance of any number of creatures that you can see within range. This effect is only visible through a HUD. Each target you choose appears on the HUD of all individuals, and on scanning software, within range. An unwilling target can make a Mind saving throw, and if it succeeds is unaffected by this effect. The effect disguises physical appearance as well as clothing, armor, weapons, and equipment. You can make each creature seem 1 foot shorter or taller and appear thin, fat, or in between. You can't change a target's body type, so you must choose a form that has the same basic arrangement of limbs, otherwise the extent of the effect is up to you. The effect lasts for the duration, unless you use your action to cancel it sooner. The changes wrought by this effect fail to hold up to physical inspection. For example, if you use this exploit to add a hat to a creature's outfit, objects pass through the hat, and anyone who touches it would feel nothing or would feel the creature's natural head. If you use this exploit to make the target appear thinner than is, the hand of someone who touches the target would bump into its form while seemingly still in midair. A creature can use its action to inspect a target and make an Intelligence (Investigation) check against your exploit save DC. If it succeeds, it becomes aware that the target is disguised. A creature that uses only mechanical vision (augmented eyes, mechs, or scanning software) makes this check at disadvantage."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Exploit Upgrade",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nStarting at level 5, the exploits that you know become more powerful.\n\n### Exploit Upgrade List\n\n**Comms Blackout Upgrade** The size of the area affected increases to 40ft.\n\n**Computer Interface Upgrade** When you use this exploit, you can now target computers up to security rating 5.\n\n**Create Distraction Upgrade** You can select two creatures to target when you use this exploit instead of one.\n\n**Exploding Grenade Upgrade** You can now select two creatures to target when you use this exploit.\n\n**Hack Mech Upgrade** You can now hack up to CR6 mechs.\n\n**Overcrowded HUD Upgrade** The range of this exploit increases to 60ft.\n\n**Tracking Upgrade** The damage dealt by this exploit increases to 2d6. **Ping Echo Upgrade** Your ping echoes increase to five.\n\n**White Noise Upgrade** The duration of this exploit increases to 1 minute."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Exploits",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nStarting at 1st level, you are able to perform exploits using available botnets. These exploits are a special kind of hack that you can perform to gain some kind of advantage over your enemies or environment. As you grow in knowledge, you are able to control more botnets at any one time, as represented by your 'botnets useable' column. Once you have used a botnet to carry out an exploit, the devices on that botnet are burned out, and you must use a long rest to create more botnets to replace the ones you lose. Some exploits require a saving throw from those affected. The saving throw for your exploits is 8 + your Proficiency bonus + your Tec modifier. A botnet is a compramised network of unknowing internet connected devices under your control.\n\n### Exploit List\n\n**Comms Blackout**\n\n**Range.** 90ft.\n\n**Duration.** 1hr Using a reaction, you choose a 20ft. square within range. Any comms devices within that 20ft. square are overloaded and shut down for one hour. **THE HACKER** **EXPLOITS** **BOTNET** **PROFICIENCY** **KNOWN** **USES** **LEVEL** **BONUS** **FEATURES** Exploits, Healing Redistribution Hacker Specialty Character Improvement Exploit Upgrade, Specialty Feature Universal Training Rapid Reset Character Improvement Exploit Mastery Specialty Feature 1st 2nd 3rd 4th +2 +2 +2 +2\n\n5th +3\n\n6th 7th 8th +3 +3 +4\n\n9th 10th +4 +4\n\n**Computer Interface**\n\n**Range.** 10ft.\n\n**Duration.** — When you are within 10ft. of a computer terminal of security rating 3 or below, you may interface with the computer to gain additional information. You may then ask the GM one question that the computer would know.\n\n**Create Distraction**\n\n**Range.** 60ft.\n\n**Duration.** 10 minutes Using an action, you choose a creature within range. You cause all of their personal devices to send conflicting alerts and emergency messages, distracting them for 10 minutes. Creatures under this effect have disadvantage to Perception for the duration.\n\n**Exploding Grenade**\n\n**Range.** 60ft.\n\n**Duration.** — Using an action, you choose a creature within range that is carrying a grenade. You cause the grenade to explode. The grenade has the normal effect. **Hack Mech**\n\n**Range.** 30ft.\n\n**Duration.** 1hr Using an action, you choose a mech within range of CR1 or lower. The mech must succeed on a Mind saving throw or become completely controlled by you. While under your control, you may use your action on your turn to control the mech as if it's body was your own, and it acts on your initiative. If you do not use your action to control it on a turn, the mech does nothing.\n\n**Overcrowded HUD**\n\n**Range.** 30ft.\n\n**Duration.** 3 rounds Using a bonus action, you choose a creature within range. The creature must succeed on a Mind saving throw or their HUD becomes completely overcrowded with ads and pop-ups, rendering them blinded for 3 rounds.\n\n**Tracking**\n\n**Range.** 90ft.\n\n**Duration.** 1hr Using a bonus action, you choose a creature you can see within range and hack one device or augmentation to track it. Until the exploit ends you gain information about the creature's vitals, deal an extra 1d6 damage to the target whenever you hit it with a weapon attack, and you always know its location. If the target drops to 0 hit points before this exploit ends, you can use a bonus action on a subsequent turn to track a new creature.\n\n**Ping Echo**\n\n**Range.** 90ft.\n\n**Duration.** — Using an action, you create three pings that you broadcast into a creature's neural network. You can send all three to one creature, or target up to three different creatures within range that you can see. Each Ping deals 1d4+1 psychic damage.\n\n**White Noise**\n\n**Range.** 30ft.\n\n**Duration.** 2 rounds Choose up to 3 creatures within 30ft. of you. Targets must make a Mind saving throw or gain the Deafened condition for 2 rounds."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Hacker Speciality",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nAt 3rd level, you choose your speciality. Each speciality gives different abilities."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Healing",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nYou hack together a basic version of a medical implant using illicit plans stolen or bought from the net. Using an action you touch a creature, that creature regains a number of hit points equal to 1d8 + your Tec ability modifier. You can use this ability twice before completing a short or long rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Rapid Reset",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nYou have the ability to quickly reset your augmentations. Starting at 7th level you are immune to the ghosted condition and you gain advantage on saving throws against effects that target your augmentations."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Redistribution",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nAt 2nd level, as a reaction, when you or an ally that you can see rolls damage for an attack that hits, you can add any of your unused hit dice to the damage roll. Adding your hit dice to the damage roll spends those hit dice."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Universal Training",
+      "description": "Class: Hacker",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Hacker",
+        "body_md": "**Class:** Hacker\n\nYour ability to get quick access to multiple fields of study pays off. Starting at 6th level you can add half your Proficiency bonus, rounded down, to any ability check you make that doesn't already include your Proficiency bonus."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Expertise (Investigator)",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nAt 2nd level, choose two of your skill proficiencies, or one of your skill proficiencies and one of your tools proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Investigative Archetype",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nAt 3rd level the investigator specialises into an archetype granting unique abilities."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "No Sleep For The Damned",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nYou have learned to function off of the shortest rests before getting back to work. Also starting at 5th level you reduce the amount of sleep you need to complete a long rest to 4 hours a day. After resting in this way you gain the same benefit that anyone else does from 8 hours of sleep. Similarly you only need 10 minutes of rest to complete a short rest."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Nose For Trouble",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nAt 1st level you may use your bonus action to determine a creature's weaknesses and blind spots and broadcast this information to your allies. Choose a creature that you can see within 60ft. of you. The next time an ally makes an attack against that creature, they have advantage on the attack roll."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sharp Instincts",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nYour instincts fire like a spark whenever things are about to go wrong. At 5th level you have advantage on reflex saving throws against attacks and effects that cause physical harm. Additionally creatures that are hidden from you do not gain advantage on attacks against you. To gain this effect you must not be incapacitated."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Watchful Eye",
+      "description": "Class: Investigator",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Investigator",
+        "body_md": "**Class:** Investigator\n\nYou have honed your sense over countless investigations. Starting at 1st level you cannot gain disadvantage on investigation, perception or tracking checks that rely on sight unless blinded. **THE INVESTIGATOR**\n\n**LEVEL** **PROFICIENCY BONUS** **FEATURES** Nose for Trouble, Watchful eye Expertise Investigative Archetype Character Improvement Sharp Instincts, No Sleep and Shot of Whiskey Archetype Ability Deductive Reasoning Character Improvement Archetype Ability Archetype Ability 1st +2\n\n2nd 3rd 4th 5th +2 +2 +2 +3\n\n6th 7th 8th 9th 10th +3 +3 +4 +4 +4"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Cunning Action",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nStarting at 1st level, your quick thinking and agility allow you to move and act quickly. You can take a Bonus Action on each of your turns in Combat. This action can only be used to take the Dash, Disengage, or Hide action."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Expertise (Scoundrel)",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nAt 2nd level, choose two of your skill proficiencies, or one of your skill proficiencies and one of your tools proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies. At 7th level choose two more skill or tool proficiencies, your proficiency bonus is doubled in those two skills"
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Scoundrel Archetype",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nAt 3rd level you select a scoundrel archetype that defines what kind of scoundrel you are, and what abilities you gain as you continue to level up."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Sneak Attack",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nBeginning at 1st level, you know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to one creature you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or a ranged weapon. You don't need advantage on the attack roll if another enemy of the target is within 5 feet of it, that enemy isn't Incapacitated, and you don't have disadvantage on the attack roll. **THE SCOUNDREL** **SNEAK** **PROFICIENCY** **ATTACK** **LEVEL** **BONUS** **FEATURES** Cunning Action, Sneak Attack Expertise Scoundrel Archetype Character Improvement Uncanny Dodge Character Improvement Expertise, Scoundrel Archetype Feature Character Improvement Evasion Scoundrel Archetype Feature 1d6 1st +2\n\n1d6 2d6 2d6 2nd 3rd 4th +2 +2 +2\n\n3d6 3d6 5th 6th +3 +3\n\n4d6 7th +3\n\n4d6 8th +4\n\n5d6 5d6 9th 10th +4 +4\n\nThe amount of the extra damage increases as you gain levels in this class, as shown in the Sneak Attack column of the Scoundrel table."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    },
+    {
+      "name": "Uncanny Dodge",
+      "description": "Class: Scoundrel",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Scoundrel",
+        "body_md": "**Class:** Scoundrel\n\nStarting at 5th level, when an attacker that you can see hits you with an Attack, you can use your reaction to halve the attack's damage against you."
+      },
+      "reference": "Carbon 2185 CRB (OGL 1.0a)"
+    }
+  ]
+}

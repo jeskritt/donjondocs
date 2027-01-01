@@ -1162,6 +1162,30 @@ def extract_character_option(row: GlobalAbility) -> dict | None:
     }
 
 
+def extract_req_class(requirement: str) -> str:
+    """Extract the leading class name from a requirement string like 'Warlock (Level 5+)' or 'Barbarian'."""
+    s = (requirement or "").strip()
+    if not s:
+        return ""
+    if "(" in s:
+        s = s.split("(", 1)[0].strip()
+    return s
+
+
+def _matches_any_class(requirement: str, class_set: set[str]) -> bool:
+    """Return True if `requirement` matches any class in `class_set` (case-insensitive)."""
+    if not class_set:
+        return True
+    req_low = (requirement or "").strip().lower()
+    if not req_low:
+        return True
+    base = extract_req_class(req_low).lower()
+    return base in class_set or any(
+        req_low == c or req_low.startswith(f"{c} ") or req_low.startswith(f"{c}(")
+        for c in class_set
+    )
+
+
 def filter_character_options(
     rows: Sequence[GlobalAbility],
     *,
@@ -1170,9 +1194,11 @@ def filter_character_options(
     source_book: str = "__all__",
     option_kind: str = "__all__",
     option_category: str = "__all__",
+    req_class: str = "__all__",
 ) -> list[tuple[GlobalAbility, dict]]:
     """Filter `GlobalAbility` character option rows (Heritages, Cultures, Backgrounds, Ladders, Archetypes, Feats, Features)."""
     q = (search or "").strip().lower()
+    rc = (req_class or "__all__").strip().lower()
     kind_order = {
         "heritage": 0,
         "culture": 1,
@@ -1195,6 +1221,14 @@ def filter_character_options(
             continue
         if option_category != "__all__" and info["option_category"].lower() != option_category.lower():
             continue
+        if rc != "__all__":
+            # Keep entries matching the requested class (or class-agnostic UM5 archetypes)
+            r_req = (info.get("requirement") or "").strip()
+            if r_req:
+                if not _matches_any_class(r_req, {rc}):
+                    continue
+            elif info["option_kind"] != "archetype":
+                continue
         if q:
             hay = (
                 f"{r.name} {info['option_category']} {info['requirement']} "
@@ -1211,6 +1245,112 @@ def filter_character_options(
         )
     )
     return out
+
+
+def filter_options_for_character(
+    rows: Sequence[GlobalAbility],
+    *,
+    classes: Sequence[str] = (),
+    archetypes: Sequence[str] = (),
+    ancestry: str = "",
+    culture: str = "",
+    background: str = "",
+    search: str = "",
+    option_kind: str = "__all__",
+    match_character: bool = True,
+) -> tuple[list[tuple[GlobalAbility, dict]], list[str]]:
+    """Filter catalog options with smart character-aware defaults (toggleable via `match_character`).
+
+    Returns `(matched_pairs, active_filter_chips)`:
+    - When `match_character=True`:
+      - `feature` (Class Features): restricted to the character's class(es); classless features remain visible.
+      - `archetype` (Archetypes/Subclasses): restricted to the character's class(es) while preserving
+        class-agnostic archetypes (e.g. Ultramodern5). If the character already has an archetype set
+        that matches catalog entries, narrows to that archetype.
+      - `heritage` / `culture` / `background`: if the character's set value matches catalog entry(s),
+        narrows to it; falls back to showing all if custom/unmatched.
+      - `feat` / `ladder`: always unfiltered so players can browse all feats & ladders freely.
+    - When `match_character=False`: no character-identity filtering (full catalog access).
+    """
+    all_pairs = filter_character_options(rows, search=search, option_kind=option_kind)
+    if not match_character:
+        return all_pairs, []
+
+    char_classes = {c.strip().lower() for c in classes if (c or "").strip()}
+    char_archetypes = {a.strip().lower() for a in archetypes if (a or "").strip()}
+    anc_low = (ancestry or "").strip().lower()
+    cult_low = (culture or "").strip().lower()
+    bg_low = (background or "").strip().lower()
+
+    # Pre-scan full unfiltered `rows` to know whether the character's heritage/culture/background/archetype
+    # actually exist in this system's catalog (avoid hiding everything for custom/homebrew names)
+    full_pairs = filter_character_options(rows)
+
+    def _clean_opt_name(r_name: str, kind: str) -> str:
+        s = (r_name or "").strip()
+        if kind == "background":
+            s = re.sub(r"\s*\(Background\)\s*$", "", s, flags=re.I).strip()
+        elif kind == "archetype":
+            s = _TRAILING_PAREN_RE.sub("", s).strip()
+        return s.lower()
+
+    has_matching_heritage = bool(anc_low) and any(
+        inf["option_kind"] == "heritage" and (r.name or "").strip().lower() == anc_low
+        for r, inf in full_pairs
+    )
+    has_matching_culture = bool(cult_low) and any(
+        inf["option_kind"] == "culture" and (r.name or "").strip().lower() == cult_low
+        for r, inf in full_pairs
+    )
+    has_matching_bg = bool(bg_low) and any(
+        inf["option_kind"] == "background" and _clean_opt_name(r.name, "background") == bg_low
+        for r, inf in full_pairs
+    )
+    has_matching_arch = bool(char_archetypes) and any(
+        inf["option_kind"] == "archetype"
+        and _matches_any_class(inf.get("requirement") or "", char_classes)
+        and _clean_opt_name(r.name, "archetype") in char_archetypes
+        for r, inf in full_pairs
+    )
+
+    chips: list[str] = []
+    if char_classes and option_kind in {"__all__", "feature", "archetype"}:
+        chips.append("Class: " + ", ".join(c.strip() for c in classes if (c or "").strip()))
+    if has_matching_arch and option_kind in {"__all__", "archetype"}:
+        chips.append("Archetype: " + ", ".join(a.strip() for a in archetypes if (a or "").strip()))
+    if has_matching_heritage and option_kind in {"__all__", "heritage"}:
+        chips.append(f"Heritage: {ancestry.strip()}")
+    if has_matching_culture and option_kind in {"__all__", "culture"}:
+        chips.append(f"Culture: {culture.strip()}")
+    if has_matching_bg and option_kind in {"__all__", "background"}:
+        chips.append(f"Background: {background.strip()}")
+
+    filtered: list[tuple[GlobalAbility, dict]] = []
+    for r, inf in all_pairs:
+        k = inf["option_kind"]
+        req = inf.get("requirement") or ""
+        if k == "feature":
+            if char_classes and req and not _matches_any_class(req, char_classes):
+                continue
+        elif k == "archetype":
+            if char_classes and req and not _matches_any_class(req, char_classes):
+                continue
+            if has_matching_arch and _clean_opt_name(r.name, "archetype") not in char_archetypes:
+                continue
+        elif k == "heritage" and has_matching_heritage:
+            rn = (r.name or "").strip().lower()
+            is_paragon = inf["option_category"].lower() == "paragon gift"
+            if rn != anc_low and not (is_paragon and anc_low in (inf.get("body_md") or "").lower()):
+                continue
+        elif k == "culture" and has_matching_culture:
+            if (r.name or "").strip().lower() != cult_low:
+                continue
+        elif k == "background" and has_matching_bg:
+            if _clean_opt_name(r.name, "background") != bg_low:
+                continue
+        filtered.append((r, inf))
+
+    return filtered, chips
 
 
 def filter_shadow_amps(
