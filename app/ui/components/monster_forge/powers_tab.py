@@ -746,7 +746,7 @@ def build_powers_tab(
                     type_opts: dict[str, str] = {
                         "__all__": "All Creature Types",
                         "__active_and_general__": f"{active_ct} + General" if active_ct else "Active Type + General",
-                        "__general__": "General / Common (3+ types)",
+                        "__general__": "General",
                     }
                     for ct in CREATURE_TYPE_TEMPLATES:
                         type_opts[ct] = f"{ct} (Active)" if ct == active_ct else ct
@@ -769,7 +769,7 @@ def build_powers_tab(
                             label="Creature Type",
                             on_change=lambda e: (lib_state.__setitem__("bestiary_type", str(e.value or "__all__")), _bestiary_results.refresh()),
                         ).props("dense outlined dark options-dense").classes("w-52").tooltip(
-                            "Abilities appearing on 3+ creature types are tagged General / Common; pick a specific type for signature abilities"
+                            "Abilities appearing on 3+ creature types are tagged General; pick a specific type for signature abilities"
                         )
                         ui.label(f"Showing {min(len(filtered), 40)} of {len(filtered):,} deduplicated abilities").classes(
                             "text-[11px] text-slate-400"
