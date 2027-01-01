@@ -11,6 +11,7 @@ Interactions:
 from nicegui import ui
 
 from app.rule_systems import SheetStyle, system_spec_for
+from app.ui.theme import DIALOG_CARD_STYLE
 
 
 def _ancestry_labels_for(style: SheetStyle) -> tuple[str, str]:
@@ -71,8 +72,8 @@ async def open_character_editor(
     ancestry_label, culture_label = _ancestry_labels_for(active_style[0])
 
     dialog = ui.dialog().props("persistent")
-    with dialog, ui.card().classes("w-[640px] max-w-full"):
-        ui.label(title).classes("text-xl font-bold mb-2")
+    with dialog, ui.card().classes("w-[640px] max-w-full p-5").style(DIALOG_CARD_STYLE):
+        ui.label(title).classes("text-xl font-bold text-white mb-2")
 
         # Optional ruleset/edition selector (used by the unified D&D 5e card to
         # pick between 2024 SRD 5.2 and 2014 SRD 5.1 without cluttering /sheet/new).
@@ -212,12 +213,12 @@ async def open_character_editor(
         _sync_vigor_lock()
 
         with ui.row().classes("w-full mt-2"):
-            ui.button("+ Add Class", on_click=lambda: _add_row()).props("flat dense")
+            ui.button("+ Add Class", on_click=lambda: _add_row(), color=None).props("flat dense no-caps").classes("text-indigo-300")
 
-        ui.separator().classes("my-4")
+        ui.separator().classes("my-4 bg-slate-700/70")
         with ui.row().classes("w-full justify-end gap-2"):
-            ui.button("Cancel", on_click=lambda: dialog.submit(None)).props("flat")
-            ui.button(confirm_label, on_click=lambda: dialog.submit("ok")).props("unelevated color=primary")
+            ui.button("Cancel", on_click=lambda: dialog.submit(None), color=None).props("flat no-caps").classes("text-slate-400")
+            ui.button(confirm_label, on_click=lambda: dialog.submit("ok"), color="primary").props("unelevated no-caps").classes("rounded-lg px-4")
 
     resolved = await dialog
     if resolved != "ok":

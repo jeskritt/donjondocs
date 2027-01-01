@@ -23,7 +23,7 @@ from app.services.note_service import (
 from app.services.session import service_session
 from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.sheet.helpers import render_markdown
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
+from app.ui.theme import DANGER_DIALOG_CARD_STYLE, DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error, notify_success
 
 
 def _render_notes(state, char_id, user):
@@ -53,15 +53,15 @@ def _render_notes(state, char_id, user):
         return sorted(state["notes"], key=lambda n: n.created_at, reverse=True)
 
     def _open_editor(existing: Note | None = None):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-lg").style(DIALOG_CARD_STYLE):
-            ui.label("Edit Note" if existing else "Add Note").classes("text-lg font-bold mb-2 text-white")
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-lg p-5 gap-2").style(DIALOG_CARD_STYLE):
+            ui.label("Edit Note" if existing else "Add Note").classes("text-lg font-bold text-white")
 
-            title_in = ui.input("Title", value=(existing.title if existing else "")).props("dense").classes("w-full")
+            title_in = ui.input("Title", value=(existing.title if existing else "")).props("dense outlined dark").classes("w-full")
             body_in = ui.textarea(
                 "Body",
                 value=(existing.body_md if existing else ""),
-            ).props("dense outlined autogrow").classes("w-full")
-            ui.label("Body field supports Markdown.").classes("text-xs text-gray-500 -mt-2")
+            ).props("dense outlined dark autogrow").classes("w-full")
+            ui.label("Body field supports Markdown.").classes("text-xs text-slate-400 -mt-1")
 
             @single_flight
             async def _save_click():
@@ -90,14 +90,14 @@ def _render_notes(state, char_id, user):
                 dialog.close()
                 await _reload()
 
-            with ui.row().classes("w-full justify-end gap-2 mt-3"):
-                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
-                ui.button("Save", on_click=_save_click).props("unelevated color=primary")
+            with ui.row().classes("w-full justify-end gap-2 mt-2"):
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat no-caps").classes("text-slate-400")
+                ui.button("Save", on_click=_save_click, color="primary").props("unelevated no-caps").classes("rounded-lg px-4")
         dialog.open()
 
     def _confirm_delete(note: Note):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
-            "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm p-5").style(
+            DANGER_DIALOG_CARD_STYLE
         ):
             ui.label("Delete Note").classes("text-lg font-semibold mb-2 text-red-500")
             ui.label(f"Permanently delete {note.title!r}?").classes("text-slate-200")
@@ -115,9 +115,7 @@ def _render_notes(state, char_id, user):
                     dialog.close()
                     await _reload()
 
-                ui.button("Delete", on_click=_do_delete, icon="delete_forever").props("unelevated").style(
-                    "background: #EF4444 !important; border-radius: 8px;"
-                )
+                ui.button("Delete", on_click=_do_delete, icon="delete_forever", color="negative").props("unelevated no-caps").classes("rounded-lg")
         dialog.open()
 
     @ui.refreshable
@@ -134,7 +132,7 @@ def _render_notes(state, char_id, user):
                     sort_select.on_value_change(
                         lambda e: (state.__setitem__("notes_sort", e.value), _section.refresh())
                     )
-                    ui.button("Add Note", icon="add", on_click=lambda: _open_editor(None)).props("unelevated color=primary")
+                    ui.button("Add Note", icon="add", on_click=lambda: _open_editor(None), color="primary").props("unelevated no-caps").classes("rounded-lg")
 
             notes = _sorted_notes()
             if not notes:
@@ -154,7 +152,7 @@ def _render_notes(state, char_id, user):
                 state["notes_expanded"].add(note.id)
             _section.refresh()
 
-        with ui.card().classes("w-full"):
+        with ui.card().classes(f"w-full {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between cursor-pointer").on("click", _toggle):
                 with ui.row().classes("items-center gap-3"):
                     ui.icon("expand_more" if is_open else "chevron_right").classes("text-gray-400")

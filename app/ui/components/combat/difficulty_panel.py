@@ -34,8 +34,8 @@ SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
 _SEVERITY_BADGE: dict[DifficultySeverity, tuple[str, str]] = {
     "none": ("grey-8", "bg-slate-600"),
     "trivial": ("teal-9", "bg-teal-500"),
-    "easy": ("emerald-8", "bg-emerald-500"),
-    "medium": ("sky-8", "bg-sky-500"),
+    "easy": ("green-8", "bg-emerald-500"),
+    "medium": ("light-blue-8", "bg-sky-500"),
     "hard": ("orange-8", "bg-orange-500"),
     "deadly": ("red-8", "bg-red-500"),
     "impossible": ("deep-purple-9", "bg-fuchsia-600"),
@@ -59,7 +59,7 @@ _INCLUSION_OPTIONS: dict[CalcInclusion, str] = {
 }
 
 _SIDE_CHIP: dict[str, tuple[str, str]] = {
-    "party_pc": ("PC", "emerald-9"),
+    "party_pc": ("PC", "green-9"),
     "party_ally": ("Ally", "teal-9"),
     "enemy": ("Enemy", "red-9"),
     "hidden": ("Hidden", "grey-8"),
@@ -140,7 +140,7 @@ def render_difficulty_panel(
                         on_change=_on_calc_change,
                     ).props("dense outlined dark options-dense").classes("w-64 text-xs")
                 else:
-                    ui.badge(assessment.calculator_label, color="slate-8").props("outline").classes(
+                    ui.badge(assessment.calculator_label, color="blue-grey-4").props("outline").classes(
                         "text-[11px] text-slate-300"
                     )
 
@@ -184,7 +184,7 @@ def render_difficulty_panel(
         ):
             with ui.row().classes("items-center gap-2 flex-wrap"):
                 if assessment.party_source == "auto":
-                    ui.badge(assessment.party_summary, color="emerald-9").props("outline").classes(
+                    ui.badge(assessment.party_summary, color="green-4").props("outline").classes(
                         "text-[11px] font-mono text-emerald-300"
                     )
                     ui.button(
@@ -364,7 +364,7 @@ def render_difficulty_panel(
                             with ui.row().classes("items-center gap-1.5 flex-1 min-w-[180px] flex-wrap"):
                                 ui.badge(side_lbl, color=side_col).classes("text-[10px] font-semibold")
                                 ui.label(row.name).classes("text-xs font-semibold text-white")
-                                ui.badge(row.raw_rating, color="slate-8").props("outline").classes(
+                                ui.badge(row.raw_rating, color="blue-grey-4").props("outline").classes(
                                     "text-[10px] font-mono text-slate-300"
                                 )
                                 role_txt = monster_role_badge_label(row.role, row.heroic_level)

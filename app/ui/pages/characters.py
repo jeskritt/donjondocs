@@ -11,6 +11,7 @@ from nicegui import ui
 
 logger = logging.getLogger(__name__)
 
+from app.rule_systems import SYSTEM_SPECS, short_label_for_style
 from app.schemas.char_sheet_global import SheetStyle
 from app.services.character_io import EXPORT_VERSION, MAX_IMPORT_BYTES, export_filename_for
 from app.services.character_service import (
@@ -23,7 +24,13 @@ from app.services.character_service import (
 from app.services.session import service_session
 from app.ui.auth import current_user_context
 from app.ui.debounced_saver import flush_pending_prefix, flush_pending_saver
-from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
+from app.ui.theme import (
+    DANGER_DIALOG_CARD_STYLE,
+    DIALOG_CARD_STYLE,
+    apply_global_styles,
+    notify_error,
+    notify_success,
+)
 from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 
@@ -41,6 +48,11 @@ async def characters_page():
     build_sidebar()
 
     characters_data = []
+    search_query = {"text": ""}
+
+    def _style_badge_color(style: SheetStyle) -> str:
+        spec = SYSTEM_SPECS.get(style)
+        return spec.card_color if spec else "#4F46E5"
 
     async def load_characters():
         nonlocal characters_data
@@ -52,6 +64,8 @@ async def characters_page():
                     "id": c.id,
                     "name": c.name,
                     "style": c.style.value,
+                    "style_short": short_label_for_style(c.style),
+                    "style_color": _style_badge_color(c.style),
                     "updated_at": c.updated_at.strftime("%Y-%m-%d %H:%M") if c.updated_at else "-",
                 }
                 for c in chars
@@ -59,14 +73,14 @@ async def characters_page():
         chars_table.refresh()
 
     def show_delete_dialog(char_row: dict):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
-            "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm p-5").style(
+            DANGER_DIALOG_CARD_STYLE
         ):
-            ui.label("Delete Character").classes("text-lg font-semibold mb-2 text-red-500")
-            ui.label(f"Are you sure you want to permanently delete {char_row['name']}?").classes("text-slate-200")
+            ui.label("Delete Character").classes("text-lg font-bold mb-1 text-red-400")
+            ui.label(f"Are you sure you want to permanently delete {char_row['name']}?").classes("text-sm text-slate-200")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat no-caps").classes("text-slate-400")
 
                 async def do_delete():
                     async with service_session() as session:
@@ -80,9 +94,7 @@ async def characters_page():
                         except Exception as e:
                             notify_error(f"Error deleting character: {e}")
 
-                ui.button("Delete", on_click=do_delete, icon="delete_forever").props("unelevated").style(
-                    "background: #EF4444 !important; border-radius: 8px;"
-                )
+                ui.button("Delete", on_click=do_delete, icon="delete_forever", color="negative").props("unelevated no-caps").classes("rounded-lg")
         dialog.open()
 
     async def handle_export(e):
@@ -170,29 +182,57 @@ async def characters_page():
         dialog.open()
 
 
-    with ui.column().classes("page-content"):
-        with ui.row().classes("w-full items-center justify-between mb-6"):
-            ui.label("My Characters").classes("text-2xl font-bold text-white")
-            with ui.row().classes("gap-2"):
+    with ui.column().classes("page-content gap-4"):
+        with ui.row().classes("w-full items-center justify-between flex-wrap gap-3"):
+            with ui.column().classes("gap-0.5"):
+                ui.label("My Characters").classes("text-2xl font-bold text-white tracking-tight")
+                ui.label("Click any row to open your character sheet, or import/export JSON backups.").classes(
+                    "text-xs text-slate-400"
+                )
+            with ui.row().classes("items-center gap-2"):
+                ui.input(
+                    placeholder="Filter characters…",
+                    on_change=lambda e: (search_query.__setitem__("text", (e.value or "").strip().lower()), chars_table.refresh()),
+                ).props("dense outlined dark clearable").classes("w-52")
                 ui.button(
                     "Import",
                     on_click=_open_import_dialog,
                     icon="upload",
-                ).props("unelevated").style(
-                    "background: #374151 !important; border-radius: 8px;"
-                )
+                    color=None,
+                ).props("outline no-caps").classes("text-slate-200 border-slate-600 rounded-lg")
                 ui.button(
                     "New Sheet",
                     on_click=lambda: ui.navigate.to("/sheet/new"),
                     icon="add",
-                ).props("unelevated").style(
-                    "background: #4F46E5 !important; border-radius: 8px;"
-                )
+                    color="primary",
+                ).props("unelevated no-caps").classes("rounded-lg")
 
         @ui.refreshable
         def chars_table():
             if not characters_data:
-                ui.label("No characters found. Create one to get started!").classes("text-gray-400 mt-4")
+                with ui.card().classes("w-full p-8 items-center text-center bg-[#1a1a28] border border-slate-700/70 rounded-xl gap-3"):
+                    ui.icon("groups", size="xl").classes("text-slate-600")
+                    ui.label("No characters found. Create one to get started!").classes("text-sm text-slate-400")
+                    ui.button(
+                        "Create Your First Character",
+                        icon="add",
+                        on_click=lambda: ui.navigate.to("/sheet/new"),
+                        color="primary",
+                    ).props("unelevated no-caps").classes("rounded-lg")
+                return
+
+            q = search_query["text"]
+            filtered = (
+                [
+                    r
+                    for r in characters_data
+                    if q in r["name"].lower() or q in r["style"].lower() or q in r["style_short"].lower()
+                ]
+                if q
+                else characters_data
+            )
+            if not filtered:
+                ui.label("No characters match your filter.").classes("text-sm text-slate-400 italic py-4")
                 return
 
             columns = [
@@ -204,14 +244,24 @@ async def characters_page():
 
             table = ui.table(
                 columns=columns,
-                rows=characters_data,
+                rows=filtered,
                 row_key="id",
                 pagination={"rowsPerPage": 25},
-            ).classes("w-full mt-4").props("flat bordered dark")
+            ).classes("w-full cursor-pointer").props("flat bordered dark")
+
+            table.add_slot("body-cell-name", '''
+                <q-td :props="props">
+                    <span class="font-semibold text-white">{{ props.row.name }}</span>
+                </q-td>
+            ''')
 
             table.add_slot("body-cell-style", '''
                 <q-td :props="props">
-                    <q-badge color="indigo" :label="props.row.style" />
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold text-white"
+                          :style="{ backgroundColor: props.row.style_color + '26', border: '1px solid ' + props.row.style_color + '80', color: '#F1F5F9' }">
+                        <span class="w-1.5 h-1.5 rounded-full mr-1.5" :style="{ backgroundColor: props.row.style_color }"></span>
+                        {{ props.row.style }}
+                    </span>
                 </q-td>
             ''')
 

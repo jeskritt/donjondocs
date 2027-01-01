@@ -473,7 +473,7 @@ def build_system_bestiary_tab(
                         if entry.cr:
                             ui.badge(f"CR {entry.cr}", color="amber").props("text-color=black")
                         elif entry.ds_level is not None:
-                            ui.badge(f"Lvl {entry.ds_level}", color="rose-8")
+                            ui.badge(f"Lvl {entry.ds_level}", color="pink-8")
                             if entry.ds_organization:
                                 ui.badge(entry.ds_organization.title(), color="indigo-8")
                             if entry.ds_ev is not None:
@@ -498,7 +498,7 @@ def build_system_bestiary_tab(
                         if entry.legendary:
                             ui.badge("Legendary", color="deep-orange-8").props("outline")
                         if entry.ds_family:
-                            ui.badge(entry.ds_family, color="slate-7").props("outline")
+                            ui.badge(entry.ds_family, color="blue-grey-4").props("outline")
 
                         if show_sys_badge and entry.source_system:
                             ui.badge(short_label_for_style(entry.source_system), color="blue-grey-8")

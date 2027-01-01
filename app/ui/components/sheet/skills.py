@@ -1,6 +1,6 @@
 from nicegui import ui
 
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 from app.ui.components.sheet.helpers import _PROF_ICONS, _fmt_bonus, make_toggle_handler
 from app.schemas.char_sheet_specific import CharacterSkillSimple
 from app.services.session import service_session
@@ -19,42 +19,45 @@ def _render_skills(state, char_id, user, _save):
         skill_misc = {}
         skill_notes = {}
 
-        with ui.card().classes('w-full flex-1 min-w-[260px]'):
+        with ui.card().classes(f'w-full flex-1 min-w-[260px] {SHEET_CARD_CLASSES}'):
             with ui.row().classes('w-full items-center justify-between'):
-                ui.label("Skills").classes('text-xl font-bold font-serif')
-                edit_btn = ui.button(icon='edit').props('flat round dense')
-            ui.separator()
+                ui.label("Skills").classes('text-xl font-bold text-white tracking-tight')
+                edit_btn = ui.button(icon='edit', color=None).props('flat round dense size=sm').classes('text-slate-400 hover:text-white')
 
-            display_col = ui.column().classes('w-full')
-            edit_col = ui.column().classes('w-full')
+            display_col = ui.column().classes('w-full gap-0')
+            edit_col = ui.column().classes('w-full gap-1')
 
             with display_col:
                 if not skills:
-                    ui.label("No skills added yet.").classes('text-gray-500 italic text-sm py-2')
+                    ui.label("No skills added yet.").classes('text-slate-500 italic text-sm py-2')
                 with ui.column().classes('w-full gap-0').style('max-height: 360px; overflow-y: auto;'):
                     for s in skills:
-                        icon, color = _PROF_ICONS.get(s['proficiency'], ("○", "text-gray-500"))
-                        with ui.row().classes('w-full justify-between border-b border-gray-800 py-1 items-center'):
-                            ui.label(icon).classes(f'{color} w-5 text-center')
-                            with ui.column().classes('flex-1 gap-0'):
+                        icon, color = _PROF_ICONS.get(s['proficiency'], ("○", "text-slate-500"))
+                        prof_active = s['proficiency'] > 0
+                        with ui.row().classes('w-full justify-between border-b border-slate-800/80 py-1.5 px-1 items-center gap-2 hover:bg-slate-800/30 rounded'):
+                            ui.label(icon).classes(f'{color} w-5 text-center shrink-0')
+                            with ui.column().classes('flex-1 min-w-0 gap-0'):
                                 with ui.row().classes('items-center gap-1.5 flex-wrap'):
-                                    ui.label(s['name']).classes('text-gray-300')
+                                    ui.label(s['name']).classes('text-sm ' + ('text-white font-medium' if prof_active else 'text-slate-300'))
                                     if s.get('disadvantage'):
-                                        d_badge = ui.badge('Disadv', color='amber-8').props('outline').classes('text-[10px]')
+                                        d_badge = ui.badge('Disadv', color='amber-4').props('outline').classes('text-[10px]')
                                         if s.get('disadvantage_reason'):
                                             d_badge.tooltip(s['disadvantage_reason'])
                                 if s.get('notes'):
-                                    ui.label(s['notes']).classes('text-gray-500 text-xs italic')
-                            ui.label(s['attribute']).classes('text-gray-500 text-xs w-10')
-                            ui.label(_fmt_bonus(s['total'])).classes('text-white text-right')
+                                    ui.label(s['notes']).classes('text-slate-400 text-xs italic')
+                            ui.label(s['attribute']).classes('text-[10px] font-mono uppercase text-slate-500 w-8 text-center shrink-0')
+                            ui.label(_fmt_bonus(s['total'])).classes(
+                                'font-mono text-sm w-9 text-right shrink-0 '
+                                + ('text-indigo-200 font-bold' if prof_active else 'text-slate-200')
+                            )
 
             with edit_col:
                 if not skills:
-                    ui.label("No skills. Use Add Skill below.").classes('text-gray-500 italic text-sm py-2')
-                with ui.column().classes('w-full gap-0').style('max-height: 360px; overflow-y: auto;'):
+                    ui.label("No skills. Use Add Skill below.").classes('text-slate-500 italic text-sm py-2')
+                with ui.column().classes('w-full gap-1').style('max-height: 360px; overflow-y: auto;'):
                     for s in skills:
                         skill_prof[s['name']] = [s['proficiency']]
-                        with ui.column().classes('w-full border-b border-gray-800 py-1 gap-1'):
+                        with ui.column().classes('w-full border-b border-slate-800/80 py-1.5 gap-1.5'):
                             with ui.row().classes('w-full items-center gap-2'):
                                 si, sc = _PROF_ICONS[s['proficiency']]
                                 badge = ui.label(si).classes(f'{sc} w-6 text-center cursor-pointer text-lg')
@@ -70,8 +73,8 @@ def _render_skills(state, char_id, user, _save):
                                     return _c
 
                                 badge.on('click', _make_cycle(badge, name))
-                                ui.label(s['name']).classes('text-gray-300 flex-1 text-sm')
-                                skill_misc[s['name']] = ui.number('Misc', value=s['misc'], step=1).classes('w-20').props('dense')
+                                ui.label(s['name']).classes('text-slate-200 flex-1 text-sm')
+                                skill_misc[s['name']] = ui.number('Misc', value=s['misc'], step=1).classes('w-20').props('dense outlined dark')
 
                                 async def _remove(sname=name):
                                     updated = [sk for sk in state["cs"].skills if sk.name != sname]
@@ -80,7 +83,7 @@ def _render_skills(state, char_id, user, _save):
                                 ui.button(icon='delete', on_click=_remove).props('flat round dense color=negative')
                             skill_notes[s['name']] = ui.input(
                                 'Notes', value=s.get('notes') or ''
-                            ).classes('w-full').props('dense')
+                            ).classes('w-full').props('dense outlined dark')
 
                 async def _save_skills():
                     by_name = {sk.name: sk for sk in state["cs"].skills}
@@ -98,7 +101,7 @@ def _render_skills(state, char_id, user, _save):
                         })
                     await _save({"skills": updated})
 
-                ui.button("Save", on_click=_save_skills).props('unelevated color=primary').classes('mt-2 w-full')
+                ui.button("Save", on_click=_save_skills, color="primary").props('unelevated no-caps').classes('mt-2 w-full rounded-lg')
 
             edit_col.set_visibility(False)
             edit_btn.on_click(make_toggle_handler(is_editing, display_col, edit_col, edit_btn))
@@ -123,21 +126,21 @@ def _render_skills(state, char_id, user, _save):
                 existing = {sk.name for sk in cs.skills}
                 available_names = [n for n in skill_map.keys() if n not in existing]
 
-                with ui.dialog() as dialog, ui.card().classes('w-full max-w-sm').style(DIALOG_CARD_STYLE):
-                    ui.label("Add Skill").classes('text-lg font-bold mb-2 text-white')
+                with ui.dialog() as dialog, ui.card().classes('w-full max-w-sm p-5 gap-2').style(DIALOG_CARD_STYLE):
+                    ui.label("Add Skill").classes('text-lg font-bold text-white')
                     skill_select = ui.select(
                         options=available_names + ["Custom…"],
                         label="Skill",
                         value=available_names[0] if available_names else "Custom…",
-                    ).classes('w-full')
-                    custom_name = ui.input("Custom Name").classes('w-full').bind_visibility_from(skill_select, 'value', lambda v: v == "Custom…")
+                    ).classes('w-full').props('dense outlined dark')
+                    custom_name = ui.input("Custom Name").classes('w-full').props('dense outlined dark').bind_visibility_from(skill_select, 'value', lambda v: v == "Custom…")
                     first_attr = skill_map[available_names[0]][0] if available_names else "STR"
-                    attr_select = ui.select(options=_ATTRS, label="Attribute", value=first_attr).classes('w-full')
+                    attr_select = ui.select(options=_ATTRS, label="Attribute", value=first_attr).classes('w-full').props('dense outlined dark')
                     help_label = ui.label(
                         (skill_map[available_names[0]][1] or "")
                         if available_names else ""
-                    ).classes('text-xs text-gray-400 mt-1')
-                    notes_input = ui.textarea("Notes (optional)").classes('w-full').props('rows=2 dense')
+                    ).classes('text-xs text-slate-400 mt-1')
+                    notes_input = ui.textarea("Notes (optional)").classes('w-full').props('rows=2 dense outlined dark')
 
                     def _on_change(e):
                         entry = skill_map.get(e.value)
@@ -148,8 +151,8 @@ def _render_skills(state, char_id, user, _save):
                             help_label.text = ""
                     skill_select.on_value_change(_on_change)
 
-                    with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                        ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
+                    with ui.row().classes('w-full justify-end gap-2 mt-2'):
+                        ui.button("Cancel", on_click=dialog.close, color=None).props('flat no-caps').classes('text-slate-400')
 
                         async def _confirm():
                             picked = skill_select.value
@@ -174,10 +177,10 @@ def _render_skills(state, char_id, user, _save):
                             await _save({"skills": updated})
                             dialog.close()
 
-                        ui.button("Add", on_click=_confirm).props('unelevated color=primary')
+                        ui.button("Add", on_click=_confirm, color="primary").props('unelevated no-caps').classes('rounded-lg px-4')
                 dialog.open()
 
-            ui.button("Add Skill", icon='add', on_click=_open_add_skill).props('flat dense').classes('text-indigo-400 mt-1')
+            ui.button("Add Skill", icon='add', on_click=_open_add_skill, color=None).props('flat dense no-caps size=sm').classes('text-indigo-300 mt-1')
 
     _section()
     return _section

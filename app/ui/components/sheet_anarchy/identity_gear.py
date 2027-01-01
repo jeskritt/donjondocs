@@ -37,7 +37,7 @@ from app.ui.components.sheet.reorder_ui import (
     render_sort_menu,
     wire_sortable_list,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 
 def _render_anarchy_identity_gear(state, char_id, user, _save):
@@ -306,7 +306,7 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
         gear = vd.get("equipment", [])
         bio = vd.get("bio", "")
 
-        with ui.card().classes("flex-1 min-w-[320px]"):
+        with ui.card().classes(f"flex-1 min-w-[320px] {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
                 ui.label("Keywords, Dispositions & Cues").classes("text-lg font-bold text-white")
                 ui.button("Edit", icon="edit", on_click=_open_traits_dialog).props("flat dense").classes("text-cyan-300 text-xs")

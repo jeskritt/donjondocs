@@ -35,13 +35,13 @@ def build_header():
         # Center: Nav links
         with ui.row().classes("items-center gap-1 max-[768px]:hidden"):
             ui.button("Dashboard", on_click=lambda: ui.navigate.to("/"), icon="dashboard", color=None).props(
-                "flat no-caps"
-            ).classes("text-slate-400")
+                "flat no-caps dense"
+            ).classes("text-slate-400 hover:text-white px-2.5 rounded-lg")
 
             if me.role == UserRole.ADMIN:
                 ui.button("Admin Panel", on_click=lambda: ui.navigate.to("/admin/users"), icon="admin_panel_settings", color=None).props(
-                    "flat no-caps"
-                ).classes("text-slate-400")
+                    "flat no-caps dense"
+                ).classes("text-slate-400 hover:text-white px-2.5 rounded-lg")
 
         # Right: Dice roller trigger + User menu
         with ui.row().classes("items-center gap-2"):
@@ -49,8 +49,8 @@ def build_header():
             username = me.username
             role = me.role.value
 
-            with ui.button(icon="account_circle", color=None).props("flat round").classes("text-slate-400"):
-                with ui.menu().props("auto-close"):
+            with ui.button(icon="account_circle", color=None).props("flat round").classes("text-slate-300 hover:text-white"):
+                with ui.menu().props("auto-close").classes("bg-[#1a1a28] border border-slate-700/80"):
                     with ui.column().classes("p-3 gap-1"):
                         ui.label(username).classes("font-semibold text-slate-200")
                         role_cls = (

@@ -8,7 +8,7 @@ Interactions:
 
 """Side navigation component."""
 
-from nicegui import ui
+from nicegui import context as nicegui_context, ui
 
 from app.services.session import service_session
 from app.services.user_service import update_user_preferences
@@ -27,6 +27,10 @@ def build_sidebar():
     me = current_user_context()
     prefs = current_user_preferences()
     collapsed = bool(prefs.get("sidebar_collapsed", False))
+    try:
+        current_path = str(nicegui_context.client.request.url.path or "/")
+    except Exception:
+        current_path = ""
 
     # Mini-mode width tuned so each icon button still centres cleanly. The
     # `mini` prop alone collapses the drawer; we also set the width prop so
@@ -60,41 +64,91 @@ def build_sidebar():
         toggle_btn.tooltip("Expand sidebar" if collapsed else "Collapse sidebar")
 
         if not collapsed:
-            ui.label("Navigation").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")
+            ui.label("Navigation").classes("text-[11px] font-semibold mb-2 px-2 uppercase tracking-wider text-slate-500")
 
-        # Main nav. Order matters — Creatures, Combat Tracker & Domains sit under Characters.
-        _nav_item("Dashboard", "/", "dashboard", collapsed)
-        _nav_item("Characters", "/characters", "groups", collapsed)
-        _nav_item("Creatures", "/creatures", "pets", collapsed)
-        _nav_item("System Library", "/library", "auto_stories", collapsed)
-        _nav_item("Combat Tracker", "/combat", "sports_martial_arts", collapsed)
-        _nav_item("Domains", "/domains", "fort", collapsed)
-        _nav_item("New Character", "/sheet/new", "post_add", collapsed)
-        _nav_item("Profile", "/profile", "person", collapsed)
+        # Main nav. Order matters — Creatures, Monster Forge, Combat Tracker & Domains sit under Characters.
+        _nav_item("Dashboard", "/", "dashboard", collapsed, current_path == "/")
+        _nav_item(
+            "Characters",
+            "/characters",
+            "groups",
+            collapsed,
+            current_path == "/characters" or current_path.startswith("/character/"),
+        )
+        _nav_item(
+            "New Character",
+            "/sheet/new",
+            "post_add",
+            collapsed,
+            current_path == "/sheet/new",
+        )
+        _nav_item(
+            "Creatures",
+            "/creatures",
+            "pets",
+            collapsed,
+            current_path == "/creatures" or (current_path.startswith("/creatures/") and not current_path.startswith("/creatures/forge")),
+        )
+        _nav_item(
+            "Monster Forge",
+            "/creatures/forge",
+            "auto_fix_high",
+            collapsed,
+            current_path.startswith("/creatures/forge"),
+        )
+        _nav_item(
+            "System Library",
+            "/library",
+            "auto_stories",
+            collapsed,
+            current_path.startswith("/library"),
+        )
+        _nav_item(
+            "Combat Tracker",
+            "/combat",
+            "sports_martial_arts",
+            collapsed,
+            current_path.startswith("/combat"),
+        )
+        _nav_item(
+            "Domains",
+            "/domains",
+            "fort",
+            collapsed,
+            current_path.startswith("/domains"),
+        )
+
+        ui.separator().classes("my-3 bg-slate-800")
+        if not collapsed:
+            ui.label("Account").classes("text-[11px] font-semibold mb-2 px-2 uppercase tracking-wider text-slate-500")
+        _nav_item("Profile", "/profile", "person", collapsed, current_path == "/profile")
 
         # Admin section
         if me.role == UserRole.ADMIN:
-            ui.separator().classes("my-4")
-            if not collapsed:
-                ui.label("Admin").classes("text-xs font-semibold mb-3 uppercase tracking-wider text-slate-400")
-            _nav_item("Admin Panel", "/admin/users", "admin_panel_settings", collapsed)
+            _nav_item("Admin Panel", "/admin/users", "admin_panel_settings", collapsed, current_path.startswith("/admin"))
 
     return drawer
 
 
-def _nav_item(label: str, path: str, icon: str, collapsed: bool):
-    """Create a navigation item button. In collapsed mode the label is hidden
-    and the icon centres in the narrow drawer."""
+def _nav_item(label: str, path: str, icon: str, collapsed: bool, active: bool = False):
+    """Create a navigation item button with active-route highlighting.
+
+    In collapsed mode the label is hidden and the icon centres in the narrow drawer.
+    """
     btn_label = "" if collapsed else label
+    align_cls = "justify-center" if collapsed else "justify-start"
+    state_cls = (
+        "bg-indigo-600/20 text-indigo-200 border border-indigo-500/40 font-semibold"
+        if active
+        else "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+    )
     btn = ui.button(
         btn_label,
         on_click=lambda: ui.navigate.to(path),
         icon=icon,
         color=None,
     ).props("flat no-caps align=left").classes(
-        "w-full justify-center text-slate-200 rounded-lg p-2"
-        if collapsed
-        else "w-full justify-start text-slate-200 rounded-lg p-2"
+        f"w-full {align_cls} {state_cls} rounded-lg px-2.5 py-1.5 mb-0.5 transition-colors"
     )
     if collapsed:
         # When the label is empty Quasar still shows a tooltip on hover.

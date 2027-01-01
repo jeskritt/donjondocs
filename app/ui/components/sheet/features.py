@@ -12,6 +12,7 @@ from nicegui import ui
 from app.ui.components.sheet.features_abilities import _render_abilities_tab
 from app.ui.components.sheet.features_magic import _render_magic_tab
 from app.ui.components.sheet.features_maneuvers import _render_maneuvers_tab
+from app.ui.theme import SHEET_CARD_CLASSES
 
 
 def _render_features(state, char_id, user, _save):
@@ -32,17 +33,16 @@ def _render_features(state, char_id, user, _save):
         else:
             card_title = f"Abilities, {magic_tab_label} & Features"
 
-        with ui.card().classes('w-full flex-[2] min-w-[500px]'):
+        with ui.card().classes(f'w-full flex-[2] min-w-[500px] {SHEET_CARD_CLASSES}'):
             with ui.row().classes('w-full items-center justify-between'):
-                ui.label(card_title).classes('text-xl font-bold font-serif')
-            ui.separator()
+                ui.label(card_title).classes('text-xl font-bold text-white tracking-tight')
 
-            with ui.tabs().classes('w-full').bind_value(state, "features_tab") as outer_tabs:
+            with ui.tabs().props('dense active-color=indigo-4 indicator-color=indigo-4 no-caps').classes('w-full border-b border-slate-800').bind_value(state, "features_tab") as outer_tabs:
                 tab_abilities = ui.tab("Abilities")
                 tab_magic = ui.tab("Magic", label=magic_tab_label)
                 tab_maneuvers = ui.tab("Combat Maneuvers") if maneuvers_data is not None else None
 
-            with ui.tab_panels(outer_tabs, value=state["features_tab"]).classes('w-full').bind_value(state, "features_tab").style('max-height: 400px; overflow-y: auto;'):
+            with ui.tab_panels(outer_tabs, value=state["features_tab"]).classes('w-full bg-transparent').bind_value(state, "features_tab").style('max-height: 440px; overflow-y: auto;'):
 
                 with ui.tab_panel(tab_abilities):
                     _render_abilities_tab(state, cs, features, _save)

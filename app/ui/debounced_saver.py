@@ -189,7 +189,7 @@ def build_save_status_pill(
             retry_btn.set_visibility(False)
         elif status == "saved":
             badge.set_text("Saved")
-            badge.props("outline color=emerald-9")
+            badge.props("outline color=green-4")
             badge.classes(replace="text-[10px] font-mono text-emerald-300")
             badge.set_visibility(True)
             retry_btn.set_visibility(False)

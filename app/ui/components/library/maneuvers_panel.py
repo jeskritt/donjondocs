@@ -200,9 +200,9 @@ def build_maneuvers_panel(user: UserContext, system_key: str) -> Callable[[], No
                                 if r.tradition:
                                     ui.badge(r.tradition, color="indigo-8")
                                 if r.exertion:
-                                    ui.badge(f"{r.exertion} Exertion", color="rose-9").props("outline")
+                                    ui.badge(f"{r.exertion} Exertion", color="red-4").props("outline")
                                 if r.activation:
-                                    ui.badge(r.activation, color="teal-9").props("outline")
+                                    ui.badge(r.activation, color="teal-4").props("outline")
                                 if show_sys and r.source:
                                     ui.badge(short_label_for_style(r.source), color="blue-grey-8")
                                 if r.reference:

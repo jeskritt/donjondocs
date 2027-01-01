@@ -67,7 +67,7 @@ _RANGE_LABELS = {
 }
 
 _ARCHETYPE_LABELS = {
-    "pc": ("PC", "emerald-4"),
+    "pc": ("PC", "green-4"),
     "prime_npc": ("Prime", "purple-3"),
     "regular_npc": ("NPC", "blue-grey-4"),
 }
@@ -341,7 +341,7 @@ def render_sra2_play_view(
                         "Shared Storytelling Threat Pool (p. 127)",
                         value=live_enc.use_threat_pool,
                         on_change=_toggle_threat,
-                    ).props("dense color=rose").classes("text-xs text-slate-200")
+                    ).props("dense color=red-5").classes("text-xs text-slate-200")
 
                     async def _toggle_worsening(e):
                         lv = get_state().model_copy(deep=True)
@@ -690,7 +690,7 @@ def render_sra2_play_view(
                         if c.keep:
                             ui.icon("push_pin", size="xs").classes("text-amber-400").tooltip("Keep (PC / Party NPC)")
 
-                        arch_lbl, arch_col = _ARCHETYPE_LABELS.get(w.archetype, ("NPC", "slate-8"))
+                        arch_lbl, arch_col = _ARCHETYPE_LABELS.get(w.archetype, ("NPC", "blue-grey-4"))
                         ui.badge(arch_lbl, color=arch_col).props("outline").classes("text-[10px] font-mono")
 
                         # Initiative Enhancement Tier pill (clickable if realm-limited to toggle VR/Astral/Physical!)
@@ -722,7 +722,7 @@ def render_sra2_play_view(
                             )
 
                         if morale_msg:
-                            ui.badge("Morale!", color="rose-9").classes("text-[10px] font-bold").tooltip(morale_msg)
+                            ui.badge("Morale!", color="red-9").classes("text-[10px] font-bold").tooltip(morale_msg)
 
                 # Middle cluster: Action Pips, Move, +Extra Action, Edge
                 with ui.row().classes("items-center gap-1.5 flex-wrap").on("click.stop", lambda: None):
@@ -831,7 +831,7 @@ def render_sra2_play_view(
                     ui.button(
                         rng_lbl,
                         on_click=lambda cid=c.id: _cycle_range(cid),
-                        color="slate-8",
+                        color="blue-grey-4",
                     ).props("outline dense no-caps size=xs").classes("text-[10px] font-mono text-slate-300 px-1.5").tooltip(
                         f"Range Band: {rng_tip} (click to cycle Close / Short / Med / Long)"
                     )
@@ -964,7 +964,7 @@ def render_sra2_play_view(
                         if w.fighting_spirit != "none":
                             ui.badge(
                                 f"Fighting Spirit: {w.fighting_spirit.title()}",
-                                color="rose-3" if morale_msg else "blue-grey-3",
+                                color="red-3" if morale_msg else "blue-grey-3",
                             ).props("outline").classes("text-xs")
                         ui.checkbox(
                             "Stim Patch",

@@ -129,9 +129,8 @@ async def register_page():
                 "Create Account",
                 on_click=handle_register,
                 icon="person_add",
-            ).classes("w-full mt-4").props('unelevated size=lg').style(
-                "background: #4F46E5 !important; border-radius: 10px;"
-            )
+                color="primary",
+            ).classes("w-full mt-4 rounded-xl").props('unelevated no-caps size=lg')
 
             confirm_password.on("keydown.enter", handle_register)
 

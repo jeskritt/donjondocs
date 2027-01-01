@@ -14,8 +14,17 @@ modern typography, and a responsive layout system.
 from nicegui import app, ui
 
 
-# Shared inline style for dialog cards across pages and sheet components.
-DIALOG_CARD_STYLE = "background:#1E1E2E;border:1px solid #4F46E5;border-radius:12px;"
+# Shared card/surface classes & inline styles across pages and sheet components.
+SHEET_CARD_CLASSES = "bg-[#1a1a28] border border-slate-700/70 rounded-xl p-4 gap-3"
+SHEET_TILE_CLASSES = "bg-[#141420] border border-slate-700/70 rounded-lg"
+DIALOG_CARD_STYLE = (
+    "background:#1a1a28;border:1px solid rgba(99, 102, 241, 0.45);"
+    "border-radius:14px;box-shadow:0 24px 55px rgba(0, 0, 0, 0.55);"
+)
+DANGER_DIALOG_CARD_STYLE = (
+    "background:#1a1a28;border:1px solid rgba(239, 68, 68, 0.45);"
+    "border-radius:14px;box-shadow:0 24px 55px rgba(0, 0, 0, 0.55);"
+)
 
 
 def apply_auth_background():
@@ -57,7 +66,19 @@ COLORS = {
 
 
 def apply_global_styles():
-    """Apply global CSS styles, brand favicon, and font imports."""
+    """Apply global Quasar brand palette, CSS styles, brand favicon, and font imports."""
+    ui.colors(
+        primary="#4F46E5",
+        secondary="#0F766E",
+        accent="#A855F7",
+        positive="#10B981",
+        negative="#EF4444",
+        warning="#F59E0B",
+        info="#0EA5E9",
+        dark="#1a1a28",
+        dark_page="#13131D",
+    )
+
     ui.add_head_html('''
         <link rel="icon" type="image/svg+xml" href="/_static/donjon-tower.svg">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,17 +133,17 @@ def apply_global_styles():
 
         /* Stat card */
         .stat-card {
-            background: rgba(30, 30, 46, 0.6) !important;
-            backdrop-filter: blur(10px) !important;
-            border: 1px solid rgba(79, 70, 229, 0.15) !important;
+            background: #1a1a28 !important;
+            border: 1px solid rgba(71, 85, 105, 0.55) !important;
             border-radius: 12px !important;
-            padding: 1.5rem !important;
-            transition: transform 0.2s ease, border-color 0.2s ease !important;
+            padding: 1.25rem !important;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
         }
 
         .stat-card:hover {
             transform: translateY(-2px) !important;
-            border-color: rgba(79, 70, 229, 0.4) !important;
+            border-color: rgba(99, 102, 241, 0.55) !important;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45) !important;
         }
 
         /* Role badges */
@@ -135,15 +156,44 @@ def apply_global_styles():
             letter-spacing: 0.05em;
         }
 
-        .role-admin { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
-        .role-premium { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
-        .role-standard { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+        .role-admin { background: rgba(239, 68, 68, 0.15); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .role-premium { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .role-standard { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
 
         /* Data table styling */
         .q-table__container {
-            background: rgba(30, 30, 46, 0.6) !important;
+            background: #1a1a28 !important;
             border-radius: 12px !important;
-            border: 1px solid rgba(79, 70, 229, 0.15) !important;
+            border: 1px solid rgba(71, 85, 105, 0.55) !important;
+        }
+        .q-table thead th {
+            color: #94A3B8 !important;
+            font-size: 0.72rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+        .q-table tbody tr:hover {
+            background: rgba(79, 70, 229, 0.08) !important;
+        }
+        .q-notification .q-btn {
+            color: #FFFFFF !important;
+        }
+
+        /* Subtle dark scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.35);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.45);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(129, 140, 248, 0.65);
         }
 
         /* Q-Uploader icon override */

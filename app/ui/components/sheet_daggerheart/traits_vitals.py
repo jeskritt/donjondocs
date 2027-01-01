@@ -393,7 +393,7 @@ def _render_daggerheart_traits_and_vitals(state, char_id, user, _save):
                         ui.label("Hope").classes("text-xs font-bold text-amber-300")
                         ui.label(f"{v['hope_current']} / {v['hope_max']}").classes("text-xs font-semibold text-amber-200")
                         if light_in_dark:
-                            ui.badge("+1 Companion", color="emerald-9").classes("text-[10px]").tooltip(
+                            ui.badge("+1 Companion", color="green-9").classes("text-[10px]").tooltip(
                                 "Light in the Dark (Ranger Companion Training): +1 Hope slot"
                             )
                         if v["scars"] > 0:

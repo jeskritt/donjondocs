@@ -1,6 +1,7 @@
 from nicegui import ui
 
 from app.ui.components.sheet.helpers import make_toggle_handler, render_pm_adjuster
+from app.ui.theme import SHEET_CARD_CLASSES
 
 
 def _render_hp(state, char_id, user, _save):
@@ -14,14 +15,21 @@ def _render_hp(state, char_id, user, _save):
         show_death_saves = combat.get("show_death_saves", False)
         is_editing = [False]
 
-        with ui.card().classes('w-full flex-1 min-w-[260px]'):
-            with ui.row().classes('w-full items-center justify-between'):
-                ui.label("Hit Points").classes('text-xl font-bold font-serif')
-                edit_btn = ui.button(icon='edit').props('flat round dense')
-            ui.separator()
+        hp_ratio = max(0.0, min(1.0, cs.hp_current / max(1, cs.hp_max)))
+        hp_val_cls = (
+            'text-rose-400'
+            if cs.hp_current <= 0 or hp_ratio <= 0.25
+            else ('text-amber-300' if hp_ratio <= 0.5 else 'text-emerald-300')
+        )
+        bar_color = 'negative' if hp_ratio <= 0.25 else ('warning' if hp_ratio <= 0.5 else 'positive')
 
-            display_col = ui.column().classes('w-full')
-            edit_col = ui.column().classes('w-full')
+        with ui.card().classes(f'w-full flex-1 min-w-[260px] {SHEET_CARD_CLASSES}'):
+            with ui.row().classes('w-full items-center justify-between'):
+                ui.label("Hit Points").classes('text-xl font-bold text-white tracking-tight')
+                edit_btn = ui.button(icon='edit', color=None).props('flat round dense size=sm').classes('text-slate-400 hover:text-white')
+
+            display_col = ui.column().classes('w-full gap-1')
+            edit_col = ui.column().classes('w-full gap-2')
 
             with display_col:
                 async def _hp_adjust(delta: int):
@@ -49,13 +57,17 @@ def _render_hp(state, char_id, user, _save):
                     adjustable_rows.append(("Strife", f"{cs.strife} / 6", _strife_adjust, False))
 
                 for label, val, on_delta, is_hp in adjustable_rows:
-                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
-                        lbl = ui.label(label).classes('text-gray-400')
+                    with ui.row().classes('w-full justify-between items-center border-b border-slate-800/80 py-1.5'):
+                        lbl = ui.label(label).classes('text-xs font-medium text-slate-400' + (' cursor-help' if (label == exhaustion_label and exhaustion_tooltip) else ''))
                         if label == exhaustion_label and exhaustion_tooltip:
                             lbl.tooltip(exhaustion_tooltip)
                         with ui.row().classes('items-center gap-1'):
                             render_pm_adjuster(on_delta)
-                            ui.label(val).classes('text-white font-bold ml-2' if is_hp else 'text-white ml-2')
+                            if is_hp:
+                                ui.label(val).classes(f'{hp_val_cls} font-mono font-extrabold text-base ml-2')
+                            else:
+                                val_cls = 'text-cyan-300 font-semibold' if (label == 'Temporary' and cs.hp_temp > 0) else 'text-slate-200 font-medium'
+                                ui.label(val).classes(f'{val_cls} font-mono text-sm ml-2')
 
                     if is_hp and cs.hp_max > 0:
                         async def _hp_set(value):
@@ -63,8 +75,8 @@ def _render_hp(state, char_id, user, _save):
                             if new_val != cs.hp_current:
                                 await _save({"hp_current": new_val})
                         hp_slider = ui.slider(min=0, max=cs.hp_max, step=1, value=cs.hp_current) \
-                            .props('dense color=red label') \
-                            .classes('w-full')
+                            .props(f'dense color={bar_color} label') \
+                            .classes('w-full mt-1')
                         hp_slider.on('change', lambda e: _hp_set(e.args))
 
                 for hd in combat.get("hit_dice", []):
@@ -83,19 +95,19 @@ def _render_hp(state, char_id, user, _save):
                             await _save({"classes": updated})
                         return _hd_adjust
 
-                    with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
-                        ui.label(f"HD ({cls_name} {hd['die']})").classes('text-gray-400')
+                    with ui.row().classes('w-full justify-between items-center border-b border-slate-800/80 py-1.5'):
+                        ui.label(f"HD ({cls_name} {hd['die']})").classes('text-xs font-medium text-slate-400')
                         with ui.row().classes('items-center gap-1'):
                             render_pm_adjuster(_make_hd_adjust(cls_name))
-                            ui.label(f"{hd['current']} / {hd['maximum']}").classes('text-white ml-2')
+                            ui.label(f"{hd['current']} / {hd['maximum']}").classes('text-slate-200 font-mono text-sm ml-2')
 
                 if show_death_saves:
-                    for ds_label, ds_field, ds_value in [
-                        ("Death Saves — Successes", "death_save_successes", cs.death_save_successes),
-                        ("Death Saves — Failures",  "death_save_failures",  cs.death_save_failures),
+                    for ds_label, ds_field, ds_value, ds_color in [
+                        ("Death Saves — Successes", "death_save_successes", cs.death_save_successes, "positive"),
+                        ("Death Saves — Failures",  "death_save_failures",  cs.death_save_failures,  "negative"),
                     ]:
-                        with ui.row().classes('w-full justify-between items-center border-b border-gray-800 py-1'):
-                            ui.label(ds_label).classes('text-gray-400')
+                        with ui.row().classes('w-full justify-between items-center border-b border-slate-800/80 py-1.5'):
+                            ui.label(ds_label).classes('text-xs font-medium text-slate-400')
                             with ui.row().classes('items-center gap-1'):
                                 filled = max(0, min(3, ds_value))
                                 for i in range(3):
@@ -108,25 +120,25 @@ def _render_hp(state, char_id, user, _save):
                                             if new_val != cur:
                                                 await _save({field: new_val})
                                         return _h
-                                    ui.checkbox(value=is_checked, on_change=_mk_handler()).props('dense')
+                                    ui.checkbox(value=is_checked, on_change=_mk_handler()).props(f'dense color={ds_color}')
 
             with edit_col:
-                hp_cur  = ui.number("Current HP", value=cs.hp_current, step=1).classes('w-full').props('dense')
-                hp_max  = ui.number("Max HP", value=cs.hp_max, step=1, min=1).classes('w-full').props('dense')
-                hp_temp = ui.number("Temp HP", value=cs.hp_temp, step=1, min=0).classes('w-full').props('dense')
-                exh_inp = ui.number(exhaustion_label, value=cs.exhaustion, step=1, min=0, max=6).classes('w-full').props('dense')
+                with ui.row().classes('w-full gap-2'):
+                    hp_cur  = ui.number("Current HP", value=cs.hp_current, step=1).classes('flex-1').props('dense outlined dark')
+                    hp_max  = ui.number("Max HP", value=cs.hp_max, step=1, min=1).classes('flex-1').props('dense outlined dark')
+                with ui.row().classes('w-full gap-2'):
+                    hp_temp = ui.number("Temp HP", value=cs.hp_temp, step=1, min=0).classes('flex-1').props('dense outlined dark')
+                    exh_inp = ui.number(exhaustion_label, value=cs.exhaustion, step=1, min=0, max=6).classes('flex-1').props('dense outlined dark')
                 strife_inp = (
-                    ui.number("Strife", value=cs.strife, step=1, min=0, max=6).classes('w-full').props('dense')
+                    ui.number("Strife", value=cs.strife, step=1, min=0, max=6).classes('w-full').props('dense outlined dark')
                     if show_strife else None
                 )
-                ds_succ_inp = (
-                    ui.number("Death Save Successes", value=cs.death_save_successes, step=1, min=0, max=3).classes('w-full').props('dense')
-                    if show_death_saves else None
-                )
-                ds_fail_inp = (
-                    ui.number("Death Save Failures", value=cs.death_save_failures, step=1, min=0, max=3).classes('w-full').props('dense')
-                    if show_death_saves else None
-                )
+                ds_succ_inp = None
+                ds_fail_inp = None
+                if show_death_saves:
+                    with ui.row().classes('w-full gap-2'):
+                        ds_succ_inp = ui.number("Death Save Successes", value=cs.death_save_successes, step=1, min=0, max=3).classes('flex-1').props('dense outlined dark')
+                        ds_fail_inp = ui.number("Death Save Failures", value=cs.death_save_failures, step=1, min=0, max=3).classes('flex-1').props('dense outlined dark')
 
                 async def _save_hp():
                     updates = {
@@ -143,7 +155,7 @@ def _render_hp(state, char_id, user, _save):
                         updates["death_save_failures"] = max(0, min(3, int(ds_fail_inp.value or 0)))
                     await _save(updates)
 
-                ui.button("Save", on_click=_save_hp).props('unelevated color=primary').classes('mt-2 w-full')
+                ui.button("Save", on_click=_save_hp, color="primary").props('unelevated no-caps').classes('mt-2 w-full rounded-lg')
 
             edit_col.set_visibility(False)
             edit_btn.on_click(make_toggle_handler(is_editing, display_col, edit_col, edit_btn))

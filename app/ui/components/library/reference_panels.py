@@ -252,7 +252,7 @@ def build_reference_panel(user: UserContext, system_key: str) -> Callable[[], No
                                     ui.icon("expand_more" if is_open else "chevron_right").classes("text-slate-400")
                                     ui.label(r.name).classes("text-base font-bold text-white")
                                     if r.hit_dice:
-                                        ui.badge(f"HD {r.hit_dice}", color="rose-9")
+                                        ui.badge(f"HD {r.hit_dice}", color="red-9")
                                     if r.primary_ability:
                                         ui.badge(r.primary_ability, color="indigo-8")
                                     if show_sys and r.source:

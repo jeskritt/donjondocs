@@ -28,7 +28,7 @@ from app.services.session import service_session
 from app.services.stat_block_library import list_ally_presets
 from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.sheet.helpers import render_markdown
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
+from app.ui.theme import DANGER_DIALOG_CARD_STYLE, DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error, notify_success
 
 
 # Quick-pick suggestions surfaced in the type select. The field is free
@@ -235,7 +235,7 @@ def _render_allies(state, char_id, user):
 
                     systems_sel.on_value_change(_on_ally_sys_change)
 
-            name_in = ui.input("Name", value=(existing.name if existing else "")).props("dense").classes("w-full")
+            name_in = ui.input("Name", value=(existing.name if existing else "")).props("dense outlined dark").classes("w-full")
             type_options = ally_type_options(style)
             initial_type = existing.ally_type if existing else type_options[0]
             initial_seed = (
@@ -250,11 +250,11 @@ def _render_allies(state, char_id, user):
                 with_input=True,
                 new_value_mode="add-unique",
                 label="Type",
-            ).props("dense").classes("w-full")
+            ).props("dense outlined dark").classes("w-full")
             body_in = ui.textarea(
                 "Body",
                 value=(existing.body_md if existing else initial_seed),
-            ).props("dense outlined autogrow").classes("w-full")
+            ).props("dense outlined dark autogrow").classes("w-full")
             ui.label("Body field supports Markdown.").classes("text-xs text-gray-500 -mt-2")
 
             if preset_select is not None:
@@ -336,13 +336,13 @@ def _render_allies(state, char_id, user):
         dialog.open()
 
     def _confirm_delete(ally: Ally):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
-            "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm p-5").style(
+            DANGER_DIALOG_CARD_STYLE
         ):
-            ui.label("Delete Ally").classes("text-lg font-semibold mb-2 text-red-500")
-            ui.label(f"Permanently delete {ally.name!r}?").classes("text-slate-200")
+            ui.label("Delete Ally").classes("text-lg font-bold mb-1 text-red-400")
+            ui.label(f"Permanently delete {ally.name!r}?").classes("text-sm text-slate-200")
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
-                ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
+                ui.button("Cancel", on_click=dialog.close, color=None).props("flat no-caps").classes("text-slate-400")
 
                 async def _do_delete():
                     async with service_session() as session:
@@ -355,9 +355,7 @@ def _render_allies(state, char_id, user):
                     dialog.close()
                     await _reload()
 
-                ui.button("Delete", on_click=_do_delete, icon="delete_forever").props("unelevated").style(
-                    "background: #EF4444 !important; border-radius: 8px;"
-                )
+                ui.button("Delete", on_click=_do_delete, icon="delete_forever", color="negative").props("unelevated no-caps").classes("rounded-lg")
         dialog.open()
 
     @ui.refreshable
@@ -374,7 +372,7 @@ def _render_allies(state, char_id, user):
                     sort_select.on_value_change(
                         lambda e: (state.__setitem__("allies_sort", e.value), _section.refresh())
                     )
-                    ui.button("Add Ally", icon="add", on_click=lambda: _open_editor(None)).props("unelevated color=primary")
+                    ui.button("Add Ally", icon="add", on_click=lambda: _open_editor(None), color="primary").props("unelevated no-caps").classes("rounded-lg")
 
             allies = _sorted_allies()
             if not allies:
@@ -394,7 +392,7 @@ def _render_allies(state, char_id, user):
                 state["allies_expanded"].add(ally.id)
             _section.refresh()
 
-        with ui.card().classes("w-full"):
+        with ui.card().classes(f"w-full {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between cursor-pointer").on("click", _toggle):
                 with ui.row().classes("items-center gap-3"):
                     ui.icon("expand_more" if is_open else "chevron_right").classes("text-gray-400")

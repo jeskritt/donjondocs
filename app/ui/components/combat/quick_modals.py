@@ -315,7 +315,7 @@ def open_quick_conditions_dialog(
         with ui.row().classes("w-full items-center justify-between"):
             ui.label(f"Conditions — {cur.name}").classes("text-lg font-bold text-white")
             if cur.condition_immunities:
-                ui.badge(f"Immune: {cur.condition_immunities}", color="slate-8").props("outline").classes("text-xs")
+                ui.badge(f"Immune: {cur.condition_immunities}", color="blue-grey-4").props("outline").classes("text-xs")
 
         toggle_btns: dict[str, ui.button] = {}
 
@@ -538,7 +538,7 @@ def open_draw_steel_stamina_dialog(
             ui.label(f"Stamina — {cur.name}").classes("text-lg font-bold text-white")
             if is_minion:
                 alive = minions_alive_count(cur)
-                ui.badge(f"{alive}/{cur.ds.minion_count} alive • {cur.hp_current}/{cur.hp_max}", color="rose-9").classes(
+                ui.badge(f"{alive}/{cur.ds.minion_count} alive • {cur.hp_current}/{cur.hp_max}", color="red-9").classes(
                     "font-mono text-xs"
                 )
             else:
@@ -561,9 +561,9 @@ def open_draw_steel_stamina_dialog(
         if cur.immunities or cur.ds.weaknesses:
             with ui.row().classes("w-full flex-wrap gap-1 mt-1"):
                 if cur.immunities:
-                    ui.badge(f"Immune: {cur.immunities}", color="emerald-9").props("outline").classes("text-[11px]")
+                    ui.badge(f"Immune: {cur.immunities}", color="green-4").props("outline").classes("text-[11px]")
                 if cur.ds.weaknesses:
-                    ui.badge(f"Weak: {cur.ds.weaknesses}", color="red-9").props("outline").classes("text-[11px]")
+                    ui.badge(f"Weak: {cur.ds.weaknesses}", color="red-4").props("outline").classes("text-[11px]")
 
         amt_in = ui.number(
             label="Damage / Healing Amount",

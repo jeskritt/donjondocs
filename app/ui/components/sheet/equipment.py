@@ -56,7 +56,7 @@ from app.ui.components.sheet.reorder_ui import (
     render_sort_menu,
     wire_sortable_list,
 )
-from app.ui.theme import notify_error
+from app.ui.theme import SHEET_CARD_CLASSES, SHEET_TILE_CLASSES, notify_error
 
 
 def _render_equipment(state, char_id, user, _save):
@@ -224,9 +224,9 @@ def _render_equipment(state, char_id, user, _save):
             updated = sorted(cur_dicts, key=lambda c: (c.get("name") or "").lower())
             await _save({"inventory_containers": updated})
 
-        with ui.card().classes("w-full"):
+        with ui.card().classes(f"w-full {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
-                ui.label("Equipment").classes("text-xl font-bold font-serif")
+                ui.label("Equipment").classes("text-xl font-bold text-white tracking-tight")
                 with ui.row().classes("items-center gap-3"):
                     if show_weapon_mastery:
                         with ui.row().classes("items-center gap-1"):
@@ -290,9 +290,7 @@ def _render_equipment(state, char_id, user, _save):
                                 on_click=lambda: open_attunement_limit_dialog(state, _save),
                             ).props("flat round dense size=sm color=primary").tooltip("Edit Attunement limit")
 
-            ui.separator()
-
-            with ui.tabs().classes("w-full").bind_value(state, "equipment_tab") as tabs:
+            with ui.tabs().props("dense active-color=indigo-4 indicator-color=indigo-4 no-caps").classes("w-full border-b border-slate-800").bind_value(state, "equipment_tab") as tabs:
                 # Keep the internal tab name "Coins" (bound into state["equipment_tab"])
                 # stable; only the display label changes to "Currency" for gp / $ / credits / シ.
                 tab_c = ui.tab("Coins", label="Currency")
@@ -301,9 +299,9 @@ def _render_equipment(state, char_id, user, _save):
                 tab_i = ui.tab("Items")
                 tab_u = ui.tab("Upgrades", label=upgrade_tab_label) if show_upgrades else None
 
-            with ui.tab_panels(tabs, value=state["equipment_tab"]).classes("w-full").bind_value(
+            with ui.tab_panels(tabs, value=state["equipment_tab"]).classes("w-full bg-transparent").bind_value(
                 state, "equipment_tab"
-            ).style("max-height: 400px; overflow-y: auto;"):
+            ).style("max-height: 440px; overflow-y: auto;"):
 
                 # --- Currency tab ---
                 with ui.tab_panel(tab_c):
@@ -329,8 +327,8 @@ def _render_equipment(state, char_id, user, _save):
                     else:
                         with ui.row().classes("w-full items-center gap-3 flex-wrap"):
                             for key in list(money.keys()):
-                                with ui.column().classes("items-center gap-0 border border-gray-700 rounded p-2 min-w-[110px]"):
-                                    ui.label(key).classes("text-xs text-gray-400 font-bold")
+                                with ui.column().classes(f"items-center gap-1 {SHEET_TILE_CLASSES} p-2.5 min-w-[120px]"):
+                                    ui.label(key).classes("text-[11px] text-amber-300 font-bold uppercase tracking-wider")
                                     with ui.row().classes("items-center gap-1"):
                                         ui.button(
                                             icon="remove",
@@ -609,7 +607,7 @@ def _render_equipment(state, char_id, user, _save):
                                         if a.stealth_disadvantage:
                                             st_badge = ui.badge(
                                                 "Stealth Disadv",
-                                                color="grey-7" if ignore_stealth else "amber-8",
+                                                color="grey-5" if ignore_stealth else "amber-4",
                                             ).props("outline").classes("text-[10px]")
                                             st_badge.tooltip(
                                                 "Stealth Disadvantage (ignored via Defenses override)"

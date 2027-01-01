@@ -282,6 +282,6 @@ class ForgeBudgetReport(BaseModel):
     save_dc: BudgetMetric
     dpr: BudgetMetric
     summary_tag: str = "On Target"
-    summary_color: str = "emerald"
+    summary_color: str = "green"
     notes: list[str] = Field(default_factory=list)
     extra_meta: dict[str, Any] = Field(default_factory=dict)

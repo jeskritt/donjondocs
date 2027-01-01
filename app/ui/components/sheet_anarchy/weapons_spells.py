@@ -33,14 +33,14 @@ from app.ui.components.sheet.reorder_ui import (
     render_sort_menu,
     wire_sortable_list,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 _RANGE_OPTIONS = ["OK", "Dis.", "—"]
 
 
 def _range_badge_color(val: str) -> str:
     if val == "OK":
-        return "emerald-8"
+        return "green-8"
     if val.startswith("Dis"):
         return "amber-8"
     return "grey-9"
@@ -285,7 +285,7 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
         containers_by_id = {c["id"]: c for c in containers}
         reserve_by_id = {eq["id"]: eq for eq in vd.get("equipment", [])}
 
-        with ui.card().classes("flex-1 min-w-[340px]"):
+        with ui.card().classes(f"flex-1 min-w-[340px] {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
                 ui.label("Weapons & Spells").classes("text-lg font-bold text-white")
                 with ui.row().classes("gap-1"):

@@ -54,9 +54,9 @@ def _render_abilities_tab(state, cs, features, _save):
     if sources:
         if state.get("features_source_tab") not in sources:
             state["features_source_tab"] = sources[0]
-        with ui.tabs().classes('w-full').bind_value(state, "features_source_tab") as tabs:
+        with ui.tabs().props('dense active-color=indigo-4 indicator-color=indigo-4 no-caps').classes('w-full border-b border-slate-800').bind_value(state, "features_source_tab") as tabs:
             tab_objs = {src: ui.tab(src) for src in sources}
-        with ui.tab_panels(tabs, value=state["features_source_tab"]).classes('w-full').bind_value(state, "features_source_tab"):
+        with ui.tab_panels(tabs, value=state["features_source_tab"]).classes('w-full bg-transparent').bind_value(state, "features_source_tab"):
             for src in sources:
                 with ui.tab_panel(tab_objs[src]):
                     src_feats = [f for f in features if (f["source"] or "General") == src]
@@ -73,7 +73,7 @@ def _render_abilities_tab(state, cs, features, _save):
                         with feats_col:
                             exp = ui.expansion(
                                 value=(fid in expanded),
-                            ).classes('w-full border border-gray-700 rounded mb-1')
+                            ).classes('w-full bg-[#141420] border border-slate-700/70 rounded-lg mb-1.5')
                             feat_el_map[exp.id] = fid
                             exp.on_value_change(lambda e, k=fid: expanded.add(k) if e.value else expanded.discard(k))
                             with exp.add_slot("header"):
@@ -113,7 +113,7 @@ def _render_abilities_tab(state, cs, features, _save):
     def _open_add():
         _open_add_ability(state, _save, source_options)
 
-    ui.button("Add Ability / Feature", icon='add', on_click=_open_add).props('unelevated color=indigo').classes('mt-2')
+    ui.button("Add Ability / Feature", icon='add', on_click=_open_add, color="primary").props('unelevated dense no-caps').classes('mt-2 rounded-lg px-3')
 
 
 def _open_add_ability(state, _save, source_options=None):

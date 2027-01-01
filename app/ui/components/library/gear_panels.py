@@ -212,7 +212,7 @@ def build_weapons_panel(user: UserContext, system_key: str) -> Callable[[], None
                                 ui.label(r.name).classes("text-base font-bold text-white")
                                 if r.damage:
                                     dmg_lbl = f"{r.damage} {r.damage_type or ''}".strip()
-                                    ui.badge(dmg_lbl, color="rose-9")
+                                    ui.badge(dmg_lbl, color="red-9")
                                 if r.type:
                                     ui.badge(r.type, color="indigo-8")
                                 if r.range and r.range not in {"-", "—"}:

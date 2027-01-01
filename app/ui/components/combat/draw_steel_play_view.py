@@ -546,7 +546,7 @@ def render_draw_steel_play_view(
                         ui.icon("workspaces", size="xs").classes("text-cyan-400")
                     ui.label(slot.name).classes("text-sm font-bold text-white")
                     if slot.is_group and slot.total_ev > 0:
-                        ui.badge(f"{slot.total_ev} EV", color="rose-9").props("outline").classes("text-[10px] font-mono")
+                        ui.badge(f"{slot.total_ev} EV", color="pink-4").props("outline").classes("text-[10px] font-mono")
                     if slot.turns_per_round > 1:
                         ui.badge(f"Solo {slot.turns_taken}/{slot.turns_per_round} turns", color="purple-8").classes("text-[10px]")
                     if slot.has_captain:
@@ -612,9 +612,9 @@ def render_draw_steel_play_view(
                 with ui.row().classes("items-center gap-2"):
                     ui.icon(icon, size="sm").classes(header_color)
                     ui.label(title).classes(f"text-base font-bold {header_color}")
-                    ui.badge(f"{len(ready)} ready / {len(ready) + len(acted)} active", color="slate-8").classes("text-[11px]")
+                    ui.badge(f"{len(ready)} ready / {len(ready) + len(acted)} active", color="blue-grey-8").classes("text-[11px]")
                 if is_my_turn and ready:
-                    ui.badge("YOUR PICK", color="emerald-8" if side_key == "heroes" else "rose-8").classes("text-[10px] font-bold")
+                    ui.badge("YOUR PICK", color="green-8" if side_key == "heroes" else "pink-8").classes("text-[10px] font-bold")
 
             if ready:
                 ui.label("Ready to Act").classes("text-[11px] font-bold uppercase tracking-wider text-slate-400")

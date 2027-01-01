@@ -1281,7 +1281,7 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                                         with atk_chip:
                                             ui.label(cv["attack_name"]).classes("text-xs font-bold text-slate-100")
                                             ui.badge(cv["attack_range"], color="teal-9").classes("text-[10px]")
-                                            ui.badge(cv["damage_scaled"], color="emerald-9").classes("text-[10px] font-bold")
+                                            ui.badge(cv["damage_scaled"], color="green-9").classes("text-[10px] font-bold")
 
                                     ui.button("Edit", icon="edit", on_click=_open_companion_editor, color=None).props(
                                         "flat dense no-caps size=xs"
@@ -1388,7 +1388,7 @@ def _render_daggerheart_experiences_and_features(state, char_id, user, _save):
                                             "text-xs font-bold text-emerald-300 uppercase tracking-wide"
                                         )
                                         if cv["training_total"]:
-                                            ui.badge(f"{cv['training_total']} selected", color="emerald-9").classes("text-[10px]")
+                                            ui.badge(f"{cv['training_total']} selected", color="green-9").classes("text-[10px]")
 
                                     with ui.element("div").classes("w-full grid grid-cols-1 md:grid-cols-2 gap-1.5"):
                                         for spec in DAGGERHEART_COMPANION_TRAINING_SPECS:
