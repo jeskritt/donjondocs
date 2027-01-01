@@ -177,7 +177,7 @@ Cross-system player and GM tools shared across your whole campaign.
 
 ### Unified System Library (`/library`)
 
-Browse **~17,900 seeded rulebook entries** across all **11 rulesets** — plus an **All 5e Systems (Combined)** cross-system view — from one sidebar hub. Switching the **Game System** dynamically adapts the granular tabs and system-native labels (`Spells`, `Vigor Spells`, `Psionics & Spells`, `Hacks & Programs`, `Exploits`, `Combat Maneuvers`, `Weapons`, `Armor`, `Magic Items`, `Cybernetics` / `Augmentations`, `Shadow Amps`, `Items & Gear`, `Vehicles & Drones` / `Starships & Vehicles` / `Vehicles & Mounts`, `Classes & Destinies`, and **Cards** with full custom-card CRUD and JSON pack import/export for **Draw Steel** and **Daggerheart**).
+Browse **~21,400 seeded rulebook entries** across all **11 rulesets** — plus an **All 5e Systems (Combined)** cross-system view — from one sidebar hub. Switching the **Game System** dynamically adapts the granular tabs and system-native labels (`Options & Feats` — **3,354** Heritages/Origins/Genomes/Births, Cultures, Backgrounds, Ladders, Archetypes/Subclasses, Feats/Boons, and Class Features with cascading System, Type, Class, Category, and Source Book filters — `Spells`, `Vigor Spells`, `Psionics & Spells`, `Hacks & Programs`, `Exploits`, `Combat Maneuvers`, `Weapons`, `Armor`, `Magic Items`, `Cybernetics` / `Augmentations`, `Shadow Amps`, `Items & Gear`, `Vehicles & Drones` / `Starships & Vehicles` / `Vehicles & Mounts`, `Classes & Destinies`, and **Cards** with full custom-card CRUD and JSON pack import/export for **Draw Steel** and **Daggerheart**).
 
 ![System Library browsing Level Up A5e Rare Spells with Granular Tabs and Filters](images/system_library_a5e.png)
 
