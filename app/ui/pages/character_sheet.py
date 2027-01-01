@@ -28,6 +28,7 @@ from app.services.character_service import (
 )
 from app.services.character_seeding import vigor_class_names_from
 from app.services.global_items_service import list_classes
+from app.services.library_browser_service import load_character_editor_options
 from app.ui.components.character_editor import open_character_editor
 
 from app.ui.components.sheet.abilities import _render_abilities
@@ -293,6 +294,7 @@ async def character_sheet_page(char_id: str):
         cs = state["cs"]
         async with service_session() as session:
             class_rows = await list_classes(session, cs.style, owner_id=user.id)
+            editor_options = await load_character_editor_options(session, cs.style, owner_id=user.id)
         class_names = [c.name for c in class_rows]
         vigor_class_names = vigor_class_names_from(class_rows)
         initial = {
@@ -314,6 +316,7 @@ async def character_sheet_page(char_id: str):
             title="Edit Character",
             confirm_label="Save",
             vigor_class_names=vigor_class_names,
+            editor_options=editor_options,
         )
         if form is None:
             return

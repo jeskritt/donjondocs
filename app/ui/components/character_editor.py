@@ -30,6 +30,8 @@ async def open_character_editor(
     vigor_class_names: set[str] | None = None,
     edition_options: list[tuple[str, SheetStyle]] | None = None,
     classes_by_style: dict[SheetStyle, list[str]] | None = None,
+    editor_options: dict | None = None,
+    editor_options_by_style: dict[SheetStyle, dict] | None = None,
 ) -> dict | None:
     """Show a modal for editing character identity and return the form values on confirm.
 
@@ -66,6 +68,83 @@ async def open_character_editor(
         base = (classes_by_style or {}).get(st, available_classes)
         return list(base) + ["Custom…"]
 
+    def _catalog_for(st: SheetStyle) -> dict:
+        if editor_options_by_style and st in editor_options_by_style:
+            return editor_options_by_style[st] or {}
+        return editor_options or {}
+
+    def _archetype_choices(st: SheetStyle, class_name: str | None) -> list[str]:
+        cat = _catalog_for(st)
+        by_cls = cat.get("archetypes_by_class") or {}
+        out: list[str] = []
+        cls_key = (class_name or "").strip().lower()
+        if cls_key and cls_key != "custom…" and cls_key in by_cls:
+            out.extend(by_cls[cls_key])
+        for nm in by_cls.get("__any__", []):
+            if nm not in out:
+                out.append(nm)
+        return out
+
+    def _attach_catalog_picker(inp: ui.input, get_choices):
+        """Attach inline autocomplete + a clickable dropdown menu to a free-text `ui.input`.
+
+        Users can always type any custom value directly; clicking the dropdown arrow
+        lets them pick from seeded catalog options without locking out free-text entry.
+        Returns a `refresh()` callback to invoke when the active style or class changes.
+        """
+        filter_text = [""]
+        btn_holder: list[ui.button] = []
+
+        with inp.add_slot("append"):
+            pick_btn = ui.button(icon="arrow_drop_down", color=None).props(
+                "flat round dense size=sm"
+            ).classes("text-slate-400 hover:text-indigo-300").tooltip("Pick from rulebook catalog (or type custom)")
+            btn_holder.append(pick_btn)
+            with pick_btn:
+                menu = ui.menu().classes("bg-[#1a1a28] border border-slate-700/80 min-w-[220px] max-w-[320px]")
+                with menu:
+                    @ui.refreshable
+                    def _menu_body():
+                        choices = list(get_choices() or [])
+                        if not choices:
+                            ui.label("No catalog entries — type custom").classes("text-xs text-slate-400 italic px-3 py-2")
+                            return
+                        ui.label("Rulebook options (or type custom)").classes("text-[11px] text-slate-400 px-3 pt-2 pb-1")
+                        if len(choices) > 10:
+                            ui.input(
+                                placeholder="Filter…",
+                                value=filter_text[0],
+                                on_change=lambda e: (filter_text.__setitem__(0, e.value or ""), _items_col.refresh()),
+                            ).props("dense outlined dark clearable").classes("px-2 pb-1")
+
+                        @ui.refreshable
+                        def _items_col():
+                            q = filter_text[0].strip().lower()
+                            shown = [c for c in choices if not q or q in c.lower()]
+                            with ui.column().classes("w-full gap-0").style("max-height: 240px; overflow-y: auto;"):
+                                if not shown:
+                                    ui.label("No matches").classes("text-xs text-slate-500 italic px-3 py-2")
+                                for opt in shown[:80]:
+                                    ui.menu_item(
+                                        opt,
+                                        on_click=lambda val=opt: (setattr(inp, "value", val), menu.close()),
+                                    ).classes("text-sm text-slate-200 hover:bg-indigo-600/30")
+
+                        _items_col()
+
+                    _menu_body()
+
+        def _refresh():
+            choices = list(get_choices() or [])
+            inp.set_autocomplete(choices)
+            filter_text[0] = ""
+            if btn_holder:
+                btn_holder[0].set_visibility(bool(choices))
+            _menu_body.refresh()
+
+        _refresh()
+        return _refresh
+
     options = _options_for(active_style[0])
     initial_classes = initial.get("classes") or [{"name": (options[0] if len(options) > 1 else "Fighter"), "archetype": None, "level": 1}]
 
@@ -94,6 +173,16 @@ async def open_character_editor(
             ancestry_input = ui.input(label=ancestry_label, value=initial.get("ancestry", default_ancestry)).classes("flex-1").props("outlined dark")
             culture_input = ui.input(label=culture_label, value=initial.get("culture") or "").classes("flex-1").props("outlined dark")
         background_input = ui.input(label="Background", value=initial.get("background", default_bg)).classes("w-full mt-2").props("outlined dark")
+
+        refresh_ancestry_picker = _attach_catalog_picker(
+            ancestry_input, lambda: _catalog_for(active_style[0]).get("heritages") or []
+        )
+        refresh_culture_picker = _attach_catalog_picker(
+            culture_input, lambda: _catalog_for(active_style[0]).get("cultures") or []
+        )
+        refresh_background_picker = _attach_catalog_picker(
+            background_input, lambda: _catalog_for(active_style[0]).get("backgrounds") or []
+        )
 
         # Ultramodern5 only: opt the character into optional UM5 subsystems:
         # - Vigor (7th ability score powering the DARK magic system)
@@ -159,11 +248,20 @@ async def open_character_editor(
                         max=20,
                     ).classes("w-24").props("outlined dark")
 
-                    def _toggle_custom(e=None, cs=class_select, cn=custom_name):
+                    def _row_cls_name(cs=class_select, cn=custom_name) -> str:
+                        return (cn.value or "").strip() if cs.value == "Custom…" else (cs.value or "")
+
+                    refresh_arch_picker = _attach_catalog_picker(
+                        archetype_input,
+                        lambda cs=class_select, cn=custom_name: _archetype_choices(active_style[0], _row_cls_name(cs, cn)),
+                    )
+
+                    def _toggle_custom(e=None, cs=class_select, cn=custom_name, ra=refresh_arch_picker):
                         cn.visible = (cs.value == "Custom…")
+                        ra()
                     class_select.on("update:model-value", _toggle_custom)
                     class_select.on("update:model-value", lambda: _sync_vigor_lock())
-                    custom_name.on("blur", lambda: _sync_vigor_lock())
+                    custom_name.on("blur", lambda ra=refresh_arch_picker: (_sync_vigor_lock(), ra()))
                     _toggle_custom()
 
                     remove_btn = ui.button(icon="delete").props("flat round dense")
@@ -172,6 +270,7 @@ async def open_character_editor(
                         "class_select": class_select,
                         "custom_name": custom_name,
                         "archetype_input": archetype_input,
+                        "refresh_arch_picker": refresh_arch_picker,
                         "level_input": level_input,
                         "row": row,
                     }
@@ -199,12 +298,16 @@ async def open_character_editor(
                 culture_input.props(f'label="{c_lbl}"')
                 ancestry_input.update()
                 culture_input.update()
+                refresh_ancestry_picker()
+                refresh_culture_picker()
+                refresh_background_picker()
                 new_opts = _options_for(new_style)
                 for r in class_rows:
                     cur = r["class_select"].value
                     keep = cur if cur in new_opts else (new_opts[0] if new_opts else "Custom…")
                     r["class_select"].set_options(new_opts, value=keep)
                     r["custom_name"].visible = (keep == "Custom…")
+                    r["refresh_arch_picker"]()
 
             edition_select.on_value_change(_on_edition_change)
 

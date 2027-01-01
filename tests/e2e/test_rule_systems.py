@@ -170,6 +170,26 @@ def test_um5_magus_vigor_lock_and_dark_magic(
     expect(feat_card.get_by_role("tab", name="Ladder", exact=True)).to_be_visible()
     expect(feat_card.get_by_text("Born Leader").first).to_be_visible()
 
+    # Edit Character modal: pick Background and Archetype from the catalog dropdown pickers
+    top_bar = authed_page.locator("div.sticky").first
+    icon_button(top_bar, "edit").first.click()
+    ed_dlg = active_dialog(authed_page)
+    expect(ed_dlg.get_by_text("Edit Character")).to_be_visible()
+
+    # Pick "Affluent" Background from dropdown
+    bg_field = ed_dlg.locator(".q-field", has=authed_page.locator(".q-field__label", has_text=re.compile(r"^Background$"))).first
+    icon_button(bg_field, "arrow_drop_down").first.click()
+    authed_page.locator(".q-menu").last.get_by_text("Affluent", exact=True).click()
+
+    # Pick "Animal Handler" Archetype from dropdown
+    arch_field = ed_dlg.locator(".q-field", has=authed_page.locator(".q-field__label", has_text=re.compile(r"^Archetype$"))).first
+    icon_button(arch_field, "arrow_drop_down").first.click()
+    authed_page.locator(".q-menu").last.get_by_text("Animal Handler", exact=True).click()
+
+    click_and_wait_refresh(authed_page, ed_dlg.get_by_role("button", name="Save"))
+    expect(authed_page.get_by_text("Animal Handler").first).to_be_visible()
+    expect(authed_page.get_by_text("Affluent").first).to_be_visible()
+
 
 def test_um5_import_armoury_and_freediver_examples(
     authed_page: Page, e2e_server: dict[str, str]

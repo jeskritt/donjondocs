@@ -1385,3 +1385,64 @@ async def load_reference_bundle(
 
 def system_badge_text(source_system: str) -> str:
     return short_label_for_style(source_system)
+
+
+_TRAILING_PAREN_RE = re.compile(r"\s*\([^)]+\)\s*$")
+
+
+async def load_character_editor_options(
+    session: AsyncSession,
+    style: SheetStyle,
+    owner_id: str | None = None,
+) -> dict:
+    """Return catalog suggestion lists for the Character Create / Edit modal.
+
+    Keys returned:
+    - `heritages`: sorted unique Heritage / Species / Race / Origin / Genome names
+      (excludes A5e/Voidrunner Paragon Gifts, which are level-10 abilities).
+    - `cultures`: sorted unique Culture names.
+    - `backgrounds`: sorted unique Background names (with disambiguating `(Background)` suffix stripped).
+    - `archetypes_by_class`: mapping of lowercase class name -> sorted clean archetype/subclass names,
+      plus `"__any__"` for class-agnostic archetypes (e.g. Ultramodern5 Martial Manual).
+    """
+    rows = await list_abilities(session, style, owner_id=owner_id)
+    heritages: set[str] = set()
+    cultures: set[str] = set()
+    backgrounds: set[str] = set()
+    arch_by_class: dict[str, set[str]] = {}
+
+    for r in rows:
+        info = extract_character_option(r)
+        if info is None:
+            continue
+        kind = info["option_kind"]
+        cat = info["option_category"]
+        raw_name = (r.name or "").strip()
+        if not raw_name:
+            continue
+
+        if kind == "heritage":
+            if cat.lower() == "paragon gift":
+                continue
+            heritages.add(raw_name)
+        elif kind == "culture":
+            cultures.add(raw_name)
+        elif kind == "background":
+            clean_bg = re.sub(r"\s*\(Background\)\s*$", "", raw_name, flags=re.I).strip()
+            backgrounds.add(clean_bg or raw_name)
+        elif kind == "archetype":
+            if cat.lower() == "prestige class":
+                continue
+            req = (info.get("requirement") or "").strip()
+            clean_arch = _TRAILING_PAREN_RE.sub("", raw_name).strip() if req else raw_name
+            if req:
+                arch_by_class.setdefault(req.lower(), set()).add(clean_arch or raw_name)
+            else:
+                arch_by_class.setdefault("__any__", set()).add(clean_arch or raw_name)
+
+    return {
+        "heritages": sorted(heritages, key=str.lower),
+        "cultures": sorted(cultures, key=str.lower),
+        "backgrounds": sorted(backgrounds, key=str.lower),
+        "archetypes_by_class": {k: sorted(v, key=str.lower) for k, v in arch_by_class.items()},
+    }

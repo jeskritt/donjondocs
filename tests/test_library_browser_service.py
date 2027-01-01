@@ -38,6 +38,7 @@ from app.services.library_browser_service import (
     get_system_library_tabs,
     list_system_creatures,
     list_system_vehicles,
+    load_character_editor_options,
     load_reference_bundle,
     resolve_styles_for_key,
     resolve_system_key,
@@ -261,3 +262,36 @@ async def test_card_systems_and_sra2_and_json_safe_formatting(db_session, test_u
     assert len(cyber_amps) >= 10
     sra_items = await list_items(db_session, SheetStyle.SHADOWRUN_ANARCHY_2, owner_id=test_user.id)
     assert format_item_detail_md(sra_items[0]) is not None
+
+
+async def test_load_character_editor_options_across_systems(db_session, test_user):
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "dnd2024"))
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "um5"))
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "voidrunner"))
+    await run_ingestion_in_session(db_session, str(REPO_DATA_DIR / "carbon"))
+
+    # D&D 2024: 9 Species, 4 Backgrounds, class-keyed Subclasses (suffix stripped)
+    d24 = await load_character_editor_options(db_session, SheetStyle.DND5E_2024, owner_id=test_user.id)
+    assert len(d24["heritages"]) == 9 and "Goliath" in d24["heritages"]
+    assert d24["backgrounds"] == ["Acolyte", "Criminal", "Sage", "Soldier"]
+    assert d24["archetypes_by_class"]["barbarian"] == ["Path of the Berserker"]
+    assert d24["archetypes_by_class"]["wizard"] == ["Evoker"]
+
+    # UM5: 37 class-agnostic archetypes under __any__ + 29 backgrounds
+    um5 = await load_character_editor_options(db_session, SheetStyle.UM5, owner_id=test_user.id)
+    assert len(um5["backgrounds"]) == 29
+    assert len(um5["archetypes_by_class"]["__any__"]) == 37
+    assert "Animal Handler" in um5["archetypes_by_class"]["__any__"]
+
+    # Voidrunner: Heritages (excluding Paragon Gifts), Cultures, Backgrounds, Psion archetypes
+    vr = await load_character_editor_options(db_session, SheetStyle.VOIDRUNNER, owner_id=test_user.id)
+    assert "Android" in vr["heritages"] and "Felan" in vr["heritages"] and "Borian" in vr["heritages"]
+    assert len(vr["cultures"]) >= 20
+    assert len(vr["backgrounds"]) >= 20
+    assert "Augur" in vr["archetypes_by_class"]["psion"]
+    assert "Fulcrum" in vr["archetypes_by_class"]["psion"]
+
+    # Carbon 2185: Origins + Backgrounds with disambiguator `(Background)` cleanly stripped
+    cb = await load_character_editor_options(db_session, SheetStyle.CARBON, owner_id=test_user.id)
+    assert "Badlander" in cb["heritages"] and "Lab Rat" in cb["heritages"]
+    assert "Merchant" in cb["backgrounds"] and "Merchant (Background)" not in cb["backgrounds"]

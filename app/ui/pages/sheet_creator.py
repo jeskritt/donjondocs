@@ -8,6 +8,7 @@ from app.schemas.char_sheet_specific import CharacterClassEntry
 from app.services.card_service import list_global_cards
 from app.services.character_service import create_character, CharacterServiceError
 from app.services.global_items_service import list_classes
+from app.services.library_browser_service import load_character_editor_options
 from app.ui.async_helpers import single_flight
 from app.ui.auth import current_user_context
 from app.ui.theme import apply_global_styles, notify_error, notify_success
@@ -173,18 +174,26 @@ async def sheet_creator_page():
         dialog_style = spec.default_edition or style
         dialog_title = spec.dialog_title_override or f"New {style.value.upper()} Character"
 
+        editor_options: dict | None = None
+        editor_options_by_style: dict[SheetStyle, dict] | None = None
         if edition_options:
             classes_by_style = {}
+            editor_options_by_style = {}
             class_rows = []
             async with service_session() as session:
                 for _, ed_style in edition_options:
                     rows = await list_classes(session, ed_style, owner_id=user.id)
                     classes_by_style[ed_style] = [c.name for c in rows]
+                    editor_options_by_style[ed_style] = await load_character_editor_options(
+                        session, ed_style, owner_id=user.id
+                    )
                     if ed_style == dialog_style:
                         class_rows = rows
+                        editor_options = editor_options_by_style[ed_style]
         else:
             async with service_session() as session:
                 class_rows = await list_classes(session, style, owner_id=user.id)
+                editor_options = await load_character_editor_options(session, style, owner_id=user.id)
 
         class_names = [c.name for c in class_rows]
         from app.services.character_seeding import vigor_class_names_from
@@ -198,6 +207,8 @@ async def sheet_creator_page():
             vigor_class_names=vigor_class_names,
             edition_options=edition_options,
             classes_by_style=classes_by_style,
+            editor_options=editor_options,
+            editor_options_by_style=editor_options_by_style,
         )
         if form is None:
             return
