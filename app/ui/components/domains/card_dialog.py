@@ -29,6 +29,7 @@ from app.services.domain_service import (
 )
 from app.services.domain_templates import CARD_TEMPLATE_MAP, CARD_TEMPLATES
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.components.domains.conflict_dialog import open_conflict_dialog
 from app.ui.components.sheet.helpers import render_plain_markdown
 from app.ui.domain_sync import domain_sync_hub
@@ -224,6 +225,7 @@ def open_card_dialog(
 
             tpl_select.on_value_change(_apply_template)
 
+        @single_flight
         async def _submit(override_version: int | None = None) -> None:
             title = (title_in.value or "").strip()
             if not title:

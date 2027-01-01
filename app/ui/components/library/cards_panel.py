@@ -29,6 +29,7 @@ from app.services.card_service import (
     update_global_card,
 )
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.components.cards.card_editor import open_card_editor_dialog
 from app.ui.components.cards.card_face import card_accent_color, render_card_face
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
@@ -135,6 +136,7 @@ def build_cards_panel(user: UserContext, system_key: str) -> Callable[[], None]:
 
         open_card_editor_dialog(config=cfg, mode="library", existing=card, on_submit=_submit)
 
+    @single_flight
     async def _do_duplicate(card) -> None:
         try:
             async with service_session() as session:

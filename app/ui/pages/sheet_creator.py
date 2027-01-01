@@ -8,6 +8,7 @@ from app.schemas.char_sheet_specific import CharacterClassEntry
 from app.services.card_service import list_global_cards
 from app.services.character_service import create_character, CharacterServiceError
 from app.services.global_items_service import list_classes
+from app.ui.async_helpers import single_flight
 from app.ui.auth import current_user_context
 from app.ui.theme import apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
@@ -61,6 +62,7 @@ async def sheet_creator_page():
                     spec.card_color,
                 )
 
+    @single_flight
     async def do_create(style: SheetStyle):
         if system_family_for(style) == SystemFamily.DAGGERHEART:
             form = await open_daggerheart_character_editor(

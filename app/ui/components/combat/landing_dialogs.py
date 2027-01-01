@@ -36,6 +36,7 @@ from app.services.combat_service import (
     update_encounter_group,
 )
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 logger = logging.getLogger(__name__)
@@ -69,6 +70,7 @@ def open_adventure_group_dialog(
             placeholder="e.g. Death House, Seattle Run #1…",
         ).props("dense outlined autofocus").classes("w-full")
 
+        @single_flight
         async def _save():
             nm = (nm_in.value or "").strip()
             if not nm:
@@ -210,6 +212,7 @@ def open_new_encounter_dialog(
             "mt-2 text-xs text-gray-300"
         )
 
+        @single_flight
         async def _create():
             nm = (nm_in.value or "").strip() or "New Encounter"
             dest_gid = grp_in.value or None
@@ -264,6 +267,7 @@ def open_rename_encounter_dialog(
         ui.label("Rename Encounter").classes("text-lg font-bold text-white mb-2")
         nm_in = ui.input("Name", value=encounter["name"]).props("dense outlined autofocus").classes("w-full")
 
+        @single_flight
         async def _save():
             nm = (nm_in.value or "").strip()
             if not nm:

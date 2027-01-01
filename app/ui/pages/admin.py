@@ -33,7 +33,7 @@ from app.services.user_service import (
     reset_password,
     update_user,
 )
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.auth import current_user_context
 from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
 from app.ui.components.header import build_header
@@ -109,6 +109,7 @@ async def admin_users_page():
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
                 ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
 
+                @single_flight
                 async def do_create():
                     async with service_session() as session:
                         try:

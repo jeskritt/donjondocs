@@ -27,7 +27,7 @@ from app.services.card_service import (
     update_character_card,
 )
 from app.services.session import service_session
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.cards.card_editor import open_card_editor_dialog
 from app.ui.components.cards.card_face import card_accent_color, render_card_face
 from app.ui.components.cards.catalog_picker import open_catalog_picker_dialog
@@ -207,6 +207,7 @@ def _render_cards_tab(
             return
         await _reload_cards()
 
+    @single_flight
     async def _duplicate_card(card) -> None:
         payload = CharacterCardCreate(
             card_type=card.card_type,

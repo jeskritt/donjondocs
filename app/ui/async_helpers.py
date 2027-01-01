@@ -24,6 +24,7 @@ canonical deferred-load primitive — see ``docs/nicegui.md``.
 from __future__ import annotations
 
 import asyncio
+import functools
 import inspect
 from collections.abc import Callable
 from contextlib import suppress
@@ -71,3 +72,28 @@ def defer_load(callback: Callable[[], Any], *, delay: float = 0.0) -> None:
     background_tasks.create(
         _runner(), name=f'defer_load:{getattr(callback, "__name__", "load")}'
     )
+
+
+def single_flight(fn: Callable[..., Any]) -> Callable[..., Any]:
+    """Wrap an async UI callback so overlapping clicks or Enter-key presses are ignored while a call is in flight.
+
+    Preserves ``fn``'s signature via ``functools.wraps`` so NiceGUI's event-arg
+    introspection continues to work identically.
+    """
+    in_flight = False
+
+    @functools.wraps(fn)
+    async def _wrapper(*args: Any, **kwargs: Any) -> Any:
+        nonlocal in_flight
+        if in_flight:
+            return None
+        in_flight = True
+        try:
+            result = fn(*args, **kwargs)
+            if inspect.isawaitable(result):
+                return await result
+            return result
+        finally:
+            in_flight = False
+
+    return _wrapper

@@ -21,7 +21,7 @@ from app.services.note_service import (
     update_note,
 )
 from app.services.session import service_session
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
@@ -63,6 +63,7 @@ def _render_notes(state, char_id, user):
             ).props("dense outlined autogrow").classes("w-full")
             ui.label("Body field supports Markdown.").classes("text-xs text-gray-500 -mt-2")
 
+            @single_flight
             async def _save_click():
                 title = (title_in.value or "").strip()
                 if not title:

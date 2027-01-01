@@ -39,7 +39,7 @@ from app.services.combat_service import (
 from app.services.creature_parser import parse_stat_block
 from app.services.creature_service import create_creature
 from app.services.session import service_session
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.auth import current_user_context
 from app.ui.debounced_saver import (
     DebouncedSaver,
@@ -129,6 +129,7 @@ async def combat_landing_page():
         state["loaded"] = True
         _content.refresh()
 
+    @single_flight
     async def _duplicate_full(enc: dict) -> None:
         async with service_session() as session:
             try:
@@ -625,6 +626,7 @@ async def combat_workspace_page(encounter_id: str, mode: str | None = None):
                 return
         enc["system_style"] = updated.system_style
 
+    @single_flight
     async def _duplicate_full() -> None:
         await saver.flush_now()
         async with service_session() as session:
@@ -875,12 +877,14 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
                         on_change=lambda e: (view_state.__setitem__("columns", int(e.value)), _viewer.refresh()),
                     ).props("dense unelevated size=sm")
 
+                @single_flight
                 async def _copy_to_catalog():
                     parsed = parse_stat_block(c.stat_block_md or "")
                     async with service_session() as session:
                         try:
                             created = await create_creature(
                                 session,
+                                user,
                                 CreatureCreate(
                                     name=c.name[:120],
                                     body_md=c.stat_block_md or "",
@@ -891,7 +895,6 @@ async def combat_statblock_page(encounter_id: str, combatant_id: str):
                                     is_public=False,
                                     columns=view_state["columns"],
                                 ),
-                                user,
                             )
                         except Exception as exc:
                             notify_error(f"Could not copy to Creature Catalog: {exc}")

@@ -36,7 +36,7 @@ from app.services.domain_service import (
 )
 from app.services.domain_templates import DOMAIN_TEMPLATES
 from app.services.session import service_session
-from app.ui.async_helpers import defer_load
+from app.ui.async_helpers import defer_load, single_flight
 from app.ui.auth import current_user_context
 from app.ui.components.domains.card_grid import render_domain_cards_section
 from app.ui.components.domains.header_panel import (
@@ -372,6 +372,7 @@ def _open_new_domain_dialog(*, user: UserContext) -> None:
             "Seed starter header stats, card groups & example cards from template", value=True
         ).props("dark dense").classes("text-sm text-slate-300")
 
+        @single_flight
         async def _create() -> None:
             name = (name_in.value or "").strip()
             if not name:

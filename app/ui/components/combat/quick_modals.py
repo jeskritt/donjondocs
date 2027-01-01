@@ -47,6 +47,7 @@ from app.services.combat_engine import (
 from app.services.creature_parser import parse_stat_block
 from app.services.creature_service import create_creature
 from app.services.session import service_session
+from app.ui.async_helpers import single_flight
 from app.ui.components.sheet.helpers import render_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
@@ -766,11 +767,13 @@ def open_stat_block_dialog(
                         "text-cyan-300 text-xs"
                     )
 
+                @single_flight
                 async def _copy_to_catalog():
                     parsed = parse_stat_block(combatant.stat_block_md or "")
                     async with service_session() as session:
                         created = await create_creature(
                             session,
+                            user,
                             CreatureCreate(
                                 name=combatant.name,
                                 body_md=combatant.stat_block_md or "",
@@ -781,7 +784,6 @@ def open_stat_block_dialog(
                                 is_public=False,
                                 columns=1,
                             ),
-                            user,
                         )
                     notify_success(f"Saved {created.name!r} to Creature Catalog")
 
