@@ -168,6 +168,17 @@
       }
     },
     {
+      "name": "Beast Friend",
+      "description": "Some call you a loner, but you're almost never alone. Your best friend is always by your side. Your best friend just happens to be a dog, wolf, horse, or other beast. How did you form this strong bond? Were you…",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "background",
+        "option_category": "Background",
+        "requirement": "",
+        "body_md": "Some call you a loner, but you're almost never alone. Your best friend is always by your side. Your best friend just happens to be a dog, wolf, horse, or other beast. How did you form this strong bond? Were you raised by animals, or do you raise them? Do you have any strong relationships with \"people people,\" or is your social circle limited to your pet and your adventuring party? Ability Score Increases: +1 to Constitution and one other ability score. Skill Proficiencies: Animal Handling, and either Medicine or Survival. Tool Proficiencies: Herbalism kit. Suggested Equipment (Cost 12 gold): Bedroll, herbalism kit, common clothes, training treats (Chapter 4). Feature: Wild Companion. You have a heroic companion, a beast with a Challenge Rating of 1/4 or lower. Its loyalty is 5. It understands your spoken commands. When you gain the companion, it learns two pet tricks of your choice that it qualifies for. If your companion has a base Challenge Rating of 0, its hit point maximum increases by 16. If it has a base challenge Rating of 1/8, its hit point maximum increases by 8. When you acquire your heroic companion, it can't be a Medium or larger creature with a fly speed (although it can acquire a fly speed later). Adventures and Advancement. Your bond with your beast friend can only grow stronger. If your beast friend fights by your side in all or nearly all of your battles, when you reach character level 3 the companion you gained from this background gains a bonus heroic feature.\n\nConnection and Memento. Roll 1d10, choose, or make up your own.\n\n### Beast Friend Connections\n\n1 The animal trainer who taught you your trade\n\n2 The warlord whose havoc you escaped with only your pet\n\n3 The hermit who took you in when you or your pet were injured\n\n4 Your pet's parent, the beast who raised you when you were abandoned as a child\n\n5 The unicorn or other fey creature in whose domain you were born\n\n6 The cruel circus owner from whom you helped your pet escape\n\n7 The noble family that awaits your return\n\n8 The hunter or knight to which you were apprenticed or squired\n\n9 The cruel animal trainer whose whip scars you still bear\n\n10 The sinister animal experts who are determined to have your pet for their own\n\n### Beast Friend Mementos\n\n1 The saddle, leash, or other equipment you used to train your pet\n\n2 The unfinished scroll of shared life (Chapter 4) you hope to one day complete\n\n3 Your manuscript on animal training\n\n4 Your pet's beloved toy\n\n5 The signal whistle that only your pet can hear\n\n6 The documents that mark your pet as a member of a rare and valuable pedigree\n\n7 The signet ring that might hold clues to your unknown parentage\n\n8 Your pet's leather barding (Adventurer's Guide)\n\n9 A letter from a famous animal trainer\n\n10 Your uniform from the military career you and your pet abandoned"
+      }
+    },
+    {
       "name": "Archaeologist",
       "description": "Though most eyes look to the future, the past fascinates you, and you have found wisdom in exploring the ruins of civilizations that fell to disaster, or that gave birth to today's world. Foremost in the public's…",
       "reference": "A5e ZEITGEIST",
@@ -341,6 +352,83 @@
         "option_category": "Archetype",
         "requirement": "Berserker",
         "body_md": "**Class:** Berserker\n\nTrolls, particularly cave trolls, are reasonably common in Underland, and so too are troll slayers. This much is known. What enjoys less consensus is whether \"troll slayer\" means \"one who slays trolls\" or \"one who slays in the manner of a troll.\" There is plenty of evidence to support both interpretations. Certainly, a troll slayer's flaming weapons and acidic blood make short work of trolls, but their ability to manifest troll-like physical traits (such as rapid healing, claws, and a keen sense of smell) show an affinity, not an animus, for troll-kind. What everyone agrees upon, however, is that these berserkers are exceedingly dangerous.\n\n### Trollrage\n\nWhen you select this archetype at 3rd level, you gain the ability to channel your fury in a manner that trolls find both terrifying and familiar. You learn a maneuver from the Tooth and Claw tradition that you meet the prerequisites for, and it does not count against your maneuvers known. When you enter a rage, choose one of the following options:\n\n### Fiery Armaments\n\nYour melee weapon attacks deal an additional 1d6 fire damage. This damage increases to 2d6 at 15th level.\n\n### Troll Claws\n\nYou grow long, sharp claws like a troll, which allow your unarmed strikes to deal 1d6 slashing damage and count as weapons with the finesse and dual-wielding properties. At 10th level, the damage of your claws increases to 1d8. While your claws are manifested, Tooth and Claw maneuvers have their exertion cost reduced by 1, to a minimum of 1.\n\nWhen you reach level 11, you can manifest both effects simultaneously.\n\n### Keen Smell\n\nAlso at 3rd level, you have advantage on Perception checks that rely on smell.\n\n### Acidic Blood\n\nAt 6th level, your very blood becomes anathema to the regenerative abilities of trolls. You gain immunity to acid damage. In addition, whenever a creature damages you with a bite attack, it takes 3d6 acid damage from your acidic blood.\n\n### Self-Knitting Flesh\n\nAlso at 6th level, you become extraordinarily resilient, gaining powerful healing abilities and allowing you to shrug off effects that would make harm done to you persistent. You are immune to effects that would prevent you from regaining hit points or that would lower your hit point maximum. While you are raging, you can use a bonus action to expend one of your hit dice, rolling it and recovering hit points equal to the roll's result + your Constitution modifier.\n\n### Withering Wrath\n\nAt 10th level, your fury magically suppresses the regenerative abilities of your foes. While you are raging, a creature with a regeneration ability that starts its turn within 10 feet of you regains only half as many hit points as normal (rounded down). You also gain the supernatural ability to devour life force from downed foes. When you reduce a creature to 0 hit points with a melee attack, you recover one expended hit die. For you to do so, the creature's CR must be at least half your character level (rounded down).\n\n### Troll Slayer Apotheosis\n\nAt 14th level, the love/hate relationship you share with troll-kind reaches its apex. When you rage, the reach of your melee weapon attacks increases by 5 feet. In addition, other creatures can no longer detect you using their sense of smell."
+      }
+    },
+    {
+      "name": "Cavalier (Herald)",
+      "description": "Class: Herald",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Herald",
+        "body_md": "**Class:** Herald\n\nCavaliers are the undisputed masters of supernaturally augmented mounted combat. They form powerful bonds with their mounts, gaining the ability to operate almost as a single creature. Though their mounts might appear to be ordinary creatures, they are in fact powerful supernatural beings akin to a wizard's familiar, and they can eventually develop more powerful forms. Cavaliers hew to the traditional cavalry codes of honor, all too cognizant of the fact that they are among the most visible of warriors and striving to set an example for others to follow.\n\n### Tenets of the Cavalier\n\nAll cavaliers hold similar tenets, regardless of what master they serve.\n\n- Honor. Do what you say you will, accept honorable surrenders, and behave in a way that sets an example to be proud of.\n\n- No Half Measures. If you are called upon for a task, do your utmost to complete it. Anything worth doing is worth doing well.\n\n- Courage. Ride toward the danger, not away. Cowering in fear or timidly scrambling away is for lesser mortals, not you. Nevertheless, temper your courage with wisdom and know when a challenge or a foe exceeds your capabilities.\n\n- Respect. Treat everyone, especially your allies and mount but also your enemies, with proper respect and courtesy. Save your contempt and scorn for those who have earned it through deeds.\n\n### Archetype School\n\nAdd the movement school of magic to your list of herald spells.\n\n### Bonded Mount\n\nAt 3rd level you gain the ability to bond with a supernatural mount, which grows stronger as you do. Your mount is an elk companion or warhorse companion if you are Medium, or a mastiff companion or pony companion if you are Small (see Chapter 5). The mount is a heroic companion and gains a single heroic level if it is CR 1/4, or two heroic levels if it is CR 1/8. It gains an additional heroic level at cavalier levels 5, 7, 9, 11, 13, 15, 17, 19, and 20 (maximum 10 levels). While you are riding your bonded mount, both you and the mount draw courage from the other's presence and gain an expertise die on saving throws to avoid the frightened and rattled conditions. When you cast a herald spell that would normally affect only you, you can choose to have it affect your mount as well. For example, you can bring your mount along when you use misty step or have it benefit from a casting of shield of faith that you apply to yourself. Your mount is a supernatural being akin to a familiar, and if it is reduced to 0 hit points, it disappears. You can summon it back, fully healed, when you finish a long rest. Its loyalty is 5 and its Intelligence score increases to 5 if it would normally be lower. It understands your spoken commands, but it doesn't gain the ability to speak if it normally couldn't.\n\n### Mounted Combat Training\n\nAt 7th level, you gain proficiency with your choice of the Spirited Steed or Biting Zephyr combat tradition and learn a single maneuver from the selected tradition of a degree that you could learn. This maneuver doesn't count against your maneuvers known. In addition, you and your Bonded Mount have forged such a strong connection that you need only speak to direct it in combat. Your mount can use the Attack action independently of your direction, removing the requirement that you use your bonus action to command it to do so.\n\n### Fearsome Charge\n\nAlso at 7th level, you and your mount embody the legendary morale-shattering aspect of the cavalry charge, even when operating alone. While riding your mount, if you move at least 20 feet in a straight line towards a creature and hit it with an attack, that creature must make a Wisdom saving throw against your maneuver DC or be rattled until the end of its next turn. If it fails the save by 5 or more, it is also frightened while rattled in this way.\n\n### Greater Bonded Mount\n\nAt 15th level, your mount gains the ability to communicate telepathically with you to a range of 1 mile. Additionally, if your mount is within a mile of you, you can use a bonus action to summon it to you. Your mount magically appears under you, with you comfortably seated on its back. The mount's movement speeds also increase by 10 feet.\n\n### Supreme Bonded Mount\n\nAt 20th level, you can summon your mount or communicate with it telepathically at any range, provided it is on the same plane of existence as you. In addition, if your mount is reduced to 0 hit points, it returns at the end of a short or long rest rather than a long rest.\n\n### Cavalier Heroic Features\n\nThe following additional heroic features are available to the Bonded Mount of a character with the Cavalier archetype.\n\n### Flight\n\nPrerequisites: Bonded Mount of heroic level 8 or higher\n\nThe bonded mount gains a fly speed of 50 feet.\n\n### Healing Horn\n\nPrerequisites: Bonded Mount of heroic level 6 or higher\n\nThe bonded mount gains a lesser version of a unicorn's horn. The mount gains a Strength-based gore attack that deals piercing damage equal to 1d8 + the mount's Strength modifier, plus an additional number of d8s of radiant damage equal to half the mount's proficiency bonus. Once per short rest, the mount can use an action to touch a creature with its horn and cause that creature to magically regain a number of d6s worth of hit points equal to the mount's proficiency bonus."
+      }
+    },
+    {
+      "name": "Familiarist (Wizard)",
+      "description": "Class: Wizard",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Wizard",
+        "body_md": "**Class:** Wizard\n\nMost wizards find having a familiar to be exceedingly useful. Familiarists, however, see their relationship with their familiar as an end unto itself, rather than a means to a different end.\n\n### Bonded Familiar\n\nAt 2nd level, you forge a stronger bond with your familiar than most wizards even desire. You learn the find familiar spell if you don't already know it, and you can use it to gain a badger companion, bat companion, giant fire beetle companion, cat companion, crab companion, eagle companion, fox companion, frog companion, homunculus companion, lizard companion, monkey companion, octopus companion, owl companion, rat companion, raven companion, scorpion companion, spider companion, or weasel companion (see Chapter 5). Your bonded\n\nfamiliar is a heroic companion. When you gain your bonded familiar, the familiar gains one heroic level. The familiar gains an additional heroic level each time you gain an even-numbered wizard level, to a maximum of 10 heroic levels. Your bonded familiar has an Intelligence score equal to your own Intelligence score minus 2 (unless it would normally be higher), and it has a loyalty score of 5.\n\n### Familiar Knowledge\n\nAlso at level 2, you gain proficiency with the Animal Handling skill, or an expertise die if you are already proficient. In addition, when you summon your familiar, you can prepare an additional spell with a level less than or equal to half your proficiency bonus, using your familiar as an extra receptacle of knowledge. If you dismiss your familiar or it drops to 0 hit points, you lose access to this bonus spell until the familiar returns.\n\n### Familiar Spellcasting\n\nBeginning at level 6, when you cast a spell that requires an action or bonus action to cast, you can choose to spend your reaction to have the spell originate from your familiar instead of from you, provided your familiar is within 100 feet of you. You can use this feature a number of times equal to your Intelligence modifier, regaining all expended uses when you finish a long rest.\n\n### Study Buddy\n\nAlso at level 6, your familiar can help in your spell research. When you perform the Spellcraft downtime activity, if your familiar is summoned and able to assist you the entire time, reduce both the time and cost of that activity by 25 percent.\n\n### Practiced Summoner\n\nAt 10th level, you add an additional spell of the summoning school to your spellbook for free. In addition, adding summoning spells to your spellbook now takes half as long and has its gold cost reduced by 50 percent.\n\n### Recursive Familiarity\n\nAt 14th level, your familiar gains the ability to summon a familiar of its own. It learns the find familiar spell, which it can cast once per long rest without using material components. Wisdom is its spellcasting ability for this spell. Your familiar's familiar isn't a heroic companion. If your familiar is reduced to 0 hit points or dismissed, your familiar's familiar goes with it. Your familiar's familiar grants you an additional bonus prepared spell from Familiar Knowledge. When both your familiar and its familiar are summoned, you also gain an additional level 1 spell slot. If either your familiar or its familiar drop to 0 hit points or are dismissed, this spell slot vanishes immediately if it is still unused. In addition, when using Familiar Spellcasting, you can choose to have the spell originate from either your familiar or your familiar's familiar. Finally, if both your familiar and its familiar are present when you use Study Buddy, you reduce the time and cost of the Spellcraft downtime activity by 50 percent (instead of 25 percent)."
+      }
+    },
+    {
+      "name": "Interceder (Cleric)",
+      "description": "Class: Cleric",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Cleric",
+        "body_md": "**Class:** Cleric\n\nWhile most clerics can be accurately described as working for their divine patrons, interceders do so in a more direct fashion than most. Specifically trained and empowered to deal with extraplanar threats, they typically enjoy a privileged place in the clergy of their faith. They must also contend with high expectations, exemplified in their pairing with a celestial companion that aids them in their efforts to protect the mortal realms against threats from beyond.\n\nTABLE: INTERCEDER SPELLS\n\n1: divine favor, unseen servant\n\n3: misty step, phantom steed\n\n5: find steed, magic circle\n\n7: dimension door, mindshield\n\n9: hold monster, teleportation circle\n\n### Interceder Training\n\nAt 1st level when you choose this archetype, you receive specialized training in recognizing and dealing with otherworldly threats. You gain proficiency with the Arcana skill, or an expertise die if you are already proficient. You also gain the planes Arcana skill specialty, which doesn't count against your skill specialties known. You also learn the Celestial language if you don't know it, or another language of your choice if you do.\n\n### Celestial Companion\n\nAlso at 1st level, you gain the services of a celestial companion. Your celestial companion is a guardian cherub companion (see Chapter 5) and is a heroic creature. It gains a heroic level immediately, and it gains an additional heroic level each time you gain an even-numbered cleric level, to a maximum of 10 heroic levels. Your celestial companion also gains a bonus heroic feature when it reaches heroic levels 2 and 6.\n\n### Channel Divinity: Planar Lockdown\n\nAt 2nd level, your divine patron allows you to secure an area against extraplanar travel and access. As an action, you can use your Channel Divinity cleric feature to prevent planar travel or movement in your immediate area. The effect encompasses a sphere with a radius equal to 10 × your proficiency bonus in feet and lasts for a number of minutes equal to 5 × your proficiency bonus. At your option, the area of this effect can remain centered on you, moving as you do, or remain in the place where you initially created it. Inside the affected area, planar travel, and teleportation don't function. Nothing can be summoned into the area; creatures can't teleport into, out of, or within the area; and creatures in the area can't travel between planes (including the Ethereal Plane) and can't access extradimensional spaces such as those inside a bag of holding or portable hole. Magical sensors like those created by the arcane eye or scrying spell can't enter the area or perceive anything within it, and existing sensors are shunted to an unoccupied space outside the effect.\n\n### Celestial Assurance\n\nAt 6th level, your connection to the divine and its servants gives you a level of mental resiliency not commonly found in mortals. You gain an expertise die on saving throws made to avoid the charmed, confused, and frightened conditions, against effects that would impose strong emotions on you, and on saving throws to avoid psychic damage, levels of strife, and mental stress effects.\n\n### Purging Radiance\n\nAt 8th level, your magic is more potent against sinister extraplanar threats. When you or your celestial companion would deal radiant damage to a creature of the aberration, elemental, or fiend type, you can reroll any 1s on the damage dice. You must keep the new roll for a given die, even if it is another 1.\n\n### One Mind\n\nAt 17th level, you and your celestial companion are in perpetual telepathic contact as long as you are on the same plane, and you and your companion can spend an action to become blind to your own senses and use the other's instead.\n\n### Celestial Reinforcements\n\nAlso at 17th level, once per long rest you can cast conjure celestial without using a spell slot. When cast this way, the spell does not require you to concentrate on it."
+      }
+    },
+    {
+      "name": "Necromaster (Sorcerer)",
+      "description": "Class: Sorcerer",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Sorcerer",
+        "body_md": "**Class:** Sorcerer\n\nNecromaster sorcerers have a strong connection to death magic; indeed, a common thread among them is a close brush with death at some point in their lives. Though necromasters are understandably feared—and sometimes hated or shunned—there is nothing inherently wicked about them, though few ever truly find acceptance. The exceptions tend to be in societies that revere the dead, where necromasters are often seen as blessed by the ancestors. TABLE: NECROMASTER SPELLS\n\n1: \u0007bane, detect poison and disease, inflict wounds, unseen servant\n\n3: \u0007enthrall, gentle repose, lesser restoration, protection from poison\n\n5: \u0007animate dead, bestow curse, phantom steed, spirit guardians\n\n7: \u0007arcane eye, death ward, phantasmal killer, rage of the meek\n\n9: \u0007antilife shell, contact other plane, contagion, hallow\n\n### Cold Flesh\n\nAt 1st level, your close connection to death makes you resilient to things that could harm others. You can hold your breath for twice as long as normal, and the first time each turn you take either necrotic or poison damage, that damage is reduced by an amount equal to your proficiency bonus.\n\n### Undead Companion\n\nAlso at 1st level, you gain the services of an undead companion. Your undead companion is a skeleton companion, spirit companion, or zombie companion (see Chapter 5). Your undead companion is a heroic companion. Your companion immediately gains one heroic level, and it gains an additional heroic level each time you gain an even-numbered sorcerer level, to a maximum of 10 heroic levels.\n\n### Dead Inside\n\nAt 6th level, you and your undead companion can merge together. You can use an action to merge with your undead companion. If your undead companion is a spirit, it steps into your body, hiding there; merging with a skeleton or zombie companion is a much more gruesome spectacle. When you merge with your undead companion, you gain temporary hit points equal to twice your proficiency bonus. While your undead companion is merged with you, your companion can't move or take actions, and you have resistance to necrotic and poison damage. Your companion remains merged with you until you use another action to separate.\n\n### Grave Fortitude\n\nAt 14th level, you have channeled so much necromantic energy that it's hard to keep you dead. If you would die, you instead revive as a quasi-undead being. At the beginning of your next turn after you die, you return to life with hit points equal to your bloodied value. Your bloodied value becomes your new hit point maximum until you finish two consecutive long rests in a haven, at which point your hit point maximum returns to normal. While you are in this quasi-undead form, you don't need to breathe, you can ignore up to 3 levels of fatigue, and you can't use Grave Fortitude again.\n\n### Death's Steward\n\nAt 18th level, you have learned to preserve life and take it away with scarcely a thought. You learn the spare the dying cantrip as a bonus cantrip. In addition, once per long rest while you are merged with your undead companion, you can cast power word kill without using a spell slot."
+      }
+    },
+    {
+      "name": "Sculptor (Artificer)",
+      "description": "Class: Artificer",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Artificer",
+        "body_md": "**Class:** Artificer\n\nSculptors are artificers that specialize in the building of a single, carefully designed construct. As their name suggests, sculptors often regard their companion as a work of art, but beauty is subjective and might not be the artificer's ultimate goal. Some Sculptors make beautiful, elegant constructs, others plain, functional designs, and still other menacing nightmares brought to life.\n\n### Sculptor's Implements\n\nAt 3rd level you acquire the expertise necessary to build your construct companion. You gain proficiency with your choice of two of the following: carpenter's tools, glassblower's tools, mason's tools, potter's tools, smith's tools, tinker's tools, woodcarver's tools.\n\n### Sculptor's Spells\n\nStarting at 3rd level, when you prepare your artificer spells, you can prepare certain spells and create spell inventions for them in addition to your normal number of prepared spells. These spells count as artificer spells for you, even if they aren't on the artificer spell list. Sculptors tend to focus on magic that enhances their constructed companion, enables them to work on it more easily, or allows them to get out of the way and let it do the work in a fight.\n\nTABLE: SCULPTOR SPELLS\n\n3: beautify creature, unseen servant\n\n5: arcanist's magic aura, barkskin\n\n9: major image, meld into stone\n\n13: resilient sphere, secret chest\n\n17: arcane hand, telekinesis\n\n### Construct Companion\n\nAlso at 3rd level, you build a construct that will serve as your companion. Your construct companion is an animated object companion or cog companion (see Chapter 5) and is a heroic companion. It gains a heroic level immediately, and it gains an additional heroic level each time you gain an even-numbered artificer level, to a maximum of 10 heroic levels.\n\n### Endless Tinkering\n\nAt 5th level, you've spent enough time with your construct companion that you can adjust its functionality to better handle upcoming challenges. Whenever you finish a short rest, you can trade one of your construct's heroic features for a different heroic feature that it qualifies for.\n\n### Experimental Components\n\nAt 9th level, you gain the ability to incorporate spell inventions into your construct companion. Whenever you finish a long rest, you can choose two spell inventions and incorporate them into your construct companion. You lose the use of them, but your construct companion can use them as if it were you.\n\n### Shared Attunement\n\nAt 15th level your construct companion can attune to a magic item without using one of your attunement slots. In addition, if you are attuned to a magic item, your construct companion is considered attuned to it, and vice versa. You can't use a magic item you don't wield, wear, or carry, but you and your construct companion can pass attuned items back and forth without having to go through the attunement process afresh.\n\n### Sculptor Heroic Features\n\nThe following additional heroic features are available to the construct companion of a character with the Sculptor archetype.\n\n### Illuminating Crystal\n\nPrerequisites: Construct Companion\n\nThe construct companion has a crystal mounted somewhere on its body (typically in its chest or head) that the construct can use as a floodlight. As an action, the construct can activate the crystal, causing it to shed bright light in a 30-foot cone and dim light for an additional 30 feet. The construct can deactivate the crystal as a bonus action, extinguishing the light.\n\n### Integrated Weapon\n\nPrerequisites: Construct Companion\n\nThe construct companion has a single weapon mounted in its body that it can retract or extend as a bonus action and use to make attacks normally. The weapon can be any nonmagical simple or martial weapon that lacks the heavy, reach, and two-handed properties. The construct is"
+      }
+    },
+    {
+      "name": "Shadow Tamer (Rogue)",
+      "description": "Class: Rogue",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Rogue",
+        "body_md": "**Class:** Rogue\n\nShadow tamers augment their covert skills with a companion creature trained to aid them in their ventures. The chosen creature and type of training can vary from one shadow tamer to the next. Some choose alert, stealthy companions that can keep watch and go where the shadow tamer cannot. Others prefer colorful, loud, or playful creatures that can serve as a distraction. Still others choose attack animals that can help them bring down foes or watch their back in a tight situation.\n\n### Trained Companion\n\nAt level 3, you acquire a trained companion. Your companion is a bat companion, cat companion, mastiff companion, monkey companion, rat companion, raven companion, or weasel companion (see Chapter 5). The trained companion is a heroic companion. It gains two heroic levels immediately, and it gains an additional heroic level each time you gain an odd-numbered rogue level, to a maximum of 10 heroic levels. The companion also gains proficiency with the Investigation and Stealth skills if it is not already proficient, or an expertise die with those skills if it is. Additionally, the companion's Intelligence score increases to 5 if it would normally be lower. Your companion understands one language you can speak if it has no language of its own. You and your trained companion can communicate verbally with each other, even if it can't speak a language; what sounds like ordinary animal sounds to the ears of others is entirely clear to you. If your trained companion is slain or otherwise lost, you can replace it after a week of work with a new trained companion with the same number of heroic levels.\n\n### Menagerie of Night\n\nAlso at 3rd level you gain the ability to coordinate groups of creatures to aid you. As an action, you can magically summon a swarm of bats, swarm of rats, or swarm of ravens. The swarm remains for 1 hour or until dispersed and follows your commands to the best of its ability. In combat, the swarm acts at the end of your turn, and you can command it without using a bonus action. You can use this feature a number of times equal to half your proficiency modifier, regaining all expended uses when finish a long rest. If your trained companion is of the same type as the rest of the creatures in the swarm, it can hide within the swarm; an observer other than you can't tell it from the other swarm members, and it can't be targeted by an attack or a spell with a target.\n\n### Improved Bond\n\nAt level 9, you and your trained companion have forged an exceptionally strong bond and have become a single cohesive unit. Choose one of the following options:\n\n### Bond of Distraction\n\nYour trained companion has learned to draw attention to itself and keep it there. It gains proficiency with the Performance skill, or an expertise die if it is already proficient. As an action, your trained companion can make a Performance check contested by the Insight check of each non-hostile observer of the companion's choice within 30 feet of it. On a success, an observer has disadvantage on Perception checks until the companion's performance ends or until the observer takes damage or is physically shaken by another creature.\n\n### Bond of Subtlety\n\nYour trained companion is an exceptional lookout, thief, and scout. It gains proficiency with the Perception and Sleight of Hand skills if it doesn't already have them, or an expertise die if it does.\n\n### Bond of Violence\n\nYour Trained Companion is an attack animal and is prepared to savage your enemies. You gain proficiency with the Beast Unity combat tradition and learn a maneuver from it of a degree you could learn. This maneuver doesn't count against your maneuvers known.\n\n### Mutual Aid\n\nAt 13th level, you and your trained companion are so accustomed to working together that you do so without thinking. While you and your trained companion are within 30 feet of each other and aren't incapacitated, you both gain an expertise die on Strength, Dexterity, and Wisdom checks. At the end of a long rest, you and your trained companion can choose to bring another creature \"into the loop\" of your communication with each other, provided you and the creature share a language. Until you use this benefit again, the other creature can understand your companion's animal sounds as clearly as one of its known languages.\n\n### Greater Bond\n\nAt level 17, you and your companion are almost the same being. You gain one of the following benefits based on your choice of Improved Bond features:\n\n### Bond of Magnetism\n\nIf you chose Bond of Distraction at level 9, your trained companion becomes supernaturally attention-grabbing. It can use its Bond of Distraction to distract hostile creatures until the end of the creatures' next turn. Creatures distracted this way automatically fail Perception and Investigation checks, and you gain advantage on attack rolls against creatures distracted in this way.\n\n### Bond of Senses\n\nIf you chose Bond of Subtlety at level 9, you and your trained companion are always aware of one another's location and are in perpetual telepathic contact, provided you are on the same plane of existence. When you or your companion makes an Investigation check, a Perception check, or an attack roll, you have disadvantage on the roll only if both you and your companion would have disadvantage on the roll, and you both have advantage on the roll if either you or your companion would have advantage on the roll.\n\n### Bond of Wrath\n\nIf you chose Bond of Violence at level 9, you and your trained companion have become an exceptionally cohesive fighting unit. You gain a second Beast Unity maneuver of a degree you could learn. In addition, your companion gains a maneuver of 1st or 2nd degree from the Tooth and Claw combat tradition. Neither maneuver counts against your or your companion's maneuvers known. The exertion pools of you and your trained companion each increase by 3; if your Trained Companion doesn't have an exertion pool already, it gains an exertion pool of 3."
+      }
+    },
+    {
+      "name": "Tutor (Marshal)",
+      "description": "Class: Marshal",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "archetype",
+        "option_category": "Archetype",
+        "requirement": "Marshal",
+        "body_md": "**Class:** Marshal\n\nAll marshals lead, but some choose to teach as well. By taking a favored student under their wing and sharing their knowledge and experience with them, marshal tutors foster the next generation of leaders, even as they train a formidable ally to help them in their own endeavors.\n\n### Protégé\n\nAt 3rd level, you have a trusted subordinate that you have taken under your wing and who assists you in your endeavors. Your protégé is a bard companion, cleric companion, marshal companion, rogue companion, or wizard companion and is a heroic companion. Your companion immediately gains a heroic level, and they gain an additional heroic companion level each time you gain an even-numbered marshal level, to a maximum of 10 heroic levels.\n\n### Advanced Training\n\nAt 7th level, your protégé also counts as an inexperienced follower. Choose one of the following options based on the companion's type:\n\n- If your protégé is a bard companion, they also count as a Cook, Footpad, Minstrel, or Sage.\n\n- If your protégé is a cleric companion, they also count as an Apothecary, Diviner, Healer, or Sage.\n\n- If your protégé is a marshal companion, they also count as an Interpreter, Smith, Squire, or Teamster.\n\n- If your protégé is a rogue companion, they also count as a Footpad, Interpreter, Porter, or Teamster\n\n- If your protégé is a wizard companion, they also count as an Apothecary, Cook, Interpreter, or Sage.\n\n### Pass the Word\n\nAt 11th level, your protégé functions as an extension of your own authority. While your protégé is within 60 feet of you, they gain a Commanding Presence aura with a radius equal to half the radius of your Commanding Presence aura. You can use any Marshal features that require creatures to be inside the radius of your Commanding Presence if those creatures are within either your Commanding Presence aura or the aura of your protégé.\n\n### Specialist\n\nAlso at 11th level, your protégé counts as a seasoned follower of the type you selected with the Advanced Training feature.\n\n### Troubleshooter\n\nAt 15th level, your protégé can handle a wider range of problems for you. They now count as an inexperienced follower of a second type of your choosing. In addition, they gain a Commanding Presence aura while they are within 120 feet of you.\n\n### Coordinated Assault\n\nAlso at 15th level, you and your protégé are almost extensions of one another. You and your protégé have advantage on attack rolls against a creature as long as the other is within 5 feet of the creature and not incapacitated.\n\n### Problem Solver\n\nAt 18th level, your protégé can tackle the most difficult of problems. They now count as an expert follower of the type you selected with the Advanced Training feature.\n\n### Kill Zone\n\nAlso at 18th level, you and your protégé create an area of lethal coverage. Whenever a hostile creature enters an area that is inside the Commanding Presence auras of both you and your protégé, you, your protégé, and a number of additional creatures up to your Charisma bonus (minimum 1) within 120 feet of you can use a reaction to make a melee weapon attack, a ranged weapon attack, or cast a cantrip at the triggering creature. Any attack rolls made in this way gain a +1d6 bonus, and any applicable saving throws have their save DC increased by 2."
       }
     },
     {
@@ -1433,6 +1521,138 @@
       }
     },
     {
+      "name": "Advanced Bonded Companion",
+      "description": "Prerequisites: Bonded Companion feat",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: Bonded Companion feat\n\nChoose a companion that has gained the benefit of the Bonded Companion feat. This companion now has a maximum heroic level of 10. In addition, when you gain this feat your companion gains a heroic feature of your choice. 1Special: You can take this feat multiple times, once per companion. If your companion dies or leaves your service, during a long rest you can apply the feat's benefits to a different companion."
+      }
+    },
+    {
+      "name": "Beast Speaker",
+      "description": "Prerequisites: Proficient in Animal Handling",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: Proficient in Animal Handling\n\nYou can understand animals, and they can understand you. You gain the following benefits.\n\n- Your Wisdom or Charisma score increases by 1, to a maximum of 20.\n\n- You learn the Sylvan language. If you already know Sylvan, you learn another language of your choice.\n\n- While speaking Sylvan, you gain the ability to communicate with beasts as if you had cast the speak with animals spell.\n\n- If you have a companion with the beast creature type and with an Intelligence score of less than 6, its Intelligence score increases to 6."
+      }
+    },
+    {
+      "name": "Beastly Companionship",
+      "description": "Prerequisite: Berserker level 4 or higher, beast or monstrosity heroic companion",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisite: Berserker level 4 or higher, beast or monstrosity heroic companion\n\nYou have learned the ways of your companion, and it has learned yours. You gain the following benefits.\n\n- Your Strength or Wisdom score increases by 1, to a maximum of 20.\n\n- You gain proficiency with the Beast Unity or Tooth and Claw combat tradition, if you are not already proficient. If you wish, you can exchange one combat maneuver you know for a Beast Unity or Tooth and Claw combat maneuver of the same degree.\n\n- Your senses sharpen to be like those of a wild beast. Choose one of your heroic companions. If that companion has any trait that gives it advantage on Perception checks based on hearing, sight, or smell, you gain those traits as well.\n\n- Your fingernails grow into sharp claws. Your unarmed strikes deal 1d4 slashing damage. You can use Furious Critical with your claws."
+      }
+    },
+    {
+      "name": "Bonded Companion",
+      "description": "Prerequisites: At least one companion gained from the Form Companion Bond downtime activity or the Beast Friend background",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: At least one companion gained from the Form Companion Bond downtime activity or the Beast Friend background\n\nYou have trained extensively with your companion, and you've learned how to bring out the most in it. You gain the following benefits.\n\n- Choose a companion that you acquired through the Form Companion Bond downtime activity or the Beast Friend background. When you gain this feat, your companion might instantly gain one or more heroic levels, depending on the companion's Challenge Rating and your current character level:\n\n### Companion Bonus Heroic Levels\n\nCR 0 or 1/8 1 heroic level per 2 character levels (maximum 5 heroic levels)\n\nCR 1/4 or 1/2 1 heroic level per 2 character levels above level 2 (maximum 4 heroic levels)\n\nCR 1 1 heroic level per 2 character levels above level 4 (maximum 3 heroic levels)\n\nCR 2 1 heroic level per 2 character levels above level 8 (maximum 1 heroic level)\n\nIn the future, whenever you gain an even-numbered character level, your companion gains 1 heroic level. Your companion has a maximum heroic level of 5.\n\n- When you gain this feat, your companion gains a heroic feature of your choice.\n\nSpecial: You can take this feat multiple times, once per companion. Additionally, if your companion dies or leaves your service, during a long rest you can apply its benefits to a different companion."
+      }
+    },
+    {
+      "name": "Expert Rider",
+      "description": "Prerequisite: Mounted Warrior feat",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisite: Mounted Warrior feat\n\nYou ride as if you were born to the saddle. You gain the following benefits.\n\n- Your Strength or Dexterity score increases by 1, to a maximum of 20.\n\n- You can order your mount to make a melee attack without using a bonus action to do so.\n\n- You gain proficiency with the Ride Enemy combat maneuver (see Adventurer's Guide, Chapter 9) and don't have to spend exertion points to activate it. Once you have used Ride Enemy in this way, you can't do so again until you take a short or long rest.\n\n- When your mount is hit by an attack, you can use your reaction to cause the attack to miss your mount."
+      }
+    },
+    {
+      "name": "Expert Roper",
+      "description": "You have trained in the use of the rancher's lariat and can wield it in combat as a potent weapon. You gain proficiency with the lariat (see Chapter 4). You also gain an exertion pool of 3, or your existing exertion…",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "You have trained in the use of the rancher's lariat and can wield it in combat as a potent weapon. You gain proficiency with the lariat (see Chapter 4). You also gain an exertion pool of 3, or your existing exertion pool increases by 3 if you already have one. You gain the following special techniques:\n\n- Lariat Disarm. When you successfully grapple a creature with a lariat, you can spend 1 exertion to snare the creature's weapon or another Small or smaller object it is holding instead of the creature. The creature isn't grappled, but the object is caught in the lariat and pulled from the creature's hand, falling in the creature's space. You can use a bonus action to pull an item disarmed this way 10 feet toward you. While you have an item captured this way, you can't use your lariat for anything else until you or another creature uses an action to release the item.\n\n- Lariat Throttle. When you successfully grapple a breathing creature with a lariat, you can spend 2 exertion to cut off its airway. If you do, while the creature is grappled it can't breathe, speak, or use a breath weapon.\n\n- Lariat Trip. When you successfully grapple a creature with a lariat, you can spend 3 exertion to knock the creature prone. If you or your mount are a larger size category than the creature, you can drag the creature. Until the grapple ends or the creature is no longer prone, when you move more than 20 feet away from the creature, the creature is pulled toward you until it is 20 feet away. The creature takes 1d6 bludgeoning damage for every 10 feet it is pulled. (At the Narrator's discretion, dragging a creature over certain surfaces might deal more or less damage.)"
+      }
+    },
+    {
+      "name": "Ferocious Flanker",
+      "description": "Prerequisite: Fighter level 4 or higher, heroic companion",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisite: Fighter level 4 or higher, heroic companion\n\nYou and your companion have mastered fighting as a team and can set up some deadly combination attacks when working together.\n\n- Your Strength or Constitution increases by 1, to a maximum of 20.\n\n- Choose one of your heroic companions. The expertise die to attack rolls you and your companion receive for flanking with each other increases to 1d6 (instead of the usual 1d4).\n\n- Your chosen companion's exertion pool increases by 3, or it gains an exertion pool of 3 if it doesn't have one already. Your companion gains proficiency with the Sanguine Knot combat tradition and learns one Sanguine Knot maneuver of your choice. If the companion doesn't have maneuvers prior to you taking this feat, the maneuver it learns must be a 1st-degree maneuver.\n\n- You gain proficiency with the Beast Unity or Sanguine Knot combat tradition if you are not already proficient. If you wish, you can exchange one combat maneuver you know for a Beast Unity or Sanguine Knot combat maneuver of the same degree."
+      }
+    },
+    {
+      "name": "Mighty Companion",
+      "description": "Prerequisites: Heroic companion",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: Heroic companion\n\nChoose one of your heroic companions. That companion instantly gains 2 heroic levels. The heroic levels granted in this way don't allow the companion to exceed the maximum heroic level set by the feature or feat that granted heroic levels to the companion. 1Special: You can take this feat multiple times, once per companion. If your companion dies or leaves your service, during a long rest you can apply the feat's benefits to a different companion."
+      }
+    },
+    {
+      "name": "Pet Trainer",
+      "description": "Prerequisites: Proficient in Animal Handling",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: Proficient in Animal Handling\n\nYou have a knack for training animals. You gain the following benefits.\n\n- Your Wisdom or Charisma score increases by 1, to a maximum of 20.\n\n- As an action, you can examine a creature with an Intelligence score of 4 or less. You learn whether the creature has a heroic flaw and, if so, what it is.\n\n- During a long rest, you can teach a pet trick to one friendly creature with an Intelligence of 4 or lower. This creature can be an ally, your companion, or the companion of another character. Once you've used this feat to teach a creature a trick, you can't teach that creature another trick in this way.\n\n- During a long rest, you can teach a bonus heroic feature to your companion. Once you've done so, you can't do so again for the same creature."
+      }
+    },
+    {
+      "name": "Ringleader",
+      "description": "You can effortlessly command others. Once per turn, when you would use a bonus action to command a creature to take an action, you can do so without spending the bonus action.",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "You can effortlessly command others. Once per turn, when you would use a bonus action to command a creature to take an action, you can do so without spending the bonus action."
+      }
+    },
+    {
+      "name": "Trusted Lieutenant",
+      "description": "Prerequisite: Heroic companion, marshal level 4",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisite: Heroic companion, marshal level 4\n\nYour heroic companion has learned to work with you to extend your area of command. You gain the following benefits.\n\n- Your Strength or Charisma increases by 1, to a maximum of 20.\n\n- As long as your companion is within the range of your Commanding Presence feature, whenever you use Rallying Surge or Combat Directives, you can affect your companion for free, in addition to any other targets you select.\n\n- Your chosen companion's exertion pool increases by 3, or it gains an exertion pool of 3 if it doesn't have one. The companion gains proficiency with the Sanguine Knot combat tradition, and it can learn 1st-level combat maneuvers if it couldn't already do so. It learns a single Sanguine Knot maneuver of your choice that it qualifies for. If the companion doesn't have maneuvers prior to you taking this feat, the maneuver it learns must be a 1st-degree maneuver.\n\n- When you use Combat Directives with your companion, the exertion cost for the maneuver is decreased by 1, to a minimum of 0.\n\n- Your companion's Speed increases by 10 feet when it takes the Dash action."
+      }
+    },
+    {
+      "name": "War Leader",
+      "description": "Prerequisites: Ringleader feat",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feat",
+        "option_category": "Feat",
+        "requirement": "",
+        "body_md": "Prerequisites: Ringleader feat\n\nYou lead from the front, performing heroic deeds while leading groups into battle. You gain the following benefits.\n\n- Once per turn, when you use a bonus action to command a creature to take an action, you can command any number of creatures to take the same action (attack the same target, for example), provided you have the ability to command each of them with a bonus action. When you use this ability, you can use your Ringleader benefit to issue your command without using a bonus action.\n\n- As a bonus action, you can command a companion to expend one or more Hit Dice."
+      }
+    },
+    {
       "name": "Adapted",
       "description": "The threats of Lexal have made you stronger, either through contact with them or training to prepare for them. You gain the following benefits:",
       "reference": "A5e Planestrider",
@@ -1815,6 +2035,171 @@
         "option_category": "Synergy Feat",
         "requirement": "",
         "body_md": "Prerequisite: Elemental Overflow feat\n\nWhen you rage, you seethe with elemental energies, and woe betide those who would challenge you. You gain the following benefits:\n\n- Half your berserker levels count as elementalist levels for the purpose of what Elemental Defense options you have access to.\n\n- When you rage, choose a damage type your Elemental Blast can deal. While you are raging, you emit an aura of elemental energy around yourself. Creatures that enter or begin their turns within 5 feet of you must make a Constitution save against your spell save DC or take 2d6 points of the chosen damage type, or half as much on a successful save.\n\n- While you are raging, your berserker levels count as elementalist levels for the purpose of determining how much damage your Elemental Blast does."
+      }
+    },
+    {
+      "name": "Bulldog Diplomacy",
+      "description": "Class: Marshal — New Lessons of War",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Marshal",
+        "body_md": "**Class:** Marshal — New Lessons of War\n\nPrerequisite: Heroic companion\n\nYour companion lends you an air of menace that you can call upon with a snap of your fingers. Choose one of your heroic companions. While that companion is within 30 feet of you, when you fail a Deception or Persuasion check made to influence a creature, you can use a reaction to make an Intimidation check against that creature with advantage, provided the creature is aware of your companion's presence."
+      }
+    },
+    {
+      "name": "Companion Arts",
+      "description": "Class: Adept — New Practiced Techniques",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Adept",
+        "body_md": "**Class:** Adept — New Practiced Techniques\n\nPrerequisites: A heroic companion proficient with at least one combat maneuver\n\nChoose one of your heroic companions. You and that companion both gain a +1 bonus to your maneuver DC while you are within 30 feet of each other."
+      }
+    },
+    {
+      "name": "Companion Mobility",
+      "description": "Class: Adept — New Practiced Techniques",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Adept",
+        "body_md": "**Class:** Adept — New Practiced Techniques\n\nPrerequisites: Companion Speed practiced technique\n\nChoose one of your heroic companions. While that companion is within 60 feet of you, it can use any of the following practiced techniques you have: Gale Walk, Wall Walk, Water Walk."
+      }
+    },
+    {
+      "name": "Companion Speed",
+      "description": "Class: Adept — New Practiced Techniques",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Adept",
+        "body_md": "**Class:** Adept — New Practiced Techniques\n\nPrerequisites: Heroic companion, Adept Speed practiced technique\n\nChoose one of your heroic companions. That companion benefits from any Speed increases you gain from the Adept Speed practiced technique."
+      }
+    },
+    {
+      "name": "Empowered Familiar",
+      "description": "Class: Warlock — New Invocation",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Eldritch Invocation",
+        "requirement": "Warlock",
+        "body_md": "**Class:** Warlock — New Invocation\n\nPrerequisites: Pact of the Chain, Frog Fangs invocation\n\nYour familiar is a heroic companion. In combat, it uses the rules for heroic monsters (for instance, it acts on your turn, you must use a bonus action to order it to attack, and so on). If a companion version of the creature is available in Chapter 5, you can choose to use those statistics for your familiar. Your familiar gains a heroic level, or two heroic levels if it has a base CR of 0. The familiar gains an additional heroic level each time you gain an even-numbered warlock level, to a maximum of 10 heroic levels."
+      }
+    },
+    {
+      "name": "Hand Signals",
+      "description": "Class: Fighter — New Soldiering Knacks",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Fighter",
+        "body_md": "**Class:** Fighter — New Soldiering Knacks\n\nPrerequisite: Heroic companion with an Intelligence of 4 or less\n\nYour companion has drilled with you to the point that you can communicate with it in detail beyond what its bestial nature would suggest. Choose one of your heroic companions that has an Intelligence of 4 or less. That companion understands the sign language form of one language you know."
+      }
+    },
+    {
+      "name": "Harmonious Support",
+      "description": "Class: Bard — New Adventuring Tricks",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Bard",
+        "body_md": "**Class:** Bard — New Adventuring Tricks\n\nPrerequisites: Heroic companion, Shared Song adventuring trick\n\nYour heroic companion harmonizes with you, improving your focus and resolve. While one of your heroic companions is within 30 feet of you and not incapacitated, you have advantage on Constitution saving throws to maintain concentration on battle hymns and bard spells."
+      }
+    },
+    {
+      "name": "Heroic Wild Shapes",
+      "description": "Class: Druid",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Druid",
+        "body_md": "**Class:** Druid\n\nA druid that likes a particular Wild Shape form can continue to use it indefinitely. Instead of moving to a more powerful form, the druid can add heroic levels to their current form. When the druid uses their Wild Shape class feature to transform into a creature, the druid can add heroic levels to the creature, provided the creature's adjusted Challenge Rating doesn't exceed the maximum allowable by Wild Shape. To determine a monster's adjusted Challenge Rating, add half their heroic levels and then round up. For example, a 2nd-level Skinchanger druid can adopt the form of a CR 1 monster, such as a tiger. At level 6, when the druid gains the ability to transform into a CR 2 beast, the druid can shapechange into a tiger with two heroic levels (a beast with an adjusted CR of 2). By 20th level, the druid could shapechange into a tiger with 10 heroic levels (a beast with an adjusted CR of 6). In addition to other Wild Shape options, a druid can use their Wild Shape feature to transform into a heroic monster from Chapter 5, provided that creature meets the requirements of Wild Shape. For example, a druid can transform into a tiger companion instead of a tiger."
+      }
+    },
+    {
+      "name": "Mystical Beastmaster",
+      "description": "Class: Ranger",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Ranger",
+        "body_md": "**Class:** Ranger\n\nA Beastmaster ranger who wants a heroic companion can gain the following feature instead of the Beast Whisperer feature at 3rd level:\n\n### Mystical Beastmaster\n\nPrerequisites: Beast Friend knack\n\nYou gain a heroic companion, a beast with a Challenge Rating of 1/4 or lower. Its loyalty is 5. It understands your spoken commands. When you gain the companion, it learns two pet tricks of your choice that it qualifies for. If your companion has a base Challenge Rating of 0, its hit point maximum increases by 16. If it has a base Challenge Rating of 1/8, its hit point maximum increases by 8. When you acquire your heroic companion, it can't be a Medium or larger creature with a fly speed (although it can acquire a fly speed later). Your companion immediately gains a heroic level, and it gains an additional heroic level each time you gain an even-numbered ranger level, to a maximum of 10 heroic levels."
+      }
+    },
+    {
+      "name": "Packmate",
+      "description": "Class: Berserker — New Developed Talents",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Berserker",
+        "body_md": "**Class:** Berserker — New Developed Talents\n\nPrerequisite: Heroic companion, Lead the Pack developed talent\n\nChoose one of your heroic companions. That companion benefits from your Lead the Pack developed talent for free, allowing you to apply the results of your eligible rolls to both it and a second allied creature."
+      }
+    },
+    {
+      "name": "Part of the Squad",
+      "description": "Class: Marshal — New Lessons of War",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Marshal",
+        "body_md": "**Class:** Marshal — New Lessons of War\n\nPrerequisite: Heroic companion\n\nYour companion has drilled with you and the rest of your unit. Choose one of your heroic companions. That companion can benefit from your Soldier Kitting lesson of war if you have it. If you have the Team Tactics lesson, your companion applies their bonus for free, not counting against the usual maximum bonus."
+      }
+    },
+    {
+      "name": "Seasoned Companion",
+      "description": "Class: Berserker — New Developed Talents",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Berserker",
+        "body_md": "**Class:** Berserker — New Developed Talents\n\nPrerequisite: Heroic companion\n\nChoose one of your heroic companions. That companion gains the benefits of any of the following developed talents you have: Path of Blustery Autumns, Path of Drowning Springs, Path of Lean Winters, Path of Scorching Summers."
+      }
+    },
+    {
+      "name": "Shared Song",
+      "description": "Class: Bard — New Adventuring Tricks",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Bard",
+        "body_md": "**Class:** Bard — New Adventuring Tricks\n\nWhen you activate a battle hymn, in addition to any other targets that would normally be affected by the hymn, you can also cause it to affect one of your heroic companions, provided the heroic companion is within 30 feet of you."
+      }
+    },
+    {
+      "name": "Vocal Projection",
+      "description": "Class: Bard — New Adventuring Tricks",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Bard",
+        "body_md": "**Class:** Bard — New Adventuring Tricks\n\nPrerequisites: Heroic companion, Shared Song adventuring trick\n\nYou can use Shared Song (and Harmonious Support, if you have it) at a range of 60 feet rather than 30 feet."
+      }
+    },
+    {
+      "name": "Watch Discipline",
+      "description": "Class: Fighter — New Soldiering Knacks",
+      "reference": "A5e P&S",
+      "features": {
+        "option_kind": "feature",
+        "option_category": "Class Feature",
+        "requirement": "Fighter",
+        "body_md": "**Class:** Fighter — New Soldiering Knacks\n\nPrerequisite: Heroic companion\n\nYou and your companion have become accustomed to taking your watch shifts together. Choose one of your heroic companions. That companion can benefit from any of the following soldiering knacks you have: Clearsight Sentinel, Nightwatch."
       }
     },
     {

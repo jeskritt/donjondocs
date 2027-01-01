@@ -37,6 +37,7 @@ from scripts.sync_a5e_extra_classes import (
 
 PDF_DDG = Path(r"G:\My Drive\RPG\DnD 5e\3rd Party\Level Up\Level_Up_Dungeon_Delvers_Guide.pdf")
 PDF_PLANE = Path(r"G:\My Drive\RPG\DnD 5e\3rd Party\Level Up\LU_Planestriders_Journal_1.0.pdf")
+PDF_PETS = Path(r"G:\My Drive\RPG\DnD 5e\3rd Party\Level Up\Lvl-Up_PetsSidekicks-Digital-08012025.pdf")
 
 KNOWN_A5E_CLASSES = {
     "adept", "artificer", "bard", "berserker", "champion", "cleric", "druid",
@@ -540,6 +541,187 @@ def extract_martial_artistry_options() -> list[dict]:
     return items
 
 
+def extract_pets_and_sidekicks_options() -> list[dict]:
+    """Extract Chapter 3 Character Options from Level Up: Pets & Sidekicks.
+
+    Covers:
+    - Background: Beast Friend (p. 40)
+    - 12 Pet/Companion Feats (pp. 41–44)
+    - 7 Pet-Focused Archetypes (Sculptor, Interceder, Cavalier, Tutor, Shadow Tamer, Necromaster, Familiarist)
+    - 15 Pet-Focused Class Features / Techniques / Tricks / Talents / Knacks / Lessons / Invocations
+      across Adept, Bard, Berserker, Druid, Fighter, Marshal, Ranger, and Warlock (pp. 48–59)
+    """
+    doc = pymupdf.open(str(PDF_PETS))
+    ref = "A5e P&S"
+    items: list[dict] = []
+
+    # 1) Background: Beast Friend (pp. 40–41 up to Feats)
+    bg_lines = extract_two_col_lines(doc, 40, 41, drop_top=48.0, drop_bottom=755.0)
+    bg_lines = [r for r in bg_lines if not ("AJensonPro-Bold" in r["fn"] and r["sz"] <= 14.0)]
+    bf_start = next((i for i, r in enumerate(bg_lines) if "RogueSansCond-Medium" in r["fn"] and r["text"].lower() == "beast friend"), None)
+    bf_stop = next((i for i, r in enumerate(bg_lines) if "AJensonPro-Semibold" in r["fn"] and r["sz"] >= 24.0 and r["text"].lower() == "feats"), len(bg_lines))
+    if bf_start is not None:
+        bf_md = lines_to_md(bg_lines[bf_start + 1 : bf_stop], subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 15.0 <= r["sz"] <= 18.0)
+        if len(bf_md) >= 80:
+            items.append(make_option("Beast Friend", kind="background", category="Background", ref=ref, body_md=bf_md))
+
+    # 2) Feats (pp. 41–44 up to Combat Tradition)
+    f_lines = extract_two_col_lines(doc, 41, 44, drop_top=48.0, drop_bottom=755.0)
+    f_lines = [r for r in f_lines if not ("AJensonPro-Bold" in r["fn"] and r["sz"] <= 14.0)]
+    f_start = next((i for i, r in enumerate(f_lines) if "AJensonPro-Semibold" in r["fn"] and r["sz"] >= 24.0 and r["text"].lower() == "feats"), 0)
+    f_stop = next((i for i, r in enumerate(f_lines) if "AJensonPro-Semibold" in r["fn"] and r["sz"] >= 24.0 and "combat tradition" in r["text"].lower()), len(f_lines))
+    f_evs = merge_headings(f_lines[f_start + 1 : f_stop], lambda r: "RogueSansCond-Medium" in r["fn"] and 18.0 <= r["sz"] <= 20.5)
+    cur_t: str | None = None
+    cur_b: list[dict] = []
+    for is_h, title, chunk in f_evs:
+        if is_h:
+            if cur_t:
+                md = lines_to_md(cur_b, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 15.0 <= r["sz"] <= 18.0)
+                if len(md) >= 40:
+                    items.append(make_option(cur_t, kind="feat", category="Feat", ref=ref, body_md=md))
+            cur_t = title
+            cur_b = []
+        else:
+            if cur_t is not None:
+                cur_b.extend(chunk)
+    if cur_t:
+        md = lines_to_md(cur_b, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 15.0 <= r["sz"] <= 18.0)
+        if len(md) >= 40:
+            items.append(make_option(cur_t, kind="feat", category="Feat", ref=ref, body_md=md))
+
+    # 3) Class Features & Pet-Focused Archetypes (pp. 48–59)
+    c_lines = extract_two_col_lines(doc, 48, 59, drop_top=48.0, drop_bottom=755.0)
+    c_lines = [r for r in c_lines if not ("AJensonPro-Bold" in r["fn"] and r["sz"] <= 14.0)]
+    # Drop the optional sidebar on p.49 ("Optional Rule: Other Classes with Companions")
+    # Partition stream by 24pt class banners (`RogueSansCond-Bold` >= 23pt)
+    class_blocks: list[tuple[str, list[dict]]] = []
+    cur_cls: str | None = None
+    cur_chunk: list[dict] = []
+    for r in c_lines:
+        if "RogueSansCond-Bold" in r["fn"] and r["sz"] >= 23.0 and r["text"].strip().lower() in KNOWN_A5E_CLASSES:
+            if cur_cls is not None:
+                class_blocks.append((cur_cls, cur_chunk))
+            cur_cls = r["text"].strip().capitalize()
+            cur_chunk = []
+        elif cur_cls is not None:
+            cur_chunk.append(r)
+    if cur_cls is not None:
+        class_blocks.append((cur_cls, cur_chunk))
+
+    archetype_19pt_names = {
+        "sculptor archetype": "Sculptor",
+        "interceder archetype": "Interceder",
+        "cavalier archetype": "Cavalier",
+        "tutor archetype": "Tutor",
+        "shadow tamer": "Shadow Tamer",
+        "necromaster archetype": "Necromaster",
+        "familiarist archetype": "Familiarist",
+    }
+    modular_19pt_prefixes = (
+        "new practiced techniques",
+        "new adventuring tricks",
+        "new developed talents",
+        "new soldiering knacks",
+        "new lessons of war",
+        "new invocation",
+    )
+
+    for cls_nm, blk in class_blocks:
+        # Strip sidebar "Optional Rule: Other Classes with Companions" inside Artificer block
+        opt_i = next((i for i, r in enumerate(blk) if "AJensonPro-Semibold" in r["fn"] and "optional rule" in r["text"].lower()), None)
+        if opt_i is not None:
+            blk = blk[:opt_i]
+
+        # Split by 19pt RogueSansCond-Medium sub-sections inside this class block
+        sec_evs = merge_headings(blk, lambda r: "RogueSansCond-Medium" in r["fn"] and 18.0 <= r["sz"] <= 20.5)
+        cur_sec: str | None = None
+        sec_body: list[dict] = []
+        sections: list[tuple[str, list[dict]]] = []
+        for is_h, title, chunk in sec_evs:
+            if is_h:
+                if cur_sec is not None:
+                    sections.append((cur_sec, sec_body))
+                cur_sec = title
+                sec_body = []
+            else:
+                if cur_sec is not None:
+                    sec_body.extend(chunk)
+        if cur_sec is not None:
+            sections.append((cur_sec, sec_body))
+
+        for sec_title, sbody in sections:
+            stl = sec_title.lower()
+            if stl in archetype_19pt_names:
+                arch_nm = archetype_19pt_names[stl]
+                md = lines_to_md(sbody, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 14.5 <= r["sz"] <= 18.0)
+                if len(md) >= 120:
+                    items.append(
+                        make_option(
+                            f"{arch_nm} ({cls_nm})",
+                            kind="archetype",
+                            category="Archetype",
+                            ref=ref,
+                            body_md=f"**Class:** {cls_nm}\n\n{md}",
+                            requirement=cls_nm,
+                        )
+                    )
+            elif any(stl.startswith(p) for p in modular_19pt_prefixes):
+                # Split individual 17pt RogueSansCond-Medium options (e.g. Companion Arts, Shared Song, Empowered Familiar)
+                opt_evs = merge_headings(sbody, lambda r: "RogueSansCond-Medium" in r["fn"] and 16.5 <= r["sz"] <= 18.0)
+                cat_lbl = "Eldritch Invocation" if "invocation" in stl else "Class Feature"
+                cur_o: str | None = None
+                cur_ob: list[dict] = []
+                for is_oh, otitle, ochunk in opt_evs:
+                    if is_oh:
+                        if cur_o:
+                            omd = lines_to_md(cur_ob, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 14.5 <= r["sz"] <= 16.0)
+                            if len(omd) >= 35:
+                                items.append(
+                                    make_option(
+                                        cur_o,
+                                        kind="feature",
+                                        category=cat_lbl,
+                                        ref=ref,
+                                        body_md=f"**Class:** {cls_nm} — {sec_title}\n\n{omd}",
+                                        requirement=cls_nm,
+                                    )
+                                )
+                        cur_o = otitle
+                        cur_ob = []
+                    else:
+                        if cur_o is not None:
+                            cur_ob.extend(ochunk)
+                if cur_o:
+                    omd = lines_to_md(cur_ob, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 14.5 <= r["sz"] <= 16.0)
+                    if len(omd) >= 35:
+                        items.append(
+                            make_option(
+                                cur_o,
+                                kind="feature",
+                                category=cat_lbl,
+                                ref=ref,
+                                body_md=f"**Class:** {cls_nm} — {sec_title}\n\n{omd}",
+                                requirement=cls_nm,
+                            )
+                        )
+            else:
+                # Standalone class feature addition (e.g. Druid: Heroic Wild Shapes, Ranger: Mystical Beastmaster)
+                md = lines_to_md(sbody, subheading_fn=lambda r: "RogueSansCond-Medium" in r["fn"] and 14.5 <= r["sz"] <= 18.0)
+                if len(md) >= 50:
+                    items.append(
+                        make_option(
+                            sec_title,
+                            kind="feature",
+                            category="Class Feature",
+                            ref=ref,
+                            body_md=f"**Class:** {cls_nm}\n\n{md}",
+                            requirement=cls_nm,
+                        )
+                    )
+
+    return items
+
+
 def main() -> None:
     out_path = REPO_ROOT / "data" / "a5e" / "character_options_extended_books.json"
 
@@ -573,6 +755,7 @@ def main() -> None:
         + extract_sott_ch2_archetypes()
         + extract_moar_ch6_archetypes_and_feats()
         + extract_martial_artistry_options()
+        + extract_pets_and_sidekicks_options()
     )
 
     seen_key: set[tuple[str, str]] = set()
