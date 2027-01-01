@@ -32,26 +32,34 @@ async def sheet_creator_page():
     build_header()
     build_sidebar()
 
-    with ui.column().classes("page-content items-center pt-10"):
-        ui.label("Select Game System").classes("text-3xl font-bold text-white mb-2")
-        ui.label("Choose the ruleset for your new character sheet.").classes("text-gray-400 mb-8")
+    with ui.column().classes("page-content items-center pt-6 gap-2"):
+        ui.label("Select Game System").classes("text-3xl font-bold text-white tracking-tight")
+        ui.label("Choose the ruleset for your new character sheet.").classes("text-sm text-slate-400 mb-6")
 
-        with ui.row().classes("gap-6 justify-center flex-wrap w-full max-w-5xl"):
+        with ui.element("div").classes(
+            "w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        ):
 
-            # Cards share width and a fixed height with `flex-nowrap` so a
-            # taller title/description can never wrap the Select button into a
-            # second column outside the card. `flex-1` on the description pins
-            # every Select button cleanly to the bottom edge.
+            # Cards share grid cell width and full height with `flex-nowrap` so a
+            # taller title/description pins every Select button cleanly to the bottom.
             def system_card(title: str, description: str, style: SheetStyle, icon: str, color: str):
                 with ui.card().classes(
-                    "w-64 h-80 flex flex-col flex-nowrap justify-between cursor-pointer hover:scale-105 transition-transform duration-200"
+                    "w-full h-full min-h-[268px] flex flex-col flex-nowrap justify-between p-5 gap-3 "
+                    "bg-[#1a1a28] border border-slate-700/70 rounded-xl cursor-pointer "
+                    "hover:-translate-y-1 transition-all duration-150"
                 ).style(
-                    f"background: #1E1E2E; border-top: 4px solid {color};"
-                ).on('click', lambda s=style: do_create(s)):
-                    ui.icon(icon, size="3xl").classes("w-full text-center mt-2").style(f"color: {color};")
-                    ui.label(title).classes("text-xl font-bold text-white w-full text-center mt-2 leading-tight")
-                    ui.label(description).classes("text-xs text-gray-400 text-center mt-2 mb-3 flex-1")
-                    ui.button("Select").props("unelevated outline").classes("w-full").style(f"color: {color};")
+                    f"border-top: 3px solid {color};"
+                ).on("click", lambda s=style: do_create(s)):
+                    with ui.column().classes("w-full items-center gap-2.5"):
+                        with ui.element("div").classes(
+                            "w-12 h-12 rounded-xl flex items-center justify-center"
+                        ).style(f"background: {color}20; border: 1px solid {color}55;"):
+                            ui.icon(icon, size="md").style(f"color: {color};")
+                        ui.label(title).classes("text-lg font-bold text-white text-center leading-tight")
+                        ui.label(description).classes("text-xs text-slate-400 text-center leading-relaxed")
+                    ui.button("Select", color=None).props("outline no-caps dense").classes(
+                        "w-full rounded-lg py-1 font-semibold"
+                    ).style(f"color: {color}; border-color: {color}70;")
 
             for spec in CREATOR_SYSTEM_SPECS:
                 system_card(

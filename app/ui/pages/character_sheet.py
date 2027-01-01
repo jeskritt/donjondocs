@@ -12,7 +12,7 @@ from app.ui.components.header import build_header
 from app.ui.components.dice_roller import set_active_dice_system
 from app.ui.components.sidebar import build_sidebar
 from app.builders import get_builder
-from app.rule_systems import SystemFamily, system_family_for
+from app.rule_systems import SystemFamily, short_label_for_style, system_family_for, system_spec_for
 from app.schemas.card_systems import card_system_for
 from app.schemas.registry import parse_character
 from app.services.session import service_session
@@ -246,31 +246,31 @@ async def character_sheet_page(char_id: str):
 
     def _open_rest_dialog(kind: str):
         cs = state["cs"]
-        with ui.dialog() as dialog, ui.card().classes('w-full max-w-md').style(DIALOG_CARD_STYLE):
-            ui.label(f"{kind.title()} Rest").classes('text-lg font-bold mb-2 text-white')
+        with ui.dialog() as dialog, ui.card().classes('w-full max-w-md p-5 gap-3').style(DIALOG_CARD_STYLE):
+            ui.label(f"{kind.title()} Rest").classes('text-lg font-bold text-white')
 
             hd_inputs: dict = {}
             regain_slots = [False]
 
             if kind == "short":
-                ui.label("Spend hit dice to recover HP").classes('text-sm text-gray-400')
+                ui.label("Spend hit dice to recover HP").classes('text-sm text-slate-400')
                 for ce in cs.classes:
                     if not ce.hit_dice:
                         continue
                     avail = ce.hit_dice_current if ce.hit_dice_current is not None else 0
                     with ui.row().classes('w-full items-center gap-2'):
-                        ui.label(f"{ce.name} ({ce.hit_dice})").classes('w-28 text-gray-300 text-sm')
-                        ui.label(f"{avail} left").classes('text-xs text-gray-500')
-                        hd_inputs[ce.name] = ui.number(label="Spend", value=0, min=0, max=avail, step=1).props('dense').classes('w-24')
+                        ui.label(f"{ce.name} ({ce.hit_dice})").classes('w-28 text-slate-200 text-sm')
+                        ui.label(f"{avail} left").classes('text-xs text-slate-400')
+                        hd_inputs[ce.name] = ui.number(label="Spend", value=0, min=0, max=avail, step=1).props('dense outlined dark').classes('w-24')
 
                 if any(r.magic_type.value == "Slots" for r in cs.magic_resources if r.magic_type):
-                    chk = ui.checkbox("Regain Warlock-style spell slots").classes('mt-2')
+                    chk = ui.checkbox("Regain Warlock-style spell slots").props('dense').classes('mt-2 text-slate-200')
                     chk.on_value_change(lambda e: regain_slots.__setitem__(0, bool(e.value)))
             else:
-                ui.label("HP restored to max; half hit dice recovered; spell slots refilled.").classes('text-sm text-gray-400')
+                ui.label("HP restored to max; half hit dice recovered; spell slots refilled.").classes('text-sm text-slate-400')
 
-            with ui.row().classes('w-full justify-end gap-2 mt-4'):
-                ui.button("Cancel", on_click=dialog.close, color=None).props('flat').classes('text-slate-400')
+            with ui.row().classes('w-full justify-end gap-2 mt-2'):
+                ui.button("Cancel", on_click=dialog.close, color=None).props('flat no-caps').classes('text-slate-400')
 
                 async def _confirm():
                     if kind == "short":
@@ -283,7 +283,7 @@ async def character_sheet_page(char_id: str):
                     await _apply_rest(kind, options)
                     dialog.close()
 
-                ui.button("Confirm", on_click=_confirm).props('unelevated color=primary')
+                ui.button("Confirm", on_click=_confirm, color="primary").props('unelevated no-caps').classes('rounded-lg px-4')
         dialog.open()
 
     # -----------------------------------------------------------------------
@@ -333,16 +333,44 @@ async def character_sheet_page(char_id: str):
     @ui.refreshable
     def _top_bar_section():
         top = state["vd"].get('top_bar', {})
-        with ui.row().classes('w-full sticky top-[60px] z-40 p-2 shadow-md bg-opacity-90 border-b border-gray-700').style(
-            'background-color: #1e1e2f; margin-top: -16px; margin-left: -16px; margin-right: -16px; padding: 1rem; width: calc(100% + 32px);'
+        cs = state["cs"]
+        spec = system_spec_for(char_record.style)
+        sys_color = spec.card_color
+        sys_short = short_label_for_style(char_record.style)
+        hp_cur = int(top.get('hp_current', 0) or 0)
+        hp_max = max(1, int(top.get('hp_max', 1) or 1))
+        hp_ratio = hp_cur / hp_max
+        hp_cls = (
+            'text-rose-400'
+            if hp_cur <= 0 or hp_ratio <= 0.25
+            else ('text-amber-300' if hp_ratio <= 0.5 else 'text-emerald-300')
+        )
+        ac_bd = state["vd"].get("ac_breakdown") or {}
+        ac_tip = (
+            f"AC Breakdown: {ac_bd.get('base', 0)} base + {ac_bd.get('dex', 0)} DEX"
+            + (f" + {ac_bd.get('shield', 0)} shield" if ac_bd.get('shield') else "")
+            + (f" + {ac_bd.get('misc', 0)} misc" if ac_bd.get('misc') else "")
+        ) if ac_bd else ""
+
+        with ui.row().classes(
+            'w-full sticky top-[60px] z-40 p-2 shadow-md bg-opacity-95 border-b border-slate-700/80'
+        ).style(
+            f'background-color: #1a1829; border-bottom-color: {sys_color}45; '
+            'margin-top: -16px; margin-left: -16px; margin-right: -16px; '
+            'padding: 0.9rem 1.25rem; width: calc(100% + 32px);'
         ):
-            with ui.row().classes('w-full flex-wrap items-center justify-between gap-4 px-4'):
-                with ui.column().classes('gap-0'):
-                    with ui.row().classes('items-center gap-2'):
-                        ui.label(top.get('name', '')).classes('text-3xl font-bold text-white')
-                        ui.button(icon='edit', on_click=_edit_identity).props('flat round dense').classes('text-gray-400')
+            with ui.row().classes('w-full flex-wrap items-center justify-between gap-4 px-2'):
+                with ui.column().classes('gap-0.5'):
+                    with ui.row().classes('items-center gap-2 flex-wrap'):
+                        ui.label(top.get('name', '')).classes('text-2xl sm:text-3xl font-bold text-white leading-tight')
+                        ui.label(sys_short).classes(
+                            'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white'
+                        ).style(f'background-color: {sys_color}30; border: 1px solid {sys_color}80;')
+                        ui.button(icon='edit', on_click=_edit_identity, color=None).props(
+                            'flat round dense size=sm'
+                        ).classes('text-slate-400 hover:text-white').tooltip('Edit Character Identity')
                     class_level = f"Lvl {top.get('level', 1)} {top.get('character_class', '')}"
-                    ui.label(f"{top.get('race', '')} • {class_level}").classes('text-sm text-gray-400')
+                    ui.label(f"{top.get('race', '')} • {class_level}").classes('text-xs text-slate-300')
 
                 style_flags = state["vd"].get('style_flags', {})
                 chips = [('HP', None), ('AC', 'ac')]
@@ -351,12 +379,27 @@ async def character_sheet_page(char_id: str):
                 chips.extend([('INIT', 'initiative'), ('SPEED', 'speed')])
                 if style_flags.get('show_prof_bonus', True):
                     chips.append(('PROF', 'prof_bonus'))
-                with ui.row().classes('gap-6'):
+                with ui.row().classes('items-center gap-5 flex-wrap'):
                     for label, key in chips:
                         with ui.column().classes('items-center gap-0'):
-                            ui.label(label).classes('text-xs text-gray-400')
+                            ui.label(label).classes('text-[10px] font-semibold tracking-wider text-slate-400')
                             if label == 'HP':
-                                ui.label(f"{top.get('hp_current', 0)}/{top.get('hp_max', 0)}").classes('text-2xl font-bold text-white')
+                                with ui.row().classes('items-baseline gap-1'):
+                                    ui.label(f"{top.get('hp_current', 0)}/{top.get('hp_max', 0)}").classes(f'text-2xl font-bold {hp_cls}')
+                                    if getattr(cs, 'hp_temp', 0):
+                                        ui.label(f"+{cs.hp_temp}").classes('text-xs font-bold text-cyan-300').tooltip('Temporary HP')
+                            elif label == 'AC':
+                                ac_lbl = ui.label(str(top.get(key, ''))).classes(
+                                    'text-2xl font-bold text-sky-300' + (' cursor-help' if ac_tip else '')
+                                )
+                                if ac_tip:
+                                    ac_lbl.tooltip(ac_tip)
+                            elif label == 'DR':
+                                ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-lime-300')
+                            elif label == 'INIT':
+                                ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-amber-300')
+                            elif label == 'PROF':
+                                ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-indigo-300')
                             elif label == 'SPEED':
                                 bar_tip = top.get('speed_bar_tooltip') or top.get('speed_tooltip') or ''
                                 if top.get('speed_penalty'):
@@ -371,12 +414,23 @@ async def character_sheet_page(char_id: str):
                             else:
                                 ui.label(str(top.get(key, ''))).classes('text-2xl font-bold text-white')
 
-                with ui.row().classes('gap-2 items-center'):
+                with ui.row().classes('gap-2 items-center flex-wrap'):
                     for rest in top.get('rest_options', []):
                         kind = "short" if "Short" in rest else "long"
-                        ui.button(rest, icon='hotel',
-                                  on_click=lambda _, k=kind: _open_rest_dialog(k)
-                                  ).props('flat dense').classes('text-gray-300')
+                        if kind == "short":
+                            ui.button(
+                                rest,
+                                icon='coffee',
+                                on_click=lambda _, k=kind: _open_rest_dialog(k),
+                                color=None,
+                            ).props('outline dense no-caps size=sm').classes('text-slate-200 border-slate-600 px-2.5 rounded-lg')
+                        else:
+                            ui.button(
+                                rest,
+                                icon='hotel',
+                                on_click=lambda _, k=kind: _open_rest_dialog(k),
+                                color="primary",
+                            ).props('unelevated dense no-caps size=sm').classes('px-2.5 rounded-lg')
 
                     async def _toggle_phb(e):
                         # PHB style is persisted per character on CharacterRecord.phb_style
@@ -395,7 +449,7 @@ async def character_sheet_page(char_id: str):
                         "PHB style",
                         value=bool(state.get("phb_style", False)),
                         on_change=_toggle_phb,
-                    ).props('dense').classes('text-xs text-gray-300').tooltip(
+                    ).props('dense color=amber-6').classes('text-xs text-slate-300').tooltip(
                         "Toggle classic PHB parchment formatting for this character's Allies & Notes"
                     )
 
@@ -434,9 +488,9 @@ async def character_sheet_page(char_id: str):
     # no router. State["active_page"] mirrors the tab so a top-level _save
     # rerender doesn't snap users back to the Character tab.
     with ui.element("div").classes(
-        "relative w-full sticky top-[140px] z-30 bg-[#1e1e2f] border-b border-gray-700"
+        "relative w-full sticky top-[140px] z-30 bg-[#1a1829] border-b border-slate-700/80"
     ):
-        with ui.tabs(value=state["active_page"]).classes("w-full bg-transparent") as page_tabs:
+        with ui.tabs(value=state["active_page"]).props("active-color=indigo-4 indicator-color=indigo-4 no-caps").classes("w-full bg-transparent text-slate-300") as page_tabs:
             ui.tab(PAGE_CHARACTER)
             if page_cards_label is not None:
                 ui.tab(page_cards_label)

@@ -35,7 +35,13 @@ from app.services.user_service import (
 )
 from app.ui.async_helpers import defer_load, single_flight
 from app.ui.auth import current_user_context
-from app.ui.theme import DIALOG_CARD_STYLE, apply_global_styles, notify_error, notify_success
+from app.ui.theme import (
+    DANGER_DIALOG_CARD_STYLE,
+    DIALOG_CARD_STYLE,
+    apply_global_styles,
+    notify_error,
+    notify_success,
+)
 from app.ui.components.header import build_header
 from app.ui.components.sidebar import build_sidebar
 
@@ -92,19 +98,19 @@ async def admin_users_page():
     # Create User Dialog
     # -----------------------------------------------------------------------
     def show_create_dialog():
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(
-            "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-md p-5").style(
+            DIALOG_CARD_STYLE
         ):
-            ui.label("Create New User").classes("text-lg font-semibold mb-4 text-slate-200")
+            ui.label("Create New User").classes("text-lg font-bold mb-3 text-white")
 
-            c_username = ui.input(label="Username").classes("w-full").props("outlined dark")
-            c_email = ui.input(label="Email").classes("w-full mt-2").props("outlined dark")
-            c_password = ui.input(label="Password", password=True).classes("w-full mt-2").props("outlined dark")
+            c_username = ui.input(label="Username").classes("w-full").props("dense outlined dark")
+            c_email = ui.input(label="Email").classes("w-full mt-2").props("dense outlined dark")
+            c_password = ui.input(label="Password", password=True).classes("w-full mt-2").props("dense outlined dark")
             c_role = ui.select(
                 label="Role",
                 options=[r.value for r in UserRole],
                 value=UserRole.STANDARD.value,
-            ).classes("w-full mt-2").props("outlined dark")
+            ).classes("w-full mt-2").props("dense outlined dark")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
                 ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
@@ -129,9 +135,7 @@ async def admin_users_page():
                         except Exception as e:
                             notify_error(f"Creation failed: {e}")
 
-                ui.button("Create", on_click=do_create, icon="person_add").props("unelevated").style(
-                    "background: #4F46E5 !important; border-radius: 8px;"
-                )
+                ui.button("Create", on_click=do_create, icon="person_add", color="primary").props("unelevated no-caps").classes("rounded-lg")
 
         dialog.open()
 
@@ -139,18 +143,18 @@ async def admin_users_page():
     # Edit User Dialog
     # -----------------------------------------------------------------------
     def show_edit_dialog(user: dict):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-md").style(
-            "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-md p-5").style(
+            DIALOG_CARD_STYLE
         ):
-            ui.label(f"Edit User: {user['username']}").classes("text-lg font-semibold mb-4 text-slate-200")
+            ui.label(f"Edit User: {user['username']}").classes("text-lg font-bold mb-3 text-white")
 
-            e_username = ui.input(label="Username", value=user["username"]).classes("w-full").props("outlined dark")
-            e_email = ui.input(label="Email", value=user["email"]).classes("w-full mt-2").props("outlined dark")
+            e_username = ui.input(label="Username", value=user["username"]).classes("w-full").props("dense outlined dark")
+            e_email = ui.input(label="Email", value=user["email"]).classes("w-full mt-2").props("dense outlined dark")
             e_role = ui.select(
                 label="Role",
                 options=[r.value for r in UserRole],
                 value=user["role"],
-            ).classes("w-full mt-2").props("outlined dark")
+            ).classes("w-full mt-2").props("dense outlined dark")
             e_active = ui.switch("Active", value=user["is_active"]).classes("mt-2")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
@@ -184,9 +188,7 @@ async def admin_users_page():
                         except Exception as e:
                             notify_error(f"Update failed: {e}")
 
-                ui.button("Save", on_click=do_save, icon="save").props("unelevated").style(
-                    "background: #4F46E5 !important; border-radius: 8px;"
-                )
+                ui.button("Save", on_click=do_save, icon="save", color="primary").props("unelevated no-caps").classes("rounded-lg")
 
         dialog.open()
 
@@ -194,12 +196,12 @@ async def admin_users_page():
     # Reset Password Dialog
     # -----------------------------------------------------------------------
     def show_reset_password_dialog(user: dict):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
-            "background: #1E1E2E; border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm p-5").style(
+            DIALOG_CARD_STYLE
         ):
-            ui.label(f"Reset Password: {user['username']}").classes("text-lg font-semibold mb-4 text-slate-200")
+            ui.label(f"Reset Password: {user['username']}").classes("text-lg font-bold mb-3 text-white")
 
-            new_pw = ui.input(label="New Password", password=True).classes("w-full").props("outlined dark")
+            new_pw = ui.input(label="New Password", password=True).classes("w-full").props("dense outlined dark")
 
             with ui.row().classes("w-full justify-end mt-4 gap-2"):
                 ui.button("Cancel", on_click=dialog.close, color=None).props("flat").classes("text-slate-400")
@@ -218,9 +220,7 @@ async def admin_users_page():
                         except UserServiceError as e:
                             notify_error(e.message)
 
-                ui.button("Reset", on_click=do_reset, icon="lock_reset").props("unelevated").style(
-                    "background: #EF4444 !important; border-radius: 8px;"
-                )
+                ui.button("Reset", on_click=do_reset, icon="lock_reset", color="negative").props("unelevated no-caps").classes("rounded-lg")
 
         dialog.open()
 
@@ -228,10 +228,10 @@ async def admin_users_page():
     # Delete User Confirmation
     # -----------------------------------------------------------------------
     def show_delete_dialog(user: dict):
-        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm").style(
-            "background: #1E1E2E; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px;"
+        with ui.dialog() as dialog, ui.card().classes("w-full max-w-sm p-5").style(
+            DANGER_DIALOG_CARD_STYLE
         ):
-            ui.label("Deactivate User").classes("text-lg font-semibold mb-2 text-red-500")
+            ui.label("Deactivate User").classes("text-lg font-bold mb-1 text-red-400")
             ui.label(f"Are you sure you want to deactivate {user['username']}?").classes("text-slate-200")
             ui.label("This can be reversed by editing the user.").classes("text-xs mt-1 text-slate-400")
 
@@ -249,9 +249,7 @@ async def admin_users_page():
                         except UserServiceError as e:
                             notify_error(e.message)
 
-                ui.button("Deactivate", on_click=do_delete, icon="person_off").props("unelevated").style(
-                    "background: #EF4444 !important; border-radius: 8px;"
-                )
+                ui.button("Deactivate", on_click=do_delete, icon="person_off", color="negative").props("unelevated no-caps").classes("rounded-lg")
 
         dialog.open()
 
@@ -265,9 +263,8 @@ async def admin_users_page():
                 "Create User",
                 on_click=show_create_dialog,
                 icon="person_add",
-            ).props("unelevated").style(
-                "background: #4F46E5 !important; border-radius: 8px;"
-            )
+                color="primary",
+            ).props("unelevated no-caps").classes("rounded-lg")
 
         # User table (refreshable)
         @ui.refreshable
@@ -446,9 +443,7 @@ async def admin_users_page():
 
                         with ui.row().classes("w-full justify-end gap-2 mt-4"):
                             cancel_btn = ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
-                            backup_btn = ui.button("Download Backup", icon="download").props("unelevated").style(
-                                "background: #0F766E !important; border-radius: 8px;"
-                            )
+                            backup_btn = ui.button("Download Backup", icon="download", color="secondary").props("unelevated no-caps").classes("rounded-lg")
 
                             def _reset_controls():
                                 busy_row.set_visibility(False)
@@ -496,16 +491,14 @@ async def admin_users_page():
                     "Reseed Global Data",
                     on_click=show_reseed_dialog,
                     icon="sync",
-                ).props("unelevated").style(
-                    "background: #4F46E5 !important; border-radius: 8px;"
-                )
+                    color="primary",
+                ).props("unelevated no-caps").classes("rounded-lg")
                 ui.button(
                     "Download Backup",
                     on_click=show_backup_dialog,
                     icon="download",
-                ).props("unelevated").style(
-                    "background: #0F766E !important; border-radius: 8px;"
-                )
+                    color="secondary",
+                ).props("unelevated no-caps").classes("rounded-lg")
 
         @ui.refreshable
         def global_stats_table():

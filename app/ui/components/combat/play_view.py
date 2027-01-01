@@ -450,7 +450,7 @@ def render_play_view(
                         ).on("click.stop", lambda: None).tooltip("Click to edit initiative & tie-breaker")
                         if slot.slot_id in tie_rank_by_slot:
                             rank = tie_rank_by_slot[slot.slot_id]
-                            ui.badge(f"#{rank}", color="slate-8").props("outline").classes(
+                            ui.badge(f"#{rank}", color="blue-grey-4").props("outline").classes(
                                 "text-[10px] font-mono text-slate-300"
                             ).tooltip(f"Tied at Init {slot.initiative} — acts #{rank} (drag grip to reorder)")
                     if is_active and not in_group:
@@ -520,7 +520,7 @@ def render_play_view(
                         hp_color = (
                             "grey-8"
                             if status_5e == "down"
-                            else ("deep-orange-9" if status_5e == "bloodied" else "emerald-9")
+                            else ("deep-orange-9" if status_5e == "bloodied" else "green-9")
                         )
                         hp_label = f"{c.hp_current}/{c.hp_max}" + (f" +{c.hp_temp}" if c.hp_temp > 0 else "")
                         ui.button(
@@ -692,7 +692,7 @@ def render_play_view(
                             ).tooltip("Click to edit group initiative & tie-breaker")
                             if slot.slot_id in tie_rank_by_slot:
                                 rank = tie_rank_by_slot[slot.slot_id]
-                                ui.badge(f"#{rank}", color="slate-8").props("outline").classes(
+                                ui.badge(f"#{rank}", color="blue-grey-4").props("outline").classes(
                                     "text-[10px] font-mono text-slate-300"
                                 ).tooltip(f"Tied at Init {slot.initiative} — acts #{rank} (drag grip to reorder)")
                             ui.icon("workspaces", size="xs").classes("text-cyan-400")

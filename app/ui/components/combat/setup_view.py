@@ -53,7 +53,7 @@ SaveStateFn = Callable[[CombatEncounterState], Awaitable[None]]
 
 _DISP_CYCLE = {"friendly": "neutral", "neutral": "enemy", "enemy": "friendly"}
 _DISP_STYLE = {
-    "friendly": ("Friendly", "emerald-9", "border-l-emerald-500"),
+    "friendly": ("Friendly", "green-9", "border-l-emerald-500"),
     "neutral": ("Neutral", "amber-9", "border-l-amber-400"),
     "enemy": ("Enemy", "red-9", "border-l-rose-500"),
 }
@@ -407,13 +407,13 @@ def render_setup_view(
                     elif draw_steel_mode:
                         org_lbl = c.ds.organization.title()
                         if c.disposition == "friendly" and c.level is not None:
-                            ui.badge(f"Lvl {c.level} {org_lbl}", color="emerald-9").props("outline").classes(
+                            ui.badge(f"Lvl {c.level} {org_lbl}", color="green-4").props("outline").classes(
                                 "text-[10px] font-mono text-emerald-300"
                             )
                         else:
                             if c.ds.ev > 0:
                                 ev_txt = f"L{c.level or '?'} {org_lbl} • EV {c.ds.ev}"
-                                ui.badge(ev_txt, color="rose-9" if c.ds.organization in {"leader", "solo"} else "slate-8").props("outline").classes(
+                                ui.badge(ev_txt, color="pink-4" if c.ds.organization in {"leader", "solo"} else "blue-grey-4").props("outline").classes(
                                     "text-[10px] font-mono text-slate-200"
                                 )
                             elif c.disposition == "enemy" or c.calc_inclusion == "enemy":
@@ -440,7 +440,7 @@ def render_setup_view(
                             ).tooltip("Monster LV missing — click to set for difficulty calculator")
                     else:
                         if c.level is not None and (c.disposition == "friendly" or c.calc_inclusion == "party"):
-                            ui.badge(f"Lv {c.level}", color="emerald-9").props("outline").classes(
+                            ui.badge(f"Lv {c.level}", color="green-4").props("outline").classes(
                                 "text-[10px] font-mono text-emerald-300"
                             )
                         elif norm_cr is not None:
@@ -448,7 +448,7 @@ def render_setup_view(
                             role_lbl = monster_role_badge_label(c.monster_role, c.heroic_level)
                             if role_lbl:
                                 cr_txt += f" {role_lbl}"
-                            cr_col = "amber-9" if c.monster_role != "standard" else "slate-8"
+                            cr_col = "amber-4" if c.monster_role != "standard" else "blue-grey-4"
                             ui.badge(cr_txt, color=cr_col).props("outline").classes("text-[10px] font-mono text-slate-200")
                         elif c.disposition == "enemy" or c.calc_inclusion == "enemy":
                             ui.button(
@@ -462,7 +462,7 @@ def render_setup_view(
                             ).tooltip("CR missing — click to set for difficulty calculator")
 
                     if c.calc_inclusion == "party":
-                        ui.badge("+Party", color="emerald-9").classes("text-[10px]").tooltip(
+                        ui.badge("+Party", color="green-9").classes("text-[10px]").tooltip(
                             "Included on Party side in difficulty calculator"
                         )
                     elif c.calc_inclusion == "enemy":
@@ -517,8 +517,8 @@ def render_setup_view(
                             "text-[11px] font-mono text-gray-400"
                         )
                 elif sra2_mode:
-                    arch_map = {"pc": ("PC", "emerald-4"), "prime_npc": ("Prime", "purple-3"), "regular_npc": ("NPC", "blue-grey-4")}
-                    a_lbl, a_col = arch_map.get(c.sra2.archetype, ("NPC", "slate-8"))
+                    arch_map = {"pc": ("PC", "green-4"), "prime_npc": ("Prime", "purple-3"), "regular_npc": ("NPC", "blue-grey-4")}
+                    a_lbl, a_col = arch_map.get(c.sra2.archetype, ("NPC", "blue-grey-4"))
                     ui.badge(a_lbl, color=a_col).props("outline").classes("text-[10px] font-mono")
                     if c.sra2.init_tier > 0:
                         r_sfx = "" if c.sra2.init_realm == "all" else f" {c.sra2.init_realm.upper()}"

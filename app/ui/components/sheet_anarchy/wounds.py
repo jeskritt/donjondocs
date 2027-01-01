@@ -19,7 +19,7 @@ from app.ui.components.sheet.inventory_ui import (
     render_container_badge,
     render_container_move_button,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 
 def _render_anarchy_wounds(state, char_id, user, _save):
@@ -139,7 +139,7 @@ def _render_anarchy_wounds(state, char_id, user, _save):
         w = vd.get("wounds", {})
         armors = vd.get("armor", [])
 
-        with ui.card().classes("flex-1 min-w-[320px]"):
+        with ui.card().classes(f"flex-1 min-w-[320px] {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
                 ui.label("Condition Monitor & Wounds").classes("text-lg font-bold text-white")
                 ui.switch(

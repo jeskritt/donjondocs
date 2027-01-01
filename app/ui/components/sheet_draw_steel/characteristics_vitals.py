@@ -346,7 +346,7 @@ def _render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _
                 if tact["immunities"] or tact["weaknesses"]:
                     with ui.row().classes("w-full gap-1.5 flex-wrap text-[11px]"):
                         for imm in tact["immunities"]:
-                            ui.badge(f"Immune: {imm}", color="emerald-9")
+                            ui.badge(f"Immune: {imm}", color="green-9")
                         for wk in tact["weaknesses"]:
                             ui.badge(f"Weak: {wk}", color="red-9")
 

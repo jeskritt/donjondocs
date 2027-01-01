@@ -250,8 +250,8 @@ def build_templates_malice_tab(user: UserContext) -> Callable[[], None]:
                     with ui.row().classes("items-center gap-2 flex-wrap"):
                         ui.icon("expand_more" if is_open else "chevron_right").classes("text-slate-400")
                         ui.label(m["name"]).classes("text-base font-bold text-white")
-                        ui.badge(m.get("monster_family") or "Draw Steel", color="rose-8")
-                        ui.badge(f"{len(feats)} features", color="blue-grey-8").props("outline")
+                        ui.badge(m.get("monster_family") or "Draw Steel", color="pink-8")
+                        ui.badge(f"{len(feats)} features", color="blue-grey-4").props("outline")
                         if m.get("reference"):
                             ui.label(m["reference"]).classes("text-[11px] text-slate-500")
 
@@ -271,7 +271,7 @@ def build_templates_malice_tab(user: UserContext) -> Callable[[], None]:
                                         cost_lbl = str(fcost)
                                         if cost_lbl.isdigit():
                                             cost_lbl = f"{cost_lbl} Malice"
-                                        ui.badge(cost_lbl, color="rose-9")
+                                        ui.badge(cost_lbl, color="pink-9")
                                 if ftext:
                                     render_markdown(str(ftext), classes="w-full text-xs text-slate-200")
 

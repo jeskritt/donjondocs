@@ -853,7 +853,7 @@ async def system_creature_detail_page(row_kind: str, row_id: str):
                 if e.cr:
                     ui.badge(f"CR {e.cr}", color="amber").props("text-color=black")
                 elif e.ds_level is not None:
-                    ui.badge(f"Lvl {e.ds_level}", color="rose-8")
+                    ui.badge(f"Lvl {e.ds_level}", color="pink-8")
                 elif e.dh_tier is not None:
                     ui.badge(f"Tier {e.dh_tier}", color="purple-8")
                 if e.size:

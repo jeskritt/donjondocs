@@ -137,7 +137,7 @@ def _render_draw_steel_projects_and_gear(state, char_id, user, _save):
                                     with ui.row().classes("items-center gap-2"):
                                         ui.label(proj.name).classes("text-sm font-bold text-white")
                                         if done:
-                                            ui.badge("Complete", color="emerald-8").classes("text-[9px]")
+                                            ui.badge("Complete", color="green-8").classes("text-[9px]")
                                     ui.label(f"Roll: {proj.characteristic}").classes("text-[11px] text-slate-400")
                                 with ui.row().classes("items-center gap-1"):
                                     ui.label(f"{proj.points_current} / {proj.points_goal}").classes(

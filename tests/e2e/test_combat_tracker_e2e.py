@@ -359,7 +359,7 @@ def test_combat_tracker_full_workflow_e2e(
     expect(authed_page.get_by_text("Torak Vermil").first).to_be_visible()
 
     # Open Torak's character sheet and verify page tabs are horizontally centered!
-    authed_page.locator("tr", has_text="Torak Vermil").get_by_role("button", name="Open").click()
+    authed_page.locator("tr", has_text="Torak Vermil").first.get_by_role("button", name="Open").click()
     expect(authed_page).to_have_url(re.compile(r"/character/[0-9a-f-]+$"))
     allies_tab = authed_page.get_by_role("tab", name="Allies & Stat Blocks")
     expect(allies_tab).to_be_visible()

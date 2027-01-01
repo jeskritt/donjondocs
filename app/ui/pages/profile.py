@@ -61,12 +61,12 @@ async def profile_page():
                     edit_username = ui.input(
                         label="Username",
                         value=me.username,
-                    ).classes("w-full").props('outlined dark')
+                    ).classes("w-full").props('dense outlined dark')
 
                     edit_email = ui.input(
                         label="Email",
                         value=me.email,
-                    ).classes("w-full mt-2").props('outlined dark')
+                    ).classes("w-full mt-2").props('dense outlined dark')
 
                     async def handle_update_profile():
                         payload = {}
@@ -109,9 +109,8 @@ async def profile_page():
                         "Save Changes",
                         on_click=handle_update_profile,
                         icon="save",
-                    ).classes("mt-3").props("unelevated").style(
-                        "background: #4F46E5 !important; border-radius: 8px;"
-                    )
+                        color="primary",
+                    ).classes("mt-3 rounded-lg").props("unelevated no-caps")
 
             # Right column: Change password
             with ui.column().classes("flex-1 min-w-[350px] gap-4"):
@@ -124,20 +123,20 @@ async def profile_page():
                         label="Current Password",
                         password=True,
                         password_toggle_button=True,
-                    ).classes("w-full").props('outlined dark')
+                    ).classes("w-full").props('dense outlined dark')
 
                     new_pw = ui.input(
                         label="New Password",
                         password=True,
                         password_toggle_button=True,
                         validation={"Min 8 characters": lambda v: len(v) >= 8 if v else False},
-                    ).classes("w-full mt-2").props('outlined dark')
+                    ).classes("w-full mt-2").props('dense outlined dark')
 
                     confirm_pw = ui.input(
                         label="Confirm New Password",
                         password=True,
                         password_toggle_button=True,
-                    ).classes("w-full mt-2").props('outlined dark')
+                    ).classes("w-full mt-2").props('dense outlined dark')
 
                     async def handle_change_password():
                         if not all([current_pw.value, new_pw.value, confirm_pw.value]):
@@ -184,9 +183,8 @@ async def profile_page():
                         "Change Password",
                         on_click=handle_change_password,
                         icon="lock",
-                    ).classes("mt-3").props("unelevated").style(
-                        "background: #4F46E5 !important; border-radius: 8px;"
-                    )
+                        color="primary",
+                    ).classes("mt-3 rounded-lg").props("unelevated no-caps")
 
 
 def _info_row(label: str, value: str):

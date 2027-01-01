@@ -205,7 +205,7 @@ async def combat_landing_page():
                     ui.link(enc["name"], f"/combat/{enc['id']}").classes(
                         "text-sm font-semibold text-white hover:text-indigo-300 no-underline"
                     )
-                    ui.badge(enc["system_style"], color="slate-8").props("outline").classes("text-[10px] text-slate-300")
+                    ui.badge(enc["system_style"], color="blue-grey-4").props("outline").classes("text-[10px] text-slate-300")
 
                 with ui.row().classes("items-center gap-2 flex-wrap"):
                     cnt = enc["combatant_count"]

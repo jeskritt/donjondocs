@@ -10,6 +10,7 @@ from __future__ import annotations
 from nicegui import ui
 
 from app.ui.components.sheet.helpers import render_pm_adjuster
+from app.ui.theme import SHEET_CARD_CLASSES
 
 
 def _render_anarchy_attributes(state, char_id, user, _save):
@@ -29,7 +30,7 @@ def _render_anarchy_attributes(state, char_id, user, _save):
         audit = vd.get("nuyen_audit", {})
         top = vd.get("top_bar", {})
 
-        with ui.card().classes("flex-1 min-w-[280px]"):
+        with ui.card().classes(f"flex-1 min-w-[280px] {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
                 ui.label("Attributes").classes("text-lg font-bold text-white")
                 ui.label(f"Racial: {top.get('racial_quality', 'None')}").classes("text-xs text-cyan-300")

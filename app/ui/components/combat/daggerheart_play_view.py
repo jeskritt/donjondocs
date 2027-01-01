@@ -433,7 +433,7 @@ def render_daggerheart_play_view(
                 is_pcs = dh_enc.spotlight_holder == "pcs"
                 spot_bg = "bg-emerald-950/90 border-emerald-500/70" if is_pcs else "bg-purple-950/90 border-purple-500/70"
                 with ui.row().classes(f"items-center gap-2 px-3 py-1.5 rounded-lg border {spot_bg}"):
-                    ui.icon("flare" if is_pcs else "whatshot", color="emerald-4" if is_pcs else "purple-4").classes("text-lg")
+                    ui.icon("flare" if is_pcs else "whatshot", color="green-4" if is_pcs else "purple-4").classes("text-lg")
                     with ui.column().classes("gap-0 leading-tight"):
                         ui.label("SPOTLIGHT").classes("text-[9px] font-bold tracking-widest text-slate-400")
                         holder_txt = (
@@ -664,7 +664,7 @@ def render_daggerheart_play_view(
             with ui.column().classes("w-full gap-2.5"):
                 with ui.row().classes("w-full items-center justify-between px-1"):
                     with ui.row().classes("items-center gap-2"):
-                        ui.icon("shield", color="emerald-4").classes("text-lg")
+                        ui.icon("shield", color="green-4").classes("text-lg")
                         ui.label(f"Heroes ({len(heroes)})").classes("text-sm font-bold uppercase tracking-wider text-emerald-300")
                     if dh_enc.use_action_tokens:
                         async def _reset_tokens():

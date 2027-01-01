@@ -27,7 +27,7 @@ from app.ui.components.sheet.reorder_ui import (
     render_sort_menu,
     wire_sortable_list,
 )
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 # Blank Markdown templates for inline-edited Amps (Cyberdecks stay inline on
@@ -335,7 +335,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
             cur_dicts.sort(key=key_fn)
             await _save({"shadow_amps": cur_dicts})
 
-        with ui.card().classes("w-full"):
+        with ui.card().classes(f"w-full {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between flex-wrap gap-2 mb-2"):
                 ui.label("Shadow Amps").classes("text-lg font-bold text-white")
                 with ui.row().classes("items-center gap-1 flex-wrap"):
@@ -385,7 +385,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                             ui.badge(amp["amp_type"], color="cyan-9").classes("text-[11px]")
                             for ef in amp.get("effects", []):
                                 label = ef.get("note") or f"{_EFFECT_KINDS.get(ef['kind'], ef['kind'])} {ef.get('target', '')}".strip()
-                                ui.badge(label, color="emerald-9").classes("text-[10px]")
+                                ui.badge(label, color="green-9").classes("text-[10px]")
                         with ui.row().classes("items-center gap-2").on("click.stop", lambda: None):
                             if amp.get("ally_id"):
                                 ui.button(

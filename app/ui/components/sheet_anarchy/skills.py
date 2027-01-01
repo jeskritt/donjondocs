@@ -14,7 +14,7 @@ from app.rule_systems import SheetStyle
 from app.services.global_items_service import list_skills
 from app.services.session import service_session
 from app.ui.components.sheet.helpers import render_pm_adjuster
-from app.ui.theme import DIALOG_CARD_STYLE, notify_error
+from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 def _parse_canonical_specs(raw: str | None) -> list[tuple[str, str]]:
     """Parse 'climbing (+STR), parkour (+AGI)' -> [('climbing', 'STR'), ('parkour', 'AGI')]."""
@@ -145,7 +145,7 @@ def _render_anarchy_skills(state, char_id, user, _save):
         categories = vd.get("skill_categories", [])
         knowledge = vd.get("knowledge_skills", [])
 
-        with ui.card().classes("flex-[2] min-w-[380px]"):
+        with ui.card().classes(f"flex-[2] min-w-[380px] {SHEET_CARD_CLASSES}"):
             with ui.row().classes("w-full items-center justify-between mb-2"):
                 ui.label("Skills & Specializations").classes("text-lg font-bold text-white")
                 ui.label("Rating + Attr = DP  |  RR").classes("text-xs text-gray-400 font-mono")
@@ -187,7 +187,7 @@ def _render_anarchy_skills(state, char_id, user, _save):
 
                                 # DP & RR
                                 ui.badge(f"DP {sk['dp']}", color="indigo-8").classes("font-mono text-xs w-14 justify-center")
-                                rr_color = "emerald-8" if sk["rr"] > 0 else "grey-9"
+                                rr_color = "green-8" if sk["rr"] > 0 else "grey-9"
                                 ui.badge(f"RR {sk['rr']}", color=rr_color).classes("font-mono text-xs w-12 justify-center")
 
                                 ui.button(
@@ -202,7 +202,7 @@ def _render_anarchy_skills(state, char_id, user, _save):
                                 with ui.row().classes("items-center gap-2"):
                                     ui.badge(sp["attribute"], color="grey-9").classes("font-mono text-[11px] w-10 justify-center")
                                     ui.badge(f"DP {sp['dp']}", color="cyan-9").classes("font-mono text-[11px] w-14 justify-center")
-                                    sp_rr_col = "emerald-7" if sp["rr"] > 0 else "grey-9"
+                                    sp_rr_col = "green-7" if sp["rr"] > 0 else "grey-9"
                                     ui.badge(f"RR {sp['rr']}", color=sp_rr_col).classes("font-mono text-[11px] w-12 justify-center")
                                     ui.button(
                                         icon="close",

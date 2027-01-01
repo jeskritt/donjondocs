@@ -173,7 +173,7 @@ def _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest):
                 with ui.column().classes("gap-0"):
                     with ui.row().classes("items-center gap-2 flex-wrap"):
                         ui.label(top.get("name", "")).classes("text-3xl font-bold text-white")
-                        ui.badge(top.get("echelon_label", "1st Echelon"), color="rose-8").classes("text-xs")
+                        ui.badge(top.get("echelon_label", "1st Echelon"), color="pink-8").classes("text-xs")
                         ui.button(icon="edit", on_click=_edit_identity, color=None).props(
                             "flat round dense"
                         ).classes("text-slate-400").tooltip("Edit Hero Name / Class / Level / Ancestry")

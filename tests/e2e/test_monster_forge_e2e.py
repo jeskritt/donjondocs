@@ -25,8 +25,9 @@ def test_monster_forge_full_workflow_e2e(
 
     # 1. Open Creature Catalog and launch Monster Forge
     page.goto(f"{base}/creatures")
-    expect(page.get_by_role("button", name="Monster Forge")).to_be_visible()
-    page.get_by_role("button", name="Monster Forge").click()
+    forge_btn = page.locator("main").get_by_role("button", name="Monster Forge")
+    expect(forge_btn).to_be_visible()
+    forge_btn.click()
     expect(page).to_have_url(re.compile(r"/creatures/forge$"))
     expect(page.get_by_text("5e Monster Forge")).to_be_visible()
     expect(page.get_by_text("Forge of Foes CR Budget")).to_be_visible()
