@@ -63,8 +63,44 @@ def _render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _
 
     def _open_vitals_edit_dialog() -> None:
         cs = state["cs"]
+        vitals = state["vd"]["vitals"]
+        open_mod_fn = state.get("open_draw_steel_modifier_editor")
         with ui.dialog() as dlg, ui.card().classes("w-full max-w-md p-5 gap-3").style(DIALOG_CARD_STYLE):
             ui.label("Edit Stamina, Recoveries & Progression").classes("text-lg font-bold text-white")
+
+            # Active Stamina / Recoveries modifier summary + quick shortcut
+            stam_parts = [f"Base {vitals['stamina_base_max']}"]
+            if vitals.get("stamina_kit_bonus"):
+                stam_parts.append(f"Kit {vitals['stamina_kit_bonus']:+d}")
+            if vitals.get("stamina_other_bonus"):
+                stam_parts.append(f"Item/Mod {vitals['stamina_other_bonus']:+d}")
+            with ui.column().classes(
+                "w-full gap-1.5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-xs"
+            ):
+                ui.label(f"Effective Max Stamina: {vitals['stamina_max']} ({' '.join(stam_parts)})").classes(
+                    "text-slate-200 font-semibold"
+                )
+                if vitals.get("recoveries_bonus") or vitals.get("recovery_value_bonus"):
+                    ui.label(
+                        f"Effective Recoveries: {vitals['recoveries_max']} • Recovery Value: +{vitals['recovery_value']}"
+                    ).classes("text-sky-300")
+                if callable(open_mod_fn):
+                    def _jump_to_add_mod() -> None:
+                        dlg.close()
+                        open_mod_fn(None)
+                    with ui.row().classes("w-full items-center justify-between gap-2 pt-0.5"):
+                        ui.label("Need to add magic item / treasure Stamina or Recoveries?").classes(
+                            "text-[11px] text-slate-400"
+                        )
+                        ui.button(
+                            "Add Item Bonus",
+                            icon="add",
+                            on_click=_jump_to_add_mod,
+                            color=None,
+                        ).props("outline dense no-caps size=xs").classes(
+                            "text-amber-300 border-amber-700/70 px-2"
+                        )
+
             with ui.row().classes("w-full gap-2"):
                 s_max = ui.number("Base Max Stamina", value=cs.stamina_max, min=1, max=999, step=1).props(
                     "dense outlined dark"

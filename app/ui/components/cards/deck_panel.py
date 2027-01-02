@@ -379,6 +379,7 @@ def _render_cards_tab(
             notify_success(f"Equipped Kit '{kit_row.title}'" + (f" & pinned '{sig_title}'" if sig_title else ""))
             await _reload_cards()
 
+        track_treasure_fn = state.get("track_treasure_card_as_modifier")
         default_cat = getattr(state["cs"], "hero_class", "") or ""
         await open_catalog_picker_dialog(
             char_id=char_id,
@@ -389,6 +390,7 @@ def _render_cards_tab(
             default_category=default_cat,
             on_added=_reload_cards,
             on_equip_kit=_equip_kit_from_catalog if callable(on_save_char) else None,
+            on_track_treasure=track_treasure_fn if callable(track_treasure_fn) else None,
         )
 
     state["open_card_catalog_picker"] = _open_picker
@@ -472,6 +474,38 @@ def _render_cards_tab(
                     hero_vd=state.get("vd"),
                     compact=bool(state["cards_compact"]),
                 )
+
+            # Draw Steel Treasure shortcut: 1-click track item Stamina/damage/card bonuses as a sheet Modifier
+            if (
+                config.family == SystemFamily.DRAW_STEEL
+                and card.card_type == "treasure"
+                and str(card.subtype or "").lower() != "consumable"
+            ):
+                track_fn = state.get("track_treasure_card_as_modifier")
+                if callable(track_fn):
+                    existing_mods = getattr(state["cs"], "modifiers", []) or []
+                    is_tracked = any(
+                        m.name.strip().lower() == card.title.strip().lower()
+                        for m in existing_mods
+                    )
+                    with ui.row().classes(
+                        "w-full items-center justify-between pt-2 mt-1 border-t border-slate-800/80"
+                    ):
+                        ui.label(
+                            "Tracked in Modifiers ✓" if is_tracked else "Apply item bonuses to sheet?"
+                        ).classes("text-[11px] " + ("text-emerald-300 font-semibold" if is_tracked else "text-slate-400"))
+                        ui.button(
+                            "Edit Bonus" if is_tracked else "Track Bonuses",
+                            icon="tune" if is_tracked else "auto_fix_high",
+                            on_click=lambda c=card: track_fn(c),
+                            color=None,
+                        ).props(
+                            f'outline dense no-caps size=xs aria-label="Track Bonuses for {card.title}"'
+                        ).classes(
+                            "text-emerald-300 border-emerald-700/70 px-2"
+                            if is_tracked
+                            else "text-indigo-200 border-indigo-700/70 px-2"
+                        )
 
             # Optional Uses / Tokens footer strip
             if card.uses_max is not None or card.uses_current is not None:

@@ -12,6 +12,7 @@ import uuid
 
 from nicegui import context as nicegui_context, ui
 
+from app.builders.draw_steel import modifier_from_treasure_card
 from app.rule_systems import SheetStyle
 from app.services.card_service import add_card_from_catalog, list_global_cards
 from app.services.character_seeding import modifier_from_kit_card
@@ -139,35 +140,43 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                 )
         dlg.open()
 
-    def _open_modifier_editor(existing_id: str | None = None) -> None:
+    def _open_modifier_editor(existing_id: str | None = None, prefill: dict | None = None) -> None:
         cs = state["cs"]
         existing = next((m for m in cs.modifiers if m.id == existing_id), None) if existing_id else None
         is_edit = existing is not None
+        seed = existing.model_dump() if existing is not None else dict(prefill or {})
 
         with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
             "w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 gap-3"
         ).style(DIALOG_CARD_STYLE):
-            ui.label("Edit Modifier / Magic Item" if is_edit else "Add Custom Modifier / Magic Item").classes(
-                "text-lg font-bold text-white"
-            )
+            ui.label(
+                "Edit Modifier / Magic Item"
+                if is_edit
+                else ("Track Treasure Bonuses" if prefill else "Add Custom Modifier / Magic Item")
+            ).classes("text-lg font-bold text-white")
+            if prefill and not is_edit:
+                ui.label(
+                    f"Pre-filled from card text for Level {cs.level}. Review or adjust any bonuses before saving."
+                ).classes("text-xs text-amber-200/90")
 
             with ui.row().classes("w-full gap-2"):
                 name_in = ui.input(
                     "Name *",
-                    value=(existing.name if existing else ""),
+                    value=str(seed.get("name") or ""),
                     placeholder="e.g. Bloodbound Band, Blade of the Luxurious Fop…",
                 ).props("dense outlined dark").classes("flex-[2]")
+                init_kind = str(seed.get("modifier_kind") or "Treasure")
                 kind_sel = ui.select(
                     options=list(_MODIFIER_KINDS),
-                    value=(existing.modifier_kind if existing else "Treasure"),
+                    value=(init_kind if init_kind in _MODIFIER_KINDS else "Treasure"),
                     label="Kind",
                 ).props("dense outlined dark").classes("flex-1")
 
             with ui.row().classes("w-full gap-2"):
-                wpn_in = ui.input("Weapon / Implement", value=(existing.weapon_implement if existing else "")).props(
+                wpn_in = ui.input("Weapon / Implement", value=str(seed.get("weapon_implement") or "")).props(
                     "dense outlined dark"
                 ).classes("flex-1")
-                arm_in = ui.input("Armor / Ward / Slot", value=(existing.armor if existing else "")).props(
+                arm_in = ui.input("Armor / Ward / Slot", value=str(seed.get("armor") or "")).props(
                     "dense outlined dark"
                 ).classes("flex-1")
 
@@ -175,34 +184,34 @@ def _render_draw_steel_kits(state, char_id, user, _save):
             with ui.row().classes("w-full gap-2 flex-wrap"):
                 stam_flat_in = ui.number(
                     "Flat Stamina +",
-                    value=(existing.stamina_bonus if existing else 0),
+                    value=int(seed.get("stamina_bonus") or 0),
                     step=1,
                 ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
                 stam_in = ui.number(
                     "Stamina / Ech",
-                    value=(existing.stamina_per_echelon if existing else 0),
+                    value=int(seed.get("stamina_per_echelon") or 0),
                     step=1,
                 ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
                 recov_in = ui.number(
                     "Recoveries +",
-                    value=(existing.recoveries_bonus if existing else 0),
+                    value=int(seed.get("recoveries_bonus") or 0),
                     step=1,
                 ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
                 rval_in = ui.number(
                     "Recov Value +",
-                    value=(existing.recovery_value_bonus if existing else 0),
+                    value=int(seed.get("recovery_value_bonus") or 0),
                     step=1,
                 ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
 
             ui.label("Movement & Tactical").classes("text-[11px] font-bold uppercase tracking-wider text-amber-300")
             with ui.row().classes("w-full gap-2 flex-wrap"):
-                spd_in = ui.number("Speed +", value=(existing.speed_bonus if existing else 0), step=1).props(
+                spd_in = ui.number("Speed +", value=int(seed.get("speed_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1 min-w-[90px]")
-                stb_in = ui.number("Stability +", value=(existing.stability_bonus if existing else 0), step=1).props(
+                stb_in = ui.number("Stability +", value=int(seed.get("stability_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1 min-w-[90px]")
-                dis_in = ui.number("Disengage +", value=(existing.disengage_bonus if existing else 0), step=1).props(
+                dis_in = ui.number("Disengage +", value=int(seed.get("disengage_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1 min-w-[90px]")
 
@@ -210,42 +219,43 @@ def _render_draw_steel_kits(state, char_id, user, _save):
             with ui.row().classes("w-full gap-2 flex-wrap"):
                 mdmg_in = ui.input(
                     "Melee Dmg (+1 or +2/+2/+2)",
-                    value=(existing.melee_damage_bonus if existing else ""),
+                    value=str(seed.get("melee_damage_bonus") or ""),
                     placeholder="+1 or +2/+2/+2",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
                 rdmg_in = ui.input(
                     "Ranged Dmg (+1 or +1/+1/+1)",
-                    value=(existing.ranged_damage_bonus if existing else ""),
+                    value=str(seed.get("ranged_damage_bonus") or ""),
                     placeholder="+1 or +1/+1/+1",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
 
             with ui.row().classes("w-full gap-2"):
-                mdist_in = ui.number("Melee Dist +", value=(existing.melee_distance_bonus if existing else 0), step=1).props(
+                mdist_in = ui.number("Melee Dist +", value=int(seed.get("melee_distance_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1")
-                rdist_in = ui.number("Ranged Dist +", value=(existing.ranged_distance_bonus if existing else 0), step=1).props(
+                rdist_in = ui.number("Ranged Dist +", value=int(seed.get("ranged_distance_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1")
-                area_in = ui.number("Area +", value=(existing.area_bonus if existing else 0), step=1).props(
+                area_in = ui.number("Area +", value=int(seed.get("area_bonus") or 0), step=1).props(
                     "dense outlined dark"
                 ).classes("flex-1")
 
             ui.label("Ability Card Label / Reminder").classes("text-[11px] font-bold uppercase tracking-wider text-indigo-300")
+            init_scope = str(seed.get("card_note_scope") or "none")
             with ui.row().classes("w-full gap-2 flex-wrap"):
                 scope_sel = ui.select(
                     options=_CARD_NOTE_SCOPES,
-                    value=(existing.card_note_scope if existing and existing.card_note_scope in _CARD_NOTE_SCOPES else "none"),
+                    value=(init_scope if init_scope in _CARD_NOTE_SCOPES else "none"),
                     label="Show Note On Cards",
                 ).props("dense outlined dark").classes("w-52")
                 cnote_in = ui.input(
                     "Card Note (shown on matching ability cards)",
-                    value=(existing.card_note if existing else ""),
+                    value=str(seed.get("card_note") or ""),
                     placeholder="e.g. Shift 1 square whenever you deal rolled damage",
                 ).props("dense outlined dark").classes("flex-1 min-w-[200px]")
 
             ben_in = ui.textarea(
                 "Benefits / Notes (Markdown)",
-                value=(existing.benefits_md if existing else ""),
+                value=str(seed.get("benefits_md") or ""),
             ).props("dense outlined dark autogrow").classes("w-full")
 
             async def _commit() -> None:
@@ -293,6 +303,7 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                 else:
                     mods.append(entry)
                 await _save({"modifiers": mods})
+                notify_success(f"Saved modifier '{title}'")
                 dlg.close()
 
             with ui.row().classes("w-full justify-end gap-2 mt-2"):
@@ -301,6 +312,20 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     "bg-rose-600 text-white px-4"
                 )
         dlg.open()
+
+    def _track_treasure_card(card) -> None:
+        """Open the Modifier editor pre-filled from a Draw Steel Treasure card (or edit existing)."""
+        cs = state["cs"]
+        title_low = str(getattr(card, "title", "") or "").strip().lower()
+        existing = next((m for m in cs.modifiers if m.name.strip().lower() == title_low), None)
+        if existing is not None:
+            _open_modifier_editor(existing.id)
+            return
+        prefill = modifier_from_treasure_card(card, hero_level=int(getattr(cs, "level", 1) or 1))
+        _open_modifier_editor(None, prefill=prefill)
+
+    state["open_draw_steel_modifier_editor"] = _open_modifier_editor
+    state["track_treasure_card_as_modifier"] = _track_treasure_card
 
     async def _toggle_active(mod_id: str) -> None:
         mods = [m.model_dump() for m in state["cs"].modifiers]

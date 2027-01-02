@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "exported_at": "2027-01-01T23:22:34.223996+00:00",
+  "exported_at": "2027-01-02T00:42:53.539461+00:00",
   "name": "Grinskuli",
   "style": "Draw Steel",
   "character_data": {
@@ -23,7 +23,7 @@
     "intuition": 1,
     "presence": -1,
     "potency_characteristic": "reason",
-    "stamina_current": 42,
+    "stamina_current": 54,
     "stamina_max": 30,
     "stamina_temp": 0,
     "recoveries_current": 10,
@@ -45,7 +45,10 @@
         "modifier_kind": "Kit",
         "weapon_implement": "You wear heavy armor and wield a shield and a medium weapon.",
         "armor": "Martial",
+        "stamina_bonus": 0,
         "stamina_per_echelon": 12,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
         "speed_bonus": 0,
         "stability_bonus": 1,
         "disengage_bonus": 0,
@@ -54,7 +57,101 @@
         "melee_distance_bonus": 0,
         "ranged_distance_bonus": 0,
         "area_bonus": 0,
+        "card_note": "",
+        "card_note_scope": "none",
         "benefits_md": "*The Shining Armor kit provides the most protection a kit can afford, providing you with the sword, shield, and armor necessary to play the prototypical knight.*\n\n**Equipment:** You wear heavy armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +12/echelon \u2022 Stability +1 \u2022 Melee Damage +2/+2/+2\n\n**Signature Ability:** Protective Attack",
+        "active": true
+      },
+      {
+        "id": "a8886ab0-9c39-4d2f-90d5-3e0338e34fb5",
+        "name": "Rapid-Fire",
+        "modifier_kind": "Kit",
+        "weapon_implement": "You wear light armor and wield a bow.",
+        "armor": "Martial",
+        "stamina_bonus": 0,
+        "stamina_per_echelon": 3,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 1,
+        "stability_bonus": 0,
+        "disengage_bonus": 1,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "+2/+2/+2",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 7,
+        "area_bonus": 0,
+        "card_note": "",
+        "card_note_scope": "none",
+        "benefits_md": "*The Rapid-Fire kit is for archers who want to deal maximum damage by shooting as many arrows as possible into nearby enemies. With this kit, your fighting technique focuses on peppering foes before they can get close enough to counterattack.*\n\n**Equipment:** You wear light armor and wield a bow.\n\n**Bonuses:** Stamina +3/echelon \u2022 Speed +1 \u2022 Disengage +1 \u2022 Ranged Damage +2/+2/+2 \u2022 Ranged Distance +7\n\n**Signature Ability:** Two Shot",
+        "active": true
+      },
+      {
+        "id": "9665f51d-dde3-48a1-b7d3-20cbabd983f8",
+        "name": "Shrouded Memory",
+        "modifier_kind": "Treasure",
+        "weapon_implement": "",
+        "armor": "",
+        "stamina_bonus": 6,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "card_note": "",
+        "card_note_scope": "none",
+        "benefits_md": "",
+        "active": true
+      },
+      {
+        "id": "99921355-628b-4e0f-88ad-5deaad1fc4ee",
+        "name": "Bloodbound Band",
+        "modifier_kind": "Treasure",
+        "weapon_implement": "",
+        "armor": "",
+        "stamina_bonus": 6,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "card_note": "",
+        "card_note_scope": "none",
+        "benefits_md": "",
+        "active": true
+      },
+      {
+        "id": "bc851ff7-bdef-4e10-8c5f-1d9bf2bcaae1",
+        "name": "Blade of the Luxurious Fop",
+        "modifier_kind": "Treasure",
+        "weapon_implement": "Weapon",
+        "armor": "",
+        "stamina_bonus": 0,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+1",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "card_note": "Shift 1 square on rolled damage",
+        "card_note_scope": "melee_weapon",
+        "benefits_md": "",
         "active": true
       }
     ],
@@ -68,6 +165,9 @@
       "Monsters",
       "Strategy"
     ],
+    "skill_notes": {
+      "Alertness": "Edge"
+    },
     "culture_environment": "Nomatic",
     "culture_organization": "Bureaucratic",
     "culture_upbringing": "Martial",
@@ -108,19 +208,17 @@
         "action_type": "Main Action",
         "distance": "Melee 1",
         "target": "One creature or object",
-        "trigger": "",
         "power_roll": "Power Roll + Might or Agility",
         "tier1": "2 + M or A damage",
         "tier2": "5 + M or A damage",
         "tier3": "7 + M or A damage",
-        "spend": "",
         "flavor": "A quick, reliable strike with your weapon or fists."
       },
       "body_md": "",
       "zone": "pinned",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 0
     },
     {
@@ -172,19 +270,17 @@
         "action_type": "Main Action",
         "distance": "Melee 1",
         "target": "One creature",
-        "trigger": "",
         "power_roll": "Power Roll + Might or Agility",
         "tier1": "5 + M or A damage",
         "tier2": "8 + M or A damage",
         "tier3": "11 + M or A damage",
-        "spend": "",
         "flavor": "The strength of your assault makes it impossible for your foe to ignore you."
       },
       "body_md": "**Effect:** The target is taunted until the end of their next turn.",
       "zone": "pinned",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 2
     },
     {
@@ -234,12 +330,14 @@
         "Dragon Knight",
         "Ancestry"
       ],
-      "meta": {},
+      "meta": {
+        "player_note": "Damage Type: Corruption"
+      },
       "body_md": "Your hardened scales grant you damage immunity equal to your level to one of the following damage types: acid, cold, corruption, fire, lightning, or poison. You can change your damage immunity type when you finish a respite.",
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 5
     },
     {
@@ -253,12 +351,14 @@
         "Dragon Knight",
         "Ancestry"
       ],
-      "meta": {},
+      "meta": {
+        "player_note": "Damage Type: Fire"
+      },
       "body_md": "Select one damage immunity granted by your Wyrmplate trait. You always have this immunity, in addition to the immunity granted by Wyrmplate.",
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 6
     },
     {
@@ -404,19 +504,17 @@
         "action_type": "Main Action",
         "distance": "Melee 1 or ranged 5",
         "target": "One creature or object",
-        "trigger": "",
         "power_roll": "Power Roll + Might",
         "tier1": "3 + M damage; you or one ally within 10 squares of you can spend a Recovery",
         "tier2": "5 + M damage; you or one ally within 10 squares of you can spend a Recovery",
         "tier3": "8 + M damage; you and one ally within 10 squares of you can spend a Recovery, and each of you gains an edge on the next ability roll you make during the encounter",
-        "spend": "",
         "flavor": "Your attack gives an ally hope."
       },
       "body_md": "",
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 13
     },
     {
@@ -437,19 +535,17 @@
         "action_type": "Main Action",
         "distance": "Melee 1 or ranged 5",
         "target": "One creature or object",
-        "trigger": "",
         "power_roll": "Power Roll + Might",
         "tier1": "5 + M damage; one ally within 10 squares of you can use a strike signature ability against the target as a free triggered action",
         "tier2": "9 + M damage; one ally within 10 squares of you can use a strike signature ability that gains an edge against the target as a free triggered action",
         "tier3": "12 + M damage; two allies within 10 squares of you can each use a strike signature ability that gains an edge against the target as a free triggered action",
-        "spend": "",
         "flavor": "\"Let's not argue about who's the hammer and who's the anvil!\""
       },
       "body_md": "**Effect:** If the target is reduced to 0 Stamina before one or both chosen allies has made their strike, the ally or allies can pick a different target.",
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 14
     },
     {
@@ -529,19 +625,17 @@
         "action_type": "Main Action",
         "distance": "Self; see below",
         "target": "Self",
-        "trigger": "",
         "power_roll": "Power Roll + Reason",
         "tier1": "2 + R damage; R < WEAK, frightened (save ends)",
         "tier2": "3 + R damage; R < AVERAGE, frightened (save ends)",
         "tier3": "4 + R damage; R < STRONG, frightened (save ends)",
-        "spend": "",
         "flavor": "\"Try picking on someone my size.\""
       },
       "body_md": "**Effect:** You shift up to your speed directly toward an ally, ending adjacent to them, then swapping locations with that ally as long as you can fit into each other's spaces. The ally can spend a Recovery, and you can make the following weapon strike with a distance of melee 1 against a creature.",
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": false,
+      "is_custom": true,
       "sort_order": 17
     },
     {
@@ -609,6 +703,60 @@
       "uses_max": 1,
       "is_custom": false,
       "sort_order": 20
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Kit: Rapid-Fire",
+      "title": "Two Shot",
+      "level": 1,
+      "cost": "Signature",
+      "tags": [
+        "Ranged",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Signature",
+        "action_type": "Main Action",
+        "distance": "Ranged 12",
+        "target": "Two creatures or objects",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "4 damage",
+        "tier2": "6 damage",
+        "tier3": "8 damage",
+        "spend": "",
+        "flavor": "When you fire two arrows back-to-back, both hit their mark."
+      },
+      "body_md": "",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 21
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Armor",
+      "category": "Armor",
+      "title": "Shrouded Memory",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Armor",
+        "Psionic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Armor"
+      },
+      "body_md": "*This midnight-dark leather coat is embossed with fractal patterns that appear different each time they are observed.*\n\n**Keywords:** Light Armor, Psionic\n\n**Item Prerequisite:** The will of a deceased person with no heirs\n\n**Project Source:** Texts or lore in Khelt\n\n**Project Roll Characteristic:** Agility or Presence\n\n**Project Goal:** 450\n\n**1st Level:** You gain a +6 bonus to Stamina while you wear this armor. Additionally, you gain an edge on tests made to lie about or conceal your identity.\n\n**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, whenever you take damage, you can use a triggered action to teleport up to 5 squares. If you do, you create an illusion of you dying in your previous space, which fades at the end of your next turn.\n\n**9th Level:** The armor's bonus to Stamina increases to +21. Whenever you use the armor's triggered action to teleport, you can teleport up to a number of squares equal to the damage taken (minimum 5 squares). Additionally, if a creature dealt you the triggering damage, you become invisible to that creature until the end of your next turn.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 22
     }
   ]
 }
