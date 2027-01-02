@@ -423,7 +423,10 @@ def modifier_from_kit_card(kit_card) -> dict:
         "modifier_kind": "Kit",
         "weapon_implement": str(meta.get("equipment_text") or ""),
         "armor": str(meta.get("kit_type") or ""),
+        "stamina_bonus": 0,
         "stamina_per_echelon": int(meta.get("stamina_bonus") or 0),
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
         "speed_bonus": int(meta.get("speed_bonus") or 0),
         "stability_bonus": int(meta.get("stability_bonus") or 0),
         "disengage_bonus": int(meta.get("disengage_bonus") or 0),
@@ -432,6 +435,8 @@ def modifier_from_kit_card(kit_card) -> dict:
         "melee_distance_bonus": int(meta.get("melee_distance_bonus") or 0),
         "ranged_distance_bonus": int(meta.get("ranged_distance_bonus") or 0),
         "area_bonus": int(meta.get("area_bonus") or 0),
+        "card_note": "",
+        "card_note_scope": "none",
         "benefits_md": kit_card.body_md or "",
         "active": True,
     }
@@ -448,6 +453,7 @@ async def build_blank_draw_steel_character_data(
     career: str = "",
     level: int = 1,
     kit_name: str | None = None,
+    second_kit_name: str | None = None,
 ) -> tuple[dict, list[dict]]:
     """Construct the initial `character_data` dict and starter `CharacterCard` payloads
     for a fresh Draw Steel hero.
@@ -474,15 +480,21 @@ async def build_blank_draw_steel_character_data(
     scores = dict(cls_defaults["default_scores"])
 
     modifiers: list[dict] = []
-    kit_sig_title = ""
-    if kit_name and kit_name.strip():
+    kit_sig_titles: list[str] = []
+    requested_kits: list[str] = []
+    for kname in (kit_name, second_kit_name):
+        cleaned = (kname or "").strip()
+        if cleaned and cleaned not in requested_kits:
+            requested_kits.append(cleaned)
+
+    for kname in requested_kits:
         kit_row = (
             await session.execute(
                 select(GlobalCard)
                 .where(
                     GlobalCard.source == SheetStyle.DRAW_STEEL.value,
                     GlobalCard.card_type == "kit",
-                    GlobalCard.title == kit_name.strip(),
+                    GlobalCard.title == kname,
                 )
                 .where(or_(GlobalCard.owner_id.is_(None), GlobalCard.owner_id == owner.id, GlobalCard.is_public.is_(True)))
                 .limit(1)
@@ -490,7 +502,9 @@ async def build_blank_draw_steel_character_data(
         ).scalars().first()
         if kit_row is not None:
             modifiers.append(modifier_from_kit_card(kit_row))
-            kit_sig_title = str((kit_row.meta or {}).get("signature_ability_title") or "")
+            sig = str((kit_row.meta or {}).get("signature_ability_title") or "").strip()
+            if sig and sig not in kit_sig_titles:
+                kit_sig_titles.append(sig)
 
     ech = echelon_for_level(lvl)
     kit_stam_bonus = max((int(m.get("stamina_per_echelon") or 0) for m in modifiers), default=0) * ech
@@ -533,6 +547,7 @@ async def build_blank_draw_steel_character_data(
         "conditions": [],
         "modifiers": modifiers,
         "skills": [],
+        "skill_notes": {},
         "culture_environment": "",
         "culture_organization": "",
         "culture_upbringing": "",
@@ -548,11 +563,9 @@ async def build_blank_draw_steel_character_data(
         "biography_md": "",
     }
 
-    # Build starter pinned cards (Melee Free Strike, Ranged Free Strike, and chosen Kit Signature Ability).
+    # Build starter pinned cards (Melee Free Strike, Ranged Free Strike, and chosen Kit Signature Abilities).
     starter_cards: list[dict] = []
-    wanted_titles = ["Melee Free Strike", "Ranged Free Strike"]
-    if kit_sig_title:
-        wanted_titles.append(kit_sig_title)
+    wanted_titles = ["Melee Free Strike", "Ranged Free Strike"] + kit_sig_titles
 
     found_rows = (
         await session.execute(

@@ -110,6 +110,114 @@ async def test_draw_steel_creation_with_kit_and_mechanics_lifecycle(db_session, 
 
 
 @pytest.mark.asyncio
+async def test_draw_steel_tactician_dual_kit_creation_and_respite_with_recovery_bonus(db_session, test_user):
+    user = UserContext.from_user(test_user)
+
+    db_session.add_all(
+        [
+            GlobalCard(
+                source=SheetStyle.DRAW_STEEL.value,
+                card_type="kit",
+                subtype="Martial",
+                category="Kit",
+                title="Shining Armor",
+                meta={
+                    "kit_type": "Martial",
+                    "stamina_bonus": 12,
+                    "stability_bonus": 1,
+                    "melee_damage_bonus": "+2/+2/+2",
+                    "signature_ability_title": "Protective Attack",
+                },
+                body_md="Heavy armor and shield.",
+                owner_id=None,
+            ),
+            GlobalCard(
+                source=SheetStyle.DRAW_STEEL.value,
+                card_type="kit",
+                subtype="Martial",
+                category="Kit",
+                title="Sniper",
+                meta={
+                    "kit_type": "Martial",
+                    "speed_bonus": 1,
+                    "disengage_bonus": 1,
+                    "ranged_damage_bonus": "+0/+0/+4",
+                    "ranged_distance_bonus": 10,
+                    "signature_ability_title": "Patient Shot",
+                },
+                body_md="Longbow precision.",
+                owner_id=None,
+            ),
+            GlobalCard(
+                source=SheetStyle.DRAW_STEEL.value,
+                card_type="ability",
+                subtype="Main Action",
+                category="Kit: Shining Armor",
+                title="Protective Attack",
+                cost="Signature",
+                tags=["Melee", "Strike", "Weapon"],
+                meta={"distance": "Melee 1"},
+                body_md="",
+                owner_id=None,
+            ),
+            GlobalCard(
+                source=SheetStyle.DRAW_STEEL.value,
+                card_type="ability",
+                subtype="Main Action",
+                category="Kit: Sniper",
+                title="Patient Shot",
+                cost="Signature",
+                tags=["Ranged", "Strike", "Weapon"],
+                meta={"distance": "Ranged 15"},
+                body_md="",
+                owner_id=None,
+            ),
+        ]
+    )
+    await db_session.commit()
+
+    hero = await create_character(
+        db_session,
+        "Grinskuli",
+        SheetStyle.DRAW_STEEL,
+        user,
+        hero_class="Tactician",
+        subclass="Insurgent",
+        ancestry="Dragon Knight",
+        level=2,
+        kit_name="Shining Armor",
+        second_kit_name="Sniper",
+    )
+    assert [m["name"] for m in hero.character_data["modifiers"]] == ["Shining Armor", "Sniper"]
+    cards = await list_character_cards(db_session, hero.id, user)
+    assert {c.title for c in cards} == {
+        "Melee Free Strike",
+        "Ranged Free Strike",
+        "Protective Attack",
+        "Patient Shot",
+    }
+
+    # Add a Treasure granting +6 flat Stamina and +2 Recoveries, then test Respite refills to effective max!
+    mods = list(hero.character_data["modifiers"]) + [
+        {
+            "id": "ring-1",
+            "name": "Bloodbound Band",
+            "modifier_kind": "Treasure",
+            "stamina_bonus": 6,
+            "recoveries_bonus": 2,
+            "active": True,
+        }
+    ]
+    hero.character_data = {**hero.character_data, "modifiers": mods, "stamina_current": 10, "recoveries_current": 3}
+    await db_session.commit()
+
+    after_respite = await rest_character(db_session, hero.id, "respite", {}, user)
+    # Base 30 + 12 kit + 6 ring = 48 stamina; Base 10 + 2 ring = 12 recoveries
+    assert after_respite.character_data["stamina_current"] == 48
+    assert after_respite.character_data["recoveries_current"] == 12
+
+
+@pytest.mark.asyncio
 async def test_draw_steel_export_import_v8_round_trip(db_session, test_user):
     user = UserContext.from_user(test_user)
     hero = await create_character(db_session, "Korrak", SheetStyle.DRAW_STEEL, user, hero_class="Fury")

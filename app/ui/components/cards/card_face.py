@@ -13,6 +13,11 @@ from typing import Any
 
 from nicegui import ui
 
+from app.builders.draw_steel import (
+    draw_steel_live_hint,
+    effective_draw_steel_distance,
+    matching_card_notes,
+)
 from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.schemas.daggerheart import DAGGERHEART_DOMAINS
@@ -55,30 +60,20 @@ def _action_badge_classes(action_type: str) -> str:
 
 
 def _draw_steel_live_hint(card: Any, hero_vd: dict | None) -> str:
-    """Compute a concise live Kit / Potency hint line for a Draw Steel ability card."""
-    if not hero_vd:
-        return ""
-    bits: list[str] = []
-    tags_lower = {str(t).strip().lower() for t in (card.tags or [])}
-    bonuses = hero_vd.get("combat_bonuses") or {}
-    if "strike" in tags_lower and "weapon" in tags_lower:
-        if "melee" in tags_lower and bonuses.get("melee_damage_display"):
-            bits.append(f"Kit Melee: {bonuses['melee_damage_display']}")
-        if "ranged" in tags_lower and bonuses.get("ranged_damage_display"):
-            bits.append(f"Kit Ranged: {bonuses['ranged_damage_display']}")
-    if "melee" in tags_lower and bonuses.get("melee_distance_bonus"):
-        bits.append(f"Melee Dist +{bonuses['melee_distance_bonus']}")
-    if "ranged" in tags_lower and bonuses.get("ranged_distance_bonus"):
-        bits.append(f"Ranged Dist +{bonuses['ranged_distance_bonus']}")
+    """Compute a concise live Kit / Treasure / Potency hint line for a Draw Steel ability card."""
+    return draw_steel_live_hint(card, hero_vd)
 
-    meta = card.meta or {}
-    combined_text = " ".join(
-        str(meta.get(k) or "") for k in ("tier1", "tier2", "tier3", "spend")
-    ) + " " + str(card.body_md or "")
-    pot = hero_vd.get("potency") or {}
-    if pot and any(tok in combined_text for tok in ("<", "potency", "Potency")):
-        bits.append(f"Potency W {pot.get('weak', 0)} / A {pot.get('average', 0)} / S {pot.get('strong', 0)}")
-    return " • ".join(bits)
+
+def _render_player_note_banner(card: Any) -> None:
+    """Render a card's optional player annotation/choice callout (e.g. chosen damage type)."""
+    note = str((getattr(card, "meta", None) or {}).get("player_note") or "").strip()
+    if not note:
+        return
+    with ui.row().classes(
+        "w-full items-start gap-1.5 px-2 py-1 rounded bg-amber-950/45 border border-amber-700/60 text-xs"
+    ):
+        ui.icon("sticky_note_2", size="14px").classes("text-amber-300 shrink-0 mt-0.5")
+        ui.label(note).classes("text-amber-100 font-medium leading-snug")
 
 
 def _render_draw_steel_ability_body(
@@ -118,15 +113,21 @@ def _render_draw_steel_ability_body(
                     f"text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded border {_action_badge_classes(action_type)}"
                 )
 
-    # Distance & Target strip
-    if distance or target:
+    # Distance & Target strip (auto-adds active weapon distance bonuses!)
+    eff_distance, dist_tip = effective_draw_steel_distance(card, hero_vd)
+    dist_modified = bool(eff_distance and eff_distance != distance)
+    if eff_distance or target:
         with ui.row().classes(
             "w-full items-center justify-between gap-2 px-2 py-1 rounded bg-slate-900/80 border border-slate-800 text-xs"
         ):
-            if distance:
+            if eff_distance:
                 with ui.row().classes("items-center gap-1"):
-                    ui.icon("straighten", size="14px").classes("text-slate-400")
-                    ui.label(distance).classes("text-slate-200 font-medium")
+                    ui.icon("straighten", size="14px").classes("text-cyan-400" if dist_modified else "text-slate-400")
+                    dist_lbl = ui.label(eff_distance).classes(
+                        "text-cyan-300 font-bold cursor-help" if dist_modified else "text-slate-200 font-medium"
+                    )
+                    if dist_tip:
+                        dist_lbl.tooltip(dist_tip)
             if target:
                 with ui.row().classes("items-center gap-1"):
                     ui.icon("gps_fixed", size="14px").classes("text-slate-400")
@@ -164,13 +165,26 @@ def _render_draw_steel_ability_body(
                     )
                     ui.label(outcome_txt).classes("text-xs text-slate-200 leading-snug flex-1")
 
-    # Live hero bonus hint (Kit melee/ranged damage + Potency)
+    # Live hero bonus hint (Kit / Treasure damage + Area + Potency)
     hint = _draw_steel_live_hint(card, hero_vd)
     if hint:
         ui.label(hint).classes(
             "text-[11px] font-medium text-cyan-300/90 bg-cyan-950/30 border border-cyan-900/50 "
             "rounded px-2 py-0.5 w-full"
         )
+
+    # Matching Treasure / Modifier notes (e.g. magic weapon hit effects)
+    mod_notes = matching_card_notes(card, hero_vd)
+    if mod_notes:
+        with ui.column().classes("w-full gap-1"):
+            for mn in mod_notes:
+                with ui.row().classes(
+                    "w-full items-start gap-1.5 px-2 py-1 rounded bg-indigo-950/45 border border-indigo-700/55 text-[11px]"
+                ):
+                    ui.icon("auto_fix_high", size="13px").classes("text-indigo-300 shrink-0 mt-0.5")
+                    ui.label(f"{mn['source']}: {mn['note']}").classes("text-indigo-100 leading-snug")
+
+    _render_player_note_banner(card)
 
     # Effect / Spend Markdown
     if card.body_md:
@@ -216,6 +230,7 @@ def _render_daggerheart_card_body(card: Any, *, compact: bool = False) -> None:
                 ).style(st)
 
     if compact:
+        _render_player_note_banner(card)
         preview = (card.body_md or "").strip().splitlines()[0] if (card.body_md or "").strip() else ""
         if preview:
             ui.label(preview[:115] + ("…" if len(preview) > 115 else "")).classes(
@@ -223,6 +238,7 @@ def _render_daggerheart_card_body(card: Any, *, compact: bool = False) -> None:
             )
         return
 
+    _render_player_note_banner(card)
     if card.body_md:
         with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
             render_plain_markdown(card.body_md)
@@ -262,6 +278,7 @@ def _render_generic_card_body(card: Any, *, compact: bool = False) -> None:
                     )
 
     if compact:
+        _render_player_note_banner(card)
         preview = (card.body_md or "").strip().splitlines()[0] if (card.body_md or "").strip() else ""
         if preview:
             ui.label(preview[:110] + ("…" if len(preview) > 110 else "")).classes(
@@ -269,6 +286,7 @@ def _render_generic_card_body(card: Any, *, compact: bool = False) -> None:
             )
         return
 
+    _render_player_note_banner(card)
     if card.body_md:
         with ui.element("div").classes("w-full text-xs text-slate-200 leading-relaxed"):
             render_plain_markdown(card.body_md)

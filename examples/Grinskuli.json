@@ -1,0 +1,614 @@
+{
+  "version": 8,
+  "exported_at": "2027-01-01T23:22:34.223996+00:00",
+  "name": "Grinskuli",
+  "style": "Draw Steel",
+  "character_data": {
+    "name": "Grinskuli",
+    "style": "Draw Steel",
+    "owner_id": "51a6f8c3-855f-41ad-8ec5-7b71cf8d4698",
+    "ancestry": "Dragon Knight",
+    "size": "1M",
+    "hero_class": "Tactician",
+    "subclass": "Insurgent",
+    "level": 2,
+    "xp": 25,
+    "victories": 2,
+    "wealth": 2,
+    "renown": 4,
+    "hero_tokens": 0,
+    "might": 2,
+    "agility": 1,
+    "reason": 2,
+    "intuition": 1,
+    "presence": -1,
+    "potency_characteristic": "reason",
+    "stamina_current": 42,
+    "stamina_max": 30,
+    "stamina_temp": 0,
+    "recoveries_current": 10,
+    "recoveries_max": 10,
+    "recovery_value_override": null,
+    "heroic_resource_name": "Focus",
+    "heroic_resource_current": 0,
+    "surges": 0,
+    "base_speed": 6,
+    "base_stability": 0,
+    "base_disengage": 2,
+    "immunities": [],
+    "weaknesses": [],
+    "conditions": [],
+    "modifiers": [
+      {
+        "id": "100dca03-42d5-4edf-83e1-0f39c29481db",
+        "name": "Shining Armor",
+        "modifier_kind": "Kit",
+        "weapon_implement": "You wear heavy armor and wield a shield and a medium weapon.",
+        "armor": "Martial",
+        "stamina_per_echelon": 12,
+        "speed_bonus": 0,
+        "stability_bonus": 1,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "+2/+2/+2",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "area_bonus": 0,
+        "benefits_md": "*The Shining Armor kit provides the most protection a kit can afford, providing you with the sword, shield, and armor necessary to play the prototypical knight.*\n\n**Equipment:** You wear heavy armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +12/echelon \u2022 Stability +1 \u2022 Melee Damage +2/+2/+2\n\n**Signature Ability:** Protective Attack",
+        "active": true
+      }
+    ],
+    "skills": [
+      "Climb",
+      "Navigate",
+      "Ride",
+      "Lead",
+      "Alertness",
+      "Track",
+      "Monsters",
+      "Strategy"
+    ],
+    "culture_environment": "Nomatic",
+    "culture_organization": "Bureaucratic",
+    "culture_upbringing": "Martial",
+    "languages": [
+      "Caelian",
+      "Vastariax",
+      "Yllyric",
+      "Anjali"
+    ],
+    "career": "Soldier (Page 66)",
+    "career_benefit": "intrigue skill (Tracking)\nExploration skill (Navigate)  \n+2 languages  \n+1 reknown  \none exploration perk",
+    "career_inciting_incident": "Stolen Valor\ncouldn't escape low birth, impersonated officer after his death  \nafter returning home people started asking questions. so I left to go adventuring",
+    "complication_name": "Lightening Soul (page240)",
+    "complication_benefit": "When I gain stam in combat gain a surge  \nWhen spending surge for damage, can convert damage to lightening",
+    "complication_drawback": "When we gain damage weakness 5",
+    "projects": [],
+    "gear_notes_md": "* Lucky dragon Coin",
+    "biography_md": ""
+  },
+  "allies": [],
+  "notes": [],
+  "cards": [
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Common",
+      "title": "Melee Free Strike",
+      "level": 1,
+      "cost": "Free Strike",
+      "tags": [
+        "Charge",
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Free Strike",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "2 + M or A damage",
+        "tier2": "5 + M or A damage",
+        "tier3": "7 + M or A damage",
+        "spend": "",
+        "flavor": "A quick, reliable strike with your weapon or fists."
+      },
+      "body_md": "",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 0
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Common",
+      "title": "Ranged Free Strike",
+      "level": 1,
+      "cost": "Free Strike",
+      "tags": [
+        "Ranged",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Free Strike",
+        "action_type": "Main Action",
+        "distance": "Ranged 5",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "2 + M or A damage",
+        "tier2": "4 + M or A damage",
+        "tier3": "6 + M or A damage",
+        "spend": "",
+        "flavor": "A quick ranged shot or thrown weapon strike."
+      },
+      "body_md": "",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 1
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Shining Armor",
+      "title": "Protective Attack",
+      "level": null,
+      "cost": "Signature",
+      "tags": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Signature",
+        "action_type": "Main Action",
+        "distance": "Melee 1",
+        "target": "One creature",
+        "trigger": "",
+        "power_roll": "Power Roll + Might or Agility",
+        "tier1": "5 + M or A damage",
+        "tier2": "8 + M or A damage",
+        "tier3": "11 + M or A damage",
+        "spend": "",
+        "flavor": "The strength of your assault makes it impossible for your foe to ignore you."
+      },
+      "body_md": "**Effect:** The target is taunted until the end of their next turn.",
+      "zone": "pinned",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 2
+    },
+    {
+      "card_type": "perk",
+      "subtype": "Perk",
+      "category": "General",
+      "title": "Danger Sense",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Perk"
+      ],
+      "meta": {},
+      "body_md": "Whenever you are in a natural environment (but not in a settlement in that environment), you gain an edge on tests made using the Alertness skill, and you can't be surprised. Additionally, you have a connection to nature that warns you if any natural disaster is imminent within the next 72 hours, though you don't know exactly what it will entail (an earthquake, a wildfire, and so forth).",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 3
+    },
+    {
+      "card_type": "perk",
+      "subtype": "Perk",
+      "category": "General",
+      "title": "Lucky Dog",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Perk"
+      ],
+      "meta": {},
+      "body_md": "Whenever you fail a test using any skill from the intrigue skill group, you can lose Stamina equal to 1d6 + your level to improve the outcome of the test by one tier. You can use this perk only once per test.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 4
+    },
+    {
+      "card_type": "ancestry_trait",
+      "subtype": "Signature Trait",
+      "category": "Ancestry: Dragon Knight",
+      "title": "Signature Trait: Wyrmplate",
+      "level": null,
+      "cost": "Signature",
+      "tags": [
+        "Dragon Knight",
+        "Ancestry"
+      ],
+      "meta": {},
+      "body_md": "Your hardened scales grant you damage immunity equal to your level to one of the following damage types: acid, cold, corruption, fire, lightning, or poison. You can change your damage immunity type when you finish a respite.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 5
+    },
+    {
+      "card_type": "ancestry_trait",
+      "subtype": "Purchased Trait",
+      "category": "Ancestry: Dragon Knight",
+      "title": "Prismatic Scales",
+      "level": null,
+      "cost": "1 Point",
+      "tags": [
+        "Dragon Knight",
+        "Ancestry"
+      ],
+      "meta": {},
+      "body_md": "Select one damage immunity granted by your Wyrmplate trait. You always have this immunity, in addition to the immunity granted by Wyrmplate.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 6
+    },
+    {
+      "card_type": "ancestry_trait",
+      "subtype": "Purchased Trait",
+      "category": "Ancestry: Dragon Knight",
+      "title": "Dragon Breath",
+      "level": null,
+      "cost": "2 Points",
+      "tags": [
+        "Dragon Knight",
+        "Ancestry"
+      ],
+      "meta": {},
+      "body_md": "You have the following signature ability.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 7
+    },
+    {
+      "card_type": "feature",
+      "subtype": "Passive",
+      "category": "Tactician",
+      "title": "Covert Operations",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Tactician",
+        "Feature"
+      ],
+      "meta": {},
+      "body_md": "While in your presence or working according to your plans, each of your allies gains an edge on tests using any skill from the intrigue skill group. Additionally, you can use the Lead skill to assist another creature with any test made using a skill from the intrigue group.\n\nAt the Director's discretion, you and your allies can use skills from the intrigue skill group to attempt research or reconnaissance during a negotiation instead of outside of a negotiation.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 8
+    },
+    {
+      "card_type": "feature",
+      "subtype": "Passive",
+      "category": "Tactician",
+      "title": "Field Arsenal",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Tactician",
+        "Feature"
+      ],
+      "meta": {},
+      "body_md": "You have drilled with a broad array of arms and armor, and have developed techniques to optimize their use. You can use and gain the benefits of two kits, including both their signature abilities. Whenever you would choose or change one kit, you can choose or change your second kit as well. See Chapter 6: Kits for more information. (*Quick Build:* Shining Armor, Sniper.)\n\nIf both kits grant you the same benefit, you take one or the other and can't change your choice until you finish a respite. (This usually means taking the higher of two bonuses.)\n\nFor example, if you take the Shining Armor and Sniper kits, you gain the following benefits overall:\n\n- Stamina Bonus: +12 per echelon\n- Stability Bonus: +1\n- Melee Damage Bonus: +2/+2/+2\n- Ranged Damage Bonus: +0/+0/+4\n- Speed Bonus: +1\n- Ranged Distance Bonus: +10\n- Disengage Bonus: +1\n- You can use the Patient Shot and Protective Attack signature abilities.\n\nKit signature abilities have their kit's bonuses already applied, which might require you to adjust the bonuses of the signature abilities you gain from a kit. For example, you might take the Martial Artist kit, which gives a melee weapon damage bonus of +2/+2/+2, and the Mountain kit, which gives a melee weapon damage bonus of +0/+0/+4. If you choose to use the Mountain kit's damage bonus, then the Battle Grace signature ability from the Martial Artist kit loses the +2/+2/+2 bonus from that kit, reducing its usual 5/8/11 damage for its tier 1, tier 2, and tier 3 outcomes to 3/6/9. It then gains the +0/+0/+4 of the Mountain kit to deal 3/6/13 damage.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 9
+    },
+    {
+      "card_type": "feature",
+      "subtype": "Passive",
+      "category": "Tactician",
+      "title": "Focus",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Tactician",
+        "Feature"
+      ],
+      "meta": {},
+      "body_md": "The ring of steel panics others but brings order to your mind, granting you a Heroic Resource called focus.\n\n##### Focus in Combat\n\nAt the start of a combat encounter or some other stressful situation tracked in combat rounds (as determined by the Director), you gain focus equal to your Victories. At the start of each of your turns during combat, you gain 2 focus.\n\nAdditionally, the first time each combat round that you or any ally damages a creature marked by you (see Mark below), you gain 1 focus. The first time in a combat round that any ally within 10 squares of you uses a heroic ability, you gain 1 focus.\n\nYou lose any remaining focus at the end of the encounter.\n\n##### Focus Outside of Combat\n\nThough you can't gain focus outside of combat, you can use your heroic abilities and effects that cost focus without spending it. Whenever you use an ability or effect outside of combat that costs focus, you can't use that same ability or effect outside of combat again until you earn 1 or more Victories or finish a respite.\n\nWhen you use an ability outside of combat that lets you spend unlimited focus on its effect, you can use it as if you had spent an amount of focus equal to your Victories. (Such abilities aren't part of the core rules for the tactician, but they might appear in future products.)\n\n> **Tactician Abilities Explained**\n>\n> Many of the tactician's abilities grant allies extra movement, damage, and actions. But what's happening in the fiction to allow this? The tactician is an incredible strategist and inspiring leader who is quick to give commands and inspiration that causes their allies to act. The tactician can quickly read the battlefield, analyze enemies, and then bark orders and encouragement that pushes their allies to greatness. Many of the names of the tactician's abilities are the actual commands they give their friends!",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 10
+    },
+    {
+      "card_type": "feature",
+      "subtype": "Passive",
+      "category": "Tactician",
+      "title": "Infiltration Tactics",
+      "level": 2,
+      "cost": "",
+      "tags": [
+        "Tactician",
+        "Feature"
+      ],
+      "meta": {},
+      "body_md": "You have trained your squad to work together, stay silent, and wait for the opportune time to strike. Whenever you or any ally within 10 squares of you becomes hidden, that creature gains 1 surge.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 11
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Tactician",
+      "title": "\"Strike Now!\"",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Ranged"
+      ],
+      "meta": {
+        "ability_kind": "",
+        "action_type": "Main Action",
+        "distance": "Ranged 10",
+        "target": "One ally",
+        "trigger": "",
+        "power_roll": "",
+        "tier1": "",
+        "tier2": "",
+        "tier3": "",
+        "spend": "**Effect (Spend 5 Focus):** You target two allies instead of one.",
+        "flavor": "Your foe left an opening. You point this out to an ally!"
+      },
+      "body_md": "**Effect:** The target can use a signature ability as a free triggered action.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 12
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Tactician",
+      "title": "Inspiring Strike",
+      "level": 1,
+      "cost": "3 Focus",
+      "tags": [
+        "Melee",
+        "Ranged",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Heroic",
+        "action_type": "Main Action",
+        "distance": "Melee 1 or ranged 5",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might",
+        "tier1": "3 + M damage; you or one ally within 10 squares of you can spend a Recovery",
+        "tier2": "5 + M damage; you or one ally within 10 squares of you can spend a Recovery",
+        "tier3": "8 + M damage; you and one ally within 10 squares of you can spend a Recovery, and each of you gains an edge on the next ability roll you make during the encounter",
+        "spend": "",
+        "flavor": "Your attack gives an ally hope."
+      },
+      "body_md": "",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 13
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Tactician",
+      "title": "Hammer and Anvil",
+      "level": 1,
+      "cost": "5 Focus",
+      "tags": [
+        "Melee",
+        "Ranged",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Heroic",
+        "action_type": "Main Action",
+        "distance": "Melee 1 or ranged 5",
+        "target": "One creature or object",
+        "trigger": "",
+        "power_roll": "Power Roll + Might",
+        "tier1": "5 + M damage; one ally within 10 squares of you can use a strike signature ability against the target as a free triggered action",
+        "tier2": "9 + M damage; one ally within 10 squares of you can use a strike signature ability that gains an edge against the target as a free triggered action",
+        "tier3": "12 + M damage; two allies within 10 squares of you can each use a strike signature ability that gains an edge against the target as a free triggered action",
+        "spend": "",
+        "flavor": "\"Let's not argue about who's the hammer and who's the anvil!\""
+      },
+      "body_md": "**Effect:** If the target is reduced to 0 Stamina before one or both chosen allies has made their strike, the ally or allies can pick a different target.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 14
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Triggered Action",
+      "category": "Tactician",
+      "title": "Advanced Tactics",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Ranged"
+      ],
+      "meta": {
+        "ability_kind": "Triggered",
+        "action_type": "Triggered Action",
+        "distance": "Ranged 10",
+        "target": "One ally",
+        "trigger": "The target deals damage to another creature.",
+        "power_roll": "",
+        "tier1": "",
+        "tier2": "",
+        "tier3": "",
+        "spend": "**Effect (Spend 1 Focus):** If the damage has any potency effect associated with it, the potency is increased by 1.",
+        "flavor": "Your leadership aids an ally."
+      },
+      "body_md": "**Effect:** The target gains 2 surges, which they can use on the triggering damage.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 15
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Maneuver",
+      "category": "Tactician",
+      "title": "Mark",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Ranged"
+      ],
+      "meta": {
+        "ability_kind": "",
+        "action_type": "Maneuver",
+        "distance": "Ranged 10",
+        "target": "One creature",
+        "trigger": "",
+        "power_roll": "",
+        "tier1": "",
+        "tier2": "",
+        "tier3": "",
+        "spend": "",
+        "flavor": "You draw your allies' attention to a specific foe\u2014with devastating effect."
+      },
+      "body_md": "**Effect:** The target is marked by you until the end of the encounter, until you are dying, or until you use this ability again. You can willingly end your mark on a creature (no action required), and if another tactician marks a creature, your mark on that creature ends. When a creature marked by you is reduced to 0 Stamina, you can use a free triggered action to mark a new target within distance.\n\n**Effect:** You can initially mark only one creature using this ability, though other tactician abilities allow you to mark additional creatures at the same time. The mastermind tactical doctrine's Anticipation feature allows you to target additional creatures with this ability starting at 5th level.\n\n**Effect:** While a creature marked by you is within your line of effect, you and allies within your line of effect gain an edge on power rolls made against that creature. Additionally, whenever you or any ally uses an ability to deal rolled damage to a creature marked by you, you can spend 1 focus to gain one of the following benefits as a free triggered action:\n\n**Effect:** - The ability deals extra damage equal to twice your Reason score. - The creature dealing the damage can spend a Recovery. - The creature dealing the damage can shift up to a number of squares equal to your Reason score. - If you damage a creature marked by you with a melee ability, the creature is taunted by you until the end of their next turn.\n\n**Effect:** You can't gain more than one benefit from the same trigger.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 16
+    },
+    {
+      "card_type": "ability",
+      "subtype": "Main Action",
+      "category": "Tactician",
+      "title": "Try Me Instead",
+      "level": 2,
+      "cost": "5 Focus",
+      "tags": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "meta": {
+        "ability_kind": "Heroic",
+        "action_type": "Main Action",
+        "distance": "Self; see below",
+        "target": "Self",
+        "trigger": "",
+        "power_roll": "Power Roll + Reason",
+        "tier1": "2 + R damage; R < WEAK, frightened (save ends)",
+        "tier2": "3 + R damage; R < AVERAGE, frightened (save ends)",
+        "tier3": "4 + R damage; R < STRONG, frightened (save ends)",
+        "spend": "",
+        "flavor": "\"Try picking on someone my size.\""
+      },
+      "body_md": "**Effect:** You shift up to your speed directly toward an ally, ending adjacent to them, then swapping locations with that ally as long as you can fit into each other's spaces. The ally can spend a Recovery, and you can make the following weapon strike with a distance of melee 1 against a creature.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 17
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Other",
+      "category": "Other",
+      "title": "Bloodbound Band",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ring"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Other"
+      },
+      "body_md": "*This ring appears to be traced by dried blood, which returns each time it is rubbed away.*\n\n**Keywords:** Magic, Ring\n\n**Item Prerequisite:** A pair of obituaries that each mention the subject of the other\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Might, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** While you wear this ring, you gain a +6 bonus to Stamina. Additionally, during a respite, you can touch the ring to any number of other Bloodbound Bands worn by willing creatures to form a bond among all of you. Creatures related by blood can't form bonds in this way. Bonded creatures can each use the highest recovery value of any bonded creature in place of their own, and can spend each other's Recoveries as if they were their own. Whenever any other bonded creature takes damage, each bonded creature takes 1 damage that can't be reduced in any way. Your bond ends if you remove the ring, use it to bond with one or more other creatures, or die, but other rings continue to be bonded to each other.\n\n**5th Level:** The ring's bonus to Stamina increases to +12. Additionally, you have damage immunity 2.\n\n**9th Level:** The ring's bonus to Stamina increases to +21. Additionally, if a creature bonded with you dies, you can choose to die in their place. Your sacrifice twists fate to remove the creature from danger, and they regain Stamina equal to their winded value. Your ring then teleports into their possession and ceases to be magic.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 18
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Weapon",
+      "category": "Weapon",
+      "title": "Blade of the Luxurious Fop",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Light Weapon",
+        "Magic"
+      ],
+      "meta": {
+        "echelon": null,
+        "treasure_kind": "Weapon"
+      },
+      "body_md": "*Despite sporting an outrageously ornate hilt adorned with far too many jewels, this blade remains perfectly balanced.*\n\n**Keywords:** Light Weapon, Magic\n\n**Item Prerequisite:** A personal blessing from the greatest duelist in the land, six fake and extremely shiny gemstones\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Agility, Reason, or Intuition\n\n**Project Goal:** 450\n\n**1st Level:** Any weapon ability that deals rolled damage using this weapon gains a +1 damage bonus. Additionally, whenever you deal rolled damage with this weapon, you can immediately shift 1 square. As well, while you wield or carry the weapon and are present in a negotiation, if an NPC in the negotiation has the greed, legacy, power, or revelry motivation, their starting interest increases by 1 (to a maximum of 5).\n\n**5th Level:** The weapon's damage bonus increases to +2. Additionally, when you make an opportunity attack against an enemy of your size or smaller, you can use fancy footwork to knock them prone. You also earn 1 Renown.\n\n**9th Level:** The weapon's damage bonus increases to +3. Additionally, you have a double edge on any test you make using a skill you have from the interpersonal skill group.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": false,
+      "sort_order": 19
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Healing Potion",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*Thick and red, this liquid tastes of sour beer.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** An ounce of costmary leaves\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** When you drink this potion as a maneuver, you regain Stamina equal to your recovery value without spending a Recovery.",
+      "zone": "deck",
+      "uses_current": 1,
+      "uses_max": 1,
+      "is_custom": false,
+      "sort_order": 20
+    }
+  ]
+}

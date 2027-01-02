@@ -152,7 +152,7 @@ def _apply_draw_steel_reset(data: dict, kind: str, options: dict) -> dict:
     if kind == "respite":
         data["stamina_current"] = eff_max
         data["stamina_temp"] = 0
-        data["recoveries_current"] = int(data.get("recoveries_max", 0))
+        data["recoveries_current"] = int(vitals["recoveries_max"])
         victories = int(data.get("victories", 0))
         data["xp"] = int(data.get("xp", 0)) + max(0, victories)
         data["victories"] = 0

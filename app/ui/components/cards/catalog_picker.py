@@ -38,6 +38,7 @@ async def open_catalog_picker_dialog(
     hero_domains: list[str] | None = None,
     hero_level: int | None = None,
     on_added: Callable[[], Awaitable[None]],
+    on_equip_kit: Callable[[object], Awaitable[None]] | None = None,
 ) -> None:
     """Open the searchable split-pane Auto-Fill Card Catalog Picker dialog."""
     is_daggerheart = config.family == SystemFamily.DAGGERHEART
@@ -248,6 +249,23 @@ async def open_catalog_picker_dialog(
                                 color=None,
                             ).props("unelevated no-caps").classes("bg-purple-600 hover:bg-purple-500 text-white px-4")
                     else:
+                        if (
+                            config.family == SystemFamily.DRAW_STEEL
+                            and card.card_type == "kit"
+                            and callable(on_equip_kit)
+                        ):
+                            async def _do_equip_kit(c=card) -> None:
+                                await on_equip_kit(c)
+                                picker_state["added_ids"].add(c.id)
+                                _results_list.refresh()
+                                _preview_pane.refresh()
+
+                            ui.button(
+                                "Equip as Active Kit",
+                                icon="shield",
+                                on_click=_do_equip_kit,
+                                color=None,
+                            ).props("unelevated no-caps").classes("bg-amber-700 hover:bg-amber-600 text-white px-4")
                         ui.button(
                             "Add to Deck",
                             icon="add",
