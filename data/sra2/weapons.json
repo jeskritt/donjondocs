@@ -13,6 +13,16 @@
       "reference": "SRA2 Core"
     },
     {
+      "name": "Unarmed (Astral)",
+      "type": "Unarmed",
+      "damage": "WIL",
+      "range": "OK/—/—/—",
+      "value": "0¥",
+      "notes": "Close Combat (astral combat)",
+      "description": "Astral unarmed strikes using Willpower for Damage Value.",
+      "reference": "SRA2 Core"
+    },
+    {
       "name": "Short Melee Weapon (Knife / Brass Knuckles)",
       "type": "Weapon",
       "damage": "STR+1",

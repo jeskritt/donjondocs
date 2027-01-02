@@ -129,7 +129,7 @@ class ShadowAmp(BaseModel):
 
 
 class AnarchySpecialization(BaseModel):
-    """A skill specialization granting +2 dice pool (up to 10)."""
+    """A skill specialization granting +2 dice pool (or 0 for a free reference sub-use)."""
 
     name: str
     attribute: str = "AGI"  # STR | AGI | WIL | LOG | CHA
@@ -154,7 +154,7 @@ class AnarchyWeapon(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     weapon_type: str = "Weapon"  # "Weapon" (2,500¥) | "Spec. weapon" (5,000¥) | "Unarmed"
-    dv: str = "STR"  # Fixed int ("5") or formula ("STR", "STR+1", "STR+2")
+    dv: str = "STR"  # Fixed int ("5") or attribute formula ("STR", "STR+1", "WIL")
     range_close: str = "OK"  # "OK" | "Dis." | "—"
     range_short: str = "—"
     range_medium: str = "—"
