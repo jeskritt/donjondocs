@@ -1,9 +1,9 @@
 """
 AI Helper Docstring
-Purpose: Shadowrun: Anarchy 2.0 Roleplay Traits (5 Keywords, 4 Dispositions, 4 Cues), Equipment & Nuyen list, and inline Risk & Glitch Reference Table card.
+Purpose: Shadowrun: Anarchy 2.0 Roleplay Traits (5 Keywords, 4 Dispositions, 4 Cues) and Equipment & Nuyen list card.
 Interactions:
 - `app.services.global_items_service.list_items`: populates standard runner equipment picker.
-- `app.builders.shadowrun_anarchy`: provides `keywords`, `dispositions`, `cues`, `equipment`, `risk_table`, `glitch_scale`.
+- `app.builders.shadowrun_anarchy`: provides `keywords`, `dispositions`, `cues`, `equipment`.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from app.ui.theme import DIALOG_CARD_STYLE, SHEET_CARD_CLASSES, notify_error
 
 
 def _render_anarchy_identity_gear(state, char_id, user, _save):
-    """Render Keywords, Dispositions, Cues, Equipment & Risk Reference card."""
+    """Render Keywords, Dispositions, Cues & Equipment card."""
 
     def _open_traits_dialog():
         cs = state["cs"]
@@ -460,18 +460,6 @@ def _render_anarchy_identity_gear(state, char_id, user, _save):
                     empty_loose_label="No ungrouped gear.",
                     compact=True,
                 )
-
-            ui.separator().classes("my-3")
-            with ui.expansion("Risk Dice & Glitch Table", icon="casino").props("dense").classes("w-full text-xs text-cyan-300"):
-                cols = [
-                    {"name": "rr", "label": "RR", "field": "rr", "align": "center"},
-                    {"name": "low", "label": "Low", "field": "low", "align": "center"},
-                    {"name": "normal", "label": "Normal", "field": "normal", "align": "center"},
-                    {"name": "high", "label": "High", "field": "high", "align": "center"},
-                    {"name": "extreme", "label": "Extreme", "field": "extreme", "align": "center"},
-                ]
-                ui.table(columns=cols, rows=vd.get("risk_table", []), row_key="rr").props("dense flat bordered dark hide-bottom").classes("w-full mt-1")
-                ui.label(vd.get("glitch_scale", "")).classes("text-[11px] text-gray-400 mt-1")
 
     _section()
     return _section

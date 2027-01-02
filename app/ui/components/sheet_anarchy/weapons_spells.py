@@ -124,7 +124,7 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                 ).props("dense outlined dark").classes("flex-1")
 
             with ui.row().classes("w-full gap-2 mt-2"):
-                dv_in = ui.input("DV (e.g. 5 or STR+1)", value=existing.dv if existing else "5").props("dense outlined dark").classes("flex-1")
+                dv_in = ui.input("DV (e.g. 5, STR+1, WIL)", value=existing.dv if existing else "5").props("dense outlined dark").classes("flex-1")
                 skill_in = ui.input("Skill", value=existing.skill if existing else "Ranged Weapons").props("dense outlined dark").classes("flex-1")
                 qty_in = ui.number("Qty", value=existing.quantity if existing else 1, min=0, step=1).props("dense outlined dark").classes("w-20")
 
@@ -331,8 +331,9 @@ def _render_anarchy_weapons_spells(state, char_id, user, _save):
                                     render_drag_handle()
                                 ui.label(w["name"]).classes("text-sm font-semibold text-white")
                                 ui.badge(f"DV {w['dv_computed']}", color="red-9").classes("font-mono text-xs")
-                                if w["dv_raw"] != w["dv_computed"]:
-                                    ui.label(f"({w['dv_raw']})").classes("text-[11px] text-gray-400")
+                                dv_formula = w.get("dv_formula") or w["dv_raw"]
+                                if dv_formula and dv_formula != w["dv_computed"]:
+                                    ui.label(f"({dv_formula})").classes("text-[11px] text-gray-400")
                                 ui.badge(w["weapon_type"], color="grey-9").classes("text-[10px]")
                                 if w.get("container_id") and w["container_id"] in containers_by_id:
                                     render_container_badge(containers_by_id[w["container_id"]])

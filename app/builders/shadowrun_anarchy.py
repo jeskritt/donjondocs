@@ -29,10 +29,128 @@ RISK_TABLE: list[dict[str, str]] = [
 
 GLITCH_SCALE = "Remaining 1s: 0 = no effect · 1 = minor glitch · 2 = critical glitch (+1 Edge) · 3+ = disaster (+2 Edge)"
 
-_STR_FORMULA_RE = re.compile(r"^\s*\(?\s*STR\s*(?:([+-])\s*(\d+))?\s*\)?\s*$", re.IGNORECASE)
+_ATTR_FORMULA_RE = re.compile(
+    r"^\s*\(?\s*(STR|AGI|WIL|LOG|CHA)\s*(?:([+-])\s*(\d+))?\s*\)?\s*$",
+    re.IGNORECASE,
+)
+_QUALIFIED_SPEC_RE = re.compile(r"^\s*(.+?)\s*\(\s*(.+?)\s*\)\s*$")
 
 # Canonical skill display order by category.
 SKILL_CATEGORY_ORDER = ("General", "Fighting", "Technical", "Social", "Magic")
+
+# Unambiguous canonical specialization -> (parent_skill_lower, allowed_attrs)
+# derived from Shadowrun: Anarchy 2.0 Core (data/sra2/skills.json).
+# Note: "matrix" is intentionally omitted because both Network and Perception
+# have a "Matrix" specialization (use qualified "Network (Matrix)" / "Perception (Matrix)").
+_CANONICAL_SPEC_LOOKUP: dict[str, tuple[str, tuple[str, ...]]] = {
+    # Athletics
+    "climbing": ("athletics", ("STR",)),
+    "parkour": ("athletics", ("AGI",)),
+    "ranged defense": ("athletics", ("AGI",)),
+    "running": ("athletics", ("STR",)),
+    "swimming": ("athletics", ("STR",)),
+    # Close Combat
+    "unarmed": ("close combat", ("AGI",)),
+    "blades": ("close combat", ("AGI",)),
+    "clubs": ("close combat", ("AGI",)),
+    "defense": ("close combat", ("AGI",)),
+    "astral combat": ("close combat", ("WIL",)),
+    # Conjuring
+    "banishing": ("conjuring", ("LOG", "CHA")),
+    "spirits of air": ("conjuring", ("LOG", "CHA")),
+    "spirits of beasts": ("conjuring", ("LOG", "CHA")),
+    "spirits of earth": ("conjuring", ("LOG", "CHA")),
+    "spirits of fire": ("conjuring", ("LOG", "CHA")),
+    "spirits of kin": ("conjuring", ("LOG", "CHA")),
+    "spirits of plants": ("conjuring", ("LOG", "CHA")),
+    "spirits of water": ("conjuring", ("LOG", "CHA")),
+    # Cracking
+    "backdoor": ("cracking", ("LOG",)),
+    "brute force": ("cracking", ("LOG",)),
+    "cybercombat": ("cracking", ("WIL",)),
+    # Electronics
+    "matrix protection": ("electronics", ("LOG",)),
+    "matrix search": ("electronics", ("LOG",)),
+    "personal electronics": ("electronics", ("LOG",)),
+    # Engineering
+    "cybernetics b&r": ("engineering", ("LOG",)),
+    "drones b&r": ("engineering", ("LOG",)),
+    "electronics b&r": ("engineering", ("LOG",)),
+    "mechanical b&r": ("engineering", ("LOG",)),
+    "vehicles b&r": ("engineering", ("LOG",)),
+    "electronic warfare": ("engineering", ("LOG",)),
+    "demolitions": ("engineering", ("LOG",)),
+    "remote-controlled weapons": ("engineering", ("LOG",)),
+    # Influence
+    "bluff": ("influence", ("CHA",)),
+    "etiquette": ("influence", ("CHA",)),
+    "impersonation": ("influence", ("CHA",)),
+    "intimidation": ("influence", ("CHA",)),
+    "negotiation": ("influence", ("CHA",)),
+    # Network
+    "academic": ("network", ("CHA",)),
+    "corporate": ("network", ("CHA",)),
+    "criminal": ("network", ("CHA",)),
+    "engineering": ("network", ("CHA",)),
+    "government": ("network", ("CHA",)),
+    "magic": ("network", ("CHA",)),
+    "media": ("network", ("CHA",)),
+    "medical": ("network", ("CHA",)),
+    "street": ("network", ("CHA",)),
+    # Perception
+    "astral": ("perception", ("LOG",)),
+    "physical": ("perception", ("LOG",)),
+    "social": ("perception", ("LOG",)),
+    # Piloting
+    "bikes": ("piloting", ("AGI",)),
+    "cars": ("piloting", ("AGI",)),
+    "trucks": ("piloting", ("AGI",)),
+    "water vehicles": ("piloting", ("AGI",)),
+    "flying vehicles": ("piloting", ("AGI",)),
+    "ground drones": ("piloting", ("AGI",)),
+    "water drones": ("piloting", ("AGI",)),
+    "flying drones": ("piloting", ("AGI",)),
+    # Ranged Weapons
+    "throwing weapons": ("ranged weapons", ("AGI",)),
+    "archery": ("ranged weapons", ("AGI",)),
+    "pistols": ("ranged weapons", ("AGI",)),
+    "submachine guns": ("ranged weapons", ("AGI",)),
+    "rifles": ("ranged weapons", ("AGI",)),
+    "grenade launchers": ("ranged weapons", ("AGI",)),
+    "heavy weapons": ("ranged weapons", ("AGI",)),
+    "mounted weapons": ("ranged weapons", ("AGI",)),
+    # Sorcery
+    "counterspelling": ("sorcery", ("WIL",)),
+    "combat spells": ("sorcery", ("WIL",)),
+    "detection spells": ("sorcery", ("WIL",)),
+    "health spells": ("sorcery", ("WIL",)),
+    "illusion spells": ("sorcery", ("WIL",)),
+    "manipulation spells": ("sorcery", ("WIL",)),
+    # Stealth
+    "astral sneaking": ("stealth", ("AGI",)),
+    "matrix sneaking": ("stealth", ("LOG",)),
+    "physical sneaking": ("stealth", ("AGI",)),
+    "palming": ("stealth", ("AGI",)),
+    "lockpicking": ("stealth", ("AGI", "LOG")),
+    # Survival
+    "animals": ("survival", ("CHA",)),
+    "composure": ("survival", ("WIL",)),
+    "first aid": ("survival", ("LOG",)),
+    "navigation": ("survival", ("LOG",)),
+    "wilderness": ("survival", ("LOG",)),
+}
+
+
+def _parse_qualified_spec(raw_target: str) -> tuple[str, str] | None:
+    """Parse 'Stealth (lockpicking)' -> ('Stealth', 'lockpicking'), or None if unqualified."""
+    m = _QUALIFIED_SPEC_RE.match(raw_target or "")
+    if not m:
+        return None
+    skill_part = m.group(1).strip()
+    spec_part = m.group(2).strip()
+    if not skill_part or not spec_part:
+        return None
+    return skill_part, spec_part
 
 
 class ShadowrunAnarchyBuilder:
@@ -158,6 +276,7 @@ class ShadowrunAnarchyBuilder:
         rr_attr: dict[str, int] = {}
         rr_skill: dict[str, int] = {}
         rr_spec: dict[str, int] = {}
+        rr_spec_entries: dict[tuple[str | None, str], dict[str, Any]] = {}
         armor_bonus = 0
         extra_light = 0
         extra_serious = 0
@@ -178,13 +297,43 @@ class ShadowrunAnarchyBuilder:
                 best_init_source = amp.name
             for eff in amp.effects:
                 val = int(eff.value or 0)
-                target_norm = (eff.target or "").strip().lower()
+                target_raw = (eff.target or "").strip()
+                target_norm = target_raw.lower()
                 if eff.kind == "rr_attr" and target_norm:
                     rr_attr[target_norm.upper()] = rr_attr.get(target_norm.upper(), 0) + val
                 elif eff.kind == "rr_skill" and target_norm:
                     rr_skill[target_norm] = rr_skill.get(target_norm, 0) + val
                 elif eff.kind == "rr_spec" and target_norm:
-                    rr_spec[target_norm] = rr_spec.get(target_norm, 0) + val
+                    parsed = _parse_qualified_spec(target_raw)
+                    if parsed is not None:
+                        skill_part, spec_part = parsed
+                        skill_k = skill_part.lower()
+                        spec_k = spec_part.lower()
+                        qual_k = f"{skill_k} ({spec_k})"
+                        rr_spec[qual_k] = rr_spec.get(qual_k, 0) + val
+                        entry_key: tuple[str | None, str] = (skill_k, spec_k)
+                        display_spec = spec_part
+                    else:
+                        spec_k = target_norm
+                        rr_spec[spec_k] = rr_spec.get(spec_k, 0) + val
+                        canonical = _CANONICAL_SPEC_LOOKUP.get(spec_k)
+                        entry_key = (canonical[0] if canonical else None, spec_k)
+                        display_spec = target_raw
+                    if val > 0:
+                        existing = rr_spec_entries.get(entry_key)
+                        if existing is None:
+                            rr_spec_entries[entry_key] = {
+                                "skill_key": entry_key[0],
+                                "spec_key": entry_key[1],
+                                "display_name": display_spec,
+                                "raw_target": target_raw,
+                                "value": val,
+                                "sources": [amp.name],
+                            }
+                        else:
+                            existing["value"] += val
+                            if amp.name not in existing["sources"]:
+                                existing["sources"].append(amp.name)
                 elif eff.kind == "armor_bonus":
                     armor_bonus += val
                 elif eff.kind == "light_wound_box":
@@ -200,6 +349,7 @@ class ShadowrunAnarchyBuilder:
             "rr_attr": rr_attr,
             "rr_skill": rr_skill,
             "rr_spec": rr_spec,
+            "rr_spec_entries": list(rr_spec_entries.values()),
             # Rules p. 64: Armor +1 (max +1), +1 light box (max +1), +1 serious box (max +1)
             "armor_bonus": min(1, max(0, armor_bonus)),
             "extra_light": min(1, max(0, extra_light)),
@@ -296,8 +446,17 @@ class ShadowrunAnarchyBuilder:
             "amp_armor_bonus": amp_armor,
         }
 
-    def _compute_skills(self, attrs: dict[str, int], mods: dict[str, Any]) -> list[dict[str, Any]]:
+    def _compute_skills(
+        self, attrs: dict[str, int], mods: dict[str, Any]
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         out: list[dict[str, Any]] = []
+        consumed_entries: set[tuple[str | None, str]] = set()
+        all_purchased_spec_keys: set[str] = {
+            sp.name.strip().lower()
+            for sk in self.c.skills
+            for sp in sk.specializations
+        }
+
         for idx, sk in enumerate(self.c.skills):
             attr_code = (sk.attribute or "AGI").upper()
             attr_val = attrs.get(attr_code, 0)
@@ -308,10 +467,12 @@ class ShadowrunAnarchyBuilder:
                 mods["rr_attr"].get(attr_code, 0) + mods["rr_skill"].get(skill_key, 0),
             )
             specs_out: list[dict[str, Any]] = []
+            purchased_spec_keys: set[str] = set()
             for s_idx, sp in enumerate(sk.specializations):
                 sp_attr = (sp.attribute or attr_code).upper()
                 sp_attr_val = attrs.get(sp_attr, 0)
                 spec_key = sp.name.strip().lower()
+                purchased_spec_keys.add(spec_key)
                 # Match either bare spec name ("pistols") or qualified ("ranged weapons (pistols)")
                 qualified_key = f"{skill_key} ({spec_key})"
                 sp_rr = min(
@@ -321,6 +482,8 @@ class ShadowrunAnarchyBuilder:
                     + mods["rr_spec"].get(spec_key, 0)
                     + mods["rr_spec"].get(qualified_key, 0),
                 )
+                consumed_entries.add((skill_key, spec_key))
+                consumed_entries.add((None, spec_key))
                 specs_out.append({
                     "index": s_idx,
                     "name": sp.name,
@@ -329,6 +492,101 @@ class ShadowrunAnarchyBuilder:
                     "dp": sk.rating + sp.bonus + sp_attr_val,
                     "rr": sp_rr,
                 })
+
+            # Surface Shadow Amp rr_spec bonuses even when the runner hasn't bought
+            # the +2 specialization (no +2 DP bonus, RR still applies).
+            amp_rr_specs: list[dict[str, Any]] = []
+            amp_spec_keys: set[str] = set()
+            for entry in mods.get("rr_spec_entries", []):
+                if entry["skill_key"] != skill_key:
+                    continue
+                spec_k = entry["spec_key"]
+                if spec_k in purchased_spec_keys:
+                    consumed_entries.add((skill_key, spec_k))
+                    continue
+                canonical = _CANONICAL_SPEC_LOOKUP.get(spec_k)
+                allowed_attrs = canonical[1] if (canonical and canonical[0] == skill_key) else ()
+                if allowed_attrs and attr_code not in allowed_attrs:
+                    sp_attr = allowed_attrs[0]
+                else:
+                    sp_attr = attr_code
+                sp_attr_val = attrs.get(sp_attr, 0)
+                sp_rr = min(
+                    3,
+                    mods["rr_attr"].get(sp_attr, 0)
+                    + mods["rr_skill"].get(skill_key, 0)
+                    + entry["value"],
+                )
+                consumed_entries.add((skill_key, spec_k))
+                amp_spec_keys.add(spec_k)
+                amp_rr_specs.append({
+                    "name": entry["display_name"],
+                    "attribute": sp_attr,
+                    "dp": sk.rating + sp_attr_val,
+                    "rr": sp_rr,
+                    "sources": list(entry["sources"]),
+                    "badge": "Amp",
+                    "kind": "rr_spec",
+                })
+
+            # Realm-unlocked alternate-attribute sub-uses (no +2 specialization bonus):
+            # - Astral-capable Awakened Amp -> Close Combat: astral combat (WIL)
+            # - Cyberdeck Amp -> Cracking: cybercombat (WIL)
+            if (
+                skill_key == "close combat"
+                and "astral combat" not in purchased_spec_keys
+                and "astral combat" not in amp_spec_keys
+            ):
+                astral_sources = [
+                    a.name
+                    for a in self.c.shadow_amps
+                    if (
+                        a.amp_type == AmpType.AWAKENED
+                        and not (
+                            "adept" in a.name.lower()
+                            and "mystic" not in a.name.lower()
+                            and "astral" not in (a.body_md or "").lower()
+                        )
+                    )
+                    or "astral perception" in f"{a.name} {a.body_md}".lower()
+                    or "astral combat" in f"{a.name} {a.body_md}".lower()
+                ]
+                if astral_sources:
+                    wil_rr = min(
+                        3,
+                        mods["rr_attr"].get("WIL", 0) + mods["rr_skill"].get(skill_key, 0),
+                    )
+                    amp_rr_specs.append({
+                        "name": "astral combat",
+                        "attribute": "WIL",
+                        "dp": sk.rating + attrs.get("WIL", 0),
+                        "rr": wil_rr,
+                        "sources": astral_sources,
+                        "badge": "Awakened",
+                        "kind": "realm_unlock",
+                    })
+            elif (
+                skill_key == "cracking"
+                and "cybercombat" not in purchased_spec_keys
+                and "cybercombat" not in amp_spec_keys
+            ):
+                deck_sources = [
+                    a.name for a in self.c.shadow_amps if a.amp_type == AmpType.CYBERDECK
+                ]
+                if deck_sources:
+                    wil_rr = min(
+                        3,
+                        mods["rr_attr"].get("WIL", 0) + mods["rr_skill"].get(skill_key, 0),
+                    )
+                    amp_rr_specs.append({
+                        "name": "cybercombat",
+                        "attribute": "WIL",
+                        "dp": sk.rating + attrs.get("WIL", 0),
+                        "rr": wil_rr,
+                        "sources": deck_sources,
+                        "badge": "Deck",
+                        "kind": "realm_unlock",
+                    })
 
             out.append({
                 "index": idx,
@@ -340,40 +598,71 @@ class ShadowrunAnarchyBuilder:
                 "dp": sk.rating + attr_val,
                 "rr": base_rr,
                 "specializations": specs_out,
+                "amp_rr_specs": amp_rr_specs,
                 "example_uses": sk.example_uses,
                 # Rules p. 60: Skills at rating 4+ also function as Knowledge Skills.
                 "counts_as_knowledge": sk.rating >= 4,
             })
-        return out
 
-    def _eval_weapon_dv(self, raw_dv: str, is_unarmed: bool, unarmed_bonus: int) -> str:
+        unmatched_amp_rr: list[dict[str, Any]] = []
+        for entry in mods.get("rr_spec_entries", []):
+            key = (entry["skill_key"], entry["spec_key"])
+            if key in consumed_entries:
+                continue
+            if entry["skill_key"] is None and entry["spec_key"] in all_purchased_spec_keys:
+                continue
+            unmatched_amp_rr.append({
+                "target": entry["raw_target"],
+                "rr": min(3, entry["value"]),
+                "sources": list(entry["sources"]),
+            })
+
+        return out, unmatched_amp_rr
+
+    def _eval_weapon_dv(
+        self,
+        raw_dv: str,
+        is_unarmed: bool,
+        unarmed_bonus: int,
+        attrs: dict[str, int],
+        is_astral: bool = False,
+    ) -> tuple[str, str]:
         text = (raw_dv or "").strip()
-        m = _STR_FORMULA_RE.match(text)
+        m = _ATTR_FORMULA_RE.match(text)
         if m:
-            sign, offset_s = m.group(1), m.group(2)
+            attr_code = m.group(1).upper()
+            sign, offset_s = m.group(2), m.group(3)
             offset = int(offset_s) if offset_s else 0
             if sign == "-":
                 offset = -offset
-            val = self.c.strength + offset + (unarmed_bonus if is_unarmed else 0)
-            return str(max(0, val))
-        if is_unarmed and unarmed_bonus:
+            base = attrs.get(attr_code, self.c.strength)
+            # Physical unarmed DV bonuses (e.g. Bone Lacing) apply only to STR unarmed strikes, not Astral WIL.
+            bonus = unarmed_bonus if (is_unarmed and attr_code == "STR" and not is_astral) else 0
+            val = base + offset + bonus
+            norm_formula = f"{attr_code}{sign}{offset_s}" if offset_s else attr_code
+            return str(max(0, val)), norm_formula
+        if is_unarmed and unarmed_bonus and not is_astral:
             try:
-                return str(int(text) + unarmed_bonus)
+                return str(int(text) + unarmed_bonus), text
             except ValueError:
                 pass
-        return text or str(self.c.strength)
+        return text or str(self.c.strength), text
 
-    def _compute_weapons(self, mods: dict[str, Any]) -> list[dict[str, Any]]:
+    def _compute_weapons(self, attrs: dict[str, int], mods: dict[str, Any]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for idx, w in enumerate(self.c.weapons):
             is_unarmed = w.weapon_type.lower() == "unarmed" or w.name.strip().lower() == "unarmed"
-            dv_val = self._eval_weapon_dv(w.dv, is_unarmed, mods["unarmed_dv_bonus"])
+            is_astral = "astral" in (w.name or "").lower() or "astral" in (w.notes or "").lower()
+            dv_val, dv_formula = self._eval_weapon_dv(
+                w.dv, is_unarmed, mods["unarmed_dv_bonus"], attrs, is_astral=is_astral
+            )
             out.append({
                 "index": idx,
                 "id": w.id,
                 "name": w.name,
                 "weapon_type": w.weapon_type,
                 "dv_raw": w.dv,
+                "dv_formula": dv_formula,
                 "dv_computed": dv_val,
                 "ranges": [
                     ("Close", w.range_close),
@@ -414,7 +703,7 @@ class ShadowrunAnarchyBuilder:
         for sk in self.c.skills:
             r = sk.rating
             skill_cost += min(r, 5) * 2_500 + max(0, r - 5) * 5_000
-            spec_cost += len(sk.specializations) * 2_500
+            spec_cost += sum(1 for sp in sk.specializations if sp.bonus > 0) * 2_500
 
         knowledge_cost = len([k for k in self.c.knowledge_skills if k.strip()]) * 2_500
         amp_cost = sum(max(0, a.rating) * 5_000 for a in self.c.shadow_amps)
@@ -447,8 +736,8 @@ class ShadowrunAnarchyBuilder:
         essence = self._compute_essence()
         mods = self._collect_amp_modifiers()
         wounds = self._compute_wounds(mods)
-        skills = self._compute_skills(attrs, mods)
-        weapons = self._compute_weapons(mods)
+        skills, unmatched_amp_rr = self._compute_skills(attrs, mods)
+        weapons = self._compute_weapons(attrs, mods)
         nuyen_audit = self._compute_nuyen_value()
 
         is_awakened = any(a.amp_type == AmpType.AWAKENED for a in self.c.shadow_amps) or bool(self.c.spells)
@@ -507,6 +796,7 @@ class ShadowrunAnarchyBuilder:
             },
             "wounds": wounds,
             "skills": skills,
+            "unmatched_amp_rr": unmatched_amp_rr,
             "skill_categories": list(SKILL_CATEGORY_ORDER),
             "shadow_amps": [
                 {

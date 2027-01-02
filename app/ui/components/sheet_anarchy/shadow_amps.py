@@ -115,7 +115,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
         # Tracks optional prebuilt Allies stat block when adding a Vehicle/Drone/Contact Amp.
         pending_ally: dict[str, str] = {"ally_type": "", "stat_block_md": ""}
 
-        with ui.dialog() as dlg, ui.card().classes("w-full max-w-2xl").style(DIALOG_CARD_STYLE):
+        with ui.dialog() as dlg, ui.card().classes("w-full max-w-2xl").style(DIALOG_CARD_STYLE + " max-height: 88vh; overflow-y: auto;"):
             ui.label("Add Shadow Amp" if is_new else f"Edit Shadow Amp — {existing.name}").classes(
                 "text-lg font-bold text-white mb-2"
             )
@@ -188,6 +188,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
             # Structured mechanical modifiers section
             ui.separator().classes("my-2")
             ui.label("Mechanical Effects (auto-applied to Skills, Wounds, Armor, DV)").classes("text-xs font-semibold text-cyan-300")
+            editing_ef: dict[str, int | None] = {"idx": None}
 
             @ui.refreshable
             def _effects_list():
@@ -195,38 +196,110 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                     ui.label("No structured modifiers (narrative / Markdown only).").classes("text-xs text-gray-500 italic")
                 else:
                     for idx, ef in enumerate(effects_state):
-                        with ui.row().classes("w-full items-center justify-between px-2 py-1 rounded bg-gray-800/80 text-xs"):
+                        is_editing_row = editing_ef["idx"] == idx
+                        row_cls = (
+                            "w-full items-center justify-between px-2 py-1 rounded bg-cyan-950/40 border border-cyan-500/70 text-xs"
+                            if is_editing_row
+                            else "w-full items-center justify-between px-2 py-1 rounded bg-gray-800/80 text-xs"
+                        )
+                        with ui.row().classes(row_cls):
                             lbl = _EFFECT_KINDS.get(ef["kind"], ef["kind"])
                             tgt = f" → {ef['target']}" if ef.get("target") else ""
+                            note_txt = f" [{ef['note']}]" if (ef.get("note") or "").strip() else ""
                             if ef["kind"] == "initiative_enhancement":
                                 tier_v = int(ef.get("value", 1))
                                 realm_txt = f" ({ef['target'].upper()})" if ef.get("target") and ef["target"].lower() != "all" else ""
-                                ui.label(f"Initiative Enhancement Tier {tier_v}{realm_txt}").classes("text-cyan-200")
+                                ui.label(f"Initiative Enhancement Tier {tier_v}{realm_txt}{note_txt}").classes("text-cyan-200")
                             else:
-                                ui.label(f"{lbl}{tgt} (+{ef.get('value', 1)})").classes("text-gray-200")
-                            ui.button(
-                                icon="close",
-                                on_click=lambda i=idx: (effects_state.pop(i), _effects_list.refresh()),
-                            ).props("flat round dense size=xs").classes("text-red-400")
+                                ui.label(f"{lbl}{tgt} (+{ef.get('value', 1)}){note_txt}").classes("text-gray-200")
+                            with ui.row().classes("items-center gap-0.5 no-wrap"):
+                                ui.button(
+                                    icon="edit",
+                                    on_click=lambda i=idx: _start_edit_effect(i),
+                                ).props('flat round dense size=xs color=primary aria-label="Edit effect"').tooltip("Edit effect")
+                                ui.button(
+                                    icon="close",
+                                    on_click=lambda i=idx: _remove_effect(i),
+                                ).props("flat round dense size=xs").classes("text-red-400").tooltip("Remove effect")
 
             _effects_list()
 
-            with ui.row().classes("w-full items-end gap-2 mt-1"):
-                ef_kind = ui.select(options=_EFFECT_KINDS, value="rr_skill", label="Effect").props("dense outlined dark").classes("flex-[2]")
-                ef_target = ui.input("Target (Skill/Spec/Attr or Realm)", placeholder="e.g. Ranged Weapons, pistols, or all/physical/astral/vr").props("dense outlined dark").classes("flex-[2]")
+            with ui.row().classes("w-full items-end gap-2 mt-1 flex-wrap"):
+                ef_kind = ui.select(options=_EFFECT_KINDS, value="rr_skill", label="Effect").props("dense outlined dark").classes("flex-[2] min-w-[160px]")
+                ef_target = ui.input(
+                    "Target (Skill/Spec/Attr or Realm)",
+                    placeholder="e.g. Ranged Weapons, Stealth (lockpicking), pistols",
+                ).props("dense outlined dark").classes("flex-[2] min-w-[180px]")
                 ef_val = ui.number("Value / Tier", value=1, min=1, max=3, step=1).props("dense outlined dark").classes("w-24")
 
-                def _add_effect():
-                    effects_state.append({
-                        "kind": ef_kind.value,
-                        "target": (ef_target.value or "").strip(),
-                        "value": int(ef_val.value or 1),
-                        "note": "",
-                    })
-                    ef_target.set_value("")
-                    _effects_list.refresh()
+            with ui.row().classes("w-full items-end gap-2 mt-1"):
+                ef_note = ui.input(
+                    "Badge Label (optional)",
+                    placeholder="Defaults to effect + target",
+                ).props("dense outlined dark").classes("flex-1")
+                ef_cancel_btn = ui.button("Cancel", on_click=lambda: _cancel_edit_effect(), color=None).props("flat dense").classes("text-slate-400")
+                ef_cancel_btn.set_visibility(False)
+                ef_submit_btn = ui.button("Add Effect", icon="add", on_click=lambda: _submit_effect()).props("outline dense color=cyan")
 
-                ui.button("Add Effect", icon="add", on_click=_add_effect).props("outline dense color=cyan")
+            def _sync_effect_buttons():
+                if editing_ef["idx"] is not None:
+                    ef_submit_btn.set_text("Update Effect")
+                    ef_submit_btn.props(remove="outline color=cyan", add="unelevated color=positive icon=check")
+                    ef_cancel_btn.set_visibility(True)
+                else:
+                    ef_submit_btn.set_text("Add Effect")
+                    ef_submit_btn.props(remove="unelevated color=positive icon=check", add="outline color=cyan icon=add")
+                    ef_cancel_btn.set_visibility(False)
+
+            def _reset_effect_form():
+                editing_ef["idx"] = None
+                ef_target.set_value("")
+                ef_val.set_value(1)
+                ef_note.set_value("")
+                _sync_effect_buttons()
+
+            def _start_edit_effect(pos: int):
+                if pos < 0 or pos >= len(effects_state):
+                    return
+                ef = effects_state[pos]
+                editing_ef["idx"] = pos
+                ef_kind.set_value(ef.get("kind") if ef.get("kind") in _EFFECT_KINDS else "narrative")
+                ef_target.set_value(ef.get("target") or "")
+                ef_val.set_value(int(ef.get("value") or 1))
+                ef_note.set_value(ef.get("note") or "")
+                _sync_effect_buttons()
+                _effects_list.refresh()
+
+            def _cancel_edit_effect():
+                _reset_effect_form()
+                _effects_list.refresh()
+
+            def _remove_effect(pos: int):
+                if pos < 0 or pos >= len(effects_state):
+                    return
+                del effects_state[pos]
+                cur = editing_ef["idx"]
+                if cur is not None:
+                    if cur == pos:
+                        _reset_effect_form()
+                    elif cur > pos:
+                        editing_ef["idx"] = cur - 1
+                _effects_list.refresh()
+
+            def _submit_effect():
+                entry = {
+                    "kind": ef_kind.value,
+                    "target": (ef_target.value or "").strip(),
+                    "value": int(ef_val.value or 1),
+                    "note": (ef_note.value or "").strip(),
+                }
+                cur = editing_ef["idx"]
+                if cur is not None and 0 <= cur < len(effects_state):
+                    effects_state[cur] = entry
+                else:
+                    effects_state.append(entry)
+                _reset_effect_form()
+                _effects_list.refresh()
 
             def _on_type_change(e):
                 if not is_new:
@@ -262,6 +335,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                     essence_in.set_value(float(info["essence_cost"]))
                     body_in.set_value(info["summary"])
                     effects_state.clear()
+                    _reset_effect_form()
                     for ef in info["effects"]:
                         if isinstance(ef, dict):
                             effects_state.append(ef)
@@ -279,6 +353,10 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                 if not nm:
                     notify_error("Amp name is required.")
                     return
+
+                # If an effect row is actively being edited, commit those edits before saving.
+                if editing_ef["idx"] is not None and 0 <= editing_ef["idx"] < len(effects_state):
+                    _submit_effect()
 
                 linked_ally_id = existing.ally_id if existing else None
                 if is_new and seed_ally_box is not None and seed_ally_box.visible and seed_ally_box.value:
@@ -399,7 +477,7 @@ def _render_anarchy_shadow_amps(state, char_id, user, _save):
                             ui.button(
                                 icon="edit",
                                 on_click=lambda aid=amp_id: _open_amp_editor(aid),
-                            ).props("flat round dense size=sm").classes("text-gray-300")
+                            ).props(f'flat round dense size=sm aria-label="Edit {amp["name"]}"').classes("text-gray-300")
                             ui.button(
                                 icon="delete",
                                 on_click=lambda aid=amp_id: _delete_amp(aid),

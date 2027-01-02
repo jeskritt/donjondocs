@@ -63,9 +63,7 @@ def _render_anarchy_skills(state, char_id, user, _save):
 
     async def _open_add_spec(skill_idx: int):
         sk = state["cs"].skills[skill_idx]
-        if sk.rating < 1:
-            notify_error("A Skill must be at least Rating 1 before adding a Specialization.")
-            return
+        is_untrained = sk.rating < 1
         async with service_session() as session:
             g_rows = await list_skills(session, SheetStyle.SHADOWRUN_ANARCHY_2, owner_id=user.id)
         match = next((r for r in g_rows if r.name.lower() == sk.name.lower()), None)
@@ -73,18 +71,33 @@ def _render_anarchy_skills(state, char_id, user, _save):
         sugg_map = {n: a for n, a in suggestions}
 
         with ui.dialog() as dlg, ui.card().classes("w-full max-w-md").style(DIALOG_CARD_STYLE):
-            ui.label(f"Add Specialization — {sk.name}").classes("text-lg font-bold text-white mb-2")
+            title_lbl = (
+                f"Add Reference Sub-use — {sk.name}"
+                if is_untrained
+                else f"Add Specialization — {sk.name}"
+            )
+            ui.label(title_lbl).classes("text-lg font-bold text-white mb-2")
             spec_select = ui.select(
                 options=["Custom…"] + list(sugg_map.keys()),
                 value="Custom…",
                 label="Canonical Specialization (optional)",
             ).props("dense outlined dark").classes("w-full")
-            name_in = ui.input("Specialization Name").props("dense outlined dark").classes("w-full mt-2")
+            name_in = ui.input("Specialization / Sub-use Name").props("dense outlined dark").classes("w-full mt-2")
             attr_in = ui.select(
                 options=["STR", "AGI", "WIL", "LOG", "CHA"],
                 value=sk.attribute,
                 label="Linked Attribute",
             ).props("dense outlined dark").classes("w-full mt-2")
+
+            ref_only_cb = ui.checkbox(
+                "Reference only — not specialized (no +2, 0¥)",
+                value=is_untrained,
+            ).classes("mt-2 text-xs text-cyan-200")
+            if is_untrained:
+                ref_only_cb.disable()
+                ui.label(
+                    "Skill is Rating 0 — only non-specialized reference sub-uses (no +2) are allowed."
+                ).classes("text-[11px] text-amber-300 mt-0.5")
 
             def _pick_sugg(_=None):
                 val = spec_select.value
@@ -100,18 +113,27 @@ def _render_anarchy_skills(state, char_id, user, _save):
                 if not nm:
                     notify_error("Specialization name is required.")
                     return
+                is_ref = is_untrained or bool(ref_only_cb.value)
                 skills = [s.model_dump() for s in state["cs"].skills]
                 skills[skill_idx]["specializations"].append({
                     "name": nm,
                     "attribute": attr_in.value or sk.attribute,
-                    "bonus": 2,
+                    "bonus": 0 if is_ref else 2,
                 })
                 await _save({"skills": skills})
                 dlg.close()
 
             with ui.row().classes("w-full justify-end gap-2 mt-4"):
                 ui.button("Cancel", on_click=dlg.close, color=None).props("flat").classes("text-slate-400")
-                ui.button("Add (+2)", on_click=_commit).props("unelevated color=primary")
+                add_btn = ui.button(
+                    "Add Reference" if is_untrained else "Add (+2)",
+                    on_click=_commit,
+                ).props("unelevated color=primary")
+
+            def _sync_btn(_=None):
+                add_btn.set_text("Add Reference" if (is_untrained or ref_only_cb.value) else "Add (+2)")
+
+            ref_only_cb.on_value_change(_sync_btn)
         dlg.open()
 
     def _open_add_knowledge():
@@ -190,24 +212,72 @@ def _render_anarchy_skills(state, char_id, user, _save):
                                 rr_color = "green-8" if sk["rr"] > 0 else "grey-9"
                                 ui.badge(f"RR {sk['rr']}", color=rr_color).classes("font-mono text-xs w-12 justify-center")
 
+                                add_spec_tip = (
+                                    "Add Reference sub-use (no +2)"
+                                    if sk["rating"] < 1
+                                    else "Add Specialization (+2) or Reference sub-use"
+                                )
                                 ui.button(
                                     icon="add_circle_outline",
                                     on_click=lambda i=sk["index"]: _open_add_spec(i),
-                                ).props("flat round dense size=sm").classes("text-cyan-400").tooltip("Add Specialization (+2)")
+                                ).props(f'flat round dense size=sm aria-label="Add sub-use for {sk["name"]}"').classes("text-cyan-400").tooltip(add_spec_tip)
 
-                        # Specialization sub-rows
+                        # Specialization & manual reference sub-rows
                         for sp in sk.get("specializations", []):
+                            is_ref_row = int(sp.get("bonus", 0)) <= 0
                             with ui.row().classes("w-full items-center justify-between pl-5 py-0.5 text-xs"):
-                                ui.label(f"↳ ({sp['name']} +{sp['bonus']})").classes("text-cyan-200")
+                                with ui.row().classes("items-center gap-1.5 min-w-0"):
+                                    if is_ref_row:
+                                        ref_tip = "Reference sub-use (not specialized — no +2 bonus, 0¥)"
+                                        ui.label(f"↳ ({sp['name']})").classes("text-teal-200").tooltip(ref_tip)
+                                        ui.badge("Ref", color="grey-8").classes("text-[10px]").tooltip(ref_tip)
+                                    else:
+                                        ui.label(f"↳ ({sp['name']} +{sp['bonus']})").classes("text-cyan-200")
                                 with ui.row().classes("items-center gap-2"):
                                     ui.badge(sp["attribute"], color="grey-9").classes("font-mono text-[11px] w-10 justify-center")
-                                    ui.badge(f"DP {sp['dp']}", color="cyan-9").classes("font-mono text-[11px] w-14 justify-center")
+                                    dp_col = "indigo-9" if is_ref_row else "cyan-9"
+                                    ui.badge(f"DP {sp['dp']}", color=dp_col).classes("font-mono text-[11px] w-14 justify-center")
                                     sp_rr_col = "green-7" if sp["rr"] > 0 else "grey-9"
                                     ui.badge(f"RR {sp['rr']}", color=sp_rr_col).classes("font-mono text-[11px] w-12 justify-center")
                                     ui.button(
                                         icon="close",
                                         on_click=lambda si=sk["index"], spi=sp["index"]: _delete_spec(si, spi),
                                     ).props("flat round dense size=xs").classes("text-red-400")
+
+                        # Amp-granted RR & realm-unlocked sub-rows (no +2 Specialization bonus)
+                        for asp in sk.get("amp_rr_specs", []):
+                            src_list = ", ".join(asp.get("sources") or []) or "Shadow Amp"
+                            badge_lbl = asp.get("badge") or "Amp"
+                            if asp.get("kind") == "realm_unlock":
+                                amp_tip = f"Unlocked by {src_list} — uses {asp['attribute']} (no +2 Specialization bonus)"
+                                badge_col = "purple-9" if badge_lbl == "Awakened" else "cyan-9"
+                            else:
+                                amp_tip = f"RR from {src_list} (no +2 Specialization bonus)"
+                                badge_col = "teal-9"
+                            with ui.row().classes("w-full items-center justify-between pl-5 py-0.5 text-xs"):
+                                with ui.row().classes("items-center gap-1.5 min-w-0"):
+                                    ui.label(f"↳ ({asp['name']})").classes("text-teal-200").tooltip(amp_tip)
+                                    ui.badge(badge_lbl, color=badge_col).classes("text-[10px]").tooltip(amp_tip)
+                                with ui.row().classes("items-center gap-2"):
+                                    ui.badge(asp["attribute"], color="grey-9").classes("font-mono text-[11px] w-10 justify-center")
+                                    ui.badge(f"DP {asp['dp']}", color="indigo-9").classes("font-mono text-[11px] w-14 justify-center").tooltip("Base skill DP (no +2 Specialization)")
+                                    asp_rr_col = "green-7" if asp["rr"] > 0 else "grey-9"
+                                    ui.badge(f"RR {asp['rr']}", color=asp_rr_col).classes("font-mono text-[11px] w-12 justify-center").tooltip(amp_tip)
+                                    ui.element("div").classes("w-5")
+
+            unmatched_rr = vd.get("unmatched_amp_rr", [])
+            if unmatched_rr:
+                ui.separator().classes("my-2")
+                ui.label("Other Shadow Amp RR Bonuses").classes("text-xs font-semibold text-teal-300 mb-1")
+                with ui.row().classes("w-full gap-2 flex-wrap"):
+                    for item in unmatched_rr:
+                        src_list = ", ".join(item.get("sources") or []) or "Shadow Amp"
+                        ui.badge(
+                            f"{item['target']} · RR {item['rr']}",
+                            color="teal-9",
+                        ).classes("text-[11px]").tooltip(
+                            f"From {src_list}. Prefix with 'Skill (spec)' to attach under a specific skill."
+                        )
 
             ui.separator().classes("my-3")
             with ui.row().classes("w-full items-center justify-between mb-1"):
