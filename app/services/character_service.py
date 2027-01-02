@@ -132,6 +132,7 @@ async def create_character(
     career: str = "",
     level: int = 1,
     kit_name: str | None = None,
+    second_kit_name: str | None = None,
     community: str = "Wanderborne",
     transformation: str = "",
     pronouns: str = "",
@@ -172,6 +173,7 @@ async def create_character(
             career=career,
             level=level,
             kit_name=kit_name,
+            second_kit_name=second_kit_name,
         )
     elif family == SystemFamily.DAGGERHEART:
         await _assert_within_character_limit(session, current_user)

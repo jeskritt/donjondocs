@@ -77,7 +77,15 @@ async def open_draw_steel_character_editor(
                 min=1,
                 max=10,
                 step=1,
-            ).props("dense outlined dark").classes("w-32")
+            ).props("dense outlined dark").classes("w-28")
+
+            xp_in = ui.number(
+                "XP",
+                value=int(init.get("xp") or 0),
+                min=0,
+                max=9999,
+                step=1,
+            ).props("dense outlined dark").classes("w-24")
 
         with ui.row().classes("w-full gap-2 flex-wrap"):
             career_in = ui.input(
@@ -95,14 +103,8 @@ async def open_draw_steel_character_editor(
                 value=res_default,
             ).props("dense outlined dark").classes("w-40")
 
-        def _on_class_change(e) -> None:
-            info = DRAW_STEEL_CLASS_DEFAULTS.get(str(e.value or ""))
-            if info:
-                res_in.set_value(str(info["heroic_resource"]))
-
-        cls_in.on_value_change(_on_class_change)
-
         kit_sel = None
+        kit2_sel = None
         if is_create and available_kits:
             kit_sel = ui.select(
                 options=kit_options,
@@ -110,6 +112,27 @@ async def open_draw_steel_character_editor(
                 label="Starting Kit (auto-fills bonuses & pins Signature Ability)",
                 with_input=True,
             ).props("dense outlined dark").classes("w-full")
+
+            kit2_sel = ui.select(
+                options=kit_options,
+                value="(None / Choose Later)",
+                label="2nd Starting Kit (Tactician Field Arsenal)",
+                with_input=True,
+            ).props("dense outlined dark").classes("w-full")
+            kit2_sel.set_visibility(str(cls_in.value or "").strip().lower() == "tactician")
+
+        def _on_class_change(e) -> None:
+            cls_name = str(e.value or "")
+            info = DRAW_STEEL_CLASS_DEFAULTS.get(cls_name)
+            if info:
+                res_in.set_value(str(info["heroic_resource"]))
+            if kit2_sel is not None:
+                is_tact = cls_name.strip().lower() == "tactician"
+                kit2_sel.set_visibility(is_tact)
+                if not is_tact:
+                    kit2_sel.set_value("(None / Choose Later)")
+
+        cls_in.on_value_change(_on_class_change)
 
         def _confirm() -> None:
             name = (name_in.value or "").strip()
@@ -119,6 +142,9 @@ async def open_draw_steel_character_editor(
             chosen_kit = None
             if kit_sel is not None and kit_sel.value and kit_sel.value != "(None / Choose Later)":
                 chosen_kit = str(kit_sel.value)
+            chosen_kit2 = None
+            if kit2_sel is not None and kit2_sel.value and kit2_sel.value != "(None / Choose Later)":
+                chosen_kit2 = str(kit2_sel.value)
             _finish(
                 {
                     "name": name,
@@ -126,9 +152,11 @@ async def open_draw_steel_character_editor(
                     "subclass": (subclass_in.value or "").strip(),
                     "ancestry": str(anc_in.value or "Human").strip(),
                     "level": max(1, min(10, int(lvl_in.value or 1))),
+                    "xp": max(0, int(xp_in.value or 0)),
                     "career": (career_in.value or "").strip(),
                     "heroic_resource_name": (res_in.value or "Wrath").strip(),
                     "kit_name": chosen_kit,
+                    "second_kit_name": chosen_kit2,
                 }
             )
 

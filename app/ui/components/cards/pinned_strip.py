@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from nicegui import context as nicegui_context, ui
 
+from app.builders.draw_steel import effective_draw_steel_distance
 from app.rule_systems import SystemFamily
 from app.schemas.card_systems import CardSystemConfig
 from app.ui.components.cards.card_face import card_accent_color, render_card_face
@@ -26,11 +27,19 @@ def _render_pinned_cards_strip(
 
     def _open_inspect(card) -> None:
         accent = card_accent_color(card, config)
+        edit_fn = state.get("open_edit_card")
         with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
             "w-full max-w-lg p-5 gap-3"
         ).style(DIALOG_CARD_STYLE + f" border-top: 3px solid {accent};"):
             render_card_face(card, config=config, hero_vd=state.get("vd"), compact=False)
-            with ui.row().classes("w-full justify-end mt-2"):
+            with ui.row().classes("w-full justify-end gap-2 mt-2"):
+                if callable(edit_fn):
+                    def _edit_from_inspect(c=card, d=dlg) -> None:
+                        d.close()
+                        edit_fn(c)
+                    ui.button("Edit / Annotate", icon="edit", on_click=_edit_from_inspect, color=None).props(
+                        "outline dense no-caps"
+                    ).classes("text-amber-300 border-amber-700/70 px-3")
                 ui.button("Close", on_click=dlg.close, color=None).props("flat no-caps").classes("text-slate-300")
         dlg.open()
 
@@ -118,7 +127,8 @@ def _render_pinned_cards_strip(
                         sub_bits = [b for b in (dom, kind, lvl_txt) if b]
                     else:
                         action = str(meta.get("action_type") or card.subtype or "")
-                        dist = str(meta.get("distance") or "")
+                        eff_dist, _ = effective_draw_steel_distance(card, state.get("vd"))
+                        dist = eff_dist or str(meta.get("distance") or "")
                         roll = str(meta.get("power_roll") or "")
                         sub_bits = [b for b in (action, dist, roll) if b]
 
@@ -134,6 +144,9 @@ def _render_pinned_cards_strip(
                                 ).style(f"background-color: {accent};")
                         if sub_bits:
                             ui.label(" • ".join(sub_bits)).classes("text-[11px] text-slate-400 truncate")
+                        pnote = str(meta.get("player_note") or "").strip()
+                        if pnote:
+                            ui.label(f"Note: {pnote}").classes("text-[10px] text-amber-300 truncate")
                         if card.uses_max is not None or card.uses_current is not None:
                             tok_word = str(meta.get("token_label") or ("Tokens" if is_daggerheart else "Uses"))
                             tok_txt = (

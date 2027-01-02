@@ -28,6 +28,7 @@ def _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest):
                 "subclass": cs.subclass,
                 "ancestry": cs.ancestry,
                 "level": cs.level,
+                "xp": cs.xp,
                 "career": cs.career,
                 "heroic_resource_name": cs.heroic_resource_name,
             },
@@ -42,6 +43,7 @@ def _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest):
             "subclass": form["subclass"],
             "ancestry": form["ancestry"],
             "level": form["level"],
+            "xp": form["xp"],
             "career": form["career"],
             "heroic_resource_name": form["heroic_resource_name"],
         }
@@ -72,6 +74,10 @@ def _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest):
     async def _adj_victories(delta: int) -> None:
         cur = int(state["cs"].victories)
         await _save({"victories": max(0, cur + delta)})
+
+    async def _adj_xp(delta: int) -> None:
+        cur = int(state["cs"].xp)
+        await _save({"xp": max(0, cur + delta)})
 
     def _open_end_combat_dialog() -> None:
         with ui.dialog() as dlg, ui.card().classes("w-full max-w-sm p-5 gap-3").style(DIALOG_CARD_STYLE):
@@ -230,6 +236,22 @@ def _render_draw_steel_top_bar(state, char_id, user, _save, _apply_rest):
                         with ui.row().classes("items-center gap-1"):
                             ui.label(str(top.get("victories", 0))).classes("text-2xl font-bold text-emerald-300")
                             render_pm_adjuster(_adj_victories, minus_tooltip="-1 Victory", plus_tooltip="+1 Victory")
+
+                    # XP
+                    xp_val = int(top.get("xp", 0) or 0)
+                    xp_next = top.get("xp_next_level")
+                    xp_tip = (
+                        f"Next Level (Lvl {int(top.get('level', 1)) + 1}) at {xp_next} XP"
+                        + (f" ({max(0, xp_next - xp_val)} to go)" if xp_val < xp_next else " — Ready to Level Up!")
+                        if xp_next is not None
+                        else "Maximum Level (10)"
+                    )
+                    with ui.column().classes("items-center gap-0"):
+                        ui.label("XP").classes("text-[10px] text-indigo-300")
+                        with ui.row().classes("items-center gap-1"):
+                            xp_txt = f"{xp_val}/{xp_next}" if xp_next is not None else str(xp_val)
+                            ui.label(xp_txt).classes("text-2xl font-bold text-indigo-300 cursor-help").tooltip(xp_tip)
+                            render_pm_adjuster(_adj_xp, minus_tooltip="-1 XP", plus_tooltip="+1 XP")
 
                 # Turn / Session actions
                 with ui.row().classes("gap-1.5 items-center flex-wrap"):

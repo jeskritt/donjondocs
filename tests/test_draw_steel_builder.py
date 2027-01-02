@@ -7,8 +7,11 @@ import pytest
 from app.builders import get_builder
 from app.builders.draw_steel import (
     DrawSteelBuilder,
+    draw_steel_live_hint,
     echelon_for_level,
+    effective_draw_steel_distance,
     format_damage_tiers,
+    matching_card_notes,
     parse_damage_tiers,
 )
 from app.rule_systems import SheetStyle
@@ -27,6 +30,8 @@ def test_echelon_for_level(level: int, expected: int):
 def test_parse_and_format_damage_tiers():
     assert parse_damage_tiers("+2/+2/+2") == (2, 2, 2)
     assert parse_damage_tiers("+0/+0/+4") == (0, 0, 4)
+    assert parse_damage_tiers("+1") == (1, 1, 1)
+    assert parse_damage_tiers("2") == (2, 2, 2)
     assert parse_damage_tiers("") == (0, 0, 0)
     assert format_damage_tiers((2, 2, 2)) == "+2/+2/+2"
     assert format_damage_tiers((0, 0, 0)) == ""
@@ -138,3 +143,149 @@ def test_draw_steel_skills_grouping_and_custom_skills():
     assert groups["Crafting"]["Fletching"] is False
     assert groups["Interpersonal"]["Intimidate"] is True
     assert vd["custom_skills"] == ["Star Navigation"]
+
+
+def test_grinskuli_dual_kit_magic_items_auto_range_card_notes_and_skill_notes():
+    """Verify Field Arsenal dual kits, flat stamina/recoveries treasures, auto-range, card notes, and skill notes."""
+    from types import SimpleNamespace
+
+    hero = DrawSteelCharacter(
+        name="Grinskuli",
+        hero_class="Tactician",
+        level=2,
+        xp=25,
+        stamina_max=30,
+        stamina_current=42,
+        recoveries_max=10,
+        recoveries_current=10,
+        skills=["Alertness", "Track"],
+        skill_notes={"Alertness": "Edge in natural environments (Danger Sense)"},
+        modifiers=[
+            DrawSteelModifier(
+                name="Shining Armor",
+                modifier_kind="Kit",
+                stamina_per_echelon=12,
+                stability_bonus=1,
+                melee_damage_bonus="+2/+2/+2",
+            ),
+            DrawSteelModifier(
+                name="Sniper",
+                modifier_kind="Kit",
+                speed_bonus=1,
+                disengage_bonus=1,
+                ranged_damage_bonus="+0/+0/+4",
+                ranged_distance_bonus=10,
+            ),
+            DrawSteelModifier(
+                name="Bloodbound Band",
+                modifier_kind="Treasure",
+                stamina_bonus=6,
+                recoveries_bonus=1,
+                recovery_value_bonus=2,
+            ),
+            DrawSteelModifier(
+                name="Blade of the Luxurious Fop",
+                modifier_kind="Treasure",
+                melee_damage_bonus="+1",
+                card_note="Shift 1 square whenever you deal rolled damage",
+                card_note_scope="melee_weapon",
+            ),
+        ],
+    )
+
+    vd = DrawSteelBuilder(hero).build()
+
+    # XP & next level threshold
+    assert vd["top_bar"]["xp"] == 25
+    assert vd["top_bar"]["xp_next_level"] == 32
+
+    # Stamina: 30 base + 12 (Shining Armor, 1st ech) + 6 (Bloodbound Band flat) = 48
+    assert vd["vitals"]["stamina_max"] == 48
+    assert vd["vitals"]["stamina_kit_bonus"] == 12
+    assert vd["vitals"]["stamina_other_bonus"] == 6
+    # Recoveries: 10 base + 1 mod = 11; Recovery Value: (48 // 3) + 2 = 18
+    assert vd["vitals"]["recoveries_max"] == 11
+    assert vd["vitals"]["recovery_value"] == 18
+    assert vd["top_bar"]["recoveries_max"] == 11
+
+    # Combined melee damage: +2/+2/+2 (Kit) + +1/+1/+1 (Treasure) = +3/+3/+3
+    assert vd["combat_bonuses"]["melee_damage_display"] == "+3/+3/+3"
+    assert vd["combat_bonuses"]["ranged_damage_display"] == "+0/+0/+4"
+    assert vd["combat_bonuses"]["ranged_distance_bonus"] == 10
+
+    # Ranged Free Strike (Ranged + Weapon): Ranged 5 -> Ranged 15
+    ranged_fs = SimpleNamespace(
+        card_type="ability",
+        cost="Free Strike",
+        category="Common",
+        tags=["Ranged", "Strike", "Weapon"],
+        meta={"distance": "Ranged 5"},
+        body_md="",
+    )
+    eff_d, tip = effective_draw_steel_distance(ranged_fs, vd)
+    assert eff_d == "Ranged 15"
+    assert "+10" in tip
+
+    # Dual melee/ranged weapon ability: Melee 1 or ranged 5 -> Melee 1 or ranged 15
+    inspiring_strike = SimpleNamespace(
+        card_type="ability",
+        cost="3 Focus",
+        category="Tactician",
+        tags=["Melee", "Ranged", "Strike", "Weapon"],
+        meta={"distance": "Melee 1 or ranged 5"},
+        body_md="",
+    )
+    eff_is, _ = effective_draw_steel_distance(inspiring_strike, vd)
+    assert eff_is == "Melee 1 or ranged 15"
+
+    # Non-weapon Ranged ability ("Mark"): NOT modified by ranged weapon kit!
+    mark_card = SimpleNamespace(
+        card_type="ability",
+        cost="",
+        category="Tactician",
+        tags=["Ranged"],
+        meta={"distance": "Ranged 10"},
+        body_md="",
+    )
+    eff_mark, _ = effective_draw_steel_distance(mark_card, vd)
+    assert eff_mark == "Ranged 10"
+    assert draw_steel_live_hint(mark_card, vd) == ""
+
+    # Sniper's own Kit Signature Ability ("Patient Shot") already has Ranged 15 baked in — do NOT double-add!
+    patient_shot = SimpleNamespace(
+        card_type="ability",
+        cost="Signature",
+        category="Kit: Sniper",
+        tags=["Ranged", "Strike", "Weapon"],
+        meta={"distance": "Ranged 15"},
+        body_md="",
+    )
+    eff_ps, tip_ps = effective_draw_steel_distance(patient_shot, vd)
+    assert eff_ps == "Ranged 15"
+    assert "Sniper" in tip_ps
+
+    # Shining Armor's Signature Ability ("Protective Attack") gets Blade of the Luxurious Fop (+1/+1/+1 + card note),
+    # without double-counting Shining Armor's own +2/+2/+2!
+    protective_attack = SimpleNamespace(
+        card_type="ability",
+        cost="Signature",
+        category="Shining Armor",
+        tags=["Melee", "Strike", "Weapon"],
+        meta={"distance": "Melee 1"},
+        body_md="",
+    )
+    assert "Mod Melee: +1/+1/+1" in draw_steel_live_hint(protective_attack, vd)
+    notes_pa = matching_card_notes(protective_attack, vd)
+    assert len(notes_pa) == 1
+    assert notes_pa[0]["source"] == "Blade of the Luxurious Fop"
+    assert "Shift 1 square" in notes_pa[0]["note"]
+    # Ranged Free Strike should NOT receive melee_weapon card note
+    assert matching_card_notes(ranged_fs, vd) == []
+
+    # Skill notes propagated
+    intrigue = next(g for g in vd["skills_by_group"] if g["group"] == "Intrigue")
+    alertness = next(s for s in intrigue["skills"] if s["name"] == "Alertness")
+    assert alertness["proficient"] is True
+    assert alertness["note"] == "Edge in natural environments (Danger Sense)"
+    assert len(vd["annotated_skills"]) == 1
+    assert vd["annotated_skills"][0]["name"] == "Alertness"

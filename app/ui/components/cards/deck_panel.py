@@ -19,13 +19,16 @@ from app.schemas.card_systems import CardSystemConfig
 from app.schemas.cards import CharacterCardCreate, CharacterCardUpdate
 from app.services.card_service import (
     CardServiceError,
+    add_card_from_catalog,
     create_character_card,
     delete_character_card,
     list_character_cards,
+    list_global_cards,
     reorder_character_cards,
     swap_character_card_zones,
     update_character_card,
 )
+from app.services.character_seeding import modifier_from_kit_card
 from app.services.session import service_session
 from app.ui.async_helpers import defer_load, single_flight
 from app.ui.components.cards.card_editor import open_card_editor_dialog
@@ -288,6 +291,8 @@ def _render_cards_tab(
 
         open_card_editor_dialog(config=config, mode="character", existing=card, on_submit=_submit)
 
+    state["open_edit_card"] = _open_edit
+
     def _open_new_custom() -> None:
         default_cat = getattr(state["cs"], "hero_class", "") or ""
 
@@ -350,6 +355,30 @@ def _render_cards_tab(
                 on_added=_reload_cards,
             )
             return
+        async def _equip_kit_from_catalog(kit_row) -> None:
+            if not callable(on_save_char):
+                return
+            mod_dict = modifier_from_kit_card(kit_row)
+            mods = [m.model_dump() for m in state["cs"].modifiers]
+            mods.append(mod_dict)
+            await on_save_char({"modifiers": mods})
+            sig_title = str((kit_row.meta or {}).get("signature_ability_title") or "").strip()
+            if sig_title:
+                async with service_session() as session:
+                    ab_rows = await list_global_cards(
+                        session,
+                        user,
+                        source=config.style.value,
+                        card_type="ability",
+                        search=sig_title,
+                        limit=25,
+                    )
+                    match = next((a for a in ab_rows if a.title.lower() == sig_title.lower()), None)
+                    if match is not None:
+                        await add_card_from_catalog(session, char_id, match.id, user, zone="pinned")
+            notify_success(f"Equipped Kit '{kit_row.title}'" + (f" & pinned '{sig_title}'" if sig_title else ""))
+            await _reload_cards()
+
         default_cat = getattr(state["cs"], "hero_class", "") or ""
         await open_catalog_picker_dialog(
             char_id=char_id,
@@ -359,6 +388,7 @@ def _render_cards_tab(
             default_card_type="ability",
             default_category=default_cat,
             on_added=_reload_cards,
+            on_equip_kit=_equip_kit_from_catalog if callable(on_save_char) else None,
         )
 
     state["open_card_catalog_picker"] = _open_picker
@@ -420,7 +450,9 @@ def _render_cards_tab(
                             icon="edit",
                             on_click=lambda c=card: _open_edit(c),
                             color=None,
-                        ).props("flat round dense size=xs").classes("text-slate-400 hover:text-white").tooltip("Edit card")
+                        ).props(f'flat round dense size=xs aria-label="Edit {card.title}"').classes(
+                            "text-slate-400 hover:text-white"
+                        ).tooltip("Edit card")
 
                         ui.button(
                             icon="content_copy",
@@ -585,6 +617,7 @@ def _render_cards_tab(
                         str((r.meta or {}).get("tier1") or ""),
                         str((r.meta or {}).get("tier2") or ""),
                         str((r.meta or {}).get("tier3") or ""),
+                        str((r.meta or {}).get("player_note") or ""),
                     ]
                 ).lower()
                 if q not in hay:
@@ -653,5 +686,6 @@ def _render_cards_tab(
             )
 
     _deck_section()
+    state["refresh_cards_deck"] = _deck_section.refresh
     defer_load(_reload_cards)
     return _deck_section

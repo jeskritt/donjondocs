@@ -41,7 +41,17 @@ def open_card_editor_dialog(
         if existing is not None
         else (default_card_type if default_card_type in type_options else config.card_types[0].key)
     )
+    if init_type not in type_options:
+        type_options[init_type] = init_type.replace("_", " ").title()
     init_meta = dict(existing.meta or {}) if existing is not None else {}
+    init_subtype = (
+        str(existing.subtype or "")
+        if existing is not None
+        else ("Main Action" if init_type == "ability" else "")
+    )
+    subtype_options = [""] + list(config.subtype_options)
+    if init_subtype and init_subtype not in subtype_options:
+        subtype_options.append(init_subtype)
     zone_options = {z.key: z.label for z in config.zones}
     init_zone = (
         existing.zone
@@ -79,8 +89,8 @@ def open_card_editor_dialog(
 
         with ui.row().classes("w-full gap-2 flex-wrap"):
             subtype_in = ui.select(
-                options=[""] + list(config.subtype_options),
-                value=(existing.subtype if existing else ("Main Action" if init_type == "ability" else "")),
+                options=subtype_options,
+                value=init_subtype,
                 label="Subtype / Action",
                 new_value_mode="add-unique",
                 with_input=True,
@@ -211,9 +221,13 @@ def open_card_editor_dialog(
                 "text-xs font-bold uppercase tracking-wider text-purple-300"
             )
             with ui.row().classes("w-full gap-2 flex-wrap"):
+                init_dh_dom = str(init_meta.get("domain") or (existing.category if existing and existing.card_type == "domain" else ""))
+                dh_dom_opts = [""] + sorted(DAGGERHEART_DOMAINS.keys())
+                if init_dh_dom and init_dh_dom not in dh_dom_opts:
+                    dh_dom_opts.append(init_dh_dom)
                 dh_fields["domain"] = ui.select(
-                    options=[""] + sorted(DAGGERHEART_DOMAINS.keys()),
-                    value=str(init_meta.get("domain") or (existing.category if existing and existing.card_type == "domain" else "")),
+                    options=dh_dom_opts,
+                    value=init_dh_dom,
                     label="Domain",
                     new_value_mode="add-unique",
                     with_input=True,
@@ -225,9 +239,13 @@ def open_card_editor_dialog(
                     max=12,
                     step=1,
                 ).props("dense outlined dark").classes("w-40")
+                init_dh_sc = str(init_meta.get("spellcast_trait") or "")
+                dh_sc_opts = [""] + [lbl for _, lbl, _ in DAGGERHEART_TRAITS]
+                if init_dh_sc and init_dh_sc not in dh_sc_opts:
+                    dh_sc_opts.append(init_dh_sc)
                 dh_fields["spellcast_trait"] = ui.select(
-                    options=[""] + [lbl for _, lbl, _ in DAGGERHEART_TRAITS],
-                    value=str(init_meta.get("spellcast_trait") or ""),
+                    options=dh_sc_opts,
+                    value=init_dh_sc,
                     label="Spellcast Trait (Subclass)",
                 ).props("dense outlined dark").classes("flex-1 min-w-[150px]")
                 dh_fields["token_label"] = ui.input(
@@ -246,6 +264,14 @@ def open_card_editor_dialog(
         _sync_ds_box()
         _sync_dh_box()
         type_sel.on_value_change(lambda _: (_sync_ds_box(), _sync_dh_box()))
+
+        player_note_in = None
+        if mode == "character":
+            player_note_in = ui.input(
+                "Personal Note / Choice Annotation (optional)",
+                value=str(init_meta.get("player_note") or ""),
+                placeholder="e.g. Chosen Damage Immunity: Fire, or house-rule reminder…",
+            ).props("dense outlined dark").classes("w-full")
 
         body_in = ui.textarea(
             "Effect / Rules Body (Markdown supported)",
@@ -319,6 +345,13 @@ def open_card_editor_dialog(
                     meta["token_label"] = tl_val
                 else:
                     meta.pop("token_label", None)
+
+            if player_note_in is not None:
+                pnote = (player_note_in.value or "").strip()
+                if pnote:
+                    meta["player_note"] = pnote
+                else:
+                    meta.pop("player_note", None)
 
             lvl_val = int(level_in.value) if level_in.value not in (None, "") else None
             tags_list = [t.strip() for t in (tags_in.value or "").split(",") if t.strip()]

@@ -194,6 +194,14 @@ async def character_sheet_page(char_id: str):
                 fn.refresh()
             except Exception:
                 pass
+        # Keep Draw Steel card face live hints, auto-ranges, and modifier notes in sync when stats/kits change.
+        if is_draw_steel and state.get("cards_loaded"):
+            refresh_deck = state.get("refresh_cards_deck")
+            if callable(refresh_deck):
+                try:
+                    refresh_deck()
+                except Exception:
+                    pass
 
     async def _save(updates: dict):
         # Class changes on 5e-family sheets re-seed hit dice / saves / profs from GlobalClass in DB.

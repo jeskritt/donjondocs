@@ -239,28 +239,42 @@ class DrawSteelCondition(BaseModel):
 
 
 class DrawSteelModifier(BaseModel):
-    """An active Kit, Enchantment, Prayer, Augmentation, Ward, or other combat modifier.
+    """An active Kit, Treasure, Enchantment, Prayer, Augmentation, Ward, or other combat modifier.
 
     Multiple entries are supported so Tacticians (Field Arsenal: 2 Kits) and heroes
-    stacking a Kit + supernatural Ward/Treasure bonus can track each source cleanly.
+    stacking a Kit + magic Treasures / Wards / Enchantments can track each source cleanly.
     """
 
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     modifier_kind: Literal[
-        "Kit", "Enchantment", "Prayer", "Augmentation", "Ward", "Other"
+        "Kit", "Treasure", "Enchantment", "Prayer", "Augmentation", "Ward", "Other"
     ] = "Kit"
     weapon_implement: str = ""
     armor: str = ""
+    stamina_bonus: int = 0  # Flat Stamina bonus (e.g. Bloodbound Band +6)
     stamina_per_echelon: int = 0
+    recoveries_bonus: int = 0
+    recovery_value_bonus: int = 0
     speed_bonus: int = 0
     stability_bonus: int = 0
     disengage_bonus: int = 0
-    melee_damage_bonus: str = ""  # e.g. "+2/+2/+2"
-    ranged_damage_bonus: str = ""  # e.g. "+1/+1/+1"
+    melee_damage_bonus: str = ""  # e.g. "+2/+2/+2" or "+1"
+    ranged_damage_bonus: str = ""  # e.g. "+1/+1/+1" or "+1"
     melee_distance_bonus: int = 0
     ranged_distance_bonus: int = 0
     area_bonus: int = 0
+    card_note: str = ""  # Short reminder shown on matching ability cards
+    card_note_scope: Literal[
+        "none",
+        "melee_weapon",
+        "ranged_weapon",
+        "weapon",
+        "magic",
+        "psionic",
+        "area",
+        "all_abilities",
+    ] = "none"
     benefits_md: str = ""
     active: bool = True
 
@@ -329,6 +343,7 @@ class DrawSteelCharacter(BaseModel):
 
     # Skills & Background
     skills: list[str] = Field(default_factory=list)
+    skill_notes: dict[str, str] = Field(default_factory=dict)
     culture_environment: str = ""
     culture_organization: str = ""
     culture_upbringing: str = ""

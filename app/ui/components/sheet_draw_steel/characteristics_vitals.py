@@ -242,8 +242,18 @@ def _render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _
                         ui.label(f"Strong {pot['strong']}").classes("text-rose-300 font-bold")
 
                 # Progression quick strip
+                xp_next = vd.get("top_bar", {}).get("xp_next_level")
+                xp_label = f"XP: {cs.xp} / {xp_next} (Lvl {cs.level + 1})" if xp_next is not None else f"XP: {cs.xp}"
                 with ui.row().classes("w-full justify-between items-center pt-1 text-xs text-slate-400"):
-                    ui.label(f"XP: {cs.xp}").classes("font-semibold text-slate-200")
+                    with ui.row().classes("items-center gap-1"):
+                        ui.label(xp_label).classes("font-semibold text-indigo-300 cursor-pointer").on(
+                            "click", _open_vitals_edit_dialog
+                        ).tooltip("Click to edit XP & progression")
+                        render_pm_adjuster(
+                            lambda d: _save({"xp": max(0, int(state["cs"].xp) + d)}),
+                            minus_tooltip="-1 XP",
+                            plus_tooltip="+1 XP",
+                        )
                     with ui.row().classes("items-center gap-1"):
                         ui.label(f"Hero Tokens: {cs.hero_tokens}").classes("font-semibold text-cyan-300")
                         render_pm_adjuster(
@@ -270,11 +280,12 @@ def _render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _
                 ratio = max(0.0, min(1.0, vitals["stamina_current"] / max(1, vitals["stamina_max"])))
 
                 with ui.row().classes("w-full items-baseline justify-between"):
-                    kit_tip = (
-                        f"Base {vitals['stamina_base_max']} + Kit {vitals['stamina_kit_bonus']}"
-                        if vitals["stamina_kit_bonus"]
-                        else f"Base Max {vitals['stamina_base_max']}"
-                    )
+                    stam_parts = [f"Base {vitals['stamina_base_max']}"]
+                    if vitals.get("stamina_kit_bonus"):
+                        stam_parts.append(f"Kit {vitals['stamina_kit_bonus']:+d}")
+                    if vitals.get("stamina_other_bonus"):
+                        stam_parts.append(f"Mod {vitals['stamina_other_bonus']:+d}")
+                    kit_tip = " ".join(stam_parts)
                     ui.label(f"{vitals['stamina_current']} / {vitals['stamina_max']}").classes(
                         "text-3xl font-bold text-white cursor-help"
                     ).tooltip(kit_tip)
@@ -303,16 +314,30 @@ def _render_draw_steel_characteristics_and_vitals(state, char_id, user, _save, _
                     ).props("unelevated dense no-caps").classes("bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 flex-1")
 
                 # Recoveries + 1-click Catch Breath
+                recov_tip = (
+                    f"Base {vitals['recoveries_base_max']} {vitals['recoveries_bonus']:+d} Mod"
+                    if vitals.get("recoveries_bonus")
+                    else f"Base Max {vitals['recoveries_base_max']}"
+                )
+                rval_tip = (
+                    f"Manual override ({vitals['recovery_value_override']})"
+                    if vitals.get("recovery_value_override") is not None
+                    else (
+                        f"Floor(Stamina / 3) {vitals['recovery_value_bonus']:+d} Mod"
+                        if vitals.get("recovery_value_bonus")
+                        else "Floor(Max Stamina / 3)"
+                    )
+                )
                 with ui.row().classes(
                     "w-full items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800"
                 ):
                     with ui.column().classes("gap-0"):
                         ui.label(
                             f"Recoveries: {vitals['recoveries_current']} / {vitals['recoveries_max']}"
-                        ).classes("text-xs font-bold text-sky-300")
+                        ).classes("text-xs font-bold text-sky-300 cursor-help").tooltip(recov_tip)
                         ui.label(f"Recovery Value: +{vitals['recovery_value']} Stamina").classes(
-                            "text-[11px] text-slate-400"
-                        )
+                            "text-[11px] text-slate-400 cursor-help"
+                        ).tooltip(rval_tip)
                     ui.button(
                         "Catch Breath",
                         icon="healing",

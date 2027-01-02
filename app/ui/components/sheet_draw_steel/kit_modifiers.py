@@ -20,7 +20,26 @@ from app.ui.components.sheet.helpers import render_plain_markdown
 from app.ui.theme import DIALOG_CARD_STYLE, notify_error, notify_success
 
 
-_MODIFIER_KINDS = ("Kit", "Enchantment", "Prayer", "Augmentation", "Ward", "Other")
+_MODIFIER_KINDS = ("Kit", "Treasure", "Enchantment", "Prayer", "Augmentation", "Ward", "Other")
+_CARD_NOTE_SCOPES: dict[str, str] = {
+    "none": "None (do not show on cards)",
+    "melee_weapon": "Melee Weapon Abilities",
+    "ranged_weapon": "Ranged Weapon Abilities",
+    "weapon": "All Weapon Abilities",
+    "magic": "Magic Abilities",
+    "psionic": "Psionic Abilities",
+    "area": "Area Abilities",
+    "all_abilities": "All Abilities",
+}
+_MODIFIER_KIND_COLORS: dict[str, str] = {
+    "Kit": "amber-9",
+    "Treasure": "indigo-8",
+    "Enchantment": "purple-8",
+    "Prayer": "cyan-9",
+    "Augmentation": "teal-9",
+    "Ward": "blue-grey-8",
+    "Other": "grey-8",
+}
 
 
 def _render_draw_steel_kits(state, char_id, user, _save):
@@ -47,7 +66,10 @@ def _render_draw_steel_kits(state, char_id, user, _save):
         with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
             "w-full max-w-xl p-5 gap-3"
         ).style(DIALOG_CARD_STYLE):
-            ui.label("Pick Kit from Catalog").classes("text-lg font-bold text-white")
+            ui.label("Add Kit from Catalog").classes("text-lg font-bold text-white")
+            ui.label(
+                "Adds a Kit to your active modifiers (Tactician Field Arsenal supports 2 active Kits — highest bonus of each type applies)."
+            ).classes("text-xs text-slate-400")
             kit_sel = ui.select(
                 options=list(kit_by_title.keys()),
                 value=selected_title["val"],
@@ -125,15 +147,19 @@ def _render_draw_steel_kits(state, char_id, user, _save):
         with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
             "w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 gap-3"
         ).style(DIALOG_CARD_STYLE):
-            ui.label("Edit Modifier" if is_edit else "Add Custom Kit / Modifier").classes("text-lg font-bold text-white")
+            ui.label("Edit Modifier / Magic Item" if is_edit else "Add Custom Modifier / Magic Item").classes(
+                "text-lg font-bold text-white"
+            )
 
             with ui.row().classes("w-full gap-2"):
-                name_in = ui.input("Name *", value=(existing.name if existing else "")).props(
-                    "dense outlined dark"
-                ).classes("flex-[2]")
+                name_in = ui.input(
+                    "Name *",
+                    value=(existing.name if existing else ""),
+                    placeholder="e.g. Bloodbound Band, Blade of the Luxurious Fop…",
+                ).props("dense outlined dark").classes("flex-[2]")
                 kind_sel = ui.select(
                     options=list(_MODIFIER_KINDS),
-                    value=(existing.modifier_kind if existing else "Kit"),
+                    value=(existing.modifier_kind if existing else "Treasure"),
                     label="Kind",
                 ).props("dense outlined dark").classes("flex-1")
 
@@ -141,34 +167,56 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                 wpn_in = ui.input("Weapon / Implement", value=(existing.weapon_implement if existing else "")).props(
                     "dense outlined dark"
                 ).classes("flex-1")
-                arm_in = ui.input("Armor / Ward", value=(existing.armor if existing else "")).props(
+                arm_in = ui.input("Armor / Ward / Slot", value=(existing.armor if existing else "")).props(
                     "dense outlined dark"
                 ).classes("flex-1")
 
+            ui.label("Stamina & Recoveries").classes("text-[11px] font-bold uppercase tracking-wider text-emerald-300")
             with ui.row().classes("w-full gap-2 flex-wrap"):
-                stam_in = ui.number("Stamina / Echelon", value=(existing.stamina_per_echelon if existing else 0), step=1).props(
-                    "dense outlined dark"
-                ).classes("w-32")
+                stam_flat_in = ui.number(
+                    "Flat Stamina +",
+                    value=(existing.stamina_bonus if existing else 0),
+                    step=1,
+                ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
+                stam_in = ui.number(
+                    "Stamina / Ech",
+                    value=(existing.stamina_per_echelon if existing else 0),
+                    step=1,
+                ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
+                recov_in = ui.number(
+                    "Recoveries +",
+                    value=(existing.recoveries_bonus if existing else 0),
+                    step=1,
+                ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
+                rval_in = ui.number(
+                    "Recov Value +",
+                    value=(existing.recovery_value_bonus if existing else 0),
+                    step=1,
+                ).props("dense outlined dark").classes("flex-1 min-w-[110px]")
+
+            ui.label("Movement & Tactical").classes("text-[11px] font-bold uppercase tracking-wider text-amber-300")
+            with ui.row().classes("w-full gap-2 flex-wrap"):
                 spd_in = ui.number("Speed +", value=(existing.speed_bonus if existing else 0), step=1).props(
                     "dense outlined dark"
-                ).classes("w-24")
+                ).classes("flex-1 min-w-[90px]")
                 stb_in = ui.number("Stability +", value=(existing.stability_bonus if existing else 0), step=1).props(
                     "dense outlined dark"
-                ).classes("w-28")
+                ).classes("flex-1 min-w-[90px]")
                 dis_in = ui.number("Disengage +", value=(existing.disengage_bonus if existing else 0), step=1).props(
                     "dense outlined dark"
-                ).classes("w-28")
+                ).classes("flex-1 min-w-[90px]")
 
+            ui.label("Weapon Damage & Distance").classes("text-[11px] font-bold uppercase tracking-wider text-rose-300")
             with ui.row().classes("w-full gap-2 flex-wrap"):
                 mdmg_in = ui.input(
-                    "Melee Dmg (+t1/+t2/+t3)",
+                    "Melee Dmg (+1 or +2/+2/+2)",
                     value=(existing.melee_damage_bonus if existing else ""),
-                    placeholder="+2/+2/+2",
+                    placeholder="+1 or +2/+2/+2",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
                 rdmg_in = ui.input(
-                    "Ranged Dmg (+t1/+t2/+t3)",
+                    "Ranged Dmg (+1 or +1/+1/+1)",
                     value=(existing.ranged_damage_bonus if existing else ""),
-                    placeholder="+1/+1/+1",
+                    placeholder="+1 or +1/+1/+1",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
 
             with ui.row().classes("w-full gap-2"):
@@ -182,6 +230,19 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     "dense outlined dark"
                 ).classes("flex-1")
 
+            ui.label("Ability Card Label / Reminder").classes("text-[11px] font-bold uppercase tracking-wider text-indigo-300")
+            with ui.row().classes("w-full gap-2 flex-wrap"):
+                scope_sel = ui.select(
+                    options=_CARD_NOTE_SCOPES,
+                    value=(existing.card_note_scope if existing and existing.card_note_scope in _CARD_NOTE_SCOPES else "none"),
+                    label="Show Note On Cards",
+                ).props("dense outlined dark").classes("w-52")
+                cnote_in = ui.input(
+                    "Card Note (shown on matching ability cards)",
+                    value=(existing.card_note if existing else ""),
+                    placeholder="e.g. Shift 1 square whenever you deal rolled damage",
+                ).props("dense outlined dark").classes("flex-1 min-w-[200px]")
+
             ben_in = ui.textarea(
                 "Benefits / Notes (Markdown)",
                 value=(existing.benefits_md if existing else ""),
@@ -192,13 +253,27 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                 if not title:
                     notify_error("Modifier name is required.")
                     return
+                cnote_val = (cnote_in.value or "").strip()
+                scope_val = str(scope_sel.value or "none")
+                # If the user typed a card note without picking a scope, default to melee_weapon or weapon?
+                # Better: leave scope explicit, or if they picked none and typed a note, default to all_abilities so it's visible!
+                if cnote_val and scope_val == "none":
+                    if (mdmg_in.value or "").strip() and not (rdmg_in.value or "").strip():
+                        scope_val = "melee_weapon"
+                    elif (rdmg_in.value or "").strip() and not (mdmg_in.value or "").strip():
+                        scope_val = "ranged_weapon"
+                    else:
+                        scope_val = "all_abilities"
                 entry = {
                     "id": existing.id if existing else str(uuid.uuid4()),
                     "name": title,
-                    "modifier_kind": str(kind_sel.value or "Kit"),
+                    "modifier_kind": str(kind_sel.value or "Treasure"),
                     "weapon_implement": (wpn_in.value or "").strip(),
                     "armor": (arm_in.value or "").strip(),
+                    "stamina_bonus": int(stam_flat_in.value or 0),
                     "stamina_per_echelon": int(stam_in.value or 0),
+                    "recoveries_bonus": int(recov_in.value or 0),
+                    "recovery_value_bonus": int(rval_in.value or 0),
                     "speed_bonus": int(spd_in.value or 0),
                     "stability_bonus": int(stb_in.value or 0),
                     "disengage_bonus": int(dis_in.value or 0),
@@ -207,6 +282,8 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     "melee_distance_bonus": int(mdist_in.value or 0),
                     "ranged_distance_bonus": int(rdist_in.value or 0),
                     "area_bonus": int(area_in.value or 0),
+                    "card_note": cnote_val,
+                    "card_note_scope": scope_val,
                     "benefits_md": (ben_in.value or "").strip(),
                     "active": existing.active if existing else True,
                 }
@@ -243,16 +320,26 @@ def _render_draw_steel_kits(state, char_id, user, _save):
 
         with ui.card().classes("w-full p-4 gap-3 bg-[#1a1a28] border border-slate-700/70"):
             with ui.row().classes("w-full items-center justify-between gap-2 flex-wrap"):
-                with ui.row().classes("items-center gap-2"):
+                with ui.row().classes("items-center gap-2 flex-wrap"):
                     ui.icon("shield", size="18px").classes("text-amber-400")
-                    ui.label("Kit & Combat Modifiers").classes("text-base font-bold text-white")
+                    ui.label("Kits, Magic Items & Combat Modifiers").classes("text-base font-bold text-white")
+                    if cs.hero_class.strip().lower() == "tactician" and bonuses.get("kit_count", 0) < 2:
+                        ui.badge(
+                            f"Field Arsenal: {bonuses.get('kit_count', 0)}/2 Kits",
+                            color="amber-9",
+                        ).classes("text-[10px]").tooltip(
+                            "Click 'Add Kit' to equip a second Kit (Field Arsenal)."
+                        )
                 with ui.row().classes("items-center gap-1.5"):
-                    ui.button("Pick Kit", icon="auto_awesome", on_click=_open_kit_picker, color=None).props(
+                    ui.button("Add Kit", icon="auto_awesome", on_click=_open_kit_picker, color=None).props(
                         "unelevated dense no-caps size=sm"
                     ).classes("bg-amber-700 hover:bg-amber-600 text-white px-2.5")
-                    ui.button("Custom Modifier", icon="add", on_click=lambda: _open_modifier_editor(None), color=None).props(
-                        "outline dense no-caps size=sm"
-                    ).classes("text-slate-200 border-slate-600 px-2.5")
+                    ui.button(
+                        "Add Modifier / Item",
+                        icon="add",
+                        on_click=lambda: _open_modifier_editor(None),
+                        color=None,
+                    ).props("outline dense no-caps size=sm").classes("text-slate-200 border-slate-600 px-2.5")
 
             # Active combined combat damage / bonus summary
             if bonuses["active_count"] > 0:
@@ -264,23 +351,27 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     if bonuses["ranged_damage_display"]:
                         ui.label(f"Ranged Dmg: {bonuses['ranged_damage_display']}").classes("font-bold text-sky-300")
                     if bonuses["stamina_bonus"]:
-                        ui.label(f"Stamina +{bonuses['stamina_bonus']}").classes("font-semibold text-emerald-300")
+                        ui.label(f"Stamina {bonuses['stamina_bonus']:+d}").classes("font-semibold text-emerald-300")
+                    if bonuses.get("recoveries_bonus"):
+                        ui.label(f"Recoveries {bonuses['recoveries_bonus']:+d}").classes("font-semibold text-sky-300")
+                    if bonuses.get("recovery_value_bonus"):
+                        ui.label(f"Recov Value {bonuses['recovery_value_bonus']:+d}").classes("font-semibold text-teal-300")
                     if bonuses["speed_bonus"]:
-                        ui.label(f"Speed +{bonuses['speed_bonus']}").classes("font-semibold text-amber-300")
+                        ui.label(f"Speed {bonuses['speed_bonus']:+d}").classes("font-semibold text-amber-300")
                     if bonuses["stability_bonus"]:
-                        ui.label(f"Stability +{bonuses['stability_bonus']}").classes("font-semibold text-purple-300")
+                        ui.label(f"Stability {bonuses['stability_bonus']:+d}").classes("font-semibold text-purple-300")
                     if bonuses["disengage_bonus"]:
-                        ui.label(f"Disengage +{bonuses['disengage_bonus']}").classes("font-semibold text-cyan-300")
+                        ui.label(f"Disengage {bonuses['disengage_bonus']:+d}").classes("font-semibold text-cyan-300")
                     if bonuses["melee_distance_bonus"]:
-                        ui.label(f"Melee Dist +{bonuses['melee_distance_bonus']}").classes("text-slate-300")
+                        ui.label(f"Melee Dist {bonuses['melee_distance_bonus']:+d}").classes("text-slate-300")
                     if bonuses["ranged_distance_bonus"]:
-                        ui.label(f"Ranged Dist +{bonuses['ranged_distance_bonus']}").classes("text-slate-300")
+                        ui.label(f"Ranged Dist {bonuses['ranged_distance_bonus']:+d}").classes("text-slate-300")
                     if bonuses["area_bonus"]:
-                        ui.label(f"Area +{bonuses['area_bonus']}").classes("text-slate-300")
+                        ui.label(f"Area {bonuses['area_bonus']:+d}").classes("text-slate-300")
 
             if not cs.modifiers:
                 ui.label(
-                    "No Kit or Modifier active. Pick a Kit from the catalog or add an Enchantment, Prayer, Augmentation, or Ward."
+                    "No Kit or Modifier active. Click 'Add Kit' from the catalog (Tacticians can add 2 Kits) or 'Add Modifier / Item' for magic Treasures, Wards, or Enchantments."
                 ).classes("text-xs text-slate-400")
                 return
 
@@ -293,7 +384,10 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                         with ui.row().classes("w-full items-center justify-between gap-2"):
                             with ui.row().classes("items-center gap-2 flex-wrap"):
                                 ui.label(mod.name).classes("text-sm font-bold text-white")
-                                ui.badge(mod.modifier_kind, color="amber-9").classes("text-[10px]")
+                                ui.badge(
+                                    mod.modifier_kind,
+                                    color=_MODIFIER_KIND_COLORS.get(mod.modifier_kind, "amber-9"),
+                                ).classes("text-[10px]")
                                 if mod.weapon_implement:
                                     ui.label(mod.weapon_implement).classes("text-xs text-slate-400")
                             with ui.row().classes("items-center gap-1"):
@@ -311,6 +405,43 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                                     on_click=lambda mid=mod.id: _delete_mod(mid),
                                     color=None,
                                 ).props("flat round dense size=xs").classes("text-slate-500 hover:text-red-400")
+
+                        stat_chips: list[str] = []
+                        if mod.stamina_bonus:
+                            stat_chips.append(f"Stamina {mod.stamina_bonus:+d}")
+                        if mod.stamina_per_echelon:
+                            stat_chips.append(f"Stamina {mod.stamina_per_echelon:+d}/ech")
+                        if mod.recoveries_bonus:
+                            stat_chips.append(f"Recoveries {mod.recoveries_bonus:+d}")
+                        if mod.recovery_value_bonus:
+                            stat_chips.append(f"Recov Val {mod.recovery_value_bonus:+d}")
+                        if mod.melee_damage_bonus:
+                            stat_chips.append(f"Melee {mod.melee_damage_bonus}")
+                        if mod.ranged_damage_bonus:
+                            stat_chips.append(f"Ranged {mod.ranged_damage_bonus}")
+                        if mod.melee_distance_bonus:
+                            stat_chips.append(f"Melee Dist {mod.melee_distance_bonus:+d}")
+                        if mod.ranged_distance_bonus:
+                            stat_chips.append(f"Ranged Dist {mod.ranged_distance_bonus:+d}")
+                        if mod.speed_bonus:
+                            stat_chips.append(f"Speed {mod.speed_bonus:+d}")
+                        if mod.stability_bonus:
+                            stat_chips.append(f"Stability {mod.stability_bonus:+d}")
+                        if mod.disengage_bonus:
+                            stat_chips.append(f"Disengage {mod.disengage_bonus:+d}")
+                        if mod.area_bonus:
+                            stat_chips.append(f"Area {mod.area_bonus:+d}")
+                        if stat_chips:
+                            with ui.row().classes("w-full gap-1.5 flex-wrap"):
+                                for chip in stat_chips:
+                                    ui.label(chip).classes(
+                                        "text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-200 border border-slate-700/70"
+                                    )
+                        if mod.card_note and mod.card_note_scope != "none":
+                            scope_lbl = _CARD_NOTE_SCOPES.get(mod.card_note_scope, mod.card_note_scope)
+                            with ui.row().classes("w-full items-center gap-1.5 text-[11px] text-indigo-200"):
+                                ui.icon("auto_fix_high", size="13px").classes("text-indigo-300")
+                                ui.label(f"On {scope_lbl}: {mod.card_note}")
 
                         if mod.benefits_md:
                             with ui.element("div").classes("text-xs text-slate-300"):

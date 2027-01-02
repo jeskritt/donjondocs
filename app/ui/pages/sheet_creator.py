@@ -134,6 +134,7 @@ async def sheet_creator_page():
                         career=form["career"],
                         level=form["level"],
                         kit_name=form["kit_name"],
+                        second_kit_name=form.get("second_kit_name"),
                     )
                     notify_success(f"Created {form['name']}!")
                     ui.navigate.to(f"/character/{new_char.id}")
