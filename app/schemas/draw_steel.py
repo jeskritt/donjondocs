@@ -263,12 +263,14 @@ class DrawSteelModifier(BaseModel):
     ranged_damage_bonus: str = ""  # e.g. "+1/+1/+1" or "+1"
     melee_distance_bonus: int = 0
     ranged_distance_bonus: int = 0
+    ranged_ally_distance_bonus: int = 0
     area_bonus: int = 0
     card_note: str = ""  # Short reminder shown on matching ability cards
     card_note_scope: Literal[
         "none",
         "melee_weapon",
         "ranged_weapon",
+        "ranged_ally",
         "weapon",
         "magic",
         "psionic",

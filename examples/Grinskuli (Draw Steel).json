@@ -1,12 +1,12 @@
 {
   "version": 8,
-  "exported_at": "2027-01-02T00:42:53.539461+00:00",
+  "exported_at": "2027-01-02T01:08:25.468606+00:00",
   "name": "Grinskuli",
   "style": "Draw Steel",
   "character_data": {
     "name": "Grinskuli",
     "style": "Draw Steel",
-    "owner_id": "51a6f8c3-855f-41ad-8ec5-7b71cf8d4698",
+    "owner_id": null,
     "ancestry": "Dragon Knight",
     "size": "1M",
     "hero_class": "Tactician",
@@ -60,7 +60,8 @@
         "card_note": "",
         "card_note_scope": "none",
         "benefits_md": "*The Shining Armor kit provides the most protection a kit can afford, providing you with the sword, shield, and armor necessary to play the prototypical knight.*\n\n**Equipment:** You wear heavy armor and wield a shield and a medium weapon.\n\n**Bonuses:** Stamina +12/echelon \u2022 Stability +1 \u2022 Melee Damage +2/+2/+2\n\n**Signature Ability:** Protective Attack",
-        "active": true
+        "active": true,
+        "ranged_ally_distance_bonus": 0
       },
       {
         "id": "a8886ab0-9c39-4d2f-90d5-3e0338e34fb5",
@@ -83,7 +84,8 @@
         "card_note": "",
         "card_note_scope": "none",
         "benefits_md": "*The Rapid-Fire kit is for archers who want to deal maximum damage by shooting as many arrows as possible into nearby enemies. With this kit, your fighting technique focuses on peppering foes before they can get close enough to counterattack.*\n\n**Equipment:** You wear light armor and wield a bow.\n\n**Bonuses:** Stamina +3/echelon \u2022 Speed +1 \u2022 Disengage +1 \u2022 Ranged Damage +2/+2/+2 \u2022 Ranged Distance +7\n\n**Signature Ability:** Two Shot",
-        "active": true
+        "active": true,
+        "ranged_ally_distance_bonus": 0
       },
       {
         "id": "9665f51d-dde3-48a1-b7d3-20cbabd983f8",
@@ -106,7 +108,8 @@
         "card_note": "",
         "card_note_scope": "none",
         "benefits_md": "",
-        "active": true
+        "active": true,
+        "ranged_ally_distance_bonus": 0
       },
       {
         "id": "99921355-628b-4e0f-88ad-5deaad1fc4ee",
@@ -129,7 +132,8 @@
         "card_note": "",
         "card_note_scope": "none",
         "benefits_md": "",
-        "active": true
+        "active": true,
+        "ranged_ally_distance_bonus": 0
       },
       {
         "id": "bc851ff7-bdef-4e10-8c5f-1d9bf2bcaae1",
@@ -152,6 +156,55 @@
         "card_note": "Shift 1 square on rolled damage",
         "card_note_scope": "melee_weapon",
         "benefits_md": "",
+        "active": true,
+        "ranged_ally_distance_bonus": 0
+      },
+      {
+        "id": "7d4e9b2a-8c31-4f56-9a12-5e3c1b8f4d01",
+        "name": "Delian Knight Commander's Ring",
+        "modifier_kind": "Treasure",
+        "weapon_implement": "",
+        "armor": "",
+        "stamina_bonus": 0,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "ranged_ally_distance_bonus": 2,
+        "area_bonus": 0,
+        "card_note": "+2 distance on ranged ally/self abilities",
+        "card_note_scope": "ranged_ally",
+        "benefits_md": "While you wear this ring, the distance of ranged abilities that target only you or your allies increases by 2.",
+        "active": true
+      },
+      {
+        "id": "3b9c6e14-2f85-4a70-b8d3-1c4f9a2e6b02",
+        "name": "Delian Delver (Mail Breaker)",
+        "modifier_kind": "Other",
+        "weapon_implement": "",
+        "armor": "",
+        "stamina_bonus": 0,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": 0,
+        "stability_bonus": 0,
+        "disengage_bonus": 0,
+        "melee_damage_bonus": "",
+        "ranged_damage_bonus": "",
+        "melee_distance_bonus": 0,
+        "ranged_distance_bonus": 0,
+        "ranged_ally_distance_bonus": 0,
+        "area_bonus": 0,
+        "card_note": "+2 rolled melee damage vs Leader enemies",
+        "card_note_scope": "melee_weapon",
+        "benefits_md": "When you make a melee strike against a creature with a leader role, the strike gains a +2 rolled damage bonus.",
         "active": true
       }
     ],
@@ -166,9 +219,10 @@
       "Strategy"
     ],
     "skill_notes": {
-      "Alertness": "Edge"
+      "Alertness": "Edge in natural environments (Danger Sense)",
+      "Lie": "Edge to lie about or conceal your identity (Shrouded Memory)"
     },
-    "culture_environment": "Nomatic",
+    "culture_environment": "Nomadic",
     "culture_organization": "Bureaucratic",
     "culture_upbringing": "Martial",
     "languages": [
@@ -178,13 +232,38 @@
       "Anjali"
     ],
     "career": "Soldier (Page 66)",
-    "career_benefit": "intrigue skill (Tracking)\nExploration skill (Navigate)  \n+2 languages  \n+1 reknown  \none exploration perk",
-    "career_inciting_incident": "Stolen Valor\ncouldn't escape low birth, impersonated officer after his death  \nafter returning home people started asking questions. so I left to go adventuring",
-    "complication_name": "Lightening Soul (page240)",
-    "complication_benefit": "When I gain stam in combat gain a surge  \nWhen spending surge for damage, can convert damage to lightening",
-    "complication_drawback": "When we gain damage weakness 5",
-    "projects": [],
-    "gear_notes_md": "* Lucky dragon Coin",
+    "career_benefit": "Intrigue skill (Track)\nExploration skill (Navigate)\n+2 languages\n+1 renown\nOne exploration perk",
+    "career_inciting_incident": "Stolen Valor\nCouldn't escape low birth, impersonated an officer after his death.\nAfter returning home people started asking questions, so I left to go adventuring.",
+    "complication_name": "Lightning Soul (Page 240)",
+    "complication_benefit": "Whenever you regain Stamina in combat, you gain 1 surge.\nWhenever you spend a surge to deal extra damage, you can convert that damage to lightning damage.",
+    "complication_drawback": "Whenever you are wet, you have damage weakness 5.",
+    "projects": [
+      {
+        "id": "0be4d92b-cede-4e49-a163-ed3c940767bd",
+        "name": "Growth Potion",
+        "characteristic": "Reason",
+        "points_current": 0,
+        "points_goal": 45,
+        "notes": ""
+      },
+      {
+        "id": "dcfabac6-d74b-418a-a832-8ae20954b052",
+        "name": "Healing Potion",
+        "characteristic": "Reason",
+        "points_current": 0,
+        "points_goal": 45,
+        "notes": "Have materials for 3"
+      },
+      {
+        "id": "f72b25eb-89a8-41a0-a1ea-98d324ff45fc",
+        "name": "Unblinking Candle",
+        "characteristic": "Reason",
+        "points_current": 0,
+        "points_goal": 45,
+        "notes": ""
+      }
+    ],
+    "gear_notes_md": "* Lucky Dragon Coin",
     "biography_md": ""
   },
   "allies": [],
@@ -218,7 +297,7 @@
       "zone": "pinned",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": true,
+      "is_custom": false,
       "sort_order": 0
     },
     {
@@ -280,7 +359,7 @@
       "zone": "pinned",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": true,
+      "is_custom": false,
       "sort_order": 2
     },
     {
@@ -514,7 +593,7 @@
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": true,
+      "is_custom": false,
       "sort_order": 13
     },
     {
@@ -545,7 +624,7 @@
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": true,
+      "is_custom": false,
       "sort_order": 14
     },
     {
@@ -635,7 +714,7 @@
       "zone": "deck",
       "uses_current": null,
       "uses_max": null,
-      "is_custom": true,
+      "is_custom": false,
       "sort_order": 17
     },
     {
@@ -757,6 +836,99 @@
       "uses_max": null,
       "is_custom": false,
       "sort_order": 22
+    },
+    {
+      "card_type": "title",
+      "subtype": "Title",
+      "category": "Reward",
+      "title": "Violet's Savior",
+      "level": null,
+      "cost": "",
+      "tags": [],
+      "meta": {},
+      "body_md": "**Prerequisites:** You freed Violet and ended the ritual draining her life.\n\nYou have an edge on tests made to influence people from Broadhurst.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": true,
+      "sort_order": 23
+    },
+    {
+      "card_type": "title",
+      "subtype": "Title",
+      "category": "Reward",
+      "title": "Delian Delver",
+      "level": null,
+      "cost": "",
+      "tags": [],
+      "meta": {
+        "player_note": "Chosen: Mail Breaker (+2 rolled melee damage vs Leader)"
+      },
+      "body_md": "**Prerequisites:** Reach the final room in the Delian Tomb.\n\n**Effects:** Choose one of the following benefits:\n\n- [ ] **At Home in the Dungeon:** While in an artificial underground structure, you can't be surprised.\n- [ ] **Knight Scholar:** When negotiating with knights or other nobles who reached their standing through military service, your renown is considered 2 higher than usual.\n- [x] **Mail Breaker:** When you make a melee strike against a creature with a leader role, the strike gains a +2 rolled damage bonus.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": true,
+      "sort_order": 24
+    },
+    {
+      "card_type": "title",
+      "subtype": "Title",
+      "category": "Reward",
+      "title": "Courser: Chanterelle",
+      "level": null,
+      "cost": "",
+      "tags": [],
+      "meta": {
+        "player_note": "Chosen: Always in Twos (Aid Attack ally also gains a surge)"
+      },
+      "body_md": "**Prerequisites:** You were invited to join the Coursers and accepted.\n\n**Effect:** Choose one of the following benefits:\n\n- [x] **Always in Twos:** A creature who benefits from your Aid Attack maneuver also gains a surge.\n- [ ] **Nature Guide:** When you make a Reason test to identify an animal or plant and get a tier 1 result, you can reroll the test and must use the new result.\n- [ ] **One with the Wilderness:** While you are outdoors and not in a settlement, you can't be surprised.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": true,
+      "sort_order": 25
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Consumable",
+      "category": "1st Echelon",
+      "title": "Growth Potion",
+      "level": 1,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Potion"
+      ],
+      "meta": {
+        "echelon": 1,
+        "treasure_kind": "Consumable"
+      },
+      "body_md": "*This thick green liquid tastes of licorice and potatoes.*\n\n**Keywords:** Magic, Potion\n\n**Item Prerequisite:** A half-pound of seagrass\n\n**Project Source:** Texts or lore in Caelian\n\n**Project Roll Characteristic:** Reason or Intuition\n\n**Project Goal:** 45\n\n**Effect:** As a maneuver, you can drink this potion or pour it over an object of size 2 or smaller, causing the target's size to increase by 1(to a minimum size of 2). If you are the target, your Stamina maximum and Stability are doubled, you gain an edge on Might tests, and your weapon abilities that deal rolled damage gain a damage bonus equal to your highest characteristic score. You shrink back to your original size after 3 rounds, halving your current Stamina maximum and Stability, and losing the potion's other benefits. Objects maintain their new size permanently.",
+      "zone": "deck",
+      "uses_current": 1,
+      "uses_max": 1,
+      "is_custom": false,
+      "sort_order": 26
+    },
+    {
+      "card_type": "treasure",
+      "subtype": "Trinket",
+      "category": "Tactician",
+      "title": "Delian Knight Commander's Ring",
+      "level": null,
+      "cost": "",
+      "tags": [
+        "Magic",
+        "Ring"
+      ],
+      "meta": {},
+      "body_md": "**Item Prerequisite:** An emerald washed with a dragon's tear\n**Project Source:** Texts or lore in Caelian\n**Project Roll Characteristic:** Reason or Intuition\n**Project Goal:** 150\n\nWhile you wear this ring, the distance of ranged abilities that target only you or your allies increases by 2.",
+      "zone": "deck",
+      "uses_current": null,
+      "uses_max": null,
+      "is_custom": true,
+      "sort_order": 27
     }
   ]
 }

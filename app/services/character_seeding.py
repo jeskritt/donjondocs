@@ -434,6 +434,7 @@ def modifier_from_kit_card(kit_card) -> dict:
         "ranged_damage_bonus": str(meta.get("ranged_damage_bonus") or ""),
         "melee_distance_bonus": int(meta.get("melee_distance_bonus") or 0),
         "ranged_distance_bonus": int(meta.get("ranged_distance_bonus") or 0),
+        "ranged_ally_distance_bonus": int(meta.get("ranged_ally_distance_bonus") or 0),
         "area_bonus": int(meta.get("area_bonus") or 0),
         "card_note": "",
         "card_note_scope": "none",

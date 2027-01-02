@@ -333,3 +333,63 @@ def test_modifier_from_treasure_card_level_scaling_and_card_notes():
     assert "shift 1 square" in m2["card_note"].lower()
     assert modifier_from_treasure_card(sword, hero_level=6)["melee_damage_bonus"] == "+2"
     assert modifier_from_treasure_card(sword, hero_level=10)["melee_damage_bonus"] == "+3"
+
+    ring = SimpleNamespace(
+        title="Delian Knight Commander's Ring",
+        subtype="Trinket",
+        tags=["Magic", "Ring"],
+        body_md=(
+            "While you wear this ring, the distance of ranged abilities "
+            "that target only you or your allies increases by 2."
+        ),
+    )
+    mr = modifier_from_treasure_card(ring, hero_level=2)
+    assert mr["ranged_ally_distance_bonus"] == 2
+    assert mr["ranged_distance_bonus"] == 0
+    assert mr["card_note_scope"] == "ranged_ally"
+
+
+def test_grinskuli_example_json_and_ranged_ally_distance():
+    """Verify the repo example `examples/Grinskuli (Draw Steel).json` parses and applies all bonuses cleanly."""
+    import json
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    raw = json.loads(Path("examples/Grinskuli (Draw Steel).json").read_text(encoding="utf-8"))
+    cs = parse_character(SheetStyle.DRAW_STEEL, raw["character_data"])
+    vd = get_builder(cs).build()
+
+    assert vd["vitals"]["stamina_max"] == 54  # 30 base + 12 Shining Armor + 6 Shrouded Memory + 6 Bloodbound Band
+    assert vd["top_bar"]["xp"] == 25
+    assert vd["top_bar"]["xp_next_level"] == 32
+    assert vd["combat_bonuses"]["ranged_distance_bonus"] == 7
+    assert vd["combat_bonuses"]["ranged_ally_distance_bonus"] == 2
+    assert vd["combat_bonuses"]["melee_damage_display"] == "+3/+3/+3"
+    assert vd["combat_bonuses"]["ranged_damage_display"] == "+2/+2/+2"
+
+    cards_by_title = {c["title"]: SimpleNamespace(**c) for c in raw["cards"]}
+
+    # Ally-targeting ranged abilities get +2 from Delian Knight Commander's Ring
+    assert effective_draw_steel_distance(cards_by_title['"Strike Now!"'], vd)[0] == "Ranged 12"
+    assert effective_draw_steel_distance(cards_by_title["Advanced Tactics"], vd)[0] == "Ranged 12"
+    assert any(
+        n["source"] == "Delian Knight Commander's Ring"
+        for n in matching_card_notes(cards_by_title['"Strike Now!"'], vd)
+    )
+
+    # Mark targets "One creature" (not allies-only) -> stays Ranged 10 with no ring note
+    assert effective_draw_steel_distance(cards_by_title["Mark"], vd)[0] == "Ranged 10"
+    assert matching_card_notes(cards_by_title["Mark"], vd) == []
+
+    # Ranged Free Strike gets Rapid-Fire +7 (Ranged 5 -> Ranged 12), NOT the ally ring +2
+    assert effective_draw_steel_distance(cards_by_title["Ranged Free Strike"], vd)[0] == "Ranged 12"
+    # Two Shot already has Rapid-Fire +7 baked in -> stays Ranged 12
+    assert effective_draw_steel_distance(cards_by_title["Two Shot"], vd)[0] == "Ranged 12"
+    assert "Rapid-Fire (+2/+2/+2, Ranged +7) included" in draw_steel_live_hint(cards_by_title["Two Shot"], vd)
+
+    # Protective Attack shows Shining Armor included + Blade of the Luxurious Fop (+1) + both melee card notes
+    pa_hint = draw_steel_live_hint(cards_by_title["Protective Attack"], vd)
+    assert "Shining Armor (+2/+2/+2) included" in pa_hint
+    assert "Mod Melee: +1/+1/+1" in pa_hint
+    pa_note_sources = {n["source"] for n in matching_card_notes(cards_by_title["Protective Attack"], vd)}
+    assert pa_note_sources == {"Blade of the Luxurious Fop", "Delian Delver (Mail Breaker)"}

@@ -26,6 +26,7 @@ _CARD_NOTE_SCOPES: dict[str, str] = {
     "none": "None (do not show on cards)",
     "melee_weapon": "Melee Weapon Abilities",
     "ranged_weapon": "Ranged Weapon Abilities",
+    "ranged_ally": "Ranged Ally / Self Abilities",
     "weapon": "All Weapon Abilities",
     "magic": "Magic Abilities",
     "psionic": "Psionic Abilities",
@@ -228,16 +229,21 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     placeholder="+1 or +1/+1/+1",
                 ).props("dense outlined dark").classes("flex-1 min-w-[140px]")
 
-            with ui.row().classes("w-full gap-2"):
+            with ui.row().classes("w-full gap-2 flex-wrap"):
                 mdist_in = ui.number("Melee Dist +", value=int(seed.get("melee_distance_bonus") or 0), step=1).props(
                     "dense outlined dark"
-                ).classes("flex-1")
-                rdist_in = ui.number("Ranged Dist +", value=int(seed.get("ranged_distance_bonus") or 0), step=1).props(
+                ).classes("flex-1 min-w-[100px]")
+                rdist_in = ui.number("Ranged Wpn Dist +", value=int(seed.get("ranged_distance_bonus") or 0), step=1).props(
                     "dense outlined dark"
-                ).classes("flex-1")
+                ).classes("flex-1 min-w-[115px]")
+                rally_dist_in = ui.number(
+                    "Ranged Ally Dist +",
+                    value=int(seed.get("ranged_ally_distance_bonus") or 0),
+                    step=1,
+                ).props("dense outlined dark").classes("flex-1 min-w-[115px]")
                 area_in = ui.number("Area +", value=int(seed.get("area_bonus") or 0), step=1).props(
                     "dense outlined dark"
-                ).classes("flex-1")
+                ).classes("flex-1 min-w-[90px]")
 
             ui.label("Ability Card Label / Reminder").classes("text-[11px] font-bold uppercase tracking-wider text-indigo-300")
             init_scope = str(seed.get("card_note_scope") or "none")
@@ -291,6 +297,7 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                     "ranged_damage_bonus": (rdmg_in.value or "").strip(),
                     "melee_distance_bonus": int(mdist_in.value or 0),
                     "ranged_distance_bonus": int(rdist_in.value or 0),
+                    "ranged_ally_distance_bonus": int(rally_dist_in.value or 0),
                     "area_bonus": int(area_in.value or 0),
                     "card_note": cnote_val,
                     "card_note_scope": scope_val,
@@ -391,6 +398,8 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                         ui.label(f"Melee Dist {bonuses['melee_distance_bonus']:+d}").classes("text-slate-300")
                     if bonuses["ranged_distance_bonus"]:
                         ui.label(f"Ranged Dist {bonuses['ranged_distance_bonus']:+d}").classes("text-slate-300")
+                    if bonuses.get("ranged_ally_distance_bonus"):
+                        ui.label(f"Ranged Ally Dist {bonuses['ranged_ally_distance_bonus']:+d}").classes("text-cyan-300")
                     if bonuses["area_bonus"]:
                         ui.label(f"Area {bonuses['area_bonus']:+d}").classes("text-slate-300")
 
@@ -448,6 +457,8 @@ def _render_draw_steel_kits(state, char_id, user, _save):
                             stat_chips.append(f"Melee Dist {mod.melee_distance_bonus:+d}")
                         if mod.ranged_distance_bonus:
                             stat_chips.append(f"Ranged Dist {mod.ranged_distance_bonus:+d}")
+                        if mod.ranged_ally_distance_bonus:
+                            stat_chips.append(f"Ranged Ally Dist {mod.ranged_ally_distance_bonus:+d}")
                         if mod.speed_bonus:
                             stat_chips.append(f"Speed {mod.speed_bonus:+d}")
                         if mod.stability_bonus:
