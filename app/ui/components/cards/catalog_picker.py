@@ -39,6 +39,7 @@ async def open_catalog_picker_dialog(
     hero_level: int | None = None,
     on_added: Callable[[], Awaitable[None]],
     on_equip_kit: Callable[[object], Awaitable[None]] | None = None,
+    on_track_treasure: Callable[[object], None] | None = None,
 ) -> None:
     """Open the searchable split-pane Auto-Fill Card Catalog Picker dialog."""
     is_daggerheart = config.family == SystemFamily.DAGGERHEART
@@ -103,7 +104,8 @@ async def open_catalog_picker_dialog(
         picker_state["category"] = ""
     await _fetch_results()
 
-    with nicegui_context.client.content, ui.dialog() as dlg, ui.card().classes(
+    picker_client = nicegui_context.client
+    with picker_client.content, ui.dialog() as dlg, ui.card().classes(
         "w-full max-w-5xl max-h-[88vh] flex flex-col flex-nowrap p-5 gap-3"
     ).style(DIALOG_CARD_STYLE):
         with ui.row().classes("w-full items-center justify-between shrink-0"):
@@ -266,6 +268,31 @@ async def open_catalog_picker_dialog(
                                 on_click=_do_equip_kit,
                                 color=None,
                             ).props("unelevated no-caps").classes("bg-amber-700 hover:bg-amber-600 text-white px-4")
+                        if (
+                            config.family == SystemFamily.DRAW_STEEL
+                            and card.card_type == "treasure"
+                            and str(card.subtype or "").lower() != "consumable"
+                            and callable(on_track_treasure)
+                        ):
+                            async def _do_add_and_track(c=card) -> None:
+                                try:
+                                    async with service_session() as session:
+                                        await add_card_from_catalog(session, char_id, c.id, user, zone="deck")
+                                except CardServiceError as exc:
+                                    notify_error(exc.message)
+                                    return
+                                notify_success(f"Added '{c.title}'")
+                                dlg.close()
+                                await on_added()
+                                with picker_client.content:
+                                    on_track_treasure(c)
+
+                            ui.button(
+                                "Add & Track Bonuses",
+                                icon="auto_fix_high",
+                                on_click=_do_add_and_track,
+                                color=None,
+                            ).props("unelevated no-caps").classes("bg-indigo-700 hover:bg-indigo-600 text-white px-4")
                         ui.button(
                             "Add to Deck",
                             icon="add",

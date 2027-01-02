@@ -146,3 +146,17 @@ def test_draw_steel_tactician_dual_kits_xp_card_edit_modifiers_and_skill_notes(
     page.get_by_label("Personal Note / Choice Annotation (optional)").fill("Chosen Damage Immunity: Lightning")
     page.get_by_role("button", name="Save Changes").click()
     expect(page.get_by_text("Chosen Damage Immunity: Lightning").first).to_be_visible()
+
+    # 7. Add Bloodbound Band treasure from Catalog & use 1-click "Add & Track Bonuses" -> auto-fills +6 flat Stamina!
+    page.get_by_role("button", name="Add from Catalog").click()
+    expect(page.get_by_text("Add Draw Steel Cards from Catalog")).to_be_visible()
+    page.get_by_role("combobox", name="Type", exact=True).click()
+    page.get_by_role("option", name="Treasure").click()
+    page.get_by_placeholder("Search title, cost, keyword, or effect…").fill("Bloodbound Band")
+    page.get_by_text("Bloodbound Band").first.click()
+    expect(page.get_by_text("you gain a +6 bonus to Stamina")).to_be_visible()
+    page.get_by_role("button", name="Add & Track Bonuses").click()
+    expect(page.get_by_text("Track Treasure Bonuses")).to_be_visible()
+    expect(page.get_by_label("Flat Stamina +")).to_have_value("6")
+    page.get_by_role("button", name="Save").click()
+    expect(page.get_by_text("Tracked in Modifiers ✓").first).to_be_visible()

@@ -115,6 +115,7 @@ def _aggregate_modifiers(modifiers: list[DrawSteelModifier], echelon: int) -> di
     kit_ranged_dist = _kit_max("ranged_distance_bonus")
     other_ranged_dist = _other_sum("ranged_distance_bonus")
     ranged_distance_bonus = kit_ranged_dist + other_ranged_dist
+    ranged_ally_distance_bonus = _kit_max("ranged_ally_distance_bonus") + _other_sum("ranged_ally_distance_bonus")
 
     area_bonus = _kit_max("area_bonus") + _other_sum("area_bonus")
 
@@ -182,6 +183,7 @@ def _aggregate_modifiers(modifiers: list[DrawSteelModifier], echelon: int) -> di
         "kit_ranged_distance_bonus": kit_ranged_dist,
         "other_ranged_distance_bonus": other_ranged_dist,
         "ranged_distance_bonus": ranged_distance_bonus,
+        "ranged_ally_distance_bonus": ranged_ally_distance_bonus,
         "area_bonus": area_bonus,
         "kit_melee_damage_tiers": kit_melee_tiers,
         "other_melee_damage_tiers": other_melee_tiers,
@@ -209,12 +211,25 @@ def _card_own_kit_info(card, bonuses: dict) -> dict | None:
     return (bonuses.get("active_kits_by_key") or {}).get(cat_key)
 
 
-def effective_draw_steel_distance(card, hero_vd: dict | None) -> tuple[str, str]:
-    """Compute display distance for a Draw Steel ability card with active weapon distance bonuses applied.
+def _is_ally_or_self_target(target_text: str) -> bool:
+    """True when an ability's Target targets only you and/or your allies (not enemies/creatures)."""
+    low = (target_text or "").strip().lower()
+    if not low:
+        return False
+    if any(tok in low for tok in ("enemy", "enemies", "creature", "object", "foe")):
+        return False
+    return any(tok in low for tok in ("ally", "allies", "self"))
 
-    Returns `(display_distance, tooltip_breakdown)`. Only applies kit/modifier distance bonuses
-    to abilities tagged with `Weapon` (plus `Ranged` / `Melee` respectively), and avoids
-    double-counting a Kit Signature Ability's own baked-in kit distance bonus.
+
+def effective_draw_steel_distance(card, hero_vd: dict | None) -> tuple[str, str]:
+    """Compute display distance for a Draw Steel ability card with active distance bonuses applied.
+
+    Returns `(display_distance, tooltip_breakdown)`.
+    - Weapon distance bonuses (`ranged_distance_bonus`, `melee_distance_bonus`) apply to
+      abilities tagged with `Weapon` (plus `Ranged` / `Melee`), avoiding double-counting
+      a Kit Signature Ability's own baked-in kit distance bonus.
+    - Ally-targeting ranged bonuses (`ranged_ally_distance_bonus`, e.g. Delian Knight
+      Commander's Ring) apply to `Ranged` abilities targeting only you or your allies.
     """
     meta = getattr(card, "meta", None) or {}
     base_dist = str(meta.get("distance") or "").strip()
@@ -222,21 +237,35 @@ def effective_draw_steel_distance(card, hero_vd: dict | None) -> tuple[str, str]
         return base_dist, ""
 
     tags_lower = {str(t).strip().lower() for t in (getattr(card, "tags", None) or [])}
-    if "weapon" not in tags_lower:
+    bonuses = hero_vd.get("combat_bonuses") or {}
+    is_weapon = "weapon" in tags_lower
+    is_ranged_ally = "ranged" in tags_lower and _is_ally_or_self_target(str(meta.get("target") or ""))
+
+    if not is_weapon and not is_ranged_ally:
         return base_dist, ""
 
-    bonuses = hero_vd.get("combat_bonuses") or {}
-    own_kit = _card_own_kit_info(card, bonuses)
+    own_kit = _card_own_kit_info(card, bonuses) if is_weapon else None
 
-    kit_r = int(bonuses.get("kit_ranged_distance_bonus") or 0)
-    other_r = int(bonuses.get("other_ranged_distance_bonus") or 0)
-    own_r = int(own_kit.get("ranged_distance_bonus") or 0) if own_kit else 0
-    ranged_delta = (max(0, kit_r - own_r) + other_r) if "ranged" in tags_lower else 0
+    ranged_delta = 0
+    melee_delta = 0
+    own_r = 0
+    own_m = 0
 
-    kit_m = int(bonuses.get("kit_melee_distance_bonus") or 0)
-    other_m = int(bonuses.get("other_melee_distance_bonus") or 0)
-    own_m = int(own_kit.get("melee_distance_bonus") or 0) if own_kit else 0
-    melee_delta = (max(0, kit_m - own_m) + other_m) if "melee" in tags_lower else 0
+    if is_weapon:
+        kit_r = int(bonuses.get("kit_ranged_distance_bonus") or 0)
+        other_r = int(bonuses.get("other_ranged_distance_bonus") or 0)
+        own_r = int(own_kit.get("ranged_distance_bonus") or 0) if own_kit else 0
+        if "ranged" in tags_lower:
+            ranged_delta += max(0, kit_r - own_r) + other_r
+
+        kit_m = int(bonuses.get("kit_melee_distance_bonus") or 0)
+        other_m = int(bonuses.get("other_melee_distance_bonus") or 0)
+        own_m = int(own_kit.get("melee_distance_bonus") or 0) if own_kit else 0
+        if "melee" in tags_lower:
+            melee_delta += max(0, kit_m - own_m) + other_m
+
+    if is_ranged_ally:
+        ranged_delta += int(bonuses.get("ranged_ally_distance_bonus") or 0)
 
     if ranged_delta == 0 and melee_delta == 0:
         if own_kit and (own_r or own_m):
@@ -280,6 +309,8 @@ def matching_card_notes(card, hero_vd: dict | None) -> list[dict[str, str]]:
         return []
 
     tags_lower = {str(t).strip().lower() for t in (getattr(card, "tags", None) or [])}
+    target_text = str((getattr(card, "meta", None) or {}).get("target") or "")
+    is_ranged_ally = "ranged" in tags_lower and _is_ally_or_self_target(target_text)
     out: list[dict[str, str]] = []
     for item in notes:
         scope = item.get("scope", "none")
@@ -287,6 +318,7 @@ def matching_card_notes(card, hero_vd: dict | None) -> list[dict[str, str]]:
             scope == "all_abilities"
             or (scope == "melee_weapon" and "melee" in tags_lower and "weapon" in tags_lower)
             or (scope == "ranged_weapon" and "ranged" in tags_lower and "weapon" in tags_lower)
+            or (scope == "ranged_ally" and is_ranged_ally)
             or (scope == "weapon" and "weapon" in tags_lower)
             or (scope == "magic" and "magic" in tags_lower)
             or (scope == "psionic" and "psionic" in tags_lower)
@@ -297,6 +329,28 @@ def matching_card_notes(card, hero_vd: dict | None) -> list[dict[str, str]]:
     return out
 
 
+def _kit_included_summary(own_kit: dict, tags_lower: set[str]) -> str:
+    """Format a reassuring summary of a Kit Signature Ability's already-baked-in kit bonuses."""
+    parts: list[str] = []
+    if "melee" in tags_lower:
+        m_disp = format_damage_tiers(own_kit.get("melee_damage_tiers", (0, 0, 0)))
+        if m_disp:
+            parts.append(m_disp)
+        m_dist = int(own_kit.get("melee_distance_bonus") or 0)
+        if m_dist:
+            parts.append(f"Melee +{m_dist}")
+    if "ranged" in tags_lower:
+        r_disp = format_damage_tiers(own_kit.get("ranged_damage_tiers", (0, 0, 0)))
+        if r_disp and r_disp not in parts:
+            parts.append(r_disp)
+        r_dist = int(own_kit.get("ranged_distance_bonus") or 0)
+        if r_dist:
+            parts.append(f"Ranged +{r_dist}")
+    if not parts:
+        return ""
+    return f"{own_kit['name']} ({', '.join(parts)}) included"
+
+
 def draw_steel_live_hint(card, hero_vd: dict | None) -> str:
     """Compute a concise live Kit / Treasure / Potency hint line for a Draw Steel ability card."""
     if not hero_vd:
@@ -305,6 +359,11 @@ def draw_steel_live_hint(card, hero_vd: dict | None) -> str:
     tags_lower = {str(t).strip().lower() for t in (getattr(card, "tags", None) or [])}
     bonuses = hero_vd.get("combat_bonuses") or {}
     own_kit = _card_own_kit_info(card, bonuses)
+
+    if own_kit:
+        inc = _kit_included_summary(own_kit, tags_lower)
+        if inc:
+            bits.append(inc)
 
     if "weapon" in tags_lower and "strike" in tags_lower:
         if "melee" in tags_lower:
@@ -332,6 +391,160 @@ def draw_steel_live_hint(card, hero_vd: dict | None) -> str:
     if pot and any(tok in combined_text for tok in ("<", "potency", "Potency")):
         bits.append(f"Potency W {pot.get('weak', 0)} / A {pot.get('average', 0)} / S {pot.get('strong', 0)}")
     return " • ".join(bits)
+
+
+_LEVEL_SECTION_RE = re.compile(r"\*\*(1st|5th|9th)\s+Level:\*\*", re.IGNORECASE)
+_STAMINA_GAIN_RE = re.compile(r"\+(\d+)\s+bonus\s+to\s+stamina\b", re.IGNORECASE)
+_STAMINA_INC_RE = re.compile(r"bonus\s+to\s+stamina\s+increases\s+to\s+\+(\d+)", re.IGNORECASE)
+_STABILITY_GAIN_RE = re.compile(r"\+(\d+)\s+bonus\s+to\s+stability\b", re.IGNORECASE)
+_STABILITY_INC_RE = re.compile(r"bonus\s+to\s+stability\s+increases\s+to\s+\+(\d+)", re.IGNORECASE)
+_SPEED_GAIN_RE = re.compile(r"\+(\d+)\s+bonus\s+to\s+speed\b", re.IGNORECASE)
+_SPEED_INC_RE = re.compile(r"bonus\s+to\s+speed\s+increases\s+to\s+\+(\d+)", re.IGNORECASE)
+_DISENGAGE_GAIN_RE = re.compile(r"\+(\d+)\s+bonus\s+to\s+disengage\b", re.IGNORECASE)
+_DISENGAGE_INC_RE = re.compile(r"bonus\s+to\s+disengage\s+increases\s+to\s+\+(\d+)", re.IGNORECASE)
+_DMG_GAIN_RE = re.compile(r"\+(\d+)\s+damage\s+bonus\b", re.IGNORECASE)
+_DMG_INC_RE = re.compile(r"damage\s+bonus\s+increases\s+to\s+\+(\d+)", re.IGNORECASE)
+_MELEE_DIST_INC_RE = re.compile(r"melee\s+distance\s+(?:increases\s+to|by)\s+\+?(\d+)", re.IGNORECASE)
+_RANGED_ALLY_DIST_RE = re.compile(
+    r"distance\s+of\s+ranged\s+abilities\s+that\s+target\s+only\s+you\s+or\s+your\s+allies\s+increases\s+by\s+\+?(\d+)",
+    re.IGNORECASE,
+)
+_RANGED_DIST_INC_RE = re.compile(r"ranged\s+(?:abilities|distance)[^.]{0,40}?(?:increases?\s+(?:their\s+distance\s+)?(?:to|by))\s+\+?(\d+)", re.IGNORECASE)
+
+
+def modifier_from_treasure_card(card, hero_level: int = 1) -> dict:
+    """Best-effort pre-fill of a `DrawSteelModifier` dict from a Draw Steel Treasure card.
+
+    Reads leveled treasure tiers (`1st Level`, `5th Level`, `9th Level`) up to `hero_level`
+    so players get an accurate starting point (e.g. +6 flat Stamina at L1-4, +12 at L5-8,
+    +21 at L9-10; +1/+2/+3 weapon damage bonus) they can review and tweak in the Modifier editor.
+    """
+    import uuid
+
+    lvl = max(1, min(10, int(hero_level or 1)))
+    body = str(getattr(card, "body_md", "") or "")
+    subtype = str(getattr(card, "subtype", "") or "").strip()
+    tags_lower = {str(t).strip().lower() for t in (getattr(card, "tags", None) or [])}
+
+    # Split leveled treasure text into active sections for hero_level.
+    matches = list(_LEVEL_SECTION_RE.finditer(body))
+    active_chunks: list[str] = []
+    if matches:
+        tier_min = {"1st": 1, "5th": 5, "9th": 9}
+        for i, m in enumerate(matches):
+            req_lvl = tier_min.get(m.group(1).lower(), 1)
+            if lvl >= req_lvl:
+                start = m.end()
+                end = matches[i + 1].start() if i + 1 < len(matches) else len(body)
+                active_chunks.append(body[start:end].strip())
+    else:
+        active_chunks.append(body)
+
+    stamina_bonus = 0
+    stability_bonus = 0
+    speed_bonus = 0
+    disengage_bonus = 0
+    dmg_bonus = 0
+    melee_dist = 0
+    ranged_dist = 0
+    ranged_ally_dist = 0
+
+    for chunk in active_chunks:
+        m = _STAMINA_INC_RE.search(chunk) or _STAMINA_GAIN_RE.search(chunk)
+        if m:
+            stamina_bonus = int(m.group(1))
+        m = _STABILITY_INC_RE.search(chunk) or _STABILITY_GAIN_RE.search(chunk)
+        if m:
+            stability_bonus = int(m.group(1))
+        m = _SPEED_INC_RE.search(chunk) or _SPEED_GAIN_RE.search(chunk)
+        if m:
+            speed_bonus = int(m.group(1))
+        m = _DISENGAGE_INC_RE.search(chunk) or _DISENGAGE_GAIN_RE.search(chunk)
+        if m:
+            disengage_bonus = int(m.group(1))
+        m = _DMG_INC_RE.search(chunk) or _DMG_GAIN_RE.search(chunk)
+        if m:
+            dmg_bonus = int(m.group(1))
+        m = _MELEE_DIST_INC_RE.search(chunk)
+        if m:
+            melee_dist = int(m.group(1))
+        m_ally = _RANGED_ALLY_DIST_RE.search(chunk)
+        if m_ally:
+            ranged_ally_dist = int(m_ally.group(1))
+        else:
+            m = _RANGED_DIST_INC_RE.search(chunk)
+            if m:
+                ranged_dist = int(m.group(1))
+
+    is_weapon = subtype.lower() == "weapon" or any("weapon" in t for t in tags_lower)
+    is_ranged_only = any(t in tags_lower for t in ("bow", "ranged weapon", "ranged")) and not any(
+        t in tags_lower for t in ("light weapon", "medium weapon", "heavy weapon", "polearm", "whip")
+    )
+    is_implement = subtype.lower() == "implement" or "implement" in tags_lower
+    is_armor = subtype.lower() == "armor" or any("armor" in t for t in tags_lower)
+
+    melee_damage_bonus = ""
+    ranged_damage_bonus = ""
+    card_note = ""
+    card_note_scope = "none"
+
+    if dmg_bonus > 0:
+        dmg_str = f"+{dmg_bonus}"
+        if is_weapon:
+            if is_ranged_only:
+                ranged_damage_bonus = dmg_str
+                card_note_scope = "ranged_weapon"
+            else:
+                melee_damage_bonus = dmg_str
+                card_note_scope = "melee_weapon"
+        elif is_implement:
+            card_note_scope = "magic"
+            card_note = f"+{dmg_bonus} damage to magic/psionic abilities"
+        else:
+            # e.g. Bracers of Strife or Bloody Hand Wraps
+            melee_damage_bonus = dmg_str
+            card_note_scope = "weapon"
+
+    # Extract concise reminder sentence (e.g. "Additionally, whenever you deal rolled damage with this weapon, ...")
+    if is_weapon and active_chunks:
+        first_chunk = active_chunks[0]
+        for sent in re.split(r"(?<=[.!?])\s+", first_chunk):
+            low_s = sent.lower()
+            if "rolled damage" in low_s and "damage bonus" not in low_s:
+                clean = re.sub(r"^additionally,\s*", "", sent.strip(), flags=re.IGNORECASE)
+                card_note = clean[:140]
+                if card_note_scope == "none":
+                    card_note_scope = "ranged_weapon" if is_ranged_only else "melee_weapon"
+                break
+
+    if ranged_ally_dist > 0 and not card_note:
+        card_note = f"+{ranged_ally_dist} distance on ranged ally/self abilities"
+        card_note_scope = "ranged_ally"
+
+    return {
+        "id": str(uuid.uuid4()),
+        "name": str(getattr(card, "title", "") or "").strip(),
+        "modifier_kind": "Treasure",
+        "weapon_implement": subtype if (is_weapon or is_implement) else "",
+        "armor": subtype if is_armor else "",
+        "stamina_bonus": stamina_bonus,
+        "stamina_per_echelon": 0,
+        "recoveries_bonus": 0,
+        "recovery_value_bonus": 0,
+        "speed_bonus": speed_bonus,
+        "stability_bonus": stability_bonus,
+        "disengage_bonus": disengage_bonus,
+        "melee_damage_bonus": melee_damage_bonus,
+        "ranged_damage_bonus": ranged_damage_bonus,
+        "melee_distance_bonus": melee_dist,
+        "ranged_distance_bonus": ranged_dist,
+        "ranged_ally_distance_bonus": ranged_ally_dist,
+        "area_bonus": 0,
+        "card_note": card_note,
+        "card_note_scope": card_note_scope,
+        "benefits_md": "\n\n".join(active_chunks) if matches else body,
+        "active": True,
+    }
 
 
 RULES_REFERENCE: dict[str, object] = {
